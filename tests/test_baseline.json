@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "tested_commit": "c7deef83ff0efa20d02a4d7cd75d2da11d42355c",
-  "tested_tree_digest": "0b8c58f83e51088d7fdeea2f2a7af8790127c76e218c4f73c21c6883d27e60b4",
+  "tested_commit": "c690cdbf3a238aa683ede7cb6d884d2ea33632ef",
+  "tested_tree_digest": "d620a2b19840382158f9fa5fe8751e18cefc006e1ab685ac15652a5ba7a024a8",
   "tree_digest_paths": [
     "src/",
     "configs/",
@@ -12,7 +12,7 @@
   "tree_digest_excludes": [
     "tests/test_baseline.json"
   ],
-  "timestamp": "2026-11-22T09:41:30.198722+00:00",
+  "timestamp": "2026-11-28T20:07:24.150748+00:00",
   "python": "3.13.18",
   "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
   "source_unchanged_during_run": true,
@@ -611,7 +611,7 @@
     "research/schemas/preregistration.schema.json": "f4ab03fa5a8718177a843741d8fc6637ba8b80edf6833dfa48c8c31f25cba880",
     "research/schemas/question.schema.json": "ba90d930c356248ba8eb3f847a7c060cbaf3cf266b4fa8c0b6a43f2f2febdb2f",
     "research/schemas/research_object_mapping.schema.json": "b3ccdf999de3103d7543f649f2eb5e1931eedff1cf50090a2912379e330cd01b",
-    "pyproject.toml": "fc54567203e395a80ed414acc8e609897f516b6f3a888618147b26cc30b10cd8",
+    "pyproject.toml": "4b4f01501c418a503217ce76070e0ff14e7a00c1124b7ffc4ee46cb5c5fb5b99",
     "tests/__init__.py": "175843bab438dd8fca59002363d761642b9830ee948f7f82d2efce275ce1ea3e",
     "tests/_restore_helpers.py": "4c01c1ae86a458cb81eac7d243e09952e941e7dbfcac95fd4aeab63ec07959ce",
     "tests/_restore_worker.py": "d7692ea535f338ccb335b811033c481f2b8dcf4ed3420e1f4a2b84ca97276c42",
