@@ -75,8 +75,10 @@ dev = [
   "scikit-learn>=1.5",
   "umap-learn>=0.5",
   "types-defusedxml>=0.7.0",
-  "types-PyYAML>=6.0",
-  "types-psutil>=7.0",
+  # Keep these stubs compatible with the pinned Pyright; the 20261122
+  # stub releases produced unknown types in the YAML and psutil APIs.
+  "types-PyYAML==6.0.12.20261113",
+  "types-psutil==7.2.2.20261111",
 ]
 
 [tool.pytest.ini_options]
