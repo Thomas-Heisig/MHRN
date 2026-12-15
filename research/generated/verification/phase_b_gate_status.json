@@ -4,14 +4,14 @@
     "collection_errors": 0,
     "failed": 0,
     "passed": 2113,
-    "python": "3.13.16",
+    "python": "3.13.18",
     "skipped": 54
   },
   "continuous_integration": {
     "conclusion": "success",
-    "head_sha": "359b17b7759beadf883354ba61953e51c3a134f5",
-    "run_id": 40107936098,
-    "workflow": "Verification Refresh #197"
+    "head_sha": "c690cdbf3a238aa683ede7cb6d884d2ea33632ef",
+    "run_id": 46184315013,
+    "workflow": "Verification Refresh #199"
   },
   "final_validation": {
     "command": "python scripts/generate_baseline.py",
@@ -19,7 +19,7 @@
     "passed": 2113,
     "skipped": 54
   },
-  "generated": "2026-10-24T15:42:15.504162+00:00",
+  "generated": "2026-11-28T20:07:43.228414+00:00",
   "limitations": [
     "Scientific evidence status remains independent from release engineering readiness.",
     "External Hugging Face proxy smoke remains non-blocking operational follow-up."
@@ -42,8 +42,8 @@
     "overall": "passed"
   },
   "source_freeze": {
-    "commit": "359b17b7759beadf883354ba61953e51c3a134f5",
-    "tested_tree_digest": "fd40f85877572792bc3df30279ce3f40c19cdfe32e3171bc030708d561d0a112"
+    "commit": "c690cdbf3a238aa683ede7cb6d884d2ea33632ef",
+    "tested_tree_digest": "d620a2b19840382158f9fa5fe8751e18cefc006e1ab685ac15652a5ba7a024a8"
   },
   "status": "verified",
   "verification_artifacts": [
