@@ -2,7 +2,7 @@
   "status": "clean",
   "audit": {
     "clean": false,
-    "question_reference_count": 5931,
+    "question_reference_count": 5932,
     "hypothesis_reference_count": 4428,
     "missing_questions": [
       "RQ-AI-DESIGN-001",
@@ -382,7 +382,8 @@
         "research/publications/2026-12-29_recursive-epistemics_revision-candidate/SECTION_CROSSWALK.json",
         "research/publications/2026-12-29_recursive-epistemics_revision-candidate/SECTION_CROSSWALK.md",
         "research/registry/catalog_audit_allow_list.yaml",
-        "research/registry/philosophical_questions_claims.yaml"
+        "research/registry/philosophical_questions_claims.yaml",
+        "tests/browser/cockpit-navigation.spec.js"
       ]
     },
     "RQ-SELFMDL-001": {
