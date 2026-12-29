@@ -340,7 +340,7 @@ function ensureNavigation() {
   nav.dataset.router = "cockpit-v2";
   nav.id = "mhrn-primary-navigation";
   nav.setAttribute("aria-label", "MHRN Hauptnavigation");
-  nav.innerHTML = COCKPIT.groups.map((group) => `<button type="button" data-mhrn-group="${group.id}" title="${group.label}"><span class="mhrn-nav-number">${group.number}</span><span class="mhrn-nav-icon" aria-hidden="true">${group.label.slice(0,1)}</span><span class="mhrn-nav-copy"><strong>${group.label}</strong><span>${group.subtitle}</span></span></button>`).join("");
+  nav.innerHTML = COCKPIT.groups.map((group) => `<button type="button" data-mhrn-group="${group.id}" data-mhrn-area="${group.default.split("/")[0]}" title="${group.label}"><span class="mhrn-nav-number">${group.number}</span><span class="mhrn-nav-icon" aria-hidden="true">${group.label.slice(0,1)}</span><span class="mhrn-nav-copy"><strong>${group.label}</strong><span>${group.subtitle}</span></span></button>`).join("");
   nav.addEventListener("click", (event) => {
     const button = event.target.closest("[data-mhrn-group]");
     if (button) { openGroup(button.dataset.mhrnGroup); setMobileMenu(false); }
