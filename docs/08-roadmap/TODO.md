@@ -397,10 +397,16 @@ adapter/authorization/safety checks and audit records.
 Gateway activation locked.
 - [x] Add explicit Profile Snapshot binding metadata and central File Viewer
 access, plus a machine-readable backend/frontend coverage contract.
-- [ ] Connect coupled cognition state to the canonical runtime snapshot/
-checkpoint boundary.
-- [ ] Prove deterministic pause/resume equivalence for the complete coupled
-cognition state.
+- [x] Connect coupled cognition state to the canonical runtime snapshot/
+checkpoint boundary through `ExperienceEngine.write_checkpoint_bundle` and
+`restore_checkpoint_bundle`; the bundle binds memory/world-model, optional
+behavior profile and neural episodic state, plus learning traces.
+- [x] Prove deterministic pause/resume equivalence for the complete coupled
+cognition state in the deterministic simulated Experience Engine path. Schema 3
+binds environment/RNG, sensor source, task/experience contracts, embodiment
+safety and action audit state; restore-and-continue suffix identity is tested.
+Physical/hybrid and canonical CUDA/PAN/Neural-I/O continuation remain outside
+this scoped closure.
 - [x] Execute registered exploratory component controls for delayed information
 (`016-memory_delayed_information_v1`) and one-step world-model prediction
 (`017-world_model_prediction_v1`); these runs remain DATA, not automatic EVID.

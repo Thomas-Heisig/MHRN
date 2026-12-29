@@ -29,6 +29,7 @@ class SystemSensorAdapter:
     _active: bool = True
     sensor_id: str = "system-state-v1"
     modality: str = "system"
+    source_identity: str | None = None
 
     @property
     def active(self) -> bool:

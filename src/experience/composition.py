@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import hashlib
+import json
 from collections.abc import Mapping
 from dataclasses import dataclass
 from pathlib import Path
@@ -89,12 +91,28 @@ def build_experience_subsystem(
     if sensor_config.get("type", "system") != "system":
         raise ValueError("unsupported experience sensor type")
     provider_name = sensor_config.get("provider", "host")
+    source_identity = None
     if provider_name == "host":
         provider = host_system_readings
     elif provider_name == "deterministic_trace":
         trace = sensor_config.get("trace")
         if not isinstance(trace, list):
             raise ValueError("deterministic_trace requires a list trace")
+        try:
+            trace_bytes = json.dumps(
+                trace,
+                sort_keys=True,
+                separators=(",", ":"),
+                ensure_ascii=True,
+                allow_nan=False,
+            ).encode("utf-8")
+        except (TypeError, ValueError) as error:
+            raise ValueError(
+                "deterministic_trace must contain finite JSON data"
+            ) from error
+        source_identity = (
+            "deterministic-trace-v1:" + hashlib.sha256(trace_bytes).hexdigest()
+        )
 
         def provider(tick: int) -> Mapping[str, Any]:
             if tick >= len(trace) or not isinstance(trace[tick], Mapping):
@@ -171,7 +189,7 @@ def build_experience_subsystem(
             update_rate=float(behavior_value.get("update_rate", 0.05)),
         )
     return ExperienceEngine(
-        sensor=SystemSensorAdapter(provider),
+        sensor=SystemSensorAdapter(provider, source_identity=source_identity),
         network=network,
         encoder=_system_encoder,
         decoder=_controlled_decoder,
@@ -179,6 +197,9 @@ def build_experience_subsystem(
         learning=learning,
         memory=memory,
         behavior_profile=behavior_profile,
+        continuation_contract_id=(
+            "mhrn.experience.system-v1.controlled-v1.deterministic-target-v1"
+        ),
     )
 
 

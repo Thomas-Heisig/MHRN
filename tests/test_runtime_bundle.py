@@ -1,12 +1,19 @@
 from __future__ import annotations
 
+import hashlib
 import json
 import random
 from collections.abc import Mapping, Sequence
 
 import pytest
 
-from src.memory import MemoryStore, MemoryWorldModel, TransitionWorldModel
+from src.memory import (
+    MemoryStore,
+    MemoryWorldModel,
+    NeuralEpisodicMemory,
+    TransitionWorldModel,
+)
+from src.profiles import BehaviorProfile
 from src.storage.checkpoint import capture_runtime_checkpoint
 from src.storage.runtime_bundle import (
     RuntimeBundleError,
@@ -88,6 +95,81 @@ def test_runtime_bundle_roundtrip_binds_checkpoint_and_cognition(tmp_path) -> No
         restored.cognition.persistence_path
         == manifest.parent / "runtime.cognition.json"
     )
+
+
+def test_runtime_bundle_roundtrips_profile_and_neural_memory(tmp_path) -> None:
+    checkpoint = capture_runtime_checkpoint(_Network())  # type: ignore[arg-type]
+    cognition = _cognition()
+    profile = BehaviorProfile("profile-1")
+    profile.update(success=False, tick=7)
+    neural_memory = NeuralEpisodicMemory(run_id="bundle-test")
+    neural_memory.reset_episode("episode-2")
+
+    manifest = write_runtime_bundle(
+        tmp_path / "bundle",
+        checkpoint,
+        cognition,
+        behavior_profile=profile,
+        neural_memory=neural_memory,
+        learning_config={"stdp_enabled": True, "reward_delay_ticks": 5},
+    )
+    restored = read_runtime_bundle(manifest)
+
+    assert restored.learning_config == {
+        "stdp_enabled": True,
+        "reward_delay_ticks": 5,
+    }
+    assert restored.behavior_profile is not None
+    assert restored.behavior_profile.state_dict() == profile.state_dict()
+    assert restored.neural_memory is not None
+    assert restored.neural_memory.state_dict() == neural_memory.state_dict()
+
+
+def test_runtime_bundle_roundtrips_integrity_bound_experience_state(tmp_path) -> None:
+    checkpoint = capture_runtime_checkpoint(_Network())  # type: ignore[arg-type]
+    continuation = {"schema_version": 1, "sensor": {"source_identity": "trace-v1"}}
+
+    manifest = write_runtime_bundle(
+        tmp_path / "bundle",
+        checkpoint,
+        _cognition(),
+        experience_state=continuation,
+    )
+    restored = read_runtime_bundle(manifest)
+
+    assert restored.experience_state == continuation
+    payload = json.loads(manifest.read_text(encoding="utf-8"))
+    experience_path = manifest.parent / payload["experience_file"]
+    experience_path.write_text('{"schema_version":1}', encoding="utf-8")
+    with pytest.raises(RuntimeBundleError, match="experience state hash mismatch"):
+        read_runtime_bundle(manifest)
+
+
+def test_runtime_bundle_preserves_v1_manifest_compatibility(tmp_path) -> None:
+    checkpoint = capture_runtime_checkpoint(_Network())  # type: ignore[arg-type]
+    manifest = write_runtime_bundle(tmp_path / "bundle", checkpoint, _cognition())
+    payload = json.loads(manifest.read_text(encoding="utf-8"))
+    payload["schema_version"] = 1
+    payload.pop("behavior_file")
+    payload.pop("behavior_sha256")
+    payload.pop("neural_memory_file")
+    payload.pop("neural_memory_sha256")
+    payload.pop("learning_config")
+    payload.pop("last_attempted_tick")
+    unsigned = json.dumps(
+        {key: value for key, value in payload.items() if key != "integrity_digest"},
+        sort_keys=True,
+        separators=(",", ":"),
+        ensure_ascii=True,
+        allow_nan=False,
+    ).encode("utf-8")
+    payload["integrity_digest"] = hashlib.sha256(unsigned).hexdigest()
+    manifest.write_text(json.dumps(payload), encoding="utf-8")
+
+    restored = read_runtime_bundle(manifest)
+
+    assert restored.behavior_profile is None
+    assert restored.neural_memory is None
 
 
 def test_runtime_bundle_rejects_modified_cognition_bytes(tmp_path) -> None:

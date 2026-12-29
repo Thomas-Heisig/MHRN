@@ -320,32 +320,43 @@ def restore_learning_state(
     if not hasattr(learning_engine, "_states"):
         return
 
-    # Restore per-synapse traces
-    # Uses stable (pre_id, target_id) key matching LearningEngine's
-    # deterministic topology indexing.
-    if checkpoint.learning_state:
-        states = learning_engine._states
-        for record in checkpoint.learning_state:
-            pre_id = int(record.pre_id)
-            target_id = int(record.target_id)
-            key = (pre_id, target_id)
-            if key in states:
-                state = states[key]
-                state.last_pre_tick = record.last_pre_tick
-                state.last_post_tick = record.last_post_tick
-                # EligibilityTrace uses .value, not ._trace
-                state.eligibility.value = record.eligibility_value
-                # Restore per-trace last_tick so decay is accurate
-                state.eligibility.last_tick = record.eligibility_last_tick
+    states = learning_engine._states
+    missing = [
+        (int(record.pre_id), int(record.target_id))
+        for record in checkpoint.learning_state
+        if (int(record.pre_id), int(record.target_id)) not in states
+    ]
+    if missing:
+        raise ValueError(f"checkpoint references unknown learning synapse {missing[0]}")
 
-    # Restore pending rewards (independent of learning_state presence)
-    if checkpoint.pending_rewards and hasattr(learning_engine, "_pending_rewards"):
+    if not hasattr(learning_engine, "_pending_rewards"):
+        if checkpoint.pending_rewards:
+            raise ValueError("learning engine cannot restore pending rewards")
+        restored_rewards = None
+    else:
         from src.learning.reward import RewardSignal
 
-        learning_engine._pending_rewards = [
-            RewardSignal(value=float(r.value), tick=int(r.tick))
-            for r in checkpoint.pending_rewards
+        restored_rewards = [
+            RewardSignal(value=float(reward.value), tick=int(reward.tick))
+            for reward in checkpoint.pending_rewards
         ]
+
+    # Restore from a known empty continuation state so empty checkpoint values
+    # cannot leave stale traces or rewards in an already-used engine.
+    for state in states.values():
+        state.last_pre_tick = None
+        state.last_post_tick = None
+        state.eligibility.reset()
+    for record in checkpoint.learning_state:
+        key = (int(record.pre_id), int(record.target_id))
+        state = states[key]
+        state.last_pre_tick = record.last_pre_tick
+        state.last_post_tick = record.last_post_tick
+        state.eligibility.value = float(record.eligibility_value)
+        state.eligibility.last_tick = record.eligibility_last_tick
+
+    if restored_rewards is not None:
+        learning_engine._pending_rewards = restored_rewards
 
 
 # ============================================================================

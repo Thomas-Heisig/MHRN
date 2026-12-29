@@ -9,13 +9,38 @@ Backend interchangeability requires more than serializing membrane voltages and 
 
 This document does not replace `src/storage/checkpoint.py` or `src/storage/runtime_bundle.py`; it defines the complete target surface they must expose before canonical CUDA execution.
 
+## Implemented continuation slice
+
+`ExperienceEngine.write_checkpoint_bundle()` binds the current network
+checkpoint to memory/world-model state, optional behavior-profile and neural
+episodic state, learning traces/rewards, and the complete active Experience
+Engine continuation slice. RuntimeBundle schema 3 integrity-binds the
+environment snapshot and RNG fingerprint, stable sensor source identity,
+experience/decoder contract id, task-outcome configuration, embodiment safety
+and dispatch state, last step/receipt, and the hash-linked action audit trail.
+
+Capture and restore fail closed unless the environment is simulated and
+implements snapshot/restore/RNG-fingerprint contracts, the sensor is active
+with a stable source identity, and the experience contract id matches.
+Outstanding human overrides cannot be checkpointed; restore never clears an
+already-active emergency stop. A continue-equivalence test compares the
+uninterrupted suffix with restore-and-continue across environment feedback,
+memory, learning rewards, profile, neural episodic memory, and audit actions.
+
+This closes only the deterministic simulated Experience Engine slice. It does
+not implement canonical CUDA/PAN/Neural-I/O checkpoints or physical/hybrid
+continuation and must not be used to claim those broader contracts.
+
 ## Contract id
 
 ```text
 checkpoint_contract_id = mhrn-runtime-checkpoint-v5-target
 ```
 
-The concrete schema version remains implementation-controlled until migration code and tests exist.
+RuntimeBundle schema 3 is the first schema carrying the deterministic
+Experience Engine continuation sidecar. Schema 1 and 2 reading remains
+supported; older bundles do not satisfy the full Experience Engine restore
+contract.
 
 ## Required state families
 

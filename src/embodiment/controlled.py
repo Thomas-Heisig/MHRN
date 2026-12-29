@@ -2,7 +2,11 @@
 
 from __future__ import annotations
 
+import json
+import math
+from collections.abc import Mapping
 from dataclasses import dataclass, field
+from typing import cast
 
 from .actuator import ActuatorAdapter
 from .audit import ActionAuditTrail
@@ -14,7 +18,9 @@ from .models import (
     ActionReceipt,
     ActuatorResult,
     EmbodimentMetrics,
+    EnvironmentKind,
     EnvironmentObservation,
+    JSONValue,
     SensorFrame,
 )
 from .sensor import SensorAdapter
@@ -116,6 +122,376 @@ class ControlledEmbodimentAgent:
         ):
             raise ValueError("pending override capacity exceeded")
         self._approved_override_ticks.add(tick)
+
+    def checkpoint_state(self) -> dict[str, object]:
+        """Capture a deterministic simulated world and its safety continuation."""
+
+        environment = self.environment
+        if environment.kind is not EnvironmentKind.SIMULATED:
+            raise RuntimeError("runtime bundles support simulated environments only")
+        snapshot = getattr(environment, "snapshot_state", None)
+        restore = getattr(environment, "restore_state", None)
+        rng_fingerprint = getattr(environment, "rng_fingerprint", None)
+        if (
+            not callable(snapshot)
+            or not callable(restore)
+            or not callable(rng_fingerprint)
+        ):
+            raise RuntimeError("simulated environment lacks a frozen-state contract")
+        if self._approved_override_ticks:
+            raise RuntimeError("checkpointing pending human overrides is not supported")
+        world_state = snapshot()
+        if not isinstance(world_state, Mapping):
+            raise RuntimeError("environment snapshot must be a mapping")
+        fingerprint = rng_fingerprint()
+        if not isinstance(fingerprint, str) or not fingerprint:
+            raise RuntimeError("environment RNG fingerprint must be stable")
+        if not self.audit.verify():
+            raise RuntimeError("action audit trail integrity check failed")
+        observation = self.last_observation
+        action = self.last_action
+        receipt = self.last_receipt
+        agent_state: dict[str, object] = {
+            "emergency_stopped": self._emergency_stopped,
+            "episode": self.episode,
+            "episode_reward": self.episode_reward,
+            "command_sequence": self._command_sequence,
+            "approved_override_ticks": [],
+            "dispatch_budget": {
+                "tick": self._dispatch_budget.tick,
+                "attempts": self._dispatch_budget.attempts,
+            },
+            "last_action": (
+                None
+                if action is None
+                else {
+                    "actuator_id": action.actuator_id,
+                    "tick": action.tick,
+                    "action": action.action,
+                    "payload": action.payload,
+                }
+            ),
+            "last_observation": (
+                None
+                if observation is None
+                else {
+                    "tick": observation.tick,
+                    "state": observation.state,
+                    "reward": observation.reward,
+                    "terminated": observation.terminated,
+                    "truncated": observation.truncated,
+                }
+            ),
+            "last_receipt": None if receipt is None else receipt.to_json(),
+        }
+        state: dict[str, object] = {
+            "schema_version": 1,
+            "environment": {
+                "environment_id": environment.environment_id,
+                "kind": environment.kind.value,
+                "rng_fingerprint": fingerprint,
+                "state": dict(world_state),
+            },
+            "actuator": {
+                "actuator_id": self.actuator.actuator_id,
+                "active": self.actuator.active,
+            },
+            "authorization": self.descriptor.to_json(),
+            "policy": {
+                "max_actions_per_tick": self.max_actions_per_tick,
+                "require_human_override": self.require_human_override,
+                "max_pending_overrides": self.max_pending_overrides,
+            },
+            "agent": agent_state,
+            "audit": self.audit.state_dict(),
+        }
+        try:
+            encoded = json.dumps(
+                state,
+                sort_keys=True,
+                separators=(",", ":"),
+                ensure_ascii=True,
+                allow_nan=False,
+            )
+            decoded: object = json.loads(encoded)
+        except (TypeError, ValueError) as error:
+            raise RuntimeError(
+                "embodiment checkpoint state is not finite JSON"
+            ) from error
+        return cast(dict[str, object], decoded)
+
+    def validate_checkpoint_state(self, state: Mapping[str, object]) -> None:
+        """Check compatibility and integrity without changing live state."""
+
+        if (
+            set(state)
+            != {
+                "schema_version",
+                "environment",
+                "actuator",
+                "authorization",
+                "policy",
+                "agent",
+                "audit",
+            }
+            or type(state.get("schema_version")) is not int
+            or state["schema_version"] != 1
+        ):
+            raise RuntimeError("unsupported embodiment checkpoint state")
+        environment = state.get("environment")
+        actuator = state.get("actuator")
+        policy = state.get("policy")
+        agent = state.get("agent")
+        audit = state.get("audit")
+        if not all(
+            isinstance(value, Mapping)
+            for value in (environment, actuator, policy, agent, audit)
+        ):
+            raise RuntimeError("invalid embodiment checkpoint state")
+        environment_state = cast(Mapping[str, object], environment)
+        actuator_state = cast(Mapping[str, object], actuator)
+        policy_state = cast(Mapping[str, object], policy)
+        agent_state = cast(Mapping[str, object], agent)
+        if (
+            set(environment_state)
+            != {"environment_id", "kind", "rng_fingerprint", "state"}
+            or set(actuator_state) != {"actuator_id", "active"}
+            or set(agent_state)
+            != {
+                "emergency_stopped",
+                "episode",
+                "episode_reward",
+                "command_sequence",
+                "approved_override_ticks",
+                "dispatch_budget",
+                "last_action",
+                "last_observation",
+                "last_receipt",
+            }
+        ):
+            raise RuntimeError("invalid embodiment checkpoint fields")
+        if (
+            environment_state.get("environment_id") != self.environment.environment_id
+            or environment_state.get("kind") != self.environment.kind.value
+            or environment_state.get("kind") != EnvironmentKind.SIMULATED.value
+        ):
+            raise RuntimeError("embodiment environment identity mismatch")
+        if (
+            actuator_state.get("actuator_id") != self.actuator.actuator_id
+            or actuator_state.get("active") is not self.actuator.active
+        ):
+            raise RuntimeError("embodiment actuator identity mismatch")
+        if state.get("authorization") != self.descriptor.to_json():
+            raise RuntimeError("embodiment authorization configuration mismatch")
+        expected_policy = {
+            "max_actions_per_tick": self.max_actions_per_tick,
+            "require_human_override": self.require_human_override,
+            "max_pending_overrides": self.max_pending_overrides,
+        }
+        if dict(policy_state) != expected_policy:
+            raise RuntimeError("embodiment safety policy mismatch")
+        world_state = environment_state.get("state")
+        fingerprint = environment_state.get("rng_fingerprint")
+        episode = agent_state.get("episode")
+        episode_reward = agent_state.get("episode_reward")
+        command_sequence = agent_state.get("command_sequence")
+        if (
+            not isinstance(world_state, Mapping)
+            or not isinstance(fingerprint, str)
+            or not fingerprint
+            or type(agent_state.get("emergency_stopped")) is not bool
+            or type(episode) is not int
+            or episode < 0
+            or isinstance(episode_reward, bool)
+            or not isinstance(episode_reward, (int, float))
+            or not math.isfinite(episode_reward)
+            or type(command_sequence) is not int
+            or command_sequence < 0
+            or agent_state.get("approved_override_ticks") != []
+        ):
+            raise RuntimeError("invalid embodiment agent state")
+        budget = agent_state.get("dispatch_budget")
+        if not isinstance(budget, Mapping):
+            raise RuntimeError("invalid embodiment dispatch budget")
+        if set(budget) != {"tick", "attempts"}:
+            raise RuntimeError("invalid embodiment dispatch budget")
+        budget_tick = budget.get("tick")
+        attempts = budget.get("attempts")
+        if (
+            (budget_tick is not None and not valid_tick(cast(int, budget_tick)))
+            or type(attempts) is not int
+            or attempts < 0
+            or attempts > self.max_actions_per_tick
+            or (budget_tick is None and attempts != 0)
+        ):
+            raise RuntimeError("invalid embodiment dispatch budget")
+        self._validate_last_action(agent_state.get("last_action"))
+        self._validate_last_observation(agent_state.get("last_observation"))
+        self._validate_last_receipt(agent_state.get("last_receipt"))
+        try:
+            encoded = json.dumps(
+                state,
+                sort_keys=True,
+                separators=(",", ":"),
+                ensure_ascii=True,
+                allow_nan=False,
+            )
+            if not isinstance(state.get("audit"), Mapping):
+                raise ValueError("audit state must be an object")
+            audit_raw = cast(Mapping[str, object], state["audit"])
+            self.audit.validate_restore_state(dict(audit_raw))
+            restore_state = getattr(self.environment, "restore_state", None)
+            snapshot_state = getattr(self.environment, "snapshot_state", None)
+            if not callable(restore_state) or not callable(snapshot_state):
+                raise ValueError("environment state contract is unavailable")
+            if not isinstance(json.loads(encoded), dict):
+                raise ValueError("embodiment state must be an object")
+        except (TypeError, ValueError) as error:
+            raise RuntimeError("invalid embodiment checkpoint payload") from error
+
+    def restore_checkpoint_state(self, state: Mapping[str, object]) -> None:
+        """Restore only after the deterministic environment and policy validate."""
+
+        self.validate_checkpoint_state(state)
+        environment_state = cast(Mapping[str, object], state["environment"])
+        world_state = cast(Mapping[str, JSONValue], environment_state["state"])
+        restore = getattr(self.environment, "restore_state")
+        snapshot = getattr(self.environment, "snapshot_state")
+        restore(world_state)
+        if dict(snapshot()) != dict(world_state):
+            self.emergency_stop()
+            raise RuntimeError("environment restore did not reproduce checkpoint state")
+        fingerprint = getattr(self.environment, "rng_fingerprint")()
+        if fingerprint != environment_state["rng_fingerprint"]:
+            self.emergency_stop()
+            raise RuntimeError("environment RNG restore fingerprint mismatch")
+
+        agent_state = cast(Mapping[str, object], state["agent"])
+        budget = cast(Mapping[str, object], agent_state["dispatch_budget"])
+        self._emergency_stopped = self._emergency_stopped or cast(
+            bool, agent_state["emergency_stopped"]
+        )
+        self.episode = cast(int, agent_state["episode"])
+        self.episode_reward = float(cast(float | int, agent_state["episode_reward"]))
+        self._command_sequence = cast(int, agent_state["command_sequence"])
+        self._approved_override_ticks.clear()
+        self._dispatch_budget.tick = cast(int | None, budget["tick"])
+        self._dispatch_budget.attempts = cast(int, budget["attempts"])
+        self.last_action = self._decode_action(agent_state["last_action"])
+        self.last_observation = self._decode_observation(
+            agent_state["last_observation"]
+        )
+        self.last_receipt = self._decode_receipt(agent_state["last_receipt"])
+        self.audit.restore_state(dict(cast(Mapping[str, object], state["audit"])))
+
+    @staticmethod
+    def _validate_last_action(value: object) -> None:
+        if value is None:
+            return
+        if (
+            not isinstance(value, Mapping)
+            or set(value) != {"actuator_id", "tick", "action", "payload"}
+            or not isinstance(value.get("actuator_id"), str)
+            or not valid_tick(cast(int, value.get("tick")))
+            or not isinstance(value.get("action"), str)
+        ):
+            raise RuntimeError("invalid last embodiment action")
+
+    @staticmethod
+    def _validate_last_observation(value: object) -> None:
+        if value is None:
+            return
+        if (
+            not isinstance(value, Mapping)
+            or set(value) != {"tick", "state", "reward", "terminated", "truncated"}
+            or not valid_tick(cast(int, value.get("tick")))
+            or not isinstance(value.get("state"), Mapping)
+            or isinstance(value.get("reward"), bool)
+            or not isinstance(value.get("reward"), (int, float))
+            or not math.isfinite(cast(float, value.get("reward")))
+            or type(value.get("terminated")) is not bool
+            or type(value.get("truncated")) is not bool
+        ):
+            raise RuntimeError("invalid last environment observation")
+
+    @staticmethod
+    def _validate_last_receipt(value: object) -> None:
+        if value is None:
+            return
+        if not isinstance(value, Mapping):
+            raise RuntimeError("invalid last action receipt")
+        if set(value) != {
+            "command_id",
+            "accepted",
+            "started",
+            "completed",
+            "failed",
+            "latency",
+            "error",
+            "safety_clamp",
+            "effect_observed",
+        }:
+            raise RuntimeError("invalid last action receipt")
+        required_bools = ("accepted", "started", "completed", "failed")
+        if (
+            not isinstance(value.get("command_id"), str)
+            or any(type(value.get(name)) is not bool for name in required_bools)
+            or (
+                value.get("latency") is not None
+                and not valid_tick(cast(int, value.get("latency")))
+            )
+            or any(
+                value.get(name) is not None and not isinstance(value.get(name), str)
+                for name in ("error", "safety_clamp")
+            )
+            or (
+                value.get("effect_observed") is not None
+                and type(value.get("effect_observed")) is not bool
+            )
+        ):
+            raise RuntimeError("invalid last action receipt")
+
+    @staticmethod
+    def _decode_action(value: object) -> ActionCommand | None:
+        if value is None:
+            return None
+        raw = cast(Mapping[str, object], value)
+        return ActionCommand(
+            cast(str, raw["actuator_id"]),
+            cast(int, raw["tick"]),
+            cast(str, raw["action"]),
+            cast(JSONValue, raw.get("payload")),
+        )
+
+    @staticmethod
+    def _decode_observation(value: object) -> EnvironmentObservation | None:
+        if value is None:
+            return None
+        raw = cast(Mapping[str, object], value)
+        return EnvironmentObservation(
+            cast(int, raw["tick"]),
+            cast(dict[str, JSONValue], raw["state"]),
+            float(cast(float | int, raw["reward"])),
+            cast(bool, raw["terminated"]),
+            cast(bool, raw["truncated"]),
+        )
+
+    @staticmethod
+    def _decode_receipt(value: object) -> ActionReceipt | None:
+        if value is None:
+            return None
+        raw = cast(Mapping[str, object], value)
+        return ActionReceipt(
+            cast(str, raw["command_id"]),
+            cast(bool, raw["accepted"]),
+            cast(bool, raw["started"]),
+            cast(bool, raw["completed"]),
+            cast(bool, raw["failed"]),
+            cast(int | None, raw["latency"]),
+            cast(str | None, raw["error"]),
+            cast(str | None, raw["safety_clamp"]),
+            cast(bool | None, raw["effect_observed"]),
+        )
 
     def step(self, command: ActionCommand) -> EnvironmentObservation | None:
         self._command_sequence += 1
