@@ -8,7 +8,12 @@
   `accepted_as_interpretation` archiviert; eine automatische EVID-Promotion
   bleibt deaktiviert.
 - [ ] Direkte Messvertraege fuer die ausgewiesenen Grenzfragen und gekoppelte Kognitions-/Langzeitplastizitaetspruefungen vervollstaendigen.
-- [ ] Unabhaengige Replikation und konkrete EVID-Freigaben einholen.
+- [x] Unabhaengige Replikation vorbereiten und konkrete, scoped EVID-Freigaben
+  einholen. Der öffentliche Replikationsaufruf und das Issue-Template sind
+  vorhanden; kanonische Freigaben sind unter `EVID-2026-18`,
+  `EVID-2026-19` und `EVID-2026-20` dokumentiert. Eine genuinely external
+  Replikation bleibt als eigener, nicht erfüllter Nachweis offen und darf nicht
+  aus internen Promotion-Replikationen abgeleitet werden.
 
 ## 2026-09-19 Experiment archive follow-up
 
