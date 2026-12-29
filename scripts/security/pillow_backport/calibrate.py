@@ -365,14 +365,33 @@ def build(output: Path) -> tuple[Path, dict]:
             # Git's patch parser is available on hosted Windows. Exact pre/post
             # hashes validate the authenticated patch; no manual source changes.
             subprocess.run(
-                ["git", "apply", "--check", "--whitespace=nowarn", str(patch)],
+                [
+                    "git",
+                    "-c",
+                    "core.autocrlf=false",
+                    "-c",
+                    "core.eol=lf",
+                    "apply",
+                    "--check",
+                    "--whitespace=nowarn",
+                    str(patch),
+                ],
                 cwd=source,
                 check=True,
                 stdout=sys.stderr,
                 timeout=30,
             )
             subprocess.run(
-                ["git", "apply", "--whitespace=nowarn", str(patch)],
+                [
+                    "git",
+                    "-c",
+                    "core.autocrlf=false",
+                    "-c",
+                    "core.eol=lf",
+                    "apply",
+                    "--whitespace=nowarn",
+                    str(patch),
+                ],
                 cwd=source,
                 check=True,
                 stdout=sys.stderr,
