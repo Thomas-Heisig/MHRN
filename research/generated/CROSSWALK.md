@@ -74,6 +74,7 @@ All registered RQs are projected. Empty direction coordinates remain explicit un
 | RQ-LLM-001 | unresolved | unclassified | unresolved | unresolved | H-LLM-001-A | EXP-BATCH-20260906200118-29, EXP-BATCH-20260909223705-29, EXP-BATCH-20260914074039-29 | unresolved | unresolved |
 | RQ-MEM-001 | unresolved | unclassified | unresolved | IV | H-MEM-001-A | EXP-BATCH-20260906200118-27, EXP-BATCH-20260909223705-27, EXP-BATCH-20260914074039-27 | unresolved | unresolved |
 | RQ-MEM-002 | unresolved | unclassified | unresolved | unresolved | H-MEM-002-A | EXP-BATCH-20260909223705-44, EXP-EMP-20260910 | unresolved | unresolved |
+| RQ-MEM-COMP-001 | unresolved | unclassified | unresolved | unresolved | H-MEM-COMP-001-A | unresolved | unresolved | unresolved |
 | RQ-META-003 | unresolved | epistemological_methodological | unresolved | VI, IX, XI | H-META-003-A | unresolved | unresolved | unresolved |
 | RQ-META-004 | unresolved | epistemological_methodological | unresolved | VI, VII, IX | H-META-004-A | unresolved | unresolved | unresolved |
 | RQ-META-005 | unresolved | epistemological_methodological | unresolved | V, VI, IX, XI | H-META-005-A | unresolved | unresolved | unresolved |

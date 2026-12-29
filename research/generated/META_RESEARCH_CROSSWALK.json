@@ -38,7 +38,7 @@
       "title": "Dimensional Embedding and Propagation Dynamics in Resource-Matched Recurrent Spiking Neural Networks"
     }
   ],
-  "question_count": 126,
+  "question_count": 127,
   "questions": [
     {
       "claim_statuses": {
@@ -2157,6 +2157,30 @@
       "papers": [],
       "research_axis": "unclassified",
       "research_question": "RQ-MEM-002",
+      "rq_status": "open",
+      "source_path": "research/registry/questions.behavior_memory.yaml",
+      "stages": []
+    },
+    {
+      "claim_statuses": {},
+      "claims": [],
+      "cross_cuts": [],
+      "direction": null,
+      "direction_status": "unresolved_no_inference",
+      "domain": "Memory Compression",
+      "evidence_records": [],
+      "experiments": [],
+      "hypotheses": [
+        "H-MEM-COMP-001-A"
+      ],
+      "hypothesis_statuses": {
+        "H-MEM-COMP-001-A": "untested"
+      },
+      "literature": [],
+      "manuscript_parts": [],
+      "papers": [],
+      "research_axis": "unclassified",
+      "research_question": "RQ-MEM-COMP-001",
       "rq_status": "open",
       "source_path": "research/registry/questions.behavior_memory.yaml",
       "stages": []
@@ -5382,7 +5406,8 @@
       "manifest_review_status": "unknown",
       "reconciliation_state": "recorded_review_present_check_status_binding",
       "review_artifacts": [
-        "research/experiments/EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-01/review_request.json"
+        "research/experiments/EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-01/review_request.json",
+        "research/experiments/EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-01/review_request.json.review.json"
       ]
     },
     {
@@ -5391,7 +5416,8 @@
       "manifest_review_status": "unknown",
       "reconciliation_state": "recorded_review_present_check_status_binding",
       "review_artifacts": [
-        "research/experiments/EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-02/review_request.json"
+        "research/experiments/EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-02/review_request.json",
+        "research/experiments/EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-02/review_request.json.review.json"
       ]
     },
     {
@@ -5400,7 +5426,8 @@
       "manifest_review_status": "unknown",
       "reconciliation_state": "recorded_review_present_check_status_binding",
       "review_artifacts": [
-        "research/experiments/EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-03/review_request.json"
+        "research/experiments/EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-03/review_request.json",
+        "research/experiments/EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-03/review_request.json.review.json"
       ]
     },
     {
@@ -5409,7 +5436,8 @@
       "manifest_review_status": "unknown",
       "reconciliation_state": "recorded_review_present_check_status_binding",
       "review_artifacts": [
-        "research/experiments/EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-04/review_request.json"
+        "research/experiments/EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-04/review_request.json",
+        "research/experiments/EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-04/review_request.json.review.json"
       ]
     },
     {
@@ -5418,7 +5446,8 @@
       "manifest_review_status": "unknown",
       "reconciliation_state": "recorded_review_present_check_status_binding",
       "review_artifacts": [
-        "research/experiments/EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-05/review_request.json"
+        "research/experiments/EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-05/review_request.json",
+        "research/experiments/EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-05/review_request.json.review.json"
       ]
     },
     {
@@ -5427,7 +5456,8 @@
       "manifest_review_status": "unknown",
       "reconciliation_state": "recorded_review_present_check_status_binding",
       "review_artifacts": [
-        "research/experiments/EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-06/review_request.json"
+        "research/experiments/EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-06/review_request.json",
+        "research/experiments/EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-06/review_request.json.review.json"
       ]
     },
     {
@@ -5436,7 +5466,8 @@
       "manifest_review_status": "unknown",
       "reconciliation_state": "recorded_review_present_check_status_binding",
       "review_artifacts": [
-        "research/experiments/EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-07/review_request.json"
+        "research/experiments/EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-07/review_request.json",
+        "research/experiments/EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-07/review_request.json.review.json"
       ]
     },
     {
@@ -5445,7 +5476,8 @@
       "manifest_review_status": "unknown",
       "reconciliation_state": "recorded_review_present_check_status_binding",
       "review_artifacts": [
-        "research/experiments/EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-08/review_request.json"
+        "research/experiments/EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-08/review_request.json",
+        "research/experiments/EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-08/review_request.json.review.json"
       ]
     },
     {
@@ -5454,7 +5486,8 @@
       "manifest_review_status": "unknown",
       "reconciliation_state": "recorded_review_present_check_status_binding",
       "review_artifacts": [
-        "research/experiments/EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-09/review_request.json"
+        "research/experiments/EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-09/review_request.json",
+        "research/experiments/EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-09/review_request.json.review.json"
       ]
     },
     {
@@ -5463,7 +5496,8 @@
       "manifest_review_status": "unknown",
       "reconciliation_state": "recorded_review_present_check_status_binding",
       "review_artifacts": [
-        "research/experiments/EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-10/review_request.json"
+        "research/experiments/EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-10/review_request.json",
+        "research/experiments/EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-10/review_request.json.review.json"
       ]
     },
     {
@@ -5472,7 +5506,8 @@
       "manifest_review_status": "unknown",
       "reconciliation_state": "recorded_review_present_check_status_binding",
       "review_artifacts": [
-        "research/experiments/EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-11/review_request.json"
+        "research/experiments/EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-11/review_request.json",
+        "research/experiments/EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-11/review_request.json.review.json"
       ]
     },
     {
@@ -5481,7 +5516,8 @@
       "manifest_review_status": "unknown",
       "reconciliation_state": "recorded_review_present_check_status_binding",
       "review_artifacts": [
-        "research/experiments/EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-12/review_request.json"
+        "research/experiments/EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-12/review_request.json",
+        "research/experiments/EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-12/review_request.json.review.json"
       ]
     },
     {
@@ -5490,7 +5526,8 @@
       "manifest_review_status": "unknown",
       "reconciliation_state": "recorded_review_present_check_status_binding",
       "review_artifacts": [
-        "research/experiments/EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-13/review_request.json"
+        "research/experiments/EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-13/review_request.json",
+        "research/experiments/EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-13/review_request.json.review.json"
       ]
     },
     {
@@ -5499,7 +5536,8 @@
       "manifest_review_status": "unknown",
       "reconciliation_state": "recorded_review_present_check_status_binding",
       "review_artifacts": [
-        "research/experiments/EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-14/review_request.json"
+        "research/experiments/EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-14/review_request.json",
+        "research/experiments/EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-14/review_request.json.review.json"
       ]
     },
     {
@@ -5508,7 +5546,8 @@
       "manifest_review_status": "unknown",
       "reconciliation_state": "recorded_review_present_check_status_binding",
       "review_artifacts": [
-        "research/experiments/EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-15/review_request.json"
+        "research/experiments/EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-15/review_request.json",
+        "research/experiments/EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-15/review_request.json.review.json"
       ]
     },
     {
@@ -5517,7 +5556,8 @@
       "manifest_review_status": "unknown",
       "reconciliation_state": "recorded_review_present_check_status_binding",
       "review_artifacts": [
-        "research/experiments/EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-16/review_request.json"
+        "research/experiments/EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-16/review_request.json",
+        "research/experiments/EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-16/review_request.json.review.json"
       ]
     },
     {
@@ -5526,7 +5566,8 @@
       "manifest_review_status": "unknown",
       "reconciliation_state": "recorded_review_present_check_status_binding",
       "review_artifacts": [
-        "research/experiments/EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-17/review_request.json"
+        "research/experiments/EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-17/review_request.json",
+        "research/experiments/EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-17/review_request.json.review.json"
       ]
     },
     {
@@ -5535,7 +5576,8 @@
       "manifest_review_status": "unknown",
       "reconciliation_state": "recorded_review_present_check_status_binding",
       "review_artifacts": [
-        "research/experiments/EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-18/review_request.json"
+        "research/experiments/EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-18/review_request.json",
+        "research/experiments/EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-18/review_request.json.review.json"
       ]
     },
     {
@@ -6106,6 +6148,7 @@
       "manifest_review_status": "PENDING",
       "reconciliation_state": "recorded_review_present_check_status_binding",
       "review_artifacts": [
+        "research/experiments/EXP-S1-TOPO-REFERENCE-R2-20261024/human-review-status.json",
         "research/experiments/EXP-S1-TOPO-REFERENCE-R2-20261024/review_request.json"
       ]
     },
