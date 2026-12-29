@@ -18,6 +18,7 @@ from src.embodiment import (
     host_system_readings,
 )
 from src.embodiment.models import EnvironmentObservation
+from src.embodiment.neural_io_contracts import CodecStreamState
 from src.experience import ExperienceEngine, build_experience_subsystem
 from src.learning import LearningEngine
 from src.memory import (
@@ -312,6 +313,13 @@ def test_experience_engine_binds_cognition_to_runtime_checkpoint(tmp_path) -> No
         neural_memory=neural_memory,
         behavior_profile=profile,
         continuation_contract_id="test-experience-v1",
+        codec_stream_state=CodecStreamState.create(
+            stream_id="experience-input",
+            codec_contract_sha256="c" * 64,
+            last_sequence=7,
+            last_tick=7,
+            state_payload={"last_event_tick": 6},
+        ),
     )
     engine._cycle.last_attempted_tick = 7
 
@@ -343,7 +351,23 @@ def test_experience_engine_binds_cognition_to_runtime_checkpoint(tmp_path) -> No
     assert restored_engine.behavior_profile.state_dict() == profile.state_dict()
     assert restored_engine.neural_memory is not None
     assert restored_engine.neural_memory.state_dict() == neural_memory.state_dict()
+    assert restored_engine.codec_stream_state == engine.codec_stream_state
     assert restored_engine._cycle.last_attempted_tick == 7
+    valid_stream_state = restored_engine.codec_stream_state
+    restored_engine.codec_stream_state = CodecStreamState.create(
+        stream_id="experience-input",
+        codec_contract_sha256="d" * 64,
+        last_sequence=7,
+        last_tick=7,
+        state_payload={"last_event_tick": 6},
+    )
+    try:
+        restored_engine.restore_checkpoint_bundle(bundle)
+    except RuntimeError as error:
+        assert "codec stream identity mismatch" in str(error)
+    else:
+        raise AssertionError("restore must reject a different codec contract")
+    restored_engine.codec_stream_state = valid_stream_state
     try:
         restored_engine.prepare(7)
     except RuntimeError as error:

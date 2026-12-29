@@ -5,14 +5,21 @@ from __future__ import annotations
 from src.embodiment.neural_io_adapter import NeuralIOAreaAdapter
 from src.embodiment.neural_io_codecs import encode_input as canonical_encode_input
 from src.embodiment.neural_io_contracts import BoundaryFrame as CanonicalBoundaryFrame
+from src.embodiment.neural_io_contracts import (
+    CodecStreamState as CanonicalCodecStreamState,
+)
 from src.playground.integration import integration_catalog, transfer_element
 from src.playground.neural_io.adapter import PlaygroundIOAreaAdapter
 from src.playground.neural_io.codecs import encode_input as playground_encode_input
 from src.playground.neural_io.contracts import BoundaryFrame as PlaygroundBoundaryFrame
+from src.playground.neural_io.contracts import (
+    CodecStreamState as PlaygroundCodecStreamState,
+)
 
 
 def test_playground_neural_io_contracts_are_canonical_reexports() -> None:
     assert PlaygroundBoundaryFrame is CanonicalBoundaryFrame
+    assert PlaygroundCodecStreamState is CanonicalCodecStreamState
 
 
 def test_integration_catalog_is_non_evidentiary_and_directional() -> None:

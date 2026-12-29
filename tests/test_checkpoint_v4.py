@@ -207,6 +207,13 @@ class TestCheckpointV5:
         net.synapses[1][0].delay = 2
         assert runtime_topology_signature(net) != signature  # type: ignore[arg-type]
 
+    def test_v5_rejects_parallel_edges_without_stable_edge_ids(self) -> None:
+        net = MockCheckpointNetwork()
+        net.synapses[1].append(MockSynapse(2))
+
+        with pytest.raises(ValueError, match="parallel synapses"):
+            capture_runtime_checkpoint(net)  # type: ignore[arg-type]
+
     def test_v5_requires_topology_signature(self, tmp_path: Path) -> None:
         checkpoint = capture_runtime_checkpoint(
             MockCheckpointNetwork()  # type: ignore[arg-type]

@@ -131,3 +131,18 @@ def test_restore_and_continue_matches_continuous_reference(tmp_path: Path) -> No
             tmp_path / "recovered-mismatch.b5d",
             structural_journal_path=structural_path,
         )
+
+    incomplete_checkpoint_path = tmp_path / "runtime-incomplete-neurons.json"
+    write_runtime_checkpoint(
+        incomplete_checkpoint_path,
+        replace(checkpoint, neuron_states=checkpoint.neuron_states[:-1]),
+    )
+    with pytest.raises(ValueError, match="lacks exact neuron state"):
+        restore_network(
+            runtime.snapshot_path,
+            runtime.journal_path,
+            incomplete_checkpoint_path,
+            config,  # type: ignore[arg-type]
+            tmp_path / "recovered-incomplete.b5d",
+            structural_journal_path=structural_path,
+        )

@@ -8,6 +8,7 @@ sessions/codecs remain connected while MHRN no longer depends on Playground.
 from src.embodiment.neural_io_contracts import (
     BoundaryFrame,
     CodecContract,
+    CodecStreamState,
     DecodeResult,
     InterfacePhase,
     NeuralRole,
@@ -22,6 +23,7 @@ from src.embodiment.neural_io_contracts import (
 __all__ = [
     "BoundaryFrame",
     "CodecContract",
+    "CodecStreamState",
     "DecodeResult",
     "InterfacePhase",
     "NeuralRole",

@@ -1,8 +1,9 @@
 """Versioned runtime bundle for checkpoint and deterministic continuation.
 
 RuntimeCheckpoint V5 binds exact network state to a canonical topology
-signature. The outer bundle carries memory/world-model and deterministic
-Experience Engine state without rewriting older checkpoint files.
+signature. RuntimeBundle V4 can bind a typed CodecStreamState alongside
+memory/world-model and deterministic Experience Engine state without rewriting
+older checkpoint files.
 """
 
 from __future__ import annotations
@@ -15,6 +16,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, cast
 
+from src.embodiment.neural_io_contracts import CodecStreamState
 from src.memory.layer import MemoryWorldModel, MemoryWorldModelError
 from src.memory.neural_episodic import (
     NeuralEpisodicMemory,
@@ -74,6 +76,7 @@ class RuntimeBundle:
     learning_config: dict[str, Any] | None = None
     last_attempted_tick: int | None = None
     experience_state: dict[str, Any] | None = None
+    codec_stream_state: CodecStreamState | None = None
 
 
 def write_runtime_bundle(
@@ -86,6 +89,7 @@ def write_runtime_bundle(
     learning_config: dict[str, Any] | None = None,
     last_attempted_tick: int | None = None,
     experience_state: dict[str, Any] | None = None,
+    codec_stream_state: CodecStreamState | None = None,
     name: str = "runtime",
 ) -> Path:
     """Write a new integrity-bound runtime bundle.
@@ -112,6 +116,7 @@ def write_runtime_bundle(
     behavior_path = directory / f"{name}.behavior.json"
     neural_memory_path = directory / f"{name}.neural-memory.json"
     experience_path = directory / f"{name}.experience.json"
+    codec_stream_path = directory / f"{name}.codec-stream.json"
     manifest_path = directory / f"{name}.bundle.json"
 
     if neural_memory is not None and neural_memory.run_id != cognition.run_id:
@@ -124,9 +129,15 @@ def write_runtime_bundle(
         _atomic_json(neural_memory_path, neural_memory.state_dict())
     if experience_state is not None:
         _atomic_json(experience_path, experience_state)
+    if codec_stream_state is not None:
+        _atomic_json(codec_stream_path, codec_stream_state.to_json())
 
     payload = {
-        "schema_version": 3 if experience_state is not None else 2,
+        "schema_version": (
+            4
+            if codec_stream_state is not None
+            else (3 if experience_state is not None else 2)
+        ),
         "owner": "mhrn.runtime_bundle",
         "runtime_file": runtime_path.name,
         "cognition_file": cognition_path.name,
@@ -147,6 +158,9 @@ def write_runtime_bundle(
         "run_id": cognition.run_id,
         "runtime_tick": checkpoint.current_tick,
     }
+    if codec_stream_state is not None:
+        payload["codec_stream_file"] = codec_stream_path.name
+        payload["codec_stream_sha256"] = _sha256(codec_stream_path)
     if experience_state is not None:
         payload["experience_file"] = experience_path.name
         payload["experience_sha256"] = _sha256(experience_path)
@@ -173,7 +187,7 @@ def read_runtime_bundle(manifest_path: Path) -> RuntimeBundle:
         raise RuntimeBundleError("runtime bundle manifest must be an object")
     raw = cast(dict[str, Any], loaded)
     schema_version = raw.get("schema_version")
-    if schema_version not in {1, 2, 3} or raw.get("owner") != "mhrn.runtime_bundle":
+    if schema_version not in {1, 2, 3, 4} or raw.get("owner") != "mhrn.runtime_bundle":
         raise RuntimeBundleError("unsupported runtime bundle schema")
 
     unsigned = dict(raw)
@@ -223,7 +237,8 @@ def read_runtime_bundle(manifest_path: Path) -> RuntimeBundle:
     learning_config = None
     last_attempted_tick = None
     experience_state = None
-    if schema_version in {2, 3}:
+    codec_stream_state = None
+    if schema_version in {2, 3, 4}:
         last_attempted_value = raw.get("last_attempted_tick")
         if last_attempted_value is not None:
             if type(last_attempted_value) is not int or last_attempted_value < 0:
@@ -290,29 +305,61 @@ def read_runtime_bundle(manifest_path: Path) -> RuntimeBundle:
                 ) from error
             if neural_memory.run_id != cognition.run_id:
                 raise RuntimeBundleError("cognition run identity mismatch")
-        if schema_version == 3:
+        if schema_version in {3, 4}:
             experience_file = raw.get("experience_file")
             experience_digest = raw.get("experience_sha256")
-            if (
+            if schema_version == 3 and (
                 not isinstance(experience_file, str)
                 or Path(experience_file).name != experience_file
                 or not isinstance(experience_digest, str)
             ):
                 raise RuntimeBundleError("invalid experience-state reference")
-            experience_path = manifest_path.parent / experience_file
-            if _sha256(experience_path) != experience_digest:
-                raise RuntimeBundleError("experience state hash mismatch")
+            if schema_version == 4 and (
+                (experience_file is None) != (experience_digest is None)
+            ):
+                raise RuntimeBundleError("incomplete experience-state reference")
+            if experience_file is not None:
+                if (
+                    not isinstance(experience_file, str)
+                    or Path(experience_file).name != experience_file
+                    or not isinstance(experience_digest, str)
+                ):
+                    raise RuntimeBundleError("invalid experience-state reference")
+                experience_path = manifest_path.parent / experience_file
+                if _sha256(experience_path) != experience_digest:
+                    raise RuntimeBundleError("experience state hash mismatch")
+                try:
+                    experience_object: object = json.loads(
+                        experience_path.read_text(encoding="utf-8")
+                    )
+                except (OSError, json.JSONDecodeError) as error:
+                    raise RuntimeBundleError(
+                        "experience state could not be restored"
+                    ) from error
+                if not isinstance(experience_object, dict):
+                    raise RuntimeBundleError("experience state must be an object")
+                experience_state = cast(dict[str, Any], experience_object)
+        if schema_version == 4:
+            codec_stream_file = raw.get("codec_stream_file")
+            codec_stream_digest = raw.get("codec_stream_sha256")
+            if (
+                not isinstance(codec_stream_file, str)
+                or Path(codec_stream_file).name != codec_stream_file
+                or not isinstance(codec_stream_digest, str)
+            ):
+                raise RuntimeBundleError("invalid codec stream state reference")
+            codec_stream_path = manifest_path.parent / codec_stream_file
+            if _sha256(codec_stream_path) != codec_stream_digest:
+                raise RuntimeBundleError("codec stream state hash mismatch")
             try:
-                experience_object: object = json.loads(
-                    experience_path.read_text(encoding="utf-8")
+                codec_stream_object: object = json.loads(
+                    codec_stream_path.read_text(encoding="utf-8")
                 )
-            except (OSError, json.JSONDecodeError) as error:
+                codec_stream_state = CodecStreamState.from_json(codec_stream_object)
+            except (OSError, ValueError, json.JSONDecodeError) as error:
                 raise RuntimeBundleError(
-                    "experience state could not be restored"
+                    "codec stream state could not be restored"
                 ) from error
-            if not isinstance(experience_object, dict):
-                raise RuntimeBundleError("experience state must be an object")
-            experience_state = cast(dict[str, Any], experience_object)
 
     return RuntimeBundle(
         checkpoint,
@@ -323,6 +370,7 @@ def read_runtime_bundle(manifest_path: Path) -> RuntimeBundle:
         learning_config,
         last_attempted_tick,
         experience_state,
+        codec_stream_state,
     )
 
 

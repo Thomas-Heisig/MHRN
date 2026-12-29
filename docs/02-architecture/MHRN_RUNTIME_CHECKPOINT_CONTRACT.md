@@ -16,11 +16,19 @@ checkpoint to memory/world-model state, optional behavior-profile and neural
 episodic state, learning traces/rewards, and the complete active Experience
 Engine continuation slice. RuntimeCheckpoint schema 5 records the exact core
 topology signature; restore rejects a reconstructed network with different
-neuron, edge/delay or input/output membership. RuntimeBundle schema 3
-integrity-binds the environment snapshot and RNG fingerprint, stable sensor
-source identity, experience/decoder contract id, task-outcome configuration,
-embodiment safety and dispatch state, last step/receipt, and the hash-linked
-action audit trail.
+neuron, edge/delay or input/output membership and rejects incomplete exact
+neuron/synapse state. V5 currently rejects parallel source-target synapses,
+because the persisted synapse record has no stable identity to distinguish
+them during restore. RuntimeBundle schema 4 can additionally persist an
+integrity-checked `CodecStreamState` bound to its stream and codec-contract
+identity. RuntimeBundle schema 3 carries the deterministic Experience Engine
+sidecar; schema 4 can carry both that sidecar and the codec state. The
+Experience Engine refuses to overwrite an already-configured stream state
+unless its stream and codec-contract identities match the saved state.
+The experience sidecar integrity-binds the environment snapshot and RNG
+fingerprint, stable sensor source identity, experience/decoder contract id,
+task-outcome configuration, embodiment safety and dispatch state, last
+step/receipt, and the hash-linked action audit trail.
 
 Capture and restore fail closed unless the environment is simulated and
 implements snapshot/restore/RNG-fingerprint contracts, the sensor is active

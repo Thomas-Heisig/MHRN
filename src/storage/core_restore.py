@@ -167,13 +167,29 @@ def restore_network(
 
     # Restore runtime state and exact neuron/synapse values from checkpoint
     _restore_runtime(network, checkpoint)
-    _restore_exact_neuron_state(network, checkpoint)
-    _restore_exact_synapse_state(network, checkpoint)
     if checkpoint.version >= 5:
         if checkpoint.topology_signature is None:
             raise ValueError("version 5 checkpoint lacks topology signature")
+        checkpoint_neuron_ids = [state.neuron_id for state in checkpoint.neuron_states]
+        if len(checkpoint_neuron_ids) != len(set(checkpoint_neuron_ids)) or set(
+            checkpoint_neuron_ids
+        ) != set(network.neurons):
+            raise ValueError("version 5 checkpoint lacks exact neuron state")
+        checkpoint_edges = sorted(
+            (state.source_id, state.target_id, state.delay)
+            for state in checkpoint.synapse_states
+        )
+        restored_edges = sorted(
+            (source_id, synapse.target_id, synapse.delay)
+            for source_id, synapses in network.synapses.items()
+            for synapse in synapses
+        )
+        if checkpoint_edges != restored_edges:
+            raise ValueError("version 5 checkpoint lacks exact synapse state")
         if runtime_topology_signature(network) != checkpoint.topology_signature:
             raise ValueError("restored network topology does not match checkpoint")
+    _restore_exact_neuron_state(network, checkpoint)
+    _restore_exact_synapse_state(network, checkpoint)
 
     return network
 

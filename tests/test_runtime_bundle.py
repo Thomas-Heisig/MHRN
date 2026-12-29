@@ -7,6 +7,7 @@ from collections.abc import Mapping, Sequence
 
 import pytest
 
+from src.embodiment.neural_io_contracts import CodecStreamState
 from src.memory import (
     MemoryStore,
     MemoryWorldModel,
@@ -82,6 +83,16 @@ def _cognition() -> MemoryWorldModel:
     )
 
 
+def _codec_stream_state() -> CodecStreamState:
+    return CodecStreamState.create(
+        stream_id="bundle-input-1",
+        codec_contract_sha256="b" * 64,
+        last_sequence=3,
+        last_tick=7,
+        state_payload={"last_spikes": {"channel-0": 4}},
+    )
+
+
 def test_runtime_bundle_roundtrip_binds_checkpoint_and_cognition(tmp_path) -> None:
     checkpoint = capture_runtime_checkpoint(_Network())  # type: ignore[arg-type]
     cognition = _cognition()
@@ -123,6 +134,22 @@ def test_runtime_bundle_roundtrips_profile_and_neural_memory(tmp_path) -> None:
     assert restored.behavior_profile.state_dict() == profile.state_dict()
     assert restored.neural_memory is not None
     assert restored.neural_memory.state_dict() == neural_memory.state_dict()
+
+
+def test_runtime_bundle_roundtrips_codec_stream_state(tmp_path) -> None:
+    checkpoint = capture_runtime_checkpoint(_Network())  # type: ignore[arg-type]
+    stream_state = _codec_stream_state()
+
+    manifest = write_runtime_bundle(
+        tmp_path / "bundle",
+        checkpoint,
+        _cognition(),
+        codec_stream_state=stream_state,
+    )
+    restored = read_runtime_bundle(manifest)
+
+    assert restored.codec_stream_state == stream_state
+    assert json.loads(manifest.read_text(encoding="utf-8"))["schema_version"] == 4
 
 
 def test_runtime_bundle_roundtrips_integrity_bound_experience_state(tmp_path) -> None:
@@ -199,3 +226,21 @@ def test_runtime_bundle_rejects_unsafe_name(tmp_path) -> None:
     checkpoint = capture_runtime_checkpoint(_Network())  # type: ignore[arg-type]
     with pytest.raises(RuntimeBundleError, match="safe path"):
         write_runtime_bundle(tmp_path, checkpoint, _cognition(), name="../runtime")
+
+
+def test_runtime_bundle_rejects_modified_codec_stream_bytes(tmp_path) -> None:
+    checkpoint = capture_runtime_checkpoint(_Network())  # type: ignore[arg-type]
+    manifest = write_runtime_bundle(
+        tmp_path / "bundle",
+        checkpoint,
+        _cognition(),
+        codec_stream_state=_codec_stream_state(),
+    )
+    payload = json.loads(manifest.read_text(encoding="utf-8"))
+    stream_path = manifest.parent / payload["codec_stream_file"]
+    stream_path.write_text(
+        stream_path.read_text(encoding="utf-8") + " ", encoding="utf-8"
+    )
+
+    with pytest.raises(RuntimeBundleError, match="codec stream state hash mismatch"):
+        read_runtime_bundle(manifest)

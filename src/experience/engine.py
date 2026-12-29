@@ -17,6 +17,7 @@ from src.embodiment.models import (
     JSONValue,
     SensorFrame,
 )
+from src.embodiment.neural_io_contracts import CodecStreamState
 from src.embodiment.sensor import SensorAdapter
 from src.embodiment.task_outcome import TaskOutcome, TaskOutcomeVerifier
 from src.learning.learning_engine import LearningEngine
@@ -70,6 +71,7 @@ class ExperienceEngine:
     last_step: ExperienceStep | None = None
     _pending_frame: SensorFrame | None = None
     _pending_prediction: Any = None
+    codec_stream_state: CodecStreamState | None = None
     _cycle: CycleContract = field(default_factory=CycleContract, init=False)
 
     def reset(self, seed: int | None = None) -> EnvironmentObservation:
@@ -258,6 +260,7 @@ class ExperienceEngine:
                 "embodiment": embodiment_state,
                 "last_step": _step_to_state(self.last_step),
             },
+            codec_stream_state=self.codec_stream_state,
             name=name,
         )
 
@@ -368,6 +371,18 @@ class ExperienceEngine:
         )
         if learning_config != bundle.learning_config:
             raise RuntimeError("runtime bundle learning configuration mismatch")
+        if self.codec_stream_state is not None and bundle.codec_stream_state is None:
+            raise RuntimeError("runtime bundle lacks active codec stream state")
+        if (
+            self.codec_stream_state is not None
+            and bundle.codec_stream_state is not None
+            and (
+                self.codec_stream_state.stream_id != bundle.codec_stream_state.stream_id
+                or self.codec_stream_state.codec_contract_sha256
+                != bundle.codec_stream_state.codec_contract_sha256
+            )
+        ):
+            raise RuntimeError("runtime bundle codec stream identity mismatch")
         if self.learning is None and (
             bundle.checkpoint.learning_state or bundle.checkpoint.pending_rewards
         ):
@@ -382,6 +397,7 @@ class ExperienceEngine:
         self.memory = bundle.cognition
         self.behavior_profile = bundle.behavior_profile
         self.neural_memory = bundle.neural_memory
+        self.codec_stream_state = bundle.codec_stream_state
         self.last_step = last_step
 
     def load_checkpoint_bundle(self, manifest_path: Path) -> None:

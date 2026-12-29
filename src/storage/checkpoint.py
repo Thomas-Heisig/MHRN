@@ -69,7 +69,7 @@ class CheckpointSynapseLike(Protocol):
 
 @runtime_checkable
 class ExactCheckpointNetworkLike(Protocol):
-    """Optional exact network surface available on the real core."""
+    """Exact neuron and synapse surface required by V5 checkpoints."""
 
     neurons: Mapping[int, CheckpointNeuronLike]
     synapses: Mapping[int, Sequence[CheckpointSynapseLike]]
@@ -208,7 +208,7 @@ def runtime_topology_signature(network: object) -> str:
 
     if not isinstance(network, ExactCheckpointNetworkLike):
         raise TypeError("network does not expose exact topology state")
-    exact_network = cast(ExactCheckpointNetworkLike, network)
+    exact_network = network
     neuron_ids = sorted(int(neuron_id) for neuron_id in exact_network.neurons)
     if any(
         int(neuron_id) != int(neuron.neuron_id)
@@ -221,6 +221,9 @@ def runtime_topology_signature(network: object) -> str:
         for source_id, synapses in exact_network.synapses.items()
         for synapse in synapses
     )
+    edge_pairs = [(source_id, target_id) for source_id, target_id, _ in edges]
+    if len(set(edge_pairs)) != len(edge_pairs):
+        raise ValueError("parallel synapses are not supported by V5 checkpoints")
     if any(
         source_id not in neuron_id_set or target_id not in neuron_id_set
         for source_id, target_id, _ in edges
@@ -260,10 +263,11 @@ def capture_runtime_checkpoint(
     learning_states: list[dict[str, object]] | None = None,
     pending_rewards: list[dict[str, object]] | None = None,
 ) -> RuntimeCheckpoint:
-    """Capture runtime state and exact core state when available.
+    """Capture runtime and exact core state for deterministic continuation.
 
     Args:
-        network: The network to capture state from.
+        network: The network to capture state from; exact topology and neuron
+            state are required for V5.
         homeostasis_rates: Optional dict of neuron_id -> smoothed firing rate
             from the homeostasis engine.
         learning_states: Optional list of learning engine state dicts,
@@ -273,7 +277,10 @@ def capture_runtime_checkpoint(
             each containing value and tick.
 
     Returns:
-        A RuntimeCheckpoint with version 4 (includes homeostasis + learning).
+        A RuntimeCheckpoint with version 5, including topology identity.
+
+    Raises:
+        TypeError: If the network does not expose exact neuron and synapse state.
     """
     version, raw_state, gauss_next = network.rng.getstate()
     queued = tuple(
