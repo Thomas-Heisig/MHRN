@@ -10,7 +10,7 @@ import random
 import statistics
 import time
 from pathlib import Path
-from typing import Any, Mapping, cast
+from typing import Any, cast, Mapping, cast
 
 from src.core import NeuralNetwork
 from src.core.synapse import SynapseConfig
@@ -223,23 +223,23 @@ def run_generalization(
                             "probe_after_training_only": True,
                             "partition_counts_are_declared": False,
                             "validation_episodes_executed": int(
-                                validation["episodes_executed"]
+                                cast(int, validation["episodes_executed"])
                             ),
                             "holdout_episodes_executed": int(
-                                holdout["episodes_executed"]
+                                cast(int, holdout["episodes_executed"])
                             ),
                             "validation_success_fraction": float(
-                                validation["success_fraction"]
+                                cast(float, validation["success_fraction"])
                             ),
                             "holdout_success_fraction": float(
-                                holdout["success_fraction"]
+                                cast(float, holdout["success_fraction"])
                             ),
                             "baseline_probes_executed": 1
-                            + int(validation["episodes_executed"])
-                            + int(holdout["episodes_executed"]),
+                            + cast(int, validation["episodes_executed"])
+                            + cast(int, holdout["episodes_executed"]),
                             "post_training_probes_executed": 1
-                            + int(validation["episodes_executed"])
-                            + int(holdout["episodes_executed"]),
+                            + cast(int, validation["episodes_executed"])
+                            + cast(int, holdout["episodes_executed"]),
                         },
                         "",
                         "",

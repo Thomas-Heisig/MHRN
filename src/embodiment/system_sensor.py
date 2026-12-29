@@ -228,12 +228,20 @@ def host_system_readings(tick: int) -> Mapping[str, JSONValue]:
         "disk_write_count": disk_io.write_count if disk_io is not None else None,
         "network_up": network_up,
         "network_interfaces": interfaces,
-        "network_bytes_sent": network_io.bytes_sent,
-        "network_bytes_received": network_io.bytes_recv,
-        "network_packets_sent": network_io.packets_sent,
-        "network_packets_received": network_io.packets_recv,
-        "network_errors_in": network_io.errin,
-        "network_errors_out": network_io.errout,
+        "network_bytes_sent": (
+            network_io.bytes_sent if network_io is not None else None
+        ),
+        "network_bytes_received": (
+            network_io.bytes_recv if network_io is not None else None
+        ),
+        "network_packets_sent": (
+            network_io.packets_sent if network_io is not None else None
+        ),
+        "network_packets_received": (
+            network_io.packets_recv if network_io is not None else None
+        ),
+        "network_errors_in": network_io.errin if network_io is not None else None,
+        "network_errors_out": network_io.errout if network_io is not None else None,
         "battery_percent": battery.percent if battery is not None else None,
         "battery_plugged": battery.power_plugged if battery is not None else None,
         "battery_seconds_left": battery.secsleft if battery is not None else None,
