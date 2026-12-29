@@ -291,32 +291,26 @@ test("randomized cue selection and paired research controls are wired", async ({
 }) => {
   await page.locator("#pg-workspace-expand").click();
   await page.locator("#pg-target-cue-control").selectOption("randomized");
+  let polls = 0;
   await page.route("**/api/playground/jobs/start", async (route) => {
-    expect(route.request().postDataJSON().target_cue_control).toBe("randomized");
-    expect(route.request().postDataJSON().route).toBe(
-      "/api/playground/research/cue-controls",
-    );
+    const payload = route.request().postDataJSON();
+    expect(payload.route).toBe("/api/playground/research/cue-controls");
+    expect(payload.target_cue_control).toBe("randomized");
+    await route.fulfill({ json: { job_id: "cue-test" } });
+  });
+  await page.route("**/api/playground/jobs/cue-test", async (route) => {
+    polls++;
     await route.fulfill({
-      status: 200,
-      contentType: "application/json",
-      body: JSON.stringify({ job_id: "cue-e2e" }),
+      json: polls === 1
+        ? { status: "running", progress: { percent: 40, tick: 8, ticks: 20 } }
+        : { status: "completed", progress: { percent: 100, tick: 20, ticks: 20 },
+            result: {
+              classification: "PLAYGROUND_CUE_INTERVENTION_SUITE",
+              conditions: [],
+              neural_learning_claim: false,
+            } },
     });
   });
-  await page.route("**/api/playground/jobs/cue-e2e", async (route) =>
-    route.fulfill({
-      status: 200,
-      contentType: "application/json",
-      body: JSON.stringify({
-        status: "completed",
-        progress: { percent: 100, tick: 2000, ticks: 2000 },
-        result: {
-          classification: "PLAYGROUND_CUE_INTERVENTION_SUITE",
-          conditions: [],
-          neural_learning_claim: false,
-        },
-      }),
-    }),
-  );
   await page.locator("#pg-cue-controls").click();
   await expect(page.locator("#pg-cue-controls-state")).toContainText(
     "PLAYGROUND_CUE_INTERVENTION_SUITE",
@@ -324,6 +318,8 @@ test("randomized cue selection and paired research controls are wired", async ({
   await expect(page.locator("#pg-cue-controls-state")).toContainText(
     '"neural_learning_claim": false',
   );
+  expect(polls).toBeGreaterThanOrEqual(2);
+  await expect(page.locator('[data-cancel-job="cue-test"]')).toHaveCount(0);
 });
 
 test("synaptic transfer control displays bounded interpretation", async ({
@@ -334,26 +330,20 @@ test("synaptic transfer control displays bounded interpretation", async ({
     expect(route.request().postDataJSON().route).toBe(
       "/api/playground/research/synaptic-transfer",
     );
-    await route.fulfill({
-      status: 200,
-      contentType: "application/json",
-      body: JSON.stringify({ job_id: "transfer-e2e" }),
-    });
+    await route.fulfill({ json: { job_id: "transfer-test" } });
   });
-  await page.route("**/api/playground/jobs/transfer-e2e", (route) =>
+  await page.route("**/api/playground/jobs/transfer-test", (route) =>
     route.fulfill({
-      status: 200,
-      contentType: "application/json",
-      body: JSON.stringify({
+      json: {
         status: "completed",
-        progress: { percent: 100, tick: 2000, ticks: 2000 },
+        progress: { percent: 100, tick: 20, ticks: 20 },
         result: {
           classification: "PLAYGROUND_SYNAPTIC_TRANSFER_PROBE",
           changed_pretraining_weights: 64,
           neural_transfer_claim: false,
           conditions: [],
         },
-      }),
+      },
     }),
   );
   await page.locator("#pg-synaptic-transfer").click();
@@ -366,6 +356,23 @@ test("synaptic transfer control displays bounded interpretation", async ({
   await expect(page.locator("#pg-transfer-state")).toContainText(
     '"neural_transfer_claim": false',
   );
+  await expect(page.locator('[data-cancel-job="transfer-test"]')).toHaveCount(0);
+});
+
+test("real CPU cue job publishes the measured protocol after completion", async ({ page }) => {
+  await page.locator("#pg-workspace-expand").click();
+  await page.locator("#pg-neurons").fill("32");
+  await page.locator("#pg-edges").fill("64");
+  await page.locator("#pg-ticks").fill("16");
+  await page.locator("#pg-ticks").press("Tab");
+  await page.locator("#pg-cue-controls").click();
+  await expect(page.locator("#pg-cue-controls-state")).toContainText(
+    "PLAYGROUND_CUE_INTERVENTION_SUITE",
+    { timeout: 30000 },
+  );
+  const actual = JSON.parse(await page.locator("#pg-cue-controls-state").innerText());
+  expect(actual.neural_learning_claim).toBe(false);
+  expect(actual.conditions.length).toBeGreaterThan(0);
 });
 
 test("PAN state backend reaches the actual D3 request", async ({ page }) => {

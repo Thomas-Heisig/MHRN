@@ -18,7 +18,7 @@ import statistics
 from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import asdict, dataclass
 from pathlib import Path
-from typing import Any, cast
+from typing import Any, TypedDict, cast
 
 import yaml
 
@@ -330,18 +330,26 @@ def probe_learning_response(
     return _probe_response(config, weights)
 
 
+class LearningPartitionResult(TypedDict):
+    """Measured results from one registered partition."""
+
+    episodes_executed: int
+    success_fraction: float
+    baseline_success_fraction: float
+
+
 def probe_learning_partitions(
     config: Config,
     baseline_weights: Sequence[float],
     trained_weights: Sequence[float],
-) -> dict[str, object]:
+) -> dict[str, LearningPartitionResult]:
     """Execute each registered validation/holdout trial as a fresh-network probe."""
     exp = _experiment_config(config)
     protocol_id = exp.get("protocol_id")
     if not isinstance(protocol_id, str) or not protocol_id.strip():
         raise ValueError("learning_experiment.protocol_id must not be empty")
     partitions = _validated_trial_partitions(config)
-    output: dict[str, object] = {}
+    output: dict[str, LearningPartitionResult] = {}
     baseline_successes = 0
     trained_successes = 0
     for partition_name in ("validation", "holdout"):

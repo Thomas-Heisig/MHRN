@@ -808,7 +808,7 @@ def run_gateway_rq_programme(
                 )
             )
 
-    for rq_index, rq in enumerate(prereg_payload["research_questions"], start=1):
+    for rq in prereg_payload["research_questions"]:
         differences: dict[str, list[float]] = {}
         for control in ("frozen", "random", "shuffle"):
             differences[control] = [
@@ -819,7 +819,7 @@ def run_gateway_rq_programme(
         bootstrap = random.Random(prereg_payload["analysis_plan"]["bootstrap_seed"])
         comparisons: dict[str, dict[str, float]] = {}
         for control, values in differences.items():
-            resamples = []
+            resamples: list[float] = []
             for _ in range(20_000):
                 sample = [values[bootstrap.randrange(len(values))] for _ in values]
                 resamples.append(sum(sample) / len(sample))

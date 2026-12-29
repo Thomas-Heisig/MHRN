@@ -1159,12 +1159,13 @@ async function compileCudaGates(){
 
 async function runCancelableJob(route,payload,statusNode,labelPrefix){
   if(!statusNode)throw new Error("Status element missing");
-  const start=await apiPost("/api/playground/jobs/start",{...payload,route});
-  const jobId=start.job_id;
-  if(!jobId)throw new Error("Job ID missing");
   statusNode.dataset.state="running";
-  let cancelButton=statusNode.parentElement?.querySelector(`[data-cancel-job="${jobId}"]`);
-  if(!cancelButton){
+  statusNode.textContent=`${labelPrefix||"Lauf"} · wird gestartet …`;
+  let cancelButton;
+  try{
+    const start=await apiPost("/api/playground/jobs/start",{...payload,route});
+    const jobId=start.job_id;
+    if(!jobId)throw new Error("Job ID missing");
     cancelButton=document.createElement("button");
     cancelButton.type="button";
     cancelButton.dataset.cancelJob=jobId;
@@ -1172,30 +1173,45 @@ async function runCancelableJob(route,payload,statusNode,labelPrefix){
     cancelButton.addEventListener("click",async()=>{
       cancelButton.disabled=true;
       try{await apiPost(`/api/playground/jobs/${encodeURIComponent(jobId)}/cancel`,{});}
-      catch(error){statusNode.textContent=`Abbruch fehlgeschlagen: ${error.message||error}`;}
+      catch(error){cancelButton.disabled=false;statusNode.textContent=`Abbruch fehlgeschlagen: ${error.message||error}`;}
     });
     statusNode.insertAdjacentElement("afterend",cancelButton);
-  }
-  while(true){
-    const job=await apiGet(`/api/playground/jobs/${encodeURIComponent(jobId)}`);
-    const progress=job.progress||{};
-    const percent=Number(progress.percent||0);
-    statusNode.textContent=`${labelPrefix||"Lauf"} · ${percent.toFixed(1)} % · Tick ${progress.tick||0}/${progress.ticks||1}`;
-    if(job.status==="completed"){
-      cancelButton.remove();
-      return job.result;
+    while(true){
+      const job=await apiGet(`/api/playground/jobs/${encodeURIComponent(jobId)}`);
+      const progress=job.progress||{};
+      const percent=Number(progress.percent||0);
+      statusNode.textContent=`${labelPrefix||"Lauf"} · ${percent.toFixed(1)} % · Tick ${progress.tick||0}/${progress.ticks||1}`;
+      if(job.status==="completed"){
+        statusNode.dataset.state="ok";
+        return job.result;
+      }
+      if(job.status==="cancelled"){
+        const error=new Error("Durch Abbruch beendet; keine weiteren Laufdaten werden erzeugt.");
+        error.cancelled=true;
+        throw error;
+      }
+      if(job.status==="failed")throw new Error(job.error||"Playground job failed");
+      await new Promise(resolve=>setTimeout(resolve,250));
     }
-    if(job.status==="cancelled"){
-      cancelButton.remove();
-      const error=new Error("Durch Abbruch beendet; keine weiteren Laufdaten werden erzeugt.");
-      error.cancelled=true;
-      throw error;
-    }
-    if(job.status==="failed"){
-      cancelButton.remove();
-      throw new Error(job.error||"Playground job failed");
-    }
-    await new Promise(resolve=>setTimeout(resolve,250));
+  }catch(error){
+    statusNode.dataset.state=error.cancelled?"cancelled":"error";
+    statusNode.textContent=`${labelPrefix||"Lauf"} ${error.cancelled?"abgebrochen":"fehlgeschlagen"}: ${error.message||error}`;
+    throw error;
+  }finally{cancelButton?.remove();}
+}
+
+async function runCancelableDiagnostic(route,payload,nodeId,label,statusId=null){
+  const node=byId(nodeId);
+  const status=statusId?byId(statusId):node?.parentElement?.querySelector(`[data-pg-run-status][data-for="${nodeId}"]`);
+  if(!node||!status)throw new Error("Status element missing");
+  node.textContent="Lauf vorbereitet …";
+  try{
+    const result=await runCancelableJob(route,payload,status,label);
+    node.textContent=JSON.stringify(result,null,2);
+    return result;
+  }catch(error){
+    node.textContent=`${label} ${error.cancelled?"abgebrochen":"fehlgeschlagen"}: ${error.message||error}`;
+    throw error;
   }
 }
 
@@ -1446,13 +1462,13 @@ export async function initPlayground(){
   root.addEventListener("click",event=>{const button=event.target.closest("[data-pg-transfer]");if(button)transferIntegrationElement(button.dataset.pgTransfer).catch(()=>{});});
   byId("pg-synaptic-transfer")?.addEventListener("click",async()=>{
     const summary=byId("pg-transfer-summary");summary.textContent="Vortraining und zwei gepaarte Transferlaeufe ...";
-    try{const payload=formPayload();const state=byId("pg-transfer-run-status");const detail=byId("pg-transfer-state");const result=payload.neuron_backend==="cpu"?await runCancelableJob("/api/playground/research/synaptic-transfer",payload,state,"Transfer"):await runCudaDiagnostic("pg-transfer-state",()=>apiPost("/api/playground/research/synaptic-transfer",payload),undefined,"pg-transfer-run-status");if(detail)detail.textContent=JSON.stringify(result,null,2);summary.textContent=`Vergleich abgeschlossen · ${result.changed_pretraining_weights} veraenderte Gewichte. Externer Aktivitaetsdecoder; kein automatischer Nachweis schnellerer neuronaler Aufgabenloesung.`;}catch(error){summary.textContent=`Transfer-Vergleich ${error.cancelled?"abgebrochen":"fehlgeschlagen"}: ${error.message}`;}
+    try{const payload=formPayload();const result=payload.neuron_backend==="cpu"?await runCancelableDiagnostic("/api/playground/research/synaptic-transfer",payload,"pg-transfer-state","Transfer","pg-transfer-run-status"):await runCudaDiagnostic("pg-transfer-state",()=>apiPost("/api/playground/research/synaptic-transfer",payload),undefined,"pg-transfer-run-status");summary.textContent=`Vergleich abgeschlossen · ${result.changed_pretraining_weights} veraenderte Gewichte. Externer Aktivitaetsdecoder; kein automatischer Nachweis schnellerer neuronaler Aufgabenloesung.`;}catch(error){summary.textContent=`Transfer-Vergleich ${error.cancelled?"abgebrochen":"fehlgeschlagen"}: ${error.message}`;}
   });
   byId("pg-cue-controls")?.addEventListener("click",async()=>{
-    try{const payload=formPayload();const state=byId("pg-cue-controls-state");if(payload.neuron_backend==="cpu"){const result=await runCancelableJob("/api/playground/research/cue-controls",payload,state,"Cue-Controllen");state.dataset.state="ok";state.textContent=JSON.stringify(result,null,2);}else{await runCudaDiagnostic("pg-cue-controls-state",()=>apiPost("/api/playground/research/cue-controls",payload));}}catch(error){if(error?.message&&byId("pg-cue-controls-state"))byId("pg-cue-controls-state").textContent=`Cue-Controllen fehlgeschlagen: ${error.message}`;}
+    try{const payload=formPayload();if(payload.neuron_backend==="cpu"){await runCancelableDiagnostic("/api/playground/research/cue-controls",payload,"pg-cue-controls-state","Cue-Controllen");}else{await runCudaDiagnostic("pg-cue-controls-state",()=>apiPost("/api/playground/research/cue-controls",payload));}}catch{}
   });
   byId("pg-cuda-builder-parity")?.addEventListener("click",async()=>{
-    try{const payload=formPayload();const state=byId("pg-cuda-builder-parity-state");if(payload.neuron_backend==="cpu"){await runCancelableJob("/api/playground/cuda/builder-parity",payload,state,"Builder-CPU");}else{state.textContent="CUDA Builder-Abbruch nicht angeboten: kein verifizierter kooperativer CUDA-Abbruch- und Cleanup-Grenzpunkt.";await runCudaDiagnostic("pg-cuda-builder-parity-state",()=>apiPost("/api/playground/cuda/builder-parity",payload));}}catch{}
+    try{const payload=formPayload();const state=byId("pg-cuda-builder-parity-state");if(payload.neuron_backend==="cpu"){await runCancelableDiagnostic("/api/playground/cuda/builder-parity",payload,"pg-cuda-builder-parity-state","Builder-CPU");}else{state.textContent="CUDA Builder-Abbruch nicht angeboten: kein verifizierter kooperativer CUDA-Abbruch- und Cleanup-Grenzpunkt.";await runCudaDiagnostic("pg-cuda-builder-parity-state",()=>apiPost("/api/playground/cuda/builder-parity",payload));}}catch{}
   });
   byId("pg-cuda-recurrent")?.addEventListener("click",runCudaRecurrentParity);
   byId("pg-cuda-plasticity")?.addEventListener("click",()=>runCudaRecurrentParity(true));

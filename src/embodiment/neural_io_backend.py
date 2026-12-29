@@ -7,7 +7,7 @@ import json
 import math
 from collections.abc import Sequence
 from dataclasses import replace
-from typing import Protocol, runtime_checkable
+from typing import Protocol, cast, runtime_checkable
 
 from src.runtime.backend import (
     AtomicLiveRewardExecutionBackend,
@@ -140,10 +140,10 @@ class BackendNeuralIOSession:
         controller: BackendTickController | None = None,
         continuation: CodecStreamState | None = None,
     ) -> None:
-        if not isinstance(backend, NeuralIOExecutionBackend):
+        if not isinstance(cast(object, backend), NeuralIOExecutionBackend):
             raise TypeError("backend must implement NeuralIOExecutionBackend")
         if controller is not None:
-            if not isinstance(controller, BackendTickController):
+            if not isinstance(cast(object, controller), BackendTickController):
                 raise TypeError("controller must implement BackendTickController")
             if controller.backend is not backend:
                 raise ValueError("controller and session must use the same backend")
@@ -159,7 +159,7 @@ class BackendNeuralIOSession:
         completed = 0
         start_tick = backend_state.tick
         if continuation is not None:
-            if not isinstance(continuation, CodecStreamState):
+            if not isinstance(cast(object, continuation), CodecStreamState):
                 raise TypeError("continuation must be a CodecStreamState")
             validate_neural_io_backend_binding(continuation, backend_state)
             saved_start = continuation.state_payload["start_tick"]
@@ -177,7 +177,7 @@ class BackendNeuralIOSession:
         ):
             raise ValueError("session duration exceeds remaining backend ticks")
         if isinstance(input_current, bool) or not isinstance(
-            input_current, (int, float)
+            cast(object, input_current), (int, float)
         ):
             raise ValueError("input_current must be finite")
         try:
@@ -211,7 +211,9 @@ class BackendNeuralIOSession:
         if set(input_layout.neuron_order) & set(output_layout.neuron_order):
             raise ValueError("input and output populations must not overlap")
         dt_ms_value = backend.time_step_ms()
-        if isinstance(dt_ms_value, bool) or not isinstance(dt_ms_value, (int, float)):
+        if isinstance(dt_ms_value, bool) or not isinstance(
+            cast(object, dt_ms_value), (int, float)
+        ):
             raise ValueError("backend time step must be positive and finite")
         try:
             dt_ms = float(dt_ms_value)
@@ -254,7 +256,7 @@ class BackendNeuralIOSession:
                 "dt_ms": dt_ms,
             }
         )
-        output_counts = [0] * output_layout.population_size
+        output_counts: list[int] = [0] * output_layout.population_size
         if continuation is not None:
             saved_counts = continuation.state_payload["output_counts"]
             if (

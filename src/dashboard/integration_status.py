@@ -152,18 +152,25 @@ class IntegrationStatusBuilder:
             ),
         }
         try:
-            raw = json.loads(path.read_text(encoding="utf-8"))
+            raw: object = json.loads(path.read_text(encoding="utf-8"))
             if not isinstance(raw, dict):
                 raise ValueError("upper-scale authorization must be an object")
-            upper = raw.get("upper_point")
-            execution = raw.get("execution")
-            upper_map = upper if isinstance(upper, dict) else {}
-            execution_map = execution if isinstance(execution, dict) else {}
+            data = cast(dict[str, object], raw)
+            upper = data.get("upper_point")
+            execution = data.get("execution")
+            upper_map = (
+                cast(dict[str, object], upper) if isinstance(upper, dict) else {}
+            )
+            execution_map = (
+                cast(dict[str, object], execution)
+                if isinstance(execution, dict)
+                else {}
+            )
             estimated = upper_map.get("estimated_peak_gib")
             if isinstance(estimated, (int, float)) and not isinstance(estimated, bool):
                 unavailable["estimated_peak_gib"] = float(estimated)
             unavailable["authorization_status"] = str(
-                raw.get("status") or "NOT_AUTHORIZED"
+                data.get("status") or "NOT_AUTHORIZED"
             )
             unavailable["authorized"] = execution_map.get("authorized") is True
             if unavailable["authorized"]:
