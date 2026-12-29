@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "tested_commit": "48900810c3eff0088768a063d305061ae642d2a8",
-  "tested_tree_digest": "6c96863bbf9c8d8112b2e70448a1cf06999b4d7796c0cb92d88b27cefec3f34e",
+  "tested_commit": "a017338b44bffea2b82404be78111f666f55c128",
+  "tested_tree_digest": "71ca405fdcccad1fd354566c8d9ad05fb3fab2c95cd9ddf34b8f430d844d1bfa",
   "tree_digest_paths": [
     "src/",
     "configs/",
@@ -12,7 +12,7 @@
   "tree_digest_excludes": [
     "tests/test_baseline.json"
   ],
-  "timestamp": "2026-12-29T19:59:47.119805+00:00",
+  "timestamp": "2026-12-29T20:16:45.762379+00:00",
   "python": "3.13.14",
   "platform": "Windows-11-10.0.26300-SP0",
   "source_unchanged_during_run": true,
@@ -136,7 +136,7 @@
     "src/config/loader.py": "afdd630746efb203b29776f08c45860849aa26a707ecfd9d1b976b74ee86e00f",
     "src/config/modes.py": "1f9c9007c70fcb4984cf92fe60c5db949954897d35e8a58c0c64705b249d1853",
     "src/controller/__init__.py": "f9410cd53b02092baa3b66b6715ae78e3486abb971aa41b80895c8cd2c56b852",
-    "src/controller/runtime.py": "7720c2170e75bbd9b3c35511781d001c8ff12a635283b9dcaab1f91e930d48f4",
+    "src/controller/runtime.py": "6dfd57498d461689194c94eec777f56c55eea8b9eabc2f03b2ce6a5f2fd323f5",
     "src/core/__init__.py": "12a7f09cc6cdf8debaeb2bd299a8c83f06bf751c49437e1410cb8a5edc1caeea",
     "src/core/biophysical_contracts.py": "8ee9b06fac8c9c570a2053381d5491b2bebfc21c5bf9bc2b9b428b61facf3632",
     "src/core/biophysical_factory.py": "37128d72fcb5f6328f99db0d4c54cf72421f6a67726c0efdc68d343bfb9d7522",
@@ -321,7 +321,7 @@
     "src/embodiment/agent.py": "b347dde260750d2f35f42ca17fabe59b006b4954e9f690393c7dc2dde0887598",
     "src/embodiment/audit.py": "137af72899082244cfcff2ea01e4318fb0d8da54e351a8dc60c6c8feeef7444a",
     "src/embodiment/connections.py": "0107035729b63204b52b47fba987086b75431606778c1cc74048daf8908284c4",
-    "src/embodiment/controlled.py": "1fbd15e0ceb8a9c24888de9f3ddb49bc80edb5522dd8e1bf246e2fcfc4944963",
+    "src/embodiment/controlled.py": "ff15273ebb6b98fae60f21ca92ef51538913306720d37a256b8b297026f1728b",
     "src/embodiment/deterministic.py": "8993d5881276fcd63d3e059e1d878613626ec6b364d394022eb0f7f6a020443d",
     "src/embodiment/environment.py": "c14537069e974ab80b8e2ad42d44ebccaca1c2618b684880f3a3bddb53f906da",
     "src/embodiment/gateway_runtime.py": "0b35dbb9b2421276b83a802b3d7713b773da79a91c92b08491a3a7159b0b06c4",
