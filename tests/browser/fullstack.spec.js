@@ -60,7 +60,7 @@ for (const port of [4174, 4175]) {
 
 test('File Viewer drills into indexed cognition raw runs', async ({ page }) => {
   const indexPath = 'experiments/EXP-COGNITION/DATA/runs_index.json';
-  const rawPath = 'experiments/EXP-COGNITION/DATA/raw/run-0000-control-seed-1.json.gz';
+  const rawPath = 'experiments/EXP-COGNITION/DATA/raw/run-0100-control-seed-101.json.gz';
   const index = {
     schema_version: '2.0',
     storage_policy: 'immutable_raw_runs_plus_compact_current_experiment',
@@ -108,9 +108,13 @@ test('File Viewer drills into indexed cognition raw runs', async ({ page }) => {
   await page.evaluate((path) => window.openBrain5DFile('research', path), indexPath);
 
   const viewer = page.locator('#fm-viewer');
-  await expect(viewer.locator('[data-raw-run-index] button')).toHaveCount(100);
+  await expect(viewer.locator('[data-raw-run-index] .file-renderer-raw-run-list li')).toHaveCount(100);
   await expect(viewer.locator('[data-raw-run-index]')).toContainText('100 von 101');
-  await viewer.getByRole('button', { name: 'Lauf 1: control, seed 1' }).click();
+  await viewer.getByRole('button', { name: 'Weitere Rohdatenlaeufe anzeigen (1)' }).click();
+  await expect(viewer.locator('[data-raw-run-index] .file-renderer-raw-run-list li')).toHaveCount(101);
+  await expect(viewer.locator('[data-raw-run-index]')).toContainText('101 von 101');
+  await expect(viewer.getByRole('button', { name: /Weitere Rohdatenlaeufe anzeigen/ })).toHaveCount(0);
+  await viewer.getByRole('button', { name: 'Lauf 101: control, seed 101' }).click();
   await expect(viewer.locator('.fm-file-header strong')).toHaveText(`research/${rawPath}`);
   await expect(viewer.locator('.file-renderer-body')).toContainText('control');
 });

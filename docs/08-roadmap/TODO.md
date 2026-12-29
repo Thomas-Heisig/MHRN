@@ -405,9 +405,10 @@ cognition state.
 (`016-memory_delayed_information_v1`) and one-step world-model prediction
 (`017-world_model_prediction_v1`); these runs remain DATA, not automatic EVID.
 - [x] Add explicit File Viewer drill-down for the existing cognition campaign.
-Only up to 100 indexed runs are listed; each compressed raw-run preview is
-read-only, SHA-256 checked against `runs_index.json`, and bounded to 256 KiB
-of decompressed content. This exposes DATA only, not analysis or EVID.
+Indexed runs are listed in batches of 100 with an explicit control to reveal
+the remaining entries; each compressed raw-run preview is read-only,
+SHA-256 checked against `runs_index.json`, and bounded to 256 KiB of
+decompressed content. This exposes DATA only, not analysis or EVID.
 
 Neural Symbiosis gateway status: **experimental activation implemented; Frozen / Random / Shuffle controls implemented; experimental plasticity implemented; productive activation locked pending validation**.
 
@@ -585,7 +586,7 @@ A scientific milestone is complete only when all applicable requirements are sat
 ## Current status
 
 **Release-blocking engineering implementation TODO:** none.
-**Non-blocking integration TODO:** coupled cognition checkpoint binding, complete-state pause/resume identity, and cognition-campaign File Viewer drill-down.
+**Non-blocking integration TODO:** coupled cognition checkpoint binding and complete-state pause/resume identity. The cognition-campaign File Viewer drill-down is implemented and tested above.
 **Source-freeze verification:** pending the exact final branch/main gate run; this is verification, not implementation backlog.  
 **Release-record publication:** intentionally deferred until that verified source freeze is green.  
 **Scientific roadmap:** active and intentionally not represented as completed work.
