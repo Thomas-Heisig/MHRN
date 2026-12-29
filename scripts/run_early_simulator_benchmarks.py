@@ -20,7 +20,11 @@ from scripts.prepare_simulator_benchmark_suite import (
 )
 
 ROOT = Path(__file__).resolve().parents[1]
-RUNNABLE_WORKLOADS = ("bounded_recurrent", "bounded_plastic_network")
+RUNNABLE_WORKLOADS = (
+    "bounded_recurrent",
+    "bounded_plastic_network",
+    "bounded_plastic_network_learning_on",
+)
 
 
 def _finite_nonnegative(value: object) -> bool:
@@ -59,6 +63,23 @@ def _recurrent_checks(spec: dict[str, Any], result: dict[str, Any]) -> dict[str,
 
 def _plastic_checks(spec: dict[str, Any], result: dict[str, Any]) -> dict[str, bool]:
     params = spec["parameters"]
+    stats = result["learning_stats"]
+    drift = result["maximum_absolute_weight_drift"]
+    if params["plasticity_mode"] == "off":
+        learning_matches_mode = (
+            stats["updates"] == 0
+            and stats["stdp_weight_updates"] == 0
+            and stats["reward_weight_updates"] == 0
+            and drift == 0.0
+        )
+    else:
+        learning_matches_mode = (
+            stats["updates"] > 0
+            and stats["stdp_weight_updates"] > 0
+            and stats["reward_weight_updates"] > 0
+            and _finite_nonnegative(drift)
+            and drift > 0.0
+        )
     return {
         "dimensions_and_settings_match": (
             result["neurons"] == spec["neurons"]
@@ -70,12 +91,7 @@ def _plastic_checks(spec: dict[str, Any], result: dict[str, Any]) -> dict[str, b
             and result["memory_budget_bytes"] == params["memory_budget_bytes"]
             and result["workload"]["connection_delay_ticks"] == params["delay_ticks"]
         ),
-        "learning_off": (
-            result["learning_stats"]["updates"] == 0
-            and result["learning_stats"]["stdp_weight_updates"] == 0
-            and result["learning_stats"]["reward_weight_updates"] == 0
-            and result["maximum_absolute_weight_drift"] == 0.0
-        ),
+        "learning_matches_mode": learning_matches_mode,
         "numeric_stability": (
             result["numeric_stability_passed"] is True
             and result["final_weights_finite"] is True

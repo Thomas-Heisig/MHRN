@@ -2,7 +2,12 @@
 
 **Canonical roadmap for active `develop`; `main` is release-only**  
 **Baseline:** `mhrn-core 0.6.0a8`
-**Updated:** 2026-10-17
+**Updated:** 2026-12-29
+
+**Status correction:** the 2026-12-29 hardware acceptance documents bounded
+RTX 3060 engineering passes. They do not update the 2026-10-17 Alpha.8 release
+record or create DATA/EVID. The active implementation backlog remains the
+[current TODO](TODO.md).
 
 ## 2026-10-17 Alpha.8 release line
 
@@ -1309,7 +1314,9 @@ The benchmark/reference suite moves **before** live CUDA-1.6 and full PAN-GPU wo
 - Counter-RNG, same-tick update ordering and delay-ring semantics are canonical under src/runtime/determinism.
 - Playground Builder parity and CUDA plasticity now consume the canonical verifier/determinism primitives through compatibility paths.
 - The visible Playground integration catalog marks ExecutionBackend and Parity/Determinism as integrated.
-- CUDA Driver/NVRTC/ABI/recurrent/plasticity extraction is the next Wave-4 task.
+- CUDA Driver/NVRTC/recurrent extraction is implemented under canonical
+  acceleration ownership; resident-state, productive parity and plasticity
+  alignment remain open as separate Wave-4 follow-ups.
 - No scientific DATA or EVID is created by Wave 3.
 
 

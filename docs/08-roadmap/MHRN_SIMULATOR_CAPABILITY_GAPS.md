@@ -118,8 +118,10 @@ The [Stage-1 engineering fixtures](../../research/verification/simulator_benchma
 lock a single-neuron trajectory and a two-neuron fixed-delay probe with explicit
 Brian 2 mappings and D1/D2 comparisons. These do not yet provide the full
 recurrent/plastic/sparse suite or separately measured benchmark phases across
-frameworks. A five-workload engineering manifest prepares these further
-workloads without claiming they were executed or matched.
+frameworks. The engineering manifest includes explicit small native recurrent
+and learning-on/off plastic workloads, but these are not matched
+cross-framework runs. Larger sparse tiers and a general reference adapter
+remain open.
 
 ### WP-INTEROP-1 — Brian 2 reference adapter
 

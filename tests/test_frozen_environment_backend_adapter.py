@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+from collections.abc import Sequence
 from pathlib import Path
 
 import pytest
@@ -195,6 +196,11 @@ def test_fe3_reward_feedback_rejects_backend_that_discards_rewards() -> None:
         def set_reward_tick(self, tick: int, reward: float) -> None:
             pass
 
+        def set_live_tick(
+            self, tick: int, currents: Sequence[float], reward: float
+        ) -> None:
+            super().set_live_tick(tick, currents, 0.0)
+
     manifest = load_manifest_artifact(MANIFEST)
     with pytest.raises(RuntimeError, match="did not retain the live reward"):
         run_fe3_backend_trace(
@@ -204,6 +210,62 @@ def test_fe3_reward_feedback_rejects_backend_that_discards_rewards() -> None:
             reward_feedback=True,
             backend_config=_reward_backend_config(),
         )
+
+
+def test_fe3_reward_feedback_uses_combined_preparation_when_available() -> None:
+    class CombinedBackend(CPUReferenceBackend):
+        def set_external_tick(self, tick: int, currents: Sequence[float]) -> None:
+            raise AssertionError("combined backend must not set inputs separately")
+
+        def set_reward_tick(self, tick: int, reward: float) -> None:
+            raise AssertionError("combined backend must not set rewards separately")
+
+    backend = CombinedBackend()
+    run = run_fe3_backend_trace(
+        load_manifest_artifact(MANIFEST),
+        _world,
+        lambda: backend,
+        reward_feedback=True,
+        backend_config=_reward_backend_config(),
+    )
+    assert run.reward_inputs == (0.0, 0.0, 1.0)
+    config = backend.snapshot().payload["config"]
+    assert isinstance(config, dict)
+    assert config["rewards"] == [0.0, 0.0, 1.0]
+
+
+@pytest.mark.parametrize("corrupt_reward", [False, True])
+def test_fe3_legacy_reward_backend_checks_reward_after_input(
+    corrupt_reward: bool,
+) -> None:
+    class LegacyBackend(CPUReferenceBackend):
+        set_live_tick = None  # type: ignore[assignment]
+
+        def set_external_tick(self, tick: int, currents: Sequence[float]) -> None:
+            super().set_external_tick(tick, currents)
+            if corrupt_reward:
+                self.set_reward_tick(tick, 0.0)
+
+    backend = LegacyBackend()
+    args = (
+        load_manifest_artifact(MANIFEST),
+        _world,
+        lambda: backend,
+    )
+    if corrupt_reward:
+        with pytest.raises(RuntimeError, match="did not retain the live reward"):
+            run_fe3_backend_trace(
+                *args, reward_feedback=True, backend_config=_reward_backend_config()
+            )
+        assert backend.snapshot().tick == 2
+    else:
+        run = run_fe3_backend_trace(
+            *args, reward_feedback=True, backend_config=_reward_backend_config()
+        )
+        assert run.reward_inputs == (0.0, 0.0, 1.0)
+        config = backend.snapshot().payload["config"]
+        assert isinstance(config, dict)
+        assert config["rewards"] == [0.0, 0.0, 1.0]
 
 
 def test_fe3_reward_feedback_cpu_self_parity() -> None:

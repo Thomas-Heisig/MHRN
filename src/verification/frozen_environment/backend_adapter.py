@@ -17,6 +17,7 @@ from src.experience.frozen_environment import (
     canonical_digest,
 )
 from src.runtime.backend import (
+    AtomicLiveRewardExecutionBackend,
     LiveInputExecutionBackend,
     LiveRewardExecutionBackend,
     StepResult,
@@ -240,7 +241,11 @@ def run_fe3_backend_trace(
         currents = deterministic_target_currents(sensor_state)
         frame = deterministic_target_boundary_frame(sensor_state, tick=tick)
         if reward_backend is not None:
-            reward_backend.set_reward_tick(tick, pending_reward)
+            if isinstance(reward_backend, AtomicLiveRewardExecutionBackend):
+                reward_backend.set_live_tick(tick, currents, pending_reward)
+            else:
+                reward_backend.set_reward_tick(tick, pending_reward)
+                backend.set_external_tick(tick, currents)
             configured_reward = reward_backend.get_reward_tick(tick)
             if (
                 isinstance(configured_reward, bool)
@@ -249,7 +254,8 @@ def run_fe3_backend_trace(
             ):
                 raise RuntimeError("FE-3 backend did not retain the live reward")
             live_rewards.append(pending_reward)
-        backend.set_external_tick(tick, currents)
+        else:
+            backend.set_external_tick(tick, currents)
         step = backend.step(tick)
         if step.tick != tick + 1 or backend.snapshot().tick != tick + 1:
             raise RuntimeError("FE-3 backend returned an inconsistent tick")

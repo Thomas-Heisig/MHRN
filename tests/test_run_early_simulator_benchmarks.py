@@ -63,6 +63,41 @@ def test_failed_plastic_invariant_is_not_reported_as_success(monkeypatch) -> Non
     assert report["passed"] is False
 
 
+def test_learning_on_and_off_share_the_declared_topology_and_differ_in_updates() -> (
+    None
+):
+    off = runner.run_workload("bounded_plastic_network")
+    on = runner.run_workload("bounded_plastic_network_learning_on")
+    off_spec = off["workload_specification"]
+    on_spec = on["workload_specification"]
+    for field in ("neurons", "synapses", "epochs", "seed"):
+        assert on_spec[field] == off_spec[field]
+    off_params = off_spec["parameters"].copy()
+    on_params = on_spec["parameters"].copy()
+    assert off_params.pop("plasticity_mode") == "off"
+    assert on_params.pop("plasticity_mode") == "asymmetric"
+    assert on_params == off_params
+    assert on["result"]["topology_sha256"] == off["result"]["topology_sha256"]
+    assert off["result"]["learning_stats"]["updates"] == 0
+    assert on["result"]["learning_stats"]["stdp_weight_updates"] > 0
+    assert on["result"]["learning_stats"]["reward_weight_updates"] > 0
+    assert on["result"]["maximum_absolute_weight_drift"] > 0
+
+
+def test_learning_on_without_updates_is_not_reported_as_success(monkeypatch) -> None:
+    original = runner.run_benchmark
+
+    def failed_benchmark(**kwargs):
+        result = original(**kwargs)
+        result["learning_stats"]["reward_weight_updates"] = 0
+        return result
+
+    monkeypatch.setattr(runner, "run_benchmark", failed_benchmark)
+    report = runner.run_workload("bounded_plastic_network_learning_on")
+    assert report["checks"]["learning_matches_mode"] is False
+    assert report["passed"] is False
+
+
 def test_missing_required_metrics_fail_closed(monkeypatch) -> None:
     monkeypatch.setattr(runner, "run_tier", lambda *_: {})
     with pytest.raises(ValueError, match="missing required metrics"):

@@ -27,6 +27,7 @@ def test_locked_early_suite_manifest_has_all_bounded_workloads() -> None:
         "bounded_recurrent",
         "sparse_scaling",
         "bounded_plastic_network",
+        "bounded_plastic_network_learning_on",
     }
     assert manifest["global_mapping"]["dt_ms"] == 1.0
     assert manifest["global_mapping"]["delay"] != ""
@@ -48,7 +49,7 @@ def test_prepare_report_is_engineering_only_and_bindable() -> None:
     assert report["classification"] == "ENGINEERING_PREPARATION"
     assert report["scientific_evidence"] is False
     assert report["automatic_evidence_promotion"] is False
-    assert report["workload_count"] == 5
+    assert report["workload_count"] == 6
     assert report["manifest_sha256"] == manifest_digest()
     assert (
         len(report["source_sha256"]["scripts/prepare_simulator_benchmark_suite.py"])

@@ -232,6 +232,14 @@ reward readback, records live reward inputs in the input fingerprint and
 reports the last observation's reward as pending instead of applying it
 outside the run. A negative-control backend that discards rewards is rejected.
 
+When supported, the adapter prepares currents and reward together through
+`AtomicLiveRewardExecutionBackend`, validating both before either changes.
+Legacy live-reward backends remain supported using separate setters; their
+preparation is not atomic and does not roll back a successful setter if the
+other fails. In either path the adapter checks the reward after preparing the
+current and immediately before the backend step. Callers must still serialize
+backend access; this check does not provide concurrency protection.
+
 CPU and physical CUDA tests exercise this three-tick deterministic target and
 verify that reward changes the bounded reference synapse outcome. D3c still
 compares world trajectories; bounded network/plasticity parity is checked

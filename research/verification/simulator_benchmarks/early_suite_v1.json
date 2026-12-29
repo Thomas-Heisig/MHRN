@@ -93,6 +93,23 @@
         "delay_ticks": 1
       },
       "required_metrics": ["final_weights_finite", "final_out_of_bounds_weights", "functional_activity_passed", "topology_sha256", "benchmark_source_sha256"]
+    },
+    "bounded_plastic_network_learning_on": {
+      "status": "engineering_runnable",
+      "neurons": 40,
+      "synapses": 80,
+      "epochs": 8,
+      "seed": 7,
+      "adapter": "scripts/benchmark_plastic_network.py",
+      "parameters": {
+        "plasticity_mode": "asymmetric",
+        "activity_profile": "heterogeneous_cohorts",
+        "memory_budget_bytes": 2097152,
+        "stability_interval": 2,
+        "dt_ms": 1.0,
+        "delay_ticks": 1
+      },
+      "required_metrics": ["final_weights_finite", "final_out_of_bounds_weights", "functional_activity_passed", "topology_sha256", "benchmark_source_sha256", "learning_stats", "maximum_absolute_weight_drift"]
     }
   },
   "failure_policy": {

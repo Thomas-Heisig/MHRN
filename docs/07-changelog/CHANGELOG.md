@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-29 - Bounded learning-on benchmark control
+
+- Added a manifest-bound asymmetric learning-on workload paired with the
+  existing small learning-off topology. Tests check the declared parameters,
+  topology digest and learning updates; failed checks remain failures.
+- These deterministic native engineering runs are not independent biological
+  samples, a cross-framework comparison, scientific DATA or EVID.
+
 ## 2026-12-29 - Bounded native benchmark executor
 
 - Added explicit, manifest-validated engineering runs for the small recurrent

@@ -49,7 +49,7 @@ resource characteristics rather than a reference-model trajectory.
 
 ## Early suite preparation
 
-The locked [`early_suite_v1.json`](early_suite_v1.json) records five engineering
+The locked [`early_suite_v1.json`](early_suite_v1.json) records six engineering
 workload specifications. Run `python -m scripts.prepare_simulator_benchmark_suite`
 to verify its mappings, the Stage-1 fixture source hashes and available adapter
 paths. This command prepares a report only; it does not run the suite. The
@@ -58,21 +58,26 @@ five ticks. Plastic and scaling specifications are not matched Brian 2 results.
 
 ## Bounded native engineering runs
 
-Execute exactly one of the two small native workloads at a time:
+Execute exactly one small native workload at a time:
 
 ```text
 python -m scripts.run_early_simulator_benchmarks --workload bounded_recurrent
 python -m scripts.run_early_simulator_benchmarks --workload bounded_plastic_network
+python -m scripts.run_early_simulator_benchmarks --workload bounded_plastic_network_learning_on
 ```
 
-Both use the locked manifest parameters and verify the Stage-1 mapping and
-selected fixture sources before running. The plasticity-off workload retains
-its memory preflight and checks all sampled stability invariants and zero
-learning/weight drift. The recurrent workload checks the reported dimensions,
-timings and memory; its scaling adapter does not validate neuron-state
-trajectories. The JSON report includes the workload, results, checks, selected
-source hashes and limitations. Failed checks are retained in the output and
-the command exits nonzero. These hashes are not a full source freeze.
+All use the locked manifest parameters and verify the Stage-1 mapping and
+selected fixture sources before running. The plasticity-off and asymmetric
+learning-on workloads use the same seed, dimensions and activity profile,
+retain the memory preflight and check sampled stability invariants. Off requires
+zero learning and weight drift; on requires STDP and reward updates and finite
+positive weight drift. The deterministic pair is an engineering control, not
+independent biological samples. The recurrent workload checks reported
+dimensions, timings and memory; its scaling adapter does not validate
+neuron-state trajectories. The JSON report includes the workload, results,
+checks, selected source hashes and limitations. Failed checks are retained in
+the output and the command exits nonzero. These hashes are not a full source
+freeze.
 
 Neither run compares frameworks or creates scientific DATA or EVID. The larger
 sparse tiers and a matched general Brian 2 adapter are not run by this command.

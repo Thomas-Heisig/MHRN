@@ -18,6 +18,17 @@ Fully completed groups are retained in the
 mixed groups below retain their completed milestones for context. Archiving
 does not complete follow-on research, human review or production gates.
 
+## Current actionable engineering priorities
+
+The next work is bounded by separate freeze, authorization and review gates:
+
+1. Complete the remaining simulator workloads and a restricted reference
+   adapter without claiming cross-framework scientific parity.
+2. Finish the canonical ExecutionBackend/learning/checkpoint state family
+   before broader CUDA-1.6 or PAN-GPU promotion.
+3. Resolve the remaining scientific and external-review gates before any
+   DATA-to-EVID or replication-credit promotion.
+
 ## Next feasible engineering step
 
 - [x] Prepare the early benchmark/reference suite with frozen workload
@@ -35,6 +46,9 @@ does not complete follow-on research, human review or production gates.
   - [x] Run the bounded recurrent and plasticity-off specifications through
     an explicit manifest-validated native engineering executor. These are not
     matched cross-framework comparisons or scientific DATA.
+  - [x] Add a matched-seed, learning-on engineering workload and verify its
+    topology and learning updates against the existing learning-off control.
+    This deterministic pair is not an independent sample or scientific DATA.
   - [ ] Add the remaining recurrent/plastic/sparse workloads, an appropriate
     restricted adapter and separately measured build, initialization,
     simulation and memory phases before calling the full suite complete.
@@ -195,7 +209,10 @@ and execution-provenance continuation remain open.
   R2 pre-freeze parity and R1 abort/R2 partial-replication boundaries are
   source-bound; Human Review and independent external replication remain open:
   [Brian2 divergence diagnosis](../../research/brian2_divergence_diagnosis.json).
-- [x] Register operational contracts for the remaining 43 RQs: directly instrumentable questions resolve to dedicated runners; non-instrumented or non-causal questions resolve to explicit `boundary_audit` contracts with `direct_test_of_hypothesis=false`.
+- [x] Register operational contracts for the remaining registered RQs:
+  directly instrumentable questions resolve to dedicated runners;
+  non-instrumented or non-causal questions resolve to explicit
+  `boundary_audit` contracts with `direct_test_of_hypothesis=false`.
 - [x] Replace boundary-audit contracts where validated native causal
   instruments exist and preserve bounded blocks elsewhere. Six Connectome/
   Embodiment screens are native exploratory instruments with matched controls;
@@ -254,6 +271,7 @@ Mandatory canonicalization:
 - [ ] Execute CUDA-1.6 as frozen-boundary parity first, then deterministic live closed-loop parity.
   - [x] Record physical RTX 3060 Wave-4 D1/D2, three-seed Builder D3c and three-tick deterministic-target FE-3 CPU/CUDA D3c acceptance; the broader CUDA-1.6 workload and optional full hardware matrix remain open.
   - [x] Add opt-in bounded FE-3 live reward feedback with explicit next-tick timing, reward readback, pending-final-reward reporting and CPU/physical-CUDA tests. This uses the noncanonical reference learning rule and does not complete CUDA-1.6.
+  - [x] Use combined current/reward preparation for capable FE-3 backends and verify reward after preparation; retain the non-atomic legacy backend path.
 - [ ] Freeze PAN hyperstate semantics before porting Health/Energy/Consolidation/Apoptosis/Growth to CUDA.
 - [ ] Route CUDA structural mutation through deterministic host barriers and canonical Proposal -> Approval -> StructuralPlasticityEngine -> Journal/Undo.
 
