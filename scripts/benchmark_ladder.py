@@ -30,7 +30,9 @@ DEFAULT_TIERS = (5_000, 25_000, 100_000, 1_000_000)
 LARGE_TIER_LIMIT = 100_000
 
 
-def create_network(neuron_count: int, seed: int, connections_per_neuron: int = 0) -> Any:
+def create_network(
+    neuron_count: int, seed: int, connections_per_neuron: int = 0
+) -> Any:
     """Create the network object and configuration without adding neurons."""
     from src.core.network import Brain5DConfig, NeuralNetwork
 
@@ -51,9 +53,7 @@ def build_network(neuron_count: int, seed: int, connections_per_neuron: int = 0)
     """Build a complete network for callers that do not need phase timing."""
     from src.core.spatial_index import linear_to_5d
 
-    network, config = create_network(
-        neuron_count, seed, connections_per_neuron
-    )
+    network, config = create_network(neuron_count, seed, connections_per_neuron)
     for index in range(neuron_count):
         network.add_neuron(linear_to_5d(index, config.dimensions))
     if connections_per_neuron:
@@ -76,9 +76,7 @@ def run_tier(
     tracemalloc.start()
     try:
         started = time.perf_counter()
-        network, config = create_network(
-            neuron_count, seed, connections_per_neuron
-        )
+        network, config = create_network(neuron_count, seed, connections_per_neuron)
         build_seconds = time.perf_counter() - started
 
         started = time.perf_counter()
@@ -99,9 +97,7 @@ def run_tier(
     finally:
         tracemalloc.stop()
 
-    mean_tick_cost_ms = (
-        simulation_seconds * 1000.0 / ticks if ticks else None
-    )
+    mean_tick_cost_ms = simulation_seconds * 1000.0 / ticks if ticks else None
     return {
         "neurons": neuron_count,
         "synapses": network.get_state_summary().get("synapses", 0),

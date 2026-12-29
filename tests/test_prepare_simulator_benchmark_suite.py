@@ -1,7 +1,7 @@
 from __future__ import annotations
 
-import json
 import hashlib
+import json
 from copy import deepcopy
 
 import pytest
@@ -50,7 +50,10 @@ def test_prepare_report_is_engineering_only_and_bindable() -> None:
     assert report["automatic_evidence_promotion"] is False
     assert report["workload_count"] == 5
     assert report["manifest_sha256"] == manifest_digest()
-    assert len(report["source_sha256"]["scripts/prepare_simulator_benchmark_suite.py"]) == 64
+    assert (
+        len(report["source_sha256"]["scripts/prepare_simulator_benchmark_suite.py"])
+        == 64
+    )
 
 
 def test_prepare_binds_actual_manifest_bytes(tmp_path) -> None:
@@ -73,11 +76,15 @@ def test_prepared_workload_metrics_match_existing_adapters() -> None:
     workloads = load_manifest()["workloads"]
     recurrent = workloads["bounded_recurrent"]
     params = recurrent["parameters"]
-    report = run_tier(recurrent["neurons"], 2, recurrent["seed"], params["connections_per_neuron"])
+    report = run_tier(
+        recurrent["neurons"], 2, recurrent["seed"], params["connections_per_neuron"]
+    )
     assert report["synapses"] == recurrent["expected_synapses"]
     assert set(recurrent["required_metrics"]).issubset(report)
     assert set(workloads["sparse_scaling"]["required_metrics"]).issubset(report)
-    network = build_network(recurrent["neurons"], recurrent["seed"], params["connections_per_neuron"])
+    network = build_network(
+        recurrent["neurons"], recurrent["seed"], params["connections_per_neuron"]
+    )
     delays = [edge.delay for edges in network.synapses.values() for edge in edges]
     assert min(delays) == 1 and max(delays) == 5
     plastic = workloads["bounded_plastic_network"]

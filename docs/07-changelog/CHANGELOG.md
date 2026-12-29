@@ -8,6 +8,9 @@
 - The fixed-delay probe uses a host queue, not Brian 2 `Synapses`. The full
   benchmark suite and separate resource/timing phases remain open; the fixtures
   do not create scientific DATA or EVID.
+- Added a five-workload preparation manifest and bound its Stage-1 mappings to
+  the locked fixture. Scaling and plastic workloads remain specifications,
+  not matched external-framework runs.
 
 ## 2026-12-29 - TODO organization
 

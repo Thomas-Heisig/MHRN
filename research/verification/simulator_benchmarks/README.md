@@ -25,7 +25,7 @@ line endings to LF for cross-platform consistency. It compares exact, nonempty
 spike events and four state variables at absolute tolerance `1e-12`;
 the fixed-delay case additionally checks delivery timing. A mismatch exits
 nonzero. The JSON report includes the manifest digest, selected source-file
-digests and package versions. the selected hashes do not bind every dependency
+digests and package versions. The selected hashes do not bind every dependency
 and are not a complete source freeze or a clean-working-tree attestation.
 
 The reported per-arm wall times combine setup and execution; Brian's time also
@@ -46,3 +46,12 @@ simulation-only wall time separately. Memory peak remains a Python
 does not compile or generate code. Semantic parity is explicitly
 `not_applicable_scaling_workload`, because the ladder measures throughput and
 resource characteristics rather than a reference-model trajectory.
+
+## Early suite preparation
+
+The locked [`early_suite_v1.json`](early_suite_v1.json) records five engineering
+workload specifications. Run `python -m scripts.prepare_simulator_benchmark_suite`
+to verify its mappings, the Stage-1 fixture source hashes and available adapter
+paths. This command prepares a report only; it does not run the suite. The
+scaling ladder uses seeded Python random connections with delays from one to
+five ticks. Plastic and scaling specifications are not matched Brian 2 results.

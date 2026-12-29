@@ -34,6 +34,8 @@ does not complete follow-on research, human review or production gates.
 - [ ] Register the canonical RQ/H for memory compression, obtain scientific
   review, bind the required clean freeze and separately authorize execution:
   [R1 protocol](../../research/preregistrations/PREREG-MEM-COMPRESSION-R1.md).
+  - [x] Register `RQ-MEM-COMP-001 / H-MEM-COMP-001-A` as the canonical
+    review-ready R1 binding.
 - [ ] Complete the 5D ablation executable runner and preflight, freeze the
   executable package and obtain execution authorization:
   [R2 design](../../research/preregistrations/PREREG-5D-MATCHED-R2.md).

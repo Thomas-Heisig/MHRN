@@ -1,11 +1,12 @@
 from __future__ import annotations
 
+import json
 from typing import Literal, TypedDict
+
+import pytest
 
 from scripts.benchmark_ladder import run_tier
 from scripts.benchmark_plastic_network import assess_stability, run_benchmark
-import json
-import pytest
 
 
 class _TopologyReplayBenchmarkOptions(TypedDict):

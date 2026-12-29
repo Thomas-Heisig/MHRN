@@ -30,3 +30,19 @@ def test_mem_compression_freeze_script_is_source_bound_and_non_authorizing() -> 
     assert '"execution_authorized": False' in script
     assert '"automatic_evidence_promotion": False' in script
     assert hashlib.sha256(script.encode("utf-8")).hexdigest()
+
+
+def test_mem_compression_has_canonical_rq_h_registry_binding() -> None:
+    questions = (
+        ROOT / "research/registry/questions.behavior_memory.yaml"
+    ).read_text(encoding="utf-8")
+    hypotheses = (
+        ROOT / "research/registry/hypotheses.behavior_memory.yaml"
+    ).read_text(encoding="utf-8")
+    protocol = (
+        ROOT / "research/preregistrations/PREREG-MEM-COMPRESSION-R1.md"
+    ).read_text(encoding="utf-8")
+
+    assert "RQ-MEM-COMP-001" in questions
+    assert "H-MEM-COMP-001-A" in hypotheses
+    assert "RQ-MEM-COMP-001 / H-MEM-COMP-001-A" in protocol

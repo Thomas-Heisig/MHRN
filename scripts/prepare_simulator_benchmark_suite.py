@@ -26,9 +26,7 @@ from scripts.benchmark_brian2_reference import (  # noqa: E402
 )
 from src.acceleration.cuda.recurrent.state import stable_digest  # noqa: E402
 
-MANIFEST = (
-    ROOT / "research/verification/simulator_benchmarks/early_suite_v1.json"
-)
+MANIFEST = ROOT / "research/verification/simulator_benchmarks/early_suite_v1.json"
 MANIFEST_DIGEST = "fd12f31d6b6d5e3ab4e051b83f2c6e7e2aeb1db31ee3d71a8ad153697263d953"
 REQUIRED_WORKLOADS = (
     "point_neuron",
@@ -51,7 +49,9 @@ def load_manifest(path: Path = MANIFEST) -> dict[str, Any]:
     if not isinstance(manifest, dict):
         raise ValueError("benchmark suite manifest must be a JSON object")
     if stable_digest(manifest) != MANIFEST_DIGEST:
-        raise ValueError("early benchmark suite manifest does not match the locked digest")
+        raise ValueError(
+            "early benchmark suite manifest does not match the locked digest"
+        )
     if manifest.get("scientific_evidence") is not False:
         raise ValueError("early benchmark suite must not declare scientific evidence")
     if manifest.get("automatic_evidence_promotion") is not False:
@@ -61,9 +61,7 @@ def load_manifest(path: Path = MANIFEST) -> dict[str, Any]:
         raise ValueError("benchmark suite is missing workloads")
     missing = [name for name in REQUIRED_WORKLOADS if name not in workloads]
     if missing:
-        raise ValueError(
-            "benchmark suite is missing workloads: " + ", ".join(missing)
-        )
+        raise ValueError("benchmark suite is missing workloads: " + ", ".join(missing))
     for name, workload in workloads.items():
         if not isinstance(workload, dict):
             raise ValueError(f"workload {name} must be a JSON object")
@@ -84,14 +82,17 @@ def validate_fixture_mapping(manifest: dict[str, Any], fixture: dict[str, Any]) 
     if (
         manifest["stage1_fixture_sha256"] != FIXTURE_DIGEST
         or manifest["global_mapping"]["dt_ms"] != fixture["translation"]["dt_ms"]
-        or manifest["global_mapping"]["brian2_version"] != fixture["framework"]["version"]
+        or manifest["global_mapping"]["brian2_version"]
+        != fixture["framework"]["version"]
         or point["ticks"] != len(fixture["cases"]["single_neuron"]["currents"])
-        or point["parameters"]["currents"] != fixture["cases"]["single_neuron"]["currents"]
+        or point["parameters"]["currents"]
+        != fixture["cases"]["single_neuron"]["currents"]
         or point["parameters"]["initial_v"] != fixture["model"]["initial_v"]
         or point["parameters"]["initial_u"] != fixture["model"]["initial_u"]
         or edge["neurons"] != fixture["cases"]["fixed_delay"]["neurons"]
         or edge["ticks"] != fixture["cases"]["fixed_delay"]["ticks"]
-        or edge["parameters"] != {
+        or edge["parameters"]
+        != {
             key: fixture["cases"]["fixed_delay"][key]
             for key in ("source_current_tick_0", "weight", "delay_ticks")
         }
