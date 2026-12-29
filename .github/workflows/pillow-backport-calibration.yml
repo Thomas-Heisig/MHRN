@@ -1,0 +1,69 @@
+name: Pillow backport calibration (Linux only)
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'scripts/security/pillow_backport/**'
+      - '.github/workflows/pillow-backport-calibration.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  local-linux-calibration:
+    name: Noncanonical Linux backport proof (not release gate)
+    runs-on: ubuntu-26.04
+    timeout-minutes: 20
+    env:
+      BACKPORT: ${{ runner.temp }}/mhrn-pillow-calibration
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13.18'
+      - name: Build exact upstream security backport, twice
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -I scripts/security/pillow_backport/calibrate.py build --output "$BACKPORT" > "$RUNNER_TEMP/pillow-wheel-path.txt"
+          cat "$BACKPORT/build-receipt.json"
+      - name: Install into this disposable calibration job only
+        shell: bash
+        run: |
+          set -euo pipefail
+          WHEEL=$(cat "$RUNNER_TEMP/pillow-wheel-path.txt")
+          test -f "$WHEEL"
+          python -m pip install ."[docs]" "$WHEEL" bandit pip-audit pytest
+          python -m pip install --no-index --no-deps --require-hashes --force-reinstall -r "$BACKPORT/pillow.lock"
+      - name: Independently rebuild, verify actual installed bytes and strict unfiltered audit
+        run: python -I scripts/security/pillow_backport/calibrate.py verify --output "$BACKPORT"
+      - name: Actual upstream ImageMath regression suite
+        run: python -m pytest -q -p no:cacheprovider "$BACKPORT/upstream-tests/test_imagemath_lambda_eval.py" "$BACKPORT/upstream-tests/test_imagemath_unsafe_eval.py"
+      - name: Fail-closed negative checks
+        run: python scripts/security/pillow_backport/check_controls.py --output "$BACKPORT"
+      - name: Actual native/graphics equivalence (not scientific experiment)
+        shell: bash
+        run: |
+          set -euo pipefail
+          BASE_WHEEL=$(find "$BACKPORT/downloads" -maxdepth 1 -name '*.whl' -type f)
+          test -f "$BASE_WHEEL"
+          python -m pip install --no-index --no-deps --target "$BACKPORT/original-install" "$BASE_WHEEL"
+          PYTHONPATH="$BACKPORT/original-install:$GITHUB_WORKSPACE" python scripts/security/pillow_backport/compare_mhrn.py "$BACKPORT/original-compare"
+          PYTHONPATH="$GITHUB_WORKSPACE" python scripts/security/pillow_backport/compare_mhrn.py "$BACKPORT/patched-compare"
+          cmp "$BACKPORT/original-compare/comparison.json" "$BACKPORT/patched-compare/comparison.json"
+          python -m pytest -q -p no:cacheprovider tests/test_heatmap.py tests/test_observatory_data.py tests/test_network.py tests/test_single_neuron_contract.py tests/test_learning_experiment.py tests/test_learning_lab.py tests/test_determinism_semantic_contracts.py tests/test_restore_continue.py tests/test_restore_determinism_abc.py
+      - name: Upload bounded verification receipts (no public wheel release)
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: pillow-local-linux-calibration-receipts
+          retention-days: 7
+          path: |
+            ${{ env.BACKPORT }}/build-receipt.json
+            ${{ env.BACKPORT }}/local-audit-receipt.json
+            ${{ env.BACKPORT }}/strict-unfiltered-pip-audit.json
+            ${{ env.BACKPORT }}/actual-published-versions.txt
+            ${{ env.BACKPORT }}/original-compare/comparison.json
+            ${{ env.BACKPORT }}/patched-compare/comparison.json
