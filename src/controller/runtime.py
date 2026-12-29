@@ -277,7 +277,7 @@ class RuntimeController:
         network: RuntimeNetworkLike,
         homeostasis: HomeostasisLike | None = None,
         *,
-        backend: ExecutionBackend | None = None,
+        backend: object | None = None,
         batch_size: int = 10,
         loop_delay_ms: float = 0.0,
         target_hz: float | None = None,

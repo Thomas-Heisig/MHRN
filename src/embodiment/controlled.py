@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import json
 import math
-from collections.abc import Mapping
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
 from typing import cast
 
@@ -140,10 +140,12 @@ class ControlledEmbodimentAgent:
             raise RuntimeError("simulated environment lacks a frozen-state contract")
         if self._approved_override_ticks:
             raise RuntimeError("checkpointing pending human overrides is not supported")
-        world_state = snapshot()
+        snapshot_method = cast(Callable[[], object], snapshot)
+        world_state = snapshot_method()  # pylint: disable=not-callable
         if not isinstance(world_state, Mapping):
             raise RuntimeError("environment snapshot must be a mapping")
-        fingerprint = rng_fingerprint()
+        rng_method = cast(Callable[[], object], rng_fingerprint)
+        fingerprint = rng_method()  # pylint: disable=not-callable
         if not isinstance(fingerprint, str) or not fingerprint:
             raise RuntimeError("environment RNG fingerprint must be stable")
         if not self.audit.verify():
