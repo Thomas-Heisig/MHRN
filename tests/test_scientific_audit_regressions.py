@@ -109,6 +109,6 @@ def test_canonical_router_measures_responsive_chrome() -> None:
     assert 'style.setProperty("--dashboard-topbar-height"' in router
     assert 'style.setProperty("--mhrn-footer-height"' in router
     assert "ResizeObserver" in router
-    assert 'selectRoute("files", "browse")' in (
-        root / "gate-board.js"
-    ).read_text(encoding="utf-8")
+    assert 'selectRoute("files", "browse")' in (root / "gate-board.js").read_text(
+        encoding="utf-8"
+    )
