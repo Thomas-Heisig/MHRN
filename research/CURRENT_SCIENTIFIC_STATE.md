@@ -45,8 +45,8 @@ historischen `superdigger`-Pfade bleiben als Legacy-Provenienz erhalten.
 - unmittelbarer Vorgänger: Edition 1.7
 - frozen empirical baseline: Edition 1.5 / `EXP-EMP-20260913-A3`
 - 1.8 nutzt die für 2.0 geplante elfteilige Struktur, ohne Softwareversion oder Evidenzstatus hochzustufen
-- offene menschliche wissenschaftliche Reviews: `EXP-GEN-0041` und `EXP-S6-SEM-CL-003`; die Human Reviews der Stage-1-Topologielinie V2/V3-R1 sowie der Temporal-Order-V2-Funktionslinie sind abgeschlossen
-- CL-003 besitzt jetzt einen begrenzten Review-Kandidaten; die Entscheidung ist weiterhin `PENDING`
+- offene menschliche wissenschaftliche Reviews: keine offenen Einträge fuer `EXP-GEN-0041` und `EXP-S6-SEM-CL-003`; beide Entscheidungen sind als `accepted_as_interpretation` archiviert
+- CL-003 bleibt DATA-only; die Human-Review-Entscheidung fuehrt keine automatische EVID-Promotion aus
 - unabhängige Replikation: unvollständig
 - automatische EVID-Promotion: deaktiviert
 

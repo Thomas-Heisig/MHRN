@@ -3,9 +3,10 @@
 - [x] Die registrierte maschinelle Kampagne ausfuehren und alle Receipts/Negativbefunde bewahren.
 - [x] Vollstaendige Publikationsfassung 1.5 und eigenstaendige Forschungsarbeit erzeugen.
 - [x] Ausfuehrung, Grenzaudit und EVID-Freigabe getrennt dokumentieren.
-- [ ] Offene wissenschaftliche Human Reviews bearbeiten: `EXP-GEN-0041`
-  und `EXP-S6-SEM-CL-003`. Die Stage-1-Topologie- und Temporal-Order-Linien
-  besitzen inzwischen kanonische Human Reviews und scoped EVID.
+- [x] Offene wissenschaftliche Human Reviews bearbeiten: `EXP-GEN-0041`
+  und `EXP-S6-SEM-CL-003`. Beide Reviews sind als
+  `accepted_as_interpretation` archiviert; eine automatische EVID-Promotion
+  bleibt deaktiviert.
 - [ ] Direkte Messvertraege fuer die ausgewiesenen Grenzfragen und gekoppelte Kognitions-/Langzeitplastizitaetspruefungen vervollstaendigen.
 - [ ] Unabhaengige Replikation und konkrete EVID-Freigaben einholen.
 
@@ -740,9 +741,13 @@ compiler, kernel, precision and device/driver provenance are not yet bound.
 - [x] Expose Wave-3 integration state in the Playground transfer panel.
 - [x] Register RQ-CUDA-PAR-002 and untested methodology hypotheses without DATA/EVID promotion.
 - [x] Add canonical ExecutionBackend and Parity contract documents.
-- [ ] Wave 4: extract CUDA Driver/NVRTC/ABI into src/acceleration/cuda.
-- [ ] Wave 4: implement a canonical CUDABackend against ExecutionBackend.
+- [x] Wave 4: extract CUDA Driver/NVRTC/recurrent launch ABI into src/acceleration/cuda.
+- [x] Wave 4: implement a canonical CUDABackend against ExecutionBackend.
 - [ ] Wave 4: run canonical CPU-vs-CUDA D1/D2 parity through the new framework.
+  The ExecutionBackend parity comparator and opt-in physical acceptance test
+  now use the same canonical D1/D2 path; target-GPU execution remains pending.
+- Playground CUDA-1 gate and Builder-specific launch ABIs remain explicitly
+  non-canonical and are not covered by the Wave-4 recurrent backend extraction.
 - [ ] Keep learning/plasticity promotion blocked until the canonical Learning/Synapse contract is implemented by both compared backends.
 
 ## Wave 4 CUDA extraction verification

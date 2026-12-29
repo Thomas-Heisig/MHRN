@@ -20,9 +20,8 @@ from src.playground.cuda import recurrent as playground_recurrent
 from src.playground.cuda import synapses as playground_synapses
 from src.runtime.backend import ExecutionBackend
 from src.verification.parity import (
+    compare_execution_backend_runs,
     config_fingerprint,
-    exact_spike_parity,
-    state_vector_parity,
 )
 
 
@@ -120,29 +119,8 @@ def test_physical_cpu_cuda_cross_backend_d1_d2_parity() -> None:
     reference = cpu.run(100)
     candidate = cuda.run(100)
 
-    reference_events = tuple(
-        (step.tick, neuron) for step in reference.steps for neuron in step.spikes
-    )
-    candidate_events = tuple(
-        (step.tick, neuron) for step in candidate.steps for neuron in step.spikes
-    )
-    assert exact_spike_parity(reference_events, candidate_events).passed
-
-    reference_voltage = [
-        float(value)
-        for step in reference.steps
-        for value in step.metrics["voltage"]  # type: ignore[union-attr]
-    ]
-    candidate_voltage = [
-        float(value)
-        for step in candidate.steps
-        for value in step.metrics["voltage"]  # type: ignore[union-attr]
-    ]
-    assert state_vector_parity(
-        reference_voltage,
-        candidate_voltage,
-        tolerance=1.0e-4,
-    ).passed
+    result = compare_execution_backend_runs(reference, candidate)
+    assert result["passed"] is True
 
     # Backend identity is provenance and therefore intentionally differs.
-    assert reference.execution_fingerprint != candidate.execution_fingerprint
+    assert result["reference_fingerprint"] != result["candidate_fingerprint"]

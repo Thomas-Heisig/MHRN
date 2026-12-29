@@ -339,10 +339,9 @@
 
 - The review inbox now distinguishes real human decisions from AI-authored
 	review artifacts and detects DATA-only result artifacts such as CL-003.
-- The current open queue contains `EXP-GEN-0041`,
-	`EXP-S1-TOPO-V3-R1-20260918` and `EXP-S6-SEM-CL-003`.
-- CL-003 has a bounded human-review candidate; no human decision or automatic
-	DATA-to-EVID promotion is created by the repository.
+- `EXP-GEN-0041` and `EXP-S6-SEM-CL-003` have completed human-review decisions
+	recorded as `accepted_as_interpretation`; neither decision promotes DATA to
+	EVID automatically.
 
 ## 2026-09-19 Experiment- und Reihenarchiv
 
