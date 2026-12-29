@@ -6141,31 +6141,39 @@ def _media_type(
 # ============================================================================
 
 
-def _setup_signal_handlers(
-    server: DashboardServer,
-) -> None:
-    """Install graceful process shutdown handlers."""
+def _serve_until_interrupt(server: DashboardServer) -> None:
+    """Exit the listener on SIGINT/SIGTERM without waiting on its own thread.
 
-    def signal_handler(
-        signum: int,
-        frame: object,
-    ) -> None:
+    ``BaseServer.shutdown()`` waits for ``serve_forever()`` to finish and
+    must be invoked from a different thread. Python invokes signal handlers
+    on the main thread, which is also our serving thread. Unwind the serving
+    loop instead; its finally block and the caller's context manager close
+    the listener, and the integrated runtime's finally block stops its
+    controller and continues the normal artifact finalization path.
+    """
+    previous_handlers = {
+        signum: signal.getsignal(signum) for signum in (signal.SIGINT, signal.SIGTERM)
+    }
+    interrupted = False
+
+    def signal_handler(signum: int, frame: object) -> None:
         del signum
         del frame
+        nonlocal interrupted
+        # Repeated signals while unwinding must not interrupt cleanup again.
+        if not interrupted:
+            interrupted = True
+            raise KeyboardInterrupt
 
-        print("\n⏹️ Shutting down MHRN dashboard...")
-
-        server.shutdown()
-
-    signal.signal(
-        signal.SIGINT,
-        signal_handler,
-    )
-
-    signal.signal(
-        signal.SIGTERM,
-        signal_handler,
-    )
+    try:
+        for signum in previous_handlers:
+            signal.signal(signum, signal_handler)
+        server.serve_forever(poll_interval=0.25)
+    except KeyboardInterrupt:
+        print("\n⏹️ Dashboard stopped.")
+    finally:
+        for signum, previous in previous_handlers.items():
+            signal.signal(signum, previous)
 
 
 # ============================================================================
@@ -6476,13 +6484,7 @@ def serve_dashboard(
         print("   Runtime controls: dashboard API enabled")
         print("   Stop: Ctrl+C")
 
-        _setup_signal_handlers(server)
-
-        try:
-            server.serve_forever(poll_interval=0.25)
-
-        except KeyboardInterrupt:
-            print("\n⏹️ Dashboard stopped.")
+        _serve_until_interrupt(server)
 
 
 # ============================================================================
