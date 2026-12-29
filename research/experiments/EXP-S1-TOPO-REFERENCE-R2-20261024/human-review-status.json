@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "experiment_id": "EXP-S1-TOPO-REFERENCE-R2-20261024",
+  "human_review_status": "PENDING",
+  "reviewer": null,
+  "reviewed_at": null,
+  "decision": null,
+  "required_decisions": [
+    "accept_scoped_partial_replication",
+    "reject_scoped_claim",
+    "request_revision"
+  ],
+  "evid_promotion_authorized": false,
+  "replication_credit_authorized": false,
+  "maturity_update_authorized": false,
+  "automatic_evidence_promotion": false,
+  "independent_authorship_replication": false,
+  "claim_boundary": "The verifier classifies the project-side Brian2 result at DATA-analysis level only. A human decision is required before EVID or replication-credit changes.",
+  "source_artifacts": [
+    "review_request.json",
+    "report.md",
+    "analysis.json",
+    "manifest.json",
+    "execution-authorization.json"
+  ]
+}

@@ -214,6 +214,7 @@ class StructuralJournalScan:
     committed: tuple[StructuralChangeRecord, ...]
     uncommitted_records: int
     last_sequence: int
+    truncated_tail: bool = False
 
 
 class StructuralJournal:
@@ -240,6 +241,10 @@ class StructuralJournal:
 
     def append(self, record: StructuralChangeRecord) -> None:
         scan = self.scan()
+        if scan.truncated_tail:
+            raise StructuralJournalError(
+                "cannot append to a truncated structural journal"
+            )
         expected = scan.last_sequence + 1
         if record.sequence != expected:
             raise StructuralJournalError(
@@ -258,6 +263,8 @@ class StructuralJournal:
             handle.flush()
 
     def commit(self, sequence: int, tick: int) -> None:
+        if self.scan().truncated_tail:
+            raise StructuralJournalError("cannot commit a truncated structural journal")
         payload = b""
         crc = zlib.crc32(payload) & 0xFFFFFFFF
         header = _RECORD_HEADER.pack(_TYPE_COMMIT, sequence, tick, 0, crc)
@@ -277,9 +284,11 @@ class StructuralJournal:
             os.fsync(handle.fileno())
 
     def scan(self) -> StructuralJournalScan:
+        self._validate_header()
         committed: list[StructuralChangeRecord] = []
         pending: list[StructuralChangeRecord] = []
         last_sequence = 0
+        truncated_tail = False
         with self.path.open("rb") as handle:
             handle.seek(_HEADER.size)
             while True:
@@ -288,6 +297,7 @@ class StructuralJournal:
                 if not raw_header:
                     break
                 if len(raw_header) != _RECORD_HEADER.size:
+                    truncated_tail = True
                     break
                 record_type, sequence, tick, payload_len, expected_crc = (
                     _RECORD_HEADER.unpack(raw_header)
@@ -298,6 +308,7 @@ class StructuralJournal:
                     )
                 payload = handle.read(payload_len)
                 if len(payload) != payload_len:
+                    truncated_tail = True
                     break
                 actual_crc = zlib.crc32(payload) & 0xFFFFFFFF
                 if actual_crc != expected_crc:
@@ -329,7 +340,17 @@ class StructuralJournal:
                     raise StructuralJournalError(
                         f"unknown structural record type {record_type}"
                     )
-        return StructuralJournalScan(tuple(committed), len(pending), last_sequence)
+        return StructuralJournalScan(
+            tuple(committed), len(pending), last_sequence, truncated_tail
+        )
+
+    def require_healthy(self) -> None:
+        """Reject unresolved or incomplete records before topology mutation."""
+        scan = self.scan()
+        if scan.truncated_tail:
+            raise StructuralJournalError("structural journal has a truncated tail")
+        if scan.uncommitted_records:
+            raise StructuralJournalError("structural journal has uncommitted records")
 
     def iter_committed(self) -> Iterator[StructuralChangeRecord]:
         yield from self.scan().committed

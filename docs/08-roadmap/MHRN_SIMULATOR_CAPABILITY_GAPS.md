@@ -91,27 +91,35 @@ Before Playground execution can be treated as a normal MHRN backend, the followi
 ## Simulator capability work packages
 
 ### WP-MODEL-1 — versioned model description contract
+
 Investigate a restricted equation/model representation before attempting a general Brian-compatible DSL. A model artifact must be versioned, hashed and validated before execution.
 
 ### WP-UNITS-1 — dimensional boundary
+
 Introduce explicit physical-unit metadata and dimensional validation at configuration/model boundaries. Internal kernel storage can remain canonical base units; units are not required in the hot path.
 
 ### WP-SYN-1 — generalized synapse rule contract
+
 Define a versioned rule interface that can express current canonical STDP/STP/eligibility behavior first. Arbitrary user code must not bypass determinism, resource or research governance.
 
 ### WP-COMPARTMENT-1 — multicompartment feasibility
+
 Treat dendritic/multicompartment neurons as a separate optional model family, not as a prerequisite for the current point-neuron research programme.
 
 ### WP-ELECTRICAL-1 — gap-junction feasibility
+
 Add only after bidirectional/current-coupled edge semantics are formally separated from spike-event synapses.
 
 ### WP-BENCH-1 — simulator benchmark suite
+
 Create stable workloads with frozen versions and manifests: point-neuron baseline, recurrent delay network, plastic network, sparse scaling workload and external-reference subset. Measure build/codegen, initialization, simulation, memory and result parity separately.
 
 ### WP-INTEROP-1 — Brian 2 reference adapter
+
 Do not use Brian 2 as a hidden implementation backend for MHRN. Build a restricted explicit adapter for preregistered reference comparisons. Map equations/parameters/units/integrator/delays/RNG and record both artifacts.
 
 ### WP-NEUROMORPHIC-1 — external hardware adapters
+
 Loihi 2, Lava, SpiNNaker or similar targets remain optional adapters after canonical MHRN semantics are stable. External backend limitations become part of the execution fingerprint.
 
 ## Research programme
@@ -168,7 +176,6 @@ EVID / bounded claim
 
 This ordering prevents feature parity with another simulator from displacing MHRN's primary scientific requirement: explicit semantics, provenance and reproducible evidence.
 
-
 ## Wave 3 status — execution and verification plane (2026-09-29)
 
 Wave 3 closes two previously mandatory **engineering** gaps:
@@ -189,7 +196,6 @@ The immediate remaining acceleration gap is Wave 4:
 
 Learning, full PAN hyperstate, structural mutation and live closed-loop parity remain separately gated by their existing semantic contracts.
 
-
 ## Frozen-Environment acceptance status — 2026-09-30
 
 The Frozen-Environment programme now has an executable verification layer
@@ -201,7 +207,6 @@ control wired to the canonical parity framework.
 This closes the **verification-instrument gap**, not the scientific
 CPU/CUDA-equivalence question. Physical CUDA D3 remains pending, and no FE
 acceptance result is DATA or EVID by itself.
-
 
 ## Hardware D3 bridge status — 2026-09-30
 
@@ -226,7 +231,6 @@ Hosted CI verifies the adapter and CPU/self parity. Physical CPU-vs-CUDA FE-3
 remains `HARDWARE_ACCEPTANCE_PENDING` until the dedicated RTX-class run
 passes. No DATA/EVID is produced by either bridge or hardware acceptance.
 
-
 ## Frontend integration status projection — 2026-09-30
 
 The dashboard now exposes the canonical acceleration boundary without adding a
@@ -241,6 +245,15 @@ The projection is sourced from `/api/integration/status`. Software FE-3 readines
 and physical RTX acceptance are separate fields. Physical acceptance remains
 fail-closed until a reviewed dated hardware acceptance JSON artifact is present.
 
+## Physical FE-3 acceptance update — 2026-12-29
+
+The reviewed `docs/canonical/HARDWARE_ACCEPTANCE_2026-12-29.json` records a
+physical RTX 3060 pass for Wave-4 D1/D2, the three-seed Builder bridge and the
+three-tick deterministic-target FE-3 live CPU/CUDA trajectory; FE-2 replay
+passed ten repeats. The `--full` recurrent/plasticity hardware matrix was not
+run. Earlier dated pending-status entries describe the state before this run.
+This is engineering verification only. It does not complete the broader
+CUDA-1.6 workload, freeze PAN semantics, authorize Wave 5B, or create DATA/EVID.
 
 ## 2026-10-01 — Wave 5A PAN semantic draft
 

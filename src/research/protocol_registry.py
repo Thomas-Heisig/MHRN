@@ -91,6 +91,8 @@ OPERATIONAL_RUNNERS.update(
         "authorship_responsibility_audit_v1": "run_boundary_audit",
         "control_responsibility_audit_v1": "run_boundary_audit",
         "gateway_learning_boundary_v1": "run_boundary_audit",
+        "gateway_plastic_functional_r1": "run_gateway_plastic_functional",
+        "gateway_rq_programme_r1": "run_gateway_rq_programme",
         "gateway_modality_rules_boundary_v1": "run_boundary_audit",
         "gateway_stability_boundary_v1": "run_boundary_audit",
         "gateway_transfer_boundary_v1": "run_boundary_audit",
@@ -289,7 +291,12 @@ def _validate_prereg_object(
         raise PreregistrationError("Preregistration must be immutable after first run.")
     if frozen.get("human_review_required") is not True:
         raise PreregistrationError("Preregistration must require human review.")
-    if frozen.get("status") not in {"REGISTERED", "FROZEN", "AMENDED"}:
+    if frozen.get("status") not in {
+        "REGISTERED",
+        "FROZEN",
+        "AMENDED",
+        "REVIEW_READY",
+    }:
         raise PreregistrationError("Invalid preregistration freeze status.")
 
 

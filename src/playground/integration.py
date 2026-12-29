@@ -124,16 +124,16 @@ _CANDIDATES: tuple[PromotionCandidate, ...] = (
     PromotionCandidate(
         "closed_loop",
         "Closed Loop / Environment",
-        "FE3_LIVE_ADAPTER_IMPLEMENTED_HARDWARE_ACCEPTANCE_PENDING",
+        "FE3_LIVE_ADAPTER_IMPLEMENTED",
         ("src/playground/closed_loop.py", "src/playground/pan/sandbox.py"),
         ("src/experience/", "src/verification/frozen_environment/"),
-        "PHYSICAL_FE3_HARDWARE_ACCEPTANCE",
+        "CUDA_16_FROZEN_AND_LIVE_PARITY",
         notes=(
             "The canonical Frozen-Environment contract now has a backend-neutral "
             "live-input adapter and a versioned FE-3 deterministic-target manifest. "
-            "CPU/self controls are executable and the physical hardware runner can "
-            "compare CPUReferenceBackend with CUDABackend. Physical RTX acceptance "
-            "must still be executed before FE-3 is marked accepted."
+            "CPU/self controls and a physical CPUReferenceBackend/CUDABackend "
+            "comparison are executable. Current hardware acceptance is reported "
+            "separately from this static integration catalog."
         ),
     ),
     PromotionCandidate(
@@ -147,7 +147,7 @@ _CANDIDATES: tuple[PromotionCandidate, ...] = (
             "src/homeostasis/pan_wave5b_preflight.py",
             "src/self_organization/",
         ),
-        "PAN_CONTRACT_FREEZE_REVIEW_AND_PHYSICAL_FE3_HARDWARE_ACCEPTANCE",
+        "PAN_CONTRACT_FREEZE_AND_EXECUTION_AUTHORIZATION",
         notes=(
             "Wave 5A extracted the backend-neutral PAN semantic draft. Wave 5B now "
             "has a non-executing parity/preflight manifest and fail-closed readiness "

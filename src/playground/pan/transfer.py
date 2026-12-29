@@ -5,6 +5,9 @@ from __future__ import annotations
 from collections.abc import Mapping
 from dataclasses import replace
 from typing import cast
+from collections.abc import Callable
+
+from ..cancellation import CancellationToken
 
 from .cue_controls import cue_control_overrides
 from .cue_decoding import decode_cues
@@ -32,7 +35,11 @@ def _curve(state: dict[str, object], seed: int) -> list[dict[str, object]]:
     ]
 
 
-def run_synaptic_transfer(payload: Mapping[str, object]) -> dict[str, object]:
+def run_synaptic_transfer(
+    payload: Mapping[str, object],
+    cancellation_token: CancellationToken | None = None,
+    progress_callback: Callable[[dict[str, object]], None] | None = None,
+) -> dict[str, object]:
     from ..builder.session import PlaygroundSession
     from ..models import PlaygroundConfig
 
@@ -57,7 +64,12 @@ def run_synaptic_transfer(payload: Mapping[str, object]) -> dict[str, object]:
         "plasticity_rule": "stdp" if pretrain_plasticity else "none",
     }
     pretrain_config = PlaygroundConfig.from_mapping({**payload, **overrides})
-    pretraining = PlaygroundSession(pretrain_config, capture_research_state=True).run()
+    pretraining = PlaygroundSession(
+        pretrain_config,
+        capture_research_state=True,
+        cancellation_token=cancellation_token,
+        progress_callback=progress_callback,
+    ).run()
     trained_state = cast(dict[str, object], pretraining["research_state"])
     checkpoint = SynapticCheckpoint.from_mapping(
         cast(dict[str, object], trained_state["synapses"])
@@ -73,7 +85,11 @@ def run_synaptic_transfer(payload: Mapping[str, object]) -> dict[str, object]:
         ("fresh_synapses", None),
     ):
         result = PlaygroundSession(
-            novel_config, initial_synapses=initial, capture_research_state=True
+            novel_config,
+            initial_synapses=initial,
+            capture_research_state=True,
+            cancellation_token=cancellation_token,
+            progress_callback=progress_callback,
         ).run()
         state = cast(dict[str, object], result["research_state"])
         conditions.append(

@@ -59,6 +59,50 @@ is not claimed to be the final resident high-performance checkpoint design.
 A later wave must promote continuation-critical resident delay/plasticity/PAN
 state into the canonical RuntimeCheckpoint contract.
 
+For the bounded replay backends, `capture_replay_backend_checkpoint(backend)`
+produces a `BackendCheckpoint` suitable for the existing RuntimeBundle V5.
+`restore_replay_backend_checkpoint(backend, checkpoint)` validates backend
+name/version, replay state, canonical configuration and the execution
+fingerprint before restoring. The fingerprint describes the saved full
+configuration, seed, backend identity and completed tick count; it is not a
+hardware/software inventory or proof that a run occurred. Capture requires at
+least one completed tick because the current fingerprint contract excludes
+zero-tick runs. Callers must serialize capture and restore with execution and
+other backend mutation.
+
+RuntimeBundle binds the backend checkpoint to the runtime checkpoint by tick
+and file integrity, but does not establish that their neuron state or topology
+match. Restore through the helper, not the backend's bare `restore`, when the
+checkpoint identity and fingerprint must also be checked. Delayed emissions
+and learning state in this mode are still reconstructed by replay; this is
+not resident CUDA state, PAN state, a structural journal binding or a complete
+execution-provenance record.
+
+CPU and CUDA replay backends validate the complete voltage, adaptation and
+spike output shapes and values before advancing their continuation cursor.
+Invalid output raises an error and leaves the cursor unchanged.
+
+## Fixed-topology identity mapping
+
+The bounded CPU and CUDA replay backends accept an optional version-1 topology
+identity mapping: `topology_identity_version: 1`, `neuron_ids`, and `edge_ids`
+must be supplied together. IDs are unique uint64 values. The neuron array maps
+dense neuron positions to logical IDs, and the edge array maps incoming-CSR
+edge positions to logical IDs, including distinct IDs for parallel edges.
+Counts must match the corresponding CSR state. The mapping is retained in
+snapshots and execution configuration fingerprints. Reported backend spikes
+use ascending logical neuron IDs; voltage and adaptation vectors remain in
+dense neuron order. Existing configurations without the mapping retain their
+original dense IDs and fingerprints.
+
+This mapping is only a fixed-topology replay boundary. IDs are supplied by the
+caller; it does not allocate or verify their identity across topology changes.
+The plasticity kernel still uses CSR positions for ordering and random
+counters, not logical edge IDs. Pending delayed emissions are reconstructed by
+prefix replay, not exported as independently identified events. The productive
+CPU network, dynamic topology, edge-ID persistence and full neuron/synapse
+continuation state remain outside this mapping.
+
 ## Capabilities
 
 Wave-4 capabilities are bounded declarations:
@@ -122,15 +166,16 @@ Wave 4 is Engineering Verification and architecture integration. It creates no
 DATA, EVID, CPU/CUDA scientific-equivalence claim, performance-superiority
 claim, PAN-validity claim or learning-validity claim.
 
-
 ## Post-extraction hardware reacceptance
 
 Wave 4 separates kernel preservation from physical backend reacceptance.
 
 - **Kernel preservation:** PASS. The canonical recurrent and plasticity kernels
   are byte-identical to their frozen Playground source files.
-- **Post-extraction physical backend reacceptance:** PENDING until the canonical
-  facade is rerun on a physical NVIDIA host.
+- **Post-extraction physical backend reacceptance:** PASS for the bounded
+  D1/D2 selection on RTX 3060, recorded in
+  [the 2026-12-29 report](HARDWARE_ACCEPTANCE_2026-12-29.json). The optional
+  full recurrent/plasticity hardware matrix was not run in that acceptance.
 
 Hosted CI must not report the hardware item as passed without an actual CUDA
 device. The canonical RTX-3060 acceptance command is:
@@ -143,8 +188,8 @@ The runner enables `MHRN_TEST_CUDA_HARDWARE=1`, executes the canonical
 CPU-vs-CUDA D1/D2 test and, with `--full`, reruns the historical recurrent
 and plasticity hardware matrix through the compatibility paths.
 
-A successful run remains Engineering Verification. It creates no DATA or EVID
-and does not establish D3 closed-loop equivalence.
+A successful Wave-4 run remains Engineering Verification. It creates no DATA
+or EVID and, by itself, does not establish D3 closed-loop equivalence.
 
 ## Dedicated Wave-4 CI gate
 

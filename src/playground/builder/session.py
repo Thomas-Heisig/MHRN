@@ -10,6 +10,9 @@ import uuid
 from collections import deque
 from contextlib import ExitStack
 from dataclasses import dataclass
+from collections.abc import Callable
+
+from ..cancellation import CancellationToken
 
 from .._isolation import PlaygroundIsolation, playground_manifest
 from ..analysis import analyze_result
@@ -57,6 +60,8 @@ class PlaygroundSession:
     config: PlaygroundConfig
     initial_synapses: SynapticCheckpoint | None = None
     capture_research_state: bool = False
+    cancellation_token: CancellationToken | None = None
+    progress_callback: Callable[[dict[str, object]], None] | None = None
 
     def _prepare(self) -> tuple[NeuronModelSpec, Topology]:
         model = get_neuron_model(self.config.neuron_model)
@@ -86,7 +91,18 @@ class PlaygroundSession:
         return model, topology
 
     def run(self) -> dict[str, object]:
+        def report_progress(tick: int) -> None:
+            if self.progress_callback is not None:
+                self.progress_callback(
+                    {
+                        "tick": tick,
+                        "ticks": self.config.ticks,
+                        "percent": 0.0 if tick <= 0 else min(100.0, tick * 100.0 / self.config.ticks),
+                    }
+                )
+
         started = time.perf_counter()
+        report_progress(0)
         model, topology = self._prepare()
         config = self.config
         rng = random.Random(config.seed ^ 0xB5D)
@@ -401,6 +417,9 @@ class PlaygroundSession:
                         )
 
             for tick in range(config.ticks):
+                if self.cancellation_token is not None:
+                    self.cancellation_token.raise_if_cancelled()
+                report_progress(tick + 1)
                 temporal_dynamics.begin_tick()
                 next_engine, switch_reason = execution_switcher.decide(tick)
                 if (

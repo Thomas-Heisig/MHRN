@@ -44,8 +44,28 @@ def _backend_metric_values(result: RunResult, name: str) -> list[list[float]]:
             ):
                 raise ValueError(f"backend metric {name!r} contains invalid values")
             step_values.append(float(value))
+        if not step_values:
+            raise ValueError(f"backend metric {name!r} must not be empty at any tick")
         values_by_step.append(step_values)
     return values_by_step
+
+
+def _run_tick_error(result: RunResult) -> str | None:
+    requested = result.ticks_requested
+    final_tick = result.final_state.tick
+    if type(requested) is not int or requested < 1:
+        return "ticks_requested must be a positive integer"
+    if type(final_tick) is not int or final_tick < requested:
+        return "final tick cannot precede the requested run"
+    if len(result.steps) != requested:
+        return "step count does not match ticks_requested"
+    first_tick = final_tick - requested + 1
+    if any(
+        type(step.tick) is not int or step.tick != first_tick + index
+        for index, step in enumerate(result.steps)
+    ):
+        return "step ticks must be consecutive and end at the final tick"
+    return None
 
 
 def compare_execution_backend_runs(
@@ -90,8 +110,12 @@ def compare_execution_backend_runs(
 
     reference_ticks = tuple(step.tick for step in reference.steps)
     candidate_ticks = tuple(step.tick for step in candidate.steps)
+    reference_tick_error = _run_tick_error(reference)
+    candidate_tick_error = _run_tick_error(candidate)
     tick_aligned = (
-        reference.ticks_requested == candidate.ticks_requested
+        reference_tick_error is None
+        and candidate_tick_error is None
+        and reference.ticks_requested == candidate.ticks_requested
         and reference_ticks == candidate_ticks
         and reference.final_state.tick == candidate.final_state.tick
     )
@@ -144,6 +168,8 @@ def compare_execution_backend_runs(
     return {
         "passed": tick_aligned and d1.passed and d2_passed,
         "tick_aligned": tick_aligned,
+        "reference_tick_error": reference_tick_error,
+        "candidate_tick_error": candidate_tick_error,
         "D1_spike_event_parity": d1.to_mapping(),
         "D2_state_metrics": d2_results,
         "reference_fingerprint": reference.execution_fingerprint,

@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "status": "DIAGNOSIS_COMPLETE_NO_UNRESOLVED_NUMERICAL_DIVERGENCE_IN_DECLARED_SCOPES",
+  "scope": "Brian2 single-neuron conformance and Stage-1 R2 cross-implementation translation",
+  "single_neuron": {
+    "framework": "Brian2",
+    "version": "2.10.1",
+    "status": "confirmed_within_declared_scope",
+    "conformance_within_1e_8": true,
+    "source": "research/generated/verification/single_neuron_scientific_readiness.json",
+    "boundary": "External single-neuron conformance, not full-network learning, energy, scaling or biological equivalence."
+  },
+  "stage1_r2_translation": {
+    "status": "diagnosed_and_prefreeze_parity_passed",
+    "integrator_pass": true,
+    "reset_pass": true,
+    "synapse_delay_pass": true,
+    "topology_mapping_pass": true,
+    "dynamics_reuse_pass": true,
+    "source": "research/preregistrations/PREREG-S1-TOPO-REFERENCE-R2.freeze.json",
+    "boundary": "No R2 reference DATA were authorized before the recorded freeze/calibration; the partial R2 result is separate project-side DATA."
+  },
+  "r1_history": {
+    "status": "aborted_before_reference_data",
+    "mapping_ambiguity_documented": true,
+    "r1_reference_data_exists": false
+  },
+  "r2_execution": {
+    "status": "PARTIAL_REPLICATION_DATA_LEVEL",
+    "human_review_status": "PENDING",
+    "independent_authorship_replication": false,
+    "automatic_evid_promotion": false,
+    "source": "research/experiments/EXP-S1-TOPO-REFERENCE-R2-20261024/report.md"
+  },
+  "remaining_work": [
+    "complete Human Review",
+    "obtain genuinely independent external authorship replication",
+    "resolve separate matched-5D and CPU/CUDA learning contracts"
+  ],
+  "claim_boundary": "The diagnosis closes numerical/translation ambiguity inside the declared single-neuron and Stage-1 R2 scopes. It does not declare universal Brian2 equivalence, external replication, EVID or biological validity."
+}

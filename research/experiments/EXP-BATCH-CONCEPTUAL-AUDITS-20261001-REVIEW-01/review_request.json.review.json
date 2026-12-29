@@ -1,0 +1,8 @@
+{
+  "artifact_path": "experiments/EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-01/review_request.json",
+  "review_status": "accepted_as_interpretation",
+  "reviewer": "Thomas Heisig",
+  "reviewed_at": "2026-12-29T18:33:55.352303+00:00",
+  "comments": "Review-Befund: EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-01\nDas Review ist konzeptionell konsistent, aber noch nicht abschließend entscheidungsfähig.\n\nStatus: PENDING\nEinordnung: Methodentemplate-/Konzeptaudit\nDirekter Hypothesentest: false\nNative SNN-Ausführung: false\nWissenschaftliche Evidenz: false\nAutomatische Evidenzförderung: deaktiviert\nDie Aufzeichnung entspricht der Governance im review_request.json. Insbesondere bleiben Human Review und Evidenzstatus getrennt.\n\nMaßgebliche Grenzen\nDie 12 Läufe erzeugen nur audit_template_generated-DATA.\naudit_complete=false ist hier korrekt, weil ein Konzepttemplate keine abgeschlossene wissenschaftliche Bewertung ersetzt.\nDie Prüfung bleibt semantisch NOT_AUTOMATICALLY_CLASSIFIED.\nDer Lauf entstand bei dirty Git-State (git.dirty=true) und ist daher nicht promotionsfähig.\nEine Interpretation darf RQ-CNS-105 / H-CNS-105-A weder bestätigen noch widerlegen.\nDisposition: accepted_as_interpretation darf allenfalls als methodische Human-Interpretation erfolgen. Eine DATA-/EVID-Promotion oder wissenschaftliche Zustimmung ist nicht zulässig.",
+  "artifact_content_digest": "1dd058b59dfc7ed9f4f782e2a54bf3d1c766db6027462e933345affb09122bc2"
+}

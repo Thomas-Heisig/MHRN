@@ -4,6 +4,8 @@ from typing import Literal, TypedDict
 
 from scripts.benchmark_ladder import run_tier
 from scripts.benchmark_plastic_network import assess_stability, run_benchmark
+import json
+import pytest
 
 
 class _TopologyReplayBenchmarkOptions(TypedDict):
@@ -140,3 +142,35 @@ def test_benchmark_seed_replays_topology_and_changes_it_across_seeds() -> None:
 
     assert first["topology_sha256"] == replay["topology_sha256"]
     assert first["topology_sha256"] != independent["topology_sha256"]
+
+
+def test_upper_stage3_point_requires_explicit_host_authorization() -> None:
+    with pytest.raises(ValueError, match="upper-host-authorization"):
+        run_benchmark(
+            neuron_count=100_000,
+            synapse_count=10_000_000,
+            epochs=1,
+            memory_budget_bytes=30 * 1024**3,
+        )
+
+
+def test_upper_stage3_point_rejects_not_authorized_contract(tmp_path) -> None:
+    contract = tmp_path / "host.json"
+    contract.write_text(
+        json.dumps(
+            {
+                "schema_version": 1,
+                "status": "NOT_AUTHORIZED",
+                "execution": {"authorized": False},
+            }
+        ),
+        encoding="utf-8",
+    )
+    with pytest.raises(ValueError, match="not granted"):
+        run_benchmark(
+            neuron_count=100_000,
+            synapse_count=10_000_000,
+            epochs=1,
+            memory_budget_bytes=30 * 1024**3,
+            upper_host_authorization=contract,
+        )

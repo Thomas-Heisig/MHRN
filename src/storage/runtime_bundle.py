@@ -16,6 +16,10 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, cast
 
+from src.embodiment.neural_io_backend import (
+    is_bounded_neural_io_state,
+    validate_neural_io_backend_binding,
+)
 from src.embodiment.neural_io_contracts import CodecStreamState
 from src.memory.layer import MemoryWorldModel, MemoryWorldModelError
 from src.memory.neural_episodic import (
@@ -34,6 +38,22 @@ from .checkpoint import (
 
 class RuntimeBundleError(ValueError):
     """Raised when a runtime/cognition bundle is incomplete or inconsistent."""
+
+
+def _validate_io_backend_binding(
+    codec_stream_state: CodecStreamState | None,
+    backend_checkpoint: BackendCheckpoint | None,
+) -> None:
+    if codec_stream_state is None or not is_bounded_neural_io_state(
+        codec_stream_state
+    ):
+        return
+    if backend_checkpoint is None:
+        raise RuntimeBundleError("neural-I/O session requires a backend checkpoint")
+    try:
+        validate_neural_io_backend_binding(codec_stream_state, backend_checkpoint.state)
+    except ValueError as error:
+        raise RuntimeBundleError("neural-I/O backend checkpoint mismatch") from error
 
 
 def _sha256(path: Path) -> str:
@@ -120,6 +140,7 @@ def write_runtime_bundle(
         raise RuntimeBundleError(
             "backend checkpoint tick does not match runtime checkpoint tick"
         )
+    _validate_io_backend_binding(codec_stream_state, backend_checkpoint)
     directory.mkdir(parents=True, exist_ok=True)
     runtime_path = directory / f"{name}.checkpoint.json"
     cognition_path = directory / f"{name}.cognition.json"
@@ -421,6 +442,7 @@ def read_runtime_bundle(manifest_path: Path) -> RuntimeBundle:
                     "backend checkpoint tick does not match runtime checkpoint tick"
                 )
 
+    _validate_io_backend_binding(codec_stream_state, backend_checkpoint)
     return RuntimeBundle(
         checkpoint,
         cognition,

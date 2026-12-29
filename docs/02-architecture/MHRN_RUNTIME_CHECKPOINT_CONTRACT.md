@@ -27,6 +27,11 @@ Experience Engine refuses to overwrite an already-configured stream state
 unless its stream and codec-contract identities match the saved state.
 RuntimeBundle schema 5 can additionally bind a backend-neutral `BackendState`
 and execution fingerprint to the same runtime tick and backend version.
+For a bounded backend Neural-I/O session, the codec-stream sidecar can also
+bind one frame's continuation cursor and output counts to the exact backend
+state. The caller supplies the original frame and session parameters on
+restore; RuntimeBundle checks the session/backend pair but does not itself
+capture or restore the live session.
 The experience sidecar integrity-binds the environment snapshot and RNG
 fingerprint, stable sensor source identity, experience/decoder contract id,
 task-outcome configuration, embodiment safety and dispatch state, last
@@ -40,8 +45,8 @@ already-active emergency stop. A continue-equivalence test compares the
 uninterrupted suffix with restore-and-continue across environment feedback,
 memory, learning rewards, profile, neural episodic memory, and audit actions.
 
-This closes only the deterministic simulated Experience Engine slice. It does
-not implement canonical CUDA/PAN/Neural-I/O checkpoints or physical/hybrid
+These are bounded deterministic continuation slices. They do not implement
+the complete canonical CUDA/PAN/Neural-I/O checkpoint or physical/hybrid
 continuation and must not be used to claim those broader contracts.
 
 ## Contract id

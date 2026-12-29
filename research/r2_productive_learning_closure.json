@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "status": "R2_EVIDENCE_PACKAGE_COMPLETE_REVIEW_AND_REPLICATION_OPEN",
+  "preregistered_protocol": "PREREG-SNN005-HOLDOUT-R2",
+  "experiment_id": "EXP-SNN005-HOLDOUT-R2-20260919",
+  "research_question": "RQ-SNN-005",
+  "hypothesis": "H-SNN-005-A",
+  "execution": {
+    "status": "supported_within_preregistered_protocol",
+    "seed_count": 16,
+    "run_count": 80,
+    "holdout_episodes_per_arm_seed": 40,
+    "evaluation_ticks_per_episode": 12,
+    "human_review_status": "PENDING",
+    "independent_replication": false
+  },
+  "runner_closure": {
+    "preregistration": "PREREG-GEN-001",
+    "minimum_confirmatory_seeds": 20,
+    "validation_episodes_executed": true,
+    "holdout_episodes_executed": true,
+    "partition_counts_declared_only": false,
+    "learning_off_sham_controls": ["learning_off", "sham_replay"],
+    "automatic_evidence_promotion": false
+  },
+  "open_gates": [
+    "completed human scientific evidence review",
+    "independent replication or independent review",
+    "explicit evidence-engine promotion if warranted"
+  ],
+  "claim_boundary": "The R2 package has preregistered held-out execution and bounded controls. It does not establish general intelligence, biological equivalence, scaling or independent external replication.",
+  "automatic_promotion": false
+}

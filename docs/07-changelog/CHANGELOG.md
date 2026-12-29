@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-29 - TODO organization
+
+- Moved 40 fully completed TODO groups to the
+  [historical completion archive](2026-12-29_TODO_COMPLETED.md), preserving
+  their scope and limitations. Mixed groups and open gates remain in the
+  [active TODO](../08-roadmap/TODO.md).
+- Identified the early benchmark/reference suite as a feasible next engineering
+  step. Scientific review, execution authorization and EVID remain separate.
+
 ## 2026-10-17 - Alpha.8 pre-release and Zenodo archive verified
 
 - Published GitHub pre-release `v0.6.0-alpha.8` on source freeze

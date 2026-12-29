@@ -5,6 +5,8 @@ from typing import Any, cast
 
 import pytest
 
+import json
+
 from src.embodiment.gateway_runtime import (
     GatewayCondition,
     GatewayGuardError,
@@ -137,3 +139,100 @@ def test_gateway_checkpoint_persists_and_restores(tmp_path: Path) -> None:
     runtime.persist(path)
     restored = GatewayRuntime.load(path)
     assert restored.status() == runtime.status()
+
+
+def test_functional_plastic_protocol_is_registered_but_not_authorized() -> None:
+    root = Path(__file__).resolve().parents[1]
+    prereg = json.loads(
+        (
+            root
+            / "research/preregistrations/PREREG-GW-PLASTIC-FUNCTIONAL-R1.json"
+        ).read_text(encoding="utf-8")
+    )
+    freeze = json.loads(
+        (
+            root
+            / "research/preregistrations/PREREG-GW-PLASTIC-FUNCTIONAL-R1.freeze.json"
+        ).read_text(encoding="utf-8")
+    )
+    catalog = json.loads(
+        (
+            root
+            / "research/protocols/catalog-completion.operational.json"
+        ).read_text(encoding="utf-8")
+    )
+    entry = next(
+        item
+        for item in catalog["protocols"]
+        if item["id"] == "gateway_plastic_functional_r1"
+    )
+    assert prereg["research_question"] == "RQ-GW-001"
+    assert prereg["hypothesis"] == "H-GW-001-A"
+    assert len(prereg["seed_strategy"]["seeds"]) == 12
+    assert len(prereg["fixed_input_frames"]) == 4
+    assert prereg["stopping_rule"]["maximum_ticks"] == 64
+    assert prereg["freeze"]["execution_authorized"] is False
+    assert entry["execution_kind"] == "functional_experiment"
+    assert entry["direct_test_of_hypothesis"] is True
+    assert entry["scientific_evidence"] is False
+    assert entry["automatic_evidence_promotion"] is False
+    assert freeze["freeze_status"] == "REVIEW_READY_NOT_FROZEN"
+    assert freeze["execution_authorized"] is False
+
+
+def test_functional_plastic_runner_fails_closed_without_authorization() -> None:
+    from src.research.experiment_suite import run_gateway_plastic_functional
+
+    with pytest.raises(ValueError, match="not frozen|not authorized"):
+        run_gateway_plastic_functional({}, seeds=(2101,), ticks=64)
+
+
+def test_gateway_rq_programme_is_complete_and_fail_closed() -> None:
+    root = Path(__file__).resolve().parents[1]
+    prereg = json.loads(
+        (
+            root
+            / "research/preregistrations/gateway_rq_programme_r1.json"
+        ).read_text(encoding="utf-8")
+    )
+    freeze = json.loads(
+        (
+            root
+            / "research/preregistrations/gateway_rq_programme_r1.freeze.json"
+        ).read_text(encoding="utf-8")
+    )
+    catalog = json.loads(
+        (
+            root
+            / "research/protocols/catalog-completion.operational.json"
+        ).read_text(encoding="utf-8")
+    )
+    entry = next(
+        item
+        for item in catalog["protocols"]
+        if item["id"] == "gateway_rq_programme_r1"
+    )
+    assert set(prereg["research_questions"]) == {
+        "RQ-GW-001",
+        "RQ-GW-002",
+        "RQ-GW-003",
+        "RQ-GW-004",
+        "RQ-GW-005",
+        "RQ-GW-006",
+        "RQ-GW-007",
+    }
+    assert len(prereg["seed_strategy"]["seeds"]) >= 12
+    assert prereg["analysis_plan"]["human_review_required"] is True
+    assert prereg["execution_authorized"] is False
+    assert prereg["automatic_evidence_promotion"] is False
+    assert entry["execution_kind"] == "functional_experiment"
+    assert entry["direct_test_of_hypothesis"] is True
+    assert freeze["freeze_status"] == "REVIEW_READY_NOT_FROZEN"
+    assert freeze["execution_authorized"] is False
+
+
+def test_gateway_rq_programme_runner_fails_closed_before_review() -> None:
+    from src.research.experiment_suite import run_gateway_rq_programme
+
+    with pytest.raises(ValueError, match="not frozen|not authorized"):
+        run_gateway_rq_programme({}, seeds=tuple(range(2201, 2213)), ticks=64)

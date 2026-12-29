@@ -75,6 +75,36 @@ def test_profile_load_modes_and_safe_archive_delete(tmp_path: Path) -> None:
         service.delete("WESEN-0002")
 
 
+def test_profile_state_accepts_only_complete_canonical_restore_binding(tmp_path: Path) -> None:
+    service = ProfileService(tmp_path / "profiles")
+    service.create(name="Canonical Restore")
+    snapshot = tmp_path / "state.b5d"
+    snapshot.write_bytes(b"state")
+    journal = tmp_path / "state.b5d.journal"
+    journal.write_bytes(b"journal")
+    checkpoint = tmp_path / "state.checkpoint.json"
+    checkpoint.write_text("{}", encoding="utf-8")
+    config = tmp_path / "runtime.json"
+    config.write_text("{}", encoding="utf-8")
+    recovered = tmp_path / "recovered.b5d"
+
+    bound = service.save_state(
+        "WESEN-0001",
+        snapshot,
+        restore_artifacts={
+            "journal_path": journal,
+            "checkpoint_path": checkpoint,
+            "config_path": config,
+            "recovered_path": recovered,
+        },
+    )
+    binding = bound["snapshot_binding"]
+    assert binding["kind"] == "canonical_restore"
+    assert binding["snapshot_path"] == str(snapshot)
+    assert binding["journal_path_digest"]
+    assert service.load("WESEN-0001", with_state=True)["runtime_applied"] is False
+
+
 def test_profile_schema_and_security_boundaries(tmp_path: Path) -> None:
     service = ProfileService(tmp_path / "profiles")
     profile = service.create()
@@ -89,6 +119,38 @@ def test_profile_schema_and_security_boundaries(tmp_path: Path) -> None:
         zipped.writestr("../escape.json", "bad")
     with pytest.raises(ProfileValidationError, match="unsafe"):
         service.import_zip(archive.getvalue(), profile_id="WESEN-0002")
+
+
+def test_autonomous_profile_mutation_remains_locked_and_rollback_is_explicit(
+    tmp_path: Path,
+) -> None:
+    service = ProfileService(tmp_path / "profiles")
+    original = service.create(name="Original")
+
+    tampered = json.loads(json.dumps(original))
+    tampered["provenance"]["autonomous_profile_mutation"] = {
+        "enabled": True,
+        "status": "unlocked",
+    }
+    with pytest.raises(ProfileValidationError, match="locked"):
+        service.create(
+            tampered,
+            profile_id="WESEN-0002",
+            name="Tampered",
+        )
+
+    revised = service.update(
+        "WESEN-0001",
+        {"name": "Operator Revision"},
+        reason="operator_test",
+    )
+    rolled_back = service.rollback("WESEN-0001", 1)
+    assert rolled_back["revision"] == revised["revision"] + 1
+    assert rolled_back["name"] == "Original"
+    assert rolled_back["provenance"]["autonomous_profile_mutation"] == {
+        "enabled": False,
+        "status": "locked",
+    }
 
 
 def test_profile_export_import_roundtrip(tmp_path: Path) -> None:

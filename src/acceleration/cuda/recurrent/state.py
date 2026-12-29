@@ -4,13 +4,15 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 from collections.abc import Mapping, Sequence
-from dataclasses import asdict, replace
+from dataclasses import asdict, fields, replace
 
 from src.runtime.backend import BackendState
+from src.runtime.topology_identity import TOPOLOGY_IDENTITY_VERSION
 
 from ..plasticity.reference import SynapseConfig
-from .backend import RecurrentInputs, validate_recurrent_inputs
+from .backend import RecurrentInputs, _bounded_number, validate_recurrent_inputs
 
 
 def stable_digest(value: object) -> str:
@@ -56,7 +58,16 @@ def validate_checkpoint(
 def canonical_float(value: object, *, field: str) -> float:
     if isinstance(value, bool) or not isinstance(value, (int, float)):
         raise ValueError(f"{field} must be numeric")
-    return float(value)
+    try:
+        return float(value)
+    except OverflowError as exc:
+        raise ValueError(f"{field} is outside the numeric range") from exc
+
+
+def canonical_bool(value: object, *, field: str) -> bool:
+    if type(value) is not bool:
+        raise ValueError(f"{field} must be a boolean")
+    return value
 
 
 def recurrent_inputs_to_mapping(inputs: RecurrentInputs) -> dict[str, object]:
@@ -74,9 +85,19 @@ def recurrent_inputs_to_mapping(inputs: RecurrentInputs) -> dict[str, object]:
         "dt_ms": inputs.dt_ms,
         "rewards": list(inputs.rewards),
     }
-    result["synapses"] = (
-        asdict(inputs.synapses) if inputs.synapses is not None else None
-    )
+    if inputs.synapses is None:
+        result["synapses"] = None
+    else:
+        synapses = asdict(inputs.synapses)
+        if inputs.synapses.rule_version is None:
+            del synapses["rule_version"]
+        result["synapses"] = synapses
+    if inputs.neuron_ids is not None:
+        result["neuron_ids"] = list(inputs.neuron_ids)
+    if inputs.edge_ids is not None:
+        result["edge_ids"] = list(inputs.edge_ids)
+    if inputs.neuron_ids is not None and inputs.edge_ids is not None:
+        result["topology_identity_version"] = TOPOLOGY_IDENTITY_VERSION
     return result
 
 
@@ -105,21 +126,43 @@ def recurrent_inputs_from_mapping(
 ) -> RecurrentInputs:
     if type(seed) is not int or not 0 <= seed <= 0xFFFFFFFF:
         raise ValueError("seed must be uint32")
+    identity_fields = {"neuron_ids", "edge_ids", "topology_identity_version"}
+    present_identity_fields = identity_fields.intersection(config)
+    if present_identity_fields and present_identity_fields != identity_fields:
+        raise ValueError(
+            "topology identity version, neuron_ids and edge_ids are required together"
+        )
+    if present_identity_fields and (
+        type(config["topology_identity_version"]) is not int
+        or config["topology_identity_version"] != TOPOLOGY_IDENTITY_VERSION
+    ):
+        raise ValueError("unsupported topology identity version")
     raw_synapses = config.get("synapses")
     synapses: SynapseConfig | None = None
     if raw_synapses is not None:
         if not isinstance(raw_synapses, Mapping):
             raise ValueError("synapses must be a mapping or null")
+        allowed_fields = {item.name for item in fields(SynapseConfig)}
+        unknown_fields = [key for key in raw_synapses if key not in allowed_fields]
+        if unknown_fields:
+            raise ValueError(f"synapses contains unknown fields: {unknown_fields!r}")
         supplied_seed = canonical_int(
             raw_synapses.get("seed", seed), field="synapses.seed"
         )
         if supplied_seed != seed:
             raise ValueError("backend seed must match synapse seed")
+        raw_rule_version = raw_synapses.get("rule_version")
+        if "rule_version" in raw_synapses and not isinstance(raw_rule_version, str):
+            raise ValueError("synapses.rule_version must be a string")
         synapses = SynapseConfig(
-            stdp=bool(raw_synapses.get("stdp", True)),
-            stp=bool(raw_synapses.get("stp", True)),
-            reward_modulated=bool(raw_synapses.get("reward_modulated", True)),
+            stdp=canonical_bool(raw_synapses.get("stdp", True), field="synapses.stdp"),
+            stp=canonical_bool(raw_synapses.get("stp", True), field="synapses.stp"),
+            reward_modulated=canonical_bool(
+                raw_synapses.get("reward_modulated", True),
+                field="synapses.reward_modulated",
+            ),
             seed=seed,
+            rule_version=raw_rule_version,
             learning_rate=canonical_float(
                 raw_synapses.get("learning_rate", 0.2),
                 field="synapses.learning_rate",
@@ -164,6 +207,16 @@ def recurrent_inputs_from_mapping(
             dt_ms=canonical_float(config.get("dt_ms", 1.0), field="dt_ms"),
             synapses=synapses,
             rewards=_tuple_float(config.get("rewards", ()), field="rewards"),
+            neuron_ids=(
+                _tuple_int(config["neuron_ids"], field="neuron_ids")
+                if "neuron_ids" in config
+                else None
+            ),
+            edge_ids=(
+                _tuple_int(config["edge_ids"], field="edge_ids")
+                if "edge_ids" in config
+                else None
+            ),
         )
     except KeyError as exc:
         raise ValueError(f"missing recurrent config field: {exc.args[0]}") from exc
@@ -198,6 +251,8 @@ def set_external_tick_config(
         canonical_float(value, field=f"currents[{index}]")
         for index, value in enumerate(currents)
     ]
+    if any(not _bounded_number(value) for value in row):
+        raise ValueError("currents must be finite and in the recurrent numeric range")
     start = tick * n
     external[start : start + n] = row
     config["external"] = external
@@ -213,6 +268,22 @@ def prefix_inputs(inputs: RecurrentInputs, ticks: int) -> RecurrentInputs:
         external=inputs.external[: ticks * n],
         rewards=inputs.rewards[:ticks] if inputs.synapses is not None else (),
     )
+
+
+def validate_recurrent_outputs(
+    outputs: Mapping[str, object], *, n_neurons: int, ticks: int
+) -> None:
+    """Validate the complete replay prefix before advancing its cursor."""
+    for field in ("voltage", "adaptation", "spikes"):
+        values = outputs.get(field)
+        if not isinstance(values, list) or len(values) != n_neurons * ticks:
+            raise ValueError(f"{field} output has invalid shape")
+        for value in values:
+            if field == "spikes":
+                if canonical_int(value, field="spike output") not in (0, 1):
+                    raise ValueError("recurrent spike output must contain only 0 or 1")
+            elif not math.isfinite(canonical_float(value, field=f"{field} output")):
+                raise ValueError("recurrent output must contain only finite state")
 
 
 def step_payload(
@@ -246,3 +317,31 @@ def step_payload(
             for value in spikes_raw[start:stop]
         ],
     }
+
+
+def logical_spike_ids(
+    spikes: Sequence[object], config: Mapping[str, object]
+) -> tuple[int, ...]:
+    """Map dense output positions to explicitly supplied logical neuron IDs."""
+
+    raw_ids = config.get("neuron_ids")
+    if raw_ids is None:
+        return tuple(index for index, value in enumerate(spikes) if value == 1)
+    ids = _tuple_int(raw_ids, field="neuron_ids")
+    if len(ids) != len(spikes):
+        raise ValueError("neuron_ids must match the spike output shape")
+    return tuple(sorted(ids[index] for index, value in enumerate(spikes) if value == 1))
+
+
+def neuron_ids_in_dense_order(config: Mapping[str, object]) -> tuple[int, ...]:
+    """Return logical neuron IDs without sorting away their dense positions."""
+    count = canonical_int(config.get("n_neurons"), field="n_neurons")
+    raw_ids = config.get("neuron_ids")
+    ids = (
+        tuple(range(count))
+        if raw_ids is None
+        else _tuple_int(raw_ids, field="neuron_ids")
+    )
+    if len(ids) != count or len(set(ids)) != count:
+        raise ValueError("neuron_ids must uniquely match the dense neuron shape")
+    return ids

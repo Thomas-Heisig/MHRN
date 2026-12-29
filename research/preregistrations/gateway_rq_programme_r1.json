@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.0",
+  "preregistration_id": "PREREG-GW-RESEARCH-PROGRAMME-R1",
+  "protocol_id": "gateway_rq_programme_r1",
+  "research_question": "RQ-GW-001",
+  "hypothesis": "H-GW-001-A",
+  "status": "REVIEW_READY_NOT_FROZEN",
+  "execution_authorized": false,
+  "research_questions": [
+    "RQ-GW-001",
+    "RQ-GW-002",
+    "RQ-GW-003",
+    "RQ-GW-004",
+    "RQ-GW-005",
+    "RQ-GW-006",
+    "RQ-GW-007"
+  ],
+  "hypotheses": [
+    "H-GW-001-A",
+    "H-GW-002-A",
+    "H-GW-003-A",
+    "H-GW-004-A",
+    "H-GW-005-A",
+    "H-GW-006-A",
+    "H-GW-007-A"
+  ],
+  "mode": "CONFIRMATORY_GATEWAY_PROGRAMME",
+  "conditions": ["frozen", "random", "shuffle", "plastic"],
+  "seed_strategy": {
+    "minimum_independent_seeds": 12,
+    "seeds": [2201, 2202, 2203, 2204, 2205, 2206, 2207, 2208, 2209, 2210, 2211, 2212]
+  },
+  "maximum_ticks": 64,
+  "primary_outcomes": [
+    "reward_weighted_acceptance",
+    "plasticity_updates",
+    "structural_changes",
+    "resource_limit_violations"
+  ],
+  "stopping_rule": {
+    "maximum_ticks": 64,
+    "stop_on_resource_limit": true,
+    "stop_on_runtime_error": true,
+    "post_hoc_stop_prohibited": true
+  },
+  "inclusion_criteria": [
+    "complete fixed input frame sequence",
+    "complete seed-condition pair",
+    "no missing data"
+  ],
+  "exclusion_criteria": [
+    "seed replacement after outcome inspection",
+    "post-hoc stopping",
+    "missing frame",
+    "outcome leakage"
+  ],
+  "fixed_input_frames": [
+    [1.0, 0.25, 0.5],
+    [0.5, 1.0, 0.25],
+    [0.25, 0.5, 1.0],
+    [1.0, 0.75, 0.5]
+  ],
+  "analysis_plan": {
+    "unit": "independent_seed",
+    "statistical_comparisons": [
+      "paired primary contrast plastic_minus_frozen",
+      "paired robustness plastic_minus_random",
+      "paired robustness plastic_minus_shuffle"
+    ],
+    "uncertainty": "20000-resample paired percentile bootstrap",
+    "bootstrap_seed": 20261229,
+    "failure_rule": "Missing pairs, runtime errors or resource-limit violations are inconclusive.",
+    "human_review_required": true
+  },
+  "ai_authority_boundaries": {
+    "promotion": false,
+    "writes": false,
+    "interpretation_only": true
+  },
+  "freeze": {
+    "status": "REVIEW_READY",
+    "immutable_after_first_run": true,
+    "human_review_required": true,
+    "execution_authorized": false
+  },
+  "automatic_evidence_promotion": false,
+  "scientific_evidence": false,
+  "claim_boundary": "The package may support only declared technical gateway outcomes; it does not establish general cognition or consciousness."
+}

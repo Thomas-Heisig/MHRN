@@ -260,3 +260,20 @@ class LiveInputExecutionBackend(ExecutionBackend, Protocol):
     def set_external_tick(self, tick: int, currents: Sequence[float]) -> None:
         """Set external currents for exactly the current continuation tick."""
         ...
+
+
+@runtime_checkable
+class NeuralIOExecutionBackend(LiveInputExecutionBackend, Protocol):
+    """Live backend exposing logical neuron IDs in current dense-state order."""
+
+    def neuron_ids_in_dense_order(self) -> tuple[int, ...]:
+        """Return the logical ID corresponding to each current vector slot."""
+        ...
+
+    def time_step_ms(self) -> float:
+        """Return the physical duration of one backend tick in milliseconds."""
+        ...
+
+    def remaining_ticks(self) -> int:
+        """Return the number of ticks available before the configured limit."""
+        ...

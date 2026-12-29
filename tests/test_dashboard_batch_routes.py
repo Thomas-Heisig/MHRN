@@ -83,6 +83,7 @@ def test_workflow_catalog_and_batch_routes_are_reachable(monkeypatch: Any) -> No
         timeline = json.loads(timeline_body)
         assert {source["name"] for source in timeline["sources"]} == {
             "TODO",
+            "TODO_ARCHIVE",
             "ROADMAP",
             "CHANGELOG",
             "RELEASE",

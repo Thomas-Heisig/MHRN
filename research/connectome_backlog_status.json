@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "status": "PROGRAMME_BOUNDARY_COMPLETE_CONFIRMATORY_WORK_OPEN",
+  "release_blocking": false,
+  "biological_reference": {
+    "status": "NOT_ACQUIRED",
+    "licensed_subset": false,
+    "pinned_artifact": false,
+    "exact_source_model_replication": false,
+    "independent_validation": false,
+    "required_evidence": [
+      "licensed and pinned source subset",
+      "source dataset and model version digests",
+      "exact source parameters and transformation log",
+      "independent expected outcomes",
+      "independent reviewer or replication team"
+    ]
+  },
+  "tracks": {
+    "three_factor_sensorimotor_learning": {
+      "status": "scope_prepared_confirmatory_run_open",
+      "remaining": ["native eligibility/reward adapter", "frozen and random controls", "disjoint holdout", "prospective review"]
+    },
+    "sensor_compensation_homeostasis_efference_morphology": {
+      "status": "scope_prepared_confirmatory_runs_open",
+      "remaining": ["adapter review", "matched conditions", "independent seeds", "human review"]
+    },
+    "wesen_reference_modes": {
+      "status": "scope_prepared_implementation_boundary",
+      "required": ["live", "replay", "reference", "causal intervention links", "File Viewer inspection"],
+      "no_claim": "labels alone do not establish biological or scientific validity"
+    },
+    "confirmatory_replication": {
+      "status": "open",
+      "independent_runs": false,
+      "human_review": "NOT_PERFORMED",
+      "automatic_evidence_promotion": false
+    }
+  },
+  "claim_boundary": "Synthetic graphs and native screens are engineering/data diagnostics only. They do not establish pinned licensed biological replication, exact source-model agreement or accepted scientific EVID."
+}

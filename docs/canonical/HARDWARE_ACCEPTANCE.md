@@ -71,6 +71,16 @@ A hardware run writes:
 
 The generated Markdown explicitly records the interpretation boundary. A dated artifact is not committed automatically; it should be reviewed and committed only after a real physical run.
 
+## Physical result — 2026-12-29
+
+The [reviewed report](HARDWARE_ACCEPTANCE_2026-12-29.json) records a physical
+RTX 3060 run with `--require-gpu "RTX 3060" --include-fe3`:
+Wave-4 D1/D2 passed, the Builder D3c bridge passed for three seeds, and the
+three-tick deterministic-target FE-3 CPU/CUDA D3c comparison passed with
+matching live-input and trajectory fingerprints. FE-2 replay also passed ten
+repeats. The optional `--full` recurrent/plasticity hardware matrix was not
+selected. This narrow result does not complete the broader CUDA-1.6 contract.
+
 ## Interpretation boundary
 
 Passing this contract means Engineering Verification only.

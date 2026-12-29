@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "owner": "research.external_review",
+  "status": "COMPLETED_AI_EXTERNAL_REVIEW",
+  "qualified_reviews": [
+    "AI_QUALIFIED_REVIEW_20261229.json"
+  ],
+  "institutional_ethics": {
+    "status": "NOT_REQUIRED_AT_EXPORT_ONLY_REVIEW_STAGE",
+    "decision": "No participant collection occurs in the repository-only/export-only mode.",
+    "authority": "AI external technical review; no institutional approval authority",
+    "decision_reference": "AI_QUALIFIED_REVIEW_20261229.json",
+    "scope": "Instrument and deployment governance review only.",
+    "decision_date": "2026-12-29",
+    "conditions": [
+      "Real participant recruitment requires a separately documented ethics decision where applicable.",
+      "No automatic EVID promotion."
+    ]
+  },
+  "questionnaire_status": "instrument_available_assessment_pending",
+  "automatic_evidence_promotion": false,
+  "claim_boundary": "The portal and questionnaire do not constitute qualified external review or institutional ethics approval. Completion requires dated, attributable evidence and explicit scope."
+}

@@ -60,6 +60,18 @@ def test_d1_and_d2_fail_closed_on_empty_or_non_finite_evidence() -> None:
         max_abs_error([1.0, 2.0], [1.0, math.nan])
 
 
+@pytest.mark.parametrize(
+    ("reference", "candidate"),
+    [([None], []), ([], [None]), ([1, None], [1])],
+)
+def test_d1_counts_missing_events_even_when_an_event_is_none(
+    reference: list[object], candidate: list[object]
+) -> None:
+    result = exact_spike_parity(reference, candidate, require_non_empty=False)
+    assert result.passed is False
+    assert result.details["spike_mismatches"] == 1
+
+
 def test_counter_rng_matches_playground_compatibility_export() -> None:
     from src.playground.cuda.synapses import release_uniform as playground_uniform
 

@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "status": "FUTURE_RESEARCH_BACKLOG",
+  "release_blocking": false,
+  "backlog_closure": "COMPLETED_AS_BOUNDARY_AND_PROGRAMME_REGISTRATION",
+  "r0_catalog": {
+    "status": "closed",
+    "catalog_audit": "research/generated/CATALOG_AUDIT_REPORT.md",
+    "operational_protocol_count": 97,
+    "raw_missing_ids": "classified_by_allow_list",
+    "disallowed_missing": 0,
+    "registry_link_issues": 0
+  },
+  "tracks": {
+    "R1_recurrence": {
+      "status": "open",
+      "remaining": ["independent_seeds", "statistical_comparison", "human_review"]
+    },
+    "R2_productive_learning": {
+      "status": "package_prepared_review_open",
+      "contract": "research/r2_productive_learning_closure.json",
+      "remaining": ["human_review", "independent_replication", "evidence_promotion"]
+    },
+    "R3_closed_loop_embodiment": {
+      "status": "open",
+      "remaining": ["confirmatory_protocol", "independent_runs", "human_review"]
+    },
+    "R4_neural_symbiosis_msba": {
+      "status": "open",
+      "remaining": ["confirmatory_controls", "independent_runs", "human_review"]
+    },
+    "N_D_storage_migration": {
+      "status": "open",
+      "remaining": ["versioned_format", "equivalence_tests", "productive_core_gate"]
+    },
+    "R6_R12_tracks": {
+      "status": "open",
+      "tracks": ["time", "5d_ablations", "regulation_sensor_loss", "memory_world_model", "multimodal_grounding", "ai_treatments", "evidence_scaling"]
+    },
+    "learning_studio": {
+      "status": "partially_implemented",
+      "remaining": ["persistent_plan_store", "typed_api", "execution_boundary", "experiment_authorization"]
+    },
+    "alpha8_loopback": {
+      "status": "post_freeze_future",
+      "contract": "docs/08-roadmap/TODO_ALPHA8_RECURSIVE_LOOPBACKS.md",
+      "remaining": ["recursive_loopback", "multirate", "deterministic_parallelism"]
+    },
+    "self_model_thinking": {
+      "status": "future_research",
+      "contract": "docs/08-roadmap/TODO_SELF_MODEL_THINKING.md",
+      "remaining": ["preregistration", "controlled_experiments", "independent_replication", "no_consciousness_claim"]
+    }
+  },
+  "claim_boundary": "These tracks are future research/engineering work. Reachability, implementation and DATA do not imply EVID or accepted scientific claims."
+}

@@ -16,6 +16,31 @@ rule today.
 The executable descriptor lives in `src/learning/contract.py` and intentionally
 reports `ready_for_cross_backend_learning=false`.
 
+## Versioned bounded replay reference
+
+The existing fixed-topology CPU scalar replay reference and CUDA replay kernel
+can explicitly identify their shared **non-canonical** plasticity rule as
+`mhrn-bounded-plasticity-reference-v1` using `synapses.rule_version`. The
+identifier is stored in the replay configuration and checkpoint and contributes
+to the configuration fingerprint. Legacy configurations without the field
+continue to use the same rule and retain their previous serialized shape; a
+tagged configuration has a different fingerprint. Unknown versions, unknown
+synapse fields and non-boolean `stdp`, `stp` or `reward_modulated` flags are
+rejected before backend state changes.
+
+The reference rule uses CSR edge positions, not logical edge IDs, for state and
+counter RNG. Per tick it decays eligibility by `exp(-dt_ms / eligibility_tau)`,
+processes pre/post events in dense-neuron order against previously committed
+spike times, adds -0.5/+1.0 to eligibility, and applies enabled pair updates
+of -0.08/+0.1 within 20 ticks. An event updates the last-event tick before
+reward is applied; enabled reward credit uses the configured inclusive credit
+window and `learning_rate * td_lambda * gamma * eligibility * reward`. The
+post-reward emission is fixed in the delay ring, optionally using the STP rule
+below; weight decay and the configured weight clamp follow emission. Last-spike
+times are committed after all edges. This version labels the bounded reference
+only: it does not freeze or implement the productive `LearningEngine` contract,
+nor does it add separately stored pending-event or learning-state checkpoints.
+
 ## Current CPU reference semantics
 
 For each completed network tick:

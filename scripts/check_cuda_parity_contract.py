@@ -20,12 +20,20 @@ from src.acceleration.cuda.recurrent import (
     recurrent_fixture,
     recurrent_inputs_to_mapping,
 )
-from src.runtime.backend import ExecutionBackend
-from src.verification.parity import config_fingerprint
+from src.runtime.backend import BackendState, ExecutionBackend, RunResult, StepResult
+from src.verification.parity import (
+    compare_execution_backend_runs,
+    config_fingerprint,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 TEST_FILE = ROOT / "tests" / "test_cuda_wave4_backend.py"
 HARDWARE_TEST = "test_physical_cpu_cuda_cross_backend_d1_d2_parity"
+
+
+def _probe_run(voltage: float, spikes: tuple[int, ...] = (0,)) -> RunResult:
+    step = StepResult(1, spikes, "probe", {"voltage": [voltage], "adaptation": [0.0]})
+    return RunResult(1, (step,), BackendState(1, {}, "probe"), "probe")
 
 
 def _hardware_test_source() -> str:
@@ -71,9 +79,8 @@ def failures() -> list[str]:
     required_tokens = (
         "CPUReferenceBackend",
         "CUDABackend",
-        "exact_spike_parity",
-        "state_vector_parity",
-        "tolerance=1.0e-4",
+        "compare_execution_backend_runs",
+        'assert result["passed"]',
     )
     for token in required_tokens:
         if token not in test_source:
@@ -82,8 +89,30 @@ def failures() -> list[str]:
             )
 
     full_test_source = TEST_FILE.read_text(encoding="utf-8")
+    module = ast.parse(full_test_source, filename=str(TEST_FILE))
+    if not any(
+        isinstance(node, ast.ImportFrom)
+        and node.module == "src.verification.parity"
+        and any(
+            item.name == "compare_execution_backend_runs" and item.asname is None
+            for item in node.names
+        )
+        for node in module.body
+    ):
+        problems.append("hardware test must import the canonical backend comparator")
     if "MHRN_TEST_CUDA_HARDWARE" not in full_test_source:
         problems.append("hardware parity acceptance test must remain opt-in")
+
+    reference = _probe_run(0.0)
+    if (
+        compare_execution_backend_runs(reference, _probe_run(0.000099))["passed"]
+        is not True
+        or compare_execution_backend_runs(reference, _probe_run(0.000101))["passed"]
+        is not False
+        or compare_execution_backend_runs(reference, _probe_run(0.0, (1,)))["passed"]
+        is not False
+    ):
+        problems.append("canonical comparator must enforce D1 and D2 tolerance 1e-4")
 
     if "playground" in test_source.lower():
         problems.append(

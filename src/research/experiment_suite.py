@@ -24,6 +24,11 @@ from src.embodiment import (
     derive_regulatory_state,
     normalize_vital_signals,
 )
+from src.embodiment.gateway_runtime import (
+    GatewayCondition,
+    GatewayLimits,
+    GatewayRuntime,
+)
 from src.experiments.learning_lab import run_learning_experiment
 from src.research.canonical_state import canonical_state_digest
 from src.research.network_probe import NetworkImpulseProbe, NetworkResponseSignature
@@ -661,6 +666,325 @@ def run_learning(
                 "",
             )
         )
+    return runs
+
+
+def run_gateway_rq_programme(
+    config: Config,
+    seeds: tuple[int, ...] = tuple(range(2201, 2213)),
+    ticks: int = 64,
+) -> list[ScientificRun]:
+    """Run the registered Gateway RQ programme when human/execution gates pass."""
+    root = Path(__file__).resolve().parents[2]
+    prereg = root / "research/preregistrations/gateway_rq_programme_r1.json"
+    freeze = root / "research/preregistrations/gateway_rq_programme_r1.freeze.json"
+    if not prereg.is_file() or not freeze.is_file():
+        raise ValueError("Gateway RQ programme artifacts are missing")
+    prereg_payload = cast(dict[str, Any], json.loads(prereg.read_text(encoding="utf-8")))
+    freeze_payload = cast(dict[str, Any], json.loads(freeze.read_text(encoding="utf-8")))
+    if freeze_payload.get("freeze_status") != "FROZEN":
+        raise ValueError("Gateway RQ programme is not frozen")
+    if freeze_payload.get("execution_authorized") is not True:
+        raise ValueError("Gateway RQ programme execution is not authorized")
+    if freeze_payload.get("human_review", {}).get("status") != "approved":
+        raise ValueError("Gateway RQ programme human review is required")
+    if len(seeds) < 12 or len(set(seeds)) != len(seeds):
+        raise ValueError("Gateway RQ programme requires at least 12 unique seeds")
+    if ticks != int(prereg_payload["maximum_ticks"]):
+        raise ValueError("Gateway RQ programme tick count must match freeze")
+
+    frames = tuple(
+        tuple(float(value) for value in frame)
+        for frame in prereg_payload["fixed_input_frames"]
+    )
+    seed_metrics: dict[int, dict[str, dict[str, float]]] = {}
+    runs: list[ScientificRun] = []
+    for seed in seeds:
+        seed_metrics[seed] = {}
+        for condition in GatewayCondition:
+            runtime = GatewayRuntime(
+                limits=GatewayLimits(
+                    max_events_per_tick=256,
+                    max_spikes_per_tick=256,
+                    max_queue_depth=256,
+                    max_latency_ms=100.0,
+                    max_memory_bytes=16 * 1024 * 1024,
+                )
+            )
+            runtime.activate(
+                condition,
+                experiment_id="EXP-GW-RESEARCH-PROGRAMME-R1",
+                seed=seed,
+                experiment_mode=True,
+                preregistration={
+                    "research_question": "RQ-GW-001",
+                    "hypothesis": "H-GW-001-A",
+                    "protocol_id": "gateway_rq_programme_r1",
+                    "conditions": [
+                        {"id": "frozen"},
+                        {"id": "random"},
+                        {"id": "shuffle"},
+                        {"id": "plastic"},
+                    ],
+                    "seed_strategy": {"minimum_independent_seeds": 12},
+                    "stopping_rule": {"ticks": 64},
+                    "inclusion_criteria": ["complete frame sequence"],
+                    "exclusion_criteria": ["missing frame", "runtime error"],
+                    "primary_outcomes": ["paired_reward_weighted_acceptance"],
+                    "ai_authority_boundaries": {"promotion": False},
+                    "freeze": {
+                        "status": "FROZEN",
+                        "immutable_after_first_run": True,
+                        "human_review_required": True,
+                    },
+                },
+            )
+            before = hashlib.sha256(
+                json.dumps(runtime.status(), sort_keys=True).encode("utf-8")
+            ).hexdigest()
+            reward_weighted = 0.0
+            absolute_reward = 0.0
+            resource_violations = 0
+            runtime_error: str | None = None
+            stop_reason = "complete_frozen_input_frames"
+            for tick in range(ticks):
+                frame = frames[tick % len(frames)]
+                reward = 1.0 if tick % 8 < 4 else -0.25
+                try:
+                    status = runtime.step(
+                        source_activity=[frame[0], frame[1]],
+                        target_activity=[frame[1], frame[2]],
+                        reward=reward,
+                        queue_depth=tick % 17,
+                        latency_ms=1.0 + (tick % 5) * 0.25,
+                        memory_bytes=1024 * (1 + tick % 32),
+                    )
+                except Exception as exc:
+                    runtime_error = f"{type(exc).__name__}: {exc}"
+                    stop_reason = "runtime_error"
+                    break
+                metrics = cast(dict[str, Any], status["metrics"])
+                gateway_events = int(metrics["gateway_events"])
+                dropped = int(metrics["dropped_events"])
+                reward_weighted += max(0, gateway_events - dropped) * reward
+                absolute_reward += abs(reward)
+                if status["resource_mode"] != "normal":
+                    resource_violations += 1
+                    stop_reason = "resource_limit"
+                    break
+            after = hashlib.sha256(
+                json.dumps(runtime.status(), sort_keys=True).encode("utf-8")
+            ).hexdigest()
+            final = runtime.status()
+            final_metrics = cast(dict[str, Any], final["metrics"])
+            score = reward_weighted / absolute_reward if absolute_reward else 0.0
+            outcomes = {
+                "reward_weighted_acceptance": score,
+                "plasticity_updates": float(final_metrics["plasticity_updates"]),
+                "structural_changes": float(final_metrics["structural_changes"]),
+                "resource_limit_violations": float(resource_violations),
+            }
+            seed_metrics[seed][condition.value] = outcomes
+            runs.append(
+                ScientificRun(
+                    "EXP-GW-RESEARCH-PROGRAMME-R1",
+                    condition.value,
+                    seed,
+                    {
+                        "ticks_executed": runtime.tick,
+                        "stop_reason": stop_reason,
+                        **{key: value for key, value in outcomes.items()},
+                        "scientific_evidence": False,
+                        "automatic_evidence_promotion": False,
+                        "human_review_status": "PENDING",
+                    },
+                    before,
+                    after,
+                    runtime_error,
+                )
+            )
+
+    for rq_index, rq in enumerate(prereg_payload["research_questions"], start=1):
+        differences: dict[str, list[float]] = {}
+        for control in ("frozen", "random", "shuffle"):
+            differences[control] = [
+                seed_metrics[seed]["plastic"]["reward_weighted_acceptance"]
+                - seed_metrics[seed][control]["reward_weighted_acceptance"]
+                for seed in seeds
+            ]
+        bootstrap = random.Random(prereg_payload["analysis_plan"]["bootstrap_seed"])
+        comparisons: dict[str, dict[str, float]] = {}
+        for control, values in differences.items():
+            resamples = []
+            for _ in range(20_000):
+                sample = [values[bootstrap.randrange(len(values))] for _ in values]
+                resamples.append(sum(sample) / len(sample))
+            resamples.sort()
+            lower = resamples[int(0.025 * len(resamples))]
+            comparisons[control] = {
+                "lower_95_bound": lower,
+                "mean_difference": sum(values) / len(values),
+            }
+        runs.append(
+            ScientificRun(
+                "EXP-GW-RESEARCH-PROGRAMME-R1",
+                f"statistical_comparison:{rq}",
+                0,
+                {
+                    "comparisons": comparisons,
+                    "bootstrap_resamples": 20_000,
+                    "human_review_status": "PENDING",
+                    "scientific_evidence": False,
+                    "automatic_evidence_promotion": False,
+                },
+                "",
+                "",
+                None,
+            )
+        )
+    return runs
+
+
+def run_gateway_plastic_functional(
+    config: Config,
+    seeds: tuple[int, ...] = tuple(range(2101, 2113)),
+    ticks: int = 64,
+) -> list[ScientificRun]:
+    """Execute the frozen, independent-seed Gateway Plastic functional protocol.
+
+    This runner deliberately fails closed unless an immutable R1 freeze and
+    separate execution authorization exist. It produces exploratory DATA only
+    and never promotes EVID.
+    """
+    root = Path(__file__).resolve().parents[2]
+    freeze_path = (
+        root
+        / "research/preregistrations/PREREG-GW-PLASTIC-FUNCTIONAL-R1.freeze.json"
+    )
+    prereg_path = (
+        root
+        / "research/preregistrations/PREREG-GW-PLASTIC-FUNCTIONAL-R1.json"
+    )
+    if not freeze_path.is_file():
+        raise ValueError("Gateway Plastic R1 freeze artifact is missing")
+    if not prereg_path.is_file():
+        raise ValueError("Gateway Plastic R1 preregistration is missing")
+    freeze = cast(dict[str, Any], json.loads(freeze_path.read_text(encoding="utf-8")))
+    prereg = cast(dict[str, Any], json.loads(prereg_path.read_text(encoding="utf-8")))
+    if freeze.get("freeze_status") != "FROZEN":
+        raise ValueError("Gateway Plastic R1 is not frozen")
+    if freeze.get("execution_authorized") is not True:
+        raise ValueError("Gateway Plastic R1 execution is not authorized")
+    if freeze.get("automatic_evidence_promotion") is not False:
+        raise ValueError("Gateway Plastic R1 cannot promote evidence")
+    if ticks != 64:
+        raise ValueError("Gateway Plastic R1 requires exactly 64 frozen ticks")
+    if len(seeds) < 12 or len(set(seeds)) != len(seeds):
+        raise ValueError("Gateway Plastic R1 requires at least 12 unique seeds")
+
+    frames = (
+        (1.0, 0.25, 0.5),
+        (0.5, 1.0, 0.25),
+        (0.25, 0.5, 1.0),
+        (1.0, 0.75, 0.5),
+    )
+    frozen_prereg = dict(prereg)
+    frozen_prereg["freeze"] = {
+        "status": "FROZEN",
+        "immutable_after_first_run": True,
+        "human_review_required": True,
+    }
+    runs: list[ScientificRun] = []
+    for seed in seeds:
+        for condition in GatewayCondition:
+            runtime = GatewayRuntime(
+                limits=GatewayLimits(
+                    max_events_per_tick=256,
+                    max_spikes_per_tick=256,
+                    max_queue_depth=256,
+                    max_latency_ms=100.0,
+                    max_memory_bytes=16 * 1024 * 1024,
+                )
+            )
+            runtime.activate(
+                condition,
+                experiment_id="EXP-GW-PLASTIC-R1",
+                seed=seed,
+                preregistration=frozen_prereg,
+                experiment_mode=True,
+            )
+            before = hashlib.sha256(
+                json.dumps(runtime.status(), sort_keys=True, ensure_ascii=True).encode(
+                    "utf-8"
+                )
+            ).hexdigest()
+            weighted_acceptance = 0.0
+            reward_total = 0.0
+            resource_violations = 0
+            runtime_error: str | None = None
+            stop_reason = "complete_frozen_input_frames"
+            for tick in range(ticks):
+                frame = frames[tick % len(frames)]
+                reward = (1.0 if tick % 8 < 4 else -0.25)
+                try:
+                    status = runtime.step(
+                        source_activity=[frame[0], frame[1]],
+                        target_activity=[frame[1], frame[2]],
+                        reward=reward,
+                        queue_depth=(tick % 17),
+                        latency_ms=(1.0 + (tick % 5) * 0.25),
+                        memory_bytes=1024 * (1 + tick % 32),
+                    )
+                except Exception as exc:
+                    runtime_error = f"{type(exc).__name__}: {exc}"
+                    stop_reason = "runtime_error"
+                    break
+                metrics = cast(dict[str, Any], status["metrics"])
+                gateway_events = int(metrics["gateway_events"])
+                dropped = int(metrics["dropped_events"])
+                accepted = max(0, gateway_events - dropped)
+                weighted_acceptance += accepted * reward
+                reward_total += abs(reward)
+                if status["resource_mode"] != "normal":
+                    resource_violations += 1
+                    stop_reason = "resource_limit"
+                    break
+            after = hashlib.sha256(
+                json.dumps(runtime.status(), sort_keys=True, ensure_ascii=True).encode(
+                    "utf-8"
+                )
+            ).hexdigest()
+            ticks_executed = runtime.tick
+            score = (
+                weighted_acceptance / reward_total
+                if reward_total > 0
+                else 0.0
+            )
+            final_status = runtime.status()
+            runs.append(
+                ScientificRun(
+                    experiment_id="EXP-GW-PLASTIC-R1",
+                    condition=f"{condition.value}",
+                    seed=seed,
+                    metrics={
+                        "ticks_executed": ticks_executed,
+                        "fixed_frame_repeat": 16,
+                        "reward_weighted_acceptance": float(score),
+                        "plasticity_updates": int(
+                            cast(dict[str, Any], final_status["metrics"])[
+                                "plasticity_updates"
+                            ]
+                        ),
+                        "resource_limit_violations": resource_violations,
+                        "stop_reason": stop_reason,
+                        "scientific_evidence": False,
+                        "automatic_evidence_promotion": False,
+                    },
+                    state_digest_before=before,
+                    state_digest_after=after,
+                    runtime_error=runtime_error,
+                )
+            )
     return runs
 
 

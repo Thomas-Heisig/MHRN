@@ -92,6 +92,7 @@ class StructuralUndoManager:
         self.executor = executor
 
     def undo_last(self, tick: int) -> UndoResult:
+        self.journal.require_healthy()
         history = self.journal.history(1000)
         undone = {
             item.undo_of_sequence

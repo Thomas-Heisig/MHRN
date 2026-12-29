@@ -15,6 +15,7 @@ from .backend import (
     BackendState,
     ExecutionBackend,
     LiveInputExecutionBackend,
+    NeuralIOExecutionBackend,
     RunResult,
     StepResult,
 )
@@ -34,6 +35,7 @@ __all__ = [
     "BackendState",
     "ExecutionBackend",
     "LiveInputExecutionBackend",
+    "NeuralIOExecutionBackend",
     "RunResult",
     "StepResult",
     "ControlCommand",

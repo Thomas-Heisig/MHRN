@@ -147,3 +147,12 @@ violations, dataset drift, leaks and missing pairs block positive conclusions.
 
 Neither the earlier approval of the research idea nor this chat's request to
 prepare the protocol is represented as a scientific R1 review of this new plan.
+
+## Executable accounting status
+
+The byte ledger and 20,000-resample paired-bootstrap decision are implemented
+in `src/memory/compression.py` and validated in `tests/test_semantic_memory.py`
+and `tests/test_mem_compression_contract.py`. The implementation does not create
+DATA, EVID or execution authorization. The source-bound freeze script is
+`scripts/freeze_mem_compression_r1.py`; it creates `FROZEN` status only after a
+real human-review artifact is supplied and the tracked source tree is clean.

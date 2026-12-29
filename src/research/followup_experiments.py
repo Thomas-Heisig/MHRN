@@ -10,7 +10,7 @@ import random
 import statistics
 import time
 from pathlib import Path
-from typing import Any, Mapping
+from typing import Any, Mapping, cast
 
 from src.core import NeuralNetwork
 from src.core.synapse import SynapseConfig
@@ -22,6 +22,7 @@ from src.embodiment import (
 )
 from src.experiments import msba_lab as _msba_lab
 from src.experiments.learning_lab import (
+    probe_learning_partitions,
     probe_learning_response,
     run_learning_experiment,
     train_learning_weights,
@@ -155,9 +156,11 @@ def run_recurrence_map(
 
 def run_generalization(
     config: Config,
-    seeds: tuple[int, ...] = (42, 43, 44),
+    seeds: tuple[int, ...] = tuple(range(95001, 95021)),
 ) -> list[ScientificRun]:
     """Train once, then evaluate frozen weights on registered perturbation probes."""
+    if len(seeds) < 20 or len(set(seeds)) != len(seeds):
+        raise ValueError("RQ-GEN-001 requires at least 20 unique independent seeds")
     runs: list[ScientificRun] = []
     for seed in seeds:
         values = dict(config)
@@ -184,6 +187,13 @@ def run_generalization(
                 trained_spiked, trained_peak_v, trained_tick = probe_learning_response(
                     probe_config, trained_weights
                 )
+                partition_results = probe_learning_partitions(
+                    probe_config,
+                    initial_weights,
+                    trained_weights,
+                )
+                validation = cast(dict[str, object], partition_results["validation"])
+                holdout = cast(dict[str, object], partition_results["holdout"])
                 runs.append(
                     ScientificRun(
                         "EXP-GENL-0001",
@@ -211,11 +221,17 @@ def run_generalization(
                             "validation_trial_count": len(partitions["validation"]),
                             "holdout_trial_count": len(partitions["holdout"]),
                             "probe_after_training_only": True,
-                            "partition_counts_are_declared": True,
-                            "validation_episodes_executed": 0,
-                            "holdout_episodes_executed": 0,
-                            "baseline_probes_executed": 1,
-                            "post_training_probes_executed": 1,
+                            "partition_counts_are_declared": False,
+                            "validation_episodes_executed": int(validation["episodes_executed"]),
+                            "holdout_episodes_executed": int(holdout["episodes_executed"]),
+                            "validation_success_fraction": float(validation["success_fraction"]),
+                            "holdout_success_fraction": float(holdout["success_fraction"]),
+                            "baseline_probes_executed": 1
+                            + int(validation["episodes_executed"])
+                            + int(holdout["episodes_executed"]),
+                            "post_training_probes_executed": 1
+                            + int(validation["episodes_executed"])
+                            + int(holdout["episodes_executed"]),
                         },
                         "",
                         "",

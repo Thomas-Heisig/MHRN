@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0",
+  "preregistration_id": "PREREG-GW-PLASTIC-FUNCTIONAL-R1",
+  "research_question": "RQ-GW-001",
+  "hypothesis": "H-GW-001-A",
+  "protocol_id": "gateway_plastic_functional_r1",
+  "mode": "CONFIRMATORY_FUNCTIONAL_GATEWAY_STUDY",
+  "primary_outcomes": [
+    "paired_reward_weighted_acceptance",
+    "plasticity_updates",
+    "resource_limit_violations"
+  ],
+  "conditions": [
+    {"id": "frozen", "role": "control"},
+    {"id": "random", "role": "control"},
+    {"id": "shuffle", "role": "control"},
+    {"id": "plastic", "role": "treatment"}
+  ],
+  "seed_strategy": {
+    "minimum_independent_seeds": 12,
+    "seeds": [2101, 2102, 2103, 2104, 2105, 2106, 2107, 2108, 2109, 2110, 2111, 2112]
+  },
+  "fixed_input_frames": [
+    [1.0, 0.25, 0.5],
+    [0.5, 1.0, 0.25],
+    [0.25, 0.5, 1.0],
+    [1.0, 0.75, 0.5]
+  ],
+  "repeat": 16,
+  "stopping_rule": {
+    "maximum_ticks": 64,
+    "stop_on_resource_limit": true,
+    "stop_on_runtime_error": true,
+    "stop_on_weight_delta_limit": true,
+    "post_hoc_stop_prohibited": true
+  },
+  "inclusion_criteria": [
+    "complete frozen input-frame sequence",
+    "complete seed-condition pair",
+    "no runtime or resource-limit violation",
+    "restored state identity when a checkpoint is used"
+  ],
+  "exclusion_criteria": [
+    "missing input frame",
+    "seed replacement after outcome inspection",
+    "outcome-dependent stopping",
+    "test or reward leakage into topology generation"
+  ],
+  "analysis_plan": {
+    "primary_contrast": "plastic reward-weighted acceptance minus best matched non-plastic control",
+    "minimum_effect": 0.02,
+    "uncertainty": "paired seed bootstrap",
+    "conclusions": ["supported", "negative", "inconclusive"],
+    "success_rule": "plastic primary outcome exceeds controls and resource-limit violations remain zero",
+    "failure_rule": "any missing pair, invalid frame, resource-limit violation or runtime error yields inconclusive"
+  },
+  "ai_authority_boundaries": {
+    "promotion": false,
+    "writes": false,
+    "interpretation_only": true
+  },
+  "freeze": {
+    "status": "REVIEW_READY",
+    "immutable_after_first_run": true,
+    "human_review_required": true,
+    "execution_authorized": false
+  },
+  "execution_status": "BLOCKED_HUMAN_REVIEW_AND_EXECUTION_AUTHORIZATION",
+  "scientific_evidence": false,
+  "automatic_evidence_promotion": false
+}

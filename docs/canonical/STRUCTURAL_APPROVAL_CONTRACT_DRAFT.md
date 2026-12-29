@@ -87,7 +87,10 @@ must not be hidden as normal learning.
 - structural host/GPU barrier is not yet wired as one canonical execution path;
 - topology-generation update/rebuild verification is not yet bound to this
   descriptor;
-- journal health is not yet projected into every mutation call;
+- journaled engine mutations and undo now reject corrupt headers, truncated
+  tails and uncommitted records before changing topology; journal write failures
+  after a mutation are not yet transactionally rolled back, and this preflight
+  is not a concurrency lock or a CUDA barrier;
 - no Human Review has frozen this draft.
 
 Therefore descriptor self-check success does **not** imply

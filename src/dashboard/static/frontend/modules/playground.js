@@ -950,6 +950,7 @@ function renderNightStatus(result){
     episode:s.episode??0,
     max_episodes:s.max_episodes??0,
     elapsed_seconds:Number(s.elapsed_seconds||0).toFixed(1),
+    percent:Number(s.percent||0).toFixed(1),
     mean_reward:Number(s.mean_reward||0).toFixed(4),
     total_reward:Number(s.total_reward||0).toFixed(3),
     task_counts:s.task_counts||{},
@@ -1131,6 +1132,8 @@ async function runCudaRngParity(){
 
 async function runCudaRecurrentParity(plasticity=false){
   plasticity=plasticity===true;
+  const state=byId(plasticity?"pg-cuda-plasticity-state":"pg-cuda-recurrent-state");
+  if(state)state.textContent="Cooperativer CUDA-Gesamtlauf; Abbruch wird nicht angeboten, bis kernel-übergreifende Unterbrechung und Cleanup getestet sind.";
   return runCudaDiagnostic(
     plasticity?"pg-cuda-plasticity-state":"pg-cuda-recurrent-state",
     ()=>apiPost("/api/playground/cuda/recurrent-parity",{n_neurons:129,ticks:100,block_size:64,plasticity,target_sm:byId("pg-cuda-target-sm")?.value||"sm_86"}),
@@ -1154,15 +1157,64 @@ async function compileCudaGates(){
   return result;
 }
 
+async function runCancelableJob(route,payload,statusNode,labelPrefix){
+  if(!statusNode)throw new Error("Status element missing");
+  const start=await apiPost("/api/playground/jobs/start",{...payload,route});
+  const jobId=start.job_id;
+  if(!jobId)throw new Error("Job ID missing");
+  statusNode.dataset.state="running";
+  let cancelButton=statusNode.parentElement?.querySelector(`[data-cancel-job="${jobId}"]`);
+  if(!cancelButton){
+    cancelButton=document.createElement("button");
+    cancelButton.type="button";
+    cancelButton.dataset.cancelJob=jobId;
+    cancelButton.textContent="Abbrechen";
+    cancelButton.addEventListener("click",async()=>{
+      cancelButton.disabled=true;
+      try{await apiPost(`/api/playground/jobs/${encodeURIComponent(jobId)}/cancel`,{});}
+      catch(error){statusNode.textContent=`Abbruch fehlgeschlagen: ${error.message||error}`;}
+    });
+    statusNode.insertAdjacentElement("afterend",cancelButton);
+  }
+  while(true){
+    const job=await apiGet(`/api/playground/jobs/${encodeURIComponent(jobId)}`);
+    const progress=job.progress||{};
+    const percent=Number(progress.percent||0);
+    statusNode.textContent=`${labelPrefix||"Lauf"} · ${percent.toFixed(1)} % · Tick ${progress.tick||0}/${progress.ticks||1}`;
+    if(job.status==="completed"){
+      cancelButton.remove();
+      return job.result;
+    }
+    if(job.status==="cancelled"){
+      cancelButton.remove();
+      const error=new Error("Durch Abbruch beendet; keine weiteren Laufdaten werden erzeugt.");
+      error.cancelled=true;
+      throw error;
+    }
+    if(job.status==="failed"){
+      cancelButton.remove();
+      throw new Error(job.error||"Playground job failed");
+    }
+    await new Promise(resolve=>setTimeout(resolve,250));
+  }
+}
+
 async function runSession(){
-  const status=byId("pg-status");status.dataset.state="running";status.textContent="Playground läuft …";
-  try{const result=await apiPost("/api/playground/run",formPayload());renderResult(result);status.dataset.state="ok";status.textContent=`Lauf abgeschlossen · ${result.session_id} · PLAYGROUND · keine Evidenz`;window.MHRNWorkspaceArchitecture?.selectRoute?.("playground","run");if(result.persisted_path)await refreshSessions();}
-  catch(error){status.dataset.state="error";status.textContent=`Playground fehlgeschlagen: ${error.message||error}`;}
+  const status=byId("pg-status");status.dataset.state="running";
+  const payload=formPayload();
+  const cancellable=payload.neuron_backend==="cpu";
+  status.textContent=cancellable?"Playground läuft · 0 %":"Playground läuft · Abbruch für diesen CUDA-Lauf nicht angeboten";
+  try{
+    const result=cancellable
+      ? await runCancelableJob("/api/playground/run",payload,status,"pg-status")
+      : await apiPost("/api/playground/run",payload);
+    renderResult(result);status.dataset.state="ok";status.textContent=`Lauf abgeschlossen · ${result.session_id} · PLAYGROUND · keine Evidenz`;window.MHRNWorkspaceArchitecture?.selectRoute?.("playground","run");if(result.persisted_path)await refreshSessions();}
+  catch(error){status.dataset.state="error";status.textContent=`Playground ${error.cancelled?"abgebrochen":"fehlgeschlagen"}: ${error.message||error}`;}
 }
 
 async function runRobustness(){
   const status=byId("pg-status");status.dataset.state="running";status.textContent="Explorative Robustheitskontrollen laufen …";
-  try{const result=await apiPost("/api/playground/robustness",{...formPayload(),persist:false,ensemble_runs:1});status.dataset.state="ok";status.textContent="Robustheitssuite abgeschlossen · nicht preregistriert · keine Evidenz";lastResult=result;byId("pg-run-json").textContent=JSON.stringify(result,null,2);window.MHRNWorkspaceArchitecture?.selectRoute?.("playground","run");}
+  try{const payload={...formPayload(),persist:false,ensemble_runs:1};const result=payload.neuron_backend==="cpu"?await runCancelableJob("/api/playground/robustness",payload,status,"Robustheit"):await apiPost("/api/playground/robustness",payload);status.dataset.state="ok";status.textContent="Robustheitssuite abgeschlossen · nicht preregistriert · keine Evidenz";lastResult=result;byId("pg-run-json").textContent=JSON.stringify(result,null,2);window.MHRNWorkspaceArchitecture?.selectRoute?.("playground","run");}
   catch(error){status.dataset.state="error";status.textContent=`Robustheitssuite fehlgeschlagen: ${error.message||error}`;}
 }
 
@@ -1331,7 +1383,7 @@ function integrationStatusLabel(status){
     WAVE6_CONTRACT_DRAFT:"Wave 6 · Structural-Approval-Draft",
     WAVE7_CONTRACT_DRAFT:"Wave 7 · Learning-Contract-Draft",
     RETAINED_NOT_CORE:"Unter OLD behalten",
-    FE3_LIVE_ADAPTER_IMPLEMENTED_HARDWARE_ACCEPTANCE_PENDING:"FE-3 Adapter integriert · Hardware-Abnahme offen",
+    FE3_LIVE_ADAPTER_IMPLEMENTED:"FE-3 Adapter integriert · Hardware-Status im Abnahmebericht",
   }[status]||status;
 }
 
@@ -1394,13 +1446,13 @@ export async function initPlayground(){
   root.addEventListener("click",event=>{const button=event.target.closest("[data-pg-transfer]");if(button)transferIntegrationElement(button.dataset.pgTransfer).catch(()=>{});});
   byId("pg-synaptic-transfer")?.addEventListener("click",async()=>{
     const summary=byId("pg-transfer-summary");summary.textContent="Vortraining und zwei gepaarte Transferlaeufe ...";
-    try{const result=await runCudaDiagnostic("pg-transfer-state",()=>apiPost("/api/playground/research/synaptic-transfer",formPayload()),undefined,"pg-transfer-run-status");summary.textContent=`Vergleich abgeschlossen · ${result.changed_pretraining_weights} veraenderte Gewichte. Externer Aktivitaetsdecoder; kein automatischer Nachweis schnellerer neuronaler Aufgabenloesung.`;}catch(error){summary.textContent=`Transfer-Vergleich fehlgeschlagen: ${error.message}`;}
+    try{const payload=formPayload();const state=byId("pg-transfer-run-status");const result=payload.neuron_backend==="cpu"?await runCancelableJob("/api/playground/research/synaptic-transfer",payload,state,"Transfer"):await runCudaDiagnostic("pg-transfer-state",()=>apiPost("/api/playground/research/synaptic-transfer",payload),undefined,"pg-transfer-run-status");summary.textContent=`Vergleich abgeschlossen · ${result.changed_pretraining_weights} veraenderte Gewichte. Externer Aktivitaetsdecoder; kein automatischer Nachweis schnellerer neuronaler Aufgabenloesung.`;}catch(error){summary.textContent=`Transfer-Vergleich ${error.cancelled?"abgebrochen":"fehlgeschlagen"}: ${error.message}`;}
   });
   byId("pg-cue-controls")?.addEventListener("click",async()=>{
-    try{await runCudaDiagnostic("pg-cue-controls-state",()=>apiPost("/api/playground/research/cue-controls",formPayload()));}catch{}
+    try{const payload=formPayload();const state=byId("pg-cue-controls-state");if(payload.neuron_backend==="cpu"){await runCancelableJob("/api/playground/research/cue-controls",payload,state,"Cue-Controllen");}else{await runCudaDiagnostic("pg-cue-controls-state",()=>apiPost("/api/playground/research/cue-controls",payload));}}catch{}
   });
   byId("pg-cuda-builder-parity")?.addEventListener("click",async()=>{
-    try{await runCudaDiagnostic("pg-cuda-builder-parity-state",()=>apiPost("/api/playground/cuda/builder-parity",formPayload()));}catch{}
+    try{const payload=formPayload();const state=byId("pg-cuda-builder-parity-state");if(payload.neuron_backend==="cpu"){await runCancelableJob("/api/playground/cuda/builder-parity",payload,state,"Builder-CPU");}else{state.textContent="CUDA Builder-Abbruch nicht angeboten: kein verifizierter kooperativer CUDA-Abbruch- und Cleanup-Grenzpunkt.";await runCudaDiagnostic("pg-cuda-builder-parity-state",()=>apiPost("/api/playground/cuda/builder-parity",payload));}}catch{}
   });
   byId("pg-cuda-recurrent")?.addEventListener("click",runCudaRecurrentParity);
   byId("pg-cuda-plasticity")?.addEventListener("click",()=>runCudaRecurrentParity(true));

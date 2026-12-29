@@ -130,7 +130,49 @@ class IntegrationStatusBuilder:
             "items": cast(JSONValue, items),
             "source": "live_backend",
             "acceleration": cast(JSONValue, self._build_acceleration_status()),
+            "stage3_upper_scale": cast(
+                JSONValue, self._build_stage3_upper_scale_status()
+            ),
         }
+
+    def _build_stage3_upper_scale_status(self) -> dict[str, JSONValue]:
+        """Expose the Stage-3 upper-point host gate without attempting allocation."""
+        path = (
+            self.repo_root
+            / "research"
+            / "stage3_upper_scale_host_authorization.json"
+        )
+        unavailable: dict[str, JSONValue] = {
+            "status": "blocked",
+            "authorized": False,
+            "executed": False,
+            "estimated_peak_gib": 19.45,
+            "path": str(path.relative_to(self.repo_root))
+            if path.is_relative_to(self.repo_root)
+            else str(path),
+        }
+        try:
+            raw = json.loads(path.read_text(encoding="utf-8"))
+            if not isinstance(raw, dict):
+                raise ValueError("upper-scale authorization must be an object")
+            upper = raw.get("upper_point")
+            execution = raw.get("execution")
+            upper_map = upper if isinstance(upper, dict) else {}
+            execution_map = execution if isinstance(execution, dict) else {}
+            estimated = upper_map.get("estimated_peak_gib")
+            if isinstance(estimated, (int, float)) and not isinstance(estimated, bool):
+                unavailable["estimated_peak_gib"] = float(estimated)
+            unavailable["authorization_status"] = str(
+                raw.get("status") or "NOT_AUTHORIZED"
+            )
+            unavailable["authorized"] = execution_map.get("authorized") is True
+            if unavailable["authorized"]:
+                unavailable["status"] = "authorized"
+            return unavailable
+        except (OSError, json.JSONDecodeError, ValueError) as exc:
+            unavailable["message"] = str(exc)
+            unavailable["authorization_status"] = "INVALID_OR_MISSING"
+            return unavailable
 
     def _build_acceleration_status(self) -> dict[str, JSONValue]:
         """Project canonical CUDA/FE-3 integration state without executing GPU work."""

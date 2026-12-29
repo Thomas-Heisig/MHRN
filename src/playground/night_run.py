@@ -352,6 +352,11 @@ class NightRunDaemon:
             "running": self.running and not final,
             "episode": self.episode,
             "max_episodes": self.max_episodes,
+            "percent": (
+                100.0
+                if self.episode >= self.max_episodes
+                else min(100.0, self.episode * 100.0 / self.max_episodes)
+            ),
             "elapsed_seconds": elapsed,
             "configured_hours": self.hours,
             "total_reward": self.total_reward,

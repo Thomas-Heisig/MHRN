@@ -16,7 +16,7 @@ import time
 import uuid
 from collections import deque
 from collections.abc import Callable, Mapping
-from dataclasses import replace
+from dataclasses import dataclass, replace
 from datetime import datetime, timezone
 from http import HTTPStatus
 from pathlib import Path
@@ -56,6 +56,7 @@ from src.playground.night_run import NightRunManager
 from src.playground.pan import PANEmbodiedSandboxSession, PANSessionDaemon
 from src.playground.pan.cue_controls import run_cue_controls
 from src.playground.pan.transfer import run_synaptic_transfer
+from src.playground.cancellation import CancellationToken, RunCancelled
 
 _MAX_CONCURRENT_RUNS = 2
 _RUNS_PER_MINUTE = 20
@@ -68,6 +69,23 @@ _CUDA_DIAGNOSTIC_URL_PREFIX = "/api/playground/cuda/diagnostics/"
 _RUN_SEMAPHORE = threading.BoundedSemaphore(_MAX_CONCURRENT_RUNS)
 _RATE_LOCK = threading.Lock()
 _RECENT_RUNS: deque[float] = deque()
+
+
+@dataclass(slots=True)
+class PlaygroundJob:
+    job_id: str
+    route: str
+    cancel_supported: bool
+    cancellation_token: CancellationToken
+    thread: threading.Thread
+    status: str = "running"
+    progress: dict[str, object] | None = None
+    result: dict[str, object] | None = None
+    error: str | None = None
+
+
+_PLAYGROUND_JOBS: dict[str, PlaygroundJob] = {}
+_PLAYGROUND_JOBS_LOCK = threading.RLock()
 
 
 def _canonical_artifact_bytes(artifact: Mapping[str, object]) -> bytes:
@@ -470,6 +488,155 @@ def _bounded_operation(
         _RUN_SEMAPHORE.release()
 
 
+def _start_playground_job(
+    route: str,
+    payload: Mapping[str, object],
+) -> dict[str, object]:
+    config_payload = dict(payload)
+    config_payload.pop("route", None)
+    config_payload.pop("job_id", None)
+    config_payload.pop("_job_cancel_supported", None)
+
+    neuron_backend = config_payload.get("neuron_backend", "cpu")
+    supported_routes = {
+        "/api/playground/run",
+        "/api/playground/robustness",
+        "/api/playground/research/cue-controls",
+        "/api/playground/research/synaptic-transfer",
+        "/api/playground/cuda/builder-parity",
+    }
+    if route not in supported_routes:
+        raise ValueError("route does not support cancellable Playground jobs")
+    if route != "/api/playground/cuda/builder-parity" and neuron_backend != "cpu":
+        raise RuntimeError(
+            "this backend has no verified cooperative cancellation boundary"
+        )
+    cancel_supported = (
+        route == "/api/playground/run"
+        and neuron_backend == "cpu"
+    ) or (
+        route
+        in {
+            "/api/playground/robustness",
+            "/api/playground/research/cue-controls",
+            "/api/playground/research/synaptic-transfer",
+        }
+        and neuron_backend == "cpu"
+    )
+    if route == "/api/playground/cuda/builder-parity":
+        cancel_supported = neuron_backend == "cpu"
+
+    def operation() -> dict[str, object]:
+        if route == "/api/playground/run":
+            return service.run(config_payload, token, progress)
+        if route == "/api/playground/robustness":
+            return service.robustness(config_payload, token, progress)
+        if route == "/api/playground/research/cue-controls":
+            return run_cue_controls(config_payload, token, progress)
+        if route == "/api/playground/research/synaptic-transfer":
+            return run_synaptic_transfer(config_payload, token, progress)
+        if route == "/api/playground/cuda/builder-parity":
+            if neuron_backend != "cpu":
+                raise RuntimeError(
+                    "CUDA Builder parity does not expose a verified cooperative cancellation boundary"
+                )
+            return run_builder_parity(config_payload, token, progress)
+        raise ValueError("unsupported cancellable Playground route")
+
+    token = CancellationToken()
+    job_id = uuid.uuid4().hex
+    job: PlaygroundJob
+
+    def progress(update: dict[str, object]) -> None:
+        with _PLAYGROUND_JOBS_LOCK:
+            job.progress = {
+                "completed": bool(update.get("tick", 0)),
+                **update,
+            }
+
+    def worker() -> None:
+        try:
+            result = operation()
+            with _PLAYGROUND_JOBS_LOCK:
+                job.status = "cancelled" if token.is_cancelled else "completed"
+                job.result = result if not token.is_cancelled else None
+        except RunCancelled:
+            with _PLAYGROUND_JOBS_LOCK:
+                job.status = "cancelled"
+                job.error = "Playground run cancelled"
+        except Exception as exc:
+            with _PLAYGROUND_JOBS_LOCK:
+                job.status = "failed"
+                job.error = f"{type(exc).__name__}: {exc}"
+        finally:
+            if cancel_supported:
+                _RUN_SEMAPHORE.release()
+
+    if cancel_supported:
+        _reserve_rate_slot()
+        if not _RUN_SEMAPHORE.acquire(blocking=False):
+            raise PlaygroundBusyError(
+                "Playground is busy; at most two simulation requests run concurrently."
+            )
+
+    thread = threading.Thread(
+        target=worker,
+        name=f"pg-job-{job_id}",
+        daemon=True,
+    )
+    job = PlaygroundJob(
+        job_id=job_id,
+        route=route,
+        cancel_supported=cancel_supported,
+        cancellation_token=token,
+        thread=thread,
+    )
+    with _PLAYGROUND_JOBS_LOCK:
+        _PLAYGROUND_JOBS[job_id] = job
+    thread.start()
+    return _playground_job_status(job_id)
+
+
+def _playground_job_status(job_id: str) -> dict[str, object]:
+    with _PLAYGROUND_JOBS_LOCK:
+        job = _PLAYGROUND_JOBS.get(job_id)
+        if job is None:
+            raise KeyError("unknown Playground job")
+        return {
+            "classification": "PLAYGROUND_RUN_JOB",
+            "scientific_evidence": False,
+            "job_id": job.job_id,
+            "route": job.route,
+            "status": job.status,
+            "cancel_supported": job.cancel_supported,
+            "progress": job.progress
+            or {"tick": 0, "ticks": 1, "completed": False, "percent": 0.0},
+            "cleanup_status": (
+                "completed"
+                if job.status in {"completed", "cancelled", "failed"}
+                else "pending"
+            ),
+            "result": job.result,
+            "error": job.error,
+            "thread_alive": job.thread.is_alive(),
+        }
+
+
+def _cancel_playground_job(job_id: str) -> dict[str, object]:
+    with _PLAYGROUND_JOBS_LOCK:
+        job = _PLAYGROUND_JOBS.get(job_id)
+        if job is None:
+            raise KeyError("unknown Playground job")
+        if not job.cancel_supported:
+            raise RuntimeError(
+                "this backend has no verified cooperative cancellation boundary"
+            )
+        if job.status == "running":
+            job.cancellation_token.cancel()
+            job.status = "cancelling"
+        return _playground_job_status(job_id)
+
+
 def _bounded_run(path: str, payload: Mapping[str, object]) -> dict[str, object]:
     def operation() -> dict[str, object]:
         if path == "/api/playground/run":
@@ -798,6 +965,11 @@ def _cuda_recurrent_parity(payload: Mapping[str, object]) -> dict[str, object]:
 
 
 def get_playground(path: str) -> dict[str, object] | None:
+    if path.startswith("/api/playground/jobs/"):
+        job_id = path.rsplit("/", 1)[-1]
+        if job_id:
+            return _playground_job_status(job_id)
+        return None
     if path == "/api/playground/catalog":
         return service.catalog()
     if path == "/api/playground/integration":
@@ -834,6 +1006,14 @@ def get_playground(path: str) -> dict[str, object] | None:
 def post_playground(
     path: str, payload: Mapping[str, object]
 ) -> dict[str, object] | None:
+    if path == "/api/playground/jobs/start":
+        route = payload.get("route")
+        if not isinstance(route, str):
+            raise ValueError("route is required")
+        return _start_playground_job(route, payload)
+    if path.startswith("/api/playground/jobs/") and path.endswith("/cancel"):
+        job_id = path.rsplit("/", 2)[-2]
+        return _cancel_playground_job(job_id)
     if path in {"/api/playground/run", "/api/playground/robustness"}:
         return _bounded_run(path, payload)
 

@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "owner": "publication_governance",
+  "status": "CONFIGURED_WITH_EXTERNAL_ENDPOINTS_OPEN",
+  "automatic_external_notifications": false,
+  "routes": {
+    "github": {
+      "status": "AUTHORITATIVE",
+      "target": "https://github.com/Thomas-Heisig/MHRN",
+      "update_mode": "workflow_or_manual_merge",
+      "authorization": "repository-maintainer",
+      "evidence": "canonical main, tagged release, source freeze"
+    },
+    "orcid": {
+      "status": "LINKED_IDENTITY_ROUTE",
+      "target": "https://orcid.org/0009-0002-9589-1872",
+      "update_mode": "manual_profile_update",
+      "authorization": "orcid-profile-owner",
+      "automatic_write": false,
+      "metadata_files": [
+        "project_identity.json",
+        "codemeta.json",
+        ".zenodo.json",
+        "public_imprint.json"
+      ]
+    },
+    "osf": {
+      "status": "LINKED_PUBLIC_RESOURCE",
+      "target": "https://osf.io/p34uq/",
+      "update_mode": "manual_authorized_project_update",
+      "authorization": "osf-project-administrator",
+      "connection_authorized_on": "2026-09-19",
+      "automatic_write": false,
+      "metadata_files": [
+        "project_identity.json",
+        "codemeta.json",
+        ".zenodo.json",
+        "research-network-registry.json"
+      ]
+    },
+    "zenodo": {
+      "status": "VERIFIED_ARCHIVAL_ROUTE",
+      "target": "https://zenodo.org/records/23437187",
+      "doi": "10.5281/zenodo.23437187",
+      "update_mode": "github_release_archive",
+      "authorization": "repository-maintainer_and_zenodo_integration",
+      "automatic_write": true,
+      "evidence": "GitHub pre-release and Zenodo integration"
+    },
+    "huggingface": {
+      "status": "CONFIGURED_AUTHORIZED_MIRROR",
+      "update_mode": "actions_secret_hf_token",
+      "authorization": "repository_secret_HF_TOKEN",
+      "automatic_write": false,
+      "workflow": ".github/workflows/sync-huggingface.yml",
+      "targets": [
+        "https://huggingface.co/ThomasHeisig/MHRN",
+        "https://huggingface.co/spaces/ThomasHeisig/MHRN-Space",
+        "https://huggingface.co/datasets/ThomasHeisig/MHRN-Research-Data"
+      ]
+    },
+    "institutional_recipients": {
+      "status": "NOT_REGISTERED",
+      "target": null,
+      "update_mode": "none",
+      "authorization": null,
+      "automatic_write": false,
+      "action_required": "register only a reviewed endpoint plus named authorization and recipient policy"
+    }
+  },
+  "fail_closed_rules": [
+    "No route may be contacted unless it is present and its authorization mode is non-empty.",
+    "ORCID and OSF updates require a named account holder or authorized operator.",
+    "An institutional update is prohibited until endpoint, recipient, purpose and authorization are recorded.",
+    "Secrets or private recipient lists must never be committed.",
+    "A successful publication or DOI update does not promote DATA, Human Review or EVID.",
+    "Missing route configuration must produce unavailable/blocked status, never success."
+  ],
+  "claim_boundary": "This contract provides configured publication and identity update boundaries. It does not grant institution-specific authority, notify absent recipients or imply external acceptance."
+}

@@ -998,9 +998,27 @@ class DashboardRequestHandler(BaseHTTPRequestHandler):
                     snapshot_value = body.get("snapshot_path", "artifacts/latest.b5d")
                     if not isinstance(snapshot_value, str):
                         raise InvalidRequestError("snapshot_path must be a string")
+                    restore_artifacts: dict[str, object] | None = None
+                    restore_fields = (
+                        "journal_path",
+                        "checkpoint_path",
+                        "config_path",
+                        "recovered_path",
+                        "structural_journal_path",
+                        "create_homeostasis_engine",
+                        "create_learning_engine",
+                    )
+                    if any(field in body for field in restore_fields):
+                        restore_artifacts = {
+                            field: body[field]
+                            for field in restore_fields
+                            if field in body
+                        }
                     profile_result = {
                         "profile": profile_service.save_state(
-                            profile_id, Path(snapshot_value)
+                            profile_id,
+                            Path(snapshot_value),
+                            restore_artifacts=restore_artifacts,
                         )
                     }
                 elif len(parts) == 2 and parts[1] == "clone":
@@ -1017,6 +1035,17 @@ class DashboardRequestHandler(BaseHTTPRequestHandler):
                     )
                 elif len(parts) == 2 and parts[1] == "archive":
                     profile_result = {"profile": profile_service.archive(profile_id)}
+                elif len(parts) == 2 and parts[1] == "rollback":
+                    revision = body.get("revision")
+                    if (
+                        isinstance(revision, bool)
+                        or not isinstance(revision, int)
+                        or revision < 1
+                    ):
+                        raise InvalidRequestError("rollback revision must be positive")
+                    profile_result = {
+                        "profile": profile_service.rollback(profile_id, revision)
+                    }
                 else:
                     self._send_api_not_found(path)
                     return
@@ -1738,11 +1767,110 @@ class DashboardRequestHandler(BaseHTTPRequestHandler):
     def _apply_profile_runtime(self, result: dict[str, Any]) -> None:
         """Apply only the RuntimeController settings with an explicit boundary."""
         if result.get("mode") == "profile_with_state":
-            result["runtime_applied"] = False
-            result["runtime_application"] = (
-                "snapshot restore requires the canonical restore hook; no partial state load performed"
+            profile_value = result.get("profile")
+            profile = (
+                cast(dict[str, Any], profile_value)
+                if isinstance(profile_value, dict)
+                else {}
             )
-            return
+            binding = profile.get("snapshot_binding")
+            binding_map = (
+                cast(dict[str, Any], binding)
+                if isinstance(binding, dict)
+                else {}
+            )
+            if binding_map.get("kind") != "canonical_restore":
+                result["runtime_applied"] = False
+                result["runtime_application"] = (
+                    "snapshot restore is unavailable: canonical restore artifacts are not bound"
+                )
+                return
+            bridge = self.dashboard_server.structural_bridge
+            controller = (
+                getattr(bridge, "controller", None)
+                if bridge is not None
+                else None
+            )
+            if controller is None or not callable(
+                getattr(controller, "pause", None)
+            ):
+                result["runtime_applied"] = False
+                result["runtime_application"] = "runtime controller unavailable"
+                return
+            try:
+                for name in (
+                    "snapshot_path",
+                    "journal_path",
+                    "checkpoint_path",
+                    "config_path",
+                    "recovered_path",
+                    "structural_journal_path",
+                ):
+                    value = binding_map.get(name)
+                    if value is None:
+                        continue
+                    if name == "recovered_path":
+                        continue
+                    path = Path(str(value))
+                    digest = binding_map.get(f"{name}_digest")
+                    if not path.is_file():
+                        raise ValueError(f"{name} does not exist")
+                    import hashlib
+
+                    actual = hashlib.sha256(path.read_bytes()).hexdigest()
+                    if not isinstance(digest, str) or actual != digest:
+                        raise ValueError(f"{name} digest mismatch")
+                snapshot_path = Path(str(binding_map["snapshot_path"]))
+                journal_path = Path(str(binding_map["journal_path"]))
+                checkpoint_path = Path(str(binding_map["checkpoint_path"]))
+                config_path = Path(str(binding_map["config_path"]))
+                recovered_path = Path(str(binding_map["recovered_path"]))
+                structural_value = binding_map.get("structural_journal_path")
+                structural_path = (
+                    Path(str(structural_value))
+                    if structural_value is not None
+                    else None
+                )
+                config = json.loads(config_path.read_text(encoding="utf-8"))
+                if not isinstance(config, dict):
+                    raise ValueError("restore config must be a JSON object")
+                from src.storage.core_restore import restore_full
+
+                controller.pause()
+                restored = restore_full(
+                    snapshot_path=snapshot_path,
+                    journal_path=journal_path,
+                    checkpoint_path=checkpoint_path,
+                    config=cast(dict[str, Any], config),
+                    recovered_path=recovered_path,
+                    structural_journal_path=structural_path,
+                    create_homeostasis_engine=(
+                        binding_map.get("create_homeostasis_engine") is True
+                    ),
+                    create_learning_engine=(
+                        binding_map.get("create_learning_engine") is True
+                    ),
+                )
+                controller.network = restored.network
+                if hasattr(controller, "homeostasis"):
+                    controller.homeostasis = restored.homeostasis_engine
+                if bridge is not None:
+                    live_projection = getattr(
+                        bridge, "live_projection", None
+                    )
+                    if live_projection is not None:
+                        live_projection.network = restored.network
+                result["runtime_applied"] = True
+                result["runtime_application"] = (
+                    "canonical snapshot restore completed and runtime network replaced"
+                )
+                return
+            except Exception as exc:
+                result["runtime_applied"] = False
+                result["runtime_application"] = (
+                    f"canonical snapshot restore failed closed: {type(exc).__name__}: {exc}"
+                )
+                return
         bridge = self.dashboard_server.structural_bridge
         controller = getattr(bridge, "controller", None) if bridge is not None else None
         if controller is None or not callable(getattr(controller, "configure", None)):

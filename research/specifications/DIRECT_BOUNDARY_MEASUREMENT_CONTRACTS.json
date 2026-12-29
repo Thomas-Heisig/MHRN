@@ -1,0 +1,188 @@
+{
+  "schema_version": "1.0",
+  "status": "CANONICAL_MEASUREMENT_CONTRACT",
+  "authority": "CONTRACT_READY_NOT_EVIDENCE",
+  "automatic_evid_promotion": false,
+  "purpose": "Directly measure selected MHRN boundary questions without converting implementation, observations or documentation into scientific evidence.",
+  "contracts": [
+    {
+      "contract_id": "DMC-LIFE-001",
+      "research_question": "RQ-LIFE-001",
+      "hypothesis": "H-LIFE-001-A",
+      "stage": 8,
+      "title": "Sequential retention and direct plasticity change",
+      "prerequisite_protocol": "research/preregistrations/PREREG-LIFE-001.json",
+      "experiment_family": "E8-A / E8-B / E8-C",
+      "direct_intervention": "Train tasks A, B and C sequentially in the shared network without resetting learning-relevant weight or structure state.",
+      "primary_measurements": [
+        "task-A retention after each later task",
+        "forward and backward transfer",
+        "forgetting per task",
+        "weight and structure drift",
+        "synapse, memory, energy and wall-time cost"
+      ],
+      "required_controls": [
+        "single-task A",
+        "frozen-after-A",
+        "learning-off",
+        "shuffled labels",
+        "matched-compute replay or no-replay controls"
+      ],
+      "exclusions": [
+        "trial-state reset or weight reset between tasks",
+        "post-hoc task-aligned replay",
+        "selection of seeds or retention intervals after outcome inspection"
+      ],
+      "claim_boundary": "Retention in this declared task sequence does not establish general lifelong learning, biological equivalence or cognition.",
+      "freeze_requirements": [
+        "separate preregistration",
+        "predeclared seed set",
+        "fixed task order and evaluation set",
+        "minimum relevant retention effect",
+        "human review",
+        "independent replication for strong claims"
+      ]
+    },
+    {
+      "contract_id": "DMC-CNS-105",
+      "research_question": "RQ-CNS-105",
+      "hypothesis": "H-CNS-105-A",
+      "stage": 9,
+      "title": "Working-memory retention and coupled cognition",
+      "prerequisite_protocol": "research/preregistrations/cognition/cog_cns_105_v1.json",
+      "experiment_family": "E9-B / E9-G",
+      "direct_intervention": "Expose a typed workspace memory interface and manipulate memory read/write, delay and distractors while holding sensor and compute budgets matched.",
+      "primary_measurements": [
+        "held-out delay accuracy",
+        "information decodability",
+        "distractor resistance",
+        "restore-versus-recall separation",
+        "component and cycle trace integrity"
+      ],
+      "required_controls": [
+        "memory-read off",
+        "memory-write off",
+        "time-shuffled memory",
+        "blank/distractor delay",
+        "state reset",
+        "fixed external readout",
+        "LLM and retrieval disabled"
+      ],
+      "exclusions": [
+        "label or target leakage",
+        "shared task identifiers as hidden memory cues",
+        "interpreting readout accuracy as subjective understanding"
+      ],
+      "claim_boundary": "A measured memory or cognitive-cycle function supports only the declared technical function, not general cognition or consciousness.",
+      "freeze_requirements": [
+        "frozen delay grid",
+        "predeclared primary contrast",
+        "independent network seeds",
+        "held-out samples",
+        "human and ethics review where applicable"
+      ]
+    },
+    {
+      "contract_id": "DMC-CNS-113",
+      "research_question": "RQ-CNS-113",
+      "hypothesis": "H-CNS-113-A",
+      "stage": 9,
+      "title": "Closed-loop causal cognition contribution",
+      "prerequisite_protocol": "research/preregistrations/cognition/cog_cns_113_v1.json",
+      "experiment_family": "E9-G / E10-D",
+      "direct_intervention": "Compare a causal closed-loop run with open-loop, yoked replay and actuator-no-effect controls under matched observations and budgets.",
+      "primary_measurements": [
+        "task loss",
+        "safe recovery time",
+        "disturbance response",
+        "causal closed-loop contribution",
+        "reversible pause and stop latency"
+      ],
+      "required_controls": [
+        "open loop",
+        "yoked replay",
+        "nonlearning controller",
+        "actuator-no-effect",
+        "sensor disturbance",
+        "matched observations and compute"
+      ],
+      "exclusions": [
+        "hardware reachability as a cognitive result",
+        "causal benefit inferred from replay activity alone",
+        "treating actuator success as sentience or moral status"
+      ],
+      "claim_boundary": "Closed-loop functional benefit establishes only a scoped causal contribution and does not establish learning, cognition in a general sense or consciousness.",
+      "freeze_requirements": [
+        "virtual or authorized physical disturbance envelope",
+        "predeclared failure and recovery endpoints",
+        "independent stop reachability",
+        "ethics and human review"
+      ]
+    },
+    {
+      "contract_id": "DMC-LTM-001",
+      "research_question": "RQ-MEM-002",
+      "hypothesis": "H-MEM-002-A",
+      "stage": 8,
+      "title": "Long-horizon consolidation and restore",
+      "prerequisite_protocol": "research/preregistrations/cognition/cog_epi_102_v1.json",
+      "experiment_family": "E8-C / E8-D / E9-F",
+      "direct_intervention": "Measure recall and retention before and after bounded ordered replay, shuffled replay and no-write consolidation windows.",
+      "primary_measurements": [
+        "pre/post recall",
+        "retention matrix",
+        "interference",
+        "restore and replay provenance",
+        "consolidation compute and memory cost",
+        "deterministic restore equivalence"
+      ],
+      "required_controls": [
+        "online-only",
+        "ordered replay",
+        "shuffled replay",
+        "no-write rest",
+        "mismatched replay",
+        "fixed replay budget"
+      ],
+      "exclusions": [
+        "wall-clock duration as a proxy for memory quality",
+        "untimed replay replacing a frozen consolidation window",
+        "checkpoint existence as proof of coupled-state restore equivalence"
+      ],
+      "claim_boundary": "This contract measures a replay/consolidation mechanism only. It does not establish episodic memory, long-term identity or cognition.",
+      "freeze_requirements": [
+        "long-horizon time contract",
+        "fixed replay and compute budgets",
+        "source and snapshot digests",
+        "restore tests",
+        "human review and independent replication"
+      ]
+    }
+  ],
+  "common_governance": {
+    "evidence_states": [
+      "implementation",
+      "DATA",
+      "human_review",
+      "EVID",
+      "independent_replication"
+    ],
+    "required_observation_fields": [
+      "source_freeze_sha",
+      "preregistration_id",
+      "seed_set",
+      "condition_set",
+      "raw_data_digest",
+      "control_results",
+      "technical_failures",
+      "claim_boundary",
+      "review_status"
+    ],
+    "prohibited": [
+      "automatic DATA-to-EVID promotion",
+      "claim escalation to human-like cognition",
+      "claim escalation to consciousness",
+      "claim escalation to welfare or sentience"
+    ]
+  }
+}

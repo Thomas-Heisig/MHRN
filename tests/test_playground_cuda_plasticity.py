@@ -8,6 +8,7 @@ from pathlib import Path
 
 import pytest
 
+from src.acceleration.cuda.plasticity.contracts import REFERENCE_PLASTICITY_RULE_VERSION
 from src.playground.cuda.recurrent import (
     RecurrentInputs,
     cpu_recurrent_reference,
@@ -46,6 +47,20 @@ def test_emitted_weight_is_frozen_until_delayed_delivery() -> None:
     state.weights[0] = 15.0
     assert state.edge_current(6, 0) == 0.0
     assert state.edge_current(7, 0) == 2.0
+
+
+def test_versioned_reward_is_emitted_before_decay() -> None:
+    state = pair_state(
+        rule_version=REFERENCE_PLASTICITY_RULE_VERSION,
+        stdp=False,
+        reward_modulated=True,
+        weight_decay=0.5,
+    )
+    state.config.validate()
+    state.update(0, [1, 0], 1.0)
+    assert state.eligibility[0] == pytest.approx(-0.5)
+    assert state.edge_current(7, 0) == pytest.approx(1.9109)
+    assert state.weights[0] == pytest.approx(0.95545)
 
 
 def test_stp_resources_deplete_and_recover() -> None:

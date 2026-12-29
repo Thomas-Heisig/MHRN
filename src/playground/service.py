@@ -3,10 +3,11 @@
 from __future__ import annotations
 
 from dataclasses import replace
-from typing import Mapping
+from typing import Callable, Mapping
 
 from .analysis import ensemble_summary
 from .builder.session import PlaygroundSession
+from .cancellation import CancellationToken
 from .closed_loop import closed_loop_catalog
 from .cuda import compiler_catalog, cpu_determinism_summary, parity_contract
 from .geometry import geometry_literature_context
@@ -276,13 +277,29 @@ def catalog() -> dict[str, object]:
     }
 
 
-def _single(config: PlaygroundConfig) -> dict[str, object]:
-    return PlaygroundSession(config).run()
+def _single(
+    config: PlaygroundConfig,
+    cancellation_token: CancellationToken | None = None,
+    progress_callback: Callable[[dict[str, object]], None] | None = None,
+) -> dict[str, object]:
+    return PlaygroundSession(
+        config,
+        cancellation_token=cancellation_token,
+        progress_callback=progress_callback,
+    ).run()
 
 
-def run(payload: Mapping[str, object]) -> dict[str, object]:
+def run(
+    payload: Mapping[str, object],
+    cancellation_token: CancellationToken | None = None,
+    progress_callback: Callable[[dict[str, object]], None] | None = None,
+) -> dict[str, object]:
     config = PlaygroundConfig.from_mapping(payload)
-    primary = _single(replace(config, ensemble_runs=1))
+    primary = _single(
+        replace(config, ensemble_runs=1),
+        cancellation_token,
+        progress_callback,
+    )
     if config.ensemble_runs <= 1:
         return primary
     ensemble: list[dict[str, object]] = [primary]
@@ -294,7 +311,9 @@ def run(payload: Mapping[str, object]) -> dict[str, object]:
                     seed=config.seed + offset,
                     ensemble_runs=1,
                     persist=False,
-                )
+                ),
+                cancellation_token,
+                progress_callback,
             )
         )
     primary["ensemble"] = ensemble_summary(ensemble)
@@ -333,19 +352,27 @@ def determinism(payload: Mapping[str, object]) -> dict[str, object]:
     return summary
 
 
-def robustness(payload: Mapping[str, object]) -> dict[str, object]:
+def robustness(
+    payload: Mapping[str, object],
+    cancellation_token: CancellationToken | None = None,
+    progress_callback: Callable[[dict[str, object]], None] | None = None,
+) -> dict[str, object]:
     """Run bounded exploratory controls without producing scientific evidence."""
 
     base = PlaygroundConfig.from_mapping(payload)
     base = replace(base, ensemble_runs=1, persist=False)
-    primary = _single(base)
+    primary = _single(base, cancellation_token, progress_callback)
     controls: dict[str, object] = {}
 
     controls["coordinate_shuffle"] = _single(
-        replace(base, topology="5d_shuffled", dimensions=5)
+        replace(base, topology="5d_shuffled", dimensions=5),
+        cancellation_token,
+        progress_callback,
     )
     controls["random_graph"] = _single(
-        replace(base, topology="random_graph", dimensions=2)
+        replace(base, topology="random_graph", dimensions=2),
+        cancellation_token,
+        progress_callback,
     )
 
     ablations: list[dict[str, object]] = []
@@ -357,7 +384,9 @@ def robustness(payload: Mapping[str, object]) -> dict[str, object]:
                     topology="generic_nd",
                     dimensions=dimensions,
                     seed=base.seed + 100 + dimensions,
-                )
+                ),
+                cancellation_token,
+                progress_callback,
             )
         )
     dimension_ablation: list[dict[str, object]] = []
@@ -387,7 +416,9 @@ def robustness(payload: Mapping[str, object]) -> dict[str, object]:
             n_neurons=reduced_n,
             edge_budget=reduced_budget,
             seed=base.seed + 201,
-        )
+        ),
+        cancellation_token,
+        progress_callback,
     )
 
     controls["stimulus_perturbation"] = _single(
@@ -395,7 +426,9 @@ def robustness(payload: Mapping[str, object]) -> dict[str, object]:
             base,
             stimulus_current=min(500.0, base.stimulus_current * 1.1 + 0.1),
             seed=base.seed + 301,
-        )
+        ),
+        cancellation_token,
+        progress_callback,
     )
 
     def summary(item: object) -> object:

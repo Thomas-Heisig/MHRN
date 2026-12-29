@@ -3,12 +3,16 @@
 from __future__ import annotations
 
 import json
+import time
 from pathlib import Path
 
 import pytest
 
 from src.core.spatial_index import pack_coords
 from src.playground import Playground, PlaygroundComposer, PlaygroundConfig
+from src.playground.cancellation import CancellationToken, RunCancelled
+from src.playground.builder.session import PlaygroundSession
+from src.dashboard.playground_api import get_playground, post_playground
 from src.playground._isolation import (
     PlaygroundIsolation,
     PlaygroundIsolationError,
@@ -1411,6 +1415,45 @@ def test_minimal_closed_loop_wires_action_target_and_reward() -> None:
     assert loop["reward_signal_enabled"] is True
     assert loop["episodes"] > 0
     assert result["behavioral_learning"]["external_reward_updates"] > 0
+
+
+def test_cpu_session_supports_pre_tick_cancellation_and_progress() -> None:
+    token = CancellationToken()
+    progress: list[dict[str, object]] = []
+    token.cancel()
+
+    with pytest.raises(RunCancelled, match="cancelled"):
+        PlaygroundSession(
+            PlaygroundConfig.from_mapping(_small_payload(ticks=8)),
+            cancellation_token=token,
+            progress_callback=progress.append,
+        ).run()
+
+    assert progress[0]["tick"] == 0
+    assert progress[0]["percent"] == 0.0
+
+
+def test_cpu_job_api_reports_progress_and_accepts_cancel() -> None:
+    started = post_playground(
+        "/api/playground/jobs/start",
+        {**_small_payload(ticks=2000), "route": "/api/playground/run"},
+    )
+    assert started is not None
+    job_id = str(started["job_id"])
+    cancelling = post_playground(
+        f"/api/playground/jobs/{job_id}/cancel",
+        {},
+    )
+    assert cancelling is not None
+    assert cancelling["cancel_supported"] is True
+    for _ in range(100):
+        status = get_playground(f"/api/playground/jobs/{job_id}")
+        assert status is not None
+        if status["status"] in {"cancelled", "completed", "failed"}:
+            break
+        time.sleep(0.01)
+    assert status is not None
+    assert status["status"] in {"cancelled", "completed", "failed"}
 
 
 def test_credit_assignment_preset_enables_reward_modulated_trace() -> None:

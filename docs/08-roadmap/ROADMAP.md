@@ -164,8 +164,10 @@
 - Zenodo record `23138847` is publicly verified at DOI
 	`10.5281/zenodo.23138847`; concept DOI `10.5281/zenodo.22860682` is stable.
 	Hugging Face sync also succeeded on the release commit.
-- OSF/ORCID are linked routes without a configured automatic release-update
-	workflow. No institution-specific update endpoint is registered.
+- OSF/ORCID are linked identity/project routes governed by a fail-closed
+	update authorization contract. GitHub remains authoritative; Zenodo and
+	Hugging Face are the configured archival/mirror routes. No institutional
+	update endpoint or recipient authorization is registered.
 - Release and DOI publication leave Human Review, EVID, maturity and independent
 	replication state unchanged.
 
@@ -515,7 +517,10 @@
 - Verified bounded telemetry/storage compaction, immutable raw-run indexes and deterministic detail extraction.
 - Verified deterministic pause/resume/restart identity and byte-identical migration/rollback behavior.
 - The focused acceptance suite passes: 10 tests passed across persistence, benchmarks, runtime identity, pacing, research-data compaction and workspace contracts.
-- The only v0.6 release item still open is publication of the immutable release record after the exact source-freeze CI and release-readiness snapshot are green. This is a gate/publication step, not missing implementation.
+- The v0.6 immutable release record is complete for Alpha.8 at source freeze
+	`466ae6e87de276549cff5a7ef52c55419843ace7` after post-merge CI run
+	`39035891664` passed. A future new release requires a new exact source
+	freeze and readiness snapshot.
 - Open research operationalization remains tracked in R0-R12 and the linked specialist TODOs; the engineering foundation does not constitute scientific evidence.
 
 ## 2026-09-09 Repository-derived development timeline

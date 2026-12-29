@@ -95,11 +95,13 @@ def run_clean_process_repeats(
     config_path: Path,
     output_dir: Path,
     *,
-    seeds: tuple[int, ...] = (42, 43, 44),
+    seeds: tuple[int, ...] = tuple(range(95001, 95021)),
 ) -> ProductiveLearningArtifact:
     """Run each seed/condition in a fresh process and publish DATA + manifest."""
-    if not seeds or len(set(seeds)) != len(seeds):
-        raise ValueError("seeds must be non-empty and unique")
+    if len(seeds) < 20 or len(set(seeds)) != len(seeds):
+        raise ValueError(
+            "PREREG-GEN-001 requires at least 20 unique independent seeds"
+        )
     config_path = config_path.resolve()
     if not config_path.is_file():
         raise FileNotFoundError(config_path)

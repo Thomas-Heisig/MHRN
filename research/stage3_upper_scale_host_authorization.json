@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "status": "NOT_AUTHORIZED",
+  "benchmark": "stage3_plastic_network_scale",
+  "upper_point": {
+    "neurons": 100000,
+    "synapses": 10000000,
+    "estimated_peak_bytes": 20889600000,
+    "estimated_peak_gib": 19.45
+  },
+  "execution": {
+    "authorized": false,
+    "host_id": "current-windows-host",
+    "host_total_memory_gib": 31.16,
+    "host_free_memory_gib": 4.18,
+    "source_digest": null,
+    "reviewer": null,
+    "authorized_at": null
+  },
+  "fail_closed_rules": [
+    "Do not execute 100k-neuron/10M-synapse without a distinct authorization record.",
+    "Do not lower or override the estimated-memory preflight.",
+    "Require independent host memory measurement and adequate free memory.",
+    "Preserve the result as engineering verification only.",
+    "Do not promote stability or scientific evidence automatically."
+  ],
+  "claim_boundary": "The upper point remains open until executed on an appropriately provisioned host under an explicit authorization."
+}

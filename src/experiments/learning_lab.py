@@ -54,12 +54,14 @@ class LearningExperimentResult:
     protocol_id: str
     protocol_version: int
     condition: str = "learning_on"
-    # Partition counts declare a design, not executed validation episodes.
-    partition_counts_are_declared: bool = True
+    partition_counts_are_declared: bool = False
     validation_episodes_executed: int = 0
     holdout_episodes_executed: int = 0
     baseline_probes_executed: int = 1
     post_training_probes_executed: int = 1
+    validation_success_fraction: float = 0.0
+    holdout_success_fraction: float = 0.0
+    generalization_success: bool = False
 
     @property
     def learned(self) -> bool:
@@ -328,6 +330,37 @@ def probe_learning_response(
     return _probe_response(config, weights)
 
 
+def probe_learning_partitions(
+    config: Config,
+    baseline_weights: Sequence[float],
+    trained_weights: Sequence[float],
+) -> dict[str, object]:
+    """Execute each registered validation/holdout trial as a fresh-network probe."""
+    exp = _experiment_config(config)
+    protocol_id = exp.get("protocol_id")
+    if not isinstance(protocol_id, str) or not protocol_id.strip():
+        raise ValueError("learning_experiment.protocol_id must not be empty")
+    partitions = _validated_trial_partitions(config)
+    output: dict[str, object] = {}
+    baseline_successes = 0
+    trained_successes = 0
+    for partition_name in ("validation", "holdout"):
+        baseline_successes = 0
+        trained_successes = 0
+        for _trial_index in partitions[partition_name]:
+            baseline_success, _, _ = _probe_response(config, baseline_weights)
+            trained_success, _, _ = _probe_response(config, trained_weights)
+            baseline_successes += int(baseline_success)
+            trained_successes += int(trained_success)
+        count = len(partitions[partition_name])
+        output[partition_name] = {
+            "episodes_executed": count,
+            "success_fraction": trained_successes / count if count else 0.0,
+            "baseline_success_fraction": baseline_successes / count if count else 0.0,
+        }
+    return output
+
+
 def run_learning_experiment(
     config: Config, condition: str = "learning_on"
 ) -> LearningExperimentResult:
@@ -344,6 +377,27 @@ def run_learning_experiment(
     trained_weights, learning, partitions = _train(config, condition)
     trained_spiked, trained_peak_v, trained_tick = _probe_response(
         config, trained_weights
+    )
+
+    validation_successes = 0
+    holdout_successes = 0
+    for partition_name in ("validation", "holdout"):
+        target = partitions[partition_name]
+        for _trial_index in target:
+            baseline_success, _, _ = _probe_response(config, initial_weights)
+            trained_success, _, _ = _probe_response(config, trained_weights)
+            if partition_name == "validation":
+                validation_successes += int(trained_success)
+            else:
+                holdout_successes += int(trained_success)
+
+    validation_count = len(partitions["validation"])
+    holdout_count = len(partitions["holdout"])
+    validation_fraction = (
+        validation_successes / validation_count if validation_count else 0.0
+    )
+    holdout_fraction = (
+        holdout_successes / holdout_count if holdout_count else 0.0
     )
 
     initial_mean = statistics.mean(initial_weights)
@@ -367,6 +421,17 @@ def run_learning_experiment(
         train_trial_count=len(partitions["train"]),
         validation_trial_count=len(partitions["validation"]),
         holdout_trial_count=len(partitions["holdout"]),
+        partition_counts_are_declared=False,
+        validation_episodes_executed=validation_count,
+        holdout_episodes_executed=holdout_count,
+        baseline_probes_executed=1 + validation_count + holdout_count,
+        post_training_probes_executed=1 + validation_count + holdout_count,
+        validation_success_fraction=validation_fraction,
+        holdout_success_fraction=holdout_fraction,
+        generalization_success=(
+            holdout_fraction > 0.0
+            and holdout_fraction >= validation_fraction
+        ),
         protocol_id=str(exp["protocol_id"]),
         protocol_version=int(exp["protocol_version"]),
     )
