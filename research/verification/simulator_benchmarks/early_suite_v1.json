@@ -4,6 +4,7 @@
   "classification": "ENGINEERING_PREPARATION",
   "scientific_evidence": false,
   "automatic_evidence_promotion": false,
+  "stage1_fixture_sha256": "15e95d2f72d47caccfe73d03a185614741d391e8614d044705e5db9db7707aad",
   "execution": {
     "status": "prepared_not_executed",
     "requires_explicit_authorization": false,
@@ -18,8 +19,8 @@
     "physical_unit_equivalence": "none",
     "integrator": "explicit two half-Euler voltage updates followed by Euler recovery",
     "ordering": "integrate, threshold, reset, firing-rate update, threshold decay, homeostasis",
-    "delay": "host integer-tick ring/queue; an event generated at tick t is due at t + delay_ticks",
-    "rng": "counter RNG or seed is workload-specific and must be recorded; no RNG in the Stage-1 reference probes",
+    "delay": "Stage-1 reference uses a host integer-tick queue; the scaling ladder samples delays from 1 to 5 ticks",
+    "rng": "Stage-1 reference probes use no RNG; the scaling and plastic workloads use Python random.Random with their declared seeds",
     "spike_readout": "exact spike-event parity",
     "state_readout": "finite-state absolute-tolerance parity"
   },
@@ -53,14 +54,14 @@
     "bounded_recurrent": {
       "status": "prepared",
       "neurons": 100,
-      "synapses": 200,
+      "expected_synapses": 200,
       "ticks": 20,
       "seed": 42,
       "adapter": "scripts/benchmark_ladder.py",
       "parameters": {
         "dt_ms": 1.0,
         "connections_per_neuron": 2,
-        "delay_ticks": 1
+        "delay_ticks": "random integer from 1 to 5 inclusive"
       },
       "required_metrics": ["build_seconds", "initialization_seconds", "simulation_only_seconds", "codegen_seconds", "python_peak_memory_bytes", "semantic_parity"]
     },
@@ -74,7 +75,7 @@
         "connections_per_neuron": 2,
         "large_tier_safety_limit": 100000
       },
-      "required_metrics": ["neurons", "synapses", "build_seconds", "initialization_seconds", "simulation_only_seconds", "codegen_seconds", "neurons_per_second", "synapses_per_second", "memory_peak", "semantic_parity"]
+      "required_metrics": ["neurons", "synapses", "build_seconds", "initialization_seconds", "simulation_only_seconds", "codegen_seconds", "neurons_per_second", "synapses_per_second", "python_peak_memory_bytes", "semantic_parity"]
     },
     "bounded_plastic_network": {
       "status": "prepared",
@@ -88,7 +89,7 @@
         "dt_ms": 1.0,
         "delay_ticks": 1
       },
-      "required_metrics": ["weight_finite", "weight_bounds", "functional_activity", "topology_sha256", "benchmark_source_sha256"]
+      "required_metrics": ["final_weights_finite", "final_out_of_bounds_weights", "functional_activity_passed", "topology_sha256", "benchmark_source_sha256"]
     }
   },
   "failure_policy": {

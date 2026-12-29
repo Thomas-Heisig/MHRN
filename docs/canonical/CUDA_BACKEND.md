@@ -82,6 +82,15 @@ CPU and CUDA replay backends validate the complete voltage, adaptation and
 spike output shapes and values before advancing their continuation cursor.
 Invalid output raises an error and leaves the cursor unchanged.
 
+The optional `LiveRewardExecutionBackend` extension sets and reads back the
+reward for the current continuation tick. Both bounded replay backends
+declare this capability, but require a configured reward-modulated synapse
+rule. Invalid ticks, non-finite/out-of-range values and disabled plasticity
+are rejected before changing the configuration. The reward row is included
+in replay snapshots and fingerprints. Callers must serialize these operations
+with backend execution. This does not inject rewards into the productive
+LearningEngine or the bounded Neural-I/O session.
+
 ## Fixed-topology identity mapping
 
 The bounded CPU and CUDA replay backends accept an optional version-1 topology

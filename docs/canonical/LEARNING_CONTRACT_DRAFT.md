@@ -41,6 +41,14 @@ times are committed after all edges. This version labels the bounded reference
 only: it does not freeze or implement the productive `LearningEngine` contract,
 nor does it add separately stored pending-event or learning-state checkpoints.
 
+Bounded CPU/CUDA replay can replace and read back the current tick's reward
+through `LiveRewardExecutionBackend`; completed ticks cannot be edited.
+The optional FE-3 reward-feedback test uses initial reward zero and applies
+the world reward observed after tick `t` at backend tick `t+1`. The final
+world reward remains pending and is reported rather than silently applied.
+This is a timing choice for that bounded test, not a decision on the
+productive CPU/CUDA learning contract or a general episode-reset rule.
+
 ## Current CPU reference semantics
 
 For each completed network tick:

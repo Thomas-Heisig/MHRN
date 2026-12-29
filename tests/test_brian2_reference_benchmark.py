@@ -82,11 +82,15 @@ def test_delay_comparison_rejects_wrong_event_timing() -> None:
             "source": _row(spiked=tick == 0),
             "target": _row(),
             "delivered_events": [0, 1, 0][tick],
+            "target_synaptic_current": [0.0, 55.0, 0.0][tick],
         }
         for tick in range(3)
     ]
     assert compare_delay(native, reference, 1e-12)["passed"] is True
     reference[1]["delivered_events"] = 0
+    assert compare_delay(native, reference, 1e-12)["passed"] is False
+    reference[1]["delivered_events"] = 1
+    reference[1]["target_synaptic_current"] = 54.0
     assert compare_delay(native, reference, 1e-12)["passed"] is False
 
 

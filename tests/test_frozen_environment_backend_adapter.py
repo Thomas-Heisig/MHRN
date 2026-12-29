@@ -149,7 +149,9 @@ def test_fe3_reward_feedback_is_causal_and_changes_learning(
     config = backend.snapshot().payload["config"]
     assert isinstance(config, dict)
     assert config["rewards"] == [0.0, 0.0, 1.0]
-    rewarded = cpu_recurrent_reference(recurrent_inputs_from_mapping(config, seed=12345))
+    rewarded = cpu_recurrent_reference(
+        recurrent_inputs_from_mapping(config, seed=12345)
+    )
     control_config = {**config, "rewards": [0.0, 0.0, 0.0]}
     control = cpu_recurrent_reference(
         recurrent_inputs_from_mapping(control_config, seed=12345)
@@ -168,9 +170,56 @@ def test_fe3_reward_feedback_rejects_unfrozen_reward_rows() -> None:
     config["rewards"] = [0.0, 1.0, 0.0]
     with pytest.raises(ValueError, match="start with zero rewards"):
         run_fe3_backend_trace(
-            manifest, _world, CPUReferenceBackend,
-            reward_feedback=True, backend_config=config,
+            manifest,
+            _world,
+            CPUReferenceBackend,
+            reward_feedback=True,
+            backend_config=config,
         )
+    config = _reward_backend_config()
+    synapses = config["synapses"]
+    assert isinstance(synapses, dict)
+    del synapses["rule_version"]
+    with pytest.raises(ValueError, match="versioned reward-modulated plasticity"):
+        run_fe3_backend_trace(
+            manifest,
+            _world,
+            CPUReferenceBackend,
+            reward_feedback=True,
+            backend_config=config,
+        )
+
+
+def test_fe3_reward_feedback_rejects_backend_that_discards_rewards() -> None:
+    class DroppedRewardBackend(CPUReferenceBackend):
+        def set_reward_tick(self, tick: int, reward: float) -> None:
+            pass
+
+    manifest = load_manifest_artifact(MANIFEST)
+    with pytest.raises(RuntimeError, match="did not retain the live reward"):
+        run_fe3_backend_trace(
+            manifest,
+            _world,
+            DroppedRewardBackend,
+            reward_feedback=True,
+            backend_config=_reward_backend_config(),
+        )
+
+
+def test_fe3_reward_feedback_cpu_self_parity() -> None:
+    result = run_fe3_backend_parity(
+        load_manifest_artifact(MANIFEST),
+        _world,
+        CPUReferenceBackend,
+        CPUReferenceBackend,
+        reward_feedback=True,
+        backend_config=_reward_backend_config(),
+    )
+    assert result.passed, result.to_mapping()
+    assert result.details["live_input_fingerprint_exact"] is True
+    details = result.details["reward_feedback"]
+    assert isinstance(details, dict)
+    assert details["final_reward"] == "PENDING_NOT_APPLIED"
 
 
 @pytest.mark.skipif(
@@ -199,8 +248,12 @@ def test_physical_fe3_cpu_cuda_d3c_exact() -> None:
 def test_physical_fe3_live_reward_cpu_cuda_parity() -> None:
     manifest = load_manifest_artifact(MANIFEST)
     result = run_fe3_backend_parity(
-        manifest, _world, CPUReferenceBackend, CUDABackend,
-        reward_feedback=True, backend_config=_reward_backend_config(),
+        manifest,
+        _world,
+        CPUReferenceBackend,
+        CUDABackend,
+        reward_feedback=True,
+        backend_config=_reward_backend_config(),
     )
     assert result.passed, result.to_mapping()
     assert result.details["live_input_fingerprint_exact"] is True

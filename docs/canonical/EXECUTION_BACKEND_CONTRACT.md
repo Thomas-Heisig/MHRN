@@ -120,6 +120,12 @@ BackendCapabilities declares bounded support for:
 
 Capability flags are declarations, not scientific validation. Optional capability metadata includes `max_edges`, `plasticity_semantics` and `execution_mode`; these fields make bounded or draft support explicit rather than implying full canonical semantics.
 
+`LiveRewardExecutionBackend` optionally supports setting and reading the
+reward at the current continuation tick. Bounded replay advertises
+`supports_live_reward_input`, subject to a reward-modulated plasticity
+configuration; this extension alone does not specify when a world reward is
+due or align the productive learning engines.
+
 ## Runtime relationship
 
 The intended dependency direction is:

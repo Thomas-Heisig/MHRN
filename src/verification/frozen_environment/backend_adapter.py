@@ -213,6 +213,16 @@ def run_fe3_backend_trace(
     ):
         raise ValueError("FE-3 backend config must use two dense action neurons")
     if reward_feedback:
+        synapses = base_config.get("synapses")
+        if (
+            not isinstance(synapses, Mapping)
+            or synapses.get("reward_modulated") is not True
+            or type(synapses.get("rule_version")) is not str
+            or not synapses["rule_version"].strip()
+        ):
+            raise ValueError(
+                "live reward requires versioned reward-modulated plasticity"
+            )
         rewards = base_config.get("rewards")
         if (
             not isinstance(rewards, (list, tuple))
@@ -231,6 +241,13 @@ def run_fe3_backend_trace(
         frame = deterministic_target_boundary_frame(sensor_state, tick=tick)
         if reward_backend is not None:
             reward_backend.set_reward_tick(tick, pending_reward)
+            configured_reward = reward_backend.get_reward_tick(tick)
+            if (
+                isinstance(configured_reward, bool)
+                or not isinstance(configured_reward, (int, float))
+                or configured_reward != pending_reward
+            ):
+                raise RuntimeError("FE-3 backend did not retain the live reward")
             live_rewards.append(pending_reward)
         backend.set_external_tick(tick, currents)
         step = backend.step(tick)
@@ -285,38 +302,52 @@ def run_fe3_backend_parity(
     """Require exact D3c world parity for two live-input execution backends."""
 
     reference = run_fe3_backend_trace(
-        manifest, world_factory, reference_backend_factory, seed=seed,
-        reward_feedback=reward_feedback, backend_config=backend_config,
+        manifest,
+        world_factory,
+        reference_backend_factory,
+        seed=seed,
+        reward_feedback=reward_feedback,
+        backend_config=backend_config,
     )
     candidate = run_fe3_backend_trace(
-        manifest, world_factory, candidate_backend_factory, seed=seed,
-        reward_feedback=reward_feedback, backend_config=backend_config,
+        manifest,
+        world_factory,
+        candidate_backend_factory,
+        seed=seed,
+        reward_feedback=reward_feedback,
+        backend_config=backend_config,
     )
     parity = exact_frozen_environment_parity(reference.trace, candidate.trace)
     same_inputs = reference.input_fingerprint == candidate.input_fingerprint
+    details: dict[str, object] = {
+        "scope": "CANONICAL_FROZEN_ENVIRONMENT_LIVE_BACKEND_D3C",
+        "manifest_sha256": manifest.manifest_sha256,
+        "parity": parity.to_mapping(),
+        "reference": reference.to_mapping(),
+        "candidate": candidate.to_mapping(),
+        "live_input_fingerprint_exact": same_inputs,
+        "trajectory_sha256_exact": (
+            reference.trace.trace_sha256 == candidate.trace.trace_sha256
+        ),
+        "execution_fingerprints_equal": (
+            reference.execution_fingerprint == candidate.execution_fingerprint
+        ),
+        "execution_fingerprint_rule": (
+            "BACKEND_IDENTITY_IS_PROVENANCE; CPU/CUDA FINGERPRINTS "
+            "ARE EXPECTED TO DIFFER"
+        ),
+        "network_d1_d2": "SEPARATE_WAVE4_ACCEPTANCE",
+        "scientific_evidence": False,
+    }
+    if reward_feedback:
+        details["reward_feedback"] = {
+            "timing": "WORLD_T_TO_BACKEND_T_PLUS_1",
+            "initial_reward": 0.0,
+            "final_reward": "PENDING_NOT_APPLIED",
+            "network_state_parity": "SEPARATE_BOUNDED_REPLAY_CHECK",
+        }
     return FEAcceptanceResult(
-        "FE-3-CPU-CUDA-D3C",
-        parity.passed and same_inputs,
-        {
-            "scope": "CANONICAL_FROZEN_ENVIRONMENT_LIVE_BACKEND_D3C",
-            "manifest_sha256": manifest.manifest_sha256,
-            "parity": parity.to_mapping(),
-            "reference": reference.to_mapping(),
-            "candidate": candidate.to_mapping(),
-            "live_input_fingerprint_exact": same_inputs,
-            "trajectory_sha256_exact": (
-                reference.trace.trace_sha256 == candidate.trace.trace_sha256
-            ),
-            "execution_fingerprints_equal": (
-                reference.execution_fingerprint == candidate.execution_fingerprint
-            ),
-            "execution_fingerprint_rule": (
-                "BACKEND_IDENTITY_IS_PROVENANCE; CPU/CUDA FINGERPRINTS "
-                "ARE EXPECTED TO DIFFER"
-            ),
-            "network_d1_d2": "SEPARATE_WAVE4_ACCEPTANCE",
-            "scientific_evidence": False,
-        },
+        "FE-3-CPU-CUDA-D3C", parity.passed and same_inputs, details
     )
 
 

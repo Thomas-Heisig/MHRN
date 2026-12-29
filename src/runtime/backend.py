@@ -272,6 +272,10 @@ class LiveRewardExecutionBackend(LiveInputExecutionBackend, Protocol):
         """Replace the reward consumed by the next backend step."""
         ...
 
+    def get_reward_tick(self, tick: int) -> float:
+        """Return the configured reward for the next backend step."""
+        ...
+
 
 @runtime_checkable
 class NeuralIOExecutionBackend(LiveInputExecutionBackend, Protocol):

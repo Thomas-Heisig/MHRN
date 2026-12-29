@@ -109,6 +109,7 @@ def run_tier(
         "connections_per_neuron_requested": connections_per_neuron,
         "build_seconds": round(build_seconds, 6),
         "initialization_seconds": round(initialization_seconds, 6),
+        "construction_seconds": round(build_seconds + initialization_seconds, 6),
         "simulation_only_seconds": round(simulation_seconds, 6),
         "step_seconds": round(simulation_seconds, 6),
         "mean_tick_cost_ms": (

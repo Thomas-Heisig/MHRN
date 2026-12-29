@@ -7,6 +7,7 @@ import argparse
 import hashlib
 import importlib
 import json
+import math
 import platform
 import time
 from pathlib import Path
@@ -108,11 +109,23 @@ def compare_delay(
     native_deliveries = [row["delivered_events"] for row in native]
     reference_deliveries = [row["delivered_events"] for row in reference]
     delivery_pass = native_deliveries == reference_deliveries == [0, 1, 0]
+    reference_currents = [row["target_synaptic_current"] for row in reference]
+    current_pass = all(
+        math.isclose(current, expected, rel_tol=0.0, abs_tol=tolerance)
+        for current, expected in zip(reference_currents, (0.0, 55.0, 0.0))
+    )
     return {
-        "passed": d1.passed and delivery_pass and all(r.passed for r in d2.values()),
+        "passed": (
+            d1.passed
+            and delivery_pass
+            and current_pass
+            and all(r.passed for r in d2.values())
+        ),
         "spikes": d1.to_mapping(),
         "state": {field: result.to_mapping() for field, result in d2.items()},
         "delivery_passed": delivery_pass,
+        "reference_current_passed": current_pass,
+        "reference_target_synaptic_current": reference_currents,
         "native_deliveries": native_deliveries,
         "reference_deliveries": reference_deliveries,
     }

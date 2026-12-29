@@ -160,10 +160,30 @@ def test_live_reward_validation_is_fail_closed(
     assert isinstance(backend, LiveRewardExecutionBackend)
     assert backend.capabilities().supports_live_reward_input
     before = backend.snapshot()
-    for tick, value in ((1, 1.0), (False, 1.0), (0, True), (0, float("nan")), (0, 10**1000)):
+    for tick, value in (
+        (1, 1.0),
+        (False, 1.0),
+        (0, True),
+        (0, float("nan")),
+        (0, 10**1000),
+    ):
         with pytest.raises(ValueError, match="reward"):
             backend.set_reward_tick(tick, value)
         assert backend.snapshot() == before
+    backend.set_reward_tick(0, -0.5)
+    assert backend.get_reward_tick(0) == -0.5
+    with pytest.raises(ValueError, match="reward"):
+        backend.get_reward_tick(1)
+    plastic = _versioned_plastic_inputs()
+    assert plastic.synapses is not None
+    disabled = replace(
+        plastic, synapses=replace(plastic.synapses, reward_modulated=False)
+    )
+    backend.initialize(recurrent_inputs_to_mapping(disabled), 12345)
+    before = backend.snapshot()
+    with pytest.raises(ValueError, match="reward-modulated plasticity"):
+        backend.set_reward_tick(0, 1.0)
+    assert backend.snapshot() == before
     without_plasticity = recurrent_inputs_to_mapping(
         recurrent_fixture(n_neurons=8, ticks=4, model="lif")
     )
@@ -216,14 +236,18 @@ def test_live_reward_matches_fixed_replay_and_survives_checkpoint(
     live_steps = (first, *(live.step(tick) for tick in range(1, 5)))
 
     frozen = backend_type()
-    frozen.initialize(recurrent_inputs_to_mapping(replace(inputs, rewards=(0, 1, 0, 0, 0))), 12345)
+    frozen.initialize(
+        recurrent_inputs_to_mapping(replace(inputs, rewards=(0, 1, 0, 0, 0))), 12345
+    )
     assert frozen.run(5).steps == live_steps
     restored = backend_type()
     restore_replay_backend_checkpoint(restored, checkpoint)
     assert restored.run(4).steps == live_steps[1:]
     control = backend_type()
     control.initialize(recurrent_inputs_to_mapping(inputs), 12345)
-    assert control.run(5).steps[-1].metrics["voltage"] != live_steps[-1].metrics["voltage"]
+    assert (
+        control.run(5).steps[-1].metrics["voltage"] != live_steps[-1].metrics["voltage"]
+    )
 
 
 @pytest.mark.parametrize("backend_type", [CPUReferenceBackend, CUDABackend])

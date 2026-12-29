@@ -12,7 +12,7 @@ does not complete follow-on research, human review or production gates.
 
 ## Next feasible engineering step
 
-- [ ] Prepare the early benchmark/reference suite with frozen workload
+- [x] Prepare the early benchmark/reference suite with frozen workload
   manifests and explicit Brian 2 unit, integrator, delay and RNG mappings.
   Start with bounded workload and adapter design and tests; research execution
   remains subject to its own preregistration and authorization. This is a
@@ -230,6 +230,7 @@ Mandatory canonicalization:
   - [x] Persist a single bounded session's output counts and cursor in CodecStreamState, bound to its exact backend checkpoint in RuntimeBundle V5; verify CPU and physical CUDA continuation. Multi-frame gateway lifecycle, productive integration and complete runtime/backend state agreement remain open.
 - [ ] Execute CUDA-1.6 as frozen-boundary parity first, then deterministic live closed-loop parity.
   - [x] Record physical RTX 3060 Wave-4 D1/D2, three-seed Builder D3c and three-tick deterministic-target FE-3 CPU/CUDA D3c acceptance; the broader CUDA-1.6 workload and optional full hardware matrix remain open.
+  - [x] Add opt-in bounded FE-3 live reward feedback with explicit next-tick timing, reward readback, pending-final-reward reporting and CPU/physical-CUDA tests. This uses the noncanonical reference learning rule and does not complete CUDA-1.6.
 - [ ] Freeze PAN hyperstate semantics before porting Health/Energy/Consolidation/Apoptosis/Growth to CUDA.
 - [ ] Route CUDA structural mutation through deterministic host barriers and canonical Proposal -> Approval -> StructuralPlasticityEngine -> Journal/Undo.
 
