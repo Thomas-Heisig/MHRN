@@ -267,4 +267,3 @@ export function parseRouteHash(hash, areas) {
   if (!match || !areas[match[1]]?.routes.some(([id]) => id === match[2])) return null;
   return { area: match[1], route: match[2] };
 }
-
