@@ -44,9 +44,7 @@ def _validate_io_backend_binding(
     codec_stream_state: CodecStreamState | None,
     backend_checkpoint: BackendCheckpoint | None,
 ) -> None:
-    if codec_stream_state is None or not is_bounded_neural_io_state(
-        codec_stream_state
-    ):
+    if codec_stream_state is None or not is_bounded_neural_io_state(codec_stream_state):
         return
     if backend_checkpoint is None:
         raise RuntimeBundleError("neural-I/O session requires a backend checkpoint")

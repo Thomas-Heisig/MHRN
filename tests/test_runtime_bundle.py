@@ -426,7 +426,10 @@ def test_runtime_bundle_restores_bounded_neural_io_session(
     unsigned = {k: v for k, v in manifest_payload.items() if k != "integrity_digest"}
     manifest_payload["integrity_digest"] = hashlib.sha256(
         json.dumps(
-            unsigned, sort_keys=True, separators=(",", ":"), ensure_ascii=True,
+            unsigned,
+            sort_keys=True,
+            separators=(",", ":"),
+            ensure_ascii=True,
             allow_nan=False,
         ).encode("utf-8")
     ).hexdigest()
@@ -436,15 +439,17 @@ def test_runtime_bundle_restores_bounded_neural_io_session(
 
     with pytest.raises(RuntimeBundleError, match="requires a backend checkpoint"):
         write_runtime_bundle(
-            tmp_path / "missing", runtime_checkpoint, _cognition(),
+            tmp_path / "missing",
+            runtime_checkpoint,
+            _cognition(),
             codec_stream_state=stream_state,
         )
-    different_state = replace(
-        backend_checkpoint.state, state_digest="different"
-    )
+    different_state = replace(backend_checkpoint.state, state_digest="different")
     with pytest.raises(RuntimeBundleError, match="neural-I/O backend checkpoint"):
         write_runtime_bundle(
-            tmp_path / "mismatch", runtime_checkpoint, _cognition(),
+            tmp_path / "mismatch",
+            runtime_checkpoint,
+            _cognition(),
             codec_stream_state=stream_state,
             backend_checkpoint=replace(backend_checkpoint, state=different_state),
         )

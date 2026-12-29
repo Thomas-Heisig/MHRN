@@ -19,6 +19,7 @@ from .state import (
     recurrent_inputs_from_mapping,
     recurrent_inputs_to_mapping,
     set_external_tick_config,
+    set_reward_tick_config,
     stable_digest,
     step_payload,
     validate_checkpoint,
@@ -78,6 +79,11 @@ class CPUReferenceBackend:
         if tick != self._tick:
             raise ValueError("live external input tick must equal continuation cursor")
         set_external_tick_config(self._require_config(), tick=tick, currents=currents)
+
+    def set_reward_tick(self, tick: int, reward: float) -> None:
+        if type(tick) is not int or tick != self._tick:
+            raise ValueError("live reward tick must equal continuation cursor")
+        set_reward_tick_config(self._require_config(), tick=tick, reward=reward)
 
     def neuron_ids_in_dense_order(self) -> tuple[int, ...]:
         return neuron_ids_in_dense_order(self._require_config())
@@ -170,4 +176,5 @@ class CPUReferenceBackend:
             plasticity_semantics="REFERENCE_MATCH_TARGET_DRAFT",
             execution_mode="BOUNDED_REPLAY_REFERENCE",
             supports_live_external_input=True,
+            supports_live_reward_input=True,
         )

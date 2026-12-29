@@ -349,12 +349,47 @@ def test_backend_neural_io_restores_a_completed_session() -> None:
     for _ in range(4):
         session.step()
     state = session.snapshot()
-    resumed = _io_session(
-        backend, boundary, afferent, efferent, continuation=state
-    )
+    resumed = _io_session(backend, boundary, afferent, efferent, continuation=state)
     assert resumed.decode() == session.decode()
     with pytest.raises(ValueError, match="duration exhausted"):
         resumed.step()
+
+
+def test_backend_neural_io_continuation_can_use_restored_controller() -> None:
+    class Network:
+        current_tick = 0
+        synapse_count = 1
+        queued_event_count = 0
+        neuron_count = 3
+
+        def step(self) -> Never:
+            raise AssertionError("backend must own advancement")
+
+    backend, boundary, afferent, efferent = _io_fixture(CPUReferenceBackend)
+    controller = RuntimeController(Network(), backend=backend)
+    session = _io_session(backend, boundary, afferent, efferent, controller=controller)
+    session.step()
+    stream = session.snapshot()
+    checkpoint = capture_replay_backend_checkpoint(backend)  # type: ignore[arg-type]
+
+    restored_backend = CPUReferenceBackend()
+    restore_replay_backend_checkpoint(restored_backend, checkpoint)
+    restored_controller = RuntimeController(Network(), backend=restored_backend)
+    observed: list[int] = []
+    restored_controller.add_hook(lambda tick, _result: observed.append(tick))
+    restored = _io_session(
+        restored_backend,
+        boundary,
+        afferent,
+        efferent,
+        controller=restored_controller,
+        continuation=stream,
+    )
+    assert restored.step().spikes == (100,)
+    assert restored.output_counts == (1,)
+    assert observed == [2]
+    assert restored_controller.telemetry.tick == 2
+    assert restored_controller.telemetry.completed_ticks == 1
 
 
 @pytest.mark.parametrize(

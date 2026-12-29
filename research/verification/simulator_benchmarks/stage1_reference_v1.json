@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "workload_id": "stage1-brian2-engineering-v1",
+  "classification": "ENGINEERING_FIXTURE",
+  "framework": {"name": "Brian2", "version": "2.10.1", "target": "numpy"},
+  "model": {
+    "name": "izhikevich-2003-regular-spiking",
+    "initial_v": -65.0,
+    "initial_u": -13.0,
+    "a": 0.02,
+    "b": 0.2,
+    "c": -65.0,
+    "d": 8.0,
+    "threshold": 30.0,
+    "threshold_adaptation_rate": 0.01,
+    "threshold_adaptation_decay": 0.999,
+    "target_rate_hz": 10.0,
+    "firing_rate_tau_ms": 1000.0,
+    "homeostasis_learning_rate": 0.001
+  },
+  "translation": {
+    "time_unit": "ms",
+    "dt_ms": 1.0,
+    "state_and_current_units": "dimensionless numeric mapping; no physical-current equivalence",
+    "integration": "two half-Euler voltage updates, then one Euler recovery update",
+    "ordering": "integrate, threshold, reset, firing-rate update, threshold decay, homeostasis",
+    "delay": "host integer-tick queue; source spike at tick t delivered before target integration at t + delay_ticks",
+    "rng": "none in either trajectory; network construction seed 1 does not generate topology or inputs"
+  },
+  "cases": {
+    "single_neuron": {"currents": [100.0, 0.0, 0.0, 100.0, 0.0, 0.0, 0.0, 0.0]},
+    "fixed_delay": {"neurons": 2, "ticks": 3, "source_current_tick_0": 100.0, "weight": 55.0, "delay_ticks": 1}
+  },
+  "parity": {"spikes": "exact_nonempty", "absolute_tolerance": 1e-12},
+  "scientific_evidence": false,
+  "automatic_evidence_promotion": false
+}

@@ -56,15 +56,19 @@ def validate_neural_io_backend_binding(
     """Validate a bounded session cursor and its exact backend snapshot."""
     continuation.to_json()
     payload = continuation.state_payload
-    if set(payload) != {
-        "kind",
-        "session_fingerprint",
-        "backend_state_sha256",
-        "start_tick",
-        "duration_ticks",
-        "completed_ticks",
-        "output_counts",
-    } or payload.get("kind") != _SESSION_STATE_KIND:
+    if (
+        set(payload)
+        != {
+            "kind",
+            "session_fingerprint",
+            "backend_state_sha256",
+            "start_tick",
+            "duration_ticks",
+            "completed_ticks",
+            "output_counts",
+        }
+        or payload.get("kind") != _SESSION_STATE_KIND
+    ):
         raise ValueError("invalid bounded neural-I/O session state")
     start = payload["start_tick"]
     duration = payload["duration_ticks"]
@@ -79,7 +83,9 @@ def validate_neural_io_backend_binding(
         or type(completed) is not int
         or not 1 <= completed <= duration
         or not isinstance(counts, list)
-        or any(type(count) is not int or not 0 <= count <= completed for count in counts)
+        or any(
+            type(count) is not int or not 0 <= count <= completed for count in counts
+        )
         or type(fingerprint) is not str
         or len(fingerprint) != 64
         or any(character not in "0123456789abcdef" for character in fingerprint)

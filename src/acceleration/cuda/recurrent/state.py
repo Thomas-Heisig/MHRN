@@ -258,6 +258,30 @@ def set_external_tick_config(
     config["external"] = external
 
 
+def set_reward_tick_config(
+    config: dict[str, object], *, tick: int, reward: float
+) -> None:
+    """Replace one reward in a reward-modulated bounded replay config."""
+    ticks = canonical_int(config.get("ticks"), field="ticks")
+    if type(tick) is not int or not 0 <= tick < ticks:
+        raise ValueError("reward tick is outside configured replay range")
+    synapses = config.get("synapses")
+    if not isinstance(synapses, Mapping) or synapses.get("reward_modulated") is not True:
+        raise ValueError("live reward requires reward-modulated plasticity")
+    raw_rewards = config.get("rewards")
+    if not isinstance(raw_rewards, (list, tuple)) or len(raw_rewards) != ticks:
+        raise ValueError("rewards have invalid configured shape")
+    value = canonical_float(reward, field="reward")
+    if not _bounded_number(value):
+        raise ValueError("reward must be finite and in the recurrent numeric range")
+    rewards = [
+        canonical_float(item, field=f"rewards[{index}]")
+        for index, item in enumerate(raw_rewards)
+    ]
+    rewards[tick] = value
+    config["rewards"] = rewards
+
+
 def prefix_inputs(inputs: RecurrentInputs, ticks: int) -> RecurrentInputs:
     if not 1 <= ticks <= inputs.ticks:
         raise ValueError("prefix ticks outside configured range")

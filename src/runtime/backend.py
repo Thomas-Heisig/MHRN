@@ -30,6 +30,7 @@ class BackendCapabilities:
     plasticity_semantics: str = "NOT_SUPPORTED"
     execution_mode: str = "GENERAL"
     supports_live_external_input: bool = False
+    supports_live_reward_input: bool = False
 
     def __post_init__(self) -> None:
         if self.max_neurons < 1:
@@ -56,6 +57,7 @@ class BackendCapabilities:
             "plasticity_semantics": self.plasticity_semantics,
             "execution_mode": self.execution_mode,
             "supports_live_external_input": self.supports_live_external_input,
+            "supports_live_reward_input": self.supports_live_reward_input,
         }
 
 
@@ -259,6 +261,15 @@ class LiveInputExecutionBackend(ExecutionBackend, Protocol):
 
     def set_external_tick(self, tick: int, currents: Sequence[float]) -> None:
         """Set external currents for exactly the current continuation tick."""
+        ...
+
+
+@runtime_checkable
+class LiveRewardExecutionBackend(LiveInputExecutionBackend, Protocol):
+    """Optional live reward input for the backend's current continuation tick."""
+
+    def set_reward_tick(self, tick: int, reward: float) -> None:
+        """Replace the reward consumed by the next backend step."""
         ...
 
 
