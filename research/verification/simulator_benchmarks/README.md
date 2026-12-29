@@ -79,5 +79,5 @@ checks, selected source hashes and limitations. Failed checks are retained in
 the output and the command exits nonzero. These hashes are not a full source
 freeze.
 
-Neither run compares frameworks or creates scientific DATA or EVID. The larger
+None of these runs compares frameworks or creates scientific DATA or EVID. The larger
 sparse tiers and a matched general Brian 2 adapter are not run by this command.
