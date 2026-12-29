@@ -11,7 +11,11 @@ from src.core.network import NeuralNetwork, SpikeEvent
 from src.core.spatial_index import unpack_coords
 
 from .b5d import B5DReader
-from .checkpoint import RuntimeCheckpoint, read_runtime_checkpoint
+from .checkpoint import (
+    RuntimeCheckpoint,
+    read_runtime_checkpoint,
+    runtime_topology_signature,
+)
 from .recovery import RecoveryManager
 from .structural_journal import StructuralChangeKind, StructuralChangeRecord
 from .structural_recovery import StructuralRecoveryManager
@@ -165,6 +169,11 @@ def restore_network(
     _restore_runtime(network, checkpoint)
     _restore_exact_neuron_state(network, checkpoint)
     _restore_exact_synapse_state(network, checkpoint)
+    if checkpoint.version >= 5:
+        if checkpoint.topology_signature is None:
+            raise ValueError("version 5 checkpoint lacks topology signature")
+        if runtime_topology_signature(network) != checkpoint.topology_signature:
+            raise ValueError("restored network topology does not match checkpoint")
 
     return network
 

@@ -691,7 +691,11 @@ Reference: [MHRN simulator capability gaps](MHRN_SIMULATOR_CAPABILITY_GAPS.md).
 - [x] Clarify structural approval into proposal eligibility, safety/policy approval and optional human authorization; prohibit direct in-kernel structural mutation.
 - [x] Move the benchmark/restricted Brian 2 reference stage before live CUDA-1.6/PAN-GPU in the integration order.
 - [ ] Implement and test `mhrn-learning-synapse-v1` on both CPU and CUDA backends.
-- [ ] Extend RuntimeCheckpoint/RuntimeBundle to every active continuation-critical field listed in the canonical checkpoint contract.
+- [ ] Extend RuntimeCheckpoint/RuntimeBundle to every active
+continuation-critical field listed in the canonical checkpoint contract.
+RuntimeCheckpoint V5 now binds the core topology signature and verifies it
+after reconstruction; PAN/tissue, Neural-I/O scheduler/stream, backend and
+execution-provenance state remain open.
 - [ ] Implement FE-1/FE-2/FE-3 trajectory capture and fail-closed validation.
 - [ ] Add canonical approval-policy artifact hashing and structural-barrier execution-segment tests.
 - [ ] Add the early benchmark/reference suite with frozen workload manifests and explicit Brian 2 unit/integrator/delay/RNG mappings.

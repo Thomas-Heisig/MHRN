@@ -1,11 +1,12 @@
-"""Tests for Phase 8: Persist homeostasis and learning state in checkpoint v4.
+"""Tests for Phase 8: Persist homeostasis, learning and topology state.
 
 Covers:
-1. Homeostasis rates are captured in checkpoint v4
-2. Learning state is captured in checkpoint v4
+1. Homeostasis rates are captured in checkpoint v5
+2. Learning state is captured in checkpoint v5
 3. Homeostasis rates survive write/read roundtrip
 4. Learning state survives write/read roundtrip
-5. Version 3 checkpoints are still readable (backward compatibility)
+5. Topology signatures survive roundtrip and are required in v5
+6. Version 3 and 4 checkpoints remain readable
 """
 
 from __future__ import annotations
@@ -13,9 +14,12 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+import pytest
+
 from src.storage.checkpoint import (
     capture_runtime_checkpoint,
     read_runtime_checkpoint,
+    runtime_topology_signature,
     write_runtime_checkpoint,
 )
 
@@ -78,7 +82,9 @@ class MockCheckpointNetwork:
         self.input_cells = {1, 2}
         self.output_cells = {3, 4}
         self.event_slots: list[list[MockEvent]] = [[], []]
-        self.neurons: dict[int, MockNeuron] = {1: MockNeuron(1), 2: MockNeuron(2)}
+        self.neurons: dict[int, MockNeuron] = {
+            neuron_id: MockNeuron(neuron_id) for neuron_id in (1, 2, 3, 4)
+        }
         self.synapses: dict[int, list[MockSynapse]] = {1: [MockSynapse(2)]}
 
 
@@ -87,17 +93,17 @@ class MockCheckpointNetwork:
 # ============================================================================
 
 
-class TestCheckpointV4:
-    """Checkpoint v4 captures homeostasis and learning state."""
+class TestCheckpointV5:
+    """Checkpoint v5 captures topology identity with homeostasis and learning."""
 
     def test_homeostasis_state_captured(self) -> None:
-        """Homeostasis rates are captured in checkpoint v4."""
+        """Homeostasis rates are captured in checkpoint v5."""
         net = MockCheckpointNetwork()
         checkpoint = capture_runtime_checkpoint(
             net,  # type: ignore[arg-type]
             homeostasis_rates={1: 5.0, 2: 3.0, 3: 7.5},
         )
-        assert checkpoint.version == 4
+        assert checkpoint.version == 5
         assert len(checkpoint.homeostasis_state) == 3
         # Sorted by neuron_id
         assert checkpoint.homeostasis_state[0].neuron_id == 1
@@ -108,7 +114,7 @@ class TestCheckpointV4:
         assert checkpoint.homeostasis_state[2].rate_hz == 7.5
 
     def test_learning_state_captured(self) -> None:
-        """Learning state is captured in checkpoint v4."""
+        """Learning state is captured in checkpoint v5."""
         net = MockCheckpointNetwork()
         learning_states = [
             {
@@ -130,7 +136,7 @@ class TestCheckpointV4:
             net,  # type: ignore[arg-type]
             learning_states=learning_states,  # type: ignore[arg-type]
         )
-        assert checkpoint.version == 4
+        assert checkpoint.version == 5
         assert len(checkpoint.learning_state) == 2
         assert checkpoint.learning_state[0].pre_id == 1
         assert checkpoint.learning_state[0].target_id == 2
@@ -146,11 +152,11 @@ class TestCheckpointV4:
             net,  # type: ignore[arg-type]
             homeostasis_rates={1: 5.0, 5: 2.5, 10: 8.0},
         )
-        chk_path = tmp_path / "v4_checkpoint.json"
+        chk_path = tmp_path / "v5_checkpoint.json"
         write_runtime_checkpoint(chk_path, checkpoint)
 
         restored = read_runtime_checkpoint(chk_path)
-        assert restored.version == 4
+        assert restored.version == 5
         assert len(restored.homeostasis_state) == 3
         assert restored.homeostasis_state[0].neuron_id == 1
         assert restored.homeostasis_state[0].rate_hz == 5.0
@@ -175,16 +181,62 @@ class TestCheckpointV4:
             net,  # type: ignore[arg-type]
             learning_states=learning_states,  # type: ignore[arg-type]
         )
-        chk_path = tmp_path / "v4_learning.json"
+        chk_path = tmp_path / "v5_learning.json"
         write_runtime_checkpoint(chk_path, checkpoint)
 
         restored = read_runtime_checkpoint(chk_path)
-        assert restored.version == 4
+        assert restored.version == 5
         assert len(restored.learning_state) == 1
         assert restored.learning_state[0].pre_id == 1
         assert restored.learning_state[0].target_id == 2
         assert restored.learning_state[0].last_pre_tick == 10
         assert restored.learning_state[0].eligibility_value == 0.03
+
+    def test_topology_signature_captured_and_roundtripped(self, tmp_path: Path) -> None:
+        net = MockCheckpointNetwork()
+        checkpoint = capture_runtime_checkpoint(net)  # type: ignore[arg-type]
+        signature = runtime_topology_signature(net)  # type: ignore[arg-type]
+        path = tmp_path / "v5_topology.json"
+        write_runtime_checkpoint(path, checkpoint)
+
+        restored = read_runtime_checkpoint(path)
+
+        assert checkpoint.version == 5
+        assert checkpoint.topology_signature == signature
+        assert restored.topology_signature == signature
+        net.synapses[1][0].delay = 2
+        assert runtime_topology_signature(net) != signature  # type: ignore[arg-type]
+
+    def test_v5_requires_topology_signature(self, tmp_path: Path) -> None:
+        checkpoint = capture_runtime_checkpoint(
+            MockCheckpointNetwork()  # type: ignore[arg-type]
+        )
+        path = tmp_path / "v5_missing_topology.json"
+        write_runtime_checkpoint(path, checkpoint)
+        payload = json.loads(path.read_text(encoding="utf-8"))
+        payload.pop("topology_signature")
+        path.write_text(json.dumps(payload), encoding="utf-8")
+
+        with pytest.raises(ValueError, match="requires a valid topology signature"):
+            read_runtime_checkpoint(path)
+
+    def test_v4_checkpoint_remains_readable_without_topology_signature(
+        self, tmp_path: Path
+    ) -> None:
+        checkpoint = capture_runtime_checkpoint(
+            MockCheckpointNetwork()  # type: ignore[arg-type]
+        )
+        path = tmp_path / "legacy_v4.json"
+        write_runtime_checkpoint(path, checkpoint)
+        payload = json.loads(path.read_text(encoding="utf-8"))
+        payload["version"] = 4
+        payload.pop("topology_signature")
+        path.write_text(json.dumps(payload), encoding="utf-8")
+
+        restored = read_runtime_checkpoint(path)
+
+        assert restored.version == 4
+        assert restored.topology_signature is None
 
     def test_v3_backward_compatible(self, tmp_path: Path) -> None:
         """Version 3 checkpoints are still readable."""

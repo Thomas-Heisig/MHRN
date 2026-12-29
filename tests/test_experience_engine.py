@@ -52,6 +52,7 @@ class Network:
     input_cells: set[int] = field(default_factory=set)
     output_cells: set[int] = field(default_factory=set)
     event_slots: tuple[tuple[object, ...], ...] = ()
+    neurons: dict[int, object] = field(default_factory=dict)
     synapses: dict[int, list[object]] = field(default_factory=dict)
 
     def inject_current_batch(self, currents: dict[int, float]) -> None:

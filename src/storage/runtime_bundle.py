@@ -1,9 +1,8 @@
 """Versioned runtime bundle for checkpoint and deterministic continuation.
 
-The existing RuntimeCheckpoint V4 format stays unchanged. Stage 6 needs the
-memory/world-model state to travel with the exact runtime checkpoint without
-silently redefining older checkpoint files. This module therefore creates a
-small integrity-bound manifest beside independently validated state files.
+RuntimeCheckpoint V5 binds exact network state to a canonical topology
+signature. The outer bundle carries memory/world-model and deterministic
+Experience Engine state without rewriting older checkpoint files.
 """
 
 from __future__ import annotations

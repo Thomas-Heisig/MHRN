@@ -14,10 +14,13 @@ This document does not replace `src/storage/checkpoint.py` or `src/storage/runti
 `ExperienceEngine.write_checkpoint_bundle()` binds the current network
 checkpoint to memory/world-model state, optional behavior-profile and neural
 episodic state, learning traces/rewards, and the complete active Experience
-Engine continuation slice. RuntimeBundle schema 3 integrity-binds the
-environment snapshot and RNG fingerprint, stable sensor source identity,
-experience/decoder contract id, task-outcome configuration, embodiment safety
-and dispatch state, last step/receipt, and the hash-linked action audit trail.
+Engine continuation slice. RuntimeCheckpoint schema 5 records the exact core
+topology signature; restore rejects a reconstructed network with different
+neuron, edge/delay or input/output membership. RuntimeBundle schema 3
+integrity-binds the environment snapshot and RNG fingerprint, stable sensor
+source identity, experience/decoder contract id, task-outcome configuration,
+embodiment safety and dispatch state, last step/receipt, and the hash-linked
+action audit trail.
 
 Capture and restore fail closed unless the environment is simulated and
 implements snapshot/restore/RNG-fingerprint contracts, the sensor is active
@@ -51,7 +54,8 @@ contract.
 - canonical synapse state;
 - stable neuron and edge identities;
 - input/output population membership;
-- topology generation/version.
+- topology signature over neuron IDs, directed edge IDs/delays, population
+  membership and relevant topology limits; the restored core must match it.
 
 ### Pending causal state
 
