@@ -1,0 +1,12 @@
+{
+  "temporary_backport_active": true,
+  "advisory": "CVE-2026-137940",
+  "public_default_resolver_verified": false,
+  "unverified_public_targets": [
+    "ordinary published MHRN wheel/default pip dependency resolution",
+    "CPython 3.11 and future unaudited Python ABIs",
+    "macOS and non-x86_64 platforms",
+    "Windows and any still-unverified installer/release channels"
+  ],
+  "scope": "Prospective release only; does not retroactively label historical releases"
+}

@@ -1,0 +1,40 @@
+name: Verified Linux technical CI Pillow backport
+description: Build and verify the exact native upstream security patch for the current Linux CI runtime; not a global release waiver.
+inputs:
+  phase:
+    description: prepare before pip project install, verify after dependency resolution
+    required: true
+runs:
+  using: composite
+  steps:
+    - name: Validate requested phase
+      shell: bash
+      env:
+        PHASE: ${{ inputs.phase }}
+      run: |
+        case "$PHASE" in prepare|verify) ;; *) echo 'Unknown Pillow backport phase'; exit 1 ;; esac
+    - name: Prepare exact local patch and constrain all later package installs
+      if: inputs.phase == 'prepare'
+      shell: bash
+      run: |
+        set -euo pipefail
+        BACKPORT="$RUNNER_TEMP/mhrn-pillow-ci-${GITHUB_JOB}"
+        python -I scripts/security/pillow_backport/install_guard.py prepare --output "$BACKPORT"
+        echo "MHRN_BACKPORT_DIR=$BACKPORT" >> "$GITHUB_ENV"
+        echo "PIP_CONSTRAINT=$BACKPORT/pillow-constraint.txt" >> "$GITHUB_ENV"
+    - name: Independently rebuild and verify actual installed native patch
+      id: verify
+      if: inputs.phase == 'verify'
+      shell: bash
+      run: |
+        set -euo pipefail
+        test -n "${MHRN_BACKPORT_DIR:-}"
+        python -I scripts/security/pillow_backport/install_guard.py verify --output "$MHRN_BACKPORT_DIR"
+        echo "receipt=$MHRN_BACKPORT_DIR/installed-receipt.json" >> "$GITHUB_OUTPUT"
+    - name: Preserve exact installed technical CI receipt
+      if: inputs.phase == 'verify'
+      uses: actions/upload-artifact@v7
+      with:
+        name: verified-pillow-${{ github.job }}
+        path: ${{ steps.verify.outputs.receipt }}
+        retention-days: 7
