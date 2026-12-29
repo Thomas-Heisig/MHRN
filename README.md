@@ -350,7 +350,15 @@ python -m ruff check src tests scripts
 python -m pre_commit run --all-files
 ```
 
-The repository also uses dedicated workflows for scientific integrity, empirical-data integrity, cognition/research contracts, packaging, security and release verification. A green software gate does not by itself promote a scientific claim.
+Current source-bound baseline:
+
+- **2382 passed**, **75 skipped**, **0 failed**
+- baseline artifact: [`tests/test_baseline.json`](tests/test_baseline.json)
+- local lint/format gates: Ruff and Black pass
+- documentation consistency and scientific-maturity integrity pass
+- physical CUDA, slow large-storage and optional external-framework checks remain opt-in or host-gated
+
+The repository also uses dedicated workflows for scientific integrity, empirical-data integrity, cognition/research contracts, packaging, security and release verification. GitHub Actions status is visible on the CI badge above. A green software gate does not by itself promote a scientific claim.
 
 ---
 
