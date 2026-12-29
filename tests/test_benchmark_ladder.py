@@ -27,6 +27,11 @@ def test_scaling_tier_reports_neuron_and_synapse_profile() -> None:
     assert report["neurons"] == 100
     assert report["synapses"] > 0
     assert report["connections_per_neuron_requested"] == 2
+    assert report["build_seconds"] >= 0
+    assert report["initialization_seconds"] >= 0
+    assert report["simulation_only_seconds"] >= 0
+    assert report["codegen_seconds"] is None
+    assert report["semantic_parity"] == "not_applicable_scaling_workload"
     assert report["ticks_per_second"] > 0
     assert report["neurons_per_second"] > 0
     assert report["synapses_per_second"] > 0

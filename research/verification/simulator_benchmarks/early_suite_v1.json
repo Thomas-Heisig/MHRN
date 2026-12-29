@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "suite_id": "mhrn-early-simulator-benchmark-v1",
+  "classification": "ENGINEERING_PREPARATION",
+  "scientific_evidence": false,
+  "automatic_evidence_promotion": false,
+  "execution": {
+    "status": "prepared_not_executed",
+    "requires_explicit_authorization": false,
+    "claim": "This suite defines bounded comparison workloads only; it is not DATA or EVID."
+  },
+  "global_mapping": {
+    "time_unit": "ms",
+    "dt_ms": 1.0,
+    "brian2_version": "2.10.1",
+    "brian2_target": "numpy",
+    "mhrn_state_unit": "dimensionless numeric values",
+    "physical_unit_equivalence": "none",
+    "integrator": "explicit two half-Euler voltage updates followed by Euler recovery",
+    "ordering": "integrate, threshold, reset, firing-rate update, threshold decay, homeostasis",
+    "delay": "host integer-tick ring/queue; an event generated at tick t is due at t + delay_ticks",
+    "rng": "counter RNG or seed is workload-specific and must be recorded; no RNG in the Stage-1 reference probes",
+    "spike_readout": "exact spike-event parity",
+    "state_readout": "finite-state absolute-tolerance parity"
+  },
+  "workloads": {
+    "point_neuron": {
+      "status": "ready",
+      "neurons": 1,
+      "ticks": 8,
+      "reference": "reference/stage1_topology_brian2/integrator_probe.py",
+      "adapter": "scripts/benchmark_brian2_reference.py",
+      "parameters": {
+        "initial_v": -65.0,
+        "initial_u": -13.0,
+        "currents": [100.0, 0.0, 0.0, 100.0, 0.0, 0.0, 0.0, 0.0]
+      },
+      "required_metrics": ["spike_events", "v", "u", "threshold_adaptation", "firing_rate_estimate"]
+    },
+    "fixed_delay_recurrent_edge": {
+      "status": "ready",
+      "neurons": 2,
+      "ticks": 3,
+      "reference": "reference/stage1_topology_brian2/synapse_probe.py",
+      "adapter": "scripts/benchmark_brian2_reference.py",
+      "parameters": {
+        "source_current_tick_0": 100.0,
+        "weight": 55.0,
+        "delay_ticks": 1
+      },
+      "required_metrics": ["spike_events", "target_state", "delivered_events", "target_synaptic_current"]
+    },
+    "bounded_recurrent": {
+      "status": "prepared",
+      "neurons": 100,
+      "synapses": 200,
+      "ticks": 20,
+      "seed": 42,
+      "adapter": "scripts/benchmark_ladder.py",
+      "parameters": {
+        "dt_ms": 1.0,
+        "connections_per_neuron": 2,
+        "delay_ticks": 1
+      },
+      "required_metrics": ["build_seconds", "initialization_seconds", "simulation_only_seconds", "codegen_seconds", "python_peak_memory_bytes", "semantic_parity"]
+    },
+    "sparse_scaling": {
+      "status": "prepared",
+      "tiers": [5000, 25000, 100000],
+      "ticks": 20,
+      "seed": 42,
+      "adapter": "scripts/benchmark_ladder.py",
+      "parameters": {
+        "connections_per_neuron": 2,
+        "large_tier_safety_limit": 100000
+      },
+      "required_metrics": ["neurons", "synapses", "build_seconds", "initialization_seconds", "simulation_only_seconds", "codegen_seconds", "neurons_per_second", "synapses_per_second", "memory_peak", "semantic_parity"]
+    },
+    "bounded_plastic_network": {
+      "status": "prepared",
+      "neurons": 40,
+      "synapses": 80,
+      "epochs": 8,
+      "seed": 7,
+      "adapter": "scripts/benchmark_plastic_network.py",
+      "parameters": {
+        "plasticity_mode": "off",
+        "dt_ms": 1.0,
+        "delay_ticks": 1
+      },
+      "required_metrics": ["weight_finite", "weight_bounds", "functional_activity", "topology_sha256", "benchmark_source_sha256"]
+    }
+  },
+  "failure_policy": {
+    "modified_manifest": "blocked",
+    "missing_framework": "dependency_blocked",
+    "missing_or_incomplete_ticks": "failed",
+    "non_finite_state": "failed",
+    "spike_or_state_mismatch": "failed",
+    "scientific_claim": "prohibited"
+  }
+}

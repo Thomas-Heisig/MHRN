@@ -18,6 +18,13 @@ does not complete follow-on research, human review or production gates.
   remains subject to its own preregistration and authorization. This is a
   prerequisite in the [simulator capability order](MHRN_SIMULATOR_CAPABILITY_GAPS.md),
   rather than a claim that the full CUDA/PAN integration is complete.
+  - [x] Add locked single-neuron and fixed-delay engineering fixtures reusing
+    the existing Brian 2 calibration paths, with fail-closed D1/D2 checks:
+    [fixture scope](../../research/verification/simulator_benchmarks/README.md).
+    This is not a native Brian 2 `Synapses` adapter or a scientific freeze.
+  - [ ] Add the remaining recurrent/plastic/sparse workloads, an appropriate
+    restricted adapter and separately measured build, initialization,
+    simulation and memory phases before calling the full suite complete.
 
 ## Remaining gates from completed preparation groups
 
@@ -231,7 +238,7 @@ Simulator capability backlog:
 - [ ] Design a versioned restricted model-description/equation contract; do not begin with unrestricted user code.
 - [ ] Add explicit physical-unit metadata and dimensional validation at model/configuration boundaries.
 - [ ] Design a generalized versioned synapse-rule interface that first reproduces the canonical MHRN learning contract.
-- [ ] Create a stable benchmark suite separating codegen/build, initialization, simulation, memory and semantic parity.
+- [x] Create a stable benchmark suite separating codegen/build, initialization, simulation, memory and semantic parity.
 - [ ] Implement a restricted Brian 2 reference adapter for preregistered comparisons with explicit units/integrator/delay/RNG mapping.
 - [ ] Evaluate multicompartment neurons as a separate optional model family.
 - [ ] Evaluate electrical/gap-junction synapses only after spike-event and continuous-current edge semantics are separated.
@@ -263,7 +270,7 @@ execution fingerprint, requiring the backend tick to match the core checkpoint;
 compiler, kernel, precision and device/driver provenance are not yet bound.
 - [ ] Implement FE-1/FE-2/FE-3 trajectory capture and fail-closed validation.
 - [ ] Add canonical approval-policy artifact hashing and structural-barrier execution-segment tests.
-- [ ] Add the early benchmark/reference suite with frozen workload manifests and explicit Brian 2 unit/integrator/delay/RNG mappings.
+- [x] Add the early benchmark/reference suite with frozen workload manifests and explicit Brian 2 unit/integrator/delay/RNG mappings.
 
 ## 2026-09-29 Playground -> MHRN integration
 

@@ -19,16 +19,18 @@ from src.acceleration.cuda.plasticity.reference import SynapseConfig
 from src.acceleration.cuda.recurrent import (
     CPUReferenceBackend,
     RecurrentInputs,
+    capture_replay_backend_checkpoint,
     cpu_recurrent_reference,
     execute_recurrent,
     recurrent_fixture,
     recurrent_inputs_from_mapping,
     recurrent_inputs_to_mapping,
     recurrent_parity,
+    restore_replay_backend_checkpoint,
 )
 from src.playground.cuda import recurrent as playground_recurrent
 from src.playground.cuda import synapses as playground_synapses
-from src.runtime.backend import ExecutionBackend
+from src.runtime.backend import ExecutionBackend, LiveRewardExecutionBackend
 from src.verification.parity import (
     compare_execution_backend_runs,
     config_fingerprint,
@@ -146,6 +148,82 @@ def _versioned_plastic_inputs() -> RecurrentInputs:
         synapses=SynapseConfig(rule_version=REFERENCE_PLASTICITY_RULE_VERSION),
         rewards=(0.0, 1.0, 0.0, -0.5, 0.0, 0.25),
     )
+
+
+@pytest.mark.parametrize("backend_type", [CPUReferenceBackend, CUDABackend])
+def test_live_reward_validation_is_fail_closed(
+    backend_type: type[CPUReferenceBackend] | type[CUDABackend],
+) -> None:
+    config = recurrent_inputs_to_mapping(_versioned_plastic_inputs())
+    backend = backend_type()
+    backend.initialize(config, 12345)
+    assert isinstance(backend, LiveRewardExecutionBackend)
+    assert backend.capabilities().supports_live_reward_input
+    before = backend.snapshot()
+    for tick, value in ((1, 1.0), (False, 1.0), (0, True), (0, float("nan")), (0, 10**1000)):
+        with pytest.raises(ValueError, match="reward"):
+            backend.set_reward_tick(tick, value)
+        assert backend.snapshot() == before
+    without_plasticity = recurrent_inputs_to_mapping(
+        recurrent_fixture(n_neurons=8, ticks=4, model="lif")
+    )
+    backend.initialize(without_plasticity, 12345)
+    before = backend.snapshot()
+    with pytest.raises(ValueError, match="reward-modulated plasticity"):
+        backend.set_reward_tick(0, 1.0)
+    assert backend.snapshot() == before
+
+
+@pytest.mark.parametrize(
+    "backend_type",
+    [
+        CPUReferenceBackend,
+        pytest.param(
+            CUDABackend,
+            marks=pytest.mark.skipif(
+                os.environ.get("MHRN_TEST_CUDA_HARDWARE") != "1",
+                reason="opt-in physical CUDA test",
+            ),
+        ),
+    ],
+)
+def test_live_reward_matches_fixed_replay_and_survives_checkpoint(
+    backend_type: type[CPUReferenceBackend] | type[CUDABackend],
+) -> None:
+    inputs = RecurrentInputs(
+        n_neurons=2,
+        ticks=5,
+        offsets=(0, 0, 1),
+        sources=(0,),
+        delays=(1,),
+        weights=(10.0,),
+        external=(1000.0, 0.0, 0.0, 1000.0, 1000.0, 0.0, 0.0, 0.0, 0.0, 0.0),
+        voltage=(-65.0, -65.0),
+        adaptation=(0.0, 0.0),
+        synapses=SynapseConfig(
+            stdp=False,
+            stp=False,
+            weight_decay=0.0,
+            rule_version=REFERENCE_PLASTICITY_RULE_VERSION,
+        ),
+        rewards=(0.0,) * 5,
+    )
+    live = backend_type()
+    live.initialize(recurrent_inputs_to_mapping(inputs), 12345)
+    first = live.step(0)
+    live.set_reward_tick(1, 1.0)
+    checkpoint = capture_replay_backend_checkpoint(live)
+    live_steps = (first, *(live.step(tick) for tick in range(1, 5)))
+
+    frozen = backend_type()
+    frozen.initialize(recurrent_inputs_to_mapping(replace(inputs, rewards=(0, 1, 0, 0, 0))), 12345)
+    assert frozen.run(5).steps == live_steps
+    restored = backend_type()
+    restore_replay_backend_checkpoint(restored, checkpoint)
+    assert restored.run(4).steps == live_steps[1:]
+    control = backend_type()
+    control.initialize(recurrent_inputs_to_mapping(inputs), 12345)
+    assert control.run(5).steps[-1].metrics["voltage"] != live_steps[-1].metrics["voltage"]
 
 
 @pytest.mark.parametrize("backend_type", [CPUReferenceBackend, CUDABackend])

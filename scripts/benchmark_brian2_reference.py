@@ -17,7 +17,7 @@ from src.verification.parity import exact_spike_parity, state_vector_parity
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "research/verification/simulator_benchmarks/stage1_reference_v1.json"
-MANIFEST_DIGEST = "3c8d8cd0dc24ff3f65500b2e06064adef9920d2373eab81696e6a60d64c18aac"
+MANIFEST_DIGEST = "15e95d2f72d47caccfe73d03a185614741d391e8614d044705e5db9db7707aad"
 STATE_FIELDS = ("v", "u", "threshold_adaptation", "firing_rate_estimate")
 SOURCES = (
     "scripts/benchmark_brian2_reference.py",
@@ -40,6 +40,14 @@ def load_manifest(path: Path = MANIFEST) -> dict[str, Any]:
             "engineering fixture manifest does not match the locked digest"
         )
     return manifest
+
+
+def verify_locked_sources(manifest: dict[str, Any], root: Path = ROOT) -> None:
+    """Reject drift in the selected fixture implementations before execution."""
+    for path, expected in manifest["source_sha256"].items():
+        content = (root / path).read_text(encoding="utf-8").encode("utf-8")
+        if hashlib.sha256(content).hexdigest() != expected:
+            raise ValueError(f"locked fixture source changed: {path}")
 
 
 def compare_single(
@@ -113,6 +121,7 @@ def compare_delay(
 def run_benchmark(manifest_path: Path = MANIFEST) -> dict[str, Any]:
     """Run bounded engineering checks, never a preregistered research campaign."""
     manifest = load_manifest(manifest_path)
+    verify_locked_sources(manifest)
     try:
         brian = importlib.import_module("brian2")
     except ImportError as exc:

@@ -114,6 +114,11 @@ Add only after bidirectional/current-coupled edge semantics are formally separat
 
 Create stable workloads with frozen versions and manifests: point-neuron baseline, recurrent delay network, plastic network, sparse scaling workload and external-reference subset. Measure build/codegen, initialization, simulation, memory and result parity separately.
 
+The [Stage-1 engineering fixtures](../../research/verification/simulator_benchmarks/README.md)
+lock a single-neuron trajectory and a two-neuron fixed-delay probe with explicit
+Brian 2 mappings and D1/D2 comparisons. These do not yet provide the full
+recurrent/plastic/sparse suite or separately measured benchmark phases.
+
 ### WP-INTEROP-1 — Brian 2 reference adapter
 
 Do not use Brian 2 as a hidden implementation backend for MHRN. Build a restricted explicit adapter for preregistered reference comparisons. Map equations/parameters/units/integrator/delays/RNG and record both artifacts.

@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-29 - Bounded Brian 2 engineering fixtures
+
+- Added locked single-neuron and fixed-delay fixtures using the existing
+  Stage-1 calibration paths, with explicit mappings, source digests and
+  fail-closed spike/state comparisons.
+- The fixed-delay probe uses a host queue, not Brian 2 `Synapses`. The full
+  benchmark suite and separate resource/timing phases remain open; the fixtures
+  do not create scientific DATA or EVID.
+
 ## 2026-12-29 - TODO organization
 
 - Moved 40 fully completed TODO groups to the

@@ -11,6 +11,7 @@ from scripts.benchmark_brian2_reference import (
     compare_single,
     load_manifest,
     run_benchmark,
+    verify_locked_sources,
 )
 
 
@@ -31,6 +32,19 @@ def test_locked_manifest_rejects_modified_workload(tmp_path) -> None:
     modified.write_text(json.dumps(manifest), encoding="utf-8")
     with pytest.raises(ValueError, match="locked digest"):
         load_manifest(modified)
+
+
+def test_locked_fixture_rejects_source_drift(tmp_path) -> None:
+    manifest = load_manifest()
+    for source in manifest["source_sha256"]:
+        target = tmp_path / source
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes((MANIFEST.parents[3] / source).read_bytes())
+    verify_locked_sources(manifest, tmp_path)
+    source = next(iter(manifest["source_sha256"]))
+    (tmp_path / source).write_text("changed\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="locked fixture source changed"):
+        verify_locked_sources(manifest, tmp_path)
 
 
 def test_single_comparison_rejects_missing_spikes_bad_state_and_short_runs() -> None:
