@@ -83,8 +83,8 @@ Before Playground execution can be treated as a normal MHRN backend, the followi
 4. **Canonical parity framework** for D1 events, D2 state and D3 causal closed-loop trajectory.
 5. **Early benchmark/reference suite** using frozen MHRN workloads plus an explicit restricted Brian 2 reference subset; this validates parity infrastructure before live CUDA-1.6 rather than after PAN-GPU.
 6. **Canonical checkpoint/storage contract** including neuron/synapse state, pending events/delays/rewards, PAN/tissue sidecars, RNG, topology generation, environment state and execution fingerprint.
-7. **Canonical Neural-I/O contract** using the existing `BoundaryFrame`, `CodecContract`, `PopulationLayout`, `SpikeFrame`, `DecodeResult` and `CodecStreamState` design.
-8. **Frozen-Environment contract** — executable FE-1 integrity, FE-2 repeated replay, CPU/self FE-3 control and a canonical live-input ExecutionBackend adapter are implemented. A versioned FE-3 manifest is frozen; physical CPU-vs-CUDA FE-3 remains pending the RTX-class hardware acceptance run.
+7. **Canonical Neural-I/O contract** using the existing `BoundaryFrame`, `CodecContract`, `PopulationLayout`, `SpikeFrame`, `DecodeResult` and `CodecStreamState` design. A bounded replay session supports explicitly supplied per-tick reward and RuntimeBundle continuation; productive integration and complete gateway lifecycle remain open.
+8. **Frozen-Environment contract** — executable FE-1 integrity, FE-2 repeated replay, CPU/self FE-3 control and a canonical live-input ExecutionBackend adapter are implemented. A physical CPU-vs-CUDA FE-3 check passed for a bounded three-tick deterministic target; broader live closed-loop acceptance remains open.
 9. **Canonical structural approval/barrier contract** routing Growth/Pruning/Apoptosis through Proposal -> Coordinator Approval -> StructuralPlasticityEngine -> Journal/Undo.
 10. **Truthful execution provenance**: CPU fallback, CUDA reference, hardware smoke and scientific run must never share ambiguous labels.
 

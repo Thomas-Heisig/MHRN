@@ -138,18 +138,18 @@ class IntegrationStatusBuilder:
     def _build_stage3_upper_scale_status(self) -> dict[str, JSONValue]:
         """Expose the Stage-3 upper-point host gate without attempting allocation."""
         path = (
-            self.repo_root
-            / "research"
-            / "stage3_upper_scale_host_authorization.json"
+            self.repo_root / "research" / "stage3_upper_scale_host_authorization.json"
         )
         unavailable: dict[str, JSONValue] = {
             "status": "blocked",
             "authorized": False,
             "executed": False,
             "estimated_peak_gib": 19.45,
-            "path": str(path.relative_to(self.repo_root))
-            if path.is_relative_to(self.repo_root)
-            else str(path),
+            "path": (
+                str(path.relative_to(self.repo_root))
+                if path.is_relative_to(self.repo_root)
+                else str(path)
+            ),
         }
         try:
             raw = json.loads(path.read_text(encoding="utf-8"))

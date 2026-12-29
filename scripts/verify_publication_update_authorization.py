@@ -22,7 +22,14 @@ def verify() -> dict[str, object]:
     if not isinstance(routes, dict):
         raise ValueError("routes must be an object")
 
-    required = {"github", "orcid", "osf", "zenodo", "huggingface", "institutional_recipients"}
+    required = {
+        "github",
+        "orcid",
+        "osf",
+        "zenodo",
+        "huggingface",
+        "institutional_recipients",
+    }
     if set(routes) != required:
         raise ValueError("publication update route set is incomplete")
 
@@ -43,7 +50,10 @@ def verify() -> dict[str, object]:
 
     project = json.loads((ROOT / "project_identity.json").read_text(encoding="utf-8"))
     identity = json.loads((ROOT / "public_imprint.json").read_text(encoding="utf-8"))
-    if project["authorship"]["primary_author"]["orcid_uri"] != "https://orcid.org/0009-0002-9589-1872":
+    if (
+        project["authorship"]["primary_author"]["orcid_uri"]
+        != "https://orcid.org/0009-0002-9589-1872"
+    ):
         raise ValueError("project ORCID identity mismatch")
     if project["platforms"]["osf"]["project_url"] != "https://osf.io/p34uq/":
         raise ValueError("project OSF identity mismatch")

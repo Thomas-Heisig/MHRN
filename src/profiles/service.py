@@ -715,7 +715,13 @@ class ProfileService:
                 "snapshot_path": str(snapshot_path),
                 "snapshot_path_digest": digest,
             }
-            for name in ("journal_path", "checkpoint_path", "config_path", "recovered_path", "structural_journal_path"):
+            for name in (
+                "journal_path",
+                "checkpoint_path",
+                "config_path",
+                "recovered_path",
+                "structural_journal_path",
+            ):
                 value = restore_artifacts.get(name)
                 if value is not None:
                     if not isinstance(value, (str, Path)):
@@ -730,7 +736,12 @@ class ProfileService:
                     canonical[f"{name}_digest"] = hashlib.sha256(
                         path.read_bytes()
                     ).hexdigest()
-            required = {"journal_path", "checkpoint_path", "config_path", "recovered_path"}
+            required = {
+                "journal_path",
+                "checkpoint_path",
+                "config_path",
+                "recovered_path",
+            }
             if not required.issubset(canonical):
                 raise ProfileCompatibilityError(
                     "canonical restore requires journal, checkpoint, config and recovered paths"

@@ -19,14 +19,19 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from src.acceleration.cuda import CUDABackend
-from src.acceleration.cuda.recurrent import (
+from src.acceleration.cuda import CUDABackend  # noqa: E402
+from src.acceleration.cuda.recurrent import (  # noqa: E402
     CPUReferenceBackend,
     recurrent_fixture,
     recurrent_inputs_to_mapping,
 )
-from src.runtime.backend import BackendState, ExecutionBackend, RunResult, StepResult
-from src.verification.parity import (
+from src.runtime.backend import (  # noqa: E402
+    BackendState,
+    ExecutionBackend,
+    RunResult,
+    StepResult,
+)
+from src.verification.parity import (  # noqa: E402
     compare_execution_backend_runs,
     config_fingerprint,
 )

@@ -310,7 +310,7 @@ def test_backend_neural_io_reward_continues_through_controller_and_checkpoint(
             rule_version=REFERENCE_PLASTICITY_RULE_VERSION,
         )
     )
-    config["rewards"] = [0.0] * 4
+    config["rewards"] = [0.0, 0.0, 0.0, 0.5]
     backend.initialize(config, 12345)
     controller = (
         RuntimeController(Network(), backend=backend) if with_controller else None
@@ -326,7 +326,7 @@ def test_backend_neural_io_reward_continues_through_controller_and_checkpoint(
     session.step(reward=1.0)
     stream = session.snapshot()
     checkpoint = capture_replay_backend_checkpoint(backend)  # type: ignore[arg-type]
-    expected = [session.step(reward=0.0) for _ in range(2)]
+    expected = [session.step(reward=0.0), session.step()]
     expected_decoded = session.decode()
 
     restored_backend = backend_type()
@@ -344,13 +344,13 @@ def test_backend_neural_io_reward_continues_through_controller_and_checkpoint(
         controller=restored_controller,
         continuation=stream,
     )
-    assert [resumed.step(reward=0.0) for _ in range(2)] == expected
+    assert [resumed.step(reward=0.0), resumed.step()] == expected
     assert resumed.decode() == expected_decoded
     if restored_controller is not None:
         assert restored_controller.telemetry.tick == 4
     saved_config = restored_backend.snapshot().payload["config"]
     assert isinstance(saved_config, dict)
-    assert saved_config["rewards"] == [0.0, 1.0, 0.0, 0.0]
+    assert saved_config["rewards"] == [0.0, 1.0, 0.0, 0.5]
     rewarded = cpu_recurrent_reference(
         recurrent_inputs_from_mapping(saved_config, seed=12345)
     )

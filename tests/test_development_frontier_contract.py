@@ -75,7 +75,9 @@ def test_future_mechanisms_remain_explicit_placeholders() -> None:
     assert "AttentionGainContract" in stage9["solution_placeholders"]
 
 
-def test_direct_boundary_measurement_contract_is_canonical_and_blocked_from_promotion() -> None:
+def test_direct_boundary_measurement_contract_is_canonical_and_blocked_from_promotion() -> (
+    None
+):
     contract = _contract()
     measurement_path = ROOT / str(contract["direct_measurement_contract"])
     assert measurement_path.is_file()

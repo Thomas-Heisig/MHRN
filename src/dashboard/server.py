@@ -1775,9 +1775,7 @@ class DashboardRequestHandler(BaseHTTPRequestHandler):
             )
             binding = profile.get("snapshot_binding")
             binding_map = (
-                cast(dict[str, Any], binding)
-                if isinstance(binding, dict)
-                else {}
+                cast(dict[str, Any], binding) if isinstance(binding, dict) else {}
             )
             if binding_map.get("kind") != "canonical_restore":
                 result["runtime_applied"] = False
@@ -1787,13 +1785,9 @@ class DashboardRequestHandler(BaseHTTPRequestHandler):
                 return
             bridge = self.dashboard_server.structural_bridge
             controller = (
-                getattr(bridge, "controller", None)
-                if bridge is not None
-                else None
+                getattr(bridge, "controller", None) if bridge is not None else None
             )
-            if controller is None or not callable(
-                getattr(controller, "pause", None)
-            ):
+            if controller is None or not callable(getattr(controller, "pause", None)):
                 result["runtime_applied"] = False
                 result["runtime_application"] = "runtime controller unavailable"
                 return
@@ -1855,9 +1849,7 @@ class DashboardRequestHandler(BaseHTTPRequestHandler):
                 if hasattr(controller, "homeostasis"):
                     controller.homeostasis = restored.homeostasis_engine
                 if bridge is not None:
-                    live_projection = getattr(
-                        bridge, "live_projection", None
-                    )
+                    live_projection = getattr(bridge, "live_projection", None)
                     if live_projection is not None:
                         live_projection.network = restored.network
                 result["runtime_applied"] = True

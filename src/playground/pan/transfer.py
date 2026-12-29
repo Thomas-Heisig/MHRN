@@ -2,13 +2,11 @@
 
 from __future__ import annotations
 
-from collections.abc import Mapping
+from collections.abc import Callable, Mapping
 from dataclasses import replace
 from typing import cast
-from collections.abc import Callable
 
 from ..cancellation import CancellationToken
-
 from .cue_controls import cue_control_overrides
 from .cue_decoding import decode_cues
 from .synaptic_checkpoint import SynapticCheckpoint

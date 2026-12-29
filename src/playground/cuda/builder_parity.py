@@ -2,12 +2,10 @@
 
 from __future__ import annotations
 
-from collections.abc import Mapping
+from collections.abc import Callable, Mapping
 from typing import cast
-from collections.abc import Callable
 
 from src.playground.cancellation import CancellationToken
-
 from src.verification.parity.runner import compare_builder_runs
 
 

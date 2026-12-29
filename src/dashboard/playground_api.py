@@ -29,6 +29,7 @@ from src.dashboard.verification import (
     inspect_source_tree,
 )
 from src.playground import service
+from src.playground.cancellation import CancellationToken, RunCancelled
 from src.playground.cuda import (
     CompileBundle,
     CudaDriver,
@@ -56,7 +57,6 @@ from src.playground.night_run import NightRunManager
 from src.playground.pan import PANEmbodiedSandboxSession, PANSessionDaemon
 from src.playground.pan.cue_controls import run_cue_controls
 from src.playground.pan.transfer import run_synaptic_transfer
-from src.playground.cancellation import CancellationToken, RunCancelled
 
 _MAX_CONCURRENT_RUNS = 2
 _RUNS_PER_MINUTE = 20
@@ -511,10 +511,7 @@ def _start_playground_job(
         raise RuntimeError(
             "this backend has no verified cooperative cancellation boundary"
         )
-    cancel_supported = (
-        route == "/api/playground/run"
-        and neuron_backend == "cpu"
-    ) or (
+    cancel_supported = (route == "/api/playground/run" and neuron_backend == "cpu") or (
         route
         in {
             "/api/playground/robustness",

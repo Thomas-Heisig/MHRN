@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-
 import pytest
 
 from scripts.run_5d_matched_r2 import (
@@ -30,7 +29,9 @@ def test_matched_r2_synthetic_seeds_are_deterministic() -> None:
     assert first != independent
 
 
-def test_matched_r2_execution_is_fail_closed_without_freeze(tmp_path, monkeypatch) -> None:
+def test_matched_r2_execution_is_fail_closed_without_freeze(
+    tmp_path, monkeypatch
+) -> None:
     monkeypatch.setattr(
         "scripts.run_5d_matched_r2.FREEZE",
         tmp_path / "missing.freeze.json",

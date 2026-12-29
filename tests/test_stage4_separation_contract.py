@@ -3,15 +3,12 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-
 ROOT = Path(__file__).resolve().parents[1]
 
 
 def test_stage4_engineering_is_separated_from_open_scientific_work() -> None:
     contract = json.loads(
-        (ROOT / "research/stage4_separation_contract.json").read_text(
-            encoding="utf-8"
-        )
+        (ROOT / "research/stage4_separation_contract.json").read_text(encoding="utf-8")
     )
     assert contract["stage"] == 4
     assert contract["status"] == "ENGINEERING_COMPLETE_SCIENTIFIC_REMAINDER_SEPARATED"

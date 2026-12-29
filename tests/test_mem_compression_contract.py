@@ -1,9 +1,7 @@
 from __future__ import annotations
 
-
-from pathlib import Path
-
 import hashlib
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -23,22 +21,23 @@ def test_mem_compression_protocol_declares_all_freeze_decisions() -> None:
 
 
 def test_mem_compression_freeze_script_is_source_bound_and_non_authorizing() -> None:
-    script = (
-        ROOT / "scripts/freeze_mem_compression_r1.py"
-    ).read_text(encoding="utf-8")
-    assert 'OUTPUT = ROOT / "research/preregistrations/PREREG-MEM-COMPRESSION-R1.freeze.json"' in script
+    script = (ROOT / "scripts/freeze_mem_compression_r1.py").read_text(encoding="utf-8")
+    assert (
+        'OUTPUT = ROOT / "research/preregistrations/PREREG-MEM-COMPRESSION-R1.freeze.json"'
+        in script
+    )
     assert '"execution_authorized": False' in script
     assert '"automatic_evidence_promotion": False' in script
     assert hashlib.sha256(script.encode("utf-8")).hexdigest()
 
 
 def test_mem_compression_has_canonical_rq_h_registry_binding() -> None:
-    questions = (
-        ROOT / "research/registry/questions.behavior_memory.yaml"
-    ).read_text(encoding="utf-8")
-    hypotheses = (
-        ROOT / "research/registry/hypotheses.behavior_memory.yaml"
-    ).read_text(encoding="utf-8")
+    questions = (ROOT / "research/registry/questions.behavior_memory.yaml").read_text(
+        encoding="utf-8"
+    )
+    hypotheses = (ROOT / "research/registry/hypotheses.behavior_memory.yaml").read_text(
+        encoding="utf-8"
+    )
     protocol = (
         ROOT / "research/preregistrations/PREREG-MEM-COMPRESSION-R1.md"
     ).read_text(encoding="utf-8")

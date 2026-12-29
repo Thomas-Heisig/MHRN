@@ -37,7 +37,10 @@ def _version(import_name: str) -> str | None:
 def available_frameworks() -> dict[str, FrameworkAvailability]:
     return {
         "nest": FrameworkAvailability(
-            "NEST", importlib.util.find_spec("nest") is not None, _version("nest"), "nest"
+            "NEST",
+            importlib.util.find_spec("nest") is not None,
+            _version("nest"),
+            "nest",
         ),
         "lava": FrameworkAvailability(
             "Lava",
@@ -62,7 +65,9 @@ def _git_commit() -> str | None:
         return None
 
 
-def build_report(*, neurons: int, synapses: int, ticks: int, seed: int) -> dict[str, Any]:
+def build_report(
+    *, neurons: int, synapses: int, ticks: int, seed: int
+) -> dict[str, Any]:
     if neurons < 2 or synapses < 1 or ticks < 1:
         raise ValueError("benchmark dimensions must be positive")
     frameworks = available_frameworks()
@@ -103,7 +108,9 @@ def build_report(*, neurons: int, synapses: int, ticks: int, seed: int) -> dict[
                 "installed": item.installed,
                 "version": item.version,
                 "import_name": item.import_name,
-                "execution_status": "available" if item.installed else "dependency_missing",
+                "execution_status": (
+                    "available" if item.installed else "dependency_missing"
+                ),
             }
             for name, item in frameworks.items()
         },

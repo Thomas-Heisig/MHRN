@@ -3,15 +3,12 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-
 ROOT = Path(__file__).resolve().parents[1]
 
 
 def test_coupled_cognition_closure_preserves_evidence_boundaries() -> None:
     contract = json.loads(
-        (ROOT / "research/coupled_cognition_closure.json").read_text(
-            encoding="utf-8"
-        )
+        (ROOT / "research/coupled_cognition_closure.json").read_text(encoding="utf-8")
     )
     restore = contract["coupled_snapshot_restore"]
     assert restore["status"] == "verified"

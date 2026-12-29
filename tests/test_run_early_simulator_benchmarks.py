@@ -19,9 +19,10 @@ def test_bounded_workloads_run_with_locked_parameters(workload: str) -> None:
     assert report["automatic_evidence_promotion"] is False
     assert report["passed"] is True
     assert all(report["checks"].values())
-    assert "scripts/run_early_simulator_benchmarks.py" in report["provenance"][
-        "source_sha256"
-    ]
+    assert (
+        "scripts/run_early_simulator_benchmarks.py"
+        in report["provenance"]["source_sha256"]
+    )
     json.dumps(report, allow_nan=False)
 
 
@@ -62,10 +63,14 @@ def test_failed_plastic_invariant_is_not_reported_as_success(monkeypatch) -> Non
     assert report["passed"] is False
 
 
+def test_missing_required_metrics_fail_closed(monkeypatch) -> None:
+    monkeypatch.setattr(runner, "run_tier", lambda *_: {})
+    with pytest.raises(ValueError, match="missing required metrics"):
+        runner.run_workload("bounded_recurrent")
+
+
 def test_cli_exits_nonzero_for_failed_checks(monkeypatch, capsys) -> None:
     monkeypatch.setattr(runner, "run_workload", lambda *_: {"passed": False})
-    monkeypatch.setattr(
-        sys, "argv", ["benchmark", "--workload", "bounded_recurrent"]
-    )
+    monkeypatch.setattr(sys, "argv", ["benchmark", "--workload", "bounded_recurrent"])
     assert runner.main() == 1
     assert json.loads(capsys.readouterr().out)["passed"] is False

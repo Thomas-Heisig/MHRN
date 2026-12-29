@@ -396,9 +396,7 @@ def run_learning_experiment(
     validation_fraction = (
         validation_successes / validation_count if validation_count else 0.0
     )
-    holdout_fraction = (
-        holdout_successes / holdout_count if holdout_count else 0.0
-    )
+    holdout_fraction = holdout_successes / holdout_count if holdout_count else 0.0
 
     initial_mean = statistics.mean(initial_weights)
     final_mean = statistics.mean(trained_weights)
@@ -429,8 +427,7 @@ def run_learning_experiment(
         validation_success_fraction=validation_fraction,
         holdout_success_fraction=holdout_fraction,
         generalization_success=(
-            holdout_fraction > 0.0
-            and holdout_fraction >= validation_fraction
+            holdout_fraction > 0.0 and holdout_fraction >= validation_fraction
         ),
         protocol_id=str(exp["protocol_id"]),
         protocol_version=int(exp["protocol_version"]),

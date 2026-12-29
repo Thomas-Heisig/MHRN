@@ -75,7 +75,9 @@ def test_profile_load_modes_and_safe_archive_delete(tmp_path: Path) -> None:
         service.delete("WESEN-0002")
 
 
-def test_profile_state_accepts_only_complete_canonical_restore_binding(tmp_path: Path) -> None:
+def test_profile_state_accepts_only_complete_canonical_restore_binding(
+    tmp_path: Path,
+) -> None:
     service = ProfileService(tmp_path / "profiles")
     service.create(name="Canonical Restore")
     snapshot = tmp_path / "state.b5d"

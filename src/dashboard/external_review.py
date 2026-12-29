@@ -70,7 +70,9 @@ def build_external_review_status(repository_root: Path) -> dict[str, Any]:
             "response_storage": "private_external_not_accessed",
             "public_deployment": "not_verified_by_dashboard",
         }
-        readiness_path = repository_root / "research/external_review/deployment_readiness.json"
+        readiness_path = (
+            repository_root / "research/external_review/deployment_readiness.json"
+        )
         try:
             readiness = json.loads(readiness_path.read_text(encoding="utf-8"))
             if not isinstance(readiness, dict):
@@ -83,9 +85,9 @@ def build_external_review_status(repository_root: Path) -> dict[str, Any]:
             ):
                 raise ValueError("Invalid deployment readiness authority")
             status["deployment_readiness"] = readiness
-            status["public_deployment"] = readiness.get("public_address", {}).get(
-                "live_verified", False
-            ) is True
+            status["public_deployment"] = (
+                readiness.get("public_address", {}).get("live_verified", False) is True
+            )
         except (OSError, json.JSONDecodeError, ValueError, TypeError):
             status["deployment_readiness"] = {
                 "status": "UNAVAILABLE",
@@ -93,13 +95,10 @@ def build_external_review_status(repository_root: Path) -> dict[str, Any]:
                 "automatic_evidence_promotion": False,
             }
         administration_path = (
-            repository_root
-            / "research/external_review/administration_programme.json"
+            repository_root / "research/external_review/administration_programme.json"
         )
         try:
-            administration = json.loads(
-                administration_path.read_text(encoding="utf-8")
-            )
+            administration = json.loads(administration_path.read_text(encoding="utf-8"))
             if not isinstance(administration, dict):
                 raise ValueError("Invalid administration programme")
             if (
@@ -117,13 +116,10 @@ def build_external_review_status(repository_root: Path) -> dict[str, Any]:
                 "automatic_evidence_promotion": False,
             }
         qualified_status_path = (
-            repository_root
-            / "research/external_review/qualified_review_status.json"
+            repository_root / "research/external_review/qualified_review_status.json"
         )
         try:
-            qualified = json.loads(
-                qualified_status_path.read_text(encoding="utf-8")
-            )
+            qualified = json.loads(qualified_status_path.read_text(encoding="utf-8"))
             if not isinstance(qualified, dict):
                 raise ValueError("Invalid qualified review status")
             if (
@@ -148,13 +144,18 @@ def build_external_review_status(repository_root: Path) -> dict[str, Any]:
             ethics = qualified.get("institutional_ethics")
             if not isinstance(ethics, dict):
                 raise ValueError("Institutional ethics status is invalid")
-            if qualified.get("status") == "NOT_OBTAINED" and ethics.get("status") != "NOT_RECORDED":
+            if (
+                qualified.get("status") == "NOT_OBTAINED"
+                and ethics.get("status") != "NOT_RECORDED"
+            ):
                 raise ValueError("Institutional ethics decision was not recorded")
             if (
                 qualified.get("status") == "COMPLETED_AI_EXTERNAL_REVIEW"
                 and ethics.get("status") != "NOT_REQUIRED_AT_EXPORT_ONLY_REVIEW_STAGE"
             ):
-                raise ValueError("Institutional ethics status is not bounded to export-only review")
+                raise ValueError(
+                    "Institutional ethics status is not bounded to export-only review"
+                )
             status["qualified_review_status"] = qualified
         except (OSError, json.JSONDecodeError, ValueError, TypeError):
             status["qualified_review_status"] = {

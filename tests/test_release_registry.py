@@ -114,7 +114,9 @@ def test_zenodo_archive_is_bound_to_published_alpha8() -> None:
     assert previous["doi"] == "10.5281/zenodo.23138847"
 
 
-def test_alpha8_source_freeze_release_readiness_record_is_historical_and_green() -> None:
+def test_alpha8_source_freeze_release_readiness_record_is_historical_and_green() -> (
+    None
+):
     release = _release("v0.6.0-alpha.8.json")
 
     assert release["gate"] == "passed"

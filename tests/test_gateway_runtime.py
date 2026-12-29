@@ -1,11 +1,10 @@
 from __future__ import annotations
 
+import json
 from pathlib import Path
 from typing import Any, cast
 
 import pytest
-
-import json
 
 from src.embodiment.gateway_runtime import (
     GatewayCondition,
@@ -145,8 +144,7 @@ def test_functional_plastic_protocol_is_registered_but_not_authorized() -> None:
     root = Path(__file__).resolve().parents[1]
     prereg = json.loads(
         (
-            root
-            / "research/preregistrations/PREREG-GW-PLASTIC-FUNCTIONAL-R1.json"
+            root / "research/preregistrations/PREREG-GW-PLASTIC-FUNCTIONAL-R1.json"
         ).read_text(encoding="utf-8")
     )
     freeze = json.loads(
@@ -156,10 +154,9 @@ def test_functional_plastic_protocol_is_registered_but_not_authorized() -> None:
         ).read_text(encoding="utf-8")
     )
     catalog = json.loads(
-        (
-            root
-            / "research/protocols/catalog-completion.operational.json"
-        ).read_text(encoding="utf-8")
+        (root / "research/protocols/catalog-completion.operational.json").read_text(
+            encoding="utf-8"
+        )
     )
     entry = next(
         item
@@ -190,27 +187,22 @@ def test_functional_plastic_runner_fails_closed_without_authorization() -> None:
 def test_gateway_rq_programme_is_complete_and_fail_closed() -> None:
     root = Path(__file__).resolve().parents[1]
     prereg = json.loads(
-        (
-            root
-            / "research/preregistrations/gateway_rq_programme_r1.json"
-        ).read_text(encoding="utf-8")
+        (root / "research/preregistrations/gateway_rq_programme_r1.json").read_text(
+            encoding="utf-8"
+        )
     )
     freeze = json.loads(
         (
-            root
-            / "research/preregistrations/gateway_rq_programme_r1.freeze.json"
+            root / "research/preregistrations/gateway_rq_programme_r1.freeze.json"
         ).read_text(encoding="utf-8")
     )
     catalog = json.loads(
-        (
-            root
-            / "research/protocols/catalog-completion.operational.json"
-        ).read_text(encoding="utf-8")
+        (root / "research/protocols/catalog-completion.operational.json").read_text(
+            encoding="utf-8"
+        )
     )
     entry = next(
-        item
-        for item in catalog["protocols"]
-        if item["id"] == "gateway_rq_programme_r1"
+        item for item in catalog["protocols"] if item["id"] == "gateway_rq_programme_r1"
     )
     assert set(prereg["research_questions"]) == {
         "RQ-GW-001",

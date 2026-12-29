@@ -117,7 +117,9 @@ def run_workload(name: str, manifest_path: Path = MANIFEST) -> dict[str, Any]:
         )
     missing = set(spec["required_metrics"]) - result.keys()
     if missing:
-        raise ValueError(f"workload result is missing required metrics: {sorted(missing)}")
+        raise ValueError(
+            f"workload result is missing required metrics: {sorted(missing)}"
+        )
     checks = (
         _recurrent_checks(spec, result)
         if name == "bounded_recurrent"

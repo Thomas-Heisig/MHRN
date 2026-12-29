@@ -3,15 +3,12 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-
 ROOT = Path(__file__).resolve().parents[1]
 
 
 def test_brian2_diagnosis_preserves_all_evidence_boundaries() -> None:
     diagnosis = json.loads(
-        (ROOT / "research/brian2_divergence_diagnosis.json").read_text(
-            encoding="utf-8"
-        )
+        (ROOT / "research/brian2_divergence_diagnosis.json").read_text(encoding="utf-8")
     )
     assert diagnosis["status"].startswith("DIAGNOSIS_COMPLETE")
     assert diagnosis["single_neuron"]["conformance_within_1e_8"] is True

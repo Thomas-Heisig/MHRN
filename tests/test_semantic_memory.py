@@ -2,8 +2,6 @@ from __future__ import annotations
 
 import pytest
 
-from src.memory.neural_episodic import NeuralEpisode
-from src.memory.semantic import SemanticMemory, SemanticMemoryError
 from src.memory.compression import (
     CompressionMemoryLedger,
     MemoryCompressionError,
@@ -11,6 +9,8 @@ from src.memory.compression import (
     serialize_raw_record,
     validate_retention_rule,
 )
+from src.memory.neural_episodic import NeuralEpisode
+from src.memory.semantic import SemanticMemory, SemanticMemoryError
 
 
 def _episode(episode_id: str, tick: int, spikes: tuple[int, ...]) -> NeuralEpisode:

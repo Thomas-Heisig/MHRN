@@ -1,9 +1,17 @@
 # MHRN Current TODO
 
-**Canonical TODO for `main`**  
+**Canonical active TODO for `develop`; `main` is release-only**
 **Baseline:** `mhrn-core 0.6.0a8`
 **Status review:** 2026-12-29
 **Alpha.8 release-blocking backlog:** **0** (historical release baseline)
+
+Status markers distinguish implementation work from scientific conclusions:
+
+- `[x]` means the scoped engineering, implementation or preparation milestone
+  is complete; it does not imply DATA, EVID or scientific promotion.
+- `[ ]` means work or a separate authorization/review gate remains open.
+- “Passed” means the named engineering acceptance passed for its declared
+  bounded scope. Broader workload, hardware or scientific claims remain open.
 
 Fully completed groups are retained in the
 [historical completion archive](../07-changelog/2026-12-29_TODO_COMPLETED.md);
@@ -47,10 +55,14 @@ does not complete follow-on research, human review or production gates.
   [report](../../research/experiments/EXP-EMB001B-UNSEEN-V4-20261024/report.md).
 - [ ] Obtain genuine independent external assessment of the prior-art review:
   [review](../../research/reviews/PRIOR_ART_REVIEW_20261024.md).
+  - [x] Complete the source-based assessment and record the external-review
+    handoff with independence explicitly not established.
 - [ ] Before enabling online external-review collection, resolve storage,
   backup/restore, custom-domain DNS/TLS if used, study-specific legal/ethics
   and independent administration/review requirements. Collection remains
   disabled: [deployment readiness](../../research/external_review/deployment_readiness.json).
+  - [x] Keep collection hard-disabled and document every production gate in
+    machine-readable readiness and administration records.
 
 ## 2026-09-13 Stage 2 / Stage 3 development boundary
 
@@ -94,7 +106,7 @@ configured weight bounds. The lower-bound run reached the minimum weight on
 100% of synapses by epoch 100, an explicit saturation finding.
 - [x] Add asymmetric-STDP, symmetric-STDP and learning-off profiles plus
 deterministic heterogeneous cohorts; distinguish numeric bounds, active
-weghts, ongoing spikes and workload-dependent weight diversity.
+weights, ongoing spikes and workload-dependent weight diversity.
 - [x] Re-run matched 10k/100k profiles for 100 epochs. Asymmetric STDP ended
 with 56.25% at the lower bound and 43.75% active; symmetric STDP ended with
 43.75% at the lower bound and 18.75% at the upper bound; learning-off kept
@@ -128,6 +140,8 @@ machine. These deterministic engineering profiles do not establish general
 stability or scientific evidence.
   Current host gate: 31.16 GiB total and 4.18 GiB available, so authorization
   remains `NOT_AUTHORIZED`; the benchmark and dashboard expose this as blocked.
+  Treat these numbers as the recorded host snapshot, not as a live assertion
+  for any other machine or later session.
 
 ## Future work is roadmap work, not an open release blocker
 
@@ -278,7 +292,10 @@ Neural-I/O scheduler/refractory and hardware-level execution provenance remain
 open. RuntimeBundle V5 also persists a backend-neutral BackendState and its
 execution fingerprint, requiring the backend tick to match the core checkpoint;
 compiler, kernel, precision and device/driver provenance are not yet bound.
-- [ ] Implement FE-1/FE-2/FE-3 trajectory capture and fail-closed validation.
+- [ ] Complete the broader FE-1/FE-2/FE-3 trajectory-capture matrix and
+  fail-closed physical replay validation. The bounded FE-1/FE-2/FE-3
+  implementations and three-tick deterministic-target D3c acceptance exist,
+  but broader workload and resident-state coverage remain open.
 - [ ] Add canonical approval-policy artifact hashing and structural-barrier execution-segment tests.
 - [x] Add the early benchmark/reference suite with frozen workload manifests and explicit Brian 2 unit/integrator/delay/RNG mappings.
 
@@ -298,7 +315,10 @@ compiler, kernel, precision and device/driver provenance are not yet bound.
   are frozen.
 - [x] Promote a framework-neutral NeuralIOAreaAdapter and keep the Playground
   adapter as an identity wrapper.
-- [ ] Extract CUDA Driver/NVRTC/ABI/parity behind a canonical ExecutionBackend.
+- [x] Extract CUDA Driver/NVRTC/recurrent launch infrastructure behind the
+  canonical acceleration/ExecutionBackend direction.
+- [ ] Complete the remaining native parity and resident-state promotion; the
+  extraction itself does not complete productive backend integration.
 - [ ] Align Playground CUDA plasticity with the canonical Learning/Synapse
   contract before promotion.
 - [ ] Promote closed-loop environment pieces only after Frozen-Environment
@@ -318,9 +338,10 @@ compiler, kernel, precision and device/driver provenance are not yet bound.
 - [x] Add canonical ExecutionBackend and Parity contract documents.
 - [x] Wave 4: extract CUDA Driver/NVRTC/recurrent launch ABI into src/acceleration/cuda.
 - [x] Wave 4: implement a canonical CUDABackend against ExecutionBackend.
-- [ ] Wave 4: run canonical CPU-vs-CUDA D1/D2 parity through the new framework.
-  The bounded RTX 3060 D1/D2 acceptance passed on 2026-12-29; broader
-  workload coverage remains open:
+- [x] Wave 4: run bounded canonical CPU-vs-CUDA D1/D2 parity through the new
+  framework. The bounded RTX 3060 D1/D2 acceptance passed on 2026-12-29.
+- [ ] Extend canonical D1/D2 parity beyond the bounded passing workload.
+  The optional full hardware matrix remains open:
   [hardware acceptance](../canonical/HARDWARE_ACCEPTANCE_2026-12-29.md).
 - Playground CUDA-1 gate and Builder-specific launch ABIs remain explicitly
   non-canonical and are not covered by the Wave-4 recurrent backend extraction.
@@ -334,8 +355,11 @@ compiler, kernel, precision and device/driver provenance are not yet bound.
   `NON_CANONICAL_DRAFT / ALIGNMENT_PENDING`.
 - [x] Canonical cross-backend parity-contract gate.
 - [x] Physical CUDA hardware acceptance runner.
-- [ ] Execute post-extraction acceptance on RTX 3060 with
+- [ ] Execute the optional post-extraction full recurrent/plasticity matrix on RTX 3060 with
   `python scripts/run_cuda_hardware_acceptance.py --require-gpu "RTX 3060" --full`.
+  The standalone bounded D1/D2 acceptance and canonical Frozen-Environment
+  FE-3 test already passed on 2026-12-29; this checkbox is for the broader
+  optional matrix, not for those bounded acceptance results.
 - [ ] Keep D3 incomplete until Frozen-Environment FE-2/FE-3 causal trajectory
   parity exists.
 - [ ] Keep plasticity non-canonical until the CPU/CUDA learning-contract
@@ -352,8 +376,9 @@ compiler, kernel, precision and device/driver provenance are not yet bound.
 - [x] Add a dedicated `fe-contracts` CI job to the global CI summary.
 - [x] Keep `src/verification/frozen_environment` free of Playground imports.
 - [x] Register `RQ-FE-001` and untested FE-method hypotheses without DATA/EVID promotion.
-- [ ] Bind a physical CPU closed-loop backend and canonical CUDA backend to the same FE-3 manifest.
-- [ ] Execute physical CPU-vs-CUDA D1/D2/D3 acceptance on RTX 3060.
+- [ ] Extend the bounded physical CPU/CUDA closed-loop binding to every
+  continuation-critical field in the broader FE-3 workload.
+- [ ] Execute broader physical CPU-vs-CUDA D1/D2/D3 acceptance on RTX 3060.
 - [ ] Preserve the result as Engineering Verification until a separately preregistered study exists.
 
 The bounded three-tick deterministic-target FE-3 CPU/CUDA D3c acceptance and

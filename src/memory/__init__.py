@@ -1,5 +1,14 @@
 """Bounded memory and observation-only world-model contracts."""
 
+from .compression import (
+    CompressionMemoryLedger,
+    LedgerEntry,
+    MemoryBudgetSnapshot,
+    MemoryCompressionError,
+    ReplayArm,
+    serialize_raw_record,
+    validate_retention_rule,
+)
 from .episodic_replay import (
     EpisodicReplayError,
     EpisodicReplayScheduler,
@@ -38,15 +47,6 @@ from .world_model_evaluation import (
     OfflineDecisionEvaluator,
     TrajectoryScorer,
     WorldModelEvaluationError,
-)
-from .compression import (
-    CompressionMemoryLedger,
-    LedgerEntry,
-    MemoryBudgetSnapshot,
-    MemoryCompressionError,
-    ReplayArm,
-    serialize_raw_record,
-    validate_retention_rule,
 )
 
 __all__ = [

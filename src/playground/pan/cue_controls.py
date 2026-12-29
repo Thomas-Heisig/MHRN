@@ -2,9 +2,8 @@
 
 from __future__ import annotations
 
-from collections.abc import Mapping
+from collections.abc import Callable, Mapping
 from typing import cast
-from collections.abc import Callable
 
 from ..cancellation import CancellationToken
 

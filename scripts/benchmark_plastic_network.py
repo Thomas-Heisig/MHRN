@@ -222,9 +222,7 @@ def run_benchmark(
             else REPO_ROOT / upper_host_authorization
         )
         try:
-            authorization = json.loads(
-                authorization_path.read_text(encoding="utf-8")
-            )
+            authorization = json.loads(authorization_path.read_text(encoding="utf-8"))
         except (OSError, json.JSONDecodeError) as exc:
             raise ValueError(
                 "upper Stage-3 host authorization is missing or invalid"
@@ -235,9 +233,7 @@ def run_benchmark(
             or authorization.get("execution", {}).get("authorized") is not True
             or authorization.get("status") != "AUTHORIZED"
         ):
-            raise ValueError(
-                "upper Stage-3 host authorization is not granted"
-            )
+            raise ValueError("upper Stage-3 host authorization is not granted")
     if estimated_bytes > memory_budget_bytes:
         raise ValueError(
             f"estimated allocation {estimated_bytes} bytes exceeds memory budget "

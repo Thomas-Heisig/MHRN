@@ -24,7 +24,9 @@ ROOT = Path(__file__).resolve().parents[1]
 PROTOCOL = ROOT / "research/preregistrations/PREREG-5D-MATCHED-R2.md"
 CONFIG = ROOT / "configs/learning_experiment.yaml"
 FREEZE = ROOT / "research/preregistrations/PREREG-5D-MATCHED-R2.executable.freeze.json"
-AUTHORIZATION = ROOT / "research/preregistrations/PREREG-5D-MATCHED-R2.authorization.json"
+AUTHORIZATION = (
+    ROOT / "research/preregistrations/PREREG-5D-MATCHED-R2.authorization.json"
+)
 
 ARMS = {
     "1d": (64, 1, 1, 1, 1),
@@ -57,7 +59,9 @@ def git(*args: str) -> str:
     return subprocess.check_output(["git", *args], cwd=ROOT, text=True).strip()
 
 
-def all_coords(shape: tuple[int, int, int, int, int]) -> list[tuple[int, int, int, int, int]]:
+def all_coords(
+    shape: tuple[int, int, int, int, int],
+) -> list[tuple[int, int, int, int, int]]:
     coords = list(itertools.product(*(range(size) for size in shape)))
     if len(coords) != 64:
         raise ValueError(f"shape {shape} must contain 64 coordinates")
@@ -84,8 +88,20 @@ def canonical_coords(
 
 
 def normalized_distance(
-    left: tuple[int, int, int, int, int,],
-    right: tuple[int, int, int, int, int,],
+    left: tuple[
+        int,
+        int,
+        int,
+        int,
+        int,
+    ],
+    right: tuple[
+        int,
+        int,
+        int,
+        int,
+        int,
+    ],
     shape: tuple[int, int, int, int, int],
 ) -> float:
     return math.sqrt(

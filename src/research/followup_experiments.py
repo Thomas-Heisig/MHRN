@@ -222,10 +222,18 @@ def run_generalization(
                             "holdout_trial_count": len(partitions["holdout"]),
                             "probe_after_training_only": True,
                             "partition_counts_are_declared": False,
-                            "validation_episodes_executed": int(validation["episodes_executed"]),
-                            "holdout_episodes_executed": int(holdout["episodes_executed"]),
-                            "validation_success_fraction": float(validation["success_fraction"]),
-                            "holdout_success_fraction": float(holdout["success_fraction"]),
+                            "validation_episodes_executed": int(
+                                validation["episodes_executed"]
+                            ),
+                            "holdout_episodes_executed": int(
+                                holdout["episodes_executed"]
+                            ),
+                            "validation_success_fraction": float(
+                                validation["success_fraction"]
+                            ),
+                            "holdout_success_fraction": float(
+                                holdout["success_fraction"]
+                            ),
                             "baseline_probes_executed": 1
                             + int(validation["episodes_executed"])
                             + int(holdout["episodes_executed"]),

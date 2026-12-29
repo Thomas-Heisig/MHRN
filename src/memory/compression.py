@@ -60,7 +60,9 @@ def serialize_raw_record(
 ) -> bytes:
     ids = tuple(sorted(set(features)))
     if any(type(value) is not int or value < 0 for value in ids):
-        raise MemoryCompressionError("feature identifiers must be non-negative integers")
+        raise MemoryCompressionError(
+            "feature identifiers must be non-negative integers"
+        )
     if type(label) is not int or not 0 <= label <= 0xFFFFFFFF:
         raise MemoryCompressionError("label out of uint32 range")
     if type(task_id) is not int or not 0 <= task_id <= 0xFFFFFFFF:
@@ -109,7 +111,9 @@ class CompressionMemoryLedger:
     def workspace_peak_bytes(self) -> int:
         return self._workspace_peak
 
-    def set_category(self, category: str, bytes_used: int, record_count: int = 0) -> None:
+    def set_category(
+        self, category: str, bytes_used: int, record_count: int = 0
+    ) -> None:
         if not category or type(bytes_used) is not int or bytes_used < 0:
             raise MemoryCompressionError("invalid ledger category")
         if type(record_count) is not int or record_count < 0:
@@ -157,7 +161,9 @@ class CompressionMemoryLedger:
             "counts": dict(sorted(self._counts.items())),
             "rng_state": self._rng_state.hex(),
         }
-        raw = json.dumps(state, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
+        raw = json.dumps(
+            state, sort_keys=True, separators=(",", ":"), ensure_ascii=True
+        )
         return hashlib.sha256(raw.encode("utf-8")).hexdigest()
 
 
@@ -185,7 +191,10 @@ def validate_retention_rule(
         random_retention,
         no_replay_retention,
     ):
-        if any(type(value) is not float or not 0.0 <= value <= 1.0 for value in arm.values()):
+        if any(
+            type(value) is not float or not 0.0 <= value <= 1.0
+            for value in arm.values()
+        ):
             raise MemoryCompressionError("retention values must be floats in [0,1]")
     minimum = 0.95
     raw_full_mean = sum(raw_full_retention[seed] for seed in seeds) / len(seeds)
@@ -199,12 +208,10 @@ def validate_retention_rule(
             for seed in seeds
         ],
         "semantic_minus_random": [
-            semantic_retention[seed] - random_retention[seed]
-            for seed in seeds
+            semantic_retention[seed] - random_retention[seed] for seed in seeds
         ],
         "raw_full_minus_no_replay": [
-            raw_full_retention[seed] - no_replay_retention[seed]
-            for seed in seeds
+            raw_full_retention[seed] - no_replay_retention[seed] for seed in seeds
         ],
     }
 
@@ -218,20 +225,14 @@ def validate_retention_rule(
     for name, values in differences.items():
         resamples: list[float] = []
         for _ in range(20_000):
-            sample = [
-                values[rng.randrange(len(values))]
-                for _ in range(len(values))
-            ]
+            sample = [values[rng.randrange(len(values))] for _ in range(len(values))]
             resamples.append(sum(sample) / len(sample))
         bounds[name] = lower_percentile(resamples, 0.025)
 
     gate_full = bounds["semantic_minus_95_percent_full"] >= 0.0
     gate_raw10 = bounds["semantic_minus_95_percent_raw10"] >= 0.0
     gate_random = bounds["semantic_minus_random"] > 0.0
-    gate_replay = (
-        raw_full_mean >= 0.50
-        and bounds["raw_full_minus_no_replay"] > 0.0
-    )
+    gate_replay = raw_full_mean >= 0.50 and bounds["raw_full_minus_no_replay"] > 0.0
     retain = gate_full and gate_raw10 and gate_random and gate_replay
     return {
         "decision_rule": "retain_only_if_all_three_gates_pass",

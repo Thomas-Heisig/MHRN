@@ -9,15 +9,15 @@ from pathlib import Path
 import pytest
 
 from src.core.spatial_index import pack_coords
-from src.playground import Playground, PlaygroundComposer, PlaygroundConfig
-from src.playground.cancellation import CancellationToken, RunCancelled
-from src.playground.builder.session import PlaygroundSession
 from src.dashboard.playground_api import get_playground, post_playground
+from src.playground import Playground, PlaygroundComposer, PlaygroundConfig
 from src.playground._isolation import (
     PlaygroundIsolation,
     PlaygroundIsolationError,
     playground_manifest,
 )
+from src.playground.builder.session import PlaygroundSession
+from src.playground.cancellation import CancellationToken, RunCancelled
 from src.playground.geometry.metrics import (
     conduction_delay_ticks,
     connection_distance,

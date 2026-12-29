@@ -8,14 +8,13 @@ import random
 import time
 import uuid
 from collections import deque
+from collections.abc import Callable
 from contextlib import ExitStack
 from dataclasses import dataclass
-from collections.abc import Callable
-
-from ..cancellation import CancellationToken
 
 from .._isolation import PlaygroundIsolation, playground_manifest
 from ..analysis import analyze_result
+from ..cancellation import CancellationToken
 from ..closed_loop import (
     ClosedLoopRuntime,
     TemporalDynamics,
@@ -97,7 +96,11 @@ class PlaygroundSession:
                     {
                         "tick": tick,
                         "ticks": self.config.ticks,
-                        "percent": 0.0 if tick <= 0 else min(100.0, tick * 100.0 / self.config.ticks),
+                        "percent": (
+                            0.0
+                            if tick <= 0
+                            else min(100.0, tick * 100.0 / self.config.ticks)
+                        ),
                     }
                 )
 

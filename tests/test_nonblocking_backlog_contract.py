@@ -3,15 +3,12 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-
 ROOT = Path(__file__).resolve().parents[1]
 
 
 def test_nonblocking_backlog_contract_preserves_evidence_boundaries() -> None:
     contract = json.loads(
-        (ROOT / "research/nonblocking_backlog_status.json").read_text(
-            encoding="utf-8"
-        )
+        (ROOT / "research/nonblocking_backlog_status.json").read_text(encoding="utf-8")
     )
     assert contract["status"] == "FUTURE_RESEARCH_BACKLOG"
     assert contract["release_blocking"] is False
@@ -37,10 +34,9 @@ def test_nonblocking_backlog_contract_preserves_evidence_boundaries() -> None:
 
 def test_catalog_audit_report_is_clean_with_allow_listed_missing_ids() -> None:
     report = json.loads(
-        (
-            ROOT
-            / "research/generated/CATALOG_AUDIT_REPORT.json"
-        ).read_text(encoding="utf-8")
+        (ROOT / "research/generated/CATALOG_AUDIT_REPORT.json").read_text(
+            encoding="utf-8"
+        )
     )
     assert report["status"] == "clean"
     assert report["disallowed_missing"] == {}

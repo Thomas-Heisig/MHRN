@@ -9,8 +9,8 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from src.acceleration.cuda import CUDABackend
-from src.acceleration.cuda.plasticity.contracts import (
+from src.acceleration.cuda import CUDABackend  # noqa: E402
+from src.acceleration.cuda.plasticity.contracts import (  # noqa: E402
     LEARNING_CONTRACT_ID,
     LEARNING_CONTRACT_STATUS,
     PLASTICITY_SEMANTICS,

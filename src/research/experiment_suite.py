@@ -680,8 +680,12 @@ def run_gateway_rq_programme(
     freeze = root / "research/preregistrations/gateway_rq_programme_r1.freeze.json"
     if not prereg.is_file() or not freeze.is_file():
         raise ValueError("Gateway RQ programme artifacts are missing")
-    prereg_payload = cast(dict[str, Any], json.loads(prereg.read_text(encoding="utf-8")))
-    freeze_payload = cast(dict[str, Any], json.loads(freeze.read_text(encoding="utf-8")))
+    prereg_payload = cast(
+        dict[str, Any], json.loads(prereg.read_text(encoding="utf-8"))
+    )
+    freeze_payload = cast(
+        dict[str, Any], json.loads(freeze.read_text(encoding="utf-8"))
+    )
     if freeze_payload.get("freeze_status") != "FROZEN":
         raise ValueError("Gateway RQ programme is not frozen")
     if freeze_payload.get("execution_authorized") is not True:
@@ -858,12 +862,10 @@ def run_gateway_plastic_functional(
     """
     root = Path(__file__).resolve().parents[2]
     freeze_path = (
-        root
-        / "research/preregistrations/PREREG-GW-PLASTIC-FUNCTIONAL-R1.freeze.json"
+        root / "research/preregistrations/PREREG-GW-PLASTIC-FUNCTIONAL-R1.freeze.json"
     )
     prereg_path = (
-        root
-        / "research/preregistrations/PREREG-GW-PLASTIC-FUNCTIONAL-R1.json"
+        root / "research/preregistrations/PREREG-GW-PLASTIC-FUNCTIONAL-R1.json"
     )
     if not freeze_path.is_file():
         raise ValueError("Gateway Plastic R1 freeze artifact is missing")
@@ -925,7 +927,7 @@ def run_gateway_plastic_functional(
             stop_reason = "complete_frozen_input_frames"
             for tick in range(ticks):
                 frame = frames[tick % len(frames)]
-                reward = (1.0 if tick % 8 < 4 else -0.25)
+                reward = 1.0 if tick % 8 < 4 else -0.25
                 try:
                     status = runtime.step(
                         source_activity=[frame[0], frame[1]],
@@ -955,11 +957,7 @@ def run_gateway_plastic_functional(
                 )
             ).hexdigest()
             ticks_executed = runtime.tick
-            score = (
-                weighted_acceptance / reward_total
-                if reward_total > 0
-                else 0.0
-            )
+            score = weighted_acceptance / reward_total if reward_total > 0 else 0.0
             final_status = runtime.status()
             runs.append(
                 ScientificRun(
