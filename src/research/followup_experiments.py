@@ -10,7 +10,7 @@ import random
 import statistics
 import time
 from pathlib import Path
-from typing import Any, cast, Mapping, cast
+from typing import Any, Mapping, cast
 
 from src.core import NeuralNetwork
 from src.core.synapse import SynapseConfig
