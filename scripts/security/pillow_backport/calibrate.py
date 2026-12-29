@@ -1,4 +1,4 @@
-"""Scoped Linux engineering backport calibration, not a global release waiver.
+"""Scoped native engineering backport calibration, not a global release waiver.
 
 The published Pillow 13.0.0 advisory remains visible. Rebuild only the native
 ImageMath extension from authenticated official source and the pinned merged
@@ -27,7 +27,7 @@ import urllib.request
 import zipfile
 from importlib.metadata import distributions
 from pathlib import Path
-from urllib.parse import unquote, urlparse
+from urllib.parse import urlparse
 
 BASE = "13.0.0"
 LOCAL = "13.0.0+mhrn.cve2026137940.1"
@@ -52,6 +52,16 @@ OFFICIAL_WHEELS = {
     "cp313": (
         "https://files.pythonhosted.org/packages/ef/fe/f5cdaa2d1c4086e757430f368c271a58ee29cfe7378e7ae7b9d964015c25/pillow-13.0.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
         "5f56499c1a74d2b862beb0c33b8016f99d095858455df9d21583bbbc1c15b582",
+    ),
+}
+WINDOWS_WHEELS = {
+    "cp312": (
+        "https://files.pythonhosted.org/packages/ff/cd/73a79ecdc822076002eb24b5e1e4a530b0bb5310fcb6d239abbec877110b/pillow-13.0.0-cp312-cp312-win_amd64.whl",
+        "ff3fe9eb621fbb9db4c4be33ab946f6bac5f98ab50ca8d3260503653656c961b",
+    ),
+    "cp313": (
+        "https://files.pythonhosted.org/packages/d7/ed/1b16fb66a37e1b9e41370b93b2c614c7da761a5b2a41dc333f7af4639962/pillow-13.0.0-cp313-cp313-win_amd64.whl",
+        "9dda0788a9932776a75d8bcc020076edc308ce2508b51f6739a45e3158b3fc42",
     ),
 }
 
@@ -117,15 +127,19 @@ def read_wheel(raw: bytes) -> dict[str, bytes]:
 
 def native_platform() -> tuple[str, str, str]:
     require(
-        sys.platform == "linux"
-        and platform.machine() == "x86_64"
+        sys.platform in ("linux", "win32")
+        and platform.machine().lower() in ("x86_64", "amd64")
         and platform.python_implementation() == "CPython"
         and struct.calcsize("P") == 8
         and sys.version_info[:2] in ((3, 12), (3, 13)),
-        "unsupported platform; Linux x86_64 CPython 3.12/3.13 only, no stock fallback",
+        "unsupported platform; Linux/Windows x86_64 CPython 3.12/3.13 only, no stock fallback",
     )
     tag = f"cp{sys.version_info.major}{sys.version_info.minor}"
     suffix = sysconfig.get_config_var("EXT_SUFFIX")
+    if sys.platform == "win32":
+        require(suffix == f".{tag}-win_amd64.pyd", "unexpected Windows CPython ABI")
+        require(sysconfig.get_platform() == "win-amd64", "unexpected Windows platform")
+        return tag, suffix, platform.version()
     require(
         isinstance(suffix, str) and suffix == f".cpython-{tag[2:]}-x86_64-linux-gnu.so",
         "unexpected CPython ABI",
@@ -136,6 +150,140 @@ def native_platform() -> tuple[str, str, str]:
         "unsupported glibc runtime; build on a matching supported environment",
     )
     return tag, suffix, version
+
+
+def wheel_platform() -> str:
+    return "win_amd64" if sys.platform == "win32" else "linux_x86_64"
+
+
+def windows_toolchain() -> tuple[dict[str, str], str, str, str]:
+    """Use a genuine installed x64 Visual Studio developer environment, not MinGW."""
+    vswhere = (
+        Path(os.environ["ProgramFiles(x86)"])
+        / "Microsoft Visual Studio/Installer/vswhere.exe"
+    )
+    require(vswhere.is_file(), "Visual Studio Installer vswhere is unavailable")
+    root = Path(
+        subprocess.check_output(
+            [
+                str(vswhere),
+                "-latest",
+                "-products",
+                "*",
+                "-requires",
+                "Microsoft.VisualStudio.Component.VC.Tools.x86.x64",
+                "-property",
+                "installationPath",
+            ],
+            text=True,
+            timeout=30,
+        ).strip()
+    )
+    vcvars = root / "VC/Auxiliary/Build/vcvars64.bat"
+    require(
+        root.is_absolute() and vcvars.is_file() and '"' not in str(vcvars),
+        "MSVC x64 developer script unavailable",
+    )
+    cmd = os.environ.get("COMSPEC", r"C:\Windows\System32\cmd.exe")
+    # Pass a raw Windows command line: cmd's quoting is not the CRT argument
+    # quoting used by list2cmdline. /u emits the built-in SET output as UTF-16.
+    require('"' not in cmd, "unexpected command interpreter path")
+    out = subprocess.check_output(
+        f'"{cmd}" /d /u /s /c "call "{vcvars}" >nul && set"',
+        encoding="utf-16-le",
+        errors="strict",
+        timeout=60,
+    )
+    # Windows env keys are case insensitive. Do not retain compiler options inherited
+    # via CL/_CL_/LINK/_LINK_ that could silently alter the exact build.
+    env = {
+        line.split("=", 1)[0].upper(): line.split("=", 1)[1]
+        for line in out.splitlines()
+        if "=" in line and not line.startswith("=")
+    }
+    for key in ("CL", "_CL_", "LINK", "_LINK_"):
+        env.pop(key, None)
+    env["SOURCE_DATE_EPOCH"] = "1795746232"
+    require(
+        env.get("VSCMD_ARG_TGT_ARCH", "").lower() == "x64", "MSVC target is not x64"
+    )
+    compiler = shutil.which("cl.exe", path=env.get("PATH", ""))
+    dumpbin = shutil.which("dumpbin.exe", path=env.get("PATH", ""))
+    require(bool(compiler) and bool(dumpbin), "MSVC compiler or dumpbin missing")
+    require(
+        Path(compiler).resolve().is_relative_to(root.resolve())
+        and Path(dumpbin).resolve().is_relative_to(root.resolve()),
+        "compiler/dumpbin outside verified Visual Studio installation",
+    )
+    version = subprocess.run(
+        [compiler, "/Bv"],
+        env=env,
+        capture_output=True,
+        text=True,
+        errors="replace",
+        timeout=30,
+    )
+    version_lines = (version.stdout + version.stderr).splitlines()
+    info = next(
+        (
+            line.strip()
+            for line in version_lines
+            if "Microsoft" in line and "Version" in line and "x64" in line
+        ),
+        "",
+    )
+    require(bool(info), "cannot identify genuine x64 MSVC compiler")
+    return env, compiler, dumpbin, info
+
+
+def windows_pe_contract(
+    path: Path, dumpbin: str, env: dict[str, str], tag: str
+) -> list[str]:
+    headers = subprocess.check_output(
+        [dumpbin, "/nologo", "/headers", str(path)], env=env, text=True, timeout=30
+    )
+    require(
+        re.search(r"8664 machine \(x64\)", headers, re.I) is not None,
+        "native Windows extension is not x64",
+    )
+    exports = subprocess.check_output(
+        [dumpbin, "/nologo", "/exports", str(path)], env=env, text=True, timeout=30
+    )
+    require(
+        re.search(r"\bPyInit__imagingmath\b", exports) is not None,
+        "compiled extension init symbol missing",
+    )
+    dependents = subprocess.check_output(
+        [dumpbin, "/nologo", "/dependents", str(path)], env=env, text=True, timeout=30
+    )
+    dlls = sorted(
+        {
+            line.strip().lower()
+            for line in dependents.splitlines()
+            if re.fullmatch(r"\s*[A-Za-z0-9._-]+\.dll\s*", line, re.I)
+        }
+    )
+    expected_python = f"python{tag[2:]}.dll"
+    require(
+        expected_python in dlls,
+        "native extension does not import the exact CPython ABI",
+    )
+    require(
+        all(
+            d == expected_python
+            or d
+            in {
+                "kernel32.dll",
+                "ucrtbase.dll",
+                "vcruntime140.dll",
+                "vcruntime140_1.dll",
+            }
+            or re.fullmatch(r"api-ms-win-crt-[a-z0-9-]+\.dll", d)
+            for d in dlls
+        ),
+        "unexpected native DLL dependency",
+    )
+    return dlls
 
 
 def get_official(url: str, expected: str, destination: Path) -> Path:
@@ -163,17 +311,26 @@ def build(output: Path) -> tuple[Path, dict]:
         (include / "Python.h").is_file(),
         "matching Python development headers unavailable",
     )
-    compiler = shutil.which("cc")
-    require(
-        bool(compiler)
-        and bool(shutil.which("patch"))
-        and bool(shutil.which("readelf")),
-        "required native build tools missing",
-    )
-    compiler_version = subprocess.check_output(
-        [compiler, "--version"], text=True, timeout=20
-    ).splitlines()[0]
-    url, wheel_sha = OFFICIAL_WHEELS[tag]
+    windows = sys.platform == "win32"
+    if windows:
+        env, compiler, dumpbin, compiler_version = windows_toolchain()
+        require(bool(shutil.which("git")), "Git patch application tool unavailable")
+        python_lib = Path(sys.base_prefix) / "libs" / f"python{tag[2:]}.lib"
+        require(python_lib.is_file(), "matching CPython import library missing")
+        url, wheel_sha = WINDOWS_WHEELS[tag]
+    else:
+        compiler = shutil.which("cc")
+        require(
+            bool(compiler)
+            and bool(shutil.which("patch"))
+            and bool(shutil.which("readelf")),
+            "required native build tools missing",
+        )
+        compiler_version = subprocess.check_output(
+            [compiler, "--version"], text=True, timeout=20
+        ).splitlines()[0]
+        env = dict(os.environ, SOURCE_DATE_EPOCH="1795746232", LC_ALL="C")
+        url, wheel_sha = OFFICIAL_WHEELS[tag]
     original_name = url.rsplit("/", 1)[1]
     sdist = get_official(
         SDIST_URL, SDIST_SHA, output / "downloads" / "pillow-13.0.0.tar.gz"
@@ -183,7 +340,6 @@ def build(output: Path) -> tuple[Path, dict]:
         PATCH.read_text(encoding="ascii").strip(), validate=True
     )
     require(sha(patch_bytes) == PATCH_SHA, "authentic upstream patch SHA mismatch")
-    env = dict(os.environ, SOURCE_DATE_EPOCH="1795746232", LC_ALL="C")
     with tempfile.TemporaryDirectory(dir=output, prefix="native-build-") as tmp:
         tmp = Path(tmp)
         patch = tmp / "upstream.patch"
@@ -205,77 +361,151 @@ def build(output: Path) -> tuple[Path, dict]:
         test = source / "Tests/test_imagemath_lambda_eval.py"
         digest_file(c, PRE_C)
         digest_file(test, PRE_TEST)
-        subprocess.run(
-            [
-                "patch",
-                "--batch",
-                "--forward",
-                "--dry-run",
-                "--fuzz=0",
-                "-p1",
-                "-i",
-                str(patch),
-            ],
-            cwd=source,
-            check=True,
-            stdout=sys.stderr,
-            timeout=30,
-        )
-        subprocess.run(
-            ["patch", "--batch", "--forward", "--fuzz=0", "-p1", "-i", str(patch)],
-            cwd=source,
-            check=True,
-            stdout=sys.stderr,
-            timeout=30,
-        )
+        if windows:
+            # Git's patch parser is available on hosted Windows. Exact pre/post
+            # hashes validate the authenticated patch; no manual source changes.
+            subprocess.run(
+                ["git", "apply", "--check", "--whitespace=nowarn", str(patch)],
+                cwd=source,
+                check=True,
+                stdout=sys.stderr,
+                timeout=30,
+            )
+            subprocess.run(
+                ["git", "apply", "--whitespace=nowarn", str(patch)],
+                cwd=source,
+                check=True,
+                stdout=sys.stderr,
+                timeout=30,
+            )
+        else:
+            subprocess.run(
+                [
+                    "patch",
+                    "--batch",
+                    "--forward",
+                    "--dry-run",
+                    "--fuzz=0",
+                    "-p1",
+                    "-i",
+                    str(patch),
+                ],
+                cwd=source,
+                check=True,
+                stdout=sys.stderr,
+                timeout=30,
+            )
+            subprocess.run(
+                ["patch", "--batch", "--forward", "--fuzz=0", "-p1", "-i", str(patch)],
+                cwd=source,
+                check=True,
+                stdout=sys.stderr,
+                timeout=30,
+            )
         digest_file(c, POST_C)
         digest_file(test, POST_TEST)
 
         def compile_extension(path: Path) -> bytes:
-            subprocess.run(
-                [
-                    compiler,
-                    "-O2",
-                    "-g0",
-                    "-fPIC",
-                    "-shared",
-                    "-fvisibility=hidden",
-                    "-fno-ident",
-                    f"-ffile-prefix-map={tmp}=.",
-                    f"-I{include}",
-                    str(c),
-                    "-o",
-                    str(path),
-                    "-lm",
-                ],
-                check=True,
-                env=env,
-                timeout=120,
-            )
+            if windows:
+                path.parent.mkdir(exist_ok=True)
+                subprocess.run(
+                    [
+                        compiler,
+                        "/nologo",
+                        "/LD",
+                        "/O2",
+                        "/MD",
+                        "/TC",
+                        f"/I{include}",
+                        f"/Fo{path.parent / 'imagingmath.obj'}",
+                        f"/Fe{path}",
+                        str(c),
+                        "/link",
+                        str(python_lib),
+                        "/INCREMENTAL:NO",
+                        "/Brepro",
+                        f"/IMPLIB:{path.parent / 'imagingmath.lib'}",
+                    ],
+                    cwd=path.parent,
+                    check=True,
+                    env=env,
+                    stdout=sys.stderr,
+                    timeout=120,
+                )
+            else:
+                subprocess.run(
+                    [
+                        compiler,
+                        "-O2",
+                        "-g0",
+                        "-fPIC",
+                        "-shared",
+                        "-fvisibility=hidden",
+                        "-fno-ident",
+                        f"-ffile-prefix-map={tmp}=.",
+                        f"-I{include}",
+                        str(c),
+                        "-o",
+                        str(path),
+                        "-lm",
+                    ],
+                    check=True,
+                    env=env,
+                    timeout=120,
+                )
             return path.read_bytes()
 
-        first = tmp / ("first" + suffix)
-        second = tmp / ("second" + suffix)
+        # On Windows the PE import library and DLL name can influence linker
+        # output. Use the same module basename in two independent build dirs.
+        first = (
+            tmp / "first" / ("_imagingmath" + suffix)
+            if windows
+            else tmp / ("first" + suffix)
+        )
+        second = (
+            tmp / "second" / ("_imagingmath" + suffix)
+            if windows
+            else tmp / ("second" + suffix)
+        )
         patched = compile_extension(first)
         require(
             patched == compile_extension(second), "native rebuild not byte reproducible"
         )
-        elf = subprocess.check_output(
-            ["readelf", "--version-info", str(first)], text=True, timeout=30
-        )
-        versions = re.findall(r"Name: GLIBC_(\d+(?:\.\d+)+)", elf)
-        require(bool(versions), "cannot verify native glibc version requirements")
-        min_glibc = max(versions, key=lambda v: tuple(map(int, v.split("."))))
-        require(
-            tuple(map(int, glibc.split("."))) >= tuple(map(int, min_glibc.split("."))),
-            "native runtime libc too old",
-        )
-        exports = subprocess.check_output(
-            ["readelf", "--wide", "--dyn-syms", str(first)], text=True, timeout=30
-        )
-        require(
-            "PyInit__imagingmath" in exports, "compiled extension init symbol missing"
-        )
+        if windows:
+            dlls = windows_pe_contract(first, dumpbin, env, tag)
+            require(
+                dlls == windows_pe_contract(second, dumpbin, env, tag),
+                "Windows rebuild import contract differs",
+            )
+            native_receipt = {
+                "platform": "Windows x86_64 local MSVC build",
+                "build_windows": glibc,
+                "native_dll_dependencies": dlls,
+            }
+        else:
+            elf = subprocess.check_output(
+                ["readelf", "--version-info", str(first)], text=True, timeout=30
+            )
+            versions = re.findall(r"Name: GLIBC_(\d+(?:\.\d+)+)", elf)
+            require(bool(versions), "cannot verify native glibc version requirements")
+            min_glibc = max(versions, key=lambda v: tuple(map(int, v.split("."))))
+            require(
+                tuple(map(int, glibc.split(".")))
+                >= tuple(map(int, min_glibc.split("."))),
+                "native runtime libc too old",
+            )
+            exports = subprocess.check_output(
+                ["readelf", "--wide", "--dyn-syms", str(first)], text=True, timeout=30
+            )
+            require(
+                "PyInit__imagingmath" in exports,
+                "compiled extension init symbol missing",
+            )
+            native_receipt = {
+                "build_glibc": glibc,
+                "minimum_extension_glibc": min_glibc,
+                "platform": "Linux x86_64 local build only; not a manylinux release",
+            }
         # Preserve official upstream tests (including the authentic patched regression)
         # away from the project tree for the actual test step.
         tests_dir = output / "upstream-tests"
@@ -322,7 +552,7 @@ def build(output: Path) -> tuple[Path, dict]:
                     b"Version: 13.0.0\n", f"Version: {LOCAL}\n".encode(), 1
                 )
             if target.endswith("/WHEEL"):
-                data = f"Wheel-Version: 1.0\nGenerator: mhrn-local-backport-calibration-1\nRoot-Is-Purelib: false\nTag: {tag}-{tag}-linux_x86_64\n\n".encode()
+                data = f"Wheel-Version: 1.0\nGenerator: mhrn-local-backport-calibration-1\nRoot-Is-Purelib: false\nTag: {tag}-{tag}-{wheel_platform()}\n\n".encode()
             new[target] = data
         else:
             new[name] = data
@@ -355,9 +585,7 @@ def build(output: Path) -> tuple[Path, dict]:
         "compiler": compiler_version,
         "python_version": platform.python_version(),
         "python_abi": tag,
-        "build_glibc": glibc,
-        "minimum_extension_glibc": min_glibc,
-        "platform": "Linux x86_64 local build only; not a manylinux release",
+        **native_receipt,
         "native_rebuild_byte_identical": True,
     }
     new[NEW_INFO + "MHRN_BACKPORT.json"] = (
@@ -384,7 +612,7 @@ def build(output: Path) -> tuple[Path, dict]:
     raw = package()
     require(raw == package(), "wheel rebuild not byte reproducible")
     require(read_wheel(raw) == new, "wheel serialization mismatch")
-    out = output / f"pillow-{LOCAL}-{tag}-{tag}-linux_x86_64.whl"
+    out = output / f"pillow-{LOCAL}-{tag}-{tag}-{wheel_platform()}.whl"
     if out.exists():
         require(
             out.is_file() and not out.is_symlink() and out.read_bytes() == raw,
@@ -404,7 +632,7 @@ def build(output: Path) -> tuple[Path, dict]:
     )
     # The locked local wheel cannot silently resolve any stock package.
     (output / "pillow.lock").write_text(
-        f'Pillow @ {out.as_uri()} --hash=sha256:{receipt["wheel_sha256"]}\n'
+        f"Pillow @ {out.as_uri()} --hash=sha256:{receipt['wheel_sha256']}\n"
     )
     print(
         "Local backport build receipt (not official release): "
@@ -501,7 +729,7 @@ def verify_and_audit(output: Path) -> None:
     # Independent deterministic rebuild authenticates the existing wheel; never
     # trust an external receipt or a claimed local version by itself.
     tag, suffix, _ = native_platform()
-    expected_wheel = output / f"pillow-{LOCAL}-{tag}-{tag}-linux_x86_64.whl"
+    expected_wheel = output / f"pillow-{LOCAL}-{tag}-{tag}-{wheel_platform()}.whl"
     require(
         expected_wheel.is_file(), "exact locally built artifact missing; no fallback"
     )
@@ -532,7 +760,7 @@ def verify_and_audit(output: Path) -> None:
     require(
         url.scheme == "file"
         and not url.netloc
-        and Path(unquote(url.path)).resolve() == wheel.resolve(),
+        and Path(urllib.request.url2pathname(url.path)).resolve() == wheel.resolve(),
         "installed source is not exact allowlisted local wheel",
     )
     require(

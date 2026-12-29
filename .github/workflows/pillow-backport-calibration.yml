@@ -1,4 +1,4 @@
-name: Pillow backport calibration (Linux only)
+name: Pillow backport calibration (Linux and Windows)
 
 on:
   workflow_dispatch:
@@ -68,6 +68,76 @@ jobs:
           name: pillow-local-linux-calibration-receipts
           retention-days: 7
           path: |
+            ${{ env.BACKPORT }}/build-receipt.json
+            ${{ env.BACKPORT }}/local-audit-receipt.json
+            ${{ env.BACKPORT }}/strict-unfiltered-pip-audit.json
+            ${{ env.BACKPORT }}/actual-published-versions.txt
+            ${{ env.BACKPORT }}/original-compare/comparison.json
+            ${{ env.BACKPORT }}/patched-compare/comparison.json
+
+  local-windows-calibration:
+    name: Noncanonical Windows x64 CP313 backport proof (not release gate)
+    runs-on: windows-2025
+    timeout-minutes: 30
+    env:
+      MPLBACKEND: Agg
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13.18'
+          architecture: x64
+      - name: Prepare disposable calibration directory
+        run: |
+          "BACKPORT=$env:RUNNER_TEMP/mhrn-pillow-windows-calibration" >> $env:GITHUB_ENV
+      - name: Build exact upstream MSVC security backport, twice
+        run: |
+          python -I scripts/security/pillow_backport/calibrate.py build --output "$env:BACKPORT" > "$env:RUNNER_TEMP/pillow-wheel-path.txt"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Get-Content -LiteralPath "$env:BACKPORT/build-receipt.json"
+      - name: Install into this disposable calibration job only
+        run: |
+          $wheel = (Get-Content -LiteralPath "$env:RUNNER_TEMP/pillow-wheel-path.txt" -Raw).Trim()
+          if (!(Test-Path -LiteralPath $wheel -PathType Leaf)) { throw 'Expected local wheel missing' }
+          python -m pip install '.[docs]' "$wheel" bandit pip-audit pytest
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -m pip install --no-index --no-deps --require-hashes --force-reinstall -r "$env:BACKPORT/pillow.lock"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Independently rebuild, verify actual installed bytes and strict unfiltered audit
+        run: python -I scripts/security/pillow_backport/calibrate.py verify --output "$env:BACKPORT"
+      - name: Actual upstream ImageMath regression suite
+        run: python -m pytest -q -p no:cacheprovider "$env:BACKPORT/upstream-tests/test_imagemath_lambda_eval.py" "$env:BACKPORT/upstream-tests/test_imagemath_unsafe_eval.py"
+      - name: Fail-closed negative checks
+        run: python scripts/security/pillow_backport/check_controls.py --output "$env:BACKPORT"
+      - name: Actual native/graphics equivalence (not scientific experiment)
+        run: |
+          $orig = @(Get-ChildItem -LiteralPath "$env:BACKPORT/downloads" -File -Filter '*.whl')
+          if ($orig.Count -ne 1) { throw 'Expected exactly one authenticated original stock wheel' }
+          python -m pip install --no-index --no-deps --target "$env:BACKPORT/original-install" "$($orig[0].FullName)"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python scripts/security/pillow_backport/windows_regression.py --output "$env:BACKPORT"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $env:PYTHONPATH = "$env:BACKPORT/original-install;$env:GITHUB_WORKSPACE"
+          python scripts/security/pillow_backport/compare_mhrn.py "$env:BACKPORT/original-compare"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $env:PYTHONPATH = "$env:GITHUB_WORKSPACE"
+          python scripts/security/pillow_backport/compare_mhrn.py "$env:BACKPORT/patched-compare"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $original = (Get-FileHash -LiteralPath "$env:BACKPORT/original-compare/comparison.json" -Algorithm SHA256).Hash
+          $patched = (Get-FileHash -LiteralPath "$env:BACKPORT/patched-compare/comparison.json" -Algorithm SHA256).Hash
+          if ($original -ne $patched) { throw 'Native/graphics equivalence comparison failed' }
+          python -m pytest -q -p no:cacheprovider tests/test_heatmap.py tests/test_observatory_data.py tests/test_network.py tests/test_single_neuron_contract.py tests/test_learning_experiment.py tests/test_learning_lab.py tests/test_determinism_semantic_contracts.py tests/test_restore_continue.py tests/test_restore_determinism_abc.py
+      - name: Upload bounded verification receipts (no public wheel release)
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: pillow-local-windows-cp313-calibration-receipts
+          retention-days: 7
+          path: |
+            ${{ env.BACKPORT }}/windows-stock-patched-regression.json
             ${{ env.BACKPORT }}/build-receipt.json
             ${{ env.BACKPORT }}/local-audit-receipt.json
             ${{ env.BACKPORT }}/strict-unfiltered-pip-audit.json
