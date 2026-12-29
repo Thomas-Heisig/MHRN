@@ -563,13 +563,16 @@ def build(output: Path) -> tuple[Path, dict]:
         if name.startswith(OLD_INFO):
             target = NEW_INFO + name.removeprefix(OLD_INFO)
             if target.endswith("/METADATA"):
+                # Preserve the authenticated wheel's platform-native metadata
+                # line endings; only the one exact version field may change.
+                newline = b"\r\n" if windows else b"\n"
+                old_version = f"Version: {BASE}".encode() + newline
+                new_version = f"Version: {LOCAL}".encode() + newline
                 require(
-                    data.count(b"Version: 13.0.0\n") == 1,
+                    data.count(old_version) == 1,
                     "unexpected published version metadata",
                 )
-                data = data.replace(
-                    b"Version: 13.0.0\n", f"Version: {LOCAL}\n".encode(), 1
-                )
+                data = data.replace(old_version, new_version, 1)
             if target.endswith("/WHEEL"):
                 data = f"Wheel-Version: 1.0\nGenerator: mhrn-local-backport-calibration-1\nRoot-Is-Purelib: false\nTag: {tag}-{tag}-{wheel_platform()}\n\n".encode()
             new[target] = data
