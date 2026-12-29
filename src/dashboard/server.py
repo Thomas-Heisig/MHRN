@@ -47,6 +47,7 @@ from typing import Any, Iterable, Protocol, cast
 from urllib.parse import parse_qs, quote, unquote, urlencode, urlparse
 from urllib.request import Request, urlopen
 
+from src.config.loader import ConfigDict
 from src.core.spatial_index import unpack_coords
 from src.embodiment import (
     ConnectionManager,
@@ -1835,7 +1836,7 @@ class DashboardRequestHandler(BaseHTTPRequestHandler):
                     snapshot_path=snapshot_path,
                     journal_path=journal_path,
                     checkpoint_path=checkpoint_path,
-                    config=cast(dict[str, Any], config),
+                    config=cast(ConfigDict, config),
                     recovered_path=recovered_path,
                     structural_journal_path=structural_path,
                     create_homeostasis_engine=(

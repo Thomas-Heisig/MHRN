@@ -291,20 +291,32 @@ test("randomized cue selection and paired research controls are wired", async ({
 }) => {
   await page.locator("#pg-workspace-expand").click();
   await page.locator("#pg-target-cue-control").selectOption("randomized");
-  await page.route("**/api/playground/research/cue-controls", async (route) => {
-    expect(route.request().postDataJSON().target_cue_control).toBe(
-      "randomized",
+  await page.route("**/api/playground/jobs/start", async (route) => {
+    expect(route.request().postDataJSON().target_cue_control).toBe("randomized");
+    expect(route.request().postDataJSON().route).toBe(
+      "/api/playground/research/cue-controls",
     );
     await route.fulfill({
       status: 200,
       contentType: "application/json",
-      body: JSON.stringify({
-        classification: "PLAYGROUND_CUE_INTERVENTION_SUITE",
-        conditions: [],
-        neural_learning_claim: false,
-      }),
+      body: JSON.stringify({ job_id: "cue-e2e" }),
     });
   });
+  await page.route("**/api/playground/jobs/cue-e2e", async (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({
+        status: "completed",
+        progress: { percent: 100, tick: 2000, ticks: 2000 },
+        result: {
+          classification: "PLAYGROUND_CUE_INTERVENTION_SUITE",
+          conditions: [],
+          neural_learning_claim: false,
+        },
+      }),
+    }),
+  );
   await page.locator("#pg-cue-controls").click();
   await expect(page.locator("#pg-cue-controls-state")).toContainText(
     "PLAYGROUND_CUE_INTERVENTION_SUITE",
@@ -318,15 +330,29 @@ test("synaptic transfer control displays bounded interpretation", async ({
   page,
 }) => {
   await page.locator("#pg-workspace-expand").click();
-  await page.route("**/api/playground/research/synaptic-transfer", (route) =>
+  await page.route("**/api/playground/jobs/start", async (route) => {
+    expect(route.request().postDataJSON().route).toBe(
+      "/api/playground/research/synaptic-transfer",
+    );
+    await route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({ job_id: "transfer-e2e" }),
+    });
+  });
+  await page.route("**/api/playground/jobs/transfer-e2e", (route) =>
     route.fulfill({
       status: 200,
       contentType: "application/json",
       body: JSON.stringify({
-        classification: "PLAYGROUND_SYNAPTIC_TRANSFER_PROBE",
-        changed_pretraining_weights: 64,
-        neural_transfer_claim: false,
-        conditions: [],
+        status: "completed",
+        progress: { percent: 100, tick: 2000, ticks: 2000 },
+        result: {
+          classification: "PLAYGROUND_SYNAPTIC_TRANSFER_PROBE",
+          changed_pretraining_weights: 64,
+          neural_transfer_claim: false,
+          conditions: [],
+        },
       }),
     }),
   );
