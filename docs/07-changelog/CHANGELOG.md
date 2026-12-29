@@ -1,5 +1,43 @@
 # Changelog
 
+## 2026-12-29 - Bounded learning-on benchmark control
+
+- Added a manifest-bound asymmetric learning-on workload paired with the
+  existing small learning-off topology. Tests check the declared parameters,
+  topology digest and learning updates; failed checks remain failures.
+- These deterministic native engineering runs are not independent biological
+  samples, a cross-framework comparison, scientific DATA or EVID.
+
+## 2026-12-29 - Bounded native benchmark executor
+
+- Added explicit, manifest-validated engineering runs for the small recurrent
+  and plasticity-off workloads, including negative-result reporting and
+  selected source provenance. The plastic workload keeps its memory preflight.
+- The recurrent adapter does not check state trajectories; neither workload is
+  a matched Brian 2 comparison, scientific DATA or EVID. Larger sparse tiers
+  and the full reference suite remain open.
+
+## 2026-12-29 - Bounded Brian 2 engineering fixtures
+
+- Added locked single-neuron and fixed-delay fixtures using the existing
+  Stage-1 calibration paths, with explicit mappings, source digests and
+  fail-closed spike/state comparisons.
+- The fixed-delay probe uses a host queue, not Brian 2 `Synapses`. The full
+  benchmark suite and separate resource/timing phases remain open; the fixtures
+  do not create scientific DATA or EVID.
+- Added a five-workload preparation manifest and bound its Stage-1 mappings to
+  the locked fixture. At that stage, scaling and plastic workloads were
+  specifications, not matched external-framework runs.
+
+## 2026-12-29 - TODO organization
+
+- Moved 40 fully completed TODO groups to the
+  [historical completion archive](2026-12-29_TODO_COMPLETED.md), preserving
+  their scope and limitations. Mixed groups and open gates remain in the
+  [active TODO](../08-roadmap/TODO.md).
+- Identified the early benchmark/reference suite as a feasible next engineering
+  step. Scientific review, execution authorization and EVID remain separate.
+
 ## 2026-10-17 - Alpha.8 pre-release and Zenodo archive verified
 
 - Published GitHub pre-release `v0.6.0-alpha.8` on source freeze

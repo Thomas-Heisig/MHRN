@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "review_type": "independent_prior_art_assessment",
+  "source_review": "PRIOR_ART_REVIEW_20261024.md",
+  "status": "PENDING",
+  "reviewer": null,
+  "reviewed_at": null,
+  "required_fields": [
+    "reviewer_identity_or_role",
+    "involvement_and_conflicts_disclosed",
+    "expanded_search_scope",
+    "actual_implementation_and_manuscript_inspection",
+    "claim_by_claim_decisions",
+    "counterexamples",
+    "unresolved_limitations"
+  ],
+  "automatic_evidence_promotion": false,
+  "independence_claim": "not_established",
+  "claim_boundary": "The source-based prior-art assessment is complete, but no external or independent reviewer has accepted this request."
+}

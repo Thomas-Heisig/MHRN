@@ -249,6 +249,24 @@
       "limitations": "No validated direct causal runner is registered for this hypothesis; execution records an explicit gap/audit contract only."
     },
     {
+      "id": "gateway_plastic_functional_r1",
+      "research_question": "RQ-GW-001",
+      "hypothesis": "H-GW-001-A",
+      "preregistration": "preregistrations/PREREG-GW-PLASTIC-FUNCTIONAL-R1.json",
+      "runner": "run_gateway_plastic_functional",
+      "default_ticks": 64,
+      "tick_aware": true,
+      "adapter_validated": true,
+      "execution_kind": "functional_experiment",
+      "direct_test_of_hypothesis": true,
+      "scientific_evidence": false,
+      "automatic_evidence_promotion": false,
+      "snn_involved": false,
+      "controls": ["frozen", "random", "shuffle"],
+      "treatments": ["plastic"],
+      "limitations": "Execution requires a frozen R1 artifact and separate human/execution authorization. The runner does not promote DATA to EVID."
+    },
+    {
       "id": "gateway_modality_rules_boundary_v1",
       "research_question": "RQ-GW-002",
       "hypothesis": "H-GW-002-A",
@@ -355,6 +373,24 @@
       "controls": [],
       "treatments": [],
       "limitations": "No validated direct causal runner is registered for this hypothesis; execution records an explicit gap/audit contract only."
+    },
+    {
+      "id": "gateway_rq_programme_r1",
+      "research_question": "RQ-GW-001",
+      "hypothesis": "H-GW-001-A",
+      "preregistration": "preregistrations/gateway_rq_programme_r1.json",
+      "runner": "run_gateway_rq_programme",
+      "default_ticks": 64,
+      "tick_aware": true,
+      "adapter_validated": true,
+      "execution_kind": "functional_experiment",
+      "direct_test_of_hypothesis": true,
+      "scientific_evidence": false,
+      "automatic_evidence_promotion": false,
+      "snn_involved": false,
+      "controls": ["frozen", "random", "shuffle"],
+      "treatments": ["plastic"],
+      "limitations": "Confirmatory execution remains blocked until Human Review and separate execution authorization. The programme covers RQ-GW-001 through RQ-GW-007 but does not claim external or biological validation."
     },
     {
       "id": "homeostasis_rate_boundary_v1",

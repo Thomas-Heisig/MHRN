@@ -11,6 +11,8 @@
     "src/dashboard/static/review/instrument.js": "a7f678489a0cfe0b7ba17c765bbb12c5740a231b1638814de91dcbaa684299f6"
   },
   "portal_path": "/review/index.html",
+  "administration_programme": "administration_programme.json",
+  "qualified_review_status": "qualified_review_status.json",
   "base_questions": 75,
   "specialist_questions": 60,
   "human_review_status": "not_recorded",

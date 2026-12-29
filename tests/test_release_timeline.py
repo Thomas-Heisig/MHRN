@@ -12,6 +12,7 @@ def test_release_timeline_reads_all_canonical_sources() -> None:
 
     assert [source["name"] for source in payload["sources"]] == [
         "TODO",
+        "TODO_ARCHIVE",
         "ROADMAP",
         "CHANGELOG",
         "RELEASE",
@@ -27,6 +28,13 @@ def test_release_timeline_reads_all_canonical_sources() -> None:
         entry["title"] == "0.1.0 · Historical tagged release"
         for entry in payload["entries"]
     )
+    archived = next(
+        entry
+        for entry in payload["entries"]
+        if entry["title"] == "Experiment archive follow-up"
+    )
+    assert "TODO_ARCHIVE" in archived["sources"]
+    assert any(item["done"] is True for item in archived["items"])
 
 
 def test_release_timeline_merges_same_milestone_and_keeps_checklist_state() -> None:

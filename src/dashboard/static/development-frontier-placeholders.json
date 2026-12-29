@@ -2,6 +2,8 @@
   "schema_version": "1.1",
   "status": "PLANNED_RESEARCH_ONLY",
   "purpose": "Frontend placeholder contract for development timeline stages 8-10. This file does not raise implementation, verification, or scientific-evidence scores.",
+  "direct_measurement_contract": "research/specifications/DIRECT_BOUNDARY_MEASUREMENT_CONTRACTS.json",
+  "direct_measurement_contract_status": "CANONICAL_CONTRACT_READY_NOT_EVIDENCE",
   "stages": {
     "8": {
       "id": "autonomous_lifelong_development",

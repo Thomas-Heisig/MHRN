@@ -83,35 +83,52 @@ Before Playground execution can be treated as a normal MHRN backend, the followi
 4. **Canonical parity framework** for D1 events, D2 state and D3 causal closed-loop trajectory.
 5. **Early benchmark/reference suite** using frozen MHRN workloads plus an explicit restricted Brian 2 reference subset; this validates parity infrastructure before live CUDA-1.6 rather than after PAN-GPU.
 6. **Canonical checkpoint/storage contract** including neuron/synapse state, pending events/delays/rewards, PAN/tissue sidecars, RNG, topology generation, environment state and execution fingerprint.
-7. **Canonical Neural-I/O contract** using the existing `BoundaryFrame`, `CodecContract`, `PopulationLayout`, `SpikeFrame`, `DecodeResult` and `CodecStreamState` design.
-8. **Frozen-Environment contract** — executable FE-1 integrity, FE-2 repeated replay, CPU/self FE-3 control and a canonical live-input ExecutionBackend adapter are implemented. A versioned FE-3 manifest is frozen; physical CPU-vs-CUDA FE-3 remains pending the RTX-class hardware acceptance run.
+7. **Canonical Neural-I/O contract** using the existing `BoundaryFrame`, `CodecContract`, `PopulationLayout`, `SpikeFrame`, `DecodeResult` and `CodecStreamState` design. A bounded replay session supports explicitly supplied per-tick reward and RuntimeBundle continuation; productive integration and complete gateway lifecycle remain open.
+8. **Frozen-Environment contract** — executable FE-1 integrity, FE-2 repeated replay, CPU/self FE-3 control and a canonical live-input ExecutionBackend adapter are implemented. A physical CPU-vs-CUDA FE-3 check passed for a bounded three-tick deterministic target; broader live closed-loop acceptance remains open.
 9. **Canonical structural approval/barrier contract** routing Growth/Pruning/Apoptosis through Proposal -> Coordinator Approval -> StructuralPlasticityEngine -> Journal/Undo.
 10. **Truthful execution provenance**: CPU fallback, CUDA reference, hardware smoke and scientific run must never share ambiguous labels.
 
 ## Simulator capability work packages
 
 ### WP-MODEL-1 — versioned model description contract
+
 Investigate a restricted equation/model representation before attempting a general Brian-compatible DSL. A model artifact must be versioned, hashed and validated before execution.
 
 ### WP-UNITS-1 — dimensional boundary
+
 Introduce explicit physical-unit metadata and dimensional validation at configuration/model boundaries. Internal kernel storage can remain canonical base units; units are not required in the hot path.
 
 ### WP-SYN-1 — generalized synapse rule contract
+
 Define a versioned rule interface that can express current canonical STDP/STP/eligibility behavior first. Arbitrary user code must not bypass determinism, resource or research governance.
 
 ### WP-COMPARTMENT-1 — multicompartment feasibility
+
 Treat dendritic/multicompartment neurons as a separate optional model family, not as a prerequisite for the current point-neuron research programme.
 
 ### WP-ELECTRICAL-1 — gap-junction feasibility
+
 Add only after bidirectional/current-coupled edge semantics are formally separated from spike-event synapses.
 
 ### WP-BENCH-1 — simulator benchmark suite
+
 Create stable workloads with frozen versions and manifests: point-neuron baseline, recurrent delay network, plastic network, sparse scaling workload and external-reference subset. Measure build/codegen, initialization, simulation, memory and result parity separately.
 
+The [Stage-1 engineering fixtures](../../research/verification/simulator_benchmarks/README.md)
+lock a single-neuron trajectory and a two-neuron fixed-delay probe with explicit
+Brian 2 mappings and D1/D2 comparisons. These do not yet provide the full
+recurrent/plastic/sparse suite or separately measured benchmark phases across
+frameworks. The engineering manifest includes explicit small native recurrent
+and learning-on/off plastic workloads, but these are not matched
+cross-framework runs. Larger sparse tiers and a general reference adapter
+remain open.
+
 ### WP-INTEROP-1 — Brian 2 reference adapter
+
 Do not use Brian 2 as a hidden implementation backend for MHRN. Build a restricted explicit adapter for preregistered reference comparisons. Map equations/parameters/units/integrator/delays/RNG and record both artifacts.
 
 ### WP-NEUROMORPHIC-1 — external hardware adapters
+
 Loihi 2, Lava, SpiNNaker or similar targets remain optional adapters after canonical MHRN semantics are stable. External backend limitations become part of the execution fingerprint.
 
 ## Research programme
@@ -168,7 +185,6 @@ EVID / bounded claim
 
 This ordering prevents feature parity with another simulator from displacing MHRN's primary scientific requirement: explicit semantics, provenance and reproducible evidence.
 
-
 ## Wave 3 status — execution and verification plane (2026-09-29)
 
 Wave 3 closes two previously mandatory **engineering** gaps:
@@ -189,7 +205,6 @@ The immediate remaining acceleration gap is Wave 4:
 
 Learning, full PAN hyperstate, structural mutation and live closed-loop parity remain separately gated by their existing semantic contracts.
 
-
 ## Frozen-Environment acceptance status — 2026-09-30
 
 The Frozen-Environment programme now has an executable verification layer
@@ -201,7 +216,6 @@ control wired to the canonical parity framework.
 This closes the **verification-instrument gap**, not the scientific
 CPU/CUDA-equivalence question. Physical CUDA D3 remains pending, and no FE
 acceptance result is DATA or EVID by itself.
-
 
 ## Hardware D3 bridge status — 2026-09-30
 
@@ -226,7 +240,6 @@ Hosted CI verifies the adapter and CPU/self parity. Physical CPU-vs-CUDA FE-3
 remains `HARDWARE_ACCEPTANCE_PENDING` until the dedicated RTX-class run
 passes. No DATA/EVID is produced by either bridge or hardware acceptance.
 
-
 ## Frontend integration status projection — 2026-09-30
 
 The dashboard now exposes the canonical acceleration boundary without adding a
@@ -241,6 +254,15 @@ The projection is sourced from `/api/integration/status`. Software FE-3 readines
 and physical RTX acceptance are separate fields. Physical acceptance remains
 fail-closed until a reviewed dated hardware acceptance JSON artifact is present.
 
+## Physical FE-3 acceptance update — 2026-12-29
+
+The reviewed `docs/canonical/HARDWARE_ACCEPTANCE_2026-12-29.json` records a
+physical RTX 3060 pass for Wave-4 D1/D2, the three-seed Builder bridge and the
+three-tick deterministic-target FE-3 live CPU/CUDA trajectory; FE-2 replay
+passed ten repeats. The `--full` recurrent/plasticity hardware matrix was not
+run. Earlier dated pending-status entries describe the state before this run.
+This is engineering verification only. It does not complete the broader
+CUDA-1.6 workload, freeze PAN semantics, authorize Wave 5B, or create DATA/EVID.
 
 ## 2026-10-01 — Wave 5A PAN semantic draft
 

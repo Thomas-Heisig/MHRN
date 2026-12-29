@@ -10,6 +10,7 @@ from typing import Any, cast
 import pytest
 
 from src.acceleration.cuda import CUDABackend
+from src.acceleration.cuda.plasticity.reference import SynapseConfig
 from src.acceleration.cuda.recurrent import (
     CPUReferenceBackend,
     recurrent_fixture,
@@ -43,6 +44,27 @@ def test_live_input_does_not_change_existing_snapshot(
     backend.set_external_tick(0, [7.0] * 8)
     assert snapshot.payload == original
     assert stable_digest(snapshot.payload) == snapshot.state_digest
+
+
+@pytest.mark.parametrize(
+    "value", [float("nan"), float("inf"), -float("inf"), 1_000_001.0, 10**400]
+)
+def test_invalid_live_input_is_rejected_without_mutating_backend(
+    backend: CPUReferenceBackend | CUDABackend, value: float | int
+) -> None:
+    original = backend.snapshot()
+    with pytest.raises(ValueError, match="currents"):
+        backend.set_external_tick(0, [value] + [0.0] * 7)
+    assert backend.snapshot() == original
+
+
+def test_live_input_accepts_recurrent_numeric_boundaries(
+    backend: CPUReferenceBackend | CUDABackend,
+) -> None:
+    backend.set_external_tick(0, [-1_000_000.0, 1_000_000.0] + [0.0] * 6)
+    config = backend.snapshot().payload["config"]
+    assert isinstance(config, dict)
+    assert config["external"][:2] == [-1_000_000.0, 1_000_000.0]
 
 
 def test_snapshot_edits_do_not_change_live_backend(
@@ -92,6 +114,148 @@ def test_cpu_checkpoint_continuation_matches_uninterrupted_run() -> None:
     resumed = CPUReferenceBackend()
     resumed.restore(checkpoint)
     assert resumed.run(2) == expected
+
+
+@pytest.mark.parametrize("field", ["stdp", "stp", "reward_modulated"])
+@pytest.mark.parametrize("value", ["false", 0, 1, None])
+def test_backend_rejects_non_boolean_learning_flags_without_mutation(
+    backend: CPUReferenceBackend | CUDABackend, field: str, value: object
+) -> None:
+    config = recurrent_inputs_to_mapping(
+        replace(
+            recurrent_fixture(n_neurons=8, ticks=4, model="lif"),
+            synapses=SynapseConfig(),
+            rewards=(0.0,) * 4,
+        )
+    )
+    synapses = config["synapses"]
+    assert isinstance(synapses, dict)
+    synapses[field] = value
+    before = backend.snapshot()
+
+    with pytest.raises(ValueError, match=field):
+        backend.initialize(config, 12345)
+    assert backend.snapshot() == before
+
+
+@pytest.mark.parametrize("value", ["unknown", None, 1])
+def test_backend_rejects_unknown_learning_rule_version_without_mutation(
+    backend: CPUReferenceBackend | CUDABackend, value: object
+) -> None:
+    config = recurrent_inputs_to_mapping(
+        replace(
+            recurrent_fixture(n_neurons=8, ticks=4, model="lif"),
+            synapses=SynapseConfig(),
+            rewards=(0.0,) * 4,
+        )
+    )
+    synapses = config["synapses"]
+    assert isinstance(synapses, dict)
+    synapses["rule_version"] = value
+    before = backend.snapshot()
+
+    with pytest.raises(ValueError, match="rule_version"):
+        backend.initialize(config, 12345)
+    assert backend.snapshot() == before
+
+
+def test_backend_rejects_unknown_learning_parameter_without_mutation(
+    backend: CPUReferenceBackend | CUDABackend,
+) -> None:
+    config = recurrent_inputs_to_mapping(
+        replace(
+            recurrent_fixture(n_neurons=8, ticks=4, model="lif"),
+            synapses=SynapseConfig(),
+            rewards=(0.0,) * 4,
+        )
+    )
+    synapses = config["synapses"]
+    assert isinstance(synapses, dict)
+    synapses["weight_decaay"] = 0.1
+    before = backend.snapshot()
+
+    with pytest.raises(ValueError, match="unknown field"):
+        backend.initialize(config, 12345)
+    assert backend.snapshot() == before
+
+
+def test_restore_rejects_invalid_learning_flags_without_mutation(
+    backend: CPUReferenceBackend | CUDABackend,
+) -> None:
+    config = recurrent_inputs_to_mapping(
+        replace(
+            recurrent_fixture(n_neurons=8, ticks=4, model="lif"),
+            synapses=SynapseConfig(),
+            rewards=(0.0,) * 4,
+        )
+    )
+    backend.initialize(config, 12345)
+    original = backend.snapshot()
+    payload = deepcopy(dict(original.payload))
+    saved_config = cast(dict[str, Any], payload["config"])
+    saved_config["synapses"]["stdp"] = "false"
+    damaged = BackendState(original.tick, payload, stable_digest(payload))
+
+    with pytest.raises(ValueError, match="stdp"):
+        backend.restore(damaged)
+    assert backend.snapshot() == original
+
+
+@pytest.mark.parametrize("operation", ["step", "run"])
+@pytest.mark.parametrize("damage", ["missing", "short", "spike", "nan", "excess"])
+def test_invalid_backend_output_does_not_advance_cursor(
+    backend: CPUReferenceBackend | CUDABackend,
+    monkeypatch: pytest.MonkeyPatch,
+    operation: str,
+    damage: str,
+) -> None:
+    output: dict[str, object] = {
+        "voltage": [0.0] * 8,
+        "adaptation": [0.0] * 8,
+        "spikes": [0] * 8,
+    }
+    if damage == "missing":
+        del output["voltage"]
+    elif damage == "short":
+        output["adaptation"] = [0.0] * 7
+    elif damage == "spike":
+        output["spikes"] = [0] * 7 + [2]
+    elif damage == "nan":
+        output["voltage"] = [0.0] * 7 + [float("nan")]
+    else:
+        output = {"voltage": [0.0] * 16, "adaptation": [0.0] * 16, "spikes": [0] * 16}
+    monkeypatch.setattr(backend, "_execute_prefix", lambda _ticks: output)
+    original = backend.snapshot()
+
+    with pytest.raises(ValueError):
+        if operation == "step":
+            backend.step(0)
+        else:
+            backend.run(1)
+
+    assert backend.snapshot() == original
+
+
+def test_invalid_earlier_replay_output_does_not_advance_cursor(
+    backend: CPUReferenceBackend | CUDABackend,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    initial = backend.snapshot()
+    payload = dict(initial.payload)
+    payload["tick"] = 1
+    backend.restore(BackendState(1, payload, stable_digest(payload)))
+    output = {
+        "voltage": [float("nan")] + [0.0] * 15,
+        "adaptation": [0.0] * 16,
+        "spikes": [0] * 16,
+    }
+    monkeypatch.setattr(backend, "_execute_prefix", lambda _ticks: output)
+    original = backend.snapshot()
+
+    with pytest.raises(ValueError, match="finite"):
+        backend.step(1)
+
+    assert backend.snapshot() == original
 
 
 @pytest.mark.parametrize("value", [float("nan"), float("inf"), -0.1, 1.1, True])

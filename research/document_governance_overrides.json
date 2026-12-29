@@ -3,6 +3,141 @@
   "effective_date": "2026-09-25",
   "description": "High-authority overrides for paths whose scientific role must never depend only on filename heuristics. All remaining files are declared by explicit zone rules in scripts/audit_document_governance.py.",
   "overrides": {
+    "docs/canonical/HARDWARE_ACCEPTANCE_2026-12-29.json": {
+      "kind": "hardware_acceptance_artifact",
+      "status": "experimental",
+      "authority": "engineering_verification",
+      "mutability": "append_only_or_immutable_after_acceptance",
+      "citation": "cite_hardware_revision_device_and_runner",
+      "evidence_role": "engineering_verification_not_scientific_evidence",
+      "rationale": "Machine-readable physical-hardware acceptance record; no DATA/EVID promotion."
+    },
+    "docs/canonical/HARDWARE_ACCEPTANCE_2026-12-29.md": {
+      "kind": "hardware_acceptance_report",
+      "status": "experimental",
+      "authority": "engineering_verification",
+      "mutability": "append_only_or_immutable_after_acceptance",
+      "citation": "cite_hardware_revision_device_and_runner",
+      "evidence_role": "engineering_verification_not_scientific_evidence",
+      "rationale": "Human-readable physical-hardware acceptance report; no DATA/EVID promotion."
+    },
+    "research/brian2_divergence_diagnosis.json": {
+      "kind": "experiment_diagnostic",
+      "status": "experimental",
+      "authority": "diagnostic_result",
+      "mutability": "immutable_after_analysis",
+      "citation": "cite_diagnosis_id_source_and_revision",
+      "evidence_role": "diagnostic_only_not_accepted_evidence",
+      "rationale": "Records Brian2 numerical divergence diagnostics and explicit unresolved gates."
+    },
+    "research/causal_instrument_boundary_status.json": {
+      "kind": "governance_status",
+      "status": "current",
+      "authority": "canonical_causal_boundary_status",
+      "mutability": "editable_with_review",
+      "citation": "cite_status_revision_and_underlying_contract",
+      "evidence_role": "boundary_status_not_evidence",
+      "rationale": "Machine-readable register of causal instruments and pending scientific gates."
+    },
+    "research/connectome_backlog_status.json": {
+      "kind": "backlog_status",
+      "status": "current",
+      "authority": "planning_status",
+      "mutability": "editable",
+      "citation": "cite_status_revision",
+      "evidence_role": "planning_only",
+      "rationale": "Tracks future Connectome work without promoting experiments or EVID."
+    },
+    "research/coupled_cognition_closure.json": {
+      "kind": "engineering_closure",
+      "status": "current",
+      "authority": "scoped_closure_contract",
+      "mutability": "immutable_after_closure",
+      "citation": "cite_closure_id_and_verified_artifacts",
+      "evidence_role": "engineering_closure_not_automatic_evidence",
+      "rationale": "Records scoped deterministic cognition closure and its evidence boundaries."
+    },
+    "research/external_evidence_gate.json": {
+      "kind": "governance_status",
+      "status": "current",
+      "authority": "external_evidence_gate",
+      "mutability": "editable_with_review",
+      "citation": "cite_gate_revision_and_external_reviews",
+      "evidence_role": "gate_status_not_evidence",
+      "rationale": "Tracks independent replication, human review and external ethics gates."
+    },
+    "research/nonblocking_backlog_status.json": {
+      "kind": "backlog_status",
+      "status": "current",
+      "authority": "planning_status",
+      "mutability": "editable",
+      "citation": "cite_status_revision",
+      "evidence_role": "planning_only",
+      "rationale": "Tracks intentionally non-release-blocking roadmap programmes."
+    },
+    "research/publication_update_authorization.json": {
+      "kind": "authorization_artifact",
+      "status": "current",
+      "authority": "publication_update_authorization",
+      "mutability": "immutable_after_authorization",
+      "citation": "cite_authorization_id_digest_and_revision",
+      "evidence_role": "authorization_not_evidence",
+      "rationale": "Records publication-update permission separately from scientific evidence."
+    },
+    "research/r2_productive_learning_closure.json": {
+      "kind": "engineering_closure",
+      "status": "experimental",
+      "authority": "r2_closure_contract",
+      "mutability": "immutable_after_closure",
+      "citation": "cite_closure_id_seed_runs_and_reviews",
+      "evidence_role": "engineering_evidence_not_automatic_evidence",
+      "rationale": "Records R2 closure artifacts while preserving separate Human Review and EVID gates."
+    },
+    "research/stage3_upper_scale_host_authorization.json": {
+      "kind": "host_authorization",
+      "status": "current",
+      "authority": "execution_authorization_contract",
+      "mutability": "immutable_after_authorization",
+      "citation": "cite_host_contract_digest_and_authorization",
+      "evidence_role": "authorization_only_not_execution_or_evidence",
+      "rationale": "Controls memory-appropriate execution of the 100k-neuron upper benchmark."
+    },
+    "research/stage4_separation_contract.json": {
+      "kind": "engineering_contract",
+      "status": "current",
+      "authority": "stage4_separation_contract",
+      "mutability": "immutable_after_freeze",
+      "citation": "cite_contract_revision_and_verification",
+      "evidence_role": "contract_not_evidence",
+      "rationale": "Separates Stage-4 implementation, engineering verification and scientific evidence."
+    },
+    "research/verification/simulator_benchmarks/README.md": {
+      "kind": "benchmark_documentation",
+      "status": "current",
+      "authority": "benchmark_preparation_documentation",
+      "mutability": "editable_with_review",
+      "citation": "cite_manifest_fixture_and_runner",
+      "evidence_role": "engineering_preparation_not_evidence",
+      "rationale": "Documents the bounded simulator benchmark suite and explicit execution limits."
+    },
+    "research/verification/simulator_benchmarks/early_suite_v1.json": {
+      "kind": "benchmark_manifest",
+      "status": "current",
+      "authority": "locked_engineering_manifest",
+      "mutability": "immutable_via_digest",
+      "citation": "cite_suite_id_manifest_digest_and_sources",
+      "evidence_role": "engineering_preparation_not_evidence",
+      "rationale": "Locked manifest for bounded simulator benchmark preparation."
+    },
+    "research/verification/simulator_benchmarks/stage1_reference_v1.json": {
+      "kind": "benchmark_fixture_manifest",
+      "status": "frozen",
+      "authority": "locked_stage1_fixture",
+      "mutability": "immutable",
+      "citation": "cite_fixture_digest_and_verification",
+      "evidence_role": "engineering_fixture_not_evidence",
+      "rationale": "Frozen Stage-1 reference fixture manifest."
+    },
     "docs/README.md": {
       "kind": "documentation_index",
       "status": "current",

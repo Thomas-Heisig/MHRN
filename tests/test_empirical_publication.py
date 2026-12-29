@@ -88,12 +88,12 @@ def test_campaign_navigation_does_not_masquerade_as_evidence() -> None:
         assert metadata["results"]["accepted_evidence"] is False
 
 
-def test_declared_trial_partitions_are_not_counted_as_executed_holdout() -> None:
+def test_declared_trial_partitions_are_executed_as_fresh_holdout_probes() -> None:
     import yaml
 
     config = yaml.safe_load((ROOT / "configs/learning_experiment.yaml").read_text())
     result = run_learning_experiment(config)
-    assert result.partition_counts_are_declared is True
-    assert result.validation_episodes_executed == 0
-    assert result.holdout_episodes_executed == 0
-    assert result.baseline_probes_executed == result.post_training_probes_executed == 1
+    assert result.partition_counts_are_declared is False
+    assert result.validation_episodes_executed == 4
+    assert result.holdout_episodes_executed == 4
+    assert result.baseline_probes_executed == result.post_training_probes_executed == 9

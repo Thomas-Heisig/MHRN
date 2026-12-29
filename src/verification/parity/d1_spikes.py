@@ -13,11 +13,8 @@ def exact_spike_parity(
     *,
     require_non_empty: bool = True,
 ) -> ParityResult:
-    mismatches = sum(
-        1
-        for index in range(max(len(reference), len(candidate)))
-        if (reference[index] if index < len(reference) else None)
-        != (candidate[index] if index < len(candidate) else None)
+    mismatches = abs(len(reference) - len(candidate)) + sum(
+        left != right for left, right in zip(reference, candidate)
     )
     empty = not reference and not candidate
     return ParityResult(

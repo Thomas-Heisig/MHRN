@@ -191,6 +191,7 @@ def run_benchmark(
     stability_interval: int = 10,
     plasticity_mode: str = "asymmetric",
     activity_profile: str = "heterogeneous_cohorts",
+    upper_host_authorization: Path | None = None,
 ) -> dict[str, Any]:
     """Run repeated causal spike/reward phases and report engineering metrics."""
     if neuron_count < 4 or neuron_count % 2:
@@ -206,6 +207,33 @@ def run_benchmark(
     if activity_profile not in ACTIVITY_PROFILES:
         raise ValueError(f"activity_profile must be one of {sorted(ACTIVITY_PROFILES)}")
     estimated_bytes = estimate_peak_bytes(neuron_count, synapse_count)
+    upper_point = (
+        neuron_count >= STAGE3_NEURON_RANGE[1]
+        and synapse_count >= STAGE3_SYNAPSE_RANGE[1]
+    )
+    if upper_point:
+        if upper_host_authorization is None:
+            raise ValueError(
+                "upper Stage-3 benchmark requires --upper-host-authorization"
+            )
+        authorization_path = (
+            upper_host_authorization
+            if upper_host_authorization.is_absolute()
+            else REPO_ROOT / upper_host_authorization
+        )
+        try:
+            authorization = json.loads(authorization_path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as exc:
+            raise ValueError(
+                "upper Stage-3 host authorization is missing or invalid"
+            ) from exc
+        if (
+            not isinstance(authorization, dict)
+            or authorization.get("schema_version") != 1
+            or authorization.get("execution", {}).get("authorized") is not True
+            or authorization.get("status") != "AUTHORIZED"
+        ):
+            raise ValueError("upper Stage-3 host authorization is not granted")
     if estimated_bytes > memory_budget_bytes:
         raise ValueError(
             f"estimated allocation {estimated_bytes} bytes exceeds memory budget "
@@ -459,6 +487,11 @@ def parse_args() -> argparse.Namespace:
         default="heterogeneous_cohorts",
     )
     parser.add_argument("--output", type=Path)
+    parser.add_argument(
+        "--upper-host-authorization",
+        type=Path,
+        help="Required authorization artifact for the 100k-neuron/10M-synapse upper point",
+    )
     return parser.parse_args()
 
 
@@ -476,6 +509,7 @@ def main() -> int:
             stability_interval=args.stability_interval,
             plasticity_mode=args.plasticity_mode,
             activity_profile=args.activity_profile,
+            upper_host_authorization=args.upper_host_authorization,
         )
     except ValueError as exc:
         raise SystemExit(str(exc)) from exc

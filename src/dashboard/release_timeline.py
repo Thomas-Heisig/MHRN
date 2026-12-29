@@ -15,6 +15,7 @@ _DATED_TITLE_RE = re.compile(
 _BULLET_RE = re.compile(r"^-\s+(?:(?:\[(?P<checked>[ xX])\])\s+)?(?P<text>.+)$")
 _SOURCE_SPECS = (
     ("TODO", "docs/08-roadmap/TODO.md"),
+    ("TODO_ARCHIVE", "docs/07-changelog/2026-12-29_TODO_COMPLETED.md"),
     ("ROADMAP", "docs/08-roadmap/ROADMAP.md"),
     ("CHANGELOG", "docs/07-changelog/CHANGELOG.md"),
 )

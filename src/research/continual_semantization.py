@@ -22,7 +22,7 @@ import urllib.parse
 import urllib.request
 from dataclasses import asdict, dataclass
 from pathlib import Path
-from typing import Any, Sequence
+from typing import Any, Sequence, cast
 
 import numpy as np
 
@@ -229,7 +229,10 @@ class OnlineSoftmaxReadout:
         if not spike_ids:
             return self.bias.copy()
         index = np.fromiter(spike_ids, dtype=np.int64)
-        return self.weights[:, index].sum(axis=1) + self.bias
+        return cast(
+            np.ndarray,
+            self.weights[:, index].sum(axis=1) + self.bias,
+        )
 
     def predict(self, spike_ids: Sequence[int]) -> int:
         return int(np.argmax(self.scores(spike_ids)))

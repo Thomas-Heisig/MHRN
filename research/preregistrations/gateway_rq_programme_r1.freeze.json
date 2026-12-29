@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "protocol_id": "gateway_rq_programme_r1",
+  "freeze_status": "REVIEW_READY_NOT_FROZEN",
+  "execution_authorized": false,
+  "human_review": {
+    "status": "NOT_PERFORMED",
+    "reviewer": null,
+    "reviewed_at": null
+  },
+  "scientific_evidence": false,
+  "automatic_evidence_promotion": false
+}

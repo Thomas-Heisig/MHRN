@@ -13,6 +13,21 @@
     limitations: Engineering implementation exists; no registered confirmatory run has been executed.
   created: '2026-09-10'
   updated: '2026-09-10'
+- id: RQ-MEM-COMP-001
+  domain: Memory Compression
+  question: Kann semantisches Prototyp-Replay bei 10 Prozent des kanonischen Bytebudgets mindestens 95 Prozent der Retention von Full-Raw-Replay erhalten und zugleich matched-byte sowie randomisierte Kontrollen dominieren?
+  relevance: Prüft einen eng begrenzten Speicherkompressionsvorteil unter vollständiger Byteabrechnung, gepaarten Seeds und vordefinierten Nicht-Unterlegenheitsgrenzen.
+  literature: []
+  hypotheses:
+  - H-MEM-COMP-001-A
+  evidence: []
+  status: open
+  answer:
+    current: null
+    confidence: none
+    limitations: PREREG-MEM-COMPRESSION-R1 ist review-ready, aber nicht eingefroren und nicht autorisiert; keine DATA-/EVID-Promotion.
+  created: '2026-12-29'
+  updated: '2026-12-29'
 - id: RQ-WM-001
   domain: World Model
   question: Verbessert der adaptive Ein-Schritt-Prädiktor die Vorhersage gegenüber Persistenz- und gedächtnislosen Referenzen auf zurückgehaltenen Episoden?

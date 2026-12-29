@@ -1,5 +1,14 @@
 """Bounded memory and observation-only world-model contracts."""
 
+from .compression import (
+    CompressionMemoryLedger,
+    LedgerEntry,
+    MemoryBudgetSnapshot,
+    MemoryCompressionError,
+    ReplayArm,
+    serialize_raw_record,
+    validate_retention_rule,
+)
 from .episodic_replay import (
     EpisodicReplayError,
     EpisodicReplayScheduler,
@@ -41,15 +50,19 @@ from .world_model_evaluation import (
 )
 
 __all__ = [
+    "CompressionMemoryLedger",
     "ActionConditionedWorldModel",
     "ActionSequenceCandidate",
     "CandidateEvaluation",
     "DecisionRecommendation",
     "EpisodeRecord",
+    "LedgerEntry",
     "EpisodicReplayError",
     "EpisodicReplayScheduler",
     "MemoryStore",
     "MemoryStoreError",
+    "MemoryBudgetSnapshot",
+    "MemoryCompressionError",
     "MemoryWorldModel",
     "MemoryWorldModelError",
     "MultistepWorldModelError",
@@ -62,6 +75,7 @@ __all__ = [
     "ReplayConsolidationResult",
     "ReplayMode",
     "ReplayPlan",
+    "ReplayArm",
     "RolloutResult",
     "RolloutStep",
     "SemanticConcept",
@@ -75,4 +89,6 @@ __all__ = [
     "WorldPrediction",
     "consolidate_replay",
     "spike_ids_from_result",
+    "serialize_raw_record",
+    "validate_retention_rule",
 ]

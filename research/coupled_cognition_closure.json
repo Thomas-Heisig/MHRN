@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "status": "COUPLED_RESTORE_AND_SNN_VALIDATION_PACKAGE_COMPLETE",
+  "coupled_snapshot_restore": {
+    "status": "verified",
+    "runtime_bundle": "src/storage/runtime_bundle.py",
+    "experience_restore": "src/experience/engine.py",
+    "restore_determinism_artifact": "research/generated/verification/restore_determinism.json",
+    "proofs": {
+      "A_equals_B": true,
+      "A_equals_C": true,
+      "B_equals_C": true,
+      "fresh_process_restore": true,
+      "production_restore_path": true
+    }
+  },
+  "snn_learning_validation": {
+    "status": "completed_with_pending_human_review",
+    "experiment_id": "EXP-SNN005-HOLDOUT-R2-20260919",
+    "preregistration": "PREREG-SNN005-HOLDOUT-R2",
+    "seeds": 16,
+    "runs": 80,
+    "holdout_episodes_per_arm_seed": 40,
+    "controls": ["learning_off", "sham_replay", "weight_reset", "weight_shuffle"],
+    "human_review_status": "PENDING",
+    "independent_replication": false,
+    "scientific_evidence": false,
+    "automatic_evidence_promotion": false
+  },
+  "claim_boundary": "The package proves coupled state restoration and a bounded SNN holdout comparison within the registered synthetic task. It does not establish general cognition, biological equivalence, human-reviewed EVID or independent replication.",
+  "automatic_promotion": false
+}

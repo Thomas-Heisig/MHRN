@@ -75,6 +75,24 @@ def test_future_mechanisms_remain_explicit_placeholders() -> None:
     assert "AttentionGainContract" in stage9["solution_placeholders"]
 
 
+def test_direct_boundary_measurement_contract_is_canonical_and_blocked_from_promotion() -> (
+    None
+):
+    contract = _contract()
+    measurement_path = ROOT / str(contract["direct_measurement_contract"])
+    assert measurement_path.is_file()
+    measurements = json.loads(measurement_path.read_text(encoding="utf-8"))
+    assert measurements["status"] == "CANONICAL_MEASUREMENT_CONTRACT"
+    assert measurements["authority"] == "CONTRACT_READY_NOT_EVIDENCE"
+    assert measurements["automatic_evid_promotion"] is False
+    assert {item["contract_id"] for item in measurements["contracts"]} == {
+        "DMC-LIFE-001",
+        "DMC-CNS-105",
+        "DMC-CNS-113",
+        "DMC-LTM-001",
+    }
+
+
 def test_frontier_foundations_do_not_raise_timeline_maturity() -> None:
     with patch(
         "src.dashboard.development_timeline.evaluate_test_baseline",

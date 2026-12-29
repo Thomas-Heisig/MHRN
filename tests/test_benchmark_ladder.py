@@ -1,6 +1,9 @@
 from __future__ import annotations
 
+import json
 from typing import Literal, TypedDict
+
+import pytest
 
 from scripts.benchmark_ladder import run_tier
 from scripts.benchmark_plastic_network import assess_stability, run_benchmark
@@ -25,6 +28,14 @@ def test_scaling_tier_reports_neuron_and_synapse_profile() -> None:
     assert report["neurons"] == 100
     assert report["synapses"] > 0
     assert report["connections_per_neuron_requested"] == 2
+    assert report["build_seconds"] >= 0
+    assert report["initialization_seconds"] >= 0
+    assert report["construction_seconds"] == pytest.approx(
+        report["build_seconds"] + report["initialization_seconds"], abs=2e-6
+    )
+    assert report["simulation_only_seconds"] >= 0
+    assert report["codegen_seconds"] is None
+    assert report["semantic_parity"] == "not_applicable_scaling_workload"
     assert report["ticks_per_second"] > 0
     assert report["neurons_per_second"] > 0
     assert report["synapses_per_second"] > 0
@@ -140,3 +151,35 @@ def test_benchmark_seed_replays_topology_and_changes_it_across_seeds() -> None:
 
     assert first["topology_sha256"] == replay["topology_sha256"]
     assert first["topology_sha256"] != independent["topology_sha256"]
+
+
+def test_upper_stage3_point_requires_explicit_host_authorization() -> None:
+    with pytest.raises(ValueError, match="upper-host-authorization"):
+        run_benchmark(
+            neuron_count=100_000,
+            synapse_count=10_000_000,
+            epochs=1,
+            memory_budget_bytes=30 * 1024**3,
+        )
+
+
+def test_upper_stage3_point_rejects_not_authorized_contract(tmp_path) -> None:
+    contract = tmp_path / "host.json"
+    contract.write_text(
+        json.dumps(
+            {
+                "schema_version": 1,
+                "status": "NOT_AUTHORIZED",
+                "execution": {"authorized": False},
+            }
+        ),
+        encoding="utf-8",
+    )
+    with pytest.raises(ValueError, match="not granted"):
+        run_benchmark(
+            neuron_count=100_000,
+            synapse_count=10_000_000,
+            epochs=1,
+            memory_budget_bytes=30 * 1024**3,
+            upper_host_authorization=contract,
+        )

@@ -10,10 +10,14 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from .backend import (
+    AtomicLiveRewardExecutionBackend,
     BackendCapabilities,
+    BackendCheckpoint,
     BackendState,
     ExecutionBackend,
     LiveInputExecutionBackend,
+    LiveRewardExecutionBackend,
+    NeuralIOExecutionBackend,
     RunResult,
     StepResult,
 )
@@ -28,10 +32,14 @@ if TYPE_CHECKING:
     )
 
 __all__ = [
+    "AtomicLiveRewardExecutionBackend",
     "BackendCapabilities",
+    "BackendCheckpoint",
     "BackendState",
     "ExecutionBackend",
     "LiveInputExecutionBackend",
+    "LiveRewardExecutionBackend",
+    "NeuralIOExecutionBackend",
     "RunResult",
     "StepResult",
     "ControlCommand",

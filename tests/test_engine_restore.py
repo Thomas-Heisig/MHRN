@@ -164,23 +164,12 @@ class TestLearningRestore:
         for _ in range(20):
             network.step()
 
-        # Capture learning state from engine internals
-        learning_states: list[dict[str, object]] = []
-        for key, state in learn._states.items():  # type: ignore[misc]
-            learning_states.append(
-                {
-                    "pre_id": state.pre_id,
-                    "target_id": state.synapse.target_id,
-                    "last_pre_tick": state.last_pre_tick,
-                    "last_post_tick": state.last_post_tick,
-                    "eligibility_value": state.eligibility.value,
-                    "eligibility_last_tick": state.eligibility.last_tick,
-                }
-            )  # type: ignore[union-attr]
+        learning_states, pending_rewards = learn.checkpoint_state()
 
         checkpoint = capture_runtime_checkpoint(
             network,  # type: ignore[arg-type]
-            learning_states=learning_states,  # type: ignore[arg-type]
+            learning_states=learning_states,
+            pending_rewards=pending_rewards,
         )
 
         import tempfile
@@ -222,16 +211,13 @@ class TestLearningRestore:
         learn.set_reward(0.5, 10)
         learn.set_reward(-0.3, 15)
 
-        # Capture pending rewards
-        pending_rewards = [
-            {"value": r.value, "tick": r.tick}
-            for r in learn._pending_rewards  # type: ignore[misc]
-        ]
+        learning_states, pending_rewards = learn.checkpoint_state()
         assert len(pending_rewards) == 2, "Both rewards should be pending"
 
         checkpoint = capture_runtime_checkpoint(
             network,  # type: ignore[arg-type]
-            pending_rewards=pending_rewards,  # type: ignore[arg-type]
+            learning_states=learning_states,
+            pending_rewards=pending_rewards,
         )
 
         import tempfile

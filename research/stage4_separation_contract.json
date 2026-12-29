@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "stage": 4,
+  "status": "ENGINEERING_COMPLETE_SCIENTIFIC_REMAINDER_SEPARATED",
+  "engineering_completion": {
+    "status": "verified",
+    "scope": "specialized_area_contract_and_aggregated_scale",
+    "modalities": ["audio", "vision", "digital"],
+    "aggregation": {
+      "neurons": 100000,
+      "directed_edges": 10000000,
+      "dynamic_materialization": false,
+      "productive_activation": false
+    },
+    "verification_artifact": "research/generated/verification/specialized_neural_areas_reference_alpha3.json",
+    "automatic_evidence_promotion": false
+  },
+  "separate_workstreams": {
+    "scientific_evid_promotion": {
+      "status": "open",
+      "data": [
+        "EXP-BATCH-20260914074039-90",
+        "EXP-BATCH-20260914074039-91",
+        "EXP-BATCH-20260914074039-92",
+        "EXP-BATCH-20260914074039-93",
+        "EXP-BATCH-20260914074039-94"
+      ],
+      "requirements": [
+        "registered_hypothesis_and_primary_outcome",
+        "human_review",
+        "clean_source_freeze",
+        "valid_complete_data",
+        "separate_evidence_engine_promotion"
+      ],
+      "accepted_evid_created": false
+    },
+    "independent_review": {
+      "status": "open",
+      "requirement": "independent_reviewer_with_disclosed_conflicts_and_claim_by_claim_assessment",
+      "review_artifact_required": true,
+      "independent_review_completed": false
+    },
+    "dynamic_large_scale_multimodal_benchmark": {
+      "status": "open",
+      "requirement": "materialized_100k_neuron_10m_edge_or_predeclared_increasing_scale_benchmark",
+      "aggregated_contract_only": true,
+      "dynamic_scale_execution_verified": false,
+      "claim_boundary": "Aggregated Stage-4 topology coverage is not dynamic scale evidence."
+    }
+  },
+  "claim_boundary": "Stage-4 engineering may be complete within the scoped reference contract. MSBA DATA, Human Review/EVID and independent or dynamic-scale verification remain separate research work.",
+  "automatic_promotion": false
+}

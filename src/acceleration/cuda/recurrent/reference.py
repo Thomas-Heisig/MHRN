@@ -11,14 +11,21 @@ from src.verification.parity import config_fingerprint, execution_fingerprint
 
 from .backend import cpu_recurrent_reference
 from .state import (
+    canonical_float,
     canonical_int,
+    get_reward_tick_config,
+    logical_spike_ids,
+    neuron_ids_in_dense_order,
     prefix_inputs,
     recurrent_inputs_from_mapping,
     recurrent_inputs_to_mapping,
     set_external_tick_config,
+    set_live_tick_config,
+    set_reward_tick_config,
     stable_digest,
     step_payload,
     validate_checkpoint,
+    validate_recurrent_outputs,
 )
 
 
@@ -58,9 +65,7 @@ class CPUReferenceBackend:
         spikes_raw = payload["spikes"]
         if not isinstance(spikes_raw, list):
             raise ValueError("spike payload must be a list")
-        spikes = tuple(
-            index for index, value in enumerate(spikes_raw) if int(value) == 1
-        )
+        spikes = logical_spike_ids(spikes_raw, config)
         return StepResult(
             tick=tick + 1,
             spikes=spikes,
@@ -77,6 +82,36 @@ class CPUReferenceBackend:
             raise ValueError("live external input tick must equal continuation cursor")
         set_external_tick_config(self._require_config(), tick=tick, currents=currents)
 
+    def set_reward_tick(self, tick: int, reward: float) -> None:
+        if type(tick) is not int or tick != self._tick:
+            raise ValueError("live reward tick must equal continuation cursor")
+        set_reward_tick_config(self._require_config(), tick=tick, reward=reward)
+
+    def set_live_tick(
+        self, tick: int, currents: Sequence[float], reward: float
+    ) -> None:
+        if type(tick) is not int or tick != self._tick:
+            raise ValueError("live input tick must equal continuation cursor")
+        set_live_tick_config(
+            self._require_config(), tick=tick, currents=currents, reward=reward
+        )
+
+    def get_reward_tick(self, tick: int) -> float:
+        if type(tick) is not int or tick != self._tick:
+            raise ValueError("live reward tick must equal continuation cursor")
+        return get_reward_tick_config(self._require_config(), tick=tick)
+
+    def neuron_ids_in_dense_order(self) -> tuple[int, ...]:
+        return neuron_ids_in_dense_order(self._require_config())
+
+    def time_step_ms(self) -> float:
+        return canonical_float(self._require_config()["dt_ms"], field="dt_ms")
+
+    def remaining_ticks(self) -> int:
+        return (
+            canonical_int(self._require_config()["ticks"], field="ticks") - self._tick
+        )
+
     def step(self, tick: int) -> StepResult:
         if tick != self._tick:
             raise ValueError("tick must equal the backend continuation cursor")
@@ -84,8 +119,14 @@ class CPUReferenceBackend:
         if tick >= canonical_int(config["ticks"], field="ticks"):
             raise ValueError("configured tick limit reached")
         outputs = self._execute_prefix(tick + 1)
+        validate_recurrent_outputs(
+            outputs,
+            n_neurons=canonical_int(config["n_neurons"], field="n_neurons"),
+            ticks=tick + 1,
+        )
+        result = self._step_from_outputs(outputs, tick)
         self._tick = tick + 1
-        return self._step_from_outputs(outputs, tick)
+        return result
 
     def run(self, ticks: int) -> RunResult:
         if type(ticks) is not int or ticks < 1:
@@ -96,6 +137,11 @@ class CPUReferenceBackend:
             raise ValueError("requested run exceeds configured tick limit")
         start = self._tick
         outputs = self._execute_prefix(total)
+        validate_recurrent_outputs(
+            outputs,
+            n_neurons=canonical_int(config["n_neurons"], field="n_neurons"),
+            ticks=total,
+        )
         steps = tuple(
             self._step_from_outputs(outputs, tick) for tick in range(start, total)
         )
@@ -146,4 +192,5 @@ class CPUReferenceBackend:
             plasticity_semantics="REFERENCE_MATCH_TARGET_DRAFT",
             execution_mode="BOUNDED_REPLAY_REFERENCE",
             supports_live_external_input=True,
+            supports_live_reward_input=True,
         )

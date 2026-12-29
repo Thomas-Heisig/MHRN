@@ -360,7 +360,8 @@ function renderIndexedRawRuns(container, value, data, options) {
     entry && typeof entry.path === "string"
     && /^DATA\/raw\/[^/]+\.json\.gz$/.test(entry.path)
   ));
-  for (const entry of entries.slice(0, 100)) {
+  const pageSize = 100;
+  const renderEntry = (entry) => {
     const item = node("li");
     const runNumber = Number.isInteger(entry.run_index) && entry.run_index >= 0
       ? entry.run_index + 1
@@ -374,10 +375,36 @@ function renderIndexedRawRuns(container, value, data, options) {
     }));
     item.append(open);
     list.append(item);
+  };
+  const visibleEntries = entries.slice(0, pageSize);
+  for (const entry of visibleEntries) {
+    renderEntry(entry);
   }
   section.append(list);
-  if (entries.length > 100) {
-    section.append(node("p", `100 von ${entries.length} Rohdatenlaeufen angezeigt.`));
+  if (entries.length > pageSize) {
+    let visibleCount = visibleEntries.length;
+    const status = node(
+      "p",
+      `${visibleCount} von ${entries.length} Rohdatenlaeufen angezeigt.`,
+      "file-renderer-notice",
+    );
+    status.setAttribute("role", "status");
+    const more = node("button", `Weitere Rohdatenlaeufe anzeigen (${entries.length - visibleCount})`);
+    more.type = "button";
+    more.addEventListener("click", () => {
+      const nextEntries = entries.slice(visibleCount, visibleCount + pageSize);
+      for (const entry of nextEntries) {
+        renderEntry(entry);
+      }
+      visibleCount += nextEntries.length;
+      status.textContent = `${visibleCount} von ${entries.length} Rohdatenlaeufen angezeigt.`;
+      if (visibleCount === entries.length) {
+        more.remove();
+      } else {
+        more.textContent = `Weitere Rohdatenlaeufe anzeigen (${entries.length - visibleCount})`;
+      }
+    });
+    section.append(status, more);
   }
   container.append(section);
 }

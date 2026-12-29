@@ -29,6 +29,7 @@ class SystemSensorAdapter:
     _active: bool = True
     sensor_id: str = "system-state-v1"
     modality: str = "system"
+    source_identity: str | None = None
 
     @property
     def active(self) -> bool:
@@ -127,8 +128,11 @@ def _fan_readings() -> tuple[float | None, dict[str, JSONValue]]:
 
 
 def _network_interfaces() -> dict[str, JSONValue]:
-    stats = psutil.net_if_stats()
-    addresses = psutil.net_if_addrs()
+    # Network introspection is optional on restricted hosts/containers. A
+    # denied address lookup must not discard independently measured link state.
+    stats = cast(dict[str, Any], _optional_sensor("net_if_stats") or {})
+    raw_addresses = _optional_sensor("net_if_addrs")
+    addresses = cast(dict[str, list[Any]], raw_addresses or {})
     result: dict[str, JSONValue] = {}
     for name in sorted(set(stats) | set(addresses)):
         status = stats.get(name)
@@ -136,14 +140,18 @@ def _network_interfaces() -> dict[str, JSONValue]:
             "is_up": bool(status.isup) if status is not None else None,
             "speed_mbps": int(status.speed) if status is not None else None,
             "mtu": int(status.mtu) if status is not None else None,
-            "addresses": [
-                {
-                    "family": str(address.family),
-                    "address": str(address.address),
-                    "netmask": str(address.netmask) if address.netmask else None,
-                }
-                for address in addresses.get(name, [])
-            ],
+            "addresses": (
+                [
+                    {
+                        "family": str(address.family),
+                        "address": str(address.address),
+                        "netmask": str(address.netmask) if address.netmask else None,
+                    }
+                    for address in addresses.get(name, [])
+                ]
+                if raw_addresses is not None
+                else None
+            ),
         }
     return result
 
@@ -161,13 +169,18 @@ def host_system_readings(tick: int) -> Mapping[str, JSONValue]:
     swap = psutil.swap_memory()
     disk = psutil.disk_usage(os.path.abspath(os.sep))
     disk_io = psutil.disk_io_counters()
-    network_io = psutil.net_io_counters()
+    network_io = _optional_sensor("net_io_counters")
     interfaces = _network_interfaces()
-    network_up = any(
-        bool(value.get("is_up"))
-        for value in interfaces.values()
-        if isinstance(value, dict)
-    )
+    network_states = [
+        value.get("is_up") for value in interfaces.values() if isinstance(value, dict)
+    ]
+    # Only an actually measured up/down state is reported. Unknown states are
+    # not equivalent to a down link or a failed external network connection.
+    network_up: bool | None = None
+    if any(state is True for state in network_states):
+        network_up = True
+    elif network_states and all(state is False for state in network_states):
+        network_up = False
     battery = _optional_sensor("sensors_battery")
     frequency = _optional_sensor("cpu_freq")
     per_cpu = psutil.cpu_percent(interval=None, percpu=True)
@@ -227,12 +240,18 @@ def host_system_readings(tick: int) -> Mapping[str, JSONValue]:
         "disk_write_count": disk_io.write_count if disk_io is not None else None,
         "network_up": network_up,
         "network_interfaces": interfaces,
-        "network_bytes_sent": network_io.bytes_sent,
-        "network_bytes_received": network_io.bytes_recv,
-        "network_packets_sent": network_io.packets_sent,
-        "network_packets_received": network_io.packets_recv,
-        "network_errors_in": network_io.errin,
-        "network_errors_out": network_io.errout,
+        "network_bytes_sent": network_io.bytes_sent if network_io is not None else None,
+        "network_bytes_received": (
+            network_io.bytes_recv if network_io is not None else None
+        ),
+        "network_packets_sent": (
+            network_io.packets_sent if network_io is not None else None
+        ),
+        "network_packets_received": (
+            network_io.packets_recv if network_io is not None else None
+        ),
+        "network_errors_in": network_io.errin if network_io is not None else None,
+        "network_errors_out": network_io.errout if network_io is not None else None,
         "battery_percent": battery.percent if battery is not None else None,
         "battery_plugged": battery.power_plugged if battery is not None else None,
         "battery_seconds_left": battery.secsleft if battery is not None else None,

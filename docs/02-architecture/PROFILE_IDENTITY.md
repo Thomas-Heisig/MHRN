@@ -56,6 +56,9 @@ SHA-256. The digest excludes only its own `provenance.profile_digest` field.
 Gateway active weights remain outside the profile. The gateway configuration is
 always experiment-only and its productive lock cannot be disabled by imported
 data. Autonomous profile mutation is likewise fail-closed.
+The lock requires both `enabled=false` and `status=locked`; changing only the
+enabled flag or status alone cannot unlock mutation. Revoked or tampered
+profiles are rejected by digest validation.
 
 ## Lifecycle and safety
 
@@ -80,6 +83,7 @@ Imported actuator declarations never activate external devices.
 - `POST /api/profiles/{id}/save-state`;
 - `POST /api/profiles/{id}/clone`;
 - `GET /api/profiles/{id}/history` and `/snapshots`;
+- `POST /api/profiles/{id}/rollback` with an explicit operator-selected revision;
 - `GET /api/profiles/{id}/export`;
 - `POST /api/profiles/import` with a bounded base64 ZIP;
 - `DELETE /api/profiles/{id}` where archive/provenance rules still apply.

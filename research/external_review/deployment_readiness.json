@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "owner": "research.external_review",
+  "status": "BOUNDED_EXPORT_ONLY_READINESS",
+  "automatic_collection": false,
+  "automatic_evidence_promotion": false,
+  "public_address": {
+    "configured": "https://thomas-heisig.github.io/MHRN/",
+    "live_verified": true,
+    "verified_at": "2026-12-29",
+    "custom_domain": false,
+    "https": "github_pages_managed_https",
+    "dedicated_review_route": false
+  },
+  "response_storage": {
+    "mode": "none_central",
+    "participant_export": "local_browser_only",
+    "private_collector": "not_configured",
+    "raw_response_repository_copy": false
+  },
+  "backups": {
+    "public_assets": "reproducible_from_reviewed_git_commit",
+    "participant_responses": "not_available",
+    "backup_and_restore_test": false,
+    "key_backup_test": false
+  },
+  "tls": {
+    "github_pages_managed_https": true,
+    "custom_domain_dns": false,
+    "independent_tls_review": false
+  },
+  "legal_and_study": {
+    "controller_contact": "present_in_public_imprint",
+    "study_specific_controller": false,
+    "retention_and_deletion": false,
+    "legal_basis_review": false,
+    "ethics_approval": "not_claimed",
+    "independent_administration": false
+  },
+  "independent_review": {
+    "status": "not_recorded",
+    "reviewer_identity": null,
+    "scope": null,
+    "conflicts": null,
+    "findings": null
+  },
+  "production_collection_gate": [
+    "owner_and_controller_named",
+    "real_public_origin_bound",
+    "private_encrypted_storage_configured",
+    "backup_restore_and_key_recovery_tested",
+    "consent_retention_withdrawal_and_deletion_reviewed",
+    "TLS_dns_and_admin_access_independently_reviewed",
+    "independent_administrator_and_reviewer_appointed",
+    "institutional_ethics_decision_recorded_when_required"
+  ],
+  "claim_boundary": "The live Pages export verifies public export-only availability. It does not establish a deployed collector, central response storage, backup recovery, custom-domain DNS/TLS, legal approval or independent review."
+}

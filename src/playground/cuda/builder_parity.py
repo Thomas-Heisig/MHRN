@@ -2,13 +2,18 @@
 
 from __future__ import annotations
 
-from collections.abc import Mapping
+from collections.abc import Callable, Mapping
 from typing import cast
 
+from src.playground.cancellation import CancellationToken
 from src.verification.parity.runner import compare_builder_runs
 
 
-def run_builder_parity(payload: Mapping[str, object]) -> dict[str, object]:
+def run_builder_parity(
+    payload: Mapping[str, object],
+    cancellation_token: CancellationToken | None = None,
+    progress_callback: Callable[[dict[str, object]], None] | None = None,
+) -> dict[str, object]:
     """Run the Playground CPU/CUDA pair using canonical parity semantics."""
 
     from ..builder.session import PlaygroundSession
@@ -27,10 +32,14 @@ def run_builder_parity(payload: Mapping[str, object]) -> dict[str, object]:
     cpu = PlaygroundSession(
         PlaygroundConfig.from_mapping({**options, "neuron_backend": "cpu"}),
         capture_research_state=True,
+        cancellation_token=cancellation_token,
+        progress_callback=progress_callback,
     ).run()
     gpu = PlaygroundSession(
         PlaygroundConfig.from_mapping({**options, "neuron_backend": selected}),
         capture_research_state=True,
+        cancellation_token=cancellation_token,
+        progress_callback=progress_callback,
     ).run()
     cpu_loop = cast(dict[str, object], cpu["closed_loop"])
     gpu_loop = cast(dict[str, object], gpu["closed_loop"])

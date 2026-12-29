@@ -102,6 +102,8 @@ class StructuralPlasticityEngine:
         if used >= self._limits.max_changes_per_tick:
             raise RuntimeError("structural change rate limit reached")
 
+        if self._journal is not None:
+            self._journal.require_healthy()
         change = self._apply(tick, proposal)
         if change is not None:
             self._history.append(change)

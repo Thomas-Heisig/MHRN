@@ -6,6 +6,8 @@ import hashlib
 import json
 from pathlib import Path
 
+import pytest
+
 from src.research.productive_learning import run_clean_process_repeats
 
 
@@ -13,10 +15,10 @@ def test_clean_process_repeats_publish_digest_bound_data(tmp_path: Path) -> None
     artifact = run_clean_process_repeats(
         Path("configs/learning_experiment.yaml"),
         tmp_path / "EXP-STDP-0002",
-        seeds=(42,),
+        seeds=tuple(range(95001, 95021)),
     )
 
-    assert artifact.run_count == 3
+    assert artifact.run_count == 60
     assert (
         artifact.data_digest
         == hashlib.sha256(artifact.data_path.read_bytes()).hexdigest()
@@ -42,3 +44,13 @@ def test_clean_process_repeats_publish_digest_bound_data(tmp_path: Path) -> None
         "VALIDATION",
         "SCIENTIFIC_HOLDOUT",
     ]
+    assert artifact.run_count == 60
+
+
+def test_clean_process_repeats_rejects_three_seed_r2(tmp_path: Path) -> None:
+    with pytest.raises(ValueError, match="20 unique"):
+        run_clean_process_repeats(
+            Path("configs/learning_experiment.yaml"),
+            tmp_path / "EXP-STDP-0002",
+            seeds=(42, 43, 44),
+        )

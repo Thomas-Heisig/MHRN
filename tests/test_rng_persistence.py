@@ -93,9 +93,7 @@ class MockCheckpointNetwork:
             [MockEvent(2, 6, 0.2, 53)],
         ]
         self.neurons: dict[int, MockNeuron] = {
-            1: MockNeuron(1),
-            2: MockNeuron(2),
-            3: MockNeuron(3),
+            neuron_id: MockNeuron(neuron_id) for neuron_id in range(1, 7)
         }
         self.synapses: dict[int, list[MockSynapse]] = {
             1: [MockSynapse(2), MockSynapse(3)],

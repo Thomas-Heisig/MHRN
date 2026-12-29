@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "status": "BOUNDARY_AUDITS_REPLACED_WHERE_VALIDATED_CAUSAL_INSTRUMENTS_EXIST",
+  "automatic_evidence_promotion": false,
+  "native_causal_or_observational_instruments": [
+    {"id": "embodied_closed_loop_v1", "type": "native_exploratory_screen", "replaces_boundary_audit": true},
+    {"id": "embodied_proprioception_v1", "type": "native_exploratory_screen", "replaces_boundary_audit": true},
+    {"id": "embodied_perturbation_screen_v1", "type": "native_exploratory_screen", "replaces_boundary_audit": true},
+    {"id": "connectome_topology_screen_v1", "type": "native_exploratory_screen", "replaces_boundary_audit": true},
+    {"id": "embodied_controller_attribution_v1", "type": "native_exploratory_screen", "replaces_boundary_audit": true},
+    {"id": "embodied_timing_v1", "type": "native_exploratory_screen", "replaces_boundary_audit": true}
+  ],
+  "protected_blocked_instruments": [
+    "embodied_mapping_learning_v1",
+    "embodied_sensor_compensation_v1",
+    "embodied_homeostasis_v1",
+    "embodied_efference_copy_v1",
+    "embodied_morphology_transfer_v1",
+    "connectome_reference_replication_v1"
+  ],
+  "unreplaced_boundary_audits": "only_where_no_validated_native_causal_instrument_exists",
+  "claim_boundary": "Native exploratory screens are not automatically causal evidence or EVID. Protected designs remain blocked until their native adapter/reference requirements are met.",
+  "future_replacement_rule": "Replace a boundary audit only with a preregistered, source-bound, matched-control, independent-seed instrument and a separate Human Review/EVID decision."
+}

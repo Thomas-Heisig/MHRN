@@ -2,11 +2,15 @@
 
 from __future__ import annotations
 
-from collections.abc import Mapping
+import math
+from collections.abc import Mapping, Sequence
 from typing import Any
 
+from src.runtime.backend import RunResult
+
+from .contract import ParityClass, ParityResult
 from .d1_spikes import exact_spike_parity
-from .d2_state import max_abs_error
+from .d2_state import max_abs_error, state_vector_parity
 from .d3_behavior import exact_behavior_parity
 from .fingerprint import config_fingerprint, execution_fingerprint
 
@@ -23,6 +27,155 @@ def _fingerprint(result: Mapping[str, Any], backend_name: str) -> str:
         backend_version="builder-v1",
         ticks=ticks,
     )
+
+
+def _backend_metric_values(result: RunResult, name: str) -> list[list[float]]:
+    values_by_step: list[list[float]] = []
+    for step in result.steps:
+        raw = step.metrics.get(name)
+        if not isinstance(raw, Sequence) or isinstance(raw, (str, bytes)):
+            raise ValueError(f"backend metric {name!r} must be a numeric sequence")
+        step_values: list[float] = []
+        for value in raw:
+            if (
+                isinstance(value, bool)
+                or not isinstance(value, (int, float))
+                or not math.isfinite(value)
+            ):
+                raise ValueError(f"backend metric {name!r} contains invalid values")
+            step_values.append(float(value))
+        if not step_values:
+            raise ValueError(f"backend metric {name!r} must not be empty at any tick")
+        values_by_step.append(step_values)
+    return values_by_step
+
+
+def _run_tick_error(result: RunResult) -> str | None:
+    requested = result.ticks_requested
+    final_tick = result.final_state.tick
+    if type(requested) is not int or requested < 1:
+        return "ticks_requested must be a positive integer"
+    if type(final_tick) is not int or final_tick < requested:
+        return "final tick cannot precede the requested run"
+    if len(result.steps) != requested:
+        return "step count does not match ticks_requested"
+    first_tick = final_tick - requested + 1
+    if any(
+        type(step.tick) is not int or step.tick != first_tick + index
+        for index, step in enumerate(result.steps)
+    ):
+        return "step ticks must be consecutive and end at the final tick"
+    return None
+
+
+def compare_execution_backend_runs(
+    reference: RunResult,
+    candidate: RunResult,
+    *,
+    metric_tolerances: Mapping[str, float] | None = None,
+    require_non_empty: bool = True,
+) -> dict[str, object]:
+    """Compare canonical D1/D2 outputs from two ExecutionBackend runs.
+
+    Backend identity is reported as provenance, not compared for equality.
+    Each compared state metric must be a per-step numeric sequence with a
+    fail-closed tolerance.
+    """
+
+    tolerances = (
+        {"voltage": 1.0e-4, "adaptation": 1.0e-4}
+        if metric_tolerances is None
+        else dict(metric_tolerances)
+    )
+    if not tolerances:
+        raise ValueError("at least one backend metric tolerance is required")
+    for name, tolerance in tolerances.items():
+        if (
+            not isinstance(name, str)
+            or not name
+            or isinstance(tolerance, bool)
+            or not isinstance(tolerance, (int, float))
+        ):
+            raise ValueError(
+                "backend metric tolerances must be finite and non-negative"
+            )
+        try:
+            finite_tolerance = math.isfinite(float(tolerance))
+        except OverflowError:
+            finite_tolerance = False
+        if not finite_tolerance or tolerance < 0:
+            raise ValueError(
+                "backend metric tolerances must be finite and non-negative"
+            )
+
+    reference_ticks = tuple(step.tick for step in reference.steps)
+    candidate_ticks = tuple(step.tick for step in candidate.steps)
+    reference_tick_error = _run_tick_error(reference)
+    candidate_tick_error = _run_tick_error(candidate)
+    tick_aligned = (
+        reference_tick_error is None
+        and candidate_tick_error is None
+        and reference.ticks_requested == candidate.ticks_requested
+        and reference_ticks == candidate_ticks
+        and reference.final_state.tick == candidate.final_state.tick
+    )
+    reference_events = tuple(
+        (step.tick, neuron_id) for step in reference.steps for neuron_id in step.spikes
+    )
+    candidate_events = tuple(
+        (step.tick, neuron_id) for step in candidate.steps for neuron_id in step.spikes
+    )
+    d1 = exact_spike_parity(
+        reference_events,
+        candidate_events,
+        require_non_empty=require_non_empty,
+    )
+
+    d2_results: dict[str, object] = {}
+    d2_passed = True
+    for name, tolerance in tolerances.items():
+        try:
+            reference_values = _backend_metric_values(reference, name)
+            candidate_values = _backend_metric_values(candidate, name)
+            if len(reference_values) != len(candidate_values) or any(
+                len(reference_step) != len(candidate_step)
+                for reference_step, candidate_step in zip(
+                    reference_values,
+                    candidate_values,
+                )
+            ):
+                raise ValueError(
+                    f"backend metric {name!r} has mismatched per-step shapes"
+                )
+            state_result = state_vector_parity(
+                [value for step in reference_values for value in step],
+                [value for step in candidate_values for value in step],
+                tolerance=float(tolerance),
+            )
+        except (TypeError, ValueError, OverflowError) as error:
+            state_result = ParityResult(
+                ParityClass.D2,
+                passed=False,
+                details={
+                    "max_abs_error": None,
+                    "tolerance": float(tolerance),
+                    "failure_reason": str(error),
+                },
+            )
+        d2_results[name] = state_result.to_mapping()
+        d2_passed = d2_passed and state_result.passed
+
+    return {
+        "passed": tick_aligned and d1.passed and d2_passed,
+        "tick_aligned": tick_aligned,
+        "reference_tick_error": reference_tick_error,
+        "candidate_tick_error": candidate_tick_error,
+        "D1_spike_event_parity": d1.to_mapping(),
+        "D2_state_metrics": d2_results,
+        "reference_fingerprint": reference.execution_fingerprint,
+        "candidate_fingerprint": candidate.execution_fingerprint,
+        "scientific_evidence": False,
+    }
 
 
 def compare_builder_runs(

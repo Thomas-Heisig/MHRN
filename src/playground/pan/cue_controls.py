@@ -2,11 +2,17 @@
 
 from __future__ import annotations
 
-from collections.abc import Mapping
+from collections.abc import Callable, Mapping
 from typing import cast
 
+from ..cancellation import CancellationToken
 
-def run_cue_controls(payload: Mapping[str, object]) -> dict[str, object]:
+
+def run_cue_controls(
+    payload: Mapping[str, object],
+    cancellation_token: CancellationToken | None = None,
+    progress_callback: Callable[[dict[str, object]], None] | None = None,
+) -> dict[str, object]:
     from ..models import PlaygroundConfig
     from ..service import run
 
@@ -25,7 +31,9 @@ def run_cue_controls(payload: Mapping[str, object]) -> dict[str, object]:
                     **overrides,
                     "plasticity_rule": "stdp" if plastic else "none",
                     "target_cue_control": cue,
-                }
+                },
+                cancellation_token=cancellation_token,
+                progress_callback=progress_callback,
             )
             conditions.append(
                 {

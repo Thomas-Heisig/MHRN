@@ -3,8 +3,11 @@
 from __future__ import annotations
 
 import random
+from dataclasses import replace
 from pathlib import Path
 from typing import cast
+
+import pytest
 
 from src.core.network import ConfigDict, NeuralNetwork
 from src.core.spatial_index import pack_coords
@@ -99,10 +102,8 @@ def test_restore_and_continue_matches_continuous_reference(tmp_path: Path) -> No
     )
 
     checkpoint_path = tmp_path / "runtime.json"
-    write_runtime_checkpoint(
-        checkpoint_path,
-        capture_runtime_checkpoint(cast(CheckpointNetworkLike, network)),
-    )
+    checkpoint = capture_runtime_checkpoint(cast(CheckpointNetworkLike, network))
+    write_runtime_checkpoint(checkpoint_path, checkpoint)
     reference = _signature(network, 5)
 
     restored = restore_network(
@@ -115,3 +116,33 @@ def test_restore_and_continue_matches_continuous_reference(tmp_path: Path) -> No
     )
     resumed = _signature(restored, 5)
     assert resumed == reference
+
+    mismatched_topology_path = tmp_path / "runtime-mismatched-topology.json"
+    write_runtime_checkpoint(
+        mismatched_topology_path,
+        replace(checkpoint, topology_signature="0" * 64),
+    )
+    with pytest.raises(ValueError, match="topology does not match"):
+        restore_network(
+            runtime.snapshot_path,
+            runtime.journal_path,
+            mismatched_topology_path,
+            config,  # type: ignore[arg-type]
+            tmp_path / "recovered-mismatch.b5d",
+            structural_journal_path=structural_path,
+        )
+
+    incomplete_checkpoint_path = tmp_path / "runtime-incomplete-neurons.json"
+    write_runtime_checkpoint(
+        incomplete_checkpoint_path,
+        replace(checkpoint, neuron_states=checkpoint.neuron_states[:-1]),
+    )
+    with pytest.raises(ValueError, match="lacks exact neuron state"):
+        restore_network(
+            runtime.snapshot_path,
+            runtime.journal_path,
+            incomplete_checkpoint_path,
+            config,  # type: ignore[arg-type]
+            tmp_path / "recovered-incomplete.b5d",
+            structural_journal_path=structural_path,
+        )

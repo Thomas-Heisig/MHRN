@@ -30,9 +30,11 @@ DEFAULT_TIERS = (5_000, 25_000, 100_000, 1_000_000)
 LARGE_TIER_LIMIT = 100_000
 
 
-def build_network(neuron_count: int, seed: int, connections_per_neuron: int = 0) -> Any:
+def create_network(
+    neuron_count: int, seed: int, connections_per_neuron: int = 0
+) -> Any:
+    """Create the network object and configuration without adding neurons."""
     from src.core.network import Brain5DConfig, NeuralNetwork
-    from src.core.spatial_index import linear_to_5d
 
     side = max(1, math.ceil(neuron_count ** (1.0 / 5.0)))
     config = Brain5DConfig.from_dict(
@@ -44,7 +46,14 @@ def build_network(neuron_count: int, seed: int, connections_per_neuron: int = 0)
             },
         }
     )
-    network = NeuralNetwork(config, random.Random(seed))
+    return NeuralNetwork(config, random.Random(seed)), config
+
+
+def build_network(neuron_count: int, seed: int, connections_per_neuron: int = 0) -> Any:
+    """Build a complete network for callers that do not need phase timing."""
+    from src.core.spatial_index import linear_to_5d
+
+    network, config = create_network(neuron_count, seed, connections_per_neuron)
     for index in range(neuron_count):
         network.add_neuron(linear_to_5d(index, config.dimensions))
     if connections_per_neuron:
@@ -62,42 +71,63 @@ def run_tier(
     connections_per_neuron: int = 0,
 ) -> dict[str, Any]:
     """Run one bounded tier and return engineering-only performance metrics."""
+    from src.core.spatial_index import linear_to_5d
+
     tracemalloc.start()
     try:
         started = time.perf_counter()
-        network = build_network(neuron_count, seed, connections_per_neuron)
-        construction_seconds = time.perf_counter() - started
+        network, config = create_network(neuron_count, seed, connections_per_neuron)
+        build_seconds = time.perf_counter() - started
+
+        started = time.perf_counter()
+        for index in range(neuron_count):
+            network.add_neuron(linear_to_5d(index, config.dimensions))
+        if connections_per_neuron:
+            network.initialize_random_connections(
+                connections_per_neuron=connections_per_neuron,
+                radius=1.0,
+            )
+        initialization_seconds = time.perf_counter() - started
 
         step_started = time.perf_counter()
         for _ in range(ticks):
             network.step()
-        step_seconds = time.perf_counter() - step_started
+        simulation_seconds = time.perf_counter() - step_started
         _, peak_bytes = tracemalloc.get_traced_memory()
     finally:
         tracemalloc.stop()
 
-    mean_tick_cost_ms = (step_seconds * 1000.0 / ticks) if ticks else None
+    mean_tick_cost_ms = simulation_seconds * 1000.0 / ticks if ticks else None
     return {
         "neurons": neuron_count,
         "synapses": network.get_state_summary().get("synapses", 0),
         "ticks": ticks,
         "connections_per_neuron_requested": connections_per_neuron,
-        "construction_seconds": round(construction_seconds, 6),
-        "step_seconds": round(step_seconds, 6),
+        "build_seconds": round(build_seconds, 6),
+        "initialization_seconds": round(initialization_seconds, 6),
+        "construction_seconds": round(build_seconds + initialization_seconds, 6),
+        "simulation_only_seconds": round(simulation_seconds, 6),
+        "step_seconds": round(simulation_seconds, 6),
         "mean_tick_cost_ms": (
             round(mean_tick_cost_ms, 6) if mean_tick_cost_ms is not None else None
         ),
         "python_peak_memory_bytes": int(peak_bytes),
         "python_peak_bytes_per_neuron": round(peak_bytes / neuron_count, 3),
-        "ticks_per_second": round(ticks / step_seconds, 3) if step_seconds else None,
-        "neurons_per_second": (
-            round(neuron_count * ticks / step_seconds, 3) if step_seconds else None
+        "ticks_per_second": (
+            round(ticks / simulation_seconds, 3) if simulation_seconds else None
         ),
-        "synapses_per_second": (
-            round(network.synapse_count * ticks / step_seconds, 3)
-            if step_seconds
+        "neurons_per_second": (
+            round(neuron_count * ticks / simulation_seconds, 3)
+            if simulation_seconds
             else None
         ),
+        "synapses_per_second": (
+            round(network.synapse_count * ticks / simulation_seconds, 3)
+            if simulation_seconds
+            else None
+        ),
+        "codegen_seconds": None,
+        "semantic_parity": "not_applicable_scaling_workload",
     }
 
 

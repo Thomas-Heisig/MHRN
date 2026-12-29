@@ -2,6 +2,13 @@ from __future__ import annotations
 
 import pytest
 
+from src.memory.compression import (
+    CompressionMemoryLedger,
+    MemoryCompressionError,
+    ReplayArm,
+    serialize_raw_record,
+    validate_retention_rule,
+)
 from src.memory.neural_episodic import NeuralEpisode
 from src.memory.semantic import SemanticMemory, SemanticMemoryError
 
@@ -94,3 +101,58 @@ def test_semantic_state_fails_closed_on_tamper() -> None:
 
     with pytest.raises(SemanticMemoryError, match="integrity"):
         SemanticMemory.from_state_dict(state)
+
+
+def test_compression_ledger_charges_10_percent_exactly() -> None:
+    ledger = CompressionMemoryLedger(arm=ReplayArm.SEMANTIC_10, b100=1001)
+    assert ledger.b10 == 100
+    ledger.set_category("retained_episodic_records", 60, record_count=4)
+    ledger.set_category("prototype_accumulators", 40, record_count=2)
+    ledger.charge_workspace(99)
+    snapshot = ledger.snapshot(task=2)
+
+    assert snapshot.boundary_bytes == 100
+    assert snapshot.peak_bytes == 100
+    assert snapshot.workspace_peak_bytes == 99
+    assert ledger.restore_digest() == ledger.restore_digest()
+
+
+def test_compression_ledger_rejects_capacity_exceedance() -> None:
+    ledger = CompressionMemoryLedger(arm=ReplayArm.RAW_10, b100=999)
+    with pytest.raises(MemoryCompressionError, match="capacity exceeded"):
+        ledger.set_category("header", 101)
+
+
+def test_raw_record_serializer_is_little_endian_and_deterministic() -> None:
+    first = serialize_raw_record(
+        features=(9, 2, 2),
+        label=3,
+        task_id=1,
+        record_index=7,
+        provenance_id=b"prov",
+        rng_state=b"rng",
+    )
+    second = serialize_raw_record(
+        features=(2, 9),
+        label=3,
+        task_id=1,
+        record_index=7,
+        provenance_id=b"prov",
+        rng_state=b"rng",
+    )
+    assert first == second
+    assert first.startswith(b"MHRNR1\x01")
+
+
+def test_compression_retention_rule_requires_complete_seed_pairs() -> None:
+    seeds = {seed: 0.6 for seed in range(95001, 95031)}
+    result = validate_retention_rule(
+        semantic_retention=seeds,
+        raw_full_retention=seeds,
+        raw_10_retention=seeds,
+        random_retention={seed: 0.5 for seed in seeds},
+        no_replay_retention={seed: 0.3 for seed in seeds},
+    )
+    assert result["bootstrap_resamples"] == 20_000
+    assert result["bootstrap_seed"] == 20261024
+    assert result["decision"] == "retain_semantic_memory"

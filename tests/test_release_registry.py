@@ -53,6 +53,23 @@ def test_current_release_matches_canonical_published_version() -> None:
     assert current["scientific_maturity"]["automatic_evidence_promotion"] is False
 
 
+def test_publication_update_authorization_is_fail_closed() -> None:
+    contract = json.loads(
+        (ROOT / "research/publication_update_authorization.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    assert contract["schema_version"] == 1
+    assert contract["automatic_external_notifications"] is False
+    routes = contract["routes"]
+    for name in ("github", "orcid", "osf", "zenodo", "huggingface"):
+        assert routes[name]["authorization"]
+    institutional = routes["institutional_recipients"]
+    assert institutional["status"] == "NOT_REGISTERED"
+    assert institutional["target"] is None
+    assert institutional["automatic_write"] is False
+
+
 def test_zenodo_archive_is_bound_to_published_alpha8() -> None:
     identity = json.loads((ROOT / "project_identity.json").read_text(encoding="utf-8"))
     alpha6 = _release("v0.6.0-alpha.6.json")
@@ -95,6 +112,27 @@ def test_zenodo_archive_is_bound_to_published_alpha8() -> None:
     previous = current["publication_state"]["previous_verified_release"]
     assert previous["tag"] == "v0.6.0-alpha.7"
     assert previous["doi"] == "10.5281/zenodo.23138847"
+
+
+def test_alpha8_source_freeze_release_readiness_record_is_historical_and_green() -> (
+    None
+):
+    release = _release("v0.6.0-alpha.8.json")
+
+    assert release["gate"] == "passed"
+    assert release["release_blockers"] == 0
+    assert release["status"] == "released"
+    assert release["source_freeze_commit"] == (
+        "466ae6e87de276549cff5a7ef52c55419843ace7"
+    )
+    development = release["development_state"]
+    assert development["source_freeze_commit"] == release["source_freeze_commit"]
+    assert development["post_merge_ci_run"] == 39035891664
+    assert development["engineering"] == "released_from_exact_green_source_freeze"
+    assert release["publication_state"]["github_release"] == "published"
+    assert release["publication_state"]["github_tag"] == "v0.6.0-alpha.8"
+    assert release["publication_state"]["zenodo"] == "published_verified"
+    assert release["publication_state"]["doi"] == "10.5281/zenodo.23437187"
 
 
 def test_alpha6_release_preserves_verified_historical_boundary() -> None:

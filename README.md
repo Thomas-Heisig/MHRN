@@ -94,21 +94,23 @@ Historical publication bytes and empirical artifacts are preserved. Reconstructe
 
 ---
 
-## Current state — 27 September 2026
+## Current state — 29 December 2026
 
 | Area | Current state |
 | --- | --- |
 | Release branch | `main` — release-only, public frozen line |
 | Integration branch | `develop` — active development and research integration |
 | Package | `mhrn-core 0.6.0a8` / `v0.6.0-alpha.8` |
-| Release status | **v0.6.0-alpha.8 published** pre-release from source freeze `466ae6e8`; Zenodo DOI `10.5281/zenodo.23437187` verified |
-| Engineering | Stage 2 recurrent contract closed at its scoped engineering boundary; Stage 3 plastic neural tissue reached; Stage 4/5 engineering contracts integrated; Stage 6 mechanisms and research programme active |
-| Scientific focus | Stage 0 = **92.5 %**; Stage 1 = **85 %** with scoped EVID `EVID-2026-18/19/20`; Stage-1 cross-implementation reference replication and Stage-6 memory/world-model work remain active; independent external replication remains open |
+| Release status | **v0.6.0-alpha.8 published** pre-release; Zenodo DOI `10.5281/zenodo.23437187` verified |
+| Source line | `main` is at the source-bound 29 December 2026 baseline; the current test baseline records **2382 passed**, **75 skipped**, **0 failed** |
+| Engineering | Stage 2 recurrent contract closed; Stage 3 plastic neural tissue reached; Stage 4/5 engineering contracts integrated; Stage 6 mechanisms and research programme active |
+| Verification | Full local pytest suite passed. Ruff and Black pass. Document and scientific-integrity checks pass. Source-digest staleness is separate from runtime availability and requires a clean, rerun freeze |
+| Scientific focus | Stage 0 / Stage 1 scoped EVID remains bounded by the existing human-review and independent-replication gates; Stage-6 human review and external evidence decisions remain open |
 | Current manuscript | **Recursive Epistemics / Rekursive Epistemik 1.8 — WIP** |
 | Publication lineage | 1.8 current WIP → 1.7 predecessor → 1.5 frozen empirical baseline |
 | Evidence policy | `implementation/test != DATA != reviewed EVID != independent replication`; release/DOI do not promote evidence |
 | AI methodology | AI assistance is explicitly disclosed; the human-AI research process is itself a methodological research object while human authorship and responsibility remain separate |
-| Playground/CUDA | Closed-loop/PAN tooling, CPU determinism fingerprints, freeze-actions/rewards, D1/D2/D3 parity contracts and Gate-IR → PTX/CUDA preflight are integrated; this is **not** a completed GPU SNN backend or scientific evidence |
+| Playground/CUDA | Bounded CPU/CUDA replay, FE-1/FE-2/FE-3, D1/D2/D3 contracts and hardware acceptance tooling exist; plasticity, broader CUDA parity and physical closed-loop acceptance remain explicitly limited and non-canonical where documented |
 | Document governance | all `docs/` and `research/` files are classified by role, status, authority, mutability, citation rule and evidence role |
 
 The authoritative machine-readable release record is [`releases/current.json`](releases/current.json). Project identity and naming rules are in [`project_identity.json`](project_identity.json) and [`NAMING.md`](NAMING.md).
@@ -348,7 +350,15 @@ python -m ruff check src tests scripts
 python -m pre_commit run --all-files
 ```
 
-The repository also uses dedicated workflows for scientific integrity, empirical-data integrity, cognition/research contracts, packaging, security and release verification. A green software gate does not by itself promote a scientific claim.
+Current source-bound baseline:
+
+- **2382 passed**, **75 skipped**, **0 failed**
+- baseline artifact: [`tests/test_baseline.json`](tests/test_baseline.json)
+- local lint/format gates: Ruff and Black pass
+- documentation consistency and scientific-maturity integrity pass
+- physical CUDA, slow large-storage and optional external-framework checks remain opt-in or host-gated
+
+The repository also uses dedicated workflows for scientific integrity, empirical-data integrity, cognition/research contracts, packaging, security and release verification. GitHub Actions status is visible on the CI badge above. A green software gate does not by itself promote a scientific claim.
 
 ---
 

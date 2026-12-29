@@ -15,6 +15,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+from src.runtime.topology_identity import TopologyIdentity
 from src.verification.parity import max_abs_error
 
 from ..driver import CudaDriver
@@ -54,6 +55,8 @@ class RecurrentInputs:
     dt_ms: float = 1.0
     synapses: SynapseConfig | None = None
     rewards: tuple[float, ...] = ()
+    neuron_ids: tuple[int, ...] | None = None
+    edge_ids: tuple[int, ...] | None = None
 
 
 def _bounded_integer(value: object, lower: int, upper: int) -> bool:
@@ -104,6 +107,12 @@ def validate_recurrent_inputs(inputs: RecurrentInputs) -> None:
     edges = len(inputs.sources)
     if edges > 65536 or len(inputs.offsets) != n + 1:
         raise ValueError("invalid incoming CSR shape")
+    if (inputs.neuron_ids is None) != (inputs.edge_ids is None):
+        raise ValueError("neuron_ids and edge_ids must be supplied together")
+    if inputs.neuron_ids is not None and inputs.edge_ids is not None:
+        TopologyIdentity(inputs.neuron_ids, inputs.edge_ids).validate_shape(
+            neurons=n, edges=edges
+        )
     for values, upper in (
         (inputs.offsets, edges),
         (inputs.sources, n - 1),

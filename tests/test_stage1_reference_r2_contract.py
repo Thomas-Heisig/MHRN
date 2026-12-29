@@ -60,3 +60,20 @@ def test_r2_authorization_requires_human_record():
         "human execution-authorization record" in x
         for x in p["execution_authorization_requirements"]["all_required"]
     )
+
+
+def test_r2_scientific_human_review_is_still_pending():
+    status = load(
+        ROOT
+        / "research"
+        / "experiments"
+        / "EXP-S1-TOPO-REFERENCE-R2-20261024"
+        / "human-review-status.json"
+    )
+    assert status["human_review_status"] == "PENDING"
+    assert status["reviewer"] is None
+    assert status["decision"] is None
+    assert status["evid_promotion_authorized"] is False
+    assert status["replication_credit_authorized"] is False
+    assert status["maturity_update_authorized"] is False
+    assert status["automatic_evidence_promotion"] is False
