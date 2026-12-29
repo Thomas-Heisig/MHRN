@@ -25,7 +25,10 @@ def test_every_existing_route_gets_one_cockpit_home() -> None:
     assert len(groups) == 7
     assert len(routes) == len(set(routes)) == len(mapped) == len(set(mapped)) == 77
     assert set(mapped) == set(routes)
-    assert all(group["default"] in sum((section[1] for section in group["sections"]), []) for group in groups)
+    assert all(
+        group["default"] in sum((section[1] for section in group["sections"]), [])
+        for group in groups
+    )
 
 
 def test_cockpit_is_read_only_and_ci_is_source_bound() -> None:
