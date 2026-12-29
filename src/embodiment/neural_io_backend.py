@@ -10,6 +10,7 @@ from dataclasses import replace
 from typing import Protocol, runtime_checkable
 
 from src.runtime.backend import (
+    AtomicLiveRewardExecutionBackend,
     BackendState,
     ExecutionBackend,
     LiveInputExecutionBackend,
@@ -113,6 +114,7 @@ class BackendTickController(Protocol):
         currents: Sequence[float],
         *,
         expected_backend: LiveInputExecutionBackend | None = None,
+        reward: float | None = None,
     ) -> StepResult: ...
 
 
@@ -305,7 +307,7 @@ class BackendNeuralIOSession:
     def output_counts(self) -> tuple[int, ...]:
         return tuple(self._output_counts)
 
-    def step(self) -> StepResult:
+    def step(self, *, reward: float | None = None) -> StepResult:
         """Advance exactly one caller-requested tick and collect logical spikes."""
         if self._completed >= self._duration_ticks:
             raise ValueError("neural-I/O session duration exhausted")
@@ -324,14 +326,29 @@ class BackendNeuralIOSession:
         for position in self._events.get(tick, ()):
             currents[position] += self._input_current
         if self.controller is None:
-            self.backend.set_external_tick(tick, currents)
+            if reward is None:
+                self.backend.set_external_tick(tick, currents)
+            else:
+                if (
+                    not isinstance(self.backend, AtomicLiveRewardExecutionBackend)
+                    or not self.backend.capabilities().supports_live_reward_input
+                ):
+                    raise RuntimeError("backend does not support atomic live reward input")
+                self.backend.set_live_tick(tick, currents, reward)
+                if self.backend.get_reward_tick(tick) != reward:
+                    raise RuntimeError("backend live reward changed before step")
             result = self.backend.step(tick)
         else:
             if self.controller.backend is not self.backend:
                 raise RuntimeError("controller no longer uses the session backend")
-            result = self.controller.run_live_input_tick(
-                tick, currents, expected_backend=self.backend
-            )
+            if reward is None:
+                result = self.controller.run_live_input_tick(
+                    tick, currents, expected_backend=self.backend
+                )
+            else:
+                result = self.controller.run_live_input_tick(
+                    tick, currents, expected_backend=self.backend, reward=reward
+                )
         if (
             type(result.tick) is not int
             or result.tick != tick + 1

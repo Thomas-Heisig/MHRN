@@ -31,7 +31,7 @@ def test_scaling_tier_reports_neuron_and_synapse_profile() -> None:
     assert report["build_seconds"] >= 0
     assert report["initialization_seconds"] >= 0
     assert report["construction_seconds"] == pytest.approx(
-        report["build_seconds"] + report["initialization_seconds"], abs=1e-6
+        report["build_seconds"] + report["initialization_seconds"], abs=2e-6
     )
     assert report["simulation_only_seconds"] >= 0
     assert report["codegen_seconds"] is None

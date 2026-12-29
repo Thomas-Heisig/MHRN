@@ -10,6 +10,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from .backend import (
+    AtomicLiveRewardExecutionBackend,
     BackendCapabilities,
     BackendCheckpoint,
     BackendState,
@@ -31,6 +32,7 @@ if TYPE_CHECKING:
     )
 
 __all__ = [
+    "AtomicLiveRewardExecutionBackend",
     "BackendCapabilities",
     "BackendCheckpoint",
     "BackendState",

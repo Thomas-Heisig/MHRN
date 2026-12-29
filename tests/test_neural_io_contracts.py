@@ -2,17 +2,24 @@ from __future__ import annotations
 
 import json
 import os
-from dataclasses import replace
+from collections.abc import Sequence
+from dataclasses import asdict, replace
 from typing import Never
 
 import pytest
 
 from src.acceleration.cuda import CUDABackend
+from src.acceleration.cuda.plasticity.contracts import REFERENCE_PLASTICITY_RULE_VERSION
+from src.acceleration.cuda.plasticity.reference import SynapseConfig
 from src.acceleration.cuda.recurrent import (
     CPUReferenceBackend,
     RecurrentInputs,
     capture_replay_backend_checkpoint,
+    cpu_recurrent_reference,
+    execute_recurrent,
+    recurrent_inputs_from_mapping,
     recurrent_inputs_to_mapping,
+    recurrent_parity,
     restore_replay_backend_checkpoint,
 )
 from src.controller.runtime import RuntimeController
@@ -261,6 +268,142 @@ def test_backend_neural_io_detects_outside_backend_advancement() -> None:
     with pytest.raises(RuntimeError, match="outside neural-I/O session"):
         session.step()
     assert backend.snapshot() == before
+
+
+@pytest.mark.parametrize(
+    "backend_type",
+    [
+        CPUReferenceBackend,
+        pytest.param(
+            CUDABackend,
+            marks=pytest.mark.skipif(
+                os.environ.get("MHRN_TEST_CUDA_HARDWARE") != "1",
+                reason="opt-in physical CUDA test",
+            ),
+        ),
+    ],
+)
+@pytest.mark.parametrize("with_controller", [False, True])
+def test_backend_neural_io_reward_continues_through_controller_and_checkpoint(
+    backend_type: type[CPUReferenceBackend] | type[CUDABackend],
+    with_controller: bool,
+) -> None:
+    class Network:
+        current_tick = 0
+        synapse_count = 1
+        queued_event_count = 0
+        neuron_count = 3
+
+        def step(self) -> Never:
+            raise AssertionError("backend must own advancement")
+
+    backend, boundary, afferent, efferent = _io_fixture(backend_type)
+    config = backend.snapshot().payload["config"]
+    assert isinstance(config, dict)
+    config["weights"] = [3.0]
+    config["voltage"] = [-49.0, -65.0, -65.0]
+    config["synapses"] = asdict(
+        SynapseConfig(
+            stdp=False,
+            stp=False,
+            weight_decay=0.0,
+            rule_version=REFERENCE_PLASTICITY_RULE_VERSION,
+        )
+    )
+    config["rewards"] = [0.0] * 4
+    backend.initialize(config, 12345)
+    controller = RuntimeController(Network(), backend=backend) if with_controller else None
+    session = _io_session(backend, boundary, afferent, efferent, controller=controller)
+    before = backend.snapshot()
+    with pytest.raises(ValueError, match="reward"):
+        session.step(reward=float("nan"))
+    assert backend.snapshot() == before
+    if controller is not None:
+        assert controller.telemetry.completed_ticks == 0
+    session.step(reward=0.0)
+    session.step(reward=1.0)
+    stream = session.snapshot()
+    checkpoint = capture_replay_backend_checkpoint(backend)  # type: ignore[arg-type]
+    expected = [session.step(reward=0.0) for _ in range(2)]
+    expected_decoded = session.decode()
+
+    restored_backend = backend_type()
+    restore_replay_backend_checkpoint(restored_backend, checkpoint)
+    restored_controller = (
+        RuntimeController(Network(), backend=restored_backend)
+        if with_controller
+        else None
+    )
+    resumed = _io_session(
+        restored_backend, boundary, afferent, efferent,
+        controller=restored_controller, continuation=stream,
+    )
+    assert [resumed.step(reward=0.0) for _ in range(2)] == expected
+    assert resumed.decode() == expected_decoded
+    if restored_controller is not None:
+        assert restored_controller.telemetry.tick == 4
+    saved_config = restored_backend.snapshot().payload["config"]
+    assert isinstance(saved_config, dict)
+    assert saved_config["rewards"] == [0.0, 1.0, 0.0, 0.0]
+    rewarded = cpu_recurrent_reference(
+        recurrent_inputs_from_mapping(saved_config, seed=12345)
+    )
+    control = cpu_recurrent_reference(
+        recurrent_inputs_from_mapping(
+            {**saved_config, "rewards": [0.0] * 4}, seed=12345
+        )
+    )
+    assert rewarded["weights"] != control["weights"]
+    if backend_type is CUDABackend:
+        candidate = execute_recurrent(
+            recurrent_inputs_from_mapping(saved_config, seed=12345)
+        )
+        outputs = candidate["outputs"]
+        assert isinstance(outputs, dict)
+        assert recurrent_parity(rewarded, outputs)["passed"] is True
+
+
+def test_backend_neural_io_rejects_unsupported_reward_without_mutation() -> None:
+    backend, boundary, afferent, efferent = _io_fixture(CPUReferenceBackend)
+    session = _io_session(backend, boundary, afferent, efferent)
+    before = backend.snapshot()
+    with pytest.raises(ValueError, match="reward-modulated plasticity"):
+        session.step(reward=1.0)
+    assert backend.snapshot() == before
+    assert session.step().tick == 1
+
+
+@pytest.mark.parametrize("with_controller", [False, True])
+def test_backend_neural_io_rejects_reward_changed_before_step(
+    with_controller: bool,
+) -> None:
+    class DroppedRewardBackend(CPUReferenceBackend):
+        def set_live_tick(
+            self, tick: int, currents: Sequence[float], reward: float
+        ) -> None:
+            super().set_live_tick(tick, currents, 0.0 if not with_controller else reward)
+
+    class Network:
+        current_tick = 0
+        synapse_count = 1
+        queued_event_count = 0
+        neuron_count = 3
+
+    backend, boundary, afferent, efferent = _io_fixture(DroppedRewardBackend)
+    config = backend.snapshot().payload["config"]
+    assert isinstance(config, dict)
+    config["synapses"] = asdict(
+        SynapseConfig(rule_version=REFERENCE_PLASTICITY_RULE_VERSION)
+    )
+    backend.initialize(config, 12345)
+    controller = RuntimeController(Network(), backend=backend) if with_controller else None
+    if controller is not None:
+        assert isinstance(backend, CPUReferenceBackend)
+        controller.add_pre_hook(lambda tick: backend.set_reward_tick(tick, 0.0))
+    session = _io_session(backend, boundary, afferent, efferent, controller=controller)
+    with pytest.raises(RuntimeError, match="live reward changed"):
+        session.step(reward=1.0)
+    assert backend.current_tick() == 0
 
 
 @pytest.mark.parametrize(

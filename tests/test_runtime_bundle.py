@@ -334,8 +334,11 @@ def test_replay_checkpoint_rejects_unstarted_backend() -> None:
         ),
     ],
 )
+@pytest.mark.parametrize("with_reward", [False, True])
 def test_runtime_bundle_restores_bounded_neural_io_session(
-    tmp_path, backend_type: type[CPUReferenceBackend] | type[CUDABackend]
+    tmp_path,
+    backend_type: type[CPUReferenceBackend] | type[CUDABackend],
+    with_reward: bool,
 ) -> None:
     inputs = RecurrentInputs(
         n_neurons=3,
@@ -349,6 +352,17 @@ def test_runtime_bundle_restores_bounded_neural_io_session(
         adaptation=(0.0,) * 3,
         neuron_ids=(100, 41, 7),
         edge_ids=(12,),
+        synapses=(
+            SynapseConfig(
+                stdp=False,
+                stp=False,
+                weight_decay=0.0,
+                rule_version=REFERENCE_PLASTICITY_RULE_VERSION,
+            )
+            if with_reward
+            else None
+        ),
+        rewards=(0.0,) * 4 if with_reward else (),
     )
     backend = backend_type()
     backend.initialize(recurrent_inputs_to_mapping(inputs), 12345)
@@ -385,14 +399,18 @@ def test_runtime_bundle_restores_bounded_neural_io_session(
         "input_current": 1000.0,
     }
     session = BackendNeuralIOSession(backend, **options)  # type: ignore[arg-type]
-    assert session.step().spikes == (41,)
+    assert session.step(reward=0.0 if with_reward else None).spikes == (41,)
+    if with_reward:
+        session.step(reward=1.0)
     stream_state = session.snapshot()
     backend_checkpoint = capture_replay_backend_checkpoint(backend)
-    expected_steps = [session.step() for _ in range(3)]
+    reward_rows = [0.0, 0.0] if with_reward else [None] * 3
+    expected_steps = [session.step(reward=reward) for reward in reward_rows]
     expected_decoded = session.decode()
+    expected_counts = session.output_counts
 
     network = _Network()
-    network.current_tick = 1
+    network.current_tick = 2 if with_reward else 1
     runtime_checkpoint = capture_runtime_checkpoint(network)  # type: ignore[arg-type]
     manifest = write_runtime_bundle(
         tmp_path / "bundle",
@@ -409,9 +427,9 @@ def test_runtime_bundle_restores_bounded_neural_io_session(
     restored = BackendNeuralIOSession(
         restored_backend, **options, continuation=bundle.codec_stream_state  # type: ignore[arg-type]
     )
-    assert [restored.step() for _ in range(3)] == expected_steps
+    assert [restored.step(reward=reward) for reward in reward_rows] == expected_steps
     assert restored.decode() == expected_decoded
-    assert restored.output_counts == (1,)
+    assert restored.output_counts == expected_counts
 
     manifest_payload = json.loads(manifest.read_text(encoding="utf-8"))
     backend_path = manifest.parent / manifest_payload["backend_checkpoint_file"]

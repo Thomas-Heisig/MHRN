@@ -39,6 +39,7 @@ does not complete follow-on research, human review or production gates.
 - [ ] Complete the 5D ablation executable runner and preflight, freeze the
   executable package and obtain execution authorization:
   [R2 design](../../research/preregistrations/PREREG-5D-MATCHED-R2.md).
+  - [x] Add a dedicated fail-closed R2 runner and synthetic six-arm preflight.
 - [ ] Obtain scientific review of the exploratory H-EMB-001-B V4 results and
   make any EVID decision separately:
   [report](../../research/experiments/EXP-EMB001B-UNSEEN-V4-20261024/report.md).

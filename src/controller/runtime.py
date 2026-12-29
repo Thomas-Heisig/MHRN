@@ -36,6 +36,7 @@ from enum import Enum
 from typing import Any, Protocol
 
 from src.runtime.backend import (
+    AtomicLiveRewardExecutionBackend,
     BackendState,
     ExecutionBackend,
     LiveInputExecutionBackend,
@@ -652,6 +653,7 @@ class RuntimeController:
         currents: Sequence[float],
         *,
         expected_backend: LiveInputExecutionBackend | None = None,
+        reward: float | None = None,
     ) -> StepResult:
         """Apply one backend input row and execute one synchronous controller tick."""
         backend = self.backend
@@ -659,6 +661,11 @@ class RuntimeController:
             raise RuntimeError("an execution backend with live input is required")
         if not backend.capabilities().supports_live_external_input:
             raise RuntimeError("backend does not support live external input")
+        if reward is not None and (
+            not isinstance(backend, AtomicLiveRewardExecutionBackend)
+            or not backend.capabilities().supports_live_reward_input
+        ):
+            raise RuntimeError("backend does not support atomic live reward input")
         if type(tick) is not int or tick < 0:
             raise ValueError("tick must be a non-negative int")
 
@@ -675,7 +682,14 @@ class RuntimeController:
                     or backend.snapshot().tick != tick
                 ):
                     raise RuntimeError("live input tick does not match backend state")
-                backend.set_external_tick(tick, currents)
+                if reward is None:
+                    backend.set_external_tick(tick, currents)
+                else:
+                    if not isinstance(backend, AtomicLiveRewardExecutionBackend):
+                        raise RuntimeError(
+                            "backend does not support atomic live reward input"
+                        )
+                    backend.set_live_tick(tick, currents, reward)
                 with self._lock:
                     self._requested_ticks += 1
                 started = time.perf_counter()
@@ -685,6 +699,7 @@ class RuntimeController:
                     backend_steps=backend_steps,
                     expected_backend=backend,
                     expected_backend_tick=tick,
+                    expected_live_reward=reward,
                 )
                 if self.backend is not backend or backend.snapshot().tick != tick + 1:
                     raise RuntimeError("backend changed during live input tick")
@@ -835,6 +850,7 @@ class RuntimeController:
         backend_steps: list[StepResult] | None = None,
         expected_backend: ExecutionBackend | None = None,
         expected_backend_tick: int | None = None,
+        expected_live_reward: float | None = None,
     ) -> int:
         spikes_total = 0
         self._phase_totals_ms = {phase: 0.0 for phase in PROFILE_PHASES}
@@ -926,6 +942,12 @@ class RuntimeController:
                         and start_tick != expected_backend_tick
                     ):
                         raise RuntimeError("backend tick changed during pre-tick hooks")
+                    if expected_live_reward is not None and (
+                        not isinstance(self.backend, AtomicLiveRewardExecutionBackend)
+                        or self.backend.get_reward_tick(start_tick)
+                        != expected_live_reward
+                    ):
+                        raise RuntimeError("backend live reward changed before step")
                     backend_step = self.backend.step(start_tick)
                     if (
                         backend_step.tick != start_tick + 1

@@ -278,6 +278,17 @@ class LiveRewardExecutionBackend(LiveInputExecutionBackend, Protocol):
 
 
 @runtime_checkable
+class AtomicLiveRewardExecutionBackend(LiveRewardExecutionBackend, Protocol):
+    """Optional atomic preparation of currents and reward for one tick."""
+
+    def set_live_tick(
+        self, tick: int, currents: Sequence[float], reward: float
+    ) -> None:
+        """Validate both inputs before changing either one."""
+        ...
+
+
+@runtime_checkable
 class NeuralIOExecutionBackend(LiveInputExecutionBackend, Protocol):
     """Live backend exposing logical neuron IDs in current dense-state order."""
 

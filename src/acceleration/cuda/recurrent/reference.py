@@ -20,6 +20,7 @@ from .state import (
     recurrent_inputs_from_mapping,
     recurrent_inputs_to_mapping,
     set_external_tick_config,
+    set_live_tick_config,
     set_reward_tick_config,
     stable_digest,
     step_payload,
@@ -85,6 +86,15 @@ class CPUReferenceBackend:
         if type(tick) is not int or tick != self._tick:
             raise ValueError("live reward tick must equal continuation cursor")
         set_reward_tick_config(self._require_config(), tick=tick, reward=reward)
+
+    def set_live_tick(
+        self, tick: int, currents: Sequence[float], reward: float
+    ) -> None:
+        if type(tick) is not int or tick != self._tick:
+            raise ValueError("live input tick must equal continuation cursor")
+        set_live_tick_config(
+            self._require_config(), tick=tick, currents=currents, reward=reward
+        )
 
     def get_reward_tick(self, tick: int) -> float:
         if type(tick) is not int or tick != self._tick:

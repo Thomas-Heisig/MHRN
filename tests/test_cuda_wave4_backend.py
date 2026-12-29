@@ -172,6 +172,15 @@ def test_live_reward_validation_is_fail_closed(
         assert backend.snapshot() == before
     backend.set_reward_tick(0, -0.5)
     assert backend.get_reward_tick(0) == -0.5
+    before = backend.snapshot()
+    for currents, reward in (
+        ([1.0, 1.0], float("nan")),
+        ([float("nan"), 1.0], 0.5),
+        ([1.0], 0.5),
+    ):
+        with pytest.raises(ValueError):
+            backend.set_live_tick(0, currents, reward)
+        assert backend.snapshot() == before
     with pytest.raises(ValueError, match="reward"):
         backend.get_reward_tick(1)
     plastic = _versioned_plastic_inputs()

@@ -297,6 +297,21 @@ def set_reward_tick_config(
     config["rewards"] = rewards
 
 
+def set_live_tick_config(
+    config: dict[str, object],
+    *,
+    tick: int,
+    currents: Sequence[float],
+    reward: float,
+) -> None:
+    """Validate both live inputs before changing the replay configuration."""
+    updated = dict(config)
+    set_external_tick_config(updated, tick=tick, currents=currents)
+    set_reward_tick_config(updated, tick=tick, reward=reward)
+    config["external"] = updated["external"]
+    config["rewards"] = updated["rewards"]
+
+
 def prefix_inputs(inputs: RecurrentInputs, ticks: int) -> RecurrentInputs:
     if not 1 <= ticks <= inputs.ticks:
         raise ValueError("prefix ticks outside configured range")
