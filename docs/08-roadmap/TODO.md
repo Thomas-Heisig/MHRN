@@ -22,6 +22,9 @@ does not complete follow-on research, human review or production gates.
     the existing Brian 2 calibration paths, with fail-closed D1/D2 checks:
     [fixture scope](../../research/verification/simulator_benchmarks/README.md).
     This is not a native Brian 2 `Synapses` adapter or a scientific freeze.
+  - [x] Bind a five-workload engineering preparation manifest to the Stage-1
+    fixture and verify existing adapter output shapes. The remaining workloads
+    are specifications, not executed or matched cross-framework comparisons.
   - [ ] Add the remaining recurrent/plastic/sparse workloads, an appropriate
     restricted adapter and separately measured build, initialization,
     simulation and memory phases before calling the full suite complete.

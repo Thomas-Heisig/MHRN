@@ -231,6 +231,10 @@ def test_live_reward_matches_fixed_replay_and_survives_checkpoint(
     live = backend_type()
     live.initialize(recurrent_inputs_to_mapping(inputs), 12345)
     first = live.step(0)
+    before = live.snapshot()
+    with pytest.raises(ValueError, match="continuation cursor"):
+        live.set_reward_tick(0, 1.0)
+    assert live.snapshot() == before
     live.set_reward_tick(1, 1.0)
     checkpoint = capture_replay_backend_checkpoint(live)
     live_steps = (first, *(live.step(tick) for tick in range(1, 5)))

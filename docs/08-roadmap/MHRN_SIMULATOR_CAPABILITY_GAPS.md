@@ -117,7 +117,9 @@ Create stable workloads with frozen versions and manifests: point-neuron baselin
 The [Stage-1 engineering fixtures](../../research/verification/simulator_benchmarks/README.md)
 lock a single-neuron trajectory and a two-neuron fixed-delay probe with explicit
 Brian 2 mappings and D1/D2 comparisons. These do not yet provide the full
-recurrent/plastic/sparse suite or separately measured benchmark phases.
+recurrent/plastic/sparse suite or separately measured benchmark phases across
+frameworks. A five-workload engineering manifest prepares these further
+workloads without claiming they were executed or matched.
 
 ### WP-INTEROP-1 — Brian 2 reference adapter
 
