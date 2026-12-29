@@ -27,5 +27,6 @@ test('CUDA FE3 integration status is visible in the correct workspaces', async (
 
   await selectRoute(page, 'old', 'overview');
   await expect(page.locator('#mhrn-acceleration-old')).toBeVisible();
-  await expect(page.locator('#mhrn-acceleration-old')).toContainText('OLD-Regel');
+  await expect(page.locator('#mhrn-acceleration-old')).toContainText('Integrationsregel');
+  await expect(page.locator('#mhrn-acceleration-old')).toContainText('aktiv nutzbar');
 });

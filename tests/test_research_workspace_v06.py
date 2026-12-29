@@ -29,7 +29,34 @@ def test_research_workspace_is_owned_by_central_workspace_router() -> None:
     assert "files: {" in router
     assert 'selectRoute("files", "browse")' in router
     assert 'label: "Wissenschaft"' in router
-    assert 'label: "OLD"' in router
+    assert 'label: "Ansichten & Werkzeuge"' in router
+    assert 'label: "OLD"' not in router
+    taxonomy = (STATIC / "frontend" / "cockpit-navigation.js").read_text(
+        encoding="utf-8"
+    )
+    groups = json.loads(taxonomy.split("Object.freeze(", 1)[1].split(");", 1)[0])
+    route_homes = {
+        key: group["id"]
+        for group in groups
+        for _, keys in group["sections"]
+        for key in keys
+    }
+    for route in (
+        "science/observatory",
+        "science/experiments",
+        "old/science-registry",
+        "old/science-data",
+    ):
+        assert route_homes[route] == "research"
+    for route in (
+        "science-network",
+        "science-cellmodel",
+        "science-dynamics",
+        "science-inspect",
+        "science-snn",
+        "science-recurrent",
+    ):
+        assert route_homes[f"old/{route}"] == "being"
     assert "research-workspace-tabs" not in controller
     assert "installResearchWorkspaceStyle" not in controller
     assert "brain5d:open-file" in (

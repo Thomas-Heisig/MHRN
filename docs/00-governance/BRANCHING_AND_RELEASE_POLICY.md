@@ -72,6 +72,44 @@ A release may merge to `main` only when all applicable conditions are satisfied:
 
 A release or DOI never substitutes for Human Review or independent replication.
 
+## Source-bound verification refresh
+
+`Verification Refresh` runs the actual baseline and determinism generators only
+for a successful, completed `Continuous Integration` **push** run on the
+current `develop` head in this repository. A pull-request run, fork, cancelled
+or failed job, older source, or newer CI attempt cannot authorize a refresh.
+Every required CI job, including security and the aggregate `ci-status` job,
+must have succeeded; only the declared opt-in `large-storage` job may be skipped.
+
+The refresh checks the same completed CI run both before testing and afterward,
+records its run ID, attempt, source SHA and per-job results separately from its
+own verification run, and refuses to publish if `develop` advanced. Only the
+native verification artifacts and test baseline may be committed, without a
+force push. The dashboard rejects historical self-reported refresh status as
+current full-CI provenance; the historical proof files are retained. For a
+temporary platform-specific backport, the actual installed runtime receipt is
+recorded separately; a passed Linux technical CI and scientific verification
+remain distinct from global deployment/package approval. The latter remains
+not ready while supported installation platforms are unverified.
+
+During the develop-first rollout, the automatic `workflow_run` trigger becomes
+active when this workflow definition reaches the default branch. For the first
+refresh beforehand, dispatch `Verification Refresh` explicitly on **develop**
+with the actual completed successful develop-push `ci_run_id`; a PR check ID or
+an earlier source cannot be substituted. A passed verification gate is not an
+exception to the release-branch policy or scientific review requirements.
+
+The reusable isolated-experiment workflow accepts only reviewed runner,
+verifier and regression-test tuples tied to exact preregistration bytes.
+Already persisted DATA is verified without rerunning the archived experiment.
+New execution requires the clean current `develop` checkout, an authentic
+source-bound CI receipt revalidated against GitHub and an explicitly globally
+ready gate before running and again before uploading a new bundle. Workflow
+inputs are not interpolated into shell commands. Other preregistrations must be
+registered deliberately, rather than executed by arbitrary paths. Experiment
+workflows do not overwrite full-CI release provenance with their own run status;
+historical DATA and review records remain intact.
+
 ## Emergency fixes
 
 A production/release emergency starts from `main` on a branch such as:

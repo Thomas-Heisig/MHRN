@@ -106,7 +106,7 @@ function buildPalette() {
   dialog.innerHTML = `
     <form method="dialog" class="experience-dialog-frame">
       <header><div><span class="experience-eyebrow">COMMAND PALETTE</span><h2>Navigate MHRN</h2></div><button value="cancel" aria-label="Close">×</button></header>
-      <label class="experience-command-search"><span>⌕</span><input type="search" autocomplete="off" placeholder="Bereich, Funktion oder alte Route suchen …" data-experience-search></label>
+      <label class="experience-command-search"><span>⌕</span><input type="search" autocomplete="off" placeholder="Bereich, Funktion oder Route suchen …" data-experience-search></label>
       <div class="experience-command-results" data-experience-results></div>
       <footer><span><kbd>↑</kbd><kbd>↓</kbd> wählen</span><span><kbd>Enter</kbd> öffnen</span><span><kbd>Esc</kbd> schließen</span></footer>
     </form>`;
@@ -123,7 +123,7 @@ function commandItems() {
   const architecture = window.MHRNWorkspaceArchitecture;
   const cockpitItems = architecture?.navigationEntries?.map(item => ({
     id: `route:${item.key}`, icon: "⌕", label: item.label,
-    meta: `${item.groupLabel} · ${item.section} · ${item.key}`,
+    meta: `${item.groupLabel} · ${item.section} · ${item.key}${item.searchTerms ? ` · ${item.searchTerms}` : ""}`,
     run: () => architecture.selectRoute(item.area, item.route),
   }));
   const workspaceItems = cockpitItems || Object.entries(WORKSPACES).map(([id, meta]) => ({
@@ -169,6 +169,7 @@ function runCommand(item) {
 }
 
 function handlePaletteKeys(event) {
+  if (event.key === "Escape") { event.preventDefault(); document.getElementById("experience-command-palette")?.close(); return; }
   if (!["ArrowDown", "ArrowUp", "Enter"].includes(event.key)) return;
   const buttons = [...document.querySelectorAll(".experience-command-item")];
   if (!buttons.length) return;

@@ -139,25 +139,25 @@ const AREAS = Object.freeze({
     ],
   },
   playground: {
-    number: "PG", label: "Playground", subtitle: "Exploration & Baukasten", owner: "playground",
-    purpose: "Nicht-kanonische Exploration von Neuronen, Netzen, Hyperzuständen und PAN-Ideen unter harter Nicht-Evidenz-Grenze.",
-    howto: ["Bausteine neutral kombinieren.", "PAN und andere Läufe nur explorativ interpretieren.", "Für Forschung neue Hypothese, Preregistration und kanonischen Lauf erzeugen."],
+    number: "07", label: "Experimentierlabor", subtitle: "Modelle & funktionelle Versuche", owner: "playground",
+    purpose: "Modelle, neuronale Netze, PAN, Rückkopplung und kontrollierte Testläufe konfigurieren, beobachten und vergleichen. Der Laufvertrag entscheidet über die registrierten Ergebnisse.",
+    howto: ["Modelle und Bausteine nach der Fragestellung kombinieren.", "PAN sowie offene und geschlossene Rückkopplung mit nachvollziehbaren Kontrollbedingungen vergleichen.", "Für kanonische DATA/EVID-Ergebnisse den registrierten Forschungsworkflow mit Protokoll und Review verwenden."],
     contracts: ["/api/playground/catalog", "/api/playground/sessions"],
     routes: [
       ["overview", "Übersicht", "playground"],
-      ["builder", "Builder", "playground", "generated", "builder"],
-      ["pan", "PAN-Kern", "playground", "focus", "#pg-pan-settings"],
-      ["cuda", "CUDA & Parität", "playground", "focus", "#pg-cuda-controls"],
+      ["builder", "Modellbaukasten & Versuchsaufbau", "playground", "generated", "builder"],
+      ["pan", "PAN, Open Loop & Feedback", "playground", "focus", "#pg-pan-settings"],
+      ["cuda", "Rechenbackend & CUDA-Parität", "playground", "focus", "#pg-cuda-controls"],
       ["pan-live", "PAN Live", "playground", "focus", "#pg-pan-live-monitor"],
       ["run", "Lauf & Auswertung", "playground", "generated", "run"],
       ["sessions", "Sessions", "playground", "generated", "sessions"],
-      ["catalog", "Bausteine", "playground", "generated", "catalog"],
+      ["catalog", "Modell- und Bausteinkatalog", "playground", "generated", "catalog"],
     ],
   },
   old: {
-    number: "OLD", label: "OLD", subtitle: "Archiv & Reserve", owner: "old",
-    purpose: "Vollständig erhaltene frühere Ansichten; die aktuelle Hauptnavigation ordnet sie fachlich ein. Nichts wird gelöscht.",
-    howto: ["Ansichten nach ihrem Herkunftsbereich auswählen.", "Das Archiv bleibt als Kompatibilitätsansicht erhalten.", "Eine spätere Reaktivierung oder Integration erfolgt bewusst und einzeln."],
+    number: "", label: "Ansichten & Werkzeuge", subtitle: "Fach- und Detailansichten", owner: "old",
+    purpose: "Direkter Zugang zu funktionsfähigen System-, Netzwerk-, Körper-, Lern- und Forschungsansichten. Dieselben Ansichten liegen auch in ihren fachlichen Arbeitsbereichen.",
+    howto: ["Ansichten nach ihrem Zweck auswählen oder über die Funktionssuche öffnen.", "Die Übersicht verbindet die vorhandenen Fachansichten; sie erzeugt keine doppelten Bedienflächen.", "Eine Einordnung als wissenschaftliche Evidenz ergibt sich ausschließlich aus dem jeweiligen Protokoll und Review."],
     contracts: [],
     routes: [
       ["overview", "Übersicht", "old"],
@@ -169,7 +169,7 @@ const AREAS = Object.freeze({
       ["dashboard-snapshot", "Dashboard · Snapshot", "overview", "overview", "snapshot"],
 
       ["science-network", "Wissenschaft · Netzwerk", "network", "view", "visual"],
-      ["science-cellmodel", "Wissenschaft · Cell Modell", "network", "focus", "#mhrn-neuron-model-science"],
+      ["science-cellmodel", "Zellmodell · Izhikevich und weitere Modelle", "network", "focus", "#mhrn-neuron-model-science"],
       ["science-dynamics", "Wissenschaft · Dynamik", "network", "view", "dynamics"],
       ["science-inspect", "Wissenschaft · Inspektor", "network", "view", "inspect"],
       ["science-data", "Wissenschaft · Daten", "network", "view", "data"],
@@ -180,9 +180,9 @@ const AREAS = Object.freeze({
       ["wesen-live", "Runtime & Wesen · Wesen Live", "wesen", "focus", ".wesen-layout,#mhrn-runtime-io"],
       ["wesen-anatomy", "Runtime & Wesen · Anatomie", "embodiment", "embodiment", "anatomy"],
       ["wesen-connections", "Runtime & Wesen · Verbindungen", "embodiment", "embodiment", "connections"],
-      ["wesen-pipeline", "Runtime & Wesen · Pipeline", "embodiment", "embodiment", "pipeline"],
+      ["wesen-pipeline", "Sensor-Aktor-Pipeline & Feedback", "embodiment", "embodiment", "pipeline"],
       ["wesen-clock", "Runtime & Wesen · Runtime-Clock", "embodiment", "embodiment", "clock"],
-      ["wesen-self", "Runtime & Wesen · Selbstbild", "embodiment", "embodiment", "self"],
+      ["wesen-self", "Runtime & Wesen · Selbstbild", "wesen", "focus", "[data-wesen-panel='self-model']"],
       ["wesen-neuron", "Runtime & Wesen · Neuron", "wesen", "focus", "#mhrn-runtime-neuron"],
       ["wesen-cognition", "Runtime & Wesen · Kognition", "wesen", "focus", "#mhrn-cognition"],
       ["wesen-profile", "Runtime & Wesen · Profil", "wesen", "focus", "#wesen-profile-identity"],
@@ -192,7 +192,7 @@ const AREAS = Object.freeze({
       ["wesen-recurrent", "Runtime & Wesen · Rekurrenz", "wesen", "focus", "#mhrn-runtime-recurrent"],
 
       ["control-runtime", "Control · Runtime", "control", "focusOnly", "#control-causal-flow,#runtime-control-card"],
-      ["control-experiments", "Control · Experiment Mode", "control", "focusOnly", "#experiment-panel"],
+      ["control-experiments", "Experiment-Modus · Laufsteuerung", "control", "focusOnly", "#experiment-panel"],
       ["control-snn", "Control · SNN-Parameter", "settings", "focus", "#mhrn-small-snn-control"],
       ["control-recurrent", "Control · Rekurrenz", "settings", "focus", "#mhrn-recurrent-control"],
     ],
@@ -265,8 +265,8 @@ function createGeneratedWorkspace(id, label, kicker) {
 }
 
 function ensureGeneratedWorkspaces() {
-  createGeneratedWorkspace("playground", "Playground", "EXPLORATION · NON-CANONICAL");
-  createGeneratedWorkspace("old", "OLD", "ARCHIV · RESERVE");
+  createGeneratedWorkspace("playground", "Experimentierlabor", "MODELLE · VERSUCHSAUFBAU");
+  createGeneratedWorkspace("old", "Ansichten & Werkzeuge", "FACHANSICHTEN");
   const settings = createGeneratedWorkspace("appsettings", "Settings", "APPLICATION");
   if (settings && !byId("appsettings-content")) settings.insertAdjacentHTML("beforeend", `
     <div id="appsettings-content" class="mhrn-generated-panels">
@@ -443,6 +443,33 @@ function resetWorkspaceVisibility(workspace) {
   });
 }
 
+function focusRouteTargets(root, selector, routeTag, focusOnly = false) {
+  if (!root) return;
+  const candidates = [...root.querySelectorAll(`${selector},[data-mhrn-route="${routeTag}"]`)];
+  // A whole-panel target includes its descendants. Processing an overlapping
+  // nested target again would incorrectly isolate siblings inside that panel.
+  const targets = candidates.filter((node) => !candidates.some((other) => other !== node && other.contains(node)));
+  const onPath = (node) => targets.some((target) => node === target || node.contains(target));
+  for (const target of targets) {
+    for (let node = target; node && node !== root; node = node.parentElement) {
+      setRouteElementVisibility(node, true);
+      if (node instanceof HTMLDetailsElement) node.open = true;
+      if (node === target) continue;
+      for (const sibling of node.children) {
+        if (onPath(sibling) || isPersistent(sibling) || sibling.hidden) continue;
+        sibling.setAttribute("data-mhrn-focus-sibling", "");
+        setRouteElementVisibility(sibling, false);
+      }
+    }
+  }
+  if (focusOnly) {
+    for (const node of root.children) {
+      if (isPersistent(node) || node.matches(".workspace-header,.mhrn-context-nav,.mhrn-breadcrumb-bar")) continue;
+      setRouteElementVisibility(node, onPath(node));
+    }
+  }
+}
+
 function showRouteContent(areaId, route) {
   const [id, label, workspace, action, arg] = route;
 
@@ -493,9 +520,14 @@ function showRouteContent(areaId, route) {
   if (action === "embodiment") {
     const root = rootFor(workspace);
     if (root) {
-      root.querySelectorAll(".embodiment-subpanel").forEach((panel) => {
-        setRouteElementVisibility(panel, panel.dataset.subpanel === arg);
-      });
+      const panels = [...root.querySelectorAll(".embodiment-subpanel")];
+      panels.forEach((panel) => setRouteElementVisibility(panel, panel.dataset.subpanel === arg));
+      // These controls are real sections of the existing anatomy panel, not
+      // separate duplicated subtabs. Historical route IDs still address them.
+      const existingTarget = { connections: ".connection-manager", pipeline: ".embodiment-loop", clock: ".runtime-clock-panel" }[arg];
+      if (!panels.some(panel => panel.dataset.subpanel === arg) && existingTarget) {
+        focusRouteTargets(root, existingTarget, `${areaId}:${id}`, true);
+      }
     }
     return;
   }
@@ -518,33 +550,7 @@ function showRouteContent(areaId, route) {
   // Focus targets can be nested. Reveal their ancestor paths and isolate
   // sibling branches without globally opening the rest of a workspace.
   if ((action === "focus" || action === "focusOnly") && arg) {
-    const root = rootFor(workspace);
-    if (!root) return;
-    const routeTag = `${areaId}:${id}`;
-    const candidates = [...root.querySelectorAll(`${arg},[data-mhrn-route="${routeTag}"]`)];
-    // A whole-panel target includes its descendants. Processing an overlapping
-    // nested target again would incorrectly isolate siblings inside that panel.
-    const targets = candidates.filter((node) => !candidates.some((other) => other !== node && other.contains(node)));
-    const onPath = (node) => targets.some((target) => node === target || node.contains(target));
-    for (const target of targets) {
-      for (let node = target; node && node !== root; node = node.parentElement) {
-        setRouteElementVisibility(node, true);
-        // Reveal only the grouped Playground section containing this route.
-        if (node instanceof HTMLDetailsElement) node.open = true;
-        if (node === target) continue;
-        for (const sibling of node.children) {
-          if (onPath(sibling) || isPersistent(sibling) || sibling.hidden) continue;
-          sibling.setAttribute("data-mhrn-focus-sibling", "");
-          setRouteElementVisibility(sibling, false);
-        }
-      }
-    }
-    if (action === "focusOnly") {
-      for (const node of root.children) {
-        if (isPersistent(node) || node.matches(".workspace-header,.mhrn-context-nav,.mhrn-breadcrumb-bar")) continue;
-        setRouteElementVisibility(node, onPath(node));
-      }
-    }
+    focusRouteTargets(rootFor(workspace), arg, `${areaId}:${id}`, action === "focusOnly");
     return;
   }
 
@@ -648,7 +654,7 @@ function applyRoute(areaId, route) {
 
     // Set overview visibility — skip for publication (direct content tab)
     if (areaId !== "publication") {
-      setOverview(areaId, id === "overview");
+      setOverview(areaId, id === "overview", workspace);
     }
 
     // RUN RECONCILIATION — this is the central visibility authority
@@ -665,9 +671,10 @@ function showGenerated(workspace, id) {
   });
 }
 
-function setOverview(areaId, visible) {
-  const area = AREAS[areaId];
-  const root = rootFor(area.owner);
+function setOverview(areaId, visible, workspace) {
+  // Compatibility routes can target a different workspace than their area's overview.
+  // Clear overview hiding on the actual owner before reconciling its detail panels.
+  const root = rootFor(workspace);
   if (!root) return;
   const overview = root.querySelector(`[data-area-overview="${areaId}"]`);
   if (overview) overview.hidden = !visible;

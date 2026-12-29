@@ -80,8 +80,8 @@ function ensurePanels() {
     playground: panel(
       "mhrn-acceleration-playground",
       playgroundHost,
-      "Playground → MHRN Integrationsbrücke",
-      "Welche Playground-Bausteine bereits kanonisch sind und welches Gate als Nächstes fehlt."
+      "Experimentierlabor → MHRN Integrationsbrücke",
+      "Welche Modell- und Testbausteine bereits kanonisch sind und welches Gate als Nächstes fehlt."
     ),
     release: panel(
       "mhrn-acceleration-release",
@@ -99,8 +99,8 @@ function ensurePanels() {
     old: panel(
       "mhrn-acceleration-old",
       oldHost,
-      "Archivierte Integrationsflächen",
-      "OLD bleibt funktionsfähig, ist aber kein automatischer Promotion-Pfad in den MHRN-Core."
+      "Integrationsstatus der Fachansichten",
+      "Die Fachansichten bleiben aktiv nutzbar. Ihr Integrationsstatus ergibt sich aus dem jeweiligen Vertrag und Gate."
     ),
   };
 }
@@ -157,9 +157,9 @@ function oldMarkup(catalog) {
   const old = (catalog?.candidates || []).find((item) => item.element_id === "old_frontend_views");
   const routes = old?.old_routes || [];
   return `
-    <div class="mhrn-accel-boundary"><strong>OLD-Regel:</strong> Aufbewahren statt löschen. Reaktivierung erfolgt explizit; Archivansichten werden nicht stillschweigend kanonisch.</div>
-    <p><strong>${routes.length}</strong> Integrations-/Kompatibilitätsrouten sind im Promotion-Katalog ausdrücklich als OLD markiert.</p>
-    <p>${escapeHtml(routes.join(", ") || "Keine expliziten OLD-Routen gemeldet.")}</p>
+    <div class="mhrn-accel-boundary"><strong>Integrationsregel:</strong> Fachansichten bleiben aktiv nutzbar; eine kanonische Integration benötigt die ausgewiesenen Gate-Nachweise.</div>
+    <p><strong>${routes.length}</strong> Kompatibilitätsrouten sind im Promotion-Katalog unter der technischen Kennung OLD verzeichnet.</p>
+    <p>${escapeHtml(routes.join(", ") || "Keine Kompatibilitätsrouten gemeldet.")}</p>
   `;
 }
 

@@ -12,6 +12,12 @@ export const COCKPIT_LAYOUT = Object.freeze([
         [
           "dashboard/overview"
         ]
+      ],
+      [
+        "Ansichten & Werkzeuge",
+        [
+          "old/overview"
+        ]
       ]
     ]
   },
@@ -183,11 +189,10 @@ export const COCKPIT_LAYOUT = Object.freeze([
         ]
       ],
       [
-        "Dokumente & Archiv",
+        "Dateien & Dokumente",
         [
           "files/overview",
-          "files/browse",
-          "old/overview"
+          "files/browse"
         ]
       ],
       [
@@ -206,12 +211,12 @@ export const COCKPIT_LAYOUT = Object.freeze([
   {
     "id": "playground",
     "number": "07",
-    "label": "Playground",
-    "subtitle": "Exploration · keine EVID",
+    "label": "Experimentierlabor",
+    "subtitle": "Modelle, Rückkopplung, Testläufe",
     "default": "playground/overview",
     "sections": [
       [
-        "Baukasten",
+        "Modelle & Aufbau",
         [
           "playground/overview",
           "playground/builder",
@@ -219,7 +224,7 @@ export const COCKPIT_LAYOUT = Object.freeze([
         ]
       ],
       [
-        "PAN & CUDA",
+        "PAN, Rückkopplung & Rechenbackend",
         [
           "playground/pan",
           "playground/cuda",
@@ -237,6 +242,21 @@ export const COCKPIT_LAYOUT = Object.freeze([
   }
 ]);
 
+// Search hints describe existing controls; they never create routes or infer evidence.
+const ROUTE_TERMS = Object.freeze({
+  "old/science-cellmodel": "Izhikevich LIF AdEx Zellmodell Neuron Parameter Modellgleichung",
+  "settings/parameters": "Izhikevich LIF Kalibrierung Konfiguration Modellparameter",
+  "old/wesen-pipeline": "Feedback Rückkopplung Open Loop Closed Loop Sensor Aktor",
+  "old/wesen-live": "Wesen Live Embodiment Körper Sensoren Aktoren Feedback",
+  "science/experiments": "Forschungsworkflow Preregistration Kontrollbedingungen Kalibrierung",
+  "playground/builder": "Izhikevich Open Loop Openloop Closed Loop Closedloop Feedback PAN neuron models Presets Reiz Lernen Neural I/O",
+  "playground/pan": "PAN Hyperstate Open Loop Openloop Closed Loop Closedloop Feedback Rückkopplung Dg",
+  "playground/cuda": "CUDA FE-3 Parität Rechenbackend GPU CPU Diagnostik",
+  "playground/pan-live": "PAN Live Monitor Telemetrie Rückkopplung Signal",
+  "playground/run": "Laufauswertung Replay Analyse Neuronen Netzwerk Feedback",
+  "playground/catalog": "Modelle Izhikevich PAN Katalog Neuron Synapse Plastizität",
+});
+
 export function buildCockpitRegistry(areas) {
   const all = new Map(Object.entries(areas).flatMap(([area, definition]) =>
     definition.routes.map((route) => [`${area}/${route[0]}`, { area, route: route[0], label: route[1], owner: route[2], action: route[3], argument: route[4], originalArea: definition.label }])));
@@ -248,7 +268,7 @@ export function buildCockpitRegistry(areas) {
         if (!all.has(key) || used.has(key)) throw new Error(`Invalid cockpit route: ${key}`);
         used.add(key);
         const route = all.get(key);
-        entries.push({ ...route, key, group: group.id, groupLabel: group.label, section,
+        entries.push({ ...route, key, group: group.id, groupLabel: group.label, section, searchTerms: ROUTE_TERMS[key] || "",
           label: route.route === "overview" && route.area !== "publication" ? `${route.originalArea} · Übersicht` : route.label });
       }
     }

@@ -125,11 +125,13 @@ def test_scoped_artifact_accepts_crlf_working_tree(tmp_path: Path) -> None:
 
 
 def test_ci_provenance_loads_when_source_digest_matches(tmp_path: Path) -> None:
+    from tests.ci_receipt_fixture import synthetic_ci_receipt
+
     (tmp_path / "src").mkdir()
     (tmp_path / "src" / "module.py").write_text("value = 1\n", encoding="utf-8")
     digest = compute_source_tree_digest(tmp_path)
     baseline = {
-        "tested_commit": "verified-head",
+        "tested_commit": "a" * 40,
         "tested_tree_digest": digest,
         "full_collection": {"collection_errors": 0},
         "full_suite": {"passed": 1, "failed": 0, "skipped": 0},
@@ -143,16 +145,12 @@ def test_ci_provenance_loads_when_source_digest_matches(tmp_path: Path) -> None:
     (artifact_dir / "phase_b_gate_status.json").write_text(
         json.dumps(
             {
+                "schema_version": 2,
                 "source_freeze": {
-                    "commit": "verified-head",
+                    "commit": "a" * 40,
                     "tested_tree_digest": digest,
                 },
-                "continuous_integration": {
-                    "workflow": "CI",
-                    "run_id": 1,
-                    "head_sha": "verified-head",
-                    "conclusion": "success",
-                },
+                "continuous_integration": synthetic_ci_receipt("a" * 40),
             }
         ),
         encoding="utf-8",
