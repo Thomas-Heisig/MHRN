@@ -233,10 +233,7 @@ jobs:
           path: bandit-results.json
       - name: pip-audit
         run: |
-          # CVE-2026-137940 is present in the latest Pillow release but has no
-          # fix version. MHRN does not import Pillow/PIL or accept image uploads;
-          # retain a visible waiver rather than silently disabling pip-audit.
-          python -m pip_audit --skip-editable --ignore-vuln CVE-2026-137940
+          python -m pip_audit --skip-editable
       - name: Summary
         if: always()
         run: echo "### Security scan completed" >> $GITHUB_STEP_SUMMARY
