@@ -345,6 +345,27 @@ class LearningEngine:
             total_update_ms=self._total_update_ms,
         )
 
+    def checkpoint_state(
+        self,
+    ) -> tuple[list[dict[str, object]], list[dict[str, object]]]:
+        """Return continuation-critical traces and queued rewards."""
+        learning_states: list[dict[str, object]] = []
+        for (pre_id, target_id), state in sorted(self._states.items()):
+            learning_states.append(
+                {
+                    "pre_id": pre_id,
+                    "target_id": target_id,
+                    "last_pre_tick": state.last_pre_tick,
+                    "last_post_tick": state.last_post_tick,
+                    "eligibility_value": state.eligibility.value,
+                    "eligibility_last_tick": state.eligibility.last_tick,
+                }
+            )
+        pending_rewards: list[dict[str, object]] = []
+        for reward in self._pending_rewards:
+            pending_rewards.append({"value": reward.value, "tick": reward.tick})
+        return learning_states, pending_rewards
+
     @property
     def is_attached(self) -> bool:
         """Return whether the engine is attached to the network."""

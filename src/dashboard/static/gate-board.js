@@ -680,20 +680,28 @@ async function loadReleaseTimeline() {
  */
 export function renderGateBoard(state) {
   const data = state.gate;
-  if (!data) {
-    const overallEl = $('gate-overall');
-    if (overallEl) {
-      overallEl.textContent = 'unavailable';
-      overallEl.className = 'gate-badge gate-failed';
-    }
-    return;
+  // Scientific Gate, exact CI and global release readiness are independent.
+  // Never reuse the legacy scientific `overall` field as release approval.
+  const scientific = data?.scientific_gate?.overall || data?.overall || 'unavailable';
+  const ci = data?.ci_status?.status || 'unknown';
+  const readiness = data?.release_readiness?.overall || (data ? 'not_ready' : 'unavailable');
+  for (const [id, value, style] of [
+    ['gate-scientific', scientific, scientific],
+    ['gate-ci', ci, ci],
+    ['gate-overall', readiness, readiness === 'ready' ? 'passed' : readiness === 'unavailable' ? 'failed' : 'pending'],
+  ]) {
+    const badge = $(id);
+    if (badge) { badge.textContent = value; badge.className = `gate-badge gate-${style}`; }
   }
-
-  const overallEl = $('gate-overall');
-  if (overallEl) {
-    overallEl.textContent = data.overall || 'pending';
-    overallEl.className = `gate-badge gate-${data.overall || 'pending'}`;
+  const blockers = $('gate-release-blockers');
+  if (blockers) {
+    const values = Array.isArray(data?.release_readiness?.blockers) ? data.release_readiness.blockers : [];
+    blockers.replaceChildren(...values.map(value => {
+      const item = document.createElement('li'); item.textContent = String(value); return item;
+    }));
+    blockers.hidden = values.length === 0;
   }
+  if (!data) return;
 
   if (data.live_runtime) {
     renderLiveRuntime(data.live_runtime);

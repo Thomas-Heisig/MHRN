@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "owner": "research.external_review",
+  "status": "PROGRAMME_READY_REAL_EXECUTION_NOT_RECORDED",
+  "automatic_collection": false,
+  "automatic_evidence_promotion": false,
+  "independent_administration": {
+    "status": "NOT_APPOINTED",
+    "administrator_identity": null,
+    "role": null,
+    "conflicts_disclosed": null,
+    "access_scope": null,
+    "reviewed_at": null
+  },
+  "pilot": {
+    "status": "NOT_EXECUTED",
+    "instrument_version": "1.0.0",
+    "instrument_sha256": "a61ef0c24716684d4f07ed3541ad11878fe1f4c976f3755c7a04e1802cc88ab4",
+    "reviewed_material_revision": "fc2a8de9161480191658148b73a545449ce33ce7",
+    "participant_count": null,
+    "report_artifact": null,
+    "wording_changed": null,
+    "analysis_plan_frozen": false
+  },
+  "cohorts_and_waves": {
+    "freeze_required": true,
+    "waves": [],
+    "required_per_wave": [
+      "wave_id",
+      "cohort",
+      "population",
+      "instrument_version",
+      "instrument_sha256",
+      "reviewed_material_revision",
+      "commit",
+      "administrator",
+      "conflicts",
+      "consent_process",
+      "retention",
+      "withdrawal",
+      "privacy_basis",
+      "ethics_decision",
+      "freeze_digest"
+    ]
+  },
+  "real_execution_gates": [
+    "independent administrator appointed and conflict disclosure recorded",
+    "pilot participants recruited only under an authorized privacy/ethics process",
+    "pilot wording, consent and analysis plan independently reviewed",
+    "each cohort/wave frozen before collection",
+    "private response storage, withdrawal and backup procedures tested",
+    "actual qualified reviewers and institutional decision recorded separately"
+  ],
+  "claim_boundary": "This record binds the external-review administration programme and freeze shape. It does not appoint a person, execute a pilot, freeze a real cohort/wave or approve scientific or ethics outcomes."
+}

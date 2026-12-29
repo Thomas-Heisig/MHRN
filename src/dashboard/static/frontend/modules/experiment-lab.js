@@ -125,7 +125,7 @@ function relocateObservatory() {
   metrics.dataset.mhrnRoute = "science:observatory";
   if (metrics.parentElement !== research) research.appendChild(metrics);
   const isObservatory = document.body.dataset.currentArea === "science" && document.body.dataset.currentRoute === "observatory";
-  if (!isObservatory) setVisibility(metrics, false);
+  setVisibility(metrics, isObservatory);
 }
 
 function organizeStaticWorkflow() {

@@ -89,7 +89,13 @@ def _run_command_case(
         "command": command,
     }
     if parse_report:
-        result["report"] = _last_json_object(completed.stdout)
+        parsed_report = _last_json_object(completed.stdout)
+        result["report"] = parsed_report
+        result["passed"] = (
+            completed.returncode == 0
+            and parsed_report is not None
+            and parsed_report.get("passed") is True
+        )
     return result
 
 
@@ -234,7 +240,8 @@ def main() -> int:
             label="FROZEN_ENVIRONMENT_FE3_CPU_CUDA_D3C",
             command=[
                 sys.executable,
-                "scripts/run_fe_acceptance.py",
+                "-m",
+                "scripts.run_fe_acceptance",
                 "--manifest",
                 str(Path(args.manifest)),
                 "--require-cuda",
@@ -242,6 +249,9 @@ def main() -> int:
             env=env,
             parse_report=True,
         )
+        fe3_report = fe3.get("report")
+        if not isinstance(fe3_report, dict) or fe3_report.get("cuda_d3") != "PASS":
+            fe3["passed"] = False
         results.append(fe3)
         fe3_status = "PASS" if bool(fe3["passed"]) else "FAIL"
         full_fe3_accepted = bool(fe3["passed"])

@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>MHRN Operator Dashboard</title>
   <link rel="stylesheet" href="/styles.css">
-  <link rel="stylesheet" href="/frontend/styles/index.css?v=research-popup-20260920a">
-  <link rel="stylesheet" href="/frontend/styles/shell.css?v=research-popup-20260920a">
+  <link rel="stylesheet" href="/frontend/styles/index.css?v=cockpit-20261229">
+  <link rel="stylesheet" href="/frontend/styles/shell.css?v=cockpit-20261229">
 </head>
 <body>
 
@@ -844,6 +844,7 @@
             <div class="gate-overall-row"><strong>Continuous Integration</strong><span class="gate-badge pending" id="gate-ci">unknown</span></div>
             <div class="gate-overall-row"><strong>Release Readiness</strong><span class="gate-badge pending" id="gate-overall">not_ready</span></div>
           </div>
+          <ul id="gate-release-blockers" class="gate-release-blockers" aria-label="Release blockers" aria-live="polite" hidden></ul>
           <div class="gate-section gate-section-live" data-gate-section="summary"><h3>Live Runtime Profile <span class="gate-section-hint">current config</span></h3><div id="gate-live-list" class="gate-live-grid"></div></div>
           <div class="gate-sections-grid">
             <section class="gate-section" data-gate-section="gate-a"><h3>Gate A <span class="gate-section-hint">Technical Integration</span></h3><div id="gate-a-list" class="gate-criteria-table"></div></section>

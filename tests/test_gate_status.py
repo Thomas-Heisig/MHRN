@@ -29,10 +29,13 @@ from src.dashboard.gate_status import (
     L_ACTIVE,
     L_DISABLED,
     L_ERROR,
+    REQUIRED_DETERMINISM_PROOFS,
+    REQUIRED_LIVE_LOOP_PROOFS,
     VALID_GATE_STATUS,
     GateStatusBuilder,
 )
 from src.dashboard.operator_bridge import OperatorBridge
+from src.dashboard.verification import compute_scope_digest, compute_source_tree_digest
 
 
 def _build_network(n: int = 50) -> NeuralNetwork:
@@ -260,6 +263,95 @@ def test_gate_b_structural_proofs_pass_with_artifact() -> None:
                 assert item["status"] in (G_PASSED, G_STALE, G_PENDING)  # type: ignore[union-attr]
 
 
+def test_gate_b_error_visibility_provenance_matches_independent_proofs(
+    tmp_path: Path,
+) -> None:
+    """Live-loop and experiment-validity proofs cannot lend status or source to each other."""
+    live_path = "research/generated/verification/structural_live_loop.json"
+    determinism_path = "research/generated/verification/determinism_infrastructure.json"
+    for relative in ("src/controller/runtime.py", "src/core/network.py"):
+        source = tmp_path / relative
+        source.parent.mkdir(parents=True, exist_ok=True)
+        source.write_text("# synthetic source\n", encoding="utf-8")
+    tree_digest = compute_source_tree_digest(tmp_path)
+    assert tree_digest is not None
+    live_digest = compute_scope_digest(tmp_path, "structural_live_loop")
+    determinism_digest = compute_scope_digest(tmp_path, "restore_determinism")
+    assert live_digest is not None and determinism_digest is not None
+    assert live_digest != determinism_digest
+
+    def write_artifact(
+        path: str, scope: str, digest: str, proof_ids: frozenset[str], current: bool
+    ) -> None:
+        target = tmp_path / path
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(
+            json.dumps(
+                {
+                    "schema_version": 1,
+                    "status": "verified",
+                    "tested_tree_digest": tree_digest,
+                    "scope": scope,
+                    "scope_digest": digest if current else "0" * 64,
+                    "proofs": {proof: True for proof in proof_ids},
+                }
+            ),
+            encoding="utf-8",
+        )
+
+    for live_current, determinism_current in (
+        (True, False),
+        (False, True),
+        (True, True),
+        (False, False),
+    ):
+        write_artifact(
+            live_path,
+            "structural_live_loop",
+            live_digest,
+            REQUIRED_LIVE_LOOP_PROOFS,
+            live_current,
+        )
+        write_artifact(
+            determinism_path,
+            "restore_determinism",
+            determinism_digest,
+            REQUIRED_DETERMINISM_PROOFS,
+            determinism_current,
+        )
+        status = GateStatusBuilder(repo_root=tmp_path).build()
+        gate = cast(dict[str, Any], status["gate_b"])
+        items = {
+            item["id"]: item
+            for item in cast(list[dict[str, Any]], gate["items"])
+            if item["category"] == "error_visibility"
+        }
+        assert len(items) == 4
+        for criterion, artifact, current in (
+            ("B-HOOK-ERROR-VISIBILITY", live_path, live_current),
+            ("B-NO-SILENT-EXCEPTIONS", live_path, live_current),
+            ("B-RUNTIME-EXCEPTIONS-MANIFEST", determinism_path, determinism_current),
+            ("B-INVALID-RUN-NOT-EVIDENCE", determinism_path, determinism_current),
+        ):
+            item = items[criterion]
+            if current:
+                assert item["status"] == G_PASSED
+                assert item["source"] == artifact
+                assert item["evidence"] == {"artifact": artifact}
+                assert item["message"].startswith("Verified by ")
+                expected = (
+                    "structural live loop"
+                    if artifact == live_path
+                    else "determinism infrastructure"
+                )
+                assert expected in item["message"]
+            else:
+                assert item["status"] == G_PENDING
+                assert item["source"] == "project_state"
+                assert "evidence" not in item
+                assert item["message"].startswith("Pending ")
+
+
 def test_gate_c_registered_experiment_executed() -> None:
     """Registered Alpha.5 experiments are executed and produce evidence."""
     builder = GateStatusBuilder(
@@ -450,6 +542,8 @@ def test_release_readiness_not_ready_when_ci_unknown(tmp_path: Path) -> None:
 
 
 def test_ci_evidence_must_match_current_source_digest(tmp_path: Path) -> None:
+    from tests.ci_receipt_fixture import synthetic_ci_receipt
+
     artifact = (
         tmp_path
         / "research"
@@ -461,16 +555,12 @@ def test_ci_evidence_must_match_current_source_digest(tmp_path: Path) -> None:
     artifact.write_text(
         json.dumps(
             {
+                "schema_version": 2,
                 "source_freeze": {
-                    "commit": "verified-head",
+                    "commit": "a" * 40,
                     "tested_tree_digest": "verified-digest",
                 },
-                "continuous_integration": {
-                    "workflow": "Continuous Integration #141",
-                    "run_id": 33507240508,
-                    "head_sha": "verified-head",
-                    "conclusion": "success",
-                },
+                "continuous_integration": synthetic_ci_receipt("a" * 40),
             }
         ),
         encoding="utf-8",

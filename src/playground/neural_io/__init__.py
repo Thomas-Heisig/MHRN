@@ -14,6 +14,7 @@ from .codecs import (
 from .contracts import (
     BoundaryFrame,
     CodecContract,
+    CodecStreamState,
     DecodeResult,
     InterfacePhase,
     NeuralRole,
@@ -29,6 +30,7 @@ __all__ = [
     "adapter_contract_check",
     "CODEC_CATALOG",
     "CodecContract",
+    "CodecStreamState",
     "DECODER_CATALOG",
     "DEFAULT_SYMBOL_VOCABULARY",
     "DecodeResult",

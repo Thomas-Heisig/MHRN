@@ -88,8 +88,12 @@ class ActionAuditTrail:
 
     def verify(self) -> bool:
         previous = "0" * 64
-        for record in self._records:
-            if record.previous_digest != previous:
+        for sequence, record in enumerate(self._records):
+            if (
+                record.sequence != sequence
+                or record.timestamp_ns < 0
+                or record.previous_digest != previous
+            ):
                 return False
             payload = _payload(
                 record.sequence,
@@ -110,6 +114,52 @@ class ActionAuditTrail:
             previous = record.digest
         return previous == self._digest
 
+    def state_dict(self) -> dict[str, object]:
+        """Return the complete verifiable action history for a checkpoint."""
+
+        return {
+            "records": [_record_json(record) for record in self._records],
+            "digest": self._digest,
+        }
+
+    @classmethod
+    def from_state_dict(cls, state: dict[str, object]) -> ActionAuditTrail:
+        """Restore only a complete, correctly chained audit history."""
+
+        if set(state) != {"records", "digest"}:
+            raise ValueError("invalid action audit state fields")
+        raw_records = state["records"]
+        digest = state["digest"]
+        if not isinstance(raw_records, list) or not isinstance(digest, str):
+            raise ValueError("invalid action audit state")
+        trail = cls()
+        for raw in cast(list[object], raw_records):
+            if not isinstance(raw, dict):
+                raise ValueError("action audit record must be an object")
+            trail._records.append(_decode_record(cast(dict[str, object], raw)))
+        trail._digest = digest
+        if not trail.verify():
+            raise ValueError("action audit chain verification failed")
+        return trail
+
+    def restore_state(self, state: dict[str, object]) -> None:
+        """Restore audit state without replacing an independently durable journal."""
+
+        restored = self.validate_restore_state(state)
+        if self._journal_path is not None:
+            return
+        self._records = list(restored._records)
+        self._digest = restored._digest
+
+    def validate_restore_state(self, state: dict[str, object]) -> ActionAuditTrail:
+        """Validate an audit snapshot and its compatibility with any journal."""
+
+        restored = self.from_state_dict(state)
+        if self._journal_path is not None:
+            if self._records != restored._records:
+                raise ValueError("durable action journal does not match checkpoint")
+        return restored
+
     def _load(self, journal_path: Path) -> None:
         try:
             with journal_path.open(encoding="utf-8") as stream:
@@ -117,38 +167,60 @@ class ActionAuditTrail:
                     raw = json.loads(line)
                     if not isinstance(raw, dict):
                         raise ValueError("action journal record must be an object")
-                    decoded = cast(dict[str, object], raw)
-                    command_raw = decoded["command"]
-                    if not isinstance(command_raw, dict):
-                        raise ValueError("action journal command must be an object")
-                    command_data = cast(dict[str, object], command_raw)
-                    command = ActionCommand(
-                        str(command_data["actuator_id"]),
-                        int(cast(str | int | float, command_data["tick"])),
-                        str(command_data["action"]),
-                        cast(JSONValue, command_data.get("payload")),
-                    )
-                    result = ActuatorResult(
-                        bool(decoded["result_accepted"]),
-                        str(decoded["result_message"]),
-                    )
-                    record = ActionAuditRecord(
-                        int(cast(str | int | float, decoded["sequence"])),
-                        int(cast(str | int | float, decoded["timestamp_ns"])),
-                        str(decoded["connection_id"]),
-                        command,
-                        result,
-                        bool(decoded["accepted"]),
-                        str(decoded["reason"]),
-                        str(decoded["previous_digest"]),
-                        str(decoded["digest"]),
-                    )
+                    record = _decode_record(cast(dict[str, object], raw))
                     self._records.append(record)
                     self._digest = record.digest
         except (OSError, KeyError, TypeError, ValueError, json.JSONDecodeError) as exc:
             raise ValueError("invalid action journal") from exc
         if not self.verify():
             raise ValueError("action journal chain verification failed")
+
+
+def _decode_record(raw: dict[str, object]) -> ActionAuditRecord:
+    command_raw = raw.get("command")
+    if not isinstance(command_raw, dict):
+        raise ValueError("action journal command must be an object")
+    command_data = cast(dict[str, object], command_raw)
+    actuator_id = command_data.get("actuator_id")
+    tick = command_data.get("tick")
+    action = command_data.get("action")
+    if (
+        not isinstance(actuator_id, str)
+        or type(tick) is not int
+        or not isinstance(action, str)
+    ):
+        raise ValueError("invalid action journal command")
+    if (
+        type(raw.get("sequence")) is not int
+        or type(raw.get("timestamp_ns")) is not int
+        or not isinstance(raw.get("connection_id"), str)
+        or type(raw.get("result_accepted")) is not bool
+        or not isinstance(raw.get("result_message"), str)
+        or type(raw.get("accepted")) is not bool
+        or not isinstance(raw.get("reason"), str)
+        or not isinstance(raw.get("previous_digest"), str)
+        or not isinstance(raw.get("digest"), str)
+    ):
+        raise ValueError("invalid action journal record")
+    return ActionAuditRecord(
+        cast(int, raw["sequence"]),
+        cast(int, raw["timestamp_ns"]),
+        cast(str, raw["connection_id"]),
+        ActionCommand(
+            actuator_id,
+            tick,
+            action,
+            cast(JSONValue, command_data.get("payload")),
+        ),
+        ActuatorResult(
+            cast(bool, raw["result_accepted"]),
+            cast(str, raw["result_message"]),
+        ),
+        cast(bool, raw["accepted"]),
+        cast(str, raw["reason"]),
+        cast(str, raw["previous_digest"]),
+        cast(str, raw["digest"]),
+    )
 
 
 def _payload(

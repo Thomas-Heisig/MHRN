@@ -18,6 +18,7 @@ from src.embodiment import (
     ControlledSensorAdapter,
     DeterministicTargetEnvironment,
     EmbodimentPipeline,
+    EnvironmentKind,
     RelationshipClass,
     SensorFrame,
 )
@@ -311,6 +312,69 @@ def test_action_audit_trail_rejects_tampered_journal(tmp_path: Path) -> None:
 
     with pytest.raises(ValueError, match="chain verification"):
         ActionAuditTrail(journal_path)
+
+
+def test_action_audit_state_roundtrips_and_rejects_tampering() -> None:
+    trail = ActionAuditTrail()
+    trail.append(
+        "target-actuator",
+        ActionCommand("target-actuator", 1, "right"),
+        ActuatorResult(True, "right"),
+        accepted=True,
+        reason="accepted",
+    )
+
+    restored = ActionAuditTrail.from_state_dict(trail.state_dict())
+    restored.append(
+        "target-actuator",
+        ActionCommand("target-actuator", 2, "right"),
+        ActuatorResult(True, "right"),
+        accepted=True,
+        reason="accepted",
+    )
+    tampered = trail.state_dict()
+    records = tampered["records"]
+    assert isinstance(records, list)
+    records[0]["reason"] = "modified"
+
+    assert restored.verify()
+    with pytest.raises(ValueError, match="chain verification"):
+        ActionAuditTrail.from_state_dict(tampered)
+
+
+def test_embodiment_checkpoint_restores_emergency_stop() -> None:
+    agent, _ = _agent()
+    agent.emergency_stop()
+    state = agent.checkpoint_state()
+    restored, _ = _agent()
+
+    restored.restore_checkpoint_state(state)
+
+    assert restored._emergency_stopped
+    assert restored.step(ActionCommand("target-actuator", 1, "right")) is None
+    assert restored.last_receipt is not None
+    assert restored.last_receipt.error == "emergency_stop"
+
+
+def test_embodiment_checkpoint_fails_closed_outside_simulated_environment() -> None:
+    class PhysicalTarget(DeterministicTargetEnvironment):
+        @property
+        def kind(self) -> EnvironmentKind:
+            return EnvironmentKind.PHYSICAL
+
+    agent, _ = _agent()
+    agent.environment = PhysicalTarget()
+
+    with pytest.raises(RuntimeError, match="simulated environments only"):
+        agent.checkpoint_state()
+
+
+def test_embodiment_checkpoint_refuses_pending_human_override() -> None:
+    agent, _ = _agent()
+    agent.approve_override(2, human_approved=True)
+
+    with pytest.raises(RuntimeError, match="pending human overrides"):
+        agent.checkpoint_state()
 
 
 def test_sensor_sampling_is_authorized_and_capability_bound() -> None:

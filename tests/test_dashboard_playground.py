@@ -14,9 +14,9 @@ def test_playground_frontend_is_initialized() -> None:
 
 def test_playground_is_first_class_workspace() -> None:
     router = (STATIC / "frontend" / "workspace-router.js").read_text(encoding="utf-8")
-    assert 'label: "Playground"' in router
+    assert 'label: "Experimentierlabor"' in router
     assert 'owner: "playground"' in router
-    assert 'createGeneratedWorkspace("playground", "Playground"' in router
+    assert 'createGeneratedWorkspace("playground", "Experimentierlabor"' in router
     assert '"/api/playground/catalog"' in router
 
 
@@ -40,11 +40,17 @@ def test_playground_api_exposes_temporary_live_cleanup() -> None:
     assert "def stop_all" in daemon
 
 
-def test_playground_ui_has_permanent_non_scientific_boundary() -> None:
+def test_playground_ui_has_permanent_evidence_boundary() -> None:
     module = (STATIC / "frontend" / "modules" / "playground.js").read_text(
         encoding="utf-8"
     )
-    assert "explorativ, nicht-wissenschaftlich, keine EVID-Bindung" in module
+    assert (
+        "Dieser Laufvertrag erstellt keine kanonischen DATA-/EVID-Artefakte" in module
+    )
+    assert (
+        "Registry, Dissertation Map und Scientific Maturity ändern sich nicht automatisch"
+        in module
+    )
     assert "MHRN 5D" in module
     assert "Generic N-D" in module
     assert "Robustheitskontrollen" in module
@@ -471,6 +477,6 @@ def test_playground_integration_api_and_frontend_are_exposed() -> None:
     assert '"/api/playground/integration/transfer"' in api
     assert 'id="pg-mhrn-integration"' in frontend
     assert "data-pg-transfer=" in frontend
-    assert "Playground → MHRN" in frontend
+    assert "Experimentierlabor → MHRN" in frontend
     assert "SEMANTIC_CONTRACT_DRAFT" in frontend
     assert "Semantikvertrag in Arbeit" in frontend

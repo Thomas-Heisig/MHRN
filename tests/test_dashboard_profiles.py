@@ -91,6 +91,17 @@ def test_profile_api_crud_load_snapshot_and_export_import(tmp_path: Path) -> Non
         assert status == 200
         assert saved["profile"]["snapshot_binding"]["digest"]
 
+        status, loaded, _ = _request(
+            host,
+            port,
+            "POST",
+            "/api/profiles/WESEN-0001/load",
+            {"with_state": True},
+        )
+        assert status == 200
+        assert loaded["runtime_applied"] is False
+        assert "canonical" in loaded["runtime_application"]
+
         status, _, exported = _request(
             host, port, "GET", "/api/profiles/WESEN-0001/export"
         )

@@ -1,44 +1,11 @@
-6	Alpha.3 - wissenschaftlicher Abgleich,	Offene wissenschaftliche Human Reviews bearbeiten: `EXP-GEN-0041` und `EXP-S6-SEM-CL-003`. Die Stage-1-Topologie- und Temporal-Order-Linien besitzen i
-9	Alpha.3 - wissenschaftlicher Abgleich,	Direkte Messvertraege fuer die ausgewiesenen Grenzfragen und gekoppelte Kognitions-/Langzeitplastizitaetspruefungen vervollstaendigen.
-10	Alpha.3 - wissenschaftlicher Abgleich,	Unabhaengige Replikation und konkrete EVID-Freigaben einholen.
-51	2026-09-26 External Review Deployment	Configure and independently review the real public domain, storage, TLS, backups and legal study settings.
 84	2026-10-17 Manuscript-review follow-up	Reproduce the documented determinism finding from a clean, exact source tree; record the commit, environment, command and result artifacts.
-86	2026-10-17 Manuscript-review follow-up	Before executing `OBJ-MEM-COMPRESSION-001`, freeze the complete 10% budget accounting, matched-budget baselines, acceptable performance loss and the d
 89	2026-10-17 Manuscript-review follow-up	Complete `H-EMB-001-B` with a controlled closed-loop/yoked comparison whose disturbance and control logic test the claimed causal difference.
 91	2026-10-17 Manuscript-review follow-up	For the planned 5D ablation, freeze matched neuron/edge budgets, topology, training and hyperparameter-search effort, resource limits and primary outc
-94	2026-10-17 Manuscript-review follow-up	Complete an independent prior-art review of the research-provenance, preregistration, executable-publication and reflexive-methodology claims; state t
 97	2026-10-17 Manuscript-review follow-up	Explain the criteria, weighting, mandatory gates and limits of published scientific-maturity percentages; do not present them as probabilities.
-131	2026-10-02 CUDA-/Parity-UI-Provenienz	Echten Fortschritt und Abbruch nur dann anbieten, wenn die Backendläufe dafür sichere Checkpoints/Abbruchsemantik bereitstellen.
-152	2026-09-27 Alpha.7 Release	OSF/ORCID und institutionelle Empfänger nur über konfigurierte bzw. autorisierte Aktualisierungswege informieren; derzeit ist kein institutioneller En
-216	2026-09-16 Gateway experiment reportin	Add a registered frozen functional Plastic protocol and independent multi-seed runner with frozen input frames, executable stop rules and bound outcom
-241	2026-09-14 Stage 4 specialized neural 	Scientific EVID promotion, independent review and dynamically materialized large-scale multimodal benchmarks remain separate research work.
-258	2026-09-13 Stage 2 / Stage 3 developme	Close R2 productive-learning evidence with preregistered independent runs, held-out evaluation and human evidence review.
-267	2026-09-13 Stage 2 / Stage 3 developme	Benchmark plastic-network stability/throughput at the declared Stage-3 target scale separately from the mechanism contract.
 311	2026-09-13 Stage 2 / Stage 3 developme	Execute the 100k-neuron/10M-synapse upper point on a memory-appropriate host. Its preflight estimate is about 19.45 GiB; it was not attempted on this
 404	2026-09-10 Memory / World Model / Beha	Connect coupled cognition state to the canonical runtime snapshot/ checkpoint boundary.
 406	2026-09-10 Memory / World Model / Beha	Prove deterministic pause/resume equivalence for the complete coupled cognition state.
-500	Current development milestone — v0.6 S	Generate the v0.6 release record only after the exact source-freeze CI and release-readiness snapshot are both green. **Do not close this checkbox bef
-543	2026-09-09 Versioned Wesen profile ide	Connect the canonical snapshot restore hook for Profile + State loading; it remains fail-closed with `runtime_applied: false`.
-544	2026-09-09 Versioned Wesen profile ide	Keep autonomous profile mutation locked until bounded domains, journal, rollback and experiment gates exist.
-553	2026-09-09 Controlled Neural Symbiosis	Execute the new gateway RQ programme with independent seeds, statistical comparisons and human scientific review.
-560	2026-09-09 Controlled Neural Symbiosis	Execute and review the evidence programme for R1-R4: recurrence, productive learning, closed-loop embodiment and Neural Symbiosis/MSBA controls. ([ROA
-561	2026-09-09 Controlled Neural Symbiosis	Design the versioned productive N-D storage/core migration and its equivalence tests before any productive core beyond 5D. ([ROADMAP.md](ROADMAP.md))
-562	2026-09-09 Controlled Neural Symbiosis	Complete the remaining R6-R12 research tracks: time calibration, 5D ablations, regulation/sensor loss, memory/world model, multimodal grounding, AI tr
-563	2026-09-09 Controlled Neural Symbiosis	Implement the persistent Learning Studio/API and execution-boundary work before productive-learning claims. ([TODO_LEARNING_STUDIO.md](TODO_LEARNING_S
-564	2026-09-09 Controlled Neural Symbiosis	Complete the Alpha.8 recursive loopback, multirate and deterministic parallelism programme only after the release freeze. ([TODO_ALPHA8_RECURSIVE_LOOP
-565	2026-09-09 Controlled Neural Symbiosis	Complete self-model, functional-thinking, metacognition and philosophical research only through preregistered, controlled experiments. ([TODO_SELF_MOD
-614	Connectome-informed embodiment integra	Obtain and independently validate a pinned licensed biological subset; implement exact source-model replication.
-615	Connectome-informed embodiment integra	Validate three-factor sensorimotor learning, frozen/random gateway controls and disjoint holdout.
-616	Connectome-informed embodiment integra	Execute sensor-compensation, homeostasis, efference-copy and morphology-transfer studies after adapter review.
-617	Connectome-informed embodiment integra	Extend Wesen with separately labelled live/replay/reference modes, causal intervention links and File Viewer inspection.
-618	Connectome-informed embodiment integra	Run prospectively reviewed multi-seed confirmatory experiments and independent replication; no automatic EVID promotion.
-629	2026-09-10 External review integration	Organize independent administration, pilot the instrument and freeze each cohort/wave.
-630	2026-09-10 External review integration	Obtain actual qualified reviews and any required institutional ethics decision; a questionnaire alone cannot close these findings.
-631	2026-09-10 External review integration	Complete coupled cognition snapshot/restore and controlled SNN-specific learning validation; component screens do not establish these capabilities.
-638	Empirical evaluation, 2026-09-10	Diagnose Brian2 numerical divergence using separately frozen interventions.
-640	Empirical evaluation, 2026-09-10	Replace boundary-audit contracts with validated causal instruments only where scientifically appropriate; protected Connectome/Embodiment designs rema
 641	Empirical evaluation, 2026-09-10	Obtain independent replication, human EVID review and required external ethics decisions.
-642	Empirical evaluation, 2026-09-10	Add NEST/Lava task-matched network/learning benchmarks and long-horizon scaling.
 653	Stage-1 reference replication R2	Freeze R2 only after every automated pre-freeze gate is green.
 654	Stage-1 reference replication R2	Create a separate human execution-authorization record after freeze; do not generate Reference DATA before it.
 666	2026-09-28 CUDA/PAN canonicalization a	Introduce a canonical `ExecutionBackend` boundary; RuntimeController decides when to run, backend decides how state advances.

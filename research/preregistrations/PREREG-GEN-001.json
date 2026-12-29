@@ -3,7 +3,7 @@
   "primary_outcomes":["generalization_success","p_success_after","mean_weight_delta"],
   "secondary_outcomes":["trained_target_peak_v","reward_weight_updates"],
   "conditions":[{"id":"learning_off","role":"control"},{"id":"sham_replay","role":"sham"},{"id":"learning_on","role":"treatment"},{"id":"drive_perturbations","role":"comparison"}],
-  "seed_strategy":{"minimum_independent_seeds":20,"rule":"predeclared integer seeds with frozen train/validation/holdout partitions"},
+  "seed_strategy":{"minimum_independent_seeds":20,"seeds":[95001,95002,95003,95004,95005,95006,95007,95008,95009,95010,95011,95012,95013,95014,95015,95016,95017,95018,95019,95020],"rule":"predeclared integer seeds with frozen train/validation/holdout partitions"},
   "stopping_rule":"complete all learning conditions and registered probe perturbations for every seed",
   "inclusion_criteria":["valid disjoint train/validation/holdout partitions","clean source freeze","no fatal runtime error"],
   "exclusion_criteria":["partition overlap","post-hoc trial reassignment","invalid provenance"],

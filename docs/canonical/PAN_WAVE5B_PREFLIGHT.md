@@ -36,6 +36,10 @@ At the Wave-5B preflight revision:
 A valid preflight therefore may report `preflight_ready=true` while
 `ready_for_execution=false`. This distinction is intentional.
 
+The reviewed [2026-12-29 physical report](HARDWARE_ACCEPTANCE_2026-12-29.json)
+subsequently satisfied the bounded RTX FE-3 hardware gate. The PAN semantic
+freeze and separate source-bound Wave-5B authorization remain outstanding.
+
 ## D2 comparison surface
 
 The draft PAN parity contract compares continuation-critical PAN state:
@@ -90,10 +94,10 @@ canonical MHRN -/-> Playground
 
 ## What can proceed in parallel
 
-The physical RTX run is the next execution blocker for FE-3/PAN integration,
-not the only remaining project task. Wave-6 structural-barrier design and the
-Wave-7 learning/synapse contract may be prepared independently, provided they
-make no CUDA/PAN integration claim before their own gates are satisfied.
+Wave-6 structural-barrier design and the Wave-7 learning/synapse contract may
+proceed independently of the remaining PAN freeze and authorization gates,
+provided they make no CUDA/PAN integration claim before their own gates are
+satisfied.
 
 ## Interpretation boundary
 

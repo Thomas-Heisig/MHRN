@@ -40,6 +40,22 @@ def test_public_status_binds_instrument_without_claiming_completed_reviews() -> 
     assert status["response_count"] is None
     assert status["automatic_evidence_promotion"] is False
     assert status["scientific_evidence"] is False
+    readiness = status["deployment_readiness"]
+    assert readiness["status"] == "BOUNDED_EXPORT_ONLY_READINESS"
+    assert readiness["automatic_collection"] is False
+    assert readiness["independent_review"]["status"] == "not_recorded"
+    administration = status["administration_programme"]
+    assert administration["status"] == "PROGRAMME_READY_REAL_EXECUTION_NOT_RECORDED"
+    assert administration["automatic_collection"] is False
+    assert administration["independent_administration"]["status"] == "NOT_APPOINTED"
+    assert administration["pilot"]["status"] == "NOT_EXECUTED"
+    qualified = status["qualified_review_status"]
+    assert qualified["status"] == "COMPLETED_AI_EXTERNAL_REVIEW"
+    assert qualified["qualified_reviews"] == ["AI_QUALIFIED_REVIEW_20261229.json"]
+    assert (
+        qualified["institutional_ethics"]["status"]
+        == "NOT_REQUIRED_AT_EXPORT_ONLY_REVIEW_STAGE"
+    )
 
 
 @pytest.mark.parametrize(

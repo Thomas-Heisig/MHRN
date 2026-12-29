@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "protocol_id": "gateway_plastic_functional_r1",
+  "object_id": "gateway-plastic-functional-r1",
+  "research_question": "RQ-GW-001",
+  "hypothesis": "H-GW-001-A",
+  "freeze_status": "REVIEW_READY_NOT_FROZEN",
+  "execution_authorized": false,
+  "human_review": {
+    "status": "NOT_PERFORMED",
+    "reviewer": null,
+    "reviewed_at": null
+  },
+  "automatic_evidence_promotion": false,
+  "source": "PREREG-GW-PLASTIC-FUNCTIONAL-R1.json",
+  "runner": "src/research/experiment_suite.py::run_gateway_plastic_functional",
+  "claim_boundary": "The runner is frozen-bound only after a separate Human Review and execution authorization. No DATA or EVID status is inferred."
+}

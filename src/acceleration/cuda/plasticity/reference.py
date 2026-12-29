@@ -13,6 +13,8 @@ from src.runtime.determinism import (
     ring_slot as ring_slot,
 )
 
+from .contracts import REFERENCE_PLASTICITY_RULE_VERSION
+
 if TYPE_CHECKING:
     from ..recurrent.backend import RecurrentInputs
 
@@ -30,6 +32,7 @@ class SynapseConfig:
     credit_window: int = 64
     td_lambda: float = 0.9
     gamma: float = 0.99
+    rule_version: str | None = None
 
     def parameters(self) -> list[float]:
         return [
@@ -47,6 +50,11 @@ class SynapseConfig:
         ]
 
     def validate(self) -> None:
+        if self.rule_version is not None and (
+            type(self.rule_version) is not str
+            or self.rule_version != REFERENCE_PLASTICITY_RULE_VERSION
+        ):
+            raise ValueError("unsupported synapse rule_version")
         if any(
             type(value) is not bool
             for value in (self.stdp, self.stp, self.reward_modulated)

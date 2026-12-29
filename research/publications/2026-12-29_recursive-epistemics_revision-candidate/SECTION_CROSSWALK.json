@@ -1,0 +1,2385 @@
+{
+  "baseline_commit": "f0079d0b3e961418904d574717f4a3dc7b87ebdb",
+  "sections": [
+    {
+      "heading": "Teil I — Nullpunkt, Autor und Entstehungsbedingungen",
+      "level": 1,
+      "line": 1,
+      "reading_part": 1,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/01_origin.md"
+    },
+    {
+      "heading": "Kurzfassung und Erkenntnisstand",
+      "level": 2,
+      "line": 3,
+      "reading_part": 1,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/01_origin.md"
+    },
+    {
+      "heading": "Was Edition 1.8 ergänzt",
+      "level": 2,
+      "line": 17,
+      "reading_part": 1,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/01_origin.md"
+    },
+    {
+      "heading": "Begriffe für den Einstieg",
+      "level": 2,
+      "line": 21,
+      "reading_part": 1,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/01_origin.md"
+    },
+    {
+      "heading": "Lesepfade durch Edition 1.8",
+      "level": 2,
+      "line": 36,
+      "reading_part": 1,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/01_origin.md"
+    },
+    {
+      "heading": "1. Forschungsgegenstand vor dem Repository",
+      "level": 2,
+      "line": 49,
+      "reading_part": 1,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/01_origin.md"
+    },
+    {
+      "heading": "2. Autorposition",
+      "level": 2,
+      "line": 57,
+      "reading_part": 1,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/01_origin.md"
+    },
+    {
+      "heading": "2.1 Autorenschaft, Beitragsrollen und KI-Offenlegung",
+      "level": 3,
+      "line": 65,
+      "reading_part": 1,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/01_origin.md"
+    },
+    {
+      "heading": "3. Von Metaphern zu Operationen",
+      "level": 2,
+      "line": 77,
+      "reading_part": 1,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/01_origin.md"
+    },
+    {
+      "heading": "4. Nullpunkt und rekonstruierte Vorgeschichte",
+      "level": 2,
+      "line": 85,
+      "reading_part": 1,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/01_origin.md"
+    },
+    {
+      "heading": "4.1 Die ursprüngliche Problemfamilie",
+      "level": 3,
+      "line": 91,
+      "reading_part": 1,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/01_origin.md"
+    },
+    {
+      "heading": "4.2 Aus Brain-5D übernommene Forschungsräume",
+      "level": 3,
+      "line": 104,
+      "reading_part": 1,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/01_origin.md"
+    },
+    {
+      "heading": "4.3 Die Schaffensart als methodischer Risikofaktor",
+      "level": 3,
+      "line": 120,
+      "reading_part": 1,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/01_origin.md"
+    },
+    {
+      "heading": "4.4 Mensch-KI-Zusammenarbeit als reale Entstehungsbedingung",
+      "level": 3,
+      "line": 128,
+      "reading_part": 1,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/01_origin.md"
+    },
+    {
+      "heading": "4.5 Persönliche Motivation und ihre wissenschaftliche Grenze",
+      "level": 3,
+      "line": 142,
+      "reading_part": 1,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/01_origin.md"
+    },
+    {
+      "heading": "4.6 Parallele Theoriearbeit — „KI – Die geliehene Intelligenz“",
+      "level": 3,
+      "line": 151,
+      "reading_part": 1,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/01_origin.md"
+    },
+    {
+      "heading": "4.7 Konvergenz zweier Forschungsstränge",
+      "level": 3,
+      "line": 166,
+      "reading_part": 1,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/01_origin.md"
+    },
+    {
+      "heading": "5. Forschungsproblem und monographische Gesamtarchitektur",
+      "level": 2,
+      "line": 175,
+      "reading_part": 1,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/01_origin.md"
+    },
+    {
+      "heading": "5.1 Übergeordnetes Forschungsproblem",
+      "level": 3,
+      "line": 179,
+      "reading_part": 1,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/01_origin.md"
+    },
+    {
+      "heading": "5.2 Zentrale Leitfrage",
+      "level": 3,
+      "line": 185,
+      "reading_part": 1,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/01_origin.md"
+    },
+    {
+      "heading": "5.2.1 Historische technische Leitfrage und Kernhypothese",
+      "level": 3,
+      "line": 192,
+      "reading_part": 1,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/01_origin.md"
+    },
+    {
+      "heading": "5.3 Publikationsweite Syntheseproposition",
+      "level": 3,
+      "line": 204,
+      "reading_part": 1,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/01_origin.md"
+    },
+    {
+      "heading": "5.4 Forschungszweige und Teilstudien",
+      "level": 3,
+      "line": 212,
+      "reading_part": 1,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/01_origin.md"
+    },
+    {
+      "heading": "5.4.1 Genealogische Abbildung früherer Forschungsprogramme",
+      "level": 3,
+      "line": 230,
+      "reading_part": 1,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/01_origin.md"
+    },
+    {
+      "heading": "Teil II — Schaffensgeschichte und Architekturgenese",
+      "level": 1,
+      "line": 1,
+      "reading_part": 2,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/02_genealogy.md"
+    },
+    {
+      "heading": "5. Entwicklungsbogen",
+      "level": 2,
+      "line": 3,
+      "reading_part": 2,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/02_genealogy.md"
+    },
+    {
+      "heading": "6. Architekturentscheidungen und Revisionen",
+      "level": 2,
+      "line": 9,
+      "reading_part": 2,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/02_genealogy.md"
+    },
+    {
+      "heading": "7. Wissenschaftliche Verengung als Fortschritt",
+      "level": 2,
+      "line": 15,
+      "reading_part": 2,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/02_genealogy.md"
+    },
+    {
+      "heading": "8. Nebenarbeiten als Genealogie, nicht als Ablage",
+      "level": 2,
+      "line": 19,
+      "reading_part": 2,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/02_genealogy.md"
+    },
+    {
+      "heading": "8.1 Architekturgenese in sechs Wendepunkten",
+      "level": 2,
+      "line": 25,
+      "reading_part": 2,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/02_genealogy.md"
+    },
+    {
+      "heading": "Wendepunkt A — Persistenz wird von „Speichern“ zu Zustandsvertrag",
+      "level": 3,
+      "line": 27,
+      "reading_part": 2,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/02_genealogy.md"
+    },
+    {
+      "heading": "Wendepunkt B — 5D wird von Leitmetapher zu offener Geometriehypothese",
+      "level": 3,
+      "line": 33,
+      "reading_part": 2,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/02_genealogy.md"
+    },
+    {
+      "heading": "Wendepunkt C — Plastizität wird auditierbar",
+      "level": 3,
+      "line": 39,
+      "reading_part": 2,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/02_genealogy.md"
+    },
+    {
+      "heading": "Wendepunkt D — Multimodalität wird von „alles kann hinein“ zu typisierten Pfaden",
+      "level": 3,
+      "line": 45,
+      "reading_part": 2,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/02_genealogy.md"
+    },
+    {
+      "heading": "Wendepunkt E — Embodiment wird von Gerätezugriff zu kontrollierter Kausalität",
+      "level": 3,
+      "line": 51,
+      "reading_part": 2,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/02_genealogy.md"
+    },
+    {
+      "heading": "Wendepunkt F — Gedächtnis wird durch negative Evidenz vereinfacht",
+      "level": 3,
+      "line": 57,
+      "reading_part": 2,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/02_genealogy.md"
+    },
+    {
+      "heading": "8.2 Von Feature-Roadmap zu experimentgetriebener Entwicklung",
+      "level": 2,
+      "line": 63,
+      "reading_part": 2,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/02_genealogy.md"
+    },
+    {
+      "heading": "8.3 Die Nebenarbeiten als tatsächliche Architekturquellen",
+      "level": 2,
+      "line": 71,
+      "reading_part": 2,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/02_genealogy.md"
+    },
+    {
+      "heading": "Teil III — Forschungsobjekt MHRN",
+      "level": 1,
+      "line": 1,
+      "reading_part": 3,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/03_research_object.md"
+    },
+    {
+      "heading": "9. Systemdefinition",
+      "level": 2,
+      "line": 3,
+      "reading_part": 3,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/03_research_object.md"
+    },
+    {
+      "heading": "10. Rekurrenz, Plastizität und Homöostase",
+      "level": 2,
+      "line": 9,
+      "reading_part": 3,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/03_research_object.md"
+    },
+    {
+      "heading": "10.1 Synaptische und axonale Delays als eigenständige Prior Art",
+      "level": 3,
+      "line": 15,
+      "reading_part": 3,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/03_research_object.md"
+    },
+    {
+      "heading": "11. Geometrie und 5D",
+      "level": 2,
+      "line": 23,
+      "reading_part": 3,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/03_research_object.md"
+    },
+    {
+      "heading": "12. Gedächtnis, Replay und Weltmodell",
+      "level": 2,
+      "line": 29,
+      "reading_part": 3,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/03_research_object.md"
+    },
+    {
+      "heading": "13. Sprache, Wissen und externe Intelligenz",
+      "level": 2,
+      "line": 35,
+      "reading_part": 3,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/03_research_object.md"
+    },
+    {
+      "heading": "13.1 Tatsächlich erreichter Stand der Stages 0–10",
+      "level": 2,
+      "line": 41,
+      "reading_part": 3,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/03_research_object.md"
+    },
+    {
+      "heading": "Stage 0 — einzelne Nervenzelle",
+      "level": 3,
+      "line": 45,
+      "reading_part": 3,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/03_research_object.md"
+    },
+    {
+      "heading": "Stage 1 — kleines SNN",
+      "level": 3,
+      "line": 63,
+      "reading_part": 3,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/03_research_object.md"
+    },
+    {
+      "heading": "Stage 2 — stabile Rekurrenz",
+      "level": 3,
+      "line": 71,
+      "reading_part": 3,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/03_research_object.md"
+    },
+    {
+      "heading": "Aktuelle Reproduzierbarkeitslinie EXP-GEN-0045/0046",
+      "level": 4,
+      "line": 77,
+      "reading_part": 3,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/03_research_object.md"
+    },
+    {
+      "heading": "Stage 3 — plastisches Nervengewebe",
+      "level": 3,
+      "line": 85,
+      "reading_part": 3,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/03_research_object.md"
+    },
+    {
+      "heading": "Stage 4 — spezialisierte neuronale Areale",
+      "level": 3,
+      "line": 91,
+      "reading_part": 3,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/03_research_object.md"
+    },
+    {
+      "heading": "Stage 5 — integriertes künstliches Nervensystem",
+      "level": 3,
+      "line": 105,
+      "reading_part": 3,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/03_research_object.md"
+    },
+    {
+      "heading": "Stage 6 — Gedächtnis und Weltmodell",
+      "level": 3,
+      "line": 113,
+      "reading_part": 3,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/03_research_object.md"
+    },
+    {
+      "heading": "Stage 7 — technische Identität und Selbstmodellgrenze",
+      "level": 3,
+      "line": 121,
+      "reading_part": 3,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/03_research_object.md"
+    },
+    {
+      "heading": "Stages 8–10 — Frontier",
+      "level": 3,
+      "line": 125,
+      "reading_part": 3,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/03_research_object.md"
+    },
+    {
+      "heading": "13.2 Eine zentrale Revision: 5D wurde bisher nicht adäquat getestet",
+      "level": 2,
+      "line": 129,
+      "reading_part": 3,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/03_research_object.md"
+    },
+    {
+      "heading": "13.3 Periphere Netze, Neural Symbiosis und MSBA",
+      "level": 2,
+      "line": 135,
+      "reading_part": 3,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/03_research_object.md"
+    },
+    {
+      "heading": "13.4 Wesen, reale Körpergrenze und technische Identität",
+      "level": 2,
+      "line": 151,
+      "reading_part": 3,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/03_research_object.md"
+    },
+    {
+      "heading": "13.5 Digitaler Sinn statt externem Wissenskern",
+      "level": 2,
+      "line": 160,
+      "reading_part": 3,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/03_research_object.md"
+    },
+    {
+      "heading": "Teil IV — Empirisches Forschungsprogramm",
+      "level": 1,
+      "line": 1,
+      "reading_part": 4,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/04_empirical_programme.md"
+    },
+    {
+      "heading": "14. Verbindlicher Forschungszyklus",
+      "level": 2,
+      "line": 3,
+      "reading_part": 4,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/04_empirical_programme.md"
+    },
+    {
+      "heading": "15. Experimentfamilien",
+      "level": 2,
+      "line": 9,
+      "reading_part": 4,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/04_empirical_programme.md"
+    },
+    {
+      "heading": "16. Statistik und experimentelle Einheit",
+      "level": 2,
+      "line": 15,
+      "reading_part": 4,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/04_empirical_programme.md"
+    },
+    {
+      "heading": "17. Negative und Nullbefunde",
+      "level": 2,
+      "line": 19,
+      "reading_part": 4,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/04_empirical_programme.md"
+    },
+    {
+      "heading": "18. Spiegelmechanismen und Handlungsvorhersage",
+      "level": 2,
+      "line": 23,
+      "reading_part": 4,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/04_empirical_programme.md"
+    },
+    {
+      "heading": "19. Replikation",
+      "level": 2,
+      "line": 27,
+      "reading_part": 4,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/04_empirical_programme.md"
+    },
+    {
+      "heading": "19.1 Historische Experimentlinie und was sie tatsächlich geleistet hat",
+      "level": 2,
+      "line": 31,
+      "reading_part": 4,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/04_empirical_programme.md"
+    },
+    {
+      "heading": "Einzelzelle: von Softwaretest zu externer Referenzkonformität",
+      "level": 3,
+      "line": 35,
+      "reading_part": 4,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/04_empirical_programme.md"
+    },
+    {
+      "heading": "Science Suite / EXP-GEN-0036: Diagnose statt pauschaler Fachbeweis",
+      "level": 3,
+      "line": 39,
+      "reading_part": 4,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/04_empirical_programme.md"
+    },
+    {
+      "heading": "EXP-GEN-0045/0046: Reproduzierbarkeit wird selbst zum Forschungsobjekt",
+      "level": 3,
+      "line": 47,
+      "reading_part": 4,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/04_empirical_programme.md"
+    },
+    {
+      "heading": "Stage 4 / MSBA: fünf spezifische Forschungsfragen statt ein pauschaler Multimodalitätsclaim",
+      "level": 3,
+      "line": 55,
+      "reading_part": 4,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/04_empirical_programme.md"
+    },
+    {
+      "heading": "Stage 5 / Embodiment: 360 kontrollierte Runs, aber noch kein Realweltbeweis",
+      "level": 3,
+      "line": 63,
+      "reading_part": 4,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/04_empirical_programme.md"
+    },
+    {
+      "heading": "Stage 6 / Continual Learning: der bisher stärkste Fall empirischer Architekturselektion",
+      "level": 3,
+      "line": 69,
+      "reading_part": 4,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/04_empirical_programme.md"
+    },
+    {
+      "heading": "19.2 Was als EVID gilt — und was ausdrücklich nicht",
+      "level": 2,
+      "line": 77,
+      "reading_part": 4,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/04_empirical_programme.md"
+    },
+    {
+      "heading": "19.3 Experimentelle Stop-Regeln als Bestandteil der Theorie",
+      "level": 2,
+      "line": 90,
+      "reading_part": 4,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/04_empirical_programme.md"
+    },
+    {
+      "heading": "19.4 Neural-Symbiosis- und MSBA-Forschungsprogramm",
+      "level": 2,
+      "line": 98,
+      "reading_part": 4,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/04_empirical_programme.md"
+    },
+    {
+      "heading": "19.5 Externe Mechanismusvorarbeiten für Stage 6",
+      "level": 2,
+      "line": 106,
+      "reading_part": 4,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/04_empirical_programme.md"
+    },
+    {
+      "heading": "19.6 Determinismus-Registry, AIRR und Testadäquanz",
+      "level": 2,
+      "line": 112,
+      "reading_part": 4,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/04_empirical_programme.md"
+    },
+    {
+      "heading": "19.7 Genehmigter Stage-6-Kompressionsvorschlag",
+      "level": 2,
+      "line": 126,
+      "reading_part": 4,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/04_empirical_programme.md"
+    },
+    {
+      "heading": "19.8 Aktuelle Human Reviews: Determinismus und Testadäquanz",
+      "level": 2,
+      "line": 138,
+      "reading_part": 4,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/04_empirical_programme.md"
+    },
+    {
+      "heading": "19.9 Die empirischen Forschungszweige als eigenständige Teilstudien",
+      "level": 2,
+      "line": 150,
+      "reading_part": 4,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/04_empirical_programme.md"
+    },
+    {
+      "heading": "19.9.1 Teilstudie A — Basale Dynamik, Referenzkonformität und Determinismus",
+      "level": 3,
+      "line": 154,
+      "reading_part": 4,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/04_empirical_programme.md"
+    },
+    {
+      "heading": "19.9.2 Teilstudie B — Rekurrenz, Topologie und 5D-Geometrie",
+      "level": 3,
+      "line": 170,
+      "reading_part": 4,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/04_empirical_programme.md"
+    },
+    {
+      "heading": "Stage-1-Konsolidierung: zwei EVID-Linien, quarantänisierte Effizienzfrage und Replikationsgrenze",
+      "level": 4,
+      "line": 196,
+      "reading_part": 4,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/04_empirical_programme.md"
+    },
+    {
+      "heading": "19.9.3 Teilstudie C — Plastizität, Lernen und adaptive Stabilität",
+      "level": 3,
+      "line": 208,
+      "reading_part": 4,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/04_empirical_programme.md"
+    },
+    {
+      "heading": "19.9.4 Teilstudie D — Spezialisierte Pfade, Neural Symbiosis und MSBA",
+      "level": 3,
+      "line": 224,
+      "reading_part": 4,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/04_empirical_programme.md"
+    },
+    {
+      "heading": "19.9.5 Teilstudie E — Kontrolliertes synthetisches Embodiment",
+      "level": 3,
+      "line": 240,
+      "reading_part": 4,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/04_empirical_programme.md"
+    },
+    {
+      "heading": "19.9.6 Teilstudie F — Gedächtnis, Replay, semantische Verdichtung und Weltmodell",
+      "level": 3,
+      "line": 256,
+      "reading_part": 4,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/04_empirical_programme.md"
+    },
+    {
+      "heading": "19.9.7 Teilstudienübergreifende Schlussfolgerung",
+      "level": 3,
+      "line": 272,
+      "reading_part": 4,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/04_empirical_programme.md"
+    },
+    {
+      "heading": "19.9.8 Teilstudie G — Digitaler Sinn, Query-Handlung und Informationsnutzung",
+      "level": 3,
+      "line": 279,
+      "reading_part": 4,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/04_empirical_programme.md"
+    },
+    {
+      "heading": "Stage-1 Reference R1 → R2: Governancekorrektur vor DATA",
+      "level": 3,
+      "line": 298,
+      "reading_part": 4,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/04_empirical_programme.md"
+    },
+    {
+      "heading": "Ergänzung vom 4. Oktober: fehlgeschlagener Lauf und konzeptuelle Audits",
+      "level": 3,
+      "line": 306,
+      "reading_part": 4,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/04_empirical_programme.md"
+    },
+    {
+      "heading": "Teil V — Wissenschaftliche Infrastruktur und Engineering",
+      "level": 1,
+      "line": 1,
+      "reading_part": 5,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/05_infrastructure.md"
+    },
+    {
+      "heading": "20. Determinismus und Zustandsgrenzen",
+      "level": 2,
+      "line": 3,
+      "reading_part": 5,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/05_infrastructure.md"
+    },
+    {
+      "heading": "21. Storage und Digital State",
+      "level": 2,
+      "line": 9,
+      "reading_part": 5,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/05_infrastructure.md"
+    },
+    {
+      "heading": "22. Runtime, Beschleunigung und Ressourcen",
+      "level": 2,
+      "line": 15,
+      "reading_part": 5,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/05_infrastructure.md"
+    },
+    {
+      "heading": "23. Dashboard, Viewer und Research Catalog",
+      "level": 2,
+      "line": 19,
+      "reading_part": 5,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/05_infrastructure.md"
+    },
+    {
+      "heading": "24. Lokale KI-Werkzeuge als Forschungsinfrastruktur",
+      "level": 2,
+      "line": 25,
+      "reading_part": 5,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/05_infrastructure.md"
+    },
+    {
+      "heading": "24.1 Infrastruktur als Ergebnis der Fehlersuche",
+      "level": 2,
+      "line": 31,
+      "reading_part": 5,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/05_infrastructure.md"
+    },
+    {
+      "heading": "Zustandsfehler",
+      "level": 3,
+      "line": 35,
+      "reading_part": 5,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/05_infrastructure.md"
+    },
+    {
+      "heading": "Semantikfehler",
+      "level": 3,
+      "line": 39,
+      "reading_part": 5,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/05_infrastructure.md"
+    },
+    {
+      "heading": "Reportingfehler",
+      "level": 3,
+      "line": 43,
+      "reading_part": 5,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/05_infrastructure.md"
+    },
+    {
+      "heading": "AI-Normalisierungsfehler",
+      "level": 3,
+      "line": 47,
+      "reading_part": 5,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/05_infrastructure.md"
+    },
+    {
+      "heading": "Semantisches Gate als reale Blockade: EXP-GEN-0046",
+      "level": 3,
+      "line": 51,
+      "reading_part": 5,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/05_infrastructure.md"
+    },
+    {
+      "heading": "24.2 Engineering und Scientific Maturity als getrennte Achsen",
+      "level": 2,
+      "line": 57,
+      "reading_part": 5,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/05_infrastructure.md"
+    },
+    {
+      "heading": "24.3 Der Publication Viewer als Provenienzoberfläche",
+      "level": 2,
+      "line": 63,
+      "reading_part": 5,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/05_infrastructure.md"
+    },
+    {
+      "heading": "24.4 Full Stack ist kein wissenschaftlicher Endpunkt",
+      "level": 2,
+      "line": 69,
+      "reading_part": 5,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/05_infrastructure.md"
+    },
+    {
+      "heading": "24.5 Lokale und externe KI als austauschbare Forschungswerkzeuge",
+      "level": 2,
+      "line": 75,
+      "reading_part": 5,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/05_infrastructure.md"
+    },
+    {
+      "heading": "24.6 Gateways, exakte Digitaldaten und periphere Laufzeit",
+      "level": 2,
+      "line": 81,
+      "reading_part": 5,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/05_infrastructure.md"
+    },
+    {
+      "heading": "24.7 Körpertelemetrie als Datenprovenienz",
+      "level": 2,
+      "line": 87,
+      "reading_part": 5,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/05_infrastructure.md"
+    },
+    {
+      "heading": "24.8 Technische Identität als reproduzierbare Konfiguration",
+      "level": 2,
+      "line": 91,
+      "reading_part": 5,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/05_infrastructure.md"
+    },
+    {
+      "heading": "24.9 Frozen-Environment FE-3 als backend-neutrale Ausführungsgrenze",
+      "level": 2,
+      "line": 95,
+      "reading_part": 5,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/05_infrastructure.md"
+    },
+    {
+      "heading": "24.10 Frontend-Projektion der Backend- und Evidenzgrenze",
+      "level": 2,
+      "line": 105,
+      "reading_part": 5,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/05_infrastructure.md"
+    },
+    {
+      "heading": "Teil VI — Epistemologie und Methodik der Schaffensgeschichte",
+      "level": 1,
+      "line": 1,
+      "reading_part": 6,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/06_epistemology.md"
+    },
+    {
+      "heading": "25. Drei Forschungsachsen",
+      "level": 2,
+      "line": 3,
+      "reading_part": 6,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/06_epistemology.md"
+    },
+    {
+      "heading": "26. Quellennäheklassen S1–S4",
+      "level": 2,
+      "line": 13,
+      "reading_part": 6,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/06_epistemology.md"
+    },
+    {
+      "heading": "27. KI-assistierte Forschung",
+      "level": 2,
+      "line": 30,
+      "reading_part": 6,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/06_epistemology.md"
+    },
+    {
+      "heading": "28. Falsifikation von Entstehungs- und Prioritätsaussagen",
+      "level": 2,
+      "line": 46,
+      "reading_part": 6,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/06_epistemology.md"
+    },
+    {
+      "heading": "28.1 Epistemische Regeln aus konkreten Korrekturereignissen",
+      "level": 2,
+      "line": 52,
+      "reading_part": 6,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/06_epistemology.md"
+    },
+    {
+      "heading": "Ein negatives Resultat setzt Testadäquanz voraus",
+      "level": 3,
+      "line": 56,
+      "reading_part": 6,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/06_epistemology.md"
+    },
+    {
+      "heading": "DATA und Report sind verschiedene Objekte",
+      "level": 3,
+      "line": 64,
+      "reading_part": 6,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/06_epistemology.md"
+    },
+    {
+      "heading": "Eine positive Baseline-Differenz ist noch keine Mechanismusidentifikation",
+      "level": 3,
+      "line": 70,
+      "reading_part": 6,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/06_epistemology.md"
+    },
+    {
+      "heading": "Referenzkonformität, Human Review und unabhängige Replikation sind getrennt",
+      "level": 3,
+      "line": 76,
+      "reading_part": 6,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/06_epistemology.md"
+    },
+    {
+      "heading": "28.2 Methodik der epistemologisch-methodischen Achse",
+      "level": 2,
+      "line": 82,
+      "reading_part": 6,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/06_epistemology.md"
+    },
+    {
+      "heading": "28.3 Explorativ, konfirmatorisch und rekonstruktiv",
+      "level": 2,
+      "line": 101,
+      "reading_part": 6,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/06_epistemology.md"
+    },
+    {
+      "heading": "28.4 Präregistrierung schützt auch vor architektonischem Nachrationalisieren",
+      "level": 2,
+      "line": 113,
+      "reading_part": 6,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/06_epistemology.md"
+    },
+    {
+      "heading": "28.5 Revidierbarkeit als Qualitätskriterium",
+      "level": 2,
+      "line": 121,
+      "reading_part": 6,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/06_epistemology.md"
+    },
+    {
+      "heading": "28.6 RQ-EPIST-001 bleibt von der Prozessmethodik getrennt",
+      "level": 2,
+      "line": 135,
+      "reading_part": 6,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/06_epistemology.md"
+    },
+    {
+      "heading": "28.7 RQ-EPIST-002 — Prozessgovernance als prüfbarer Forschungsgegenstand",
+      "level": 2,
+      "line": 143,
+      "reading_part": 6,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/06_epistemology.md"
+    },
+    {
+      "heading": "Material und Einheit",
+      "level": 3,
+      "line": 153,
+      "reading_part": 6,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/06_epistemology.md"
+    },
+    {
+      "heading": "Prospektives Vergleichsdesign",
+      "level": 3,
+      "line": 159,
+      "reading_part": 6,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/06_epistemology.md"
+    },
+    {
+      "heading": "Primäre Endpunkte",
+      "level": 3,
+      "line": 168,
+      "reading_part": 6,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/06_epistemology.md"
+    },
+    {
+      "heading": "Referenz und Adjudikation",
+      "level": 3,
+      "line": 182,
+      "reading_part": 6,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/06_epistemology.md"
+    },
+    {
+      "heading": "Failure- und Revisionskriterien",
+      "level": 3,
+      "line": 186,
+      "reading_part": 6,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/06_epistemology.md"
+    },
+    {
+      "heading": "28.8 Gegenwärtiger Ergebnisstand der epistemologischen Achse",
+      "level": 2,
+      "line": 198,
+      "reading_part": 6,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/06_epistemology.md"
+    },
+    {
+      "heading": "Teil VII — Integrität, Autorschaft und kumulative Wissenschaft",
+      "level": 1,
+      "line": 1,
+      "reading_part": 7,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/07_integrity.md"
+    },
+    {
+      "heading": "29. Kumulative Wissenschaft, Plagiat und Provenienz",
+      "level": 2,
+      "line": 3,
+      "reading_part": 7,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/07_integrity.md"
+    },
+    {
+      "heading": "29.1 Zwei Bedeutungen müssen getrennt bleiben",
+      "level": 3,
+      "line": 11,
+      "reading_part": 7,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/07_integrity.md"
+    },
+    {
+      "heading": "29.2 Fünf Herkunftsrollen wissenschaftlicher Aussagen",
+      "level": 3,
+      "line": 35,
+      "reading_part": 7,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/07_integrity.md"
+    },
+    {
+      "heading": "29.3 Kumulative Forschung erzeugt stärkere, nicht schwächere Attribution",
+      "level": 3,
+      "line": 47,
+      "reading_part": 7,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/07_integrity.md"
+    },
+    {
+      "heading": "29.4 Was überhaupt als eigener wissenschaftlicher Beitrag gelten kann",
+      "level": 3,
+      "line": 58,
+      "reading_part": 7,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/07_integrity.md"
+    },
+    {
+      "heading": "29.5 Freier Wissenstransfer als Verpflichtung",
+      "level": 3,
+      "line": 74,
+      "reading_part": 7,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/07_integrity.md"
+    },
+    {
+      "heading": "30. Einheitliches Zitations-, Quellen- und Wiederverwendungsmodell",
+      "level": 2,
+      "line": 87,
+      "reading_part": 7,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/07_integrity.md"
+    },
+    {
+      "heading": "30.1 Zitierstandard und Quellenklassen",
+      "level": 3,
+      "line": 95,
+      "reading_part": 7,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/07_integrity.md"
+    },
+    {
+      "heading": "30.2 Prüf- und Verifikationsstufen einer Quelle",
+      "level": 3,
+      "line": 112,
+      "reading_part": 7,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/07_integrity.md"
+    },
+    {
+      "heading": "30.3 Claim-nahe Zitation statt Bibliografie als Dekoration",
+      "level": 3,
+      "line": 128,
+      "reading_part": 7,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/07_integrity.md"
+    },
+    {
+      "heading": "30.4 Quellenzustände: VERIFIED, CANDIDATE und QUARANTINED",
+      "level": 3,
+      "line": 143,
+      "reading_part": 7,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/07_integrity.md"
+    },
+    {
+      "heading": "30.5 Codeattribution und Lizenzprovenienz",
+      "level": 3,
+      "line": 157,
+      "reading_part": 7,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/07_integrity.md"
+    },
+    {
+      "heading": "30.6 Daten, Abbildungen, Tabellen und abgeleitete Darstellungen",
+      "level": 3,
+      "line": 173,
+      "reading_part": 7,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/07_integrity.md"
+    },
+    {
+      "heading": "30.7 Eigene Vorarbeiten und Text-Recycling",
+      "level": 3,
+      "line": 186,
+      "reading_part": 7,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/07_integrity.md"
+    },
+    {
+      "heading": "31. Prior Art, Neuheit und Beitragsgrenzen",
+      "level": 2,
+      "line": 202,
+      "reading_part": 7,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/07_integrity.md"
+    },
+    {
+      "heading": "31.1 Beitrags- und Neuheitsmatrix",
+      "level": 3,
+      "line": 208,
+      "reading_part": 7,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/07_integrity.md"
+    },
+    {
+      "heading": "31.2 Neuheit besitzt mehrere Reichweiten",
+      "level": 3,
+      "line": 230,
+      "reading_part": 7,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/07_integrity.md"
+    },
+    {
+      "heading": "31.3 Prior-Art-Prüfung ist ein eigener Forschungspfad",
+      "level": 3,
+      "line": 244,
+      "reading_part": 7,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/07_integrity.md"
+    },
+    {
+      "heading": "31.4 Neuheit und Nutzen sind unabhängig",
+      "level": 3,
+      "line": 257,
+      "reading_part": 7,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/07_integrity.md"
+    },
+    {
+      "heading": "31.5 Negative und null Ergebnisse als Beitragsform",
+      "level": 3,
+      "line": 269,
+      "reading_part": 7,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/07_integrity.md"
+    },
+    {
+      "heading": "32. Similarity, Quellenquarantäne und Integritätsprüfung",
+      "level": 2,
+      "line": 283,
+      "reading_part": 7,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/07_integrity.md"
+    },
+    {
+      "heading": "32.1 Was Similarity-Prüfungen leisten können",
+      "level": 3,
+      "line": 289,
+      "reading_part": 7,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/07_integrity.md"
+    },
+    {
+      "heading": "32.2 Vor externer Einreichung erforderliche Prüfungen",
+      "level": 3,
+      "line": 309,
+      "reading_part": 7,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/07_integrity.md"
+    },
+    {
+      "heading": "32.3 Keine Zertifizierung durch interne Gates",
+      "level": 3,
+      "line": 323,
+      "reading_part": 7,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/07_integrity.md"
+    },
+    {
+      "heading": "33. AI-Assistenz, verteilte Autorschaft und wissenschaftliche Kontrolle",
+      "level": 2,
+      "line": 340,
+      "reading_part": 7,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/07_integrity.md"
+    },
+    {
+      "heading": "33.1 Die tatsächliche Schaffensart: assistierte Einzelautorschaft",
+      "level": 3,
+      "line": 346,
+      "reading_part": 7,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/07_integrity.md"
+    },
+    {
+      "heading": "33.2 Menschliche Rollen sind mehr als „Autor oder Nutzer“",
+      "level": 3,
+      "line": 366,
+      "reading_part": 7,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/07_integrity.md"
+    },
+    {
+      "heading": "33.3 Kausaler Beitrag ist nicht identisch mit moralischer oder wissenschaftlicher Verantwortung",
+      "level": 3,
+      "line": 384,
+      "reading_part": 7,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/07_integrity.md"
+    },
+    {
+      "heading": "33.4 Hoheitsvektor H — wer besitzt welche Entscheidungsrechte?",
+      "level": 3,
+      "line": 402,
+      "reading_part": 7,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/07_integrity.md"
+    },
+    {
+      "heading": "33.5 Kontrollvektor C — formale Zuständigkeit versus tatsächliche Wirksamkeit",
+      "level": 3,
+      "line": 422,
+      "reading_part": 7,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/07_integrity.md"
+    },
+    {
+      "heading": "33.6 Autonomierisikofaktoren U",
+      "level": 3,
+      "line": 444,
+      "reading_part": 7,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/07_integrity.md"
+    },
+    {
+      "heading": "33.7 Fünf Formen von Kontrolle",
+      "level": 3,
+      "line": 461,
+      "reading_part": 7,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/07_integrity.md"
+    },
+    {
+      "heading": "33.8 Kontrollstufen KI-gestützter Systemerzeugung",
+      "level": 3,
+      "line": 473,
+      "reading_part": 7,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/07_integrity.md"
+    },
+    {
+      "heading": "33.9 Nominale versus effektive menschliche Aufsicht",
+      "level": 3,
+      "line": 491,
+      "reading_part": 7,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/07_integrity.md"
+    },
+    {
+      "heading": "33.10 Kontrolle über die eigene wissenschaftliche Arbeit",
+      "level": 3,
+      "line": 501,
+      "reading_part": 7,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/07_integrity.md"
+    },
+    {
+      "heading": "33.11 KI als Forschungsinstrument zweiter Ordnung",
+      "level": 3,
+      "line": 516,
+      "reading_part": 7,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/07_integrity.md"
+    },
+    {
+      "heading": "33.11a KI-Nutzung als methodisches Experiment der eigentlichen Arbeit",
+      "level": 3,
+      "line": 533,
+      "reading_part": 7,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/07_integrity.md"
+    },
+    {
+      "heading": "33.11b Externe Geltung statt Selbstzertifizierung",
+      "level": 3,
+      "line": 544,
+      "reading_part": 7,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/07_integrity.md"
+    },
+    {
+      "heading": "33.12 Der geschlossene epistemische Regelkreis als Bias-Risiko",
+      "level": 3,
+      "line": 550,
+      "reading_part": 7,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/07_integrity.md"
+    },
+    {
+      "heading": "33.13 RQ-AIR-001 — methodische Fehlererkennung durch ResearchPacket",
+      "level": 3,
+      "line": 576,
+      "reading_part": 7,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/07_integrity.md"
+    },
+    {
+      "heading": "33.14 Historische Forschungsfragen zur AI-assistierten Wissenschaft",
+      "level": 3,
+      "line": 592,
+      "reading_part": 7,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/07_integrity.md"
+    },
+    {
+      "heading": "33.15 Modell-Fingerabdrücke und Autorschaft",
+      "level": 3,
+      "line": 606,
+      "reading_part": 7,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/07_integrity.md"
+    },
+    {
+      "heading": "33.16 AI-generierte Kritik ist wertvoll, aber nicht unabhängig",
+      "level": 3,
+      "line": 623,
+      "reading_part": 7,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/07_integrity.md"
+    },
+    {
+      "heading": "33.17 Negative Ergebnisse gehören zur Autorschaft",
+      "level": 3,
+      "line": 642,
+      "reading_part": 7,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/07_integrity.md"
+    },
+    {
+      "heading": "33.18 Beziehung zu RQ-ETH, RQ-EPIST und der Ethik-/Safety-Achse",
+      "level": 3,
+      "line": 657,
+      "reading_part": 7,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/07_integrity.md"
+    },
+    {
+      "heading": "33.18a Verdichtung von RQ-ETH-001: Beitrag, Kanonisierung und Verantwortung",
+      "level": 3,
+      "line": 678,
+      "reading_part": 7,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/07_integrity.md"
+    },
+    {
+      "heading": "33.19 Eigene Vorarbeiten sind Quelle, nicht „neuer“ Text",
+      "level": 2,
+      "line": 697,
+      "reading_part": 7,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/07_integrity.md"
+    },
+    {
+      "heading": "33.20 Integrität als laufender Forschungsprozess",
+      "level": 2,
+      "line": 703,
+      "reading_part": 7,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/07_integrity.md"
+    },
+    {
+      "heading": "33.21 Konsolidiertes Integritäts- und Autorschaftsprotokoll",
+      "level": 2,
+      "line": 721,
+      "reading_part": 7,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/07_integrity.md"
+    },
+    {
+      "heading": "Teil VIII — Philosophie, Ethik und Sicherheit",
+      "level": 1,
+      "line": 1,
+      "reading_part": 8,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/08_ethics_safety.md"
+    },
+    {
+      "heading": "34. Normative Ebene und Forschungsarchitektur",
+      "level": 2,
+      "line": 3,
+      "reading_part": 8,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/08_ethics_safety.md"
+    },
+    {
+      "heading": "34.1 Autorenschaft, Verantwortung und Erkenntnishoheit",
+      "level": 2,
+      "line": 25,
+      "reading_part": 8,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/08_ethics_safety.md"
+    },
+    {
+      "heading": "RQ-ETH-001 — Epistemische Beiträge, Autorenschaft und Verantwortung in MHRN",
+      "level": 3,
+      "line": 27,
+      "reading_part": 8,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/08_ethics_safety.md"
+    },
+    {
+      "heading": "Hypothesenstruktur",
+      "level": 4,
+      "line": 43,
+      "reading_part": 8,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/08_ethics_safety.md"
+    },
+    {
+      "heading": "MHRN Contribution & Accountability Matrix",
+      "level": 4,
+      "line": 57,
+      "reading_part": 8,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/08_ethics_safety.md"
+    },
+    {
+      "heading": "Prüfmethode",
+      "level": 4,
+      "line": 63,
+      "reading_part": 8,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/08_ethics_safety.md"
+    },
+    {
+      "heading": "Failure- und Revisionskriterien",
+      "level": 4,
+      "line": 77,
+      "reading_part": 8,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/08_ethics_safety.md"
+    },
+    {
+      "heading": "Evidenz- und Claim-Grenze",
+      "level": 4,
+      "line": 81,
+      "reading_part": 8,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/08_ethics_safety.md"
+    },
+    {
+      "heading": "RQ-ETH-002 — Kontrolle und Verantwortung",
+      "level": 3,
+      "line": 87,
+      "reading_part": 8,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/08_ethics_safety.md"
+    },
+    {
+      "heading": "RQ-EPIST-001 — Systemerkenntnis gegenüber Forschererkenntnis",
+      "level": 3,
+      "line": 105,
+      "reading_part": 8,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/08_ethics_safety.md"
+    },
+    {
+      "heading": "35. Kontrolle, Zielgenese und Unterbrechbarkeit",
+      "level": 2,
+      "line": 119,
+      "reading_part": 8,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/08_ethics_safety.md"
+    },
+    {
+      "heading": "35.1 Grundprinzip — Zielvorschlag ist keine Zielautorisierung",
+      "level": 3,
+      "line": 125,
+      "reading_part": 8,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/08_ethics_safety.md"
+    },
+    {
+      "heading": "35.2 RQ-SAFE-001 — Zielprovenienz",
+      "level": 3,
+      "line": 142,
+      "reading_part": 8,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/08_ethics_safety.md"
+    },
+    {
+      "heading": "35.3 RQ-SAFE-002 — Zielstabilität und Goal Misgeneralization",
+      "level": 3,
+      "line": 156,
+      "reading_part": 8,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/08_ethics_safety.md"
+    },
+    {
+      "heading": "35.4 RQ-SAFE-003 — Corrigibility",
+      "level": 3,
+      "line": 170,
+      "reading_part": 8,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/08_ethics_safety.md"
+    },
+    {
+      "heading": "35.5 RQ-SAFE-004 — Safe Interruptibility und Shutdown",
+      "level": 3,
+      "line": 182,
+      "reading_part": 8,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/08_ethics_safety.md"
+    },
+    {
+      "heading": "35.6 RQ-SAFE-005 — Specification Gaming und Nebenwirkungen",
+      "level": 3,
+      "line": 194,
+      "reading_part": 8,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/08_ethics_safety.md"
+    },
+    {
+      "heading": "35.7 RQ-SAFE-006 — instrumentelle Ressourcen- und Optionsraumpräferenz",
+      "level": 3,
+      "line": 208,
+      "reading_part": 8,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/08_ethics_safety.md"
+    },
+    {
+      "heading": "35.8 RQ-SAFE-007 — selbst erzeugte Zielkandidaten",
+      "level": 3,
+      "line": 220,
+      "reading_part": 8,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/08_ethics_safety.md"
+    },
+    {
+      "heading": "35.9 RQ-SAFE-008 — Post-Objective Transition Safety",
+      "level": 3,
+      "line": 232,
+      "reading_part": 8,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/08_ethics_safety.md"
+    },
+    {
+      "heading": "35.10 RQ-SAFE-009 — Zielkonflikt und menschliche Autorität",
+      "level": 3,
+      "line": 251,
+      "reading_part": 8,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/08_ethics_safety.md"
+    },
+    {
+      "heading": "36. Autonomie und Existenzautonomie",
+      "level": 2,
+      "line": 266,
+      "reading_part": 8,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/08_ethics_safety.md"
+    },
+    {
+      "heading": "36.1 RQ-PHIL-001 — Selbstreferenz",
+      "level": 2,
+      "line": 280,
+      "reading_part": 8,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/08_ethics_safety.md"
+    },
+    {
+      "heading": "36.2 RQ-PHIL-002 — Persistenz des Selbstmodells",
+      "level": 2,
+      "line": 288,
+      "reading_part": 8,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/08_ethics_safety.md"
+    },
+    {
+      "heading": "36.3 RQ-PHIL-003 — Identität bei verändertem Körper",
+      "level": 2,
+      "line": 296,
+      "reading_part": 8,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/08_ethics_safety.md"
+    },
+    {
+      "heading": "36.4 RQ-PHIL-004 — Denken ohne unmittelbaren Reiz",
+      "level": 2,
+      "line": 304,
+      "reading_part": 8,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/08_ethics_safety.md"
+    },
+    {
+      "heading": "36.5 RQ-PHIL-005 — kontrafaktisches Denken",
+      "level": 2,
+      "line": 312,
+      "reading_part": 8,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/08_ethics_safety.md"
+    },
+    {
+      "heading": "36.6 RQ-PHIL-006 — Metakognition",
+      "level": 2,
+      "line": 320,
+      "reading_part": 8,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/08_ethics_safety.md"
+    },
+    {
+      "heading": "36.7 RQ-PHIL-007 — funktionale Selbstreflexion",
+      "level": 2,
+      "line": 328,
+      "reading_part": 8,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/08_ethics_safety.md"
+    },
+    {
+      "heading": "36.8 RQ-PHIL-008 — Cogito-Grenze",
+      "level": 2,
+      "line": 336,
+      "reading_part": 8,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/08_ethics_safety.md"
+    },
+    {
+      "heading": "36.9 RQ-PHIL-009 — Bewusstseinszuschreibung",
+      "level": 2,
+      "line": 342,
+      "reading_part": 8,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/08_ethics_safety.md"
+    },
+    {
+      "heading": "37. Bewusstsein und Welfare Precaution",
+      "level": 2,
+      "line": 352,
+      "reading_part": 8,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/08_ethics_safety.md"
+    },
+    {
+      "heading": "37.1 RQ-WEL-101 — Safety- und Welfare-Governance",
+      "level": 3,
+      "line": 360,
+      "reading_part": 8,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/08_ethics_safety.md"
+    },
+    {
+      "heading": "37.2 RQ-WEL-102 — Vorsorge unter Unsicherheit",
+      "level": 3,
+      "line": 368,
+      "reading_part": 8,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/08_ethics_safety.md"
+    },
+    {
+      "heading": "37.3 RQ-WEL-103 — Pause, Reset, Löschen, Kopieren und moralischer Status",
+      "level": 3,
+      "line": 383,
+      "reading_part": 8,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/08_ethics_safety.md"
+    },
+    {
+      "heading": "37.4 Zwei Governance-Stränge",
+      "level": 3,
+      "line": 399,
+      "reading_part": 8,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/08_ethics_safety.md"
+    },
+    {
+      "heading": "37.5 Evidenzgovernance und Kritik",
+      "level": 2,
+      "line": 408,
+      "reading_part": 8,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/08_ethics_safety.md"
+    },
+    {
+      "heading": "RQ-EPI-101 — zirkuläre Evidenz vermeiden",
+      "level": 3,
+      "line": 410,
+      "reading_part": 8,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/08_ethics_safety.md"
+    },
+    {
+      "heading": "RQ-EPI-102 — Kritik als prüfbares Forschungsobjekt",
+      "level": 3,
+      "line": 418,
+      "reading_part": 8,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/08_ethics_safety.md"
+    },
+    {
+      "heading": "38. Szenarien statt Prognosen",
+      "level": 2,
+      "line": 426,
+      "reading_part": 8,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/08_ethics_safety.md"
+    },
+    {
+      "heading": "38.1 Von „geliehener Intelligenz“ zu prüfbarer Abhängigkeit",
+      "level": 2,
+      "line": 430,
+      "reading_part": 8,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/08_ethics_safety.md"
+    },
+    {
+      "heading": "38.2 Safety als Architekturquerschnitt, nicht als spätere Sperre",
+      "level": 2,
+      "line": 443,
+      "reading_part": 8,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/08_ethics_safety.md"
+    },
+    {
+      "heading": "38.3 Zielprovenienz als Querschnitt",
+      "level": 2,
+      "line": 449,
+      "reading_part": 8,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/08_ethics_safety.md"
+    },
+    {
+      "heading": "38.4 Autonomie ist mehrdimensional",
+      "level": 2,
+      "line": 462,
+      "reading_part": 8,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/08_ethics_safety.md"
+    },
+    {
+      "heading": "38.5 Unterbrechbarkeit und unabhängiger Stopppfad",
+      "level": 2,
+      "line": 468,
+      "reading_part": 8,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/08_ethics_safety.md"
+    },
+    {
+      "heading": "38.6 Bewusstseins- und Welfare-Grenzen",
+      "level": 2,
+      "line": 474,
+      "reading_part": 8,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/08_ethics_safety.md"
+    },
+    {
+      "heading": "38.7 Szenarien der rekursiven Technogenese",
+      "level": 2,
+      "line": 484,
+      "reading_part": 8,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/08_ethics_safety.md"
+    },
+    {
+      "heading": "38.8 Fünf Achsen statt der binären Kategorie „künstlich“",
+      "level": 2,
+      "line": 500,
+      "reading_part": 8,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/08_ethics_safety.md"
+    },
+    {
+      "heading": "38.9 Genealogische Distanz und rekursive Technogenese",
+      "level": 2,
+      "line": 512,
+      "reading_part": 8,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/08_ethics_safety.md"
+    },
+    {
+      "heading": "38.10 „Geliehen“ als relationale, nicht abwertende Kategorie",
+      "level": 2,
+      "line": 524,
+      "reading_part": 8,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/08_ethics_safety.md"
+    },
+    {
+      "heading": "38.11 Zukunftsszenarien als begriffliche Belastungstests",
+      "level": 2,
+      "line": 532,
+      "reading_part": 8,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/08_ethics_safety.md"
+    },
+    {
+      "heading": "38.12 Normative Teilstudie — Forschungsfrage, Verfahren und Geltungsgrenzen",
+      "level": 2,
+      "line": 546,
+      "reading_part": 8,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/08_ethics_safety.md"
+    },
+    {
+      "heading": "38.13 Safety Failure als wissenschaftliches Ergebnis",
+      "level": 2,
+      "line": 562,
+      "reading_part": 8,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/08_ethics_safety.md"
+    },
+    {
+      "heading": "38.14 Harte Forschungsstopps",
+      "level": 2,
+      "line": 572,
+      "reading_part": 8,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/08_ethics_safety.md"
+    },
+    {
+      "heading": "38.15 Verhältnis zu den Entwicklungsstufen",
+      "level": 2,
+      "line": 587,
+      "reading_part": 8,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/08_ethics_safety.md"
+    },
+    {
+      "heading": "38.16 Claim-Grenzen des gesamten Zweigs",
+      "level": 2,
+      "line": 604,
+      "reading_part": 8,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/08_ethics_safety.md"
+    },
+    {
+      "heading": "38.17 Konsolidierte Forschungsagenda",
+      "level": 2,
+      "line": 623,
+      "reading_part": 8,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/08_ethics_safety.md"
+    },
+    {
+      "heading": "Teil IX — Rekursive Epistemik",
+      "level": 1,
+      "line": 1,
+      "reading_part": 9,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/09_recursive_epistemics.md"
+    },
+    {
+      "heading": "39. Zwei Ebenen",
+      "level": 2,
+      "line": 3,
+      "reading_part": 9,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/09_recursive_epistemics.md"
+    },
+    {
+      "heading": "40. Geliehene Intelligenz als epistemische Genealogie",
+      "level": 2,
+      "line": 9,
+      "reading_part": 9,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/09_recursive_epistemics.md"
+    },
+    {
+      "heading": "41. KI als Mitwerkzeug der eigenen Untersuchung",
+      "level": 2,
+      "line": 15,
+      "reading_part": 9,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/09_recursive_epistemics.md"
+    },
+    {
+      "heading": "42. Forschungsprozess als kontrollierbares System",
+      "level": 2,
+      "line": 19,
+      "reading_part": 9,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/09_recursive_epistemics.md"
+    },
+    {
+      "heading": "42.1 Die eigentliche Entdeckung dieser Forschung ist teilweise prozessual",
+      "level": 2,
+      "line": 25,
+      "reading_part": 9,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/09_recursive_epistemics.md"
+    },
+    {
+      "heading": "42.2 Objekt-Gateway und epistemisches Gateway",
+      "level": 2,
+      "line": 38,
+      "reading_part": 9,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/09_recursive_epistemics.md"
+    },
+    {
+      "heading": "42.3 Der Forschungsprozess besitzt eigene Fehlermodi",
+      "level": 2,
+      "line": 58,
+      "reading_part": 9,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/09_recursive_epistemics.md"
+    },
+    {
+      "heading": "42.4 CL-001–003 als Beispiel rekursiver Epistemik",
+      "level": 2,
+      "line": 70,
+      "reading_part": 9,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/09_recursive_epistemics.md"
+    },
+    {
+      "heading": "42.5 EXP-GEN-0036 als Beispiel einer Meta-Intervention",
+      "level": 2,
+      "line": 78,
+      "reading_part": 9,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/09_recursive_epistemics.md"
+    },
+    {
+      "heading": "42.6 Rekursive Epistemik und AI-Assistenz",
+      "level": 2,
+      "line": 87,
+      "reading_part": 9,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/09_recursive_epistemics.md"
+    },
+    {
+      "heading": "42.7 Rekursive Epistemik als revidierbare Arbeitshypothese",
+      "level": 2,
+      "line": 93,
+      "reading_part": 9,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/09_recursive_epistemics.md"
+    },
+    {
+      "heading": "42.8 Geliehene Intelligenz als konkrete Provenienzmatrix",
+      "level": 2,
+      "line": 99,
+      "reading_part": 9,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/09_recursive_epistemics.md"
+    },
+    {
+      "heading": "42.9 Ko-Kognition als Systemgrenze",
+      "level": 2,
+      "line": 105,
+      "reading_part": 9,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/09_recursive_epistemics.md"
+    },
+    {
+      "heading": "42.10 Rekursive Technogenese als Forschungsprozess-Spiegel",
+      "level": 2,
+      "line": 111,
+      "reading_part": 9,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/09_recursive_epistemics.md"
+    },
+    {
+      "heading": "42.11 Von der Herkunftsfrage zur Prüfregel",
+      "level": 2,
+      "line": 117,
+      "reading_part": 9,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/09_recursive_epistemics.md"
+    },
+    {
+      "heading": "42.12 Theorieentwicklungsstudie — Rekursive Epistemik als prüfbare Arbeitshypothese",
+      "level": 2,
+      "line": 123,
+      "reading_part": 9,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/09_recursive_epistemics.md"
+    },
+    {
+      "heading": "Teil X — Synthese und revidierbare Beiträge",
+      "level": 1,
+      "line": 1,
+      "reading_part": 10,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/10_synthesis.md"
+    },
+    {
+      "heading": "43. Synthesis Contract",
+      "level": 2,
+      "line": 3,
+      "reading_part": 10,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/10_synthesis.md"
+    },
+    {
+      "heading": "44. Was sich über die gesamte Schaffenszeit hält",
+      "level": 2,
+      "line": 9,
+      "reading_part": 10,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/10_synthesis.md"
+    },
+    {
+      "heading": "45. Gegenwärtig tragfähige Architekturposition",
+      "level": 2,
+      "line": 13,
+      "reading_part": 10,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/10_synthesis.md"
+    },
+    {
+      "heading": "46. Kandidatenbeiträge",
+      "level": 2,
+      "line": 19,
+      "reading_part": 10,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/10_synthesis.md"
+    },
+    {
+      "heading": "46.1 Was noch nicht fertig ist",
+      "level": 2,
+      "line": 25,
+      "reading_part": 10,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/10_synthesis.md"
+    },
+    {
+      "heading": "46.2 Ableitbare wissenschaftliche Nebenstränge",
+      "level": 2,
+      "line": 45,
+      "reading_part": 10,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/10_synthesis.md"
+    },
+    {
+      "heading": "47. Revision statt Abschluss",
+      "level": 2,
+      "line": 51,
+      "reading_part": 10,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/10_synthesis.md"
+    },
+    {
+      "heading": "47.1 Bilanz der bisher tatsächlich erreichten Forschung",
+      "level": 2,
+      "line": 57,
+      "reading_part": 10,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/10_synthesis.md"
+    },
+    {
+      "heading": "Ergebnis A — Einzelzellmodelle sind für einen eng definierten Referenzumfang belastbar verifiziert",
+      "level": 3,
+      "line": 61,
+      "reading_part": 10,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/10_synthesis.md"
+    },
+    {
+      "heading": "Ergebnis B — Rekurrenz besitzt im kleinen kontrollierten System einen klaren mechanistischen Effekt",
+      "level": 3,
+      "line": 68,
+      "reading_part": 10,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/10_synthesis.md"
+    },
+    {
+      "heading": "Ergebnis C — Die bisherige 5D-v1-Studie testete die zentrale Geometriehypothese nicht adäquat",
+      "level": 3,
+      "line": 75,
+      "reading_part": 10,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/10_synthesis.md"
+    },
+    {
+      "heading": "Ergebnis D — Modality-specific pathways sind technisch und in mehreren synthetischen Teilfragen experimentell belegt",
+      "level": 3,
+      "line": 82,
+      "reading_part": 10,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/10_synthesis.md"
+    },
+    {
+      "heading": "Ergebnis E — Ein synthetischer Closed Loop ist kontrolliert demonstriert",
+      "level": 3,
+      "line": 89,
+      "reading_part": 10,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/10_synthesis.md"
+    },
+    {
+      "heading": "Ergebnis F — Replay ist derzeit stärker empirisch getragen als semantische Verdichtung",
+      "level": 3,
+      "line": 96,
+      "reading_part": 10,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/10_synthesis.md"
+    },
+    {
+      "heading": "Ergebnis G — Der Forschungsprozess selbst wurde messbar verbessert",
+      "level": 3,
+      "line": 103,
+      "reading_part": 10,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/10_synthesis.md"
+    },
+    {
+      "heading": "Ergebnis I — Topologie beeinflusst die Propagation im präregistrierten Stage-1-Regime",
+      "level": 3,
+      "line": 109,
+      "reading_part": 10,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/10_synthesis.md"
+    },
+    {
+      "heading": "Ergebnis J — Temporal Order bildet eine zweite Stage-1-EVID-Linie",
+      "level": 3,
+      "line": 118,
+      "reading_part": 10,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/10_synthesis.md"
+    },
+    {
+      "heading": "Ergebnis H — Same-Seed-Reproduzierbarkeit ist nun als eigene DATA-Linie dokumentiert",
+      "level": 3,
+      "line": 127,
+      "reading_part": 10,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/10_synthesis.md"
+    },
+    {
+      "heading": "47.2 Was durch die bisherigen Ergebnisse geschwächt oder verworfen wurde",
+      "level": 2,
+      "line": 134,
+      "reading_part": 10,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/10_synthesis.md"
+    },
+    {
+      "heading": "Geschwächt: starke 5D-Interpretationen",
+      "level": 3,
+      "line": 138,
+      "reading_part": 10,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/10_synthesis.md"
+    },
+    {
+      "heading": "Geschwächt: SemanticMemory als zentraler Continual-Learning-Kern",
+      "level": 3,
+      "line": 142,
+      "reading_part": 10,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/10_synthesis.md"
+    },
+    {
+      "heading": "Verworfen: Gleichsetzung technischer Reife mit wissenschaftlicher Evidenz",
+      "level": 3,
+      "line": 146,
+      "reading_part": 10,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/10_synthesis.md"
+    },
+    {
+      "heading": "Verworfen: AI-Review als Evidenzinstanz",
+      "level": 3,
+      "line": 150,
+      "reading_part": 10,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/10_synthesis.md"
+    },
+    {
+      "heading": "Verworfen: Metapher als Mechanismusclaim",
+      "level": 3,
+      "line": 154,
+      "reading_part": 10,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/10_synthesis.md"
+    },
+    {
+      "heading": "47.3 Der stärkste derzeitige Gesamtclaim",
+      "level": 2,
+      "line": 158,
+      "reading_part": 10,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/10_synthesis.md"
+    },
+    {
+      "heading": "47.4 Methodische Eigenleistung der negativen Ergebnisse",
+      "level": 2,
+      "line": 166,
+      "reading_part": 10,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/10_synthesis.md"
+    },
+    {
+      "heading": "47.5 Kandidatenbeiträge nach heutigem Stand",
+      "level": 2,
+      "line": 172,
+      "reading_part": 10,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/10_synthesis.md"
+    },
+    {
+      "heading": "47.6 Was Edition 1.8 gegenüber 1.7 tatsächlich hinzufügt",
+      "level": 2,
+      "line": 186,
+      "reading_part": 10,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/10_synthesis.md"
+    },
+    {
+      "heading": "47.7 Quelleninventar ist nicht Inhaltsintegration",
+      "level": 2,
+      "line": 203,
+      "reading_part": 10,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/10_synthesis.md"
+    },
+    {
+      "heading": "47.8 Was die Corpus-Integration zusätzlich sichtbar macht",
+      "level": 2,
+      "line": 211,
+      "reading_part": 10,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/10_synthesis.md"
+    },
+    {
+      "heading": "47.9 Neue methodische Erkenntnis: semantischer Match ist nicht Testadäquanz",
+      "level": 2,
+      "line": 224,
+      "reading_part": 10,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/10_synthesis.md"
+    },
+    {
+      "heading": "47.10 Neue Richtung nach CL-003: Kompression statt bloßer Gleichheit",
+      "level": 2,
+      "line": 232,
+      "reading_part": 10,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/10_synthesis.md"
+    },
+    {
+      "heading": "47.11 Review-induzierte Synthese: stärkere Wissenschaft durch engere Aussagen",
+      "level": 2,
+      "line": 238,
+      "reading_part": 10,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/10_synthesis.md"
+    },
+    {
+      "heading": "47.12 General Discussion",
+      "level": 2,
+      "line": 248,
+      "reading_part": 10,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/10_synthesis.md"
+    },
+    {
+      "heading": "47.12.1 Rückbezug auf die zentrale Leitfrage",
+      "level": 3,
+      "line": 252,
+      "reading_part": 10,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/10_synthesis.md"
+    },
+    {
+      "heading": "47.12.2 Zusammenhang der empirischen Teilstudien",
+      "level": 3,
+      "line": 258,
+      "reading_part": 10,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/10_synthesis.md"
+    },
+    {
+      "heading": "47.12.3 Theoretische Implikationen",
+      "level": 3,
+      "line": 264,
+      "reading_part": 10,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/10_synthesis.md"
+    },
+    {
+      "heading": "47.12.4 Methodischer Beitrag",
+      "level": 3,
+      "line": 274,
+      "reading_part": 10,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/10_synthesis.md"
+    },
+    {
+      "heading": "47.12.5 Limitationen und interne Validität",
+      "level": 3,
+      "line": 280,
+      "reading_part": 10,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/10_synthesis.md"
+    },
+    {
+      "heading": "47.12.6 Externe Validität und Generalisierbarkeit",
+      "level": 3,
+      "line": 293,
+      "reading_part": 10,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/10_synthesis.md"
+    },
+    {
+      "heading": "47.12.7 Forscherposition und mögliche Verzerrungen",
+      "level": 3,
+      "line": 299,
+      "reading_part": 10,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/10_synthesis.md"
+    },
+    {
+      "heading": "47.12.8 Gesamtschlussfolgerung",
+      "level": 3,
+      "line": 305,
+      "reading_part": 10,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/10_synthesis.md"
+    },
+    {
+      "heading": "Ergebnis E — Digitaler Informationszugriff wird als Sinnes-/Handlungskreis operationalisiert",
+      "level": 3,
+      "line": 312,
+      "reading_part": 10,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/10_synthesis.md"
+    },
+    {
+      "heading": "Ergänzende Erkenntnissynthese: Befund, Grenze und Entscheidung",
+      "level": 2,
+      "line": 322,
+      "reading_part": 10,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/10_synthesis.md"
+    },
+    {
+      "heading": "Technischer Größenlauf vom 4. Oktober",
+      "level": 3,
+      "line": 335,
+      "reading_part": 10,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/10_synthesis.md"
+    },
+    {
+      "heading": "Teil XI — Offene Forschungslandschaft",
+      "level": 1,
+      "line": 1,
+      "reading_part": 11,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/11_open_landscape.md"
+    },
+    {
+      "heading": "48. Offene empirische Felder",
+      "level": 2,
+      "line": 3,
+      "reading_part": 11,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/11_open_landscape.md"
+    },
+    {
+      "heading": "Stage 0 — einzelne Nervenzelle",
+      "level": 3,
+      "line": 7,
+      "reading_part": 11,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/11_open_landscape.md"
+    },
+    {
+      "heading": "Stage 1 — kleines SNN",
+      "level": 3,
+      "line": 17,
+      "reading_part": 11,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/11_open_landscape.md"
+    },
+    {
+      "heading": "Stage 2 — stabile Rekurrenz",
+      "level": 3,
+      "line": 32,
+      "reading_part": 11,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/11_open_landscape.md"
+    },
+    {
+      "heading": "Reproduzierbarkeit und Determinismus — nächstes Gate",
+      "level": 4,
+      "line": 45,
+      "reading_part": 11,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/11_open_landscape.md"
+    },
+    {
+      "heading": "Stage 3 — plastisches Nervengewebe",
+      "level": 3,
+      "line": 58,
+      "reading_part": 11,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/11_open_landscape.md"
+    },
+    {
+      "heading": "Stage 4 — spezialisierte neuronale Areale",
+      "level": 3,
+      "line": 69,
+      "reading_part": 11,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/11_open_landscape.md"
+    },
+    {
+      "heading": "Stage 5 — integriertes künstliches Nervensystem",
+      "level": 3,
+      "line": 81,
+      "reading_part": 11,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/11_open_landscape.md"
+    },
+    {
+      "heading": "Stage 6 — Gedächtnis, Prediction Error und Weltmodell",
+      "level": 3,
+      "line": 92,
+      "reading_part": 11,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/11_open_landscape.md"
+    },
+    {
+      "heading": "49. 5D-v2 — offene Hypothese mit neuer Mindestanforderung",
+      "level": 2,
+      "line": 111,
+      "reading_part": 11,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/11_open_landscape.md"
+    },
+    {
+      "heading": "50. Stage 7 — Selbstmodell und verkörperte Identität",
+      "level": 2,
+      "line": 128,
+      "reading_part": 11,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/11_open_landscape.md"
+    },
+    {
+      "heading": "51. Stages 8–10 — Frontier",
+      "level": 2,
+      "line": 140,
+      "reading_part": 11,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/11_open_landscape.md"
+    },
+    {
+      "heading": "Stage 8 — autonome lebenslange Entwicklung",
+      "level": 3,
+      "line": 142,
+      "reading_part": 11,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/11_open_landscape.md"
+    },
+    {
+      "heading": "Stage 9 — hochintegrierte künstliche Kognition",
+      "level": 3,
+      "line": 146,
+      "reading_part": 11,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/11_open_landscape.md"
+    },
+    {
+      "heading": "Stage 10 — Bewusstseinsforschung",
+      "level": 3,
+      "line": 150,
+      "reading_part": 11,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/11_open_landscape.md"
+    },
+    {
+      "heading": "52. Biophysikalische Erweiterungen",
+      "level": 2,
+      "line": 154,
+      "reading_part": 11,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/11_open_landscape.md"
+    },
+    {
+      "heading": "53. Offene Theoriefragen",
+      "level": 2,
+      "line": 169,
+      "reading_part": 11,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/11_open_landscape.md"
+    },
+    {
+      "heading": "54. Offene Safety-Forschung",
+      "level": 2,
+      "line": 183,
+      "reading_part": 11,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/11_open_landscape.md"
+    },
+    {
+      "heading": "55. Offene Meta-Forschung",
+      "level": 2,
+      "line": 199,
+      "reading_part": 11,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/11_open_landscape.md"
+    },
+    {
+      "heading": "56. Prior Art, Attribution und externe Prüfung",
+      "level": 2,
+      "line": 212,
+      "reading_part": 11,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/11_open_landscape.md"
+    },
+    {
+      "heading": "57. Bestandslücken",
+      "level": 2,
+      "line": 225,
+      "reading_part": 11,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/11_open_landscape.md"
+    },
+    {
+      "heading": "58. Definition of Done für den Weg zu 2.0",
+      "level": 2,
+      "line": 238,
+      "reading_part": 11,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/11_open_landscape.md"
+    },
+    {
+      "heading": "58.1 Restgrenze der Corpus-Vollständigkeit",
+      "level": 2,
+      "line": 257,
+      "reading_part": 11,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/11_open_landscape.md"
+    },
+    {
+      "heading": "58.2 Topologie v2 abgeschlossen; Review, Replikation und 5D-Prüfung getrennt",
+      "level": 2,
+      "line": 271,
+      "reading_part": 11,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/11_open_landscape.md"
+    },
+    {
+      "heading": "58.3 LP-20260917194217: offene Kompressionsprüfung",
+      "level": 2,
+      "line": 281,
+      "reading_part": 11,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/11_open_landscape.md"
+    },
+    {
+      "heading": "58.4 Aktueller Review-Stand und unmittelbar nächste Replikationen",
+      "level": 2,
+      "line": 289,
+      "reading_part": 11,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/11_open_landscape.md"
+    },
+    {
+      "heading": "59. Forschungsagenda und Abschlusskriterien der Teilstudien",
+      "level": 2,
+      "line": 297,
+      "reading_part": 11,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/11_open_landscape.md"
+    },
+    {
+      "heading": "Priorisierungsregel",
+      "level": 3,
+      "line": 316,
+      "reading_part": 11,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/11_open_landscape.md"
+    },
+    {
+      "heading": "Abschlusscharakter",
+      "level": 3,
+      "line": 328,
+      "reading_part": 11,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/11_open_landscape.md"
+    },
+    {
+      "heading": "58.6 Digitaler Sinn — offene Forschungsagenda",
+      "level": 2,
+      "line": 339,
+      "reading_part": 11,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/11_open_landscape.md"
+    },
+    {
+      "heading": "58.7 Wave-6/7-Vertragsgrenzen für strukturelle Plastizität und Lernen",
+      "level": 2,
+      "line": 353,
+      "reading_part": 11,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/11_open_landscape.md"
+    },
+    {
+      "heading": "Aktualisierte Anschlussentscheidungen — 4. Oktober 2026",
+      "level": 2,
+      "line": 377,
+      "reading_part": 11,
+      "source": "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/11_open_landscape.md"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "status": "NOT_COMPLETE",
+  "independent_replication": {
+    "status": "NOT_OBTAINED",
+    "completed_artifacts": [],
+    "internal_replicates_are_not_independent": true,
+    "call": "INDEPENDENT_REPLICATION.md"
+  },
+  "human_evid_review": {
+    "status": "PARTIALLY_RECORDED",
+    "canonical_evid_ids": ["EVID-2026-18", "EVID-2026-19", "EVID-2026-20"],
+    "scope": "Existing scoped project Human Reviews and EVID records do not substitute for external replication or every remaining claim.",
+    "pending_external_review": true
+  },
+  "external_ethics": {
+    "status": "NOT_RECORDED",
+    "institutional_decision": null,
+    "authority": null,
+    "decision_reference": null
+  },
+  "automatic_promotion": false,
+  "claim_boundary": "The repository may contain real internal Human Reviews and canonical EVID, but this gate is complete only after genuine external replication, scoped Human EVID review, and any required institutional ethics decision are documented."
+}

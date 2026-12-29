@@ -5,14 +5,21 @@ from __future__ import annotations
 from src.embodiment.neural_io_adapter import NeuralIOAreaAdapter
 from src.embodiment.neural_io_codecs import encode_input as canonical_encode_input
 from src.embodiment.neural_io_contracts import BoundaryFrame as CanonicalBoundaryFrame
+from src.embodiment.neural_io_contracts import (
+    CodecStreamState as CanonicalCodecStreamState,
+)
 from src.playground.integration import integration_catalog, transfer_element
 from src.playground.neural_io.adapter import PlaygroundIOAreaAdapter
 from src.playground.neural_io.codecs import encode_input as playground_encode_input
 from src.playground.neural_io.contracts import BoundaryFrame as PlaygroundBoundaryFrame
+from src.playground.neural_io.contracts import (
+    CodecStreamState as PlaygroundCodecStreamState,
+)
 
 
 def test_playground_neural_io_contracts_are_canonical_reexports() -> None:
     assert PlaygroundBoundaryFrame is CanonicalBoundaryFrame
+    assert PlaygroundCodecStreamState is CanonicalCodecStreamState
 
 
 def test_integration_catalog_is_non_evidentiary_and_directional() -> None:
@@ -29,17 +36,14 @@ def test_integration_catalog_is_non_evidentiary_and_directional() -> None:
     assert candidates["execution_backend"]["status"] == "INTEGRATED"
     assert candidates["parity_determinism"]["status"] == "INTEGRATED"
     assert candidates["cuda_execution"]["status"] == "INTEGRATED"
-    assert (
-        candidates["closed_loop"]["status"]
-        == "FE3_LIVE_ADAPTER_IMPLEMENTED_HARDWARE_ACCEPTANCE_PENDING"
-    )
-    assert candidates["closed_loop"]["next_gate"] == "PHYSICAL_FE3_HARDWARE_ACCEPTANCE"
+    assert candidates["closed_loop"]["status"] == "FE3_LIVE_ADAPTER_IMPLEMENTED"
+    assert candidates["closed_loop"]["next_gate"] == "CUDA_16_FROZEN_AND_LIVE_PARITY"
     assert (
         candidates["pan_hyperstate"]["status"]
         == "WAVE5B_PREFLIGHT_READY_CONTRACT_DRAFT"
     )
     assert candidates["pan_hyperstate"]["next_gate"] == (
-        "PAN_CONTRACT_FREEZE_REVIEW_AND_PHYSICAL_FE3_HARDWARE_ACCEPTANCE"
+        "PAN_CONTRACT_FREEZE_AND_EXECUTION_AUTHORIZATION"
     )
     assert candidates["old_frontend_views"]["status"] == "RETAINED_NOT_CORE"
     assert "science-snn" in candidates["old_frontend_views"]["old_routes"]
@@ -125,9 +129,7 @@ def test_pan_wave5b_transfer_plan_exposes_preflight_without_promotion() -> None:
     result = transfer_element({"element_id": "pan_hyperstate"})
     assert result["status"] == "WAVE5B_PREFLIGHT_READY_CONTRACT_DRAFT"
     assert result["applied"] is False
-    assert result["next_gate"] == (
-        "PAN_CONTRACT_FREEZE_REVIEW_AND_PHYSICAL_FE3_HARDWARE_ACCEPTANCE"
-    )
+    assert result["next_gate"] == ("PAN_CONTRACT_FREEZE_AND_EXECUTION_AUTHORIZATION")
     assert result["pan_contract_id"] == "mhrn-pan-hyperstate-v0.1-draft"
     assert result["pan_contract_status"] == "DRAFT_NOT_FROZEN"
     assert result["pan_contract_self_check"] is True

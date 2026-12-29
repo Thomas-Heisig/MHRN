@@ -12,6 +12,7 @@ from src.learning.contract import (
 )
 
 PLASTICITY_SEMANTICS: Final[str] = "NON_CANONICAL_DRAFT"
+REFERENCE_PLASTICITY_RULE_VERSION: Final[str] = "mhrn-bounded-plasticity-reference-v1"
 
 # Frozen Wave-4 compatibility boundary. These values are intentionally retained
 # so the extracted CUDA backend does not retroactively change its acceptance
@@ -25,4 +26,5 @@ __all__ = [
     "LEARNING_DRAFT_CONTRACT_ID",
     "LEARNING_DRAFT_CONTRACT_STATUS",
     "PLASTICITY_SEMANTICS",
+    "REFERENCE_PLASTICITY_RULE_VERSION",
 ]

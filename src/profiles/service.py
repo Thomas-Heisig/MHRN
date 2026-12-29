@@ -327,7 +327,11 @@ def validate_profile(
     mutation = _mapping(profile["provenance"], "provenance").get(
         "autonomous_profile_mutation"
     )
-    if not isinstance(mutation, dict) or mutation.get("enabled") is not False:
+    if (
+        not isinstance(mutation, dict)
+        or mutation.get("enabled") is not False
+        or mutation.get("status") != "locked"
+    ):
         raise ProfileValidationError("autonomous profile mutation is locked")
     compatibility = _mapping(profile["compatibility"], "compatibility")
     if compatibility.get("schema_version") != PROFILE_SCHEMA_VERSION:
@@ -668,12 +672,19 @@ class ProfileService:
             "active_profile_id": profile_id,
         }
 
-    def save_state(self, profile_id: str, snapshot_path: Path) -> dict[str, Any]:
+    def save_state(
+        self,
+        profile_id: str,
+        snapshot_path: Path,
+        *,
+        restore_artifacts: Mapping[str, Any] | None = None,
+    ) -> dict[str, Any]:
         profile = self.get(profile_id)
         if not snapshot_path.is_file():
             raise ProfileCompatibilityError("snapshot file does not exist")
         digest = hashlib.sha256(snapshot_path.read_bytes()).hexdigest()
         binding = {
+            "kind": "snapshot",
             "path": str(snapshot_path),
             "digest": digest,
             "size_bytes": snapshot_path.stat().st_size,
@@ -684,6 +695,68 @@ class ProfileService:
             "neuron_model": profile["neural_core"]["neuron_model"],
             "core_config_digest": _digest(profile["neural_core"]),
         }
+        if restore_artifacts is not None:
+            artifact_fields = (
+                "journal_path",
+                "checkpoint_path",
+                "config_path",
+                "recovered_path",
+                "structural_journal_path",
+                "create_homeostasis_engine",
+                "create_learning_engine",
+            )
+            unknown = sorted(set(restore_artifacts) - set(artifact_fields))
+            if unknown:
+                raise ProfileValidationError(
+                    "unknown restore artifact fields: " + ", ".join(unknown)
+                )
+            canonical: dict[str, Any] = {
+                "kind": "canonical_restore",
+                "snapshot_path": str(snapshot_path),
+                "snapshot_path_digest": digest,
+            }
+            for name in (
+                "journal_path",
+                "checkpoint_path",
+                "config_path",
+                "recovered_path",
+                "structural_journal_path",
+            ):
+                value = restore_artifacts.get(name)
+                if value is not None:
+                    if not isinstance(value, (str, Path)):
+                        raise ProfileCompatibilityError(f"{name} must be a path")
+                    path = Path(value)
+                    if name == "recovered_path":
+                        canonical[name] = str(path)
+                        continue
+                    if not path.is_file():
+                        raise ProfileCompatibilityError(f"{name} does not exist")
+                    canonical[name] = str(path)
+                    canonical[f"{name}_digest"] = hashlib.sha256(
+                        path.read_bytes()
+                    ).hexdigest()
+            required = {
+                "journal_path",
+                "checkpoint_path",
+                "config_path",
+                "recovered_path",
+            }
+            if not required.issubset(canonical):
+                raise ProfileCompatibilityError(
+                    "canonical restore requires journal, checkpoint, config and recovered paths"
+                )
+            canonical["create_homeostasis_engine"] = (
+                restore_artifacts.get("create_homeostasis_engine") is True
+            )
+            canonical["create_learning_engine"] = (
+                restore_artifacts.get("create_learning_engine") is True
+            )
+            binding = {
+                **binding,
+                **canonical,
+                "kind": "canonical_restore",
+            }
         return self.update(
             profile_id, {"snapshot_binding": binding}, reason="snapshot_binding"
         )
@@ -706,6 +779,44 @@ class ProfileService:
             "revisions": revisions,
             "parent_profile_id": profile["parent_profile_id"],
         }
+
+    def rollback(self, profile_id: str, revision: int) -> dict[str, Any]:
+        """Operator-initiated rollback to a persisted, digest-valid revision."""
+        current = self.get(profile_id)
+        if current["status"] == "archived":
+            raise ProfileError("archived profiles cannot be rolled back")
+        if type(revision) is not int or revision < 1:
+            raise ProfileValidationError("rollback revision must be positive")
+        revision_path = (
+            self._profile_dir(profile_id) / "revisions" / f"rev-{revision:04d}.json"
+        )
+        if not revision_path.is_file():
+            raise ProfileError(f"revision not found: {revision}")
+        try:
+            restored = json.loads(revision_path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as exc:
+            raise ProfileError("rollback revision is corrupted") from exc
+        if not isinstance(restored, dict):
+            raise ProfileError("rollback revision must be an object")
+        restored["revision"] = int(current["revision"]) + 1
+        restored["updated_at"] = _now()
+        previous_digest = current["provenance"]["profile_digest"]
+        restored["provenance"] = {
+            **restored["provenance"],
+            "history": [
+                *restored["provenance"].get("history", []),
+                {
+                    "revision": restored["revision"],
+                    "previous_digest": previous_digest,
+                    "reason": f"operator_rollback_to_revision_{revision}",
+                    "timestamp": restored["updated_at"],
+                },
+            ],
+        }
+        restored["provenance"]["profile_digest"] = _digest(restored)
+        validated = validate_profile(restored, runtime_version=self.runtime_version)
+        self._write_profile(validated)
+        return validated
 
     def archive(self, profile_id: str) -> dict[str, Any]:
         was_active = self._active_profile_id == profile_id

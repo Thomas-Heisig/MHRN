@@ -1,7 +1,8 @@
-"""Typed runtime checkpoint sidecar for deterministic restore-and-continue."""
+"""Typed V5 runtime checkpoint sidecar for deterministic restore-and-continue."""
 
 from __future__ import annotations
 
+import hashlib
 import json
 import random
 from collections.abc import Mapping, Sequence
@@ -68,10 +69,12 @@ class CheckpointSynapseLike(Protocol):
 
 @runtime_checkable
 class ExactCheckpointNetworkLike(Protocol):
-    """Optional exact network surface available on the real core."""
+    """Exact neuron and synapse surface required by V5 checkpoints."""
 
     neurons: Mapping[int, CheckpointNeuronLike]
     synapses: Mapping[int, Sequence[CheckpointSynapseLike]]
+    input_cells: set[int]
+    output_cells: set[int]
 
 
 @dataclass(frozen=True, slots=True)
@@ -172,6 +175,7 @@ class RuntimeCheckpoint:
         2: Added neuron_states and synapse_states
         3: Added pending_currents, input_cells, output_cells
         4: Added homeostasis_state and learning_state
+        5: Added a canonical topology signature
     """
 
     version: int
@@ -188,6 +192,68 @@ class RuntimeCheckpoint:
     homeostasis_state: tuple[HomeostasisRuntimeRecord, ...] = ()
     learning_state: tuple[LearningRuntimeRecord, ...] = ()
     pending_rewards: tuple[PendingRewardRecord, ...] = ()
+    topology_signature: str | None = None
+
+
+def _is_sha256(value: object) -> bool:
+    return (
+        isinstance(value, str)
+        and len(value) == 64
+        and all(character in "0123456789abcdef" for character in value)
+    )
+
+
+def runtime_topology_signature(network: object) -> str:
+    """Hash stable neuron, edge, delay and population identities."""
+
+    if not isinstance(network, ExactCheckpointNetworkLike):
+        raise TypeError("network does not expose exact topology state")
+    exact_network = network
+    neuron_ids = sorted(int(neuron_id) for neuron_id in exact_network.neurons)
+    if any(
+        int(neuron_id) != int(neuron.neuron_id)
+        for neuron_id, neuron in exact_network.neurons.items()
+    ):
+        raise ValueError("network neuron keys do not match stable neuron IDs")
+    neuron_id_set = set(neuron_ids)
+    edges = sorted(
+        (int(source_id), int(synapse.target_id), int(synapse.delay))
+        for source_id, synapses in exact_network.synapses.items()
+        for synapse in synapses
+    )
+    edge_pairs = [(source_id, target_id) for source_id, target_id, _ in edges]
+    if len(set(edge_pairs)) != len(edge_pairs):
+        raise ValueError("parallel synapses are not supported by V5 checkpoints")
+    if any(
+        source_id not in neuron_id_set or target_id not in neuron_id_set
+        for source_id, target_id, _ in edges
+    ):
+        raise ValueError("network topology references an unknown neuron")
+    if not set(exact_network.input_cells).issubset(neuron_id_set) or not set(
+        exact_network.output_cells
+    ).issubset(neuron_id_set):
+        raise ValueError("network populations reference an unknown neuron")
+    payload = {
+        "neuron_ids": neuron_ids,
+        "edges": [list(edge) for edge in edges],
+        "input_cells": sorted(int(value) for value in exact_network.input_cells),
+        "output_cells": sorted(int(value) for value in exact_network.output_cells),
+        "max_delay": getattr(exact_network, "max_delay", None),
+        "allow_self_connections": getattr(
+            exact_network, "allow_self_connections", None
+        ),
+        "allow_parallel_connections": getattr(
+            exact_network, "allow_parallel_connections", None
+        ),
+    }
+    encoded = json.dumps(
+        payload,
+        sort_keys=True,
+        separators=(",", ":"),
+        ensure_ascii=True,
+        allow_nan=False,
+    ).encode("utf-8")
+    return hashlib.sha256(encoded).hexdigest()
 
 
 def capture_runtime_checkpoint(
@@ -197,10 +263,11 @@ def capture_runtime_checkpoint(
     learning_states: list[dict[str, object]] | None = None,
     pending_rewards: list[dict[str, object]] | None = None,
 ) -> RuntimeCheckpoint:
-    """Capture runtime state and exact core state when available.
+    """Capture runtime and exact core state for deterministic continuation.
 
     Args:
-        network: The network to capture state from.
+        network: The network to capture state from; exact topology and neuron
+            state are required for V5.
         homeostasis_rates: Optional dict of neuron_id -> smoothed firing rate
             from the homeostasis engine.
         learning_states: Optional list of learning engine state dicts,
@@ -210,7 +277,10 @@ def capture_runtime_checkpoint(
             each containing value and tick.
 
     Returns:
-        A RuntimeCheckpoint with version 4 (includes homeostasis + learning).
+        A RuntimeCheckpoint with version 5, including topology identity.
+
+    Raises:
+        TypeError: If the network does not expose exact neuron and synapse state.
     """
     version, raw_state, gauss_next = network.rng.getstate()
     queued = tuple(
@@ -223,49 +293,53 @@ def capture_runtime_checkpoint(
         for slot in network.event_slots
         for event in slot
     )
+    if not isinstance(network, ExactCheckpointNetworkLike):
+        raise TypeError(
+            "runtime checkpoint requires exact neuron and synapse topology state"
+        )
     neuron_states: tuple[NeuronRuntimeRecord, ...] = ()
     synapse_states: tuple[SynapseRuntimeRecord, ...] = ()
-    if isinstance(network, ExactCheckpointNetworkLike):
-        neuron_states = tuple(
-            NeuronRuntimeRecord(
-                neuron_id=int(neuron_id),
-                a=float(neuron.a),
-                b=float(neuron.b),
-                c=float(neuron.c),
-                d=float(neuron.d),
-                membrane_v=float(neuron.v),
-                recovery_u=float(neuron.u),
-                energy=float(neuron.energy),
-                spike_cost=float(neuron.spike_cost),
-                threshold_adaptation=float(neuron.threshold_adaptation),
-                spike_counter=int(neuron.spike_counter),
-                last_spike_tick=int(neuron.last_spike_tick),
-                last_external_current=float(neuron.last_external_current),
-                last_synaptic_current=float(neuron.last_synaptic_current),
-                firing_rate_estimate=float(neuron.firing_rate_estimate),
-                spike_count_window=int(
-                    neuron._spike_count_window  # pyright: ignore[reportPrivateUsage]
-                ),
-                last_update_tick=int(
-                    neuron._last_update_tick  # pyright: ignore[reportPrivateUsage]
-                ),
-                pre_trace=float(neuron.pre_trace),
-                post_trace=float(neuron.post_trace),
-            )
-            for neuron_id, neuron in sorted(network.neurons.items())
+    neuron_states = tuple(
+        NeuronRuntimeRecord(
+            neuron_id=int(neuron_id),
+            a=float(neuron.a),
+            b=float(neuron.b),
+            c=float(neuron.c),
+            d=float(neuron.d),
+            membrane_v=float(neuron.v),
+            recovery_u=float(neuron.u),
+            energy=float(neuron.energy),
+            spike_cost=float(neuron.spike_cost),
+            threshold_adaptation=float(neuron.threshold_adaptation),
+            spike_counter=int(neuron.spike_counter),
+            last_spike_tick=int(neuron.last_spike_tick),
+            last_external_current=float(neuron.last_external_current),
+            last_synaptic_current=float(neuron.last_synaptic_current),
+            firing_rate_estimate=float(neuron.firing_rate_estimate),
+            spike_count_window=int(
+                neuron._spike_count_window  # pyright: ignore[reportPrivateUsage]
+            ),
+            last_update_tick=int(
+                neuron._last_update_tick  # pyright: ignore[reportPrivateUsage]
+            ),
+            pre_trace=float(neuron.pre_trace),
+            post_trace=float(neuron.post_trace),
         )
-        synapse_states = tuple(
-            SynapseRuntimeRecord(
-                source_id=int(source_id),
-                target_id=int(synapse.target_id),
-                weight=float(synapse.weight),
-                delay=int(synapse.delay),
-                eligibility=float(synapse.eligibility),
-                last_pre_spike=int(synapse.last_pre_spike),
-            )
-            for source_id, synapses in sorted(network.synapses.items())
-            for synapse in synapses
+        for neuron_id, neuron in sorted(network.neurons.items())
+    )
+    synapse_states = tuple(
+        SynapseRuntimeRecord(
+            source_id=int(source_id),
+            target_id=int(synapse.target_id),
+            weight=float(synapse.weight),
+            delay=int(synapse.delay),
+            eligibility=float(synapse.eligibility),
+            last_pre_spike=int(synapse.last_pre_spike),
         )
+        for source_id, synapses in sorted(network.synapses.items())
+        for synapse in synapses
+    )
+    topology_signature = runtime_topology_signature(network)
 
     # Capture homeostasis state
     homeostasis_state: tuple[HomeostasisRuntimeRecord, ...] = ()
@@ -316,7 +390,7 @@ def capture_runtime_checkpoint(
         )
 
     return RuntimeCheckpoint(
-        version=4,
+        version=5,
         current_tick=int(network.current_tick),
         total_spikes=int(network.total_spikes),
         total_events_processed=int(network.total_events_processed),
@@ -337,11 +411,16 @@ def capture_runtime_checkpoint(
         homeostasis_state=homeostasis_state,
         learning_state=learning_state,
         pending_rewards=pending_reward_records,
+        topology_signature=topology_signature,
     )
 
 
 def write_runtime_checkpoint(path: Path, checkpoint: RuntimeCheckpoint) -> None:
     """Write a deterministic JSON runtime sidecar."""
+    if checkpoint.version not in {1, 2, 3, 4, 5}:
+        raise ValueError("unsupported runtime checkpoint version")
+    if checkpoint.version >= 5 and not _is_sha256(checkpoint.topology_signature):
+        raise ValueError("version 5 requires a valid topology signature")
     payload: dict[str, object] = {
         "version": checkpoint.version,
         "current_tick": checkpoint.current_tick,
@@ -425,6 +504,8 @@ def write_runtime_checkpoint(path: Path, checkpoint: RuntimeCheckpoint) -> None:
             for r in checkpoint.pending_rewards
         ],
     }
+    if checkpoint.version >= 5:
+        payload["topology_signature"] = checkpoint.topology_signature
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(
         json.dumps(payload, sort_keys=True, separators=(",", ":")),
@@ -474,12 +555,18 @@ def _optional_float(value: object, name: str) -> float | None:
 
 
 def read_runtime_checkpoint(path: Path) -> RuntimeCheckpoint:
-    """Read and strictly validate checkpoint versions 1 through 4."""
+    """Read and strictly validate checkpoint versions 1 through 5."""
     loaded: object = json.loads(path.read_text(encoding="utf-8"))
     raw = _mapping(loaded, "checkpoint")
     version = _int(raw.get("version", 0), "version")
-    if version not in {1, 2, 3, 4}:
+    if version not in {1, 2, 3, 4, 5}:
         raise ValueError("unsupported runtime checkpoint")
+    topology_signature = None
+    if version >= 5:
+        signature_value = raw.get("topology_signature")
+        if not _is_sha256(signature_value):
+            raise ValueError("version 5 requires a valid topology signature")
+        topology_signature = cast(str, signature_value)
     rng_raw = _mapping(raw.get("rng"), "rng")
     state_raw = _list(rng_raw.get("state"), "rng.state")
 
@@ -656,4 +743,5 @@ def read_runtime_checkpoint(path: Path) -> RuntimeCheckpoint:
         homeostasis_state=tuple(homeostasis_state),
         learning_state=tuple(learning_state),
         pending_rewards=tuple(pending_rewards),
+        topology_signature=topology_signature,
     )

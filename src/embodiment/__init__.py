@@ -80,6 +80,7 @@ from .neural_io_codecs import (
 from .neural_io_contracts import (
     BoundaryFrame,
     CodecContract,
+    CodecStreamState,
     DecodeResult,
     InterfacePhase,
     NeuralRole,
@@ -178,6 +179,7 @@ __all__ = [
     "DEFAULT_SYMBOL_VOCABULARY",
     "NeuralIOAreaAdapter",
     "CodecContract",
+    "CodecStreamState",
     "DecodeResult",
     "InterfacePhase",
     "NeuralRole",

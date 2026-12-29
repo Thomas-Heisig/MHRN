@@ -148,7 +148,7 @@ Deterministische Statistikdatei: `analysis/statistics.json`
 
 - AIRR Status: `unavailable`
 - Wissenschaftliche Evidenz durch KI: `false`
-- Human Review: `PENDING`
+- Human Review: `accepted_as_interpretation` by Thomas Heisig
 
 ## 9. Artefakte
 

@@ -41,6 +41,13 @@ The numeric comparator rejects:
 
 This explicitly prevents NaN from disappearing through nan-aware aggregation.
 
+Backend run comparisons also require exactly the requested number of
+consecutive post-step ticks ending at the reported final tick, including for
+continued runs. Every compared metric must have a nonempty vector at every
+tick, with matching shapes between backends at that tick. Matching shape
+changes across ticks remain allowed. Tick validation errors are reported
+separately for the reference and candidate runs.
+
 ## D3 — behavioral and causal parity
 
 D3 is split conceptually:

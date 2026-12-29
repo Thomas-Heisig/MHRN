@@ -104,9 +104,11 @@ def test_static_frontier_contract_is_json_only_inside_static_root() -> None:
 
 def test_canonical_router_measures_responsive_chrome() -> None:
     root = Path(__file__).resolve().parents[1] / "src/dashboard/static"
-    router = (root / "frontend/workspace-router.js").read_text()
+    router = (root / "frontend/workspace-router.js").read_text(encoding="utf-8")
     assert "observeChromeInsets();" in router
     assert 'style.setProperty("--dashboard-topbar-height"' in router
     assert 'style.setProperty("--mhrn-footer-height"' in router
     assert "ResizeObserver" in router
-    assert 'selectRoute("files", "browse")' in (root / "gate-board.js").read_text()
+    assert 'selectRoute("files", "browse")' in (root / "gate-board.js").read_text(
+        encoding="utf-8"
+    )

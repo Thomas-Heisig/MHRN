@@ -4,12 +4,13 @@
   "scope": "docs",
   "warning": "Classification describes document role; it does not promote DATA to EVID or certify scientific validity.",
   "summary": {
-    "file_count": 210,
+    "file_count": 213,
     "status": {
       "archive": 8,
       "current": 135,
       "current_wip": 4,
-      "historical": 63
+      "experimental": 2,
+      "historical": 64
     },
     "kind": {
       "architecture": 33,
@@ -21,11 +22,13 @@
       "canonical_hardware_acceptance_contract": 1,
       "canonical_semantic_contract_draft": 2,
       "canonical_verification_contract": 1,
-      "changelog": 13,
+      "changelog": 14,
       "dashboard_contract": 5,
       "documentation_index": 2,
       "governance": 2,
       "guide": 10,
+      "hardware_acceptance_artifact": 1,
+      "hardware_acceptance_report": 1,
       "historical_readme": 6,
       "integration_record": 9,
       "playground_documentation": 30,
@@ -41,7 +44,8 @@
       "canonical_contract_navigation": 1,
       "canonical_docs_navigation": 1,
       "current_architecture_documentation": 33,
-      "historical_change_record": 17,
+      "engineering_verification": 2,
+      "historical_change_record": 18,
       "historical_context": 6,
       "historical_integration_context": 9,
       "historical_planning_record": 10,
@@ -1485,6 +1489,19 @@
       "review_required": false
     },
     {
+      "path": "docs/07-changelog/2026-12-29_TODO_COMPLETED.md",
+      "domain": "docs",
+      "kind": "changelog",
+      "status": "historical",
+      "authority": "historical_change_record",
+      "mutability": "editable",
+      "citation": "cite_with_version_or_date",
+      "evidence_role": "historical_only",
+      "rationale": "Rule-classified repository documentation; exact scientific authority depends on referenced DATA/EVID.",
+      "classification_rule": "docs-zone:07-changelog",
+      "review_required": false
+    },
+    {
       "path": "docs/07-changelog/CHANGELOG.md",
       "domain": "docs",
       "kind": "changelog",
@@ -2327,6 +2344,32 @@
       "evidence_role": "engineering_verification_contract_not_data_or_evidence",
       "rationale": "Defines the bounded physical CUDA and Frozen-Environment FE-3 acceptance procedure, artifact format and interpretation limits; execution under this contract remains engineering verification and creates no DATA or EVID.",
       "classification_rule": "override:docs/canonical/HARDWARE_ACCEPTANCE.md",
+      "review_required": false
+    },
+    {
+      "path": "docs/canonical/HARDWARE_ACCEPTANCE_2026-12-29.json",
+      "domain": "docs",
+      "kind": "hardware_acceptance_artifact",
+      "status": "experimental",
+      "authority": "engineering_verification",
+      "mutability": "append_only_or_immutable_after_acceptance",
+      "citation": "cite_hardware_revision_device_and_runner",
+      "evidence_role": "engineering_verification_not_scientific_evidence",
+      "rationale": "Machine-readable physical-hardware acceptance record; no DATA/EVID promotion.",
+      "classification_rule": "override:docs/canonical/HARDWARE_ACCEPTANCE_2026-12-29.json",
+      "review_required": false
+    },
+    {
+      "path": "docs/canonical/HARDWARE_ACCEPTANCE_2026-12-29.md",
+      "domain": "docs",
+      "kind": "hardware_acceptance_report",
+      "status": "experimental",
+      "authority": "engineering_verification",
+      "mutability": "append_only_or_immutable_after_acceptance",
+      "citation": "cite_hardware_revision_device_and_runner",
+      "evidence_role": "engineering_verification_not_scientific_evidence",
+      "rationale": "Human-readable physical-hardware acceptance report; no DATA/EVID promotion.",
+      "classification_rule": "override:docs/canonical/HARDWARE_ACCEPTANCE_2026-12-29.md",
       "review_required": false
     },
     {

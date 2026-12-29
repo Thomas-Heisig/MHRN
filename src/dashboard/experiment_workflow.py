@@ -917,6 +917,8 @@ class ExperimentWorkflowService:
             "run_temporal_order",
             "run_performance_profile",
             "run_recurrence_scale",
+            "run_gateway_plastic_functional",
+            "run_gateway_rq_programme",
         }
         if runner_name in exact_window_runners:
             observed_ints: list[int] = []

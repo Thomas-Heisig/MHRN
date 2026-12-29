@@ -2,9 +2,16 @@
 
 from pathlib import Path
 
+import pytest
+
 from src.self_organization.plasticity import StructuralPlasticityEngine
 from src.self_organization.policy import ProposalKind, StructuralProposal
-from src.storage.structural_journal import StructuralChangeKind, StructuralJournal
+from src.storage.structural_journal import (
+    StructuralChangeKind,
+    StructuralChangeRecord,
+    StructuralJournal,
+    StructuralJournalError,
+)
 
 
 class Manipulator:
@@ -65,3 +72,40 @@ def test_successful_proposal_is_committed_and_persistently_undoable(
     assert engine.undo_last_change(tick=11)
     assert journal.history()[-1].kind is StructuralChangeKind.NEURON_REMOVE
     assert journal.history()[-1].undo_of_sequence == 1
+
+
+@pytest.mark.parametrize("damage", ["uncommitted", "truncated", "header", "crc"])
+def test_unhealthy_journal_blocks_mutation_before_network_changes(
+    tmp_path: Path, damage: str
+) -> None:
+    journal = StructuralJournal(tmp_path / "structural.journal")
+    if damage == "uncommitted":
+        journal.append(
+            StructuralChangeRecord(
+                sequence=1, tick=1, kind=StructuralChangeKind.NEURON_ADD
+            )
+        )
+    elif damage == "truncated":
+        with journal.path.open("ab") as handle:
+            handle.write(b"\x01")
+    elif damage == "header":
+        with journal.path.open("r+b") as handle:
+            handle.write(b"\x00")
+    else:
+        journal.append_and_commit(
+            StructuralChangeRecord(
+                sequence=1, tick=1, kind=StructuralChangeKind.NEURON_ADD
+            )
+        )
+        data = bytearray(journal.path.read_bytes())
+        index = data.index(b"reason")
+        data[index] = ord("R")
+        journal.path.write_bytes(data)
+    manipulator = Manipulator()
+    engine = StructuralPlasticityEngine(manipulator, journal=journal)
+    proposal = StructuralProposal("p1", ProposalKind.NEUROGENESIS, neuron_id=0)
+
+    with pytest.raises(StructuralJournalError):
+        engine.apply_proposal(10, proposal, approved=True)
+
+    assert manipulator.created == set()

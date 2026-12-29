@@ -1,0 +1,35 @@
+# Revisionsprotokoll — Redaktioneller Entwurf 29.12.2026
+
+**Keine Veröffentlichung, keine wissenschaftliche Neuentscheidung, keine kanonische Ausführung.** Isolierter Bezugsstand f0079d0b3e961418904d574717f4a3dc7b87ebdb. Autorprüfung steht aus. Die aktive Edition 1.8 sowie Git Main, CI, Register, DATA, EVID, Freeze-/Autorisierungsdateien und historische Releases wurden nicht verändert.
+
+## Ergebnis
+
+- Neue zusammenhängende Lesefassung mit elf überarbeiteten Teilen, lesbarer Kurzfassung, Glossar, konsistenter Kapitelzählung, definierter Notation, acht erläuternden Vektordiagrammen (sieben im Haupttext, eines im Zusatzprotokoll), nachvollziehbaren Quellen- und Aussagegrenzen. Die Hauptfassung ist eine bewusst verdichtete neue Erzählung; sie erhebt nicht den Anspruch, sämtliche Detailargumente der ursprünglichen Monographie zu ersetzen oder bereits fachlich peer-reviewed zu sein.
+- Ergänzend eine **annotierte ungekürzte Vollfassung**: 340/340 Originalüberschriften, vollständige Texte aller elf Quellteile, eindeutige Teilpräfixe und Sprungmarken; nur Navigation/relative Links und explizit abgesetzte neue Statushinweise wurden verändert. Das historische Manuskript und die Originalkapitel bleiben bytegleich. Die Löschung vermeintlich redundanter Detailaussagen wurde bewusst vermieden. Redundanz auf Argumentationsebene wurde in der neuen Lesefassung zusammengeführt, mit Verweis auf den Detailband. Der vollständige Abschnittsnachweis verzeichnet jede ursprüngliche Überschrift und Quellzeile.
+- Der Quellenexport enthält **127 kanonische Forschungsfragen** aus `questions*.yaml`, **9 Fragen im eigenen philosophischen Register**, **155 Hypothesen**, **19 Claims** (inklusive philosophischer Claims) und **7 unveränderte Syntheseclaims**. Alle ursprünglichen Felder und Quellhashes sind gespeichert. Zusätzlich **5 wörtlich erhaltene historisch formulierte Fragen, ein historischer Interferenzfrage-Identifier ohne eigenständigen belegten Fragesatz sowie 6 historische Gateway-Hypothesen** aus dem öffentlichen Designmaterial. Keine dieser Positionen wurde neu registriert oder uminterpretiert. Das kanonische elfteilige Richtungsregister bleibt mangels der autorisierten Quellliste `awaiting_canonical_source`.
+- 136/136 exakt formulierte registrierte bzw. separat philosophische Fragen im vorgeschlagenen sequenziellen Fahrplan; 6 weitere historische Fragepositionen separat. In den maschinenlesbaren JSON-Katalogen 95 Fragen mit mindestens einer Protokollbindung, 23 mit einer als direkt deklarierten Bindung, 66 mit expliziter JSON-Präregistrierungszuordnung. Eine Deklaration ist kein Beweis, dass Runner, Freeze, Daten, Kontrollbedingungen oder Zieladäquanz tatsächlich erfüllt sind. Für sämtliche verbleibenden Fragen sind konkrete Lücken oder Originalbindungen ausgewiesen. Der Fahrplan verwendet keine erfundene kanonische Richtungsnummerierung.
+- Eigenständiger, ausdrücklich noch nicht registrierter Protokollvorschlag für eine zusätzlich zu allen alten Zielen erlernte logische Funktion: UND/ODER auf CPU; XOR, Inferenz mit eingefrorenen Gewichten auf realer CUDA, danach separat CUDA-natives Lernen. Vier neuronale Kontrollarme plus rein technisches Orakel; unabhängige Auslese, getrennte Trainings-/Auswertungsdaten, alle vier logischen Eingangskombinationen, Zeit-Holdout, Seed-Kontraste, Ziel/Reward vollständig vom Test getrennt sowie konkrete prospektive Erfolgskriterien. Bestehende Gateway-R1-/RQ-GW-001-Protokolle wurden nicht verändert.
+
+## Wichtigste textliche Korrekturen und Straffungen
+
+| Ursprünglicher Teil | Neue Gliederung und redaktionelle Arbeit |
+|---|---|
+| I | Kurze, direkt verständliche Leitfrage; Quellennähe, Autorposition und technische Metaphern getrennt. |
+| II | Wiederholte Entwicklungsbeschreibungen zu sechs Wendepunkten verdichtet; keine Streichung der historischen Entscheidungen. |
+| III | Architekturgrenzen, Zustandsnotation, Adress-/Graph-/Dynamik-Ebenen, Plastizität und exakte Symbolinformation getrennt. |
+| IV | Befunde nach Teilstudien getrennt; Einzelzell-V1 und V2 nicht vermischt, Topologie und 5D-Claim getrennt, Timing-Task nicht als Gatterlernen bezeichnet; RQ-GW-001-Boundary-Audit tatsächlich kein direkter Test. CL-003-Review als `accepted_as_interpretation` präzisiert, weiterhin DATA-only. |
+| V | Engineering, Evidence-Governance und Release-Readiness unterschieden. Datierten Hardwarebericht auf RTX3060 eingearbeitet: D1/D2, Builder-D3c und FE-3-D3c begrenzt dokumentiert; GPU-Lernsemantik bleibt `ALIGNMENT_PENDING` / `NON_CANONICAL_DRAFT`, vollständige Matrix nicht durchgeführt. Der jüngste eigene CPU-only Audit hat die GPU-Hardwareversuche nicht wiederholt. |
+| VI | Explorativ, konfirmatorisch und rekonstruktiv getrennt; klare Grenze zwischen Prozess- und Objektbefund. |
+| VII | Autorenschaft, Beitragsprovenienz, Originalitäts-/Neuheitsgrenze, frühere SNN-XOR-Forschung und Quellennachweis gebündelt. |
+| VIII | Alle philosophischen, ethischen, Safety- und Welfare-Ziele erhalten; Schutzmaßnahmen gelten von Beginn an, spätere funktionale Prüfungen bleiben eigenständig. |
+| IX | Zwei Rückkopplungsebenen visuell und begrifflich getrennt; rekursive Epistemik bleibt prüfbare Arbeitshypothese bzw. methodische Argumentation. |
+| X | Claim-Befund-Grenzen-Tabelle statt wiederholter Erfolgsaussagen, explizite Limitationen und Original-Syntheseregister. |
+| XI | Vollständiger sequenzieller RQ-Fahrplan, keine Zielreduktion. Neue Funktionsgatter-Planung zusätzlich, nicht statt bestehender Ziele. |
+
+## Verbleibende fachliche Freigaben
+
+- Autor prüft sämtliche neuen Formulierungen vor einer neuen Edition und entscheidet über einen Wechsel des Publikationspointers. Das ausführliche Altmanuskript bleibt erreichbar.
+- Vor kanonischen Folgeexperimenten: aktuelles Git-/Release-Readiness-Gate auf genau gebundenem Stand, gültige Original- oder neue präregistrierte Protokolle, vollständige und geprüfte Daten, menschliche Freeze-/Ausführungsbefugnis. Nicht jede historische Frage besitzt einen direkten Runner. Unabhängige Replikation und fehlende ältere Artefakte bleiben als separate Arbeit erhalten.
+- Die historische Literaturbibliografie ist unverändert. Die vier in der neuen Kurzfassung direkt verwendeten externen Primärreferenzen wurden anhand der zugänglichen Originalabstracts abgeglichen; keine Volltextprüfung aller zahlreichen ursprünglichen Zitationen in diesem Revisionsschritt. Die alten detaillierten Referenzen sind einschließlich ihrer ursprünglichen Quellklassen und Metadaten verlinkt. Primärartefakte für die neuen Statuspräzisierungen sind angegeben.
+- Nicht öffentlich quellengebundene Bestandsprüfungen und technische Reviewzahlen wurden aus dieser Repository-Fassung entfernt. Der öffentliche Text übernimmt ausschließlich verlinkte Projektprimärartefakte und deren begrenzte Interpretation.
+- Die Dateiprüfung, Abschnittszählung und Diagramm-/HTML-Darstellung belegen Erhaltung und Lesbarkeit, keine semantische oder wissenschaftliche Vollzertifizierung. Die aktive Version bleibt unverändert, solange der Autor sie nicht abnimmt.

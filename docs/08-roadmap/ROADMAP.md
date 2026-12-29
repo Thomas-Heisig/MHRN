@@ -2,7 +2,12 @@
 
 **Canonical roadmap for active `develop`; `main` is release-only**  
 **Baseline:** `mhrn-core 0.6.0a8`
-**Updated:** 2026-10-17
+**Updated:** 2026-12-29
+
+**Status correction:** the 2026-12-29 hardware acceptance documents bounded
+RTX 3060 engineering passes. They do not update the 2026-10-17 Alpha.8 release
+record or create DATA/EVID. The active implementation backlog remains the
+[current TODO](TODO.md).
 
 ## 2026-10-17 Alpha.8 release line
 
@@ -164,8 +169,10 @@
 - Zenodo record `23138847` is publicly verified at DOI
 	`10.5281/zenodo.23138847`; concept DOI `10.5281/zenodo.22860682` is stable.
 	Hugging Face sync also succeeded on the release commit.
-- OSF/ORCID are linked routes without a configured automatic release-update
-	workflow. No institution-specific update endpoint is registered.
+- OSF/ORCID are linked identity/project routes governed by a fail-closed
+	update authorization contract. GitHub remains authoritative; Zenodo and
+	Hugging Face are the configured archival/mirror routes. No institutional
+	update endpoint or recipient authorization is registered.
 - Release and DOI publication leave Human Review, EVID, maturity and independent
 	replication state unchanged.
 
@@ -339,10 +346,9 @@
 
 - The review inbox now distinguishes real human decisions from AI-authored
 	review artifacts and detects DATA-only result artifacts such as CL-003.
-- The current open queue contains `EXP-GEN-0041`,
-	`EXP-S1-TOPO-V3-R1-20260918` and `EXP-S6-SEM-CL-003`.
-- CL-003 has a bounded human-review candidate; no human decision or automatic
-	DATA-to-EVID promotion is created by the repository.
+- `EXP-GEN-0041` and `EXP-S6-SEM-CL-003` have completed human-review decisions
+	recorded as `accepted_as_interpretation`; neither decision promotes DATA to
+	EVID automatically.
 
 ## 2026-09-19 Experiment- und Reihenarchiv
 
@@ -516,7 +522,10 @@
 - Verified bounded telemetry/storage compaction, immutable raw-run indexes and deterministic detail extraction.
 - Verified deterministic pause/resume/restart identity and byte-identical migration/rollback behavior.
 - The focused acceptance suite passes: 10 tests passed across persistence, benchmarks, runtime identity, pacing, research-data compaction and workspace contracts.
-- The only v0.6 release item still open is publication of the immutable release record after the exact source-freeze CI and release-readiness snapshot are green. This is a gate/publication step, not missing implementation.
+- The v0.6 immutable release record is complete for Alpha.8 at source freeze
+	`466ae6e87de276549cff5a7ef52c55419843ace7` after post-merge CI run
+	`39035891664` passed. A future new release requires a new exact source
+	freeze and readiness snapshot.
 - Open research operationalization remains tracked in R0-R12 and the linked specialist TODOs; the engineering foundation does not constitute scientific evidence.
 
 ## 2026-09-09 Repository-derived development timeline
@@ -1305,7 +1314,9 @@ The benchmark/reference suite moves **before** live CUDA-1.6 and full PAN-GPU wo
 - Counter-RNG, same-tick update ordering and delay-ring semantics are canonical under src/runtime/determinism.
 - Playground Builder parity and CUDA plasticity now consume the canonical verifier/determinism primitives through compatibility paths.
 - The visible Playground integration catalog marks ExecutionBackend and Parity/Determinism as integrated.
-- CUDA Driver/NVRTC/ABI/recurrent/plasticity extraction is the next Wave-4 task.
+- CUDA Driver/NVRTC/recurrent extraction is implemented under canonical
+  acceleration ownership; resident-state, productive parity and plasticity
+  alignment remain open as separate Wave-4 follow-ups.
 - No scientific DATA or EVID is created by Wave 3.
 
 

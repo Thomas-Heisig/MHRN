@@ -23,6 +23,7 @@ class Event:
 
 @dataclass(slots=True)
 class Neuron:
+    neuron_id: int
     a: float
     b: float
     c: float
@@ -80,6 +81,7 @@ def test_runtime_checkpoint_roundtrip(tmp_path: Path) -> None:
         event_slots=[[Event(1, 2, 0.4000000000000001, 11)], []],
         neurons={
             1: Neuron(
+                neuron_id=1,
                 a=0.020000000000000004,
                 b=0.20000000000000004,
                 c=-65.0,
@@ -93,7 +95,23 @@ def test_runtime_checkpoint_roundtrip(tmp_path: Path) -> None:
                 last_spike_tick=9,
                 last_external_current=1.25,
                 last_synaptic_current=0.75,
-            )
+            ),
+            2: Neuron(
+                neuron_id=2,
+                a=0.02,
+                b=0.2,
+                c=-65.0,
+                d=8.0,
+                v=-65.0,
+                u=-13.0,
+                energy=1.0,
+                spike_cost=0.001,
+                threshold_adaptation=0.0,
+                spike_counter=0,
+                last_spike_tick=-1,
+                last_external_current=0.0,
+                last_synaptic_current=0.0,
+            ),
         },
         synapses={
             1: [

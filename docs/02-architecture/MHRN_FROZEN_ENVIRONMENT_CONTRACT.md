@@ -219,3 +219,31 @@ python scripts/run_cuda_hardware_acceptance.py \
 
 The resulting report always contains
 `full_fe3_accepted=false` until the missing canonical live adapter exists.
+
+## Bounded live reward update — 2026-12-29
+
+The pending statuses above describe the earlier stage. A canonical FE-3
+live-backend adapter and a separate physical deterministic-target D3c report
+now exist. Its opt-in reward-feedback mode accepts a caller-supplied,
+versioned reward-modulated bounded replay configuration with initially zero
+rewards. The world observation produced after backend tick `t` supplies the
+reward for backend tick `t+1`; tick zero receives zero. The adapter verifies
+reward readback, records live reward inputs in the input fingerprint and
+reports the last observation's reward as pending instead of applying it
+outside the run. A negative-control backend that discards rewards is rejected.
+
+When supported, the adapter prepares currents and reward together through
+`AtomicLiveRewardExecutionBackend`, validating both before either changes.
+Legacy live-reward backends remain supported using separate setters; their
+preparation is not atomic and does not roll back a successful setter if the
+other fails. In either path the adapter checks the reward after preparing the
+current and immediately before the backend step. Callers must still serialize
+backend access; this check does not provide concurrency protection.
+
+CPU and physical CUDA tests exercise this three-tick deterministic target and
+verify that reward changes the bounded reference synapse outcome. D3c still
+compares world trajectories; bounded network/plasticity parity is checked
+separately. This opt-in path does not update the earlier hardware acceptance
+report, persist an environment plus pending reward, use the full neural-I/O
+gateway, freeze the productive learning contract, or establish scientific
+DATA/EVID. The broader CUDA-1.6 workload remains open.

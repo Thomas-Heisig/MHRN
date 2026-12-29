@@ -30,10 +30,23 @@ from __future__ import annotations
 
 import threading
 import time
-from collections.abc import Callable
+from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass, replace
 from enum import Enum
 from typing import Any, Protocol, cast
+
+from src.runtime.backend import (
+    AtomicLiveRewardExecutionBackend,
+    BackendState,
+    ExecutionBackend,
+    LiveInputExecutionBackend,
+    StepResult,
+)
+from src.runtime.network_execution import (
+    NativeNetworkExecution,
+    RuntimeNetworkLike,
+    StepResultLike,
+)
 
 PROFILE_PHASES = (
     "network_step",
@@ -53,35 +66,6 @@ PROFILE_PHASES = (
 # ============================================================================
 
 
-class StepResultLike(Protocol):
-    """Minimal result contract required by the controller."""
-
-    @property
-    def spikes_this_tick(self) -> int: ...
-
-
-class RuntimeNetworkLike(Protocol):
-    """Read/write boundary used by RuntimeController.
-
-    Properties are used instead of mutable Protocol attributes so concrete
-    dict/list implementations do not fail Pyright because of invariance.
-    """
-
-    @property
-    def current_tick(self) -> int: ...
-
-    @property
-    def synapse_count(self) -> int: ...
-
-    @property
-    def queued_event_count(self) -> int: ...
-
-    @property
-    def neuron_count(self) -> int: ...
-
-    def step(self) -> StepResultLike: ...
-
-
 class HomeostasisLike(Protocol):
     """Minimal homeostasis contract required by the controller."""
 
@@ -89,6 +73,32 @@ class HomeostasisLike(Protocol):
     def enabled(self) -> bool: ...
 
     def update(self, step_result: StepResultLike) -> None: ...
+
+
+@dataclass(frozen=True, slots=True)
+class _BackendStepResult:
+    """Adapt one backend step to the controller's existing result shape."""
+
+    step: StepResult
+
+    @property
+    def tick(self) -> int:
+        return self.step.tick - 1
+
+    @property
+    def spike_ids(self) -> tuple[int, ...]:
+        return self.step.spikes
+
+    @property
+    def spikes_this_tick(self) -> int:
+        return len(self.step.spikes)
+
+    @property
+    def core_step_ms(self) -> float:
+        value = self.step.metrics.get("core_step_ms", 0.0)
+        if isinstance(value, bool) or not isinstance(value, (int, float)):
+            raise ValueError("backend core_step_ms must be numeric")
+        return float(value)
 
 
 # ============================================================================
@@ -267,6 +277,7 @@ class RuntimeController:
         network: RuntimeNetworkLike,
         homeostasis: HomeostasisLike | None = None,
         *,
+        backend: ExecutionBackend | None = None,
         batch_size: int = 10,
         loop_delay_ms: float = 0.0,
         target_hz: float | None = None,
@@ -301,9 +312,18 @@ class RuntimeController:
             raise ValueError(f"target_hz must be > 0 or None, got {target_hz}")
         if max_manual_ticks <= 0:
             raise ValueError(f"max_manual_ticks must be > 0, got {max_manual_ticks}")
+        if backend is not None and not isinstance(
+            cast(object, backend), ExecutionBackend
+        ):
+            raise TypeError("backend must implement ExecutionBackend")
+        if backend is not None and homeostasis is not None:
+            raise ValueError(
+                "network homeostasis is not supported with an execution backend"
+            )
 
-        self.network: RuntimeNetworkLike = network
+        self._native_execution = NativeNetworkExecution(network)
         self.homeostasis: HomeostasisLike | None = homeostasis
+        self.backend: ExecutionBackend | None = backend
         self._batch_size: int = batch_size
         self._loop_delay_ms: float = loop_delay_ms
         self._target_hz: float | None = target_hz
@@ -313,9 +333,11 @@ class RuntimeController:
 
         self._state: ControllerState = ControllerState.IDLE
         self._lock: threading.RLock = threading.RLock()
+        self._execution_lock: threading.RLock = threading.RLock()
         self._stop_event: threading.Event = threading.Event()
         self._pause_event: threading.Event = threading.Event()
         self._thread: threading.Thread | None = None
+        self._live_input_in_progress = False
         self._hooks: list[PostTickHook] = []
         self._pre_hooks: list[PreTickHook] = []
         self._error_callbacks: list[ErrorCallback] = []
@@ -334,6 +356,15 @@ class RuntimeController:
     # ========================================================================
 
     @property
+    def network(self) -> RuntimeNetworkLike:
+        """Return the network used by native execution and telemetry."""
+        return self._native_execution.network
+
+    @network.setter
+    def network(self, network: RuntimeNetworkLike) -> None:
+        self._native_execution.network = network
+
+    @property
     def state(self) -> ControllerState:
         """Get the current controller state (thread-safe)."""
         with self._lock:
@@ -344,6 +375,46 @@ class RuntimeController:
         """Get the latest telemetry snapshot (thread-safe)."""
         with self._lock:
             return self._telemetry
+
+    def initialize_backend(self, config: Mapping[str, object], seed: int) -> None:
+        """Initialize the injected execution backend."""
+        if self.backend is None:
+            raise RuntimeError("no ExecutionBackend is attached")
+        with self._execution_lock, self._lock:
+            self._require_backend_stopped()
+            self.backend.initialize(config, seed)
+            self._telemetry = self._make_telemetry(0.0, 0.0, 0)
+
+    def snapshot_backend(self) -> BackendState:
+        """Return a backend-owned canonical state snapshot."""
+        if self.backend is None:
+            raise RuntimeError("no ExecutionBackend is attached")
+        with self._execution_lock:
+            return self.backend.snapshot()
+
+    def restore_backend(self, state: BackendState) -> RuntimeTelemetry:
+        """Restore backend state and synchronize the controller boundary."""
+        if self.backend is None:
+            raise RuntimeError("no ExecutionBackend is attached")
+        with self._execution_lock, self._lock:
+            self._require_backend_stopped()
+            self.backend.restore(state)
+            self._telemetry = self._make_telemetry(
+                elapsed_ms=0.0,
+                batch_duration_ms=0.0,
+                spikes=0,
+            )
+        return self.telemetry
+
+    def _require_backend_stopped(
+        self, action: str = "backend initialization and restore"
+    ) -> None:
+        if (
+            self._live_input_in_progress
+            or self._state.is_active
+            or (self._thread is not None and self._thread.is_alive())
+        ):
+            raise RuntimeError(f"{action} require a stopped controller")
 
     @property
     def is_running(self) -> bool:
@@ -454,6 +525,8 @@ class RuntimeController:
             Current telemetry snapshot.
         """
         with self._lock:
+            if self._live_input_in_progress:
+                raise RuntimeError("a live input tick is in progress")
             if self._state == ControllerState.RUNNING:
                 return self._telemetry
 
@@ -560,10 +633,11 @@ class RuntimeController:
             raise TypeError("count must be an integer")
         if not 0 < count <= self._max_manual_ticks:
             raise ValueError(f"count must be in [1, {self._max_manual_ticks}]")
-        if self.state == ControllerState.RUNNING:
-            raise RuntimeError("run_ticks is unavailable while running")
-
         with self._lock:
+            if self._state == ControllerState.RUNNING:
+                raise RuntimeError("run_ticks is unavailable while running")
+            if self._live_input_in_progress:
+                raise RuntimeError("a live input tick is in progress")
             self._requested_ticks += count
 
         started = time.perf_counter()
@@ -574,6 +648,73 @@ class RuntimeController:
             self._completed_ticks += count
             self._telemetry = self._make_telemetry(elapsed_ms, elapsed_ms, spikes)
             return self._telemetry
+
+    def run_live_input_tick(
+        self,
+        tick: int,
+        currents: Sequence[float],
+        *,
+        expected_backend: LiveInputExecutionBackend | None = None,
+        reward: float | None = None,
+    ) -> StepResult:
+        """Apply live inputs and run one tick; None preserves the configured reward."""
+        backend = self.backend
+        if not isinstance(backend, LiveInputExecutionBackend):
+            raise RuntimeError("an execution backend with live input is required")
+        if not backend.capabilities().supports_live_external_input:
+            raise RuntimeError("backend does not support live external input")
+        if reward is not None and (
+            not isinstance(backend, AtomicLiveRewardExecutionBackend)
+            or not backend.capabilities().supports_live_reward_input
+        ):
+            raise RuntimeError("backend does not support atomic live reward input")
+        if type(tick) is not int or tick < 0:
+            raise ValueError("tick must be a non-negative int")
+
+        with self._execution_lock:
+            with self._lock:
+                self._require_backend_stopped("backend live input ticks")
+                self._live_input_in_progress = True
+            try:
+                if (
+                    self.backend is not backend
+                    or (
+                        expected_backend is not None and backend is not expected_backend
+                    )
+                    or backend.snapshot().tick != tick
+                ):
+                    raise RuntimeError("live input tick does not match backend state")
+                if reward is None:
+                    backend.set_external_tick(tick, currents)
+                else:
+                    if not isinstance(backend, AtomicLiveRewardExecutionBackend):
+                        raise RuntimeError(
+                            "backend does not support atomic live reward input"
+                        )
+                    backend.set_live_tick(tick, currents, reward)
+                with self._lock:
+                    self._requested_ticks += 1
+                started = time.perf_counter()
+                backend_steps: list[StepResult] = []
+                spikes = self._execute_ticks_locked(
+                    1,
+                    backend_steps=backend_steps,
+                    expected_backend=backend,
+                    expected_backend_tick=tick,
+                    expected_live_reward=reward,
+                )
+                if self.backend is not backend or backend.snapshot().tick != tick + 1:
+                    raise RuntimeError("backend changed during live input tick")
+                elapsed_ms = (time.perf_counter() - started) * 1000.0
+                with self._lock:
+                    self._completed_ticks += 1
+                    self._telemetry = self._make_telemetry(
+                        elapsed_ms, elapsed_ms, spikes
+                    )
+                return backend_steps[0]
+            finally:
+                with self._lock:
+                    self._live_input_in_progress = False
 
     def run_loop(self, count: int | None = None) -> RuntimeTelemetry:
         """Run a finite batch or start continuous execution.
@@ -615,11 +756,15 @@ class RuntimeController:
     # Internal Methods
     # ========================================================================
 
+    def _execution_tick(self) -> int:
+        if self.backend is not None:
+            return self.backend.snapshot().tick
+        return self._native_execution.current_tick
+
     def _run_loop(self) -> None:
         """Main loop for the daemon thread."""
-        last_tick = self.network.current_tick
-
         try:
+            last_tick = self._execution_tick()
             while not self._stop_event.is_set():
                 # Check pause
                 if self._pause_event.is_set():
@@ -634,14 +779,14 @@ class RuntimeController:
                 # Update telemetry
                 with self._lock:
                     self._completed_ticks += self._batch_size
-                    tick_delta = self.network.current_tick - last_tick
+                    tick_delta = self._execution_tick() - last_tick
                     if tick_delta >= self._telemetry_interval_ticks:
                         self._telemetry = self._make_telemetry(
                             elapsed_ms,
                             elapsed_ms,
                             spikes,
                         )
-                        last_tick = self.network.current_tick
+                        last_tick = self._execution_tick()
 
                 # Flush snapshot request
                 self._flush_snapshot_request()
@@ -697,6 +842,18 @@ class RuntimeController:
 
     def _execute_ticks(self, count: int) -> int:
         """Execute a number of ticks and return total spikes."""
+        with self._execution_lock:
+            return self._execute_ticks_locked(count)
+
+    def _execute_ticks_locked(
+        self,
+        count: int,
+        *,
+        backend_steps: list[StepResult] | None = None,
+        expected_backend: ExecutionBackend | None = None,
+        expected_backend_tick: int | None = None,
+        expected_live_reward: float | None = None,
+    ) -> int:
         spikes_total = 0
         self._phase_totals_ms = {phase: 0.0 for phase in PROFILE_PHASES}
 
@@ -705,14 +862,47 @@ class RuntimeController:
             hooks = tuple(self._hooks)
 
         batched_results: tuple[StepResultLike, ...] | None = None
-        if not pre_hooks and count > 1:
-            batch_step = getattr(self.network, "step_batch", None)
-            if callable(batch_step):
-                network_started = time.perf_counter()
-                typed_batch_step = cast(
-                    Callable[[int], tuple[StepResultLike, ...]], batch_step
+        if (
+            self.backend is not None
+            and not pre_hooks
+            and not hooks
+            and backend_steps is None
+        ):
+            start_tick = self._execution_tick()
+            network_started = time.perf_counter()
+            backend_run = self.backend.run(count)
+            if (
+                backend_run.ticks_requested != count
+                or len(backend_run.steps) != count
+                or any(
+                    step.tick != start_tick + i + 1
+                    for i, step in enumerate(backend_run.steps)
                 )
-                batched_results = typed_batch_step(count)
+                or backend_run.final_state.tick != start_tick + count
+                or self._execution_tick() != start_tick + count
+            ):
+                raise RuntimeError("backend returned an incomplete or inconsistent run")
+            batched_results = tuple(
+                _BackendStepResult(step) for step in backend_run.steps
+            )
+            network_elapsed_ms = (time.perf_counter() - network_started) * 1000.0
+            reported_core_ms = sum(
+                float(getattr(result, "core_step_ms", 0.0))
+                for result in batched_results
+            )
+            self._phase_totals_ms["network_step"] = (
+                reported_core_ms if reported_core_ms > 0 else network_elapsed_ms
+            )
+        elif (
+            self.backend is None
+            and not pre_hooks
+            and not hooks
+            and self.homeostasis is None
+            and count > 1
+        ):
+            if self._native_execution.supports_batch:
+                network_started = time.perf_counter()
+                batched_results = self._native_execution.run(count)
                 network_elapsed_ms = (time.perf_counter() - network_started) * 1000.0
                 reported_core_ms = sum(
                     float(getattr(result, "core_step_ms", 0.0))
@@ -733,15 +923,44 @@ class RuntimeController:
             for hook in pre_hooks:
                 phase_started = time.perf_counter()
                 try:
-                    hook(self.network.current_tick)
+                    hook(self._execution_tick())
                 except Exception:
                     pass  # Hook errors are isolated
                 self._record_phase("pre_tick_hooks", phase_started)
 
             # Execute one tick
+            result: StepResultLike
             if batched_result is None:
                 network_started = time.perf_counter()
-                result = self.network.step()
+                if (
+                    expected_backend is not None
+                    and self.backend is not expected_backend
+                ):
+                    raise RuntimeError("backend changed during pre-tick hooks")
+                if self.backend is not None:
+                    start_tick = self._execution_tick()
+                    if (
+                        expected_backend_tick is not None
+                        and start_tick != expected_backend_tick
+                    ):
+                        raise RuntimeError("backend tick changed during pre-tick hooks")
+                    if expected_live_reward is not None and (
+                        not isinstance(self.backend, AtomicLiveRewardExecutionBackend)
+                        or self.backend.get_reward_tick(start_tick)
+                        != expected_live_reward
+                    ):
+                        raise RuntimeError("backend live reward changed before step")
+                    backend_step = self.backend.step(start_tick)
+                    if (
+                        backend_step.tick != start_tick + 1
+                        or self._execution_tick() != start_tick + 1
+                    ):
+                        raise RuntimeError("backend returned an inconsistent step")
+                    if backend_steps is not None:
+                        backend_steps.append(backend_step)
+                    result = _BackendStepResult(backend_step)
+                else:
+                    result = self._native_execution.step(self._execution_tick())
                 self._record_phase("network_step", network_started)
             else:
                 result = batched_result
@@ -761,7 +980,7 @@ class RuntimeController:
             post_started = time.perf_counter()
             for i in range(len(hooks)):
                 try:
-                    hooks[i](self.network.current_tick, result)
+                    hooks[i](self._execution_tick(), result)
                 except Exception:
                     pass  # Hook errors are isolated
             self._record_phase("post_tick_hooks", post_started)
@@ -824,7 +1043,7 @@ class RuntimeController:
         max_possible_hz = 1000.0 / latency if latency > 0 else None
 
         return RuntimeTelemetry(
-            tick=self.network.current_tick,
+            tick=self._execution_tick(),
             ticks_per_second=tps,
             batch_duration_ms=batch_duration_ms,
             spikes_this_batch=spikes,

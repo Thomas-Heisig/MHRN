@@ -2,16 +2,20 @@
 
 from __future__ import annotations
 
+import sys
 from pathlib import Path
 
-from src.acceleration.cuda import CUDABackend
-from src.acceleration.cuda.plasticity.contracts import (
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from src.acceleration.cuda import CUDABackend  # noqa: E402
+from src.acceleration.cuda.plasticity.contracts import (  # noqa: E402
     LEARNING_CONTRACT_ID,
     LEARNING_CONTRACT_STATUS,
     PLASTICITY_SEMANTICS,
 )
 
-ROOT = Path(__file__).resolve().parents[1]
 LEARNING_CONTRACT = (
     ROOT / "docs" / "02-architecture" / "MHRN_LEARNING_SYNAPSE_CONTRACT.md"
 )

@@ -9,13 +9,14 @@ from .d3_behavior import (
     metric_behavior_parity,
 )
 from .fingerprint import config_fingerprint, execution_fingerprint
-from .runner import compare_builder_runs
+from .runner import compare_builder_runs, compare_execution_backend_runs
 
 __all__ = [
     "ParityClass",
     "ParityContract",
     "ParityResult",
     "compare_builder_runs",
+    "compare_execution_backend_runs",
     "config_fingerprint",
     "default_parity_contract",
     "exact_behavior_parity",

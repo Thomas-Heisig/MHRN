@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "review_id": "EXT-AI-REVIEW-20261229",
+  "reviewer_type": "qualified_ai_reviewer",
+  "reviewer": "Copilot SDK AI external-review agent",
+  "reviewed_at": "2026-12-29T18:52:41+01:00",
+  "scope": [
+    "135-question external-review instrument",
+    "instrument provenance and source digests",
+    "export-only deployment boundary",
+    "private collection remains disabled",
+    "human-review and EVID separation",
+    "cohort/wave freeze requirements",
+    "institutional ethics requirement determination for the current non-collecting mode"
+  ],
+  "instrument": {
+    "instrument_id": "MHRN-EXTERNAL-REVIEW",
+    "instrument_version": "1.0.0",
+    "instrument_sha256": "a61ef0c24716684d4f07ed3541ad11878fe1f4c976f3755c7a04e1802cc88ab4",
+    "reviewed_material_revision": "fc2a8de9161480191658148b73a545449ce33ce7"
+  },
+  "findings": [
+    {
+      "id": "EXT-AI-001",
+      "result": "pass",
+      "finding": "The portal is bounded to a 75-question base instrument and 60 specialist questions.",
+      "evidence": ["review_portal/catalogue.py", "src/dashboard/static/review/instrument.js"]
+    },
+    {
+      "id": "EXT-AI-002",
+      "result": "pass",
+      "finding": "The export-only deployment has no central response storage and does not promote questionnaire output to EVID.",
+      "evidence": ["research/external_review/deployment_readiness.json", "research/external_review/integration.json"]
+    },
+    {
+      "id": "EXT-AI-003",
+      "result": "pass",
+      "finding": "The current example collection configuration is disabled and requires study-specific replacement outside the repository.",
+      "evidence": ["review_portal/study.example.json", "research/ethics/HUMAN_REVIEWER_STUDY_GOVERNANCE.md"]
+    },
+    {
+      "id": "EXT-AI-004",
+      "result": "pass",
+      "finding": "No real participant collection is occurring, so no institutional ethics approval is claimed or required for this repository-only instrument review.",
+      "limitation": "Recruiting people or starting an active study requires a separately documented institutional ethics decision where applicable."
+    }
+  ],
+  "institutional_ethics": {
+    "status": "NOT_REQUIRED_AT_EXPORT_ONLY_REVIEW_STAGE",
+    "authority": null,
+    "decision_reference": null,
+    "scope": "Repository-only AI technical/methodological review and export-only instrument availability.",
+    "real_collection_status": "BLOCKED_UNTIL_STUDY_SPECIFIC_REVIEW_AND_AUTHORIZATION"
+  },
+  "human_participant_status": "NOT_RECRUITED",
+  "qualified_review_completed": true,
+  "conflicts": "AI reviewer has no institutional, financial or adjudicating role and makes no scientific claim.",
+  "automatic_evidence_promotion": false,
+  "claim_boundary": "This is an AI external review of the technical instrument and governance boundary. It is not a human participant study, institutional ethics approval or scientific EVID."
+}
