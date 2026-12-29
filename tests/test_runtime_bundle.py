@@ -7,6 +7,11 @@ from collections.abc import Mapping, Sequence
 
 import pytest
 
+from src.acceleration.cuda.recurrent import (
+    CPUReferenceBackend,
+    recurrent_fixture,
+    recurrent_inputs_to_mapping,
+)
 from src.embodiment.neural_io_contracts import CodecStreamState
 from src.memory import (
     MemoryStore,
@@ -15,6 +20,7 @@ from src.memory import (
     TransitionWorldModel,
 )
 from src.profiles import BehaviorProfile
+from src.runtime.backend import BackendCheckpoint, BackendState
 from src.storage.checkpoint import capture_runtime_checkpoint
 from src.storage.runtime_bundle import (
     RuntimeBundleError,
@@ -93,6 +99,20 @@ def _codec_stream_state() -> CodecStreamState:
     )
 
 
+def _backend_checkpoint(tick: int = 7) -> BackendCheckpoint:
+    return BackendCheckpoint(
+        schema_version=1,
+        backend_name="cpu-reference",
+        backend_version="reference-v1",
+        state=BackendState(
+            tick=tick,
+            payload={"backend": "reference-v1", "tick": tick},
+            state_digest=f"state-{tick}",
+        ),
+        execution_fingerprint="e" * 64,
+    )
+
+
 def test_runtime_bundle_roundtrip_binds_checkpoint_and_cognition(tmp_path) -> None:
     checkpoint = capture_runtime_checkpoint(_Network())  # type: ignore[arg-type]
     cognition = _cognition()
@@ -150,6 +170,84 @@ def test_runtime_bundle_roundtrips_codec_stream_state(tmp_path) -> None:
 
     assert restored.codec_stream_state == stream_state
     assert json.loads(manifest.read_text(encoding="utf-8"))["schema_version"] == 4
+
+
+def test_runtime_bundle_roundtrips_backend_checkpoint(tmp_path) -> None:
+    checkpoint = capture_runtime_checkpoint(_Network())  # type: ignore[arg-type]
+    backend_checkpoint = _backend_checkpoint()
+
+    manifest = write_runtime_bundle(
+        tmp_path / "bundle",
+        checkpoint,
+        _cognition(),
+        backend_checkpoint=backend_checkpoint,
+    )
+    restored = read_runtime_bundle(manifest)
+
+    assert restored.backend_checkpoint == backend_checkpoint
+    assert json.loads(manifest.read_text(encoding="utf-8"))["schema_version"] == 5
+
+
+def test_backend_checkpoint_bundle_restores_reference_backend_suffix(tmp_path) -> None:
+    config = recurrent_inputs_to_mapping(
+        recurrent_fixture(n_neurons=8, ticks=4, model="lif")
+    )
+    backend = CPUReferenceBackend()
+    backend.initialize(config, 12345)
+    run = backend.run(2)
+    backend_checkpoint = BackendCheckpoint(
+        schema_version=1,
+        backend_name=backend.backend_name,
+        backend_version=backend.backend_version,
+        state=run.final_state,
+        execution_fingerprint=run.execution_fingerprint,
+    )
+    network = _Network()
+    network.current_tick = run.final_state.tick
+    runtime_checkpoint = capture_runtime_checkpoint(network)  # type: ignore[arg-type]
+
+    manifest = write_runtime_bundle(
+        tmp_path / "bundle",
+        runtime_checkpoint,
+        _cognition(),
+        backend_checkpoint=backend_checkpoint,
+    )
+    restored_bundle = read_runtime_bundle(manifest)
+    restored_backend = CPUReferenceBackend()
+    assert restored_bundle.backend_checkpoint is not None
+    restored_backend.restore(restored_bundle.backend_checkpoint.state)
+
+    assert restored_backend.run(2) == backend.run(2)
+
+
+def test_runtime_bundle_v5_can_bind_backend_and_codec_stream(tmp_path) -> None:
+    checkpoint = capture_runtime_checkpoint(_Network())  # type: ignore[arg-type]
+
+    manifest = write_runtime_bundle(
+        tmp_path / "bundle",
+        checkpoint,
+        _cognition(),
+        codec_stream_state=_codec_stream_state(),
+        backend_checkpoint=_backend_checkpoint(),
+    )
+
+    restored = read_runtime_bundle(manifest)
+
+    assert restored.backend_checkpoint == _backend_checkpoint()
+    assert restored.codec_stream_state == _codec_stream_state()
+
+
+def test_runtime_bundle_rejects_backend_tick_mismatch_before_writing(tmp_path) -> None:
+    checkpoint = capture_runtime_checkpoint(_Network())  # type: ignore[arg-type]
+
+    with pytest.raises(RuntimeBundleError, match="tick does not match"):
+        write_runtime_bundle(
+            tmp_path / "bundle",
+            checkpoint,
+            _cognition(),
+            backend_checkpoint=_backend_checkpoint(tick=6),
+        )
+    assert not (tmp_path / "bundle").exists()
 
 
 def test_runtime_bundle_roundtrips_integrity_bound_experience_state(tmp_path) -> None:
@@ -243,4 +341,22 @@ def test_runtime_bundle_rejects_modified_codec_stream_bytes(tmp_path) -> None:
     )
 
     with pytest.raises(RuntimeBundleError, match="codec stream state hash mismatch"):
+        read_runtime_bundle(manifest)
+
+
+def test_runtime_bundle_rejects_modified_backend_checkpoint_bytes(tmp_path) -> None:
+    checkpoint = capture_runtime_checkpoint(_Network())  # type: ignore[arg-type]
+    manifest = write_runtime_bundle(
+        tmp_path / "bundle",
+        checkpoint,
+        _cognition(),
+        backend_checkpoint=_backend_checkpoint(),
+    )
+    payload = json.loads(manifest.read_text(encoding="utf-8"))
+    backend_path = manifest.parent / payload["backend_checkpoint_file"]
+    backend_path.write_text(
+        backend_path.read_text(encoding="utf-8") + " ", encoding="utf-8"
+    )
+
+    with pytest.raises(RuntimeBundleError, match="backend checkpoint hash mismatch"):
         read_runtime_bundle(manifest)

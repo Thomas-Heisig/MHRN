@@ -25,6 +25,8 @@ identity. RuntimeBundle schema 3 carries the deterministic Experience Engine
 sidecar; schema 4 can carry both that sidecar and the codec state. The
 Experience Engine refuses to overwrite an already-configured stream state
 unless its stream and codec-contract identities match the saved state.
+RuntimeBundle schema 5 can additionally bind a backend-neutral `BackendState`
+and execution fingerprint to the same runtime tick and backend version.
 The experience sidecar integrity-binds the environment snapshot and RNG
 fingerprint, stable sensor source identity, experience/decoder contract id,
 task-outcome configuration, embodiment safety and dispatch state, last

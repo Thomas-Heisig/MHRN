@@ -11,6 +11,7 @@ from typing import TYPE_CHECKING
 
 from .backend import (
     BackendCapabilities,
+    BackendCheckpoint,
     BackendState,
     ExecutionBackend,
     LiveInputExecutionBackend,
@@ -29,6 +30,7 @@ if TYPE_CHECKING:
 
 __all__ = [
     "BackendCapabilities",
+    "BackendCheckpoint",
     "BackendState",
     "ExecutionBackend",
     "LiveInputExecutionBackend",

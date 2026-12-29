@@ -698,8 +698,10 @@ after reconstruction, and rejects incomplete exact core state and ambiguous
 parallel synapses. RuntimeBundle V4 now persists a typed, digest-validated
 CodecStreamState; the Experience Engine requires stream and codec-contract
 identity equality when restoring over an already configured stream. PAN/tissue,
-Neural-I/O scheduler/refractory, backend and execution-provenance state remain
-open.
+Neural-I/O scheduler/refractory and hardware-level execution provenance remain
+open. RuntimeBundle V5 also persists a backend-neutral BackendState and its
+execution fingerprint, requiring the backend tick to match the core checkpoint;
+compiler, kernel, precision and device/driver provenance are not yet bound.
 - [ ] Implement FE-1/FE-2/FE-3 trajectory capture and fail-closed validation.
 - [ ] Add canonical approval-policy artifact hashing and structural-barrier execution-segment tests.
 - [ ] Add the early benchmark/reference suite with frozen workload manifests and explicit Brian 2 unit/integrator/delay/RNG mappings.

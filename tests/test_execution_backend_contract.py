@@ -8,6 +8,7 @@ import pytest
 
 from src.runtime.backend import (
     BackendCapabilities,
+    BackendCheckpoint,
     BackendState,
     ExecutionBackend,
     RunResult,
@@ -68,3 +69,26 @@ def test_fake_backend_satisfies_runtime_protocol() -> None:
 def test_backend_state_rejects_opaque_non_serializable_payload() -> None:
     with pytest.raises(ValueError, match="canonical JSON-serializable"):
         BackendState(0, {"bad": object()}, "digest")
+
+
+def test_backend_checkpoint_roundtrips_identity_and_execution_fingerprint() -> None:
+    checkpoint = BackendCheckpoint(
+        schema_version=1,
+        backend_name="cpu-reference",
+        backend_version="v1",
+        state=BackendState(7, {"backend": "v1", "tick": 7}, "state-digest"),
+        execution_fingerprint="a" * 64,
+    )
+
+    assert BackendCheckpoint.from_json(checkpoint.to_json()) == checkpoint
+
+
+def test_backend_checkpoint_rejects_state_from_another_backend_version() -> None:
+    with pytest.raises(ValueError, match="version mismatch"):
+        BackendCheckpoint(
+            schema_version=1,
+            backend_name="cpu-reference",
+            backend_version="v2",
+            state=BackendState(7, {"backend": "v1", "tick": 7}, "state-digest"),
+            execution_fingerprint="a" * 64,
+        )
