@@ -279,7 +279,7 @@ class LiveRewardExecutionBackend(LiveInputExecutionBackend, Protocol):
 
 @runtime_checkable
 class AtomicLiveRewardExecutionBackend(LiveRewardExecutionBackend, Protocol):
-    """Optional atomic preparation of currents and reward for one tick."""
+    """Validate currents and reward together; callers must serialize access."""
 
     def set_live_tick(
         self, tick: int, currents: Sequence[float], reward: float

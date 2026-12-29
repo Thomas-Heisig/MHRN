@@ -203,7 +203,7 @@ def load_freeze() -> dict[str, Any]:
 
 
 def run_evaluation() -> dict[str, Any]:
-    freeze = load_freeze()
+    load_freeze()
     if not AUTHORIZATION.is_file():
         raise RuntimeError("separate R2 execution authorization is missing")
     authorization = json.loads(AUTHORIZATION.read_text(encoding="utf-8"))

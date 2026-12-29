@@ -78,13 +78,21 @@ canonical decoder. The caller requests each tick and must serialize access to
 the backend. Each tick replaces the entire external-current row, rather than
 adding to previously configured currents.
 
+For a backend with `AtomicLiveRewardExecutionBackend`, the caller may pass a
+reward to `session.step(reward=...)`. Currents and reward are validated before
+either row is changed, and reward readback is checked before stepping. Passing
+`None` leaves that tick's configured reward unchanged; it does not mean zero.
+This is validation atomicity, not concurrency protection or rollback. The
+caller schedules rewards explicitly; no world-reward timing is inferred.
+
 The session can optionally use a `RuntimeController` attached to the same
 backend. `run_live_input_tick` applies the current row and runs one backend
 `step` under the controller execution lock, preserving pre-/post-tick hooks,
 tick accounting and telemetry. It rejects a different backend, an incorrect
 cursor and continuous or paused execution. Pre-tick hooks run after the row is
-set and can still alter it. Callers must serialize the complete session
-operation against other backend and controller access; session validation and
+set and can still alter it; an explicitly supplied reward is checked again
+after those hooks and a change aborts before the backend step. Callers must
+serialize the complete session operation against other backend and controller access; session validation and
 decoding are not covered by the controller lock. Telemetry counts based on the
 separate native network are not synchronized with replay backend state.
 
@@ -101,7 +109,7 @@ invalidate the session as well as a mismatched continuation.
 
 This covers only one bounded reference frame. It does not persist controller
 telemetry or hooks, run the Playground gateway state machine, execute actions,
-integrate the productive native network or provide live reward injection.
+integrate the productive native network or schedule live world rewards.
 Backend errors and hook side effects are not transactionally rolled back.
 Existing controller hook error isolation is unchanged. This does not close
 the complete gateway/session or closed-loop contract.

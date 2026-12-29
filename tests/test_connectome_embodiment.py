@@ -348,6 +348,19 @@ def test_full_integrity_gate() -> None:
     assert result["automatic_evidence_promotion"] is False
 
 
+def test_emb001b_unseen_v4_review_gate_remains_pending() -> None:
+    folder = RESEARCH / "experiments/EXP-EMB001B-UNSEEN-V4-20261024"
+    manifest = json.loads((folder / "manifest.json").read_text())
+    review = json.loads((folder / "review_request.json").read_text())
+
+    assert manifest["human_review_status"] == "PENDING"
+    assert manifest["scientific_evidence"] is False
+    assert manifest["automatic_evidence_promotion"] is False
+    assert manifest["independent_replication"] is False
+    assert review["status"] == "PENDING"
+    assert review["reviewer"] is None
+
+
 def test_existing_science_workflow_records_body_sidecar(tmp_path: Path) -> None:
     for folder in ("registry", "protocols", "preregistrations", "literature", "ethics"):
         shutil.copytree(RESEARCH / folder, tmp_path / "research" / folder)

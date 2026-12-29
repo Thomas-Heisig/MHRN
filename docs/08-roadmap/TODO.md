@@ -23,8 +23,10 @@ does not complete follow-on research, human review or production gates.
     [fixture scope](../../research/verification/simulator_benchmarks/README.md).
     This is not a native Brian 2 `Synapses` adapter or a scientific freeze.
   - [x] Bind a five-workload engineering preparation manifest to the Stage-1
-    fixture and verify existing adapter output shapes. The remaining workloads
-    are specifications, not executed or matched cross-framework comparisons.
+    fixture and verify existing adapter output shapes.
+  - [x] Run the bounded recurrent and plasticity-off specifications through
+    an explicit manifest-validated native engineering executor. These are not
+    matched cross-framework comparisons or scientific DATA.
   - [ ] Add the remaining recurrent/plastic/sparse workloads, an appropriate
     restricted adapter and separately measured build, initialization,
     simulation and memory phases before calling the full suite complete.
@@ -234,6 +236,7 @@ Mandatory canonicalization:
   - [x] Add a bounded backend-neutral BoundaryFrame/codec session for live CPU/CUDA replay, with logical-to-dense neuron mapping and actual spike readout. Full Playground gateway lifecycle and native-network integration remain open.
   - [x] Allow synchronous bounded Neural-I/O ticks through the attached RuntimeController, retaining controller hooks and telemetry and checking backend identity and tick.
   - [x] Persist a single bounded session's output counts and cursor in CodecStreamState, bound to its exact backend checkpoint in RuntimeBundle V5; verify CPU and physical CUDA continuation. Multi-frame gateway lifecycle, productive integration and complete runtime/backend state agreement remain open.
+  - [x] Allow explicit per-tick reward with validated current/reward preparation, reward readback, controller hooks and bounded RuntimeBundle continuation. This neither schedules world rewards nor aligns productive learning semantics.
 - [ ] Execute CUDA-1.6 as frozen-boundary parity first, then deterministic live closed-loop parity.
   - [x] Record physical RTX 3060 Wave-4 D1/D2, three-seed Builder D3c and three-tick deterministic-target FE-3 CPU/CUDA D3c acceptance; the broader CUDA-1.6 workload and optional full hardware matrix remain open.
   - [x] Add opt-in bounded FE-3 live reward feedback with explicit next-tick timing, reward readback, pending-final-reward reporting and CPU/physical-CUDA tests. This uses the noncanonical reference learning rule and does not complete CUDA-1.6.

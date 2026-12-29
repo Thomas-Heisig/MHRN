@@ -312,7 +312,9 @@ def test_backend_neural_io_reward_continues_through_controller_and_checkpoint(
     )
     config["rewards"] = [0.0] * 4
     backend.initialize(config, 12345)
-    controller = RuntimeController(Network(), backend=backend) if with_controller else None
+    controller = (
+        RuntimeController(Network(), backend=backend) if with_controller else None
+    )
     session = _io_session(backend, boundary, afferent, efferent, controller=controller)
     before = backend.snapshot()
     with pytest.raises(ValueError, match="reward"):
@@ -335,8 +337,12 @@ def test_backend_neural_io_reward_continues_through_controller_and_checkpoint(
         else None
     )
     resumed = _io_session(
-        restored_backend, boundary, afferent, efferent,
-        controller=restored_controller, continuation=stream,
+        restored_backend,
+        boundary,
+        afferent,
+        efferent,
+        controller=restored_controller,
+        continuation=stream,
     )
     assert [resumed.step(reward=0.0) for _ in range(2)] == expected
     assert resumed.decode() == expected_decoded
@@ -381,7 +387,9 @@ def test_backend_neural_io_rejects_reward_changed_before_step(
         def set_live_tick(
             self, tick: int, currents: Sequence[float], reward: float
         ) -> None:
-            super().set_live_tick(tick, currents, 0.0 if not with_controller else reward)
+            super().set_live_tick(
+                tick, currents, 0.0 if not with_controller else reward
+            )
 
     class Network:
         current_tick = 0
@@ -395,15 +403,18 @@ def test_backend_neural_io_rejects_reward_changed_before_step(
     config["synapses"] = asdict(
         SynapseConfig(rule_version=REFERENCE_PLASTICITY_RULE_VERSION)
     )
+    config["rewards"] = [0.0] * 4
     backend.initialize(config, 12345)
-    controller = RuntimeController(Network(), backend=backend) if with_controller else None
+    controller = (
+        RuntimeController(Network(), backend=backend) if with_controller else None
+    )
     if controller is not None:
         assert isinstance(backend, CPUReferenceBackend)
         controller.add_pre_hook(lambda tick: backend.set_reward_tick(tick, 0.0))
     session = _io_session(backend, boundary, afferent, efferent, controller=controller)
     with pytest.raises(RuntimeError, match="live reward changed"):
         session.step(reward=1.0)
-    assert backend.current_tick() == 0
+    assert backend.snapshot().tick == 0
 
 
 @pytest.mark.parametrize(

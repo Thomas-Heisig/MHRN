@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-29 - Bounded native benchmark executor
+
+- Added explicit, manifest-validated engineering runs for the small recurrent
+  and plasticity-off workloads, including negative-result reporting and
+  selected source provenance. The plastic workload keeps its memory preflight.
+- The recurrent adapter does not check state trajectories; neither workload is
+  a matched Brian 2 comparison, scientific DATA or EVID. Larger sparse tiers
+  and the full reference suite remain open.
+
 ## 2026-12-29 - Bounded Brian 2 engineering fixtures
 
 - Added locked single-neuron and fixed-delay fixtures using the existing

@@ -11,8 +11,13 @@ Physical D1/D2 execution is performed by scripts/run_cuda_hardware_acceptance.py
 from __future__ import annotations
 
 import ast
+import sys
 from collections.abc import Mapping
 from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 
 from src.acceleration.cuda import CUDABackend
 from src.acceleration.cuda.recurrent import (
@@ -26,7 +31,6 @@ from src.verification.parity import (
     config_fingerprint,
 )
 
-ROOT = Path(__file__).resolve().parents[1]
 TEST_FILE = ROOT / "tests" / "test_cuda_wave4_backend.py"
 HARDWARE_TEST = "test_physical_cpu_cuda_cross_backend_d1_d2_parity"
 

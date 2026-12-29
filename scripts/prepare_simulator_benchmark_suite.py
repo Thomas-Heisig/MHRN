@@ -27,7 +27,7 @@ from scripts.benchmark_brian2_reference import (  # noqa: E402
 from src.acceleration.cuda.recurrent.state import stable_digest  # noqa: E402
 
 MANIFEST = ROOT / "research/verification/simulator_benchmarks/early_suite_v1.json"
-MANIFEST_DIGEST = "fd12f31d6b6d5e3ab4e051b83f2c6e7e2aeb1db31ee3d71a8ad153697263d953"
+MANIFEST_DIGEST = "06eb94ec8c67586da1f5ea0f014545cfdc10830f7d68c4a8365006d1c53dd22c"
 REQUIRED_WORKLOADS = (
     "point_neuron",
     "fixed_delay_recurrent_edge",

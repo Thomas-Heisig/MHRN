@@ -655,7 +655,7 @@ class RuntimeController:
         expected_backend: LiveInputExecutionBackend | None = None,
         reward: float | None = None,
     ) -> StepResult:
-        """Apply one backend input row and execute one synchronous controller tick."""
+        """Apply live inputs and run one tick; None preserves the configured reward."""
         backend = self.backend
         if not isinstance(backend, LiveInputExecutionBackend):
             raise RuntimeError("an execution backend with live input is required")

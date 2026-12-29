@@ -87,9 +87,11 @@ reward for the current continuation tick. Both bounded replay backends
 declare this capability, but require a configured reward-modulated synapse
 rule. Invalid ticks, non-finite/out-of-range values and disabled plasticity
 are rejected before changing the configuration. The reward row is included
-in replay snapshots and fingerprints. Callers must serialize these operations
-with backend execution. This does not inject rewards into the productive
-LearningEngine or the bounded Neural-I/O session.
+in replay snapshots and fingerprints. The bounded Neural-I/O session can
+explicitly prepare current and reward together, with validation before either
+changes and readback before stepping. A `None` reward preserves the configured
+row. Callers must serialize these operations with backend execution; this does
+not schedule world rewards or inject them into the productive LearningEngine.
 
 ## Fixed-topology identity mapping
 

@@ -308,7 +308,7 @@ class BackendNeuralIOSession:
         return tuple(self._output_counts)
 
     def step(self, *, reward: float | None = None) -> StepResult:
-        """Advance exactly one caller-requested tick and collect logical spikes."""
+        """Advance one tick and collect spikes; None preserves its configured reward."""
         if self._completed >= self._duration_ticks:
             raise ValueError("neural-I/O session duration exhausted")
         tick = self._start_tick + self._completed
@@ -333,7 +333,9 @@ class BackendNeuralIOSession:
                     not isinstance(self.backend, AtomicLiveRewardExecutionBackend)
                     or not self.backend.capabilities().supports_live_reward_input
                 ):
-                    raise RuntimeError("backend does not support atomic live reward input")
+                    raise RuntimeError(
+                        "backend does not support atomic live reward input"
+                    )
                 self.backend.set_live_tick(tick, currents, reward)
                 if self.backend.get_reward_tick(tick) != reward:
                     raise RuntimeError("backend live reward changed before step")
