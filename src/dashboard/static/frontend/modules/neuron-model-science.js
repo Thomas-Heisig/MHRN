@@ -318,7 +318,7 @@ function addOverviewRouteCard(architecture) {
 
 function ensureSettingsNavigationFallback(architecture) {
   const nav = document.querySelector(".brain5d-primary-nav");
-  if (!nav || nav.querySelector('[data-mhrn-area="settings"]')) return;
+  if (architecture.navigationEntries || !nav || nav.querySelector('[data-mhrn-area="settings"]')) return;
   const button = document.createElement("button");
   button.type = "button";
   button.dataset.mhrnArea = "settings";
