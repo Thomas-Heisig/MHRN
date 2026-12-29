@@ -2,6 +2,11 @@ name: Pillow backport calibration (Linux only)
 
 on:
   workflow_dispatch:
+  push:
+    branches: [dot/pillow-local-backport-calibration-20261229]
+    paths:
+      - 'scripts/security/pillow_backport/**'
+      - '.github/workflows/pillow-backport-calibration.yml'
   pull_request:
     paths:
       - 'scripts/security/pillow_backport/**'
@@ -16,13 +21,15 @@ jobs:
     runs-on: ubuntu-26.04
     timeout-minutes: 20
     env:
-      BACKPORT: ${{ runner.temp }}/mhrn-pillow-calibration
       MPLBACKEND: Agg
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with:
           python-version: '3.13.18'
+      - name: Prepare disposable calibration directory
+        shell: bash
+        run: echo "BACKPORT=$RUNNER_TEMP/mhrn-pillow-calibration" >> "$GITHUB_ENV"
       - name: Build exact upstream security backport, twice
         shell: bash
         run: |
