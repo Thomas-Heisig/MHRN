@@ -139,33 +139,28 @@ test('real file service: edits persist, stale writers fail, originals stream', a
   expect((await unknown.json()).kind).toBe('binary');
 });
 
-test('real registered batch: runner, manifest, DATA, report and central rendering', async ({ page }) => {
+test('real live dashboard rejects unauthorised registered batch without creating DATA', async ({ page }) => {
   await page.goto('http://127.0.0.1:4174/');
+  const catalogResponse = await page.request.get('/api/experiment/workflow/catalog');
+  expect(catalogResponse.ok()).toBeTruthy();
+  const catalog = await catalogResponse.json();
+  expect(catalog.batch_execution.allowed).toBe(false);
   const id = `EXP-BROWSER-${Date.now()}`;
   const response = await page.request.post('/api/experiment/workflow/batch', { data: {
     batch_id: id, protocols: ['temporal_order_spiking_v1'],
     protocol_options: { temporal_order_spiking_v1: { seeds: '101-120', ticks: 32 } },
+    confirm_registered_batch: true, source_commit: 'fake-source-is-not-authority',
   }, timeout: 30_000 });
-  expect(response.ok()).toBeTruthy();
+  expect(response.status()).toBe(400);
   const result = await response.json();
-  expect(result.failed, JSON.stringify(result)).toBe(0);
-  expect(result.completed).toBe(1);
+  expect(result.error).toContain('Dedicated isolated experiment workspace required');
   const path = `experiments/${id}-01/manifest.json`;
   const manifestResponse = await page.request.get(`/api/files/preview/${encodeURIComponent(path)}?source=research`);
-  expect(manifestResponse.ok()).toBeTruthy();
-  const descriptor = await manifestResponse.json();
-  const manifest = JSON.parse(descriptor.content);
-  expect(manifest.experiment_status).toBe('completed');
-  expect(manifest.epistemic_layers.evid).toContain('not_created');
-  expect(descriptor.read_only).toBe(true);
-  await selectLabStage(page, 'question');
-  await page.evaluate(async (filePath) => {
-    const module = await import('/file-renderer.js');
-    const host = document.createElement('section'); host.id = 'fullstack-artifact'; document.querySelector('#tab-research').prepend(host);
-    await module.renderFile(host, { source: 'research', path: filePath });
-  }, path);
-  await expect(page.locator('#fullstack-artifact')).toHaveAttribute('data-render-state', 'ready');
-  await expect(page.locator('#fullstack-artifact')).toContainText('temporal_order_spiking_v1');
+  expect(manifestResponse.ok()).toBeFalsy();
+  await selectResearchView(page, 'plan');
+  await page.locator('#workflow-batch-open').click();
+  await expect(page.locator('#workflow-batch-dialog')).toBeVisible();
+  await expect(page.locator('#workflow-batch-start')).toBeDisabled();
 });
 
 test('real inventory changes reach the Wesen pipeline view without authorizing devices', async ({ page }) => {

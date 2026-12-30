@@ -56,7 +56,19 @@ async function openDashboard(page, batchResponse = null) {
             preregistration: "PREREG-BROWSER-001",
             default_seed_expression: "10-12",
             default_ticks: 24,
-          }],
+            tick_aware: true,
+            batch_governance_eligible: true,
+          }, ...(batchResponse ? [{
+            id: "browser_protocol_second", label: "Second binding",
+            research_question: "RQ-BROWSER-001", hypothesis: "H-BROWSER-001-A",
+            preregistration: "PREREG-BROWSER-002", default_seed_expression: "31-33",
+            default_ticks: 48, tick_aware: true, batch_governance_eligible: true,
+          }] : [])],
+          batch_execution: { allowed: Boolean(batchResponse), source_commit: "synthetic-browser-freeze",
+            reason: batchResponse ? "Synthetic fixture only" : "Dedicated isolated experiment workspace required.",
+            max_protocols: 8, max_declared_work: 2500000 },
+          batch_coverage: { research_questions_without_registered_binding: [
+            { id: "RQ-BROWSER-002" }], governance_blocked_registered_protocols: [] },
           next_experiment_id: "EXP-BROWSER-0001",
         }),
       });
@@ -172,7 +184,7 @@ async function openDashboard(page, batchResponse = null) {
 
 
 
-test("batch dialog edits per-protocol options, reports completion, and updates footer", async ({ page }) => {
+test("batch dialog retains all same-question protocols, frozen options and truthful completion", async ({ page }) => {
   const batchResponse = { body: null };
   await openDashboard(page, batchResponse);
   await selectResearchView(page, "runs");
@@ -184,21 +196,42 @@ test("batch dialog edits per-protocol options, reports completion, and updates f
   await selectResearchView(page, "plan");
   await page.locator("#workflow-batch-open").click();
   await expect(page.locator("#workflow-batch-dialog")).toBeVisible();
-  await page.locator('[data-batch-select="none"]').click();
-  const row = page.locator(".workflow-batch-protocol").first();
-  await row.locator('input[type="checkbox"]').check();
-  await row.locator("[data-batch-seeds]").fill("21-23");
-  await row.locator("[data-batch-ticks]").fill("48");
+  const rows = page.locator(".workflow-batch-protocol");
+  await expect(rows).toHaveCount(3);
+  const a = rows.filter({ has: page.locator('input[value="browser_protocol"]') });
+  const b = rows.filter({ has: page.locator('input[value="browser_protocol_second"]') });
+  await expect(a.locator("[data-batch-seeds]")).toHaveValue("10-12");
+  await expect(a.locator("[data-batch-ticks]")).toHaveValue("24");
+  await expect(a.locator("[data-batch-seeds]")).not.toBeEditable();
+  await expect(b.locator("[data-batch-ticks]")).not.toBeEditable();
+  await expect(rows.filter({ hasText: "RQ-BROWSER-002" }).locator('input[type="checkbox"]')).toBeDisabled();
+  await a.locator('input[type="checkbox"]').check();
+  await b.locator('input[type="checkbox"]').check();
   await page.locator("#workflow-batch-id").fill("EXP-BROWSER-BATCH");
+  page.once("dialog", dialog => dialog.accept());
   await page.locator("#workflow-batch-start").click();
 
-  await expect(page.locator("#workflow-batch-status")).toContainText("1 erfolgreich");
+  await expect(page.locator("#workflow-batch-status")).toContainText("2 abgeschlossen");
   await selectResearchView(page, "results");
   await expect(page.locator("#workflow-result")).toContainText("EXP-BROWSER-BATCH");
   await expect(page.locator("#workflow-batch-dialog")).not.toBeVisible();
   await expect(page.locator("#footer-experiment-state")).toContainText("Experiment-Workflow abgeschlossen");
   await expect(page.locator("#footer-experiment")).toBeVisible();
-  expect(batchResponse.body.protocol_options.browser_protocol).toEqual({ seeds: "21-23", ticks: 48 });
+  expect(batchResponse.body.protocols).toEqual(["browser_protocol","browser_protocol_second"]);
+  expect(batchResponse.body.protocol_options.browser_protocol).toEqual({ seeds: "10-12", ticks: 24 });
+  expect(batchResponse.body.protocol_options.browser_protocol_second).toEqual({ seeds: "31-33", ticks: 48 });
+  expect(batchResponse.body.confirm_registered_batch).toBe(true);
+  expect(batchResponse.body.source_commit).toBe("synthetic-browser-freeze");
+});
+
+test("batch launch is disabled when actual authorization is absent", async ({ page }) => {
+  await openDashboard(page);
+  await selectResearchView(page, "plan");
+  await page.locator("#workflow-batch-open").click();
+  await expect(page.locator("#workflow-batch-dialog")).toBeVisible();
+  await expect(page.locator("#workflow-batch-start")).toBeDisabled();
+  await expect(page.locator(".workflow-batch-selection-tools")).toContainText("Dedicated isolated experiment workspace required");
+  await expect(page.locator(".workflow-batch-protocol input[type=checkbox]:not(:disabled)")).toHaveCount(0);
 });
 
 test("question cards open complete detail and transfer to controlled run", async ({ page }) => {

@@ -14,7 +14,7 @@ import tempfile
 import time
 from contextlib import contextmanager
 from pathlib import Path
-from typing import BinaryIO, Callable, Iterator, Mapping
+from typing import Any, BinaryIO, Callable, Generator, Mapping, cast
 
 import psutil
 
@@ -37,7 +37,7 @@ def _terminate(
         proc.kill()
     proc.wait(timeout=10)
     _, alive = psutil.wait_procs(list(descendants.values()), timeout=10)
-    living = []
+    living: list[psutil.Process] = []
     for process in alive:
         try:
             if process.status() != psutil.STATUS_ZOMBIE:
@@ -49,7 +49,7 @@ def _terminate(
 
 
 @contextmanager
-def _exclusive_local_worker() -> Iterator[BinaryIO]:
+def _exclusive_local_worker() -> Generator[BinaryIO]:
     """Cross-process mutex for engineering children of this account."""
     path = Path(tempfile.gettempdir()) / "mhrn-engineering-supervisor.lock"
     if path.is_symlink() or (path.exists() and not path.is_file()):
@@ -176,8 +176,7 @@ def supervise_cpu_child(
             # Close the job even on successful exit; surviving children are
             # never left in the background. The process-group equivalent is
             # used on Linux, also on normal return.
-            if job is not None:
-                _close_windows_job(job)
+            _close_owned_job(job)
             _terminate(proc, descendants)
     return {
         "status": status,
@@ -188,6 +187,11 @@ def supervise_cpu_child(
         "scientific_evidence": False,
         "cpu_only": True,
     }
+
+
+def _close_owned_job(job: int | None) -> None:
+    if job is not None:
+        _close_windows_job(job)
 
 
 def _attach_windows_job_and_resume(
@@ -232,7 +236,9 @@ def _attach_windows_job_and_resume(
             ("PeakJobMemoryUsed", ctypes.c_size_t),
         ]
 
-    kernel = ctypes.WinDLL("kernel32", use_last_error=True)
+    # Native Windows-only dynamic function boundary; runtime platform checked by caller.
+    win_dll = cast(Callable[..., Any], getattr(ctypes, "WinDLL"))
+    kernel: Any = win_dll("kernel32", use_last_error=True)
     kernel.CreateJobObjectW.restype = wintypes.HANDLE
     kernel.CreateJobObjectW.argtypes = [ctypes.c_void_p, wintypes.LPCWSTR]
     kernel.SetInformationJobObject.argtypes = [
@@ -243,7 +249,7 @@ def _attach_windows_job_and_resume(
     ]
     kernel.AssignProcessToJobObject.argtypes = [wintypes.HANDLE, wintypes.HANDLE]
     kernel.CloseHandle.argtypes = [wintypes.HANDLE]
-    ntdll = ctypes.WinDLL("ntdll")
+    ntdll: Any = win_dll("ntdll")
     ntdll.NtResumeProcess.argtypes = [wintypes.HANDLE]
     ntdll.NtResumeProcess.restype = ctypes.c_long
     job = kernel.CreateJobObjectW(None, None)
@@ -278,7 +284,9 @@ def _close_windows_job(job: int) -> None:
     import ctypes
     from ctypes import wintypes
 
-    kernel = ctypes.WinDLL("kernel32", use_last_error=True)
+    # Native Windows-only dynamic function boundary; runtime platform checked by caller.
+    win_dll = cast(Callable[..., Any], getattr(ctypes, "WinDLL"))
+    kernel: Any = win_dll("kernel32", use_last_error=True)
     kernel.CloseHandle.argtypes = [wintypes.HANDLE]
     if not kernel.CloseHandle(wintypes.HANDLE(job)):
         raise OSError("Cannot close isolated Windows Job Object")

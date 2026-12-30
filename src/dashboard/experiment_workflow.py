@@ -368,16 +368,16 @@ class ExperimentWorkflowService:
         self, body: dict[str, object], authorization: dict[str, Any]
     ) -> dict[str, object]:
         selections = body.get("protocols")
-        if (
-            not isinstance(selections, list)
-            or not 1 <= len(selections) <= BATCH_MAX_PROTOCOLS
-        ):
+        if not isinstance(selections, list):
+            raise WorkflowValidationError("Protocols must be a list.")
+        selection_items = cast(list[object], selections)
+        if not 1 <= len(selection_items) <= BATCH_MAX_PROTOCOLS:
             raise WorkflowValidationError(
                 f"Select 1..{BATCH_MAX_PROTOCOLS} registered protocols per batch."
             )
-        if not all(isinstance(item, str) and item for item in selections):
+        if not all(isinstance(item, str) and item for item in selection_items):
             raise WorkflowValidationError("Protocols must be non-empty IDs.")
-        protocol_ids = cast(list[str], selections)
+        protocol_ids = cast(list[str], selection_items)
         if len(set(protocol_ids)) != len(protocol_ids):
             raise WorkflowValidationError("Duplicate protocol IDs are not allowed.")
         catalog = {
@@ -392,8 +392,11 @@ class ExperimentWorkflowService:
         )
         if len(batch_id) > 61:
             raise WorkflowValidationError("Batch ID too long for unique child IDs.")
-        options = body.get("protocol_options", {})
-        if not isinstance(options, dict) or set(options) - set(protocol_ids):
+        options_raw = body.get("protocol_options", {})
+        if not isinstance(options_raw, dict):
+            raise WorkflowValidationError("Invalid protocol options.")
+        options = cast(dict[str, object], options_raw)
+        if set(options) - set(protocol_ids):
             raise WorkflowValidationError("Invalid protocol options.")
         workflow_root = self._research_root / "workflows"
         report_path = workflow_root / f"{batch_id}.json"
@@ -419,7 +422,7 @@ class ExperimentWorkflowService:
             or (REPO_ROOT / "research" / "workflows" / f"{batch_id}.json").exists()
         ):
             raise WorkflowValidationError("This workflow already exists; use a new ID.")
-        lineage = {}
+        lineage: dict[str, dict[str, Any]] = {}
         if body.get("recovery_of"):
             old_id = _validate_experiment_identifier(str(body["recovery_of"]))
             old_path = workflow_root / f"{old_id}.json"
@@ -452,9 +455,10 @@ class ExperimentWorkflowService:
             contract = catalog[protocol]
             safe_seeds = self._parse_seeds(contract.get("default_seed_expression"))
             safe_ticks = contract.get("default_ticks") or 1000
-            option = options.get(protocol, {})
-            if not isinstance(option, dict):
+            option_raw = options.get(protocol, {})
+            if not isinstance(option_raw, dict):
                 raise WorkflowValidationError("Invalid protocol options.")
+            option = cast(dict[str, object], option_raw)
             if (
                 self._parse_seeds(option.get("seeds", safe_seeds)) != safe_seeds
                 or option.get("ticks", safe_ticks) != safe_ticks

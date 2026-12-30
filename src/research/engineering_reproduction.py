@@ -14,7 +14,7 @@ import os
 import re
 import subprocess
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 from uuid import uuid4
 
 from src.research.engineering_supervisor import supervise_cpu_child
@@ -38,10 +38,21 @@ def sha(path: Path) -> str:
     return digest.hexdigest()
 
 
-def read_json(path: Path) -> dict[str, Any]:
-    value = json.loads(path.read_text(encoding="utf-8"))
-    require(isinstance(value, dict), "Expected a JSON record")
+def as_object(value: object, message: str = "Expected JSON object") -> dict[str, Any]:
+    if not isinstance(value, dict):
+        raise ValueError(message)
+    return cast(dict[str, Any], value)
+
+
+def as_text(value: object, message: str) -> str:
+    if not isinstance(value, str):
+        raise ValueError(message)
     return value
+
+
+def read_json(path: Path) -> dict[str, Any]:
+    value: object = json.loads(path.read_text(encoding="utf-8"))
+    return as_object(value, "Expected a JSON record")
 
 
 def git(root: Path, *args: str) -> str:
@@ -52,13 +63,12 @@ def git(root: Path, *args: str) -> str:
 
 def gh_api(path: str) -> dict[str, Any]:
     require(path.startswith(f"/repos/{REPOSITORY}/"), "Unexpected GitHub repository")
-    value = json.loads(
+    value: object = json.loads(
         subprocess.check_output(
             ["gh", "api", "--method", "GET", path], text=True, timeout=45
         )
     )
-    require(isinstance(value, dict), "Unexpected GitHub response")
-    return value
+    return as_object(value, "Unexpected GitHub response")
 
 
 def check_published_release(
@@ -96,15 +106,13 @@ def check_published_release(
 def check_actual_git_ref(commit: str) -> None:
     result = gh_api(f"/repos/{REPOSITORY}/git/ref/tags/{TAG}")
     require(result.get("ref") == f"refs/tags/{TAG}", "Unexpected GitHub ref")
-    target = result.get("object")
-    seen = set()
+    target = as_object(result.get("object"), "Invalid GitHub tag object")
+    seen: set[str] = set()
     for _ in range(4):
+        oid = as_text(target.get("sha"), "Invalid GitHub tag object")
         require(
-            isinstance(target, dict)
-            and re.fullmatch(r"[0-9a-f]{40}", str(target.get("sha", ""))) is not None,
-            "Invalid GitHub tag object",
+            re.fullmatch(r"[0-9a-f]{40}", oid) is not None, "Invalid GitHub tag object"
         )
-        oid = target["sha"]
         require(oid not in seen, "Cyclic GitHub tag object")
         seen.add(oid)
         if target.get("type") == "commit":
@@ -115,7 +123,7 @@ def check_actual_git_ref(commit: str) -> None:
         require(target.get("type") == "tag", "Release ref does not identify a commit")
         tag = gh_api(f"/repos/{REPOSITORY}/git/tags/{oid}")
         require(tag.get("sha") == oid, "GitHub annotated tag identity mismatch")
-        target = tag.get("object")
+        target = as_object(tag.get("object"), "Invalid GitHub tag object")
     raise ValueError("Too many annotated tag indirections")
 
 
@@ -144,10 +152,9 @@ def check_native_receipt(
         all(receipt.get(key) == value for key, value in expected.items()),
         "Native calibration receipt failed exact checks",
     )
-    name = receipt.get("wheel_name")
+    name = as_text(receipt.get("wheel_name"), "Unexpected native wheel name/scope")
     require(
-        isinstance(name, str)
-        and re.fullmatch(
+        re.fullmatch(
             r"pillow-13\.0\.0\+mhrn\.cve2026137940\.1-cp313-cp313-(?:win_amd64|linux_x86_64)\.whl",
             name,
         )
@@ -265,7 +272,7 @@ def recheck_runtime(
         timeout=60,
         env=_worker_environment(),
     )
-    result = json.loads(raw)
+    result = as_object(json.loads(raw), "Invalid runtime recheck result")
     require(
         result.get("installed_payload") == "verified"
         and result.get("wheel_sha256") == native["wheel_sha256"]
@@ -515,19 +522,25 @@ def _historical_lineage(checkout: Path, relative: str, protocol: str) -> dict[st
     )
     record = read_json(original)
     simulation = record.get("simulation", {})
-    recorded = simulation.get("protocol") if isinstance(simulation, dict) else None
+    recorded = (
+        cast(dict[str, Any], simulation).get("protocol")
+        if isinstance(simulation, dict)
+        else None
+    )
     if recorded is None and isinstance(record.get("results"), dict):
-        recorded = record["results"].get("protocol")
+        recorded = as_object(record["results"]).get("protocol")
     require(
         recorded == protocol,
         "Historical manifest is not this exact registered protocol",
     )
     index = read_json(checkout / "research/archive/experiment_index.json")
+    entries = as_object(index.get("experiments", {}))
     matches = [
-        item
-        for item in index.get("experiments", {}).values()
+        cast(dict[str, Any], item)
+        for item in entries.values()
         if isinstance(item, dict)
-        and item.get("original_path") == path.parent.relative_to("research").as_posix()
+        and cast(dict[str, Any], item).get("original_path")
+        == path.parent.relative_to("research").as_posix()
     ]
     require(len(matches) <= 1, "Ambiguous historical archive path")
     archive = matches[0].get("manifest_sha256") if matches else None
@@ -585,8 +598,7 @@ def verify_native_artifacts(
         )
         return f
 
-    artifacts = native.get("artifacts", {})
-    require(isinstance(artifacts, dict), "Missing native artifact map")
+    artifacts = as_object(native.get("artifacts", {}), "Missing native artifact map")
     expected = [
         "DATA/runs_compact.json",
         "DATA/runs_index.json",
@@ -594,11 +606,12 @@ def verify_native_artifacts(
         "analysis/ai_packet_digest.json",
     ]
     index = read_json(permitted("DATA/runs_index.json"))
-    entries = index.get("runs")
+    entries_raw = index.get("runs")
+    if not isinstance(entries_raw, list):
+        raise ValueError("Missing actual raw-run index records")
+    entries = [as_object(item) for item in cast(list[object], entries_raw)]
     require(
-        isinstance(entries, list)
-        and bool(entries)
-        and index.get("run_count") == len(entries),
+        bool(entries) and index.get("run_count") == len(entries),
         "Missing actual raw-run index records",
     )
     require(
@@ -606,17 +619,20 @@ def verify_native_artifacts(
         "Observed seeds differ from preregistered pilot",
     )
     for entry in entries:
-        path = permitted(entry["path"])
+        relative = as_text(entry.get("path"), "Raw run path not text")
+        path = permitted(relative)
         require(
             path.stat().st_size == entry["size_bytes"] and sha(path) == entry["sha256"],
             "Raw run size or SHA-256 mismatch",
         )
-        expected.append(entry["path"])
+        expected.append(relative)
     if artifacts.get("gateway_state"):
-        expected.append(artifacts["gateway_state"])
+        expected.append(
+            as_text(artifacts["gateway_state"], "Gateway state path not text")
+        )
     require(len(set(expected)) == len(expected), "Duplicate native DATA path")
     digest = hashlib.sha256()
-    hashes = {}
+    hashes: dict[str, str] = {}
     for relative in sorted(expected):
         path = permitted(relative)
         digest.update(relative.encode("utf-8"))

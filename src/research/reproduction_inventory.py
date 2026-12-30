@@ -7,7 +7,7 @@ import hashlib
 import json
 from collections import Counter
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 
 
 def _read_record(path: Path) -> tuple[dict[str, Any], str]:
@@ -15,7 +15,7 @@ def _read_record(path: Path) -> tuple[dict[str, Any], str]:
     record = json.loads(payload)
     if not isinstance(record, dict):
         raise ValueError(f"Expected object: {path.name}")
-    return record, hashlib.sha256(payload).hexdigest()
+    return cast(dict[str, Any], record), hashlib.sha256(payload).hexdigest()
 
 
 def build_reproduction_inventory(root: Path) -> dict[str, Any]:
@@ -32,14 +32,20 @@ def build_reproduction_inventory(root: Path) -> dict[str, Any]:
             manifest, digest = _read_record(path)
             status = manifest.get("experiment_status", "unknown")
             validity = manifest.get("validity")
-            valid = validity.get("valid") if isinstance(validity, dict) else None
+            valid = (
+                cast(dict[str, Any], validity).get("valid")
+                if isinstance(validity, dict)
+                else None
+            )
             simulation = manifest.get("simulation")
             protocol = (
-                simulation.get("protocol") if isinstance(simulation, dict) else None
+                cast(dict[str, Any], simulation).get("protocol")
+                if isinstance(simulation, dict)
+                else None
             )
             results = manifest.get("results")
             if protocol is None and isinstance(results, dict):
-                protocol = results.get("protocol")
+                protocol = cast(dict[str, Any], results).get("protocol")
             rows.append(
                 {
                     "path": relative,
@@ -72,12 +78,13 @@ def build_reproduction_inventory(root: Path) -> dict[str, Any]:
     ):
         try:
             archive, digest = _read_record(archive_path)
-            entries = archive.get("experiments", {})
-            if not isinstance(entries, dict):
+            entries_raw = archive.get("experiments", {})
+            if not isinstance(entries_raw, dict):
                 raise ValueError("archive entries must be an object")
+            entries = cast(dict[str, object], entries_raw)
             by_path = {row["path"]: row for row in rows}
-            for key, entry in sorted(entries.items()):
-                if not isinstance(entry, dict):
+            for key, entry_raw in sorted(entries.items()):
+                if not isinstance(entry_raw, dict):
                     errors.append(
                         {
                             "path": "archive/experiment_index.json",
@@ -85,6 +92,7 @@ def build_reproduction_inventory(root: Path) -> dict[str, Any]:
                         }
                     )
                     continue
+                entry = cast(dict[str, Any], entry_raw)
                 original = entry.get("original_path")
                 target = (
                     str(original).rstrip("/") + "/manifest.json"
