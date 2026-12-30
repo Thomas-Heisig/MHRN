@@ -1,5 +1,6 @@
 "use strict";
 import { apiGet } from "../core/api.js";
+import { ciPresentation } from "../core/ci-presentation.js";
 
 let timer = null;
 let lastRefreshAt = 0;
@@ -10,11 +11,6 @@ function runtimeState(status) {
 }
 function runtimeTick(status) {
   return status?.system?.tick ?? status?.runtime?.tick ?? "unknown";
-}
-function testStatus(gate) {
-  const ci=gate?.ci_status; const freeze=gate?.source_freeze;
-  const exact=Boolean(freeze?.current_commit && freeze.tested_commit===freeze.current_commit && ci?.head_sha===freeze.current_commit && !freeze.stale_reason && freeze.expected_tree_digest && freeze.expected_tree_digest===freeze.current_tree_digest);
-  return exact ? ci.status || "unknown" : ci?.head_sha ? "stale" : "unknown";
 }
 function activeExperiment(mode) {
   const session = mode?.active_session;
@@ -63,7 +59,10 @@ async function refresh() {
   if (tickEl) tickEl.textContent = runtimeTick(status);
 
   // Update footer CI / Gate / Age
-  set(bar, "ci", testStatus(gate));
+  const ci = ciPresentation(gate);
+  set(bar, "ci", ci.sourceStatus);
+  const ciSegment = bar.querySelector('[data-gs-wrap="ci"]');
+  if (ciSegment) ciSegment.title = `Quell-CI: ${ci.sourceStatus} · geprüfter SHA: ${ci.testedCommit || "unknown"} · aktueller HEAD: ${gate?.source_freeze?.current_commit || "unknown"} · HEAD-CI: ${ci.headStatus}`;
   set(bar, "gate", gate?.overall || gate?.status || "unknown");
   set(bar, "age", ageLabel());
 

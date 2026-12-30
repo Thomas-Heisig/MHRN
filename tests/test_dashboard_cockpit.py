@@ -2,7 +2,11 @@
 
 import json
 import re
+import shutil
+import subprocess
 from pathlib import Path
+
+import pytest
 
 STATIC = Path("src/dashboard/static/frontend")
 
@@ -37,6 +41,65 @@ def test_cockpit_is_read_only_and_ci_is_source_bound() -> None:
     assert '"/api/research/reviews"' in overview
     assert '"/api/releases/current"' in overview
     assert 'method: "POST"' not in overview
-    assert "ci?.head_sha===current" in overview
+    assert "ciPresentation(gate)" in overview
+    assert "Quell-CI" in overview and "CI am aktuellen SHA" in overview
+    footer = (STATIC / "components/status-bar.js").read_text(encoding="utf-8")
+    assert "ciPresentation(gate)" in footer
+    assert "HEAD-CI" in footer
+    html = (STATIC.parent / "index.html").read_text(encoding="utf-8")
+    assert 'data-gs-wrap="ci"><b>Quell-CI</b>' in html
     assert "manifest_scan_complete" in overview
     assert "progress" in overview and "EVID-Verweis ≠ bestätigte Evidenz" in overview
+
+
+def test_ci_presentation_distinguishes_source_receipt_from_head() -> None:
+    node = shutil.which("node")
+    if node is None:
+        pytest.skip("Node is required for the frontend runtime contract")
+    source = (STATIC / "core/ci-presentation.js").read_text(encoding="utf-8")
+    program = """
+import assert from "node:assert/strict";
+const {ciPresentation} = await import(
+  "data:text/javascript;base64," + Buffer.from(process.argv[1]).toString("base64")
+);
+const tested = "a".repeat(40);
+const head = "b".repeat(40);
+const digest = "c".repeat(64);
+const unchanged = {
+  source_freeze: {
+    tested_commit: tested, current_commit: head,
+    expected_tree_digest: digest, current_tree_digest: digest,
+    dirty_relevant_paths: [], untracked_relevant_paths: [],
+    mismatching_files: [], stale_reason: null
+  },
+  ci_status: {status: "passed", source: "phase_b_gate_status", head_sha: tested},
+  release_readiness: {overall: "not_ready"}
+};
+// The proof artifact publication changes HEAD without changing tested source.
+assert.deepEqual(ciPresentation(unchanged), {
+  sourceStatus: "passed", headStatus: "nicht separat bestätigt", testedCommit: tested
+});
+const variant = (patch, ci = unchanged.ci_status) => ({
+  ...unchanged, source_freeze: {...unchanged.source_freeze, ...patch}, ci_status: ci
+});
+assert.equal(ciPresentation(variant({current_commit: tested})).headStatus, "passed");
+// A real source change must not be hidden by an earlier green receipt.
+assert.equal(ciPresentation(variant({current_tree_digest: "d".repeat(64)})).sourceStatus, "stale");
+assert.equal(ciPresentation(variant({dirty_relevant_paths: ["src/runtime/backend.py"]})).sourceStatus, "stale");
+assert.equal(ciPresentation(variant({untracked_relevant_paths: ["src/new.py"]})).sourceStatus, "stale");
+assert.equal(ciPresentation(variant({stale_reason: "working_tree_content_diff"})).sourceStatus, "stale");
+// Missing, unrelated or malformed provenance stays unknown.
+assert.equal(ciPresentation(undefined).sourceStatus, "unknown");
+assert.equal(ciPresentation(variant({}, null)).sourceStatus, "unknown");
+assert.equal(ciPresentation(variant({}, {...unchanged.ci_status, head_sha: head})).sourceStatus, "unknown");
+assert.equal(ciPresentation(variant({}, {...unchanged.ci_status, source: "not_reported"})).sourceStatus, "unknown");
+assert.equal(ciPresentation(variant({current_tree_digest: null})).sourceStatus, "unknown");
+// Presentation never changes release readiness.
+assert.equal(unchanged.release_readiness.overall, "not_ready");
+"""
+    subprocess.run(
+        [node, "--input-type=module", "-e", program, source],
+        check=True,
+        capture_output=True,
+        text=True,
+    )
