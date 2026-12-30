@@ -14,14 +14,23 @@ import os
 import re
 import subprocess
 from pathlib import Path
-from typing import Any, cast
+from typing import Any, Callable, cast
 from uuid import uuid4
 
+from src.ci_provenance import OPTIONAL_SKIP_JOB, REQUIRED_JOBS
 from src.research.engineering_supervisor import supervise_cpu_child
 
 REPOSITORY = "Thomas-Heisig/MHRN"
 REMOTE = f"https://github.com/{REPOSITORY}.git"
 TAG = "v0.6.0-alpha.9"
+# Immutable observed publication identity; a moved tag or substituted receipt
+# must be reviewed as a new release, not silently trusted by this adapter.
+RELEASE_COMMIT = "cd2f242636b85256c2de35467c7a684fa70f7309"
+SOURCE_FREEZE = "cfa75d5150309a6ddc82463ab3d9275d1241f11e"
+TREE_DIGEST = "b675c18d706e3c19efaa1b75ac9bf8df746dc35d6d0443acae873b2c366f3262"
+MAIN_CI_RUN = 52749540271
+DEVELOP_CI_RUN = 52743454679
+REFRESH_RUN = 52745612768
 SCOPE = "ENGINEERING_REPRODUCTION_NOT_EVIDENCE"
 
 
@@ -127,6 +136,134 @@ def check_actual_git_ref(commit: str) -> None:
     raise ValueError("Too many annotated tag indirections")
 
 
+def verify_published_scoped_receipts(
+    get_json: Callable[[str], dict[str, Any]],
+) -> dict[str, Any]:
+    """Independently verify the exact published Main and scientific-refresh jobs."""
+    base = f"/repos/{REPOSITORY}"
+    proofs: dict[str, Any] = {}
+    contracts = (
+        (
+            "main_ci",
+            MAIN_CI_RUN,
+            RELEASE_COMMIT,
+            "main",
+            "push",
+            "Continuous Integration",
+            "ci.yml",
+            REQUIRED_JOBS,
+            OPTIONAL_SKIP_JOB,
+        ),
+        (
+            "verification_refresh",
+            REFRESH_RUN,
+            SOURCE_FREEZE,
+            "develop",
+            "workflow_dispatch",
+            "Verification Refresh",
+            "verification-refresh.yml",
+            frozenset({"resolve", "refresh"}),
+            None,
+        ),
+    )
+    for (
+        key,
+        run_id,
+        commit,
+        branch,
+        event,
+        name,
+        workflow_file,
+        required_jobs,
+        optional_skip,
+    ) in contracts:
+        run_path = f"{base}/actions/runs/{run_id}"
+        run = get_json(run_path)
+        workflow_path = f".github/workflows/{workflow_file}"
+        workflow = get_json(f"{base}/actions/workflows/{workflow_file}")
+        require(
+            run.get("id") == run_id
+            and run.get("head_sha") == commit
+            and run.get("head_branch") == branch
+            and run.get("event") == event
+            and run.get("name") == name
+            and run.get("path") == workflow_path
+            and run.get("workflow_id") == workflow.get("id")
+            and workflow.get("name") == name
+            and workflow.get("path") == workflow_path
+            and as_object(run.get("repository")).get("full_name") == REPOSITORY
+            and as_object(run.get("head_repository")).get("full_name") == REPOSITORY
+            and run.get("status") == "completed"
+            and run.get("conclusion") == "success"
+            and type(run.get("run_attempt")) is int
+            and run["run_attempt"] > 0,
+            f"Actual {key} GitHub run does not match exact scoped release",
+        )
+        attempt = run["run_attempt"]
+        listing = get_json(f"{run_path}/attempts/{attempt}/jobs?per_page=100&page=1")
+        raw = listing.get("jobs")
+        if not isinstance(raw, list):
+            raise ValueError(f"{key} job listing unavailable")
+        jobs = [as_object(item) for item in cast(list[object], raw)]
+        require(
+            len(jobs) == listing.get("total_count") and bool(jobs),
+            "Incomplete actual GitHub job listing",
+        )
+        seen: set[str] = set()
+        job_ids: set[int] = set()
+        validated: list[dict[str, Any]] = []
+        for job in jobs:
+            job_name = as_text(job.get("name"), "Missing GitHub job name")
+            ident = job.get("id")
+            require(
+                type(ident) is int
+                and ident > 0
+                and ident not in job_ids
+                and job_name not in seen
+                and job.get("run_id") == run_id
+                and job.get("run_attempt") == attempt
+                and job.get("head_sha") == commit
+                and job.get("status") == "completed"
+                and (
+                    job.get("conclusion") == "success"
+                    or (
+                        job_name == optional_skip and job.get("conclusion") == "skipped"
+                    )
+                ),
+                f"Actual {key} job failed or mismatches verified source: {job_name}",
+            )
+            seen.add(job_name)
+            job_ids.add(cast(int, ident))
+            validated.append(
+                {"name": job_name, "id": ident, "conclusion": job["conclusion"]}
+            )
+        require(required_jobs.issubset(seen), f"Actual {key} required jobs missing")
+        require(
+            get_json(run_path) == run, f"Actual {key} run changed while being checked"
+        )
+        proofs[key] = {
+            "run_id": run_id,
+            "head_sha": commit,
+            "workflow": workflow_path,
+            "run_attempt": attempt,
+            "jobs": sorted(validated, key=lambda item: str(item["name"])),
+        }
+    return proofs
+
+
+def check_pinned_source_proof(proof: dict[str, Any]) -> None:
+    require(
+        proof.get("source_commit") == SOURCE_FREEZE
+        and proof.get("tree_digest") == TREE_DIGEST
+        and proof.get("ci_run") == DEVELOP_CI_RUN
+        and proof.get("refresh_run") == REFRESH_RUN
+        and proof.get("gate_counts") == {"gate_a": 22, "gate_b": 24, "gate_c": 17}
+        and proof.get("global_release_authorized") is False
+        and proof.get("scope") == SCOPE,
+        "Actual published Alpha.9 source-bound scoped proof does not match immutable release",
+    )
+
+
 def check_native_receipt(
     receipt: dict[str, Any], build_dir: Path, before_wheel_sha: str
 ) -> dict[str, Any]:
@@ -219,7 +356,7 @@ if actual!=receipt:
     raise ValueError('Actual GitHub completed CI differs from embedded receipt')
 print(json.dumps({'source_commit':source,'tree_digest':digest,'ci_run':receipt['run_id'],
  'gate_counts':{k:len(scientific[k]['items']) for k in ('gate_a','gate_b','gate_c')},
- 'actual_ci_receipt':actual,'global_release_authorized':False,'scope':'ENGINEERING_REPRODUCTION_NOT_EVIDENCE'}))
+ 'actual_ci_receipt':actual,'refresh_run':artifact.get('verification_refresh',{}).get('run_id'),'global_release_authorized':False,'scope':'ENGINEERING_REPRODUCTION_NOT_EVIDENCE'}))
 """
 
 
@@ -331,12 +468,17 @@ def preflight(
     )
     _check_campaign_layout(checkout, campaign, python, build_dir)
     commit = _clean(checkout)
+    require(
+        commit == RELEASE_COMMIT,
+        "Exact published Alpha.9 release commit required; moved tag forbidden",
+    )
     release = gh_api(f"/repos/{REPOSITORY}/releases/tags/{TAG}")
     refs = git(
         checkout, "ls-remote", REMOTE, f"refs/tags/{TAG}", f"refs/tags/{TAG}^{{}}"
     )
     check_published_release(release, commit, refs)
     check_actual_git_ref(commit)
+    actual_scoped_receipts = verify_published_scoped_receipts(gh_api)
     require(
         git(checkout, "rev-parse", f"refs/tags/{TAG}^{{commit}}") == commit,
         "Local release tag differs",
@@ -349,11 +491,8 @@ def preflight(
         text=True,
         timeout=180,
     )
-    proof = json.loads(raw)
-    require(
-        proof.get("scope") == SCOPE and proof.get("global_release_authorized") is False,
-        "Unexpected gate proof",
-    )
+    proof = as_object(json.loads(raw), "Invalid released source gate proof")
+    check_pinned_source_proof(proof)
     wheels = list(
         build_dir.glob("pillow-13.0.0+mhrn.cve2026137940.1-cp313-cp313-*.whl")
     )
@@ -409,11 +548,16 @@ def preflight(
         git(checkout, "ls-remote", REMOTE, f"refs/tags/{TAG}", f"refs/tags/{TAG}^{{}}"),
     )
     check_actual_git_ref(commit)
+    require(
+        verify_published_scoped_receipts(gh_api) == actual_scoped_receipts,
+        "Scoped GitHub proof changed during calibration",
+    )
     return {
         "scope": SCOPE,
         "release_tag": TAG,
         "release_commit": commit,
         "gate_proof": proof,
+        "actual_scoped_release_receipts": actual_scoped_receipts,
         "native_runtime": native,
         "loaded_runtime": loaded_runtime,
         "runtime_receipt_sha256": sha(receipt_path),
@@ -716,6 +860,11 @@ def run_one(
     )
     check_actual_git_ref(proof["release_commit"])
     require(
+        verify_published_scoped_receipts(gh_api)
+        == proof["actual_scoped_release_receipts"],
+        "Scoped release CI proof changed",
+    )
+    require(
         _historical_lineage(checkout, historical_path, protocol) == lineage,
         "Historical record changed",
     )
@@ -771,6 +920,11 @@ def run_one(
             and _historical_lineage(checkout, historical_path, protocol) == lineage
         )
         check_actual_git_ref(proof["release_commit"])
+        unchanged = (
+            unchanged
+            and verify_published_scoped_receipts(gh_api)
+            == proof["actual_scoped_release_receipts"]
+        )
         unchanged = (
             unchanged
             and recheck_runtime(checkout, python, build_dir, proof["native_runtime"])

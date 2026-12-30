@@ -143,12 +143,14 @@ def test_run_one_timeout_retains_noncanonical_failed_manifest(
             "release_commit": commit,
             "native_runtime": {},
             "loaded_runtime": {},
+            "actual_scoped_release_receipts": {},
         },
     )
     monkeypatch.setattr(mod, "_clean", lambda *a: commit)
     monkeypatch.setattr(mod, "recheck_runtime", lambda *a: {})
     monkeypatch.setattr(mod, "_historical_lineage", lambda *a: lineage)
     monkeypatch.setattr(mod, "check_actual_git_ref", lambda *a: None)
+    monkeypatch.setattr(mod, "verify_published_scoped_receipts", lambda *a: {})
     monkeypatch.setattr(mod, "_copy_frozen_tree", lambda *a: None)
     monkeypatch.setattr(
         mod.subprocess, "check_output", lambda *a, **k: json.dumps(plan)
@@ -192,3 +194,93 @@ def test_run_one_timeout_retains_noncanonical_failed_manifest(
             lineage["original_path"],
             confirm=True,
         )
+
+
+def test_actual_scoped_proof_requires_exact_jobs_and_immutable_source():
+    from typing import Any
+
+    from src.ci_provenance import REQUIRED_JOBS
+    from src.research import engineering_reproduction as mod
+
+    root = f"/repos/{mod.REPOSITORY}"
+    receipt_fixture: dict[str, dict[str, Any]] = {}
+    for run_id, commit, branch, event, name, file, required, workflow_id in (
+        (
+            mod.MAIN_CI_RUN,
+            mod.RELEASE_COMMIT,
+            "main",
+            "push",
+            "Continuous Integration",
+            "ci.yml",
+            REQUIRED_JOBS,
+            1,
+        ),
+        (
+            mod.REFRESH_RUN,
+            mod.SOURCE_FREEZE,
+            "develop",
+            "workflow_dispatch",
+            "Verification Refresh",
+            "verification-refresh.yml",
+            {"resolve", "refresh"},
+            2,
+        ),
+    ):
+        workflow_path = f".github/workflows/{file}"
+        url = f"{root}/actions/runs/{run_id}"
+        receipt_fixture[url] = {
+            "id": run_id,
+            "head_sha": commit,
+            "head_branch": branch,
+            "event": event,
+            "name": name,
+            "path": workflow_path,
+            "workflow_id": workflow_id,
+            "repository": {"full_name": mod.REPOSITORY},
+            "head_repository": {"full_name": mod.REPOSITORY},
+            "status": "completed",
+            "conclusion": "success",
+            "run_attempt": 1,
+        }
+        receipt_fixture[f"{root}/actions/workflows/{file}"] = {
+            "id": workflow_id,
+            "name": name,
+            "path": workflow_path,
+        }
+        jobs = [
+            {
+                "id": i + 1,
+                "name": job,
+                "run_id": run_id,
+                "run_attempt": 1,
+                "head_sha": commit,
+                "status": "completed",
+                "conclusion": "skipped" if job == "large-storage" else "success",
+            }
+            for i, job in enumerate(sorted(required))
+        ]
+        receipt_fixture[f"{url}/attempts/1/jobs?per_page=100&page=1"] = {
+            "jobs": jobs,
+            "total_count": len(jobs),
+        }
+    result = mod.verify_published_scoped_receipts(lambda path: receipt_fixture[path])
+    assert result["main_ci"]["head_sha"] == mod.RELEASE_COMMIT
+    assert result["verification_refresh"]["head_sha"] == mod.SOURCE_FREEZE
+    main_jobs = receipt_fixture[
+        f"{root}/actions/runs/{mod.MAIN_CI_RUN}/attempts/1/jobs?per_page=100&page=1"
+    ]["jobs"]
+    main_jobs[0]["conclusion"] = "failure"
+    with pytest.raises(ValueError, match="job failed"):
+        mod.verify_published_scoped_receipts(lambda path: receipt_fixture[path])
+    proof = {
+        "source_commit": mod.SOURCE_FREEZE,
+        "tree_digest": mod.TREE_DIGEST,
+        "ci_run": mod.DEVELOP_CI_RUN,
+        "refresh_run": mod.REFRESH_RUN,
+        "gate_counts": {"gate_a": 22, "gate_b": 24, "gate_c": 17},
+        "global_release_authorized": False,
+        "scope": mod.SCOPE,
+    }
+    mod.check_pinned_source_proof(proof)
+    with pytest.raises(ValueError, match="immutable release"):
+        mod.check_pinned_source_proof({**proof, "tree_digest": "0" * 64})

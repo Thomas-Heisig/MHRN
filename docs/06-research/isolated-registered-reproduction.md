@@ -141,3 +141,23 @@ Suggested first registered pilot after source/runtime verification:
 SHA-256 `6763d144c60fc516311fb86648041417b861aceeb50082f5c95b2c21e4218396` on
 the earlier candidate; independently confirm actual released source path and
 digest before launch. The fixed tag is not selectable through caller arguments.
+
+### Published Alpha.9 release identity (30 December 2026)
+
+The scoped source/native-installer GitHub pre-release is now published as
+[v0.6.0-alpha.9](https://github.com/Thomas-Heisig/MHRN/releases/tag/v0.6.0-alpha.9).
+The engineering adapter pins the actual immutable release commit
+`cd2f242636b85256c2de35467c7a684fa70f7309`, source freeze
+`cfa75d5150309a6ddc82463ab3d9275d1241f11e`, and source-tree digest
+`b675c18d706e3c19efaa1b75ac9bf8df746dc35d6d0443acae873b2c366f3262`.
+It independently checks GitHub Main CI run 52749540271 (14 successes and
+only the optional large-storage skip), Develop source CI 52743454679 and
+official Verification Refresh run 52745612768 (both jobs successful), plus
+recomputed source-bound gates A 22/22, B 24/24 and C 17/17. A moved tag or
+substituted proof is rejected. Global unrestricted release readiness remains
+`not_ready`; this published scoped source is not scientific authorization.
+
+The Main/refresh receipt checker was exercised against the actual read-only
+GitHub API and matched these exact records. No actual engineering reproduction
+was started; the dedicated fresh runtime calibration and first supervised
+pilot remain separate launch/review steps.
