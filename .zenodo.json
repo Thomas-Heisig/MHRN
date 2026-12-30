@@ -4,7 +4,7 @@
   "description": "MHRN is an alpha research-software release for a spiking neural architecture with topological plasticity and explicit evidence/provenance boundaries. The project openly documents AI-assisted development as part of its methodological research process. A release or DOI does not imply peer review, accepted scientific evidence, or independent replication.",
   "creators": [
     {
-      "name": "Thomas Heisig",
+      "name": "Heisig, Thomas",
       "orcid": "0009-0002-9589-1872"
     }
   ],
@@ -25,12 +25,7 @@
       "identifier": "https://github.com/Thomas-Heisig/MHRN",
       "relation": "isSupplementTo",
       "resource_type": "software"
-    },
-    {
-      "identifier": "https://osf.io/p34uq/",
-      "relation": "isSupplementTo",
-      "resource_type": "other"
     }
   ],
-  "version": "0.6.0-alpha.8"
+  "version": "0.6.0-alpha.9"
 }
