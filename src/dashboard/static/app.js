@@ -955,6 +955,7 @@ async function refreshIOFlow() {
     const r = await fetch('/api/live/io-flow', { cache: 'no-store' });
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
     const data = await readJson(r);
+    window.dispatchEvent(new CustomEvent("mhrn:io-flow", { detail: data }));
 
     // Input layer
     setText('io-input-count', formatNumber(data.input_count));
@@ -996,6 +997,7 @@ async function refreshIOFlow() {
     const ioEl = document.getElementById('footer-io');
     if (ioEl) ioEl.title = `${data.propagation_active ? 'Signalfluss aktiv' : 'kein aktueller Signalfluss'} · IN ${formatFloat(data.input_mean_rate, 3)} OUT ${formatFloat(data.output_mean_rate, 3)}`;
   } catch (e) {
+    window.dispatchEvent(new CustomEvent("mhrn:io-flow", { detail: null }));
     const badge = document.getElementById('io-flow-badge');
     if (badge) {
       badge.textContent = '⚠️ offline';
