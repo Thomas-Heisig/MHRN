@@ -7,7 +7,10 @@
     "orcid": "https://orcid.org/0009-0002-9589-1872"
   },
   "project_routes": {
-    "osf": "https://osf.io/p34uq/"
+    "website": "https://www.thomas-heisig.de/mhrn.php"
+  },
+  "author_routes": {
+    "osf": "https://osf.io/user/p34uq"
   },
   "status_definitions": {
     "ACTIVE": "Public/canonical route represented in the repository.",
@@ -70,9 +73,10 @@
     },
     {
       "name": "OSF",
-      "role": "registration_preregistration",
+      "role": "author_profile",
       "status": "ACTIVE",
-      "url": "https://osf.io/p34uq/",
+      "url": "https://osf.io/user/p34uq",
+      "note": "Public author profile verified; no public MHRN project, registration or preprint verified.",
       "connection_authorized_on": "2026-09-19"
     },
     {

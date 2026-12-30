@@ -6,7 +6,7 @@
   "description": "Experimental research framework for recurrent spiking neural networks, plasticity, self-organization, embodiment, memory and world-model mechanisms under explicit provenance, reproducibility and evidence boundaries.",
   "codeRepository": "https://github.com/Thomas-Heisig/MHRN",
   "url": "https://github.com/Thomas-Heisig/MHRN",
-  "version": "0.6.0a8",
+  "version": "0.6.0a9",
   "license": "https://spdx.org/licenses/MIT",
   "programmingLanguage": [
     "Python",
@@ -35,6 +35,6 @@
   },
   "maintainer": "https://orcid.org/0009-0002-9589-1872",
   "relatedLink": [
-    "https://osf.io/p34uq/"
+    "https://www.thomas-heisig.de/mhrn.php"
   ]
 }

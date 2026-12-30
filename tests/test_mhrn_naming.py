@@ -16,6 +16,7 @@ from src.identity import (
     AUTHOR_DISPLAY_NAME,
     AUTHOR_ORCID,
     AUTHOR_ORCID_URI,
+    AUTHOR_OSF_PROFILE_URI,
     PROJECT_NAME,
     PROJECT_OSF_URI,
     PROJECT_SUBTITLE_DE,
@@ -71,16 +72,20 @@ def test_public_orcid_identity_and_deliberate_public_contact_are_separated() -> 
     assert 'orcid: "https://orcid.org/0009-0002-9589-1872"' in citation
     zenodo = json.loads((ROOT / ".zenodo.json").read_text(encoding="utf-8"))
     assert zenodo["creators"] == [
-        {"name": "Thomas Heisig", "orcid": "0009-0002-9589-1872"}
+        {"name": "Heisig, Thomas", "orcid": "0009-0002-9589-1872"}
     ]
     assert zenodo["related_identifiers"][0]["identifier"].endswith("/MHRN")
     assert "doi" not in zenodo
-    assert PROJECT_OSF_URI == "https://osf.io/p34uq/"
+    assert zenodo["version"] == MHRN_VERSION_DISPLAY.removeprefix("v")
+    assert len(zenodo["related_identifiers"]) == 1
+    assert AUTHOR_OSF_PROFILE_URI == PROJECT_OSF_URI == "https://osf.io/user/p34uq"
     assert public_project_resources() == {
         "github": "https://github.com/Thomas-Heisig/MHRN",
-        "osf": "https://osf.io/p34uq/",
+        "osf": "https://osf.io/user/p34uq",
     }
-    assert identity["platforms"]["osf"]["project_url"] == PROJECT_OSF_URI
+    assert identity["platforms"]["osf"]["author_profile_url"] == AUTHOR_OSF_PROFILE_URI
+    assert identity["platforms"]["osf"]["resource_type"] == "author_profile"
+    assert identity["platforms"]["osf"]["project_url"] is None
     assert "news@thomas-heisig.de" not in json.dumps(zenodo)
     imprint = json.loads((ROOT / "public_imprint.json").read_text(encoding="utf-8"))
     serialized_imprint = json.dumps(imprint, ensure_ascii=False)

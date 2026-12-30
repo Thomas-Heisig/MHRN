@@ -25,16 +25,16 @@
       ]
     },
     "osf": {
-      "status": "LINKED_PUBLIC_RESOURCE",
-      "target": "https://osf.io/p34uq/",
-      "update_mode": "manual_authorized_project_update",
-      "authorization": "osf-project-administrator",
+      "status": "LINKED_IDENTITY_ROUTE",
+      "target": "https://osf.io/user/p34uq",
+      "resource_type": "author_profile",
+      "update_mode": "manual_profile_update",
+      "authorization": "osf-profile-owner",
       "connection_authorized_on": "2026-09-19",
       "automatic_write": false,
       "metadata_files": [
         "project_identity.json",
-        "codemeta.json",
-        ".zenodo.json",
+        "public_imprint.json",
         "research-network-registry.json"
       ]
     },
