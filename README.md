@@ -187,6 +187,7 @@ Linux x86-64 (matching CPython, C compiler, `patch`, `readelf`):
 
 ```bash
 source .venv/bin/activate
+python -m pip install --upgrade "pip>=26.2"
 export BACKPORT="$(mktemp -d)"
 python -I scripts/security/pillow_backport/calibrate.py install --output "$BACKPORT"
 export PIP_CONSTRAINT="$BACKPORT/pillow-constraint.txt"
@@ -198,6 +199,8 @@ Windows x64 PowerShell (matching CPython and MSVC C++ build tools):
 
 ```powershell
 .\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade "pip>=26.2"
+if ($LASTEXITCODE -ne 0) { throw "Secure pip upgrade failed" }
 $env:BACKPORT = Join-Path $env:TEMP ("mhrn-pillow-" + [guid]::NewGuid().ToString())
 python -I scripts/security/pillow_backport/calibrate.py install --output $env:BACKPORT
 if ($LASTEXITCODE -ne 0) { throw "Frozen Pillow installation failed" }
