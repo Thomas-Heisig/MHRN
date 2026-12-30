@@ -103,11 +103,19 @@ jobs:
 
       - name: Regenerate source-bound verification
         run: |
-          python scripts/generate_baseline.py
+          python scripts/generate_baseline.py --junit-output "$RUNNER_TEMP/gate-a-junit.xml"
           python scripts/generate_determinism_artifact.py
           python scripts/check_doc_consistency.py --check-tests
           python scripts/check_scientific_maturity_integrity.py
           python scripts/check_connectome_integrity.py
+
+      - name: Retain raw JUnit verification receipt
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: gate-a-junit-source-bound
+          path: ${{ runner.temp }}/gate-a-junit.xml
+          if-no-files-found: error
 
       - name: Verify the actual installed runtime again after native proofs
         run: python -I scripts/security/pillow_backport/install_guard.py verify --output "$MHRN_BACKPORT_DIR"
@@ -137,6 +145,7 @@ jobs:
 
           from PIL import _imagingmath
           from src.ci_provenance import valid_ci_receipt, valid_linux_verification_environment
+          from src.dashboard.gate_a_receipt import receipt_digest, scope_digest
           from src.dashboard.gate_status import GateStatusBuilder
           from src.dashboard.verification import compute_source_tree_digest
 
@@ -164,6 +173,12 @@ jobs:
               source_commit != os.environ["SOURCE_SHA"]
               or baseline["tested_commit"] != source_commit
               or current_digest != baseline["tested_tree_digest"]
+              or baseline.get("schema_version") != 3
+              or baseline.get("node_receipt_sha256") != receipt_digest(baseline["node_receipt"])
+              or baseline["node_receipt"]["scope_digest"] != scope_digest(root)
+              or baseline["node_receipt"]["junit_sha256"] != hashlib.sha256(
+                  (Path(os.environ["RUNNER_TEMP"]) / "gate-a-junit.xml").read_bytes()
+              ).hexdigest()
               or receipt != initial_receipt
               or not valid_ci_receipt(receipt, source_commit)
               or not valid_linux_verification_environment(environment)
@@ -171,27 +186,6 @@ jobs:
               or importlib.metadata.version("Pillow") != environment["backport"]
           ):
               raise SystemExit("Source or successful CI receipt changed during verification")
-
-          status = GateStatusBuilder(repo_root=root).build(
-              ci_status={
-                  "status": "passed",
-                  "source": "github_actions_completed_ci",
-                  "run_id": str(receipt["run_id"]),
-                  "head_sha": source_commit,
-                  "runtime_scope": "linux_technical_runtime_only",
-                  "global_release_authorized": False,
-              }
-          )
-          scientific = status["scientific_gate"]
-          if scientific["overall"] != "passed":
-              raise SystemExit(f"Scientific gate not passed: {scientific['overall']}")
-
-          def summary(name):
-              items = scientific[name]["items"]
-              return {
-                  "passed": sum(item["status"] == "passed" for item in items),
-                  "total": len(items),
-              }
 
           suite = baseline["full_suite"]
           artifact = {
@@ -211,6 +205,7 @@ jobs:
                       "collection_errors"
                   ],
                   "artifact": "tests/test_baseline.json",
+                  "gate_a_node_receipt_sha256": baseline["node_receipt_sha256"],
               },
               "continuous_integration": receipt,
               "verification_refresh": {
@@ -222,13 +217,6 @@ jobs:
                   "environment_receipt_sha256": hashlib.sha256(environment_bytes).hexdigest(),
                   "environment": environment,
               },
-              "scientific_gate": {
-                  "overall": "passed",
-                  "gate_a": summary("gate_a"),
-                  "gate_b": summary("gate_b"),
-                  "gate_c": summary("gate_c"),
-              },
-              "release_readiness": status["release_readiness"]["overall"],
               "final_validation": {
                   "command": "python scripts/generate_baseline.py",
                   "passed": suite["passed"],
@@ -238,10 +226,49 @@ jobs:
               "verification_artifacts": old.get("verification_artifacts", []),
               "limitations": old.get("limitations", []),
           }
+          # Bind the freshly observed JUnit receipt to actual CI provenance
+          # before evaluating the gate. The temporary receipt is never committed
+          # unless every required scientific gate is independently green.
+          old_bytes = artifact_path.read_bytes()
           artifact_path.write_text(
               json.dumps(artifact, indent=2, sort_keys=True) + "\n",
               encoding="utf-8",
           )
+          try:
+              status = GateStatusBuilder(repo_root=root).build(
+                  ci_status={
+                      "status": "passed",
+                      "source": "github_actions_completed_ci",
+                      "run_id": str(receipt["run_id"]),
+                      "head_sha": source_commit,
+                      "runtime_scope": "linux_technical_runtime_only",
+                      "global_release_authorized": False,
+                  }
+              )
+              scientific = status["scientific_gate"]
+              if scientific["overall"] != "passed":
+                  raise SystemExit(f"Scientific gate not passed: {scientific['overall']}")
+
+              def summary(name):
+                  items = scientific[name]["items"]
+                  return {
+                      "passed": sum(item["status"] == "passed" for item in items),
+                      "total": len(items),
+                  }
+              artifact["scientific_gate"] = {
+                  "overall": "passed",
+                  "gate_a": summary("gate_a"),
+                  "gate_b": summary("gate_b"),
+                  "gate_c": summary("gate_c"),
+              }
+              artifact["release_readiness"] = status["release_readiness"]["overall"]
+              artifact_path.write_text(
+                  json.dumps(artifact, indent=2, sort_keys=True) + "\n",
+                  encoding="utf-8",
+              )
+          except BaseException:
+              artifact_path.write_bytes(old_bytes)
+              raise
           PY
 
       - name: Commit only refreshed verification for unchanged develop
