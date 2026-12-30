@@ -1,6 +1,6 @@
 # MHRN Claim Register
 
-*Generiert am 2026-10-17*
+*Generiert am 2026-12-30*
 
 | Claim | Status | Konfidenz | Evidenzen | Experimente |
 |-------|--------|-----------|-----------|-------------|
