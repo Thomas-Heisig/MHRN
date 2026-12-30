@@ -55,12 +55,23 @@ def verify() -> dict[str, object]:
         != "https://orcid.org/0009-0002-9589-1872"
     ):
         raise ValueError("project ORCID identity mismatch")
-    if project["platforms"]["osf"]["project_url"] != "https://osf.io/p34uq/":
-        raise ValueError("project OSF identity mismatch")
+    osf = project["platforms"]["osf"]
+    if (
+        osf["author_profile_url"] != "https://osf.io/user/p34uq"
+        or osf["resource_type"] != "author_profile"
+        or osf["project_url"] is not None
+        or routes["osf"]["target"] != osf["author_profile_url"]
+        or routes["osf"]["resource_type"] != "author_profile"
+        or routes["osf"]["automatic_write"] is not False
+    ):
+        raise ValueError("OSF author profile identity mismatch")
     if identity["project"]["orcid"] != "https://orcid.org/0009-0002-9589-1872":
         raise ValueError("imprint ORCID identity mismatch")
-    if identity["project"]["osf"] != "https://osf.io/p34uq/":
-        raise ValueError("imprint OSF identity mismatch")
+    if (
+        identity["project"]["osf"] != osf["author_profile_url"]
+        or identity["project"]["osf_resource_type"] != "author_profile"
+    ):
+        raise ValueError("imprint OSF author profile identity mismatch")
 
     return {
         "status": "CONFIGURED_WITH_EXTERNAL_ENDPOINTS_OPEN",

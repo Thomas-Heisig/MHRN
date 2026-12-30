@@ -3,7 +3,7 @@
     "artifact": "tests/test_baseline.json",
     "collection_errors": 0,
     "failed": 0,
-    "passed": 2455,
+    "passed": 2459,
     "python": "3.13.18",
     "skipped": 69
   },
@@ -11,135 +11,135 @@
     "conclusion": "success",
     "event": "push",
     "head_branch": "develop",
-    "head_sha": "70f2219827b8840c9eb06482a864c2171c26fb5b",
+    "head_sha": "cfa75d5150309a6ddc82463ab3d9275d1241f11e",
     "jobs": {
       "browser": {
         "conclusion": "success",
-        "head_sha": "70f2219827b8840c9eb06482a864c2171c26fb5b",
-        "id": 162891300955,
+        "head_sha": "cfa75d5150309a6ddc82463ab3d9275d1241f11e",
+        "id": 163242193742,
         "run_attempt": 1,
-        "run_id": 52637660807,
+        "run_id": 52743454679,
         "status": "completed"
       },
       "build": {
         "conclusion": "success",
-        "head_sha": "70f2219827b8840c9eb06482a864c2171c26fb5b",
-        "id": 162895815948,
+        "head_sha": "cfa75d5150309a6ddc82463ab3d9275d1241f11e",
+        "id": 163246329030,
         "run_attempt": 1,
-        "run_id": 52637660807,
+        "run_id": 52743454679,
         "status": "completed"
       },
       "catalog-audit": {
         "conclusion": "success",
-        "head_sha": "70f2219827b8840c9eb06482a864c2171c26fb5b",
-        "id": 162891301276,
+        "head_sha": "cfa75d5150309a6ddc82463ab3d9275d1241f11e",
+        "id": 163242194026,
         "run_attempt": 1,
-        "run_id": 52637660807,
+        "run_id": 52743454679,
         "status": "completed"
       },
       "ci-status": {
         "conclusion": "success",
-        "head_sha": "70f2219827b8840c9eb06482a864c2171c26fb5b",
-        "id": 162897817404,
+        "head_sha": "cfa75d5150309a6ddc82463ab3d9275d1241f11e",
+        "id": 163247728120,
         "run_attempt": 1,
-        "run_id": 52637660807,
+        "run_id": 52743454679,
         "status": "completed"
       },
       "cuda-ptxas": {
         "conclusion": "success",
-        "head_sha": "70f2219827b8840c9eb06482a864c2171c26fb5b",
-        "id": 162891301007,
+        "head_sha": "cfa75d5150309a6ddc82463ab3d9275d1241f11e",
+        "id": 163242193771,
         "run_attempt": 1,
-        "run_id": 52637660807,
+        "run_id": 52743454679,
         "status": "completed"
       },
       "docker": {
         "conclusion": "success",
-        "head_sha": "70f2219827b8840c9eb06482a864c2171c26fb5b",
-        "id": 162896207028,
+        "head_sha": "cfa75d5150309a6ddc82463ab3d9275d1241f11e",
+        "id": 163246872438,
         "run_attempt": 1,
-        "run_id": 52637660807,
+        "run_id": 52743454679,
         "status": "completed"
       },
       "docs": {
         "conclusion": "success",
-        "head_sha": "70f2219827b8840c9eb06482a864c2171c26fb5b",
-        "id": 162891301195,
+        "head_sha": "cfa75d5150309a6ddc82463ab3d9275d1241f11e",
+        "id": 163242193743,
         "run_attempt": 1,
-        "run_id": 52637660807,
+        "run_id": 52743454679,
         "status": "completed"
       },
       "fe-contracts": {
         "conclusion": "success",
-        "head_sha": "70f2219827b8840c9eb06482a864c2171c26fb5b",
-        "id": 162891301028,
+        "head_sha": "cfa75d5150309a6ddc82463ab3d9275d1241f11e",
+        "id": 163242193379,
         "run_attempt": 1,
-        "run_id": 52637660807,
+        "run_id": 52743454679,
         "status": "completed"
       },
       "large-storage": {
         "conclusion": "skipped",
-        "head_sha": "70f2219827b8840c9eb06482a864c2171c26fb5b",
-        "id": 162891303681,
+        "head_sha": "cfa75d5150309a6ddc82463ab3d9275d1241f11e",
+        "id": 163242196095,
         "run_attempt": 1,
-        "run_id": 52637660807,
+        "run_id": 52743454679,
         "status": "completed"
       },
       "lint-format": {
         "conclusion": "success",
-        "head_sha": "70f2219827b8840c9eb06482a864c2171c26fb5b",
-        "id": 162891301147,
+        "head_sha": "cfa75d5150309a6ddc82463ab3d9275d1241f11e",
+        "id": 163242193782,
         "run_attempt": 1,
-        "run_id": 52637660807,
+        "run_id": 52743454679,
         "status": "completed"
       },
       "scientific-integrity": {
         "conclusion": "success",
-        "head_sha": "70f2219827b8840c9eb06482a864c2171c26fb5b",
-        "id": 162891301166,
+        "head_sha": "cfa75d5150309a6ddc82463ab3d9275d1241f11e",
+        "id": 163242193865,
         "run_attempt": 1,
-        "run_id": 52637660807,
+        "run_id": 52743454679,
         "status": "completed"
       },
       "security": {
         "conclusion": "success",
-        "head_sha": "70f2219827b8840c9eb06482a864c2171c26fb5b",
-        "id": 162891301475,
+        "head_sha": "cfa75d5150309a6ddc82463ab3d9275d1241f11e",
+        "id": 163242193891,
         "run_attempt": 1,
-        "run_id": 52637660807,
+        "run_id": 52743454679,
         "status": "completed"
       },
       "tests (3.13)": {
         "conclusion": "success",
-        "head_sha": "70f2219827b8840c9eb06482a864c2171c26fb5b",
-        "id": 162891300557,
+        "head_sha": "cfa75d5150309a6ddc82463ab3d9275d1241f11e",
+        "id": 163242193760,
         "run_attempt": 1,
-        "run_id": 52637660807,
+        "run_id": 52743454679,
         "status": "completed"
       },
       "type-check": {
         "conclusion": "success",
-        "head_sha": "70f2219827b8840c9eb06482a864c2171c26fb5b",
-        "id": 162891300922,
+        "head_sha": "cfa75d5150309a6ddc82463ab3d9275d1241f11e",
+        "id": 163242193874,
         "run_attempt": 1,
-        "run_id": 52637660807,
+        "run_id": 52743454679,
         "status": "completed"
       },
       "wave4-contracts": {
         "conclusion": "success",
-        "head_sha": "70f2219827b8840c9eb06482a864c2171c26fb5b",
-        "id": 162891301227,
+        "head_sha": "cfa75d5150309a6ddc82463ab3d9275d1241f11e",
+        "id": 163242194032,
         "run_attempt": 1,
-        "run_id": 52637660807,
+        "run_id": 52743454679,
         "status": "completed"
       }
     },
     "repository": "Thomas-Heisig/MHRN",
     "run_attempt": 1,
-    "run_id": 52637660807,
-    "run_number": 2853,
+    "run_id": 52743454679,
+    "run_number": 2875,
     "status": "completed",
-    "workflow": "Continuous Integration #2853",
+    "workflow": "Continuous Integration #2875",
     "workflow_id": 335739565,
     "workflow_name": "Continuous Integration",
     "workflow_path": ".github/workflows/ci.yml"
@@ -147,10 +147,10 @@
   "final_validation": {
     "command": "python scripts/generate_baseline.py",
     "failed": 0,
-    "passed": 2455,
+    "passed": 2459,
     "skipped": 69
   },
-  "generated": "2026-12-29T23:54:41.784062+00:00",
+  "generated": "2026-12-30T12:05:29.379735+00:00",
   "limitations": [
     "Scientific evidence status remains independent from release engineering readiness.",
     "External Hugging Face proxy smoke remains non-blocking operational follow-up."
@@ -173,8 +173,8 @@
     "overall": "passed"
   },
   "source_freeze": {
-    "commit": "70f2219827b8840c9eb06482a864c2171c26fb5b",
-    "tested_tree_digest": "dbbe6eb786fb2d6caa5f1d17825f855f15b8ceb85c6405f5f87d440b1b4b1b8d"
+    "commit": "cfa75d5150309a6ddc82463ab3d9275d1241f11e",
+    "tested_tree_digest": "b675c18d706e3c19efaa1b75ac9bf8df746dc35d6d0443acae873b2c366f3262"
   },
   "status": "verified",
   "verification_artifacts": [
@@ -221,9 +221,9 @@
     },
     "environment_receipt_sha256": "d73928a264a2938bf2cf3b2966ba1367dd2d2280f424524eb35381ee20004c13",
     "proof_status": "generated",
-    "run_id": 52640095558,
-    "run_number": 200,
-    "source_commit": "70f2219827b8840c9eb06482a864c2171c26fb5b",
-    "workflow_sha": "70f2219827b8840c9eb06482a864c2171c26fb5b"
+    "run_id": 52745612768,
+    "run_number": 201,
+    "source_commit": "cfa75d5150309a6ddc82463ab3d9275d1241f11e",
+    "workflow_sha": "cfa75d5150309a6ddc82463ab3d9275d1241f11e"
   }
 }

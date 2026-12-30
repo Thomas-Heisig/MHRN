@@ -3,11 +3,11 @@ message: "Cite the MHRN software and the Recursive Epistemics publication separa
 title: "Multi-Scale Homeostatic Recurrence Network (MHRN)"
 abstract: "Mehrskaliges homöostatisches Rekurrenznetzwerk. A Spiking Neural Architecture with Topological Plasticity."
 type: software
-version: "0.6.0a8"
+version: "0.6.0a9"
 authors:
   - family-names: Heisig
     given-names: Thomas
     orcid: "https://orcid.org/0009-0002-9589-1872"
 repository-code: "https://github.com/Thomas-Heisig/MHRN"
-url: "https://osf.io/p34uq/"
+url: "https://www.thomas-heisig.de/mhrn.php"
 license: MIT

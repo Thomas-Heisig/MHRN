@@ -11,7 +11,7 @@
 [![Publication](https://img.shields.io/badge/publication-1.8_WIP-blue.svg)](research/publications/CURRENT.md)
 [![License: MIT](https://img.shields.io/badge/license-MIT-yellow.svg)](LICENSE)
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0002--9589--1872-A6CE39?logo=orcid&logoColor=white)](https://orcid.org/0009-0002-9589-1872)
-[![OSF](https://img.shields.io/badge/OSF-p34uq-2CB9F1?logo=osf&logoColor=white)](https://osf.io/p34uq/)
+[![OSF author profile](https://img.shields.io/badge/OSF-author%20profile-2CB9F1?logo=osf&logoColor=white)](https://osf.io/user/p34uq)
 [![Hugging Face](https://img.shields.io/badge/Hugging%20Face-ThomasHeisig%2FMHRN-FFD21E)](https://huggingface.co/ThomasHeisig/MHRN)
 <!-- zenodo-doi-badge:start -->
 [![DOI](https://zenodo.org/badge/1335973891.svg)](https://zenodo.org/badge/latestdoi/1335973891)
@@ -167,7 +167,7 @@ Publication lineage: 1.8 current WIP → 1.7 predecessor → 1.5 frozen empirica
 | Scientific manuscript | [Publication citation metadata](research/publications/2026-09-17_recursive-epistemics_v1.8/CITATION.cff); separate publication DOI pending |
 | Research data | [Rolling research-data mirror](https://huggingface.co/datasets/ThomasHeisig/MHRN-Research-Data), not an immutable experiment DOI deposit |
 | Researcher identity | [Thomas Heisig, ORCID 0009-0002-9589-1872](https://orcid.org/0009-0002-9589-1872) |
-| Open science | [OSF p34uq](https://osf.io/p34uq/) · [Research network registry](research-network-registry.json) · [Hugging Face source mirror](https://huggingface.co/ThomasHeisig/MHRN) · [Public dashboard Space](https://huggingface.co/spaces/ThomasHeisig/MHRN-Space) |
+| Open science | [OSF author profile](https://osf.io/user/p34uq) (no public MHRN OSF project verified) · [Research network registry](research-network-registry.json) · [Hugging Face source mirror](https://huggingface.co/ThomasHeisig/MHRN) · [Public dashboard Space](https://huggingface.co/spaces/ThomasHeisig/MHRN-Space) |
 
 Cite the software, scientific manuscript and individual frozen dataset as distinct artefacts. Consult [CITATION.cff](CITATION.cff), [open-science information](OPEN_SCIENCE.md) and [third-party attribution](THIRD_PARTY_NOTICES.md) for precise version-bound metadata. The published software DOI, release mechanics and rolling mirrors do not confer scientific evidence or external peer review.
 

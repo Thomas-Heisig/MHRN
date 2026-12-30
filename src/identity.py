@@ -18,7 +18,9 @@ AUTHOR_GIVEN_NAMES = "Thomas"
 AUTHOR_FAMILY_NAME = "Heisig"
 AUTHOR_ORCID = "0009-0002-9589-1872"
 AUTHOR_ORCID_URI = f"https://orcid.org/{AUTHOR_ORCID}"
-PROJECT_OSF_URI = "https://osf.io/p34uq/"
+AUTHOR_OSF_PROFILE_URI = "https://osf.io/user/p34uq"
+# Legacy constant: OSF p34uq is an author profile, not a project repository.
+PROJECT_OSF_URI = AUTHOR_OSF_PROFILE_URI
 
 
 def public_author_identity() -> dict[str, str]:
@@ -37,7 +39,7 @@ def public_author_identity() -> dict[str, str]:
 
 
 def public_project_resources() -> dict[str, str]:
-    """Return public project resources used for provenance linking."""
+    """Return public links; the legacy osf key denotes an author profile."""
     return {
         "github": "https://github.com/Thomas-Heisig/MHRN",
         "osf": PROJECT_OSF_URI,

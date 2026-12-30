@@ -24,7 +24,8 @@
     "title": "Multi-Scale Homeostatic Recurrence Network",
     "repository": "https://github.com/Thomas-Heisig/MHRN",
     "orcid": "https://orcid.org/0009-0002-9589-1872",
-    "osf": "https://osf.io/p34uq/",
+    "osf": "https://osf.io/user/p34uq",
+    "osf_resource_type": "author_profile",
     "software_license": "MIT",
     "publication_status": "Recursive Epistemics 1.8 — current WIP",
     "scientific_boundary": "Implementation, tests, DATA, indexing, DOI assignment and publication visibility do not automatically constitute reviewed EVID or independent replication."
@@ -80,8 +81,8 @@
       "url": "https://orcid.org/0009-0002-9589-1872"
     },
     {
-      "label": "OSF",
-      "url": "https://osf.io/p34uq/"
+      "label": "OSF – Autorenprofil",
+      "url": "https://osf.io/user/p34uq"
     }
   ],
   "required_before_public_internet": [
