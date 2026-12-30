@@ -114,6 +114,24 @@ def test_gate_a_file_existence_cannot_establish_pass(tmp_path: Path) -> None:
     assert all(item["status"] == G_PENDING for item in node_items)
 
 
+def test_malformed_baseline_does_not_crash_dashboard_gate(tmp_path: Path) -> None:
+    path = tmp_path / "tests/test_baseline.json"
+    path.parent.mkdir()
+    path.write_text("[1, 2, 3]", encoding="utf-8")
+    builder = GateStatusBuilder(repo_root=tmp_path)
+    assert all(
+        item["status"] != G_PASSED
+        for item in builder._build_gate_a()
+        if item["source"] == "verified_baseline"
+    )
+    assert all(
+        item["status"] == G_STALE
+        for item in builder._build_gate_b()
+        if item["category"] == "test_baseline"
+    )
+    assert builder.build()["overall"] != G_PASSED
+
+
 def test_disabled_structural_does_not_fail_gate(tmp_path: Path) -> None:
     """When self_organization is disabled by config and no E2E artifact exists,
     structural gate criteria must be pending, not failed."""

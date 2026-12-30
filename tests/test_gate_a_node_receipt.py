@@ -261,3 +261,69 @@ def test_actual_pytest_plugin_exports_node_names_and_rejects_filter(
     )
     assert filtered.returncode != 0
     assert "complete unfiltered tests/" in filtered.stderr
+
+
+@pytest.mark.parametrize(
+    "payload",
+    [
+        [],
+        42,
+        None,
+        {"full_suite": []},
+        {"full_suite": {"passed": "100", "failed": 0}},
+        {"full_suite": {"passed": True, "failed": 0}},
+        {"full_suite": {"passed": 10, "failed": -1}},
+        {"full_suite": {"passed": 10, "failed": 0}, "full_collection": "invalid"},
+        {"verified_subset": {"passed": 0, "failed": 0, "errors": "invalid"}},
+        {"full_suite": {"passed": 10, "failed": 0}, "tested_tree_digest": []},
+        {"full_collection": {"collection_errors": 0}},
+        {"full_suite": {"passed": 0, "failed": 0, "skipped": 0}},
+        {"full_suite": {"passed": 0, "failed": 0, "skipped": 99}},
+    ],
+)
+def test_malformed_aggregate_baseline_is_unavailable_not_green(
+    tmp_path: Path, payload
+) -> None:
+    from src.dashboard.verification import evaluate_test_baseline, read_test_baseline
+
+    path = tmp_path / "tests/test_baseline.json"
+    path.parent.mkdir()
+    path.write_text(json.dumps(payload), encoding="utf-8")
+    assert read_test_baseline(tmp_path) is None
+    ev = evaluate_test_baseline(tmp_path)
+    assert not ev.available and ev.stale and ev.collection_errors == 1
+
+
+def test_legacy_and_modern_aggregate_formats_remain_readable(tmp_path: Path) -> None:
+    from src.dashboard.verification import evaluate_test_baseline
+
+    path = tmp_path / "tests/test_baseline.json"
+    path.parent.mkdir()
+    for payload in (
+        {"verified_subset": {"passed": 2, "failed": 0, "skipped": 1}},
+        {
+            "full_suite": {"passed": 2, "failed": 0, "skipped": 1},
+            "full_collection": {"collection_errors": 0},
+        },
+    ):
+        path.write_text(json.dumps(payload), encoding="utf-8")
+        ev = evaluate_test_baseline(tmp_path)
+        assert ev.available and ev.passed == 2 and ev.skipped == 1
+
+
+def test_collection_failure_remains_explicit_diagnostic(tmp_path: Path) -> None:
+    from src.dashboard.verification import evaluate_test_baseline
+
+    path = tmp_path / "tests/test_baseline.json"
+    path.parent.mkdir()
+    path.write_text(
+        json.dumps(
+            {
+                "full_suite": {"passed": 0, "failed": 0, "skipped": 0},
+                "full_collection": {"collection_errors": 1},
+            }
+        ),
+        encoding="utf-8",
+    )
+    ev = evaluate_test_baseline(tmp_path)
+    assert ev.available and ev.collection_errors == 1
