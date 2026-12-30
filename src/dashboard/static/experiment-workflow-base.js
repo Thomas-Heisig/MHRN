@@ -340,45 +340,33 @@ export class ExperimentWorkflowPanel {
   _renderBatchProtocols() {
     const root = this.elements.batchProtocols;
     if (!root) return;
-    const operationalByQuestion = new Map(
-      this.protocols
-        .filter((protocol) => protocol.preregistration && protocol.research_question)
-        .map((protocol) => [protocol.research_question, protocol]),
-    );
-    if (!this.questions.length) {
-      root.innerHTML = "<p>Keine Forschungsfragen aus dem Registry-Katalog verfügbar.</p>";
-      return;
-    }
+    const registered = this.protocols.filter((protocol) => protocol.preregistration && protocol.research_question);
+    const operationalIds = new Set(registered.map((protocol) => protocol.research_question));
+    const authority = this.batchExecution || {};
     const controls = document.createElement("div");
     controls.className = "workflow-batch-selection-tools";
-    controls.innerHTML = '<button type="button" class="btn-small" data-batch-select="all">Alle auswählen</button><button type="button" class="btn-small" data-batch-select="none">Keine auswählen</button>';
-    controls.addEventListener("click", (event) => {
-      const action = event.target.closest("[data-batch-select]")?.dataset.batchSelect;
-      if (!action) return;
-      root.querySelectorAll("input[type=checkbox]:not(:disabled)").forEach((input) => { input.checked = action === "all"; });
-    });
-    root.replaceChildren(controls, ...this.questions.map((question) => {
-      const protocol = operationalByQuestion.get(question.id);
+    const note = document.createElement("p");
+    note.textContent = `${registered.length} registrierte Protokolle; ${this.batchCoverage?.research_questions_without_registered_binding?.length || 0} RQs ohne registrierte Bindung; ${this.batchCoverage?.governance_blocked_registered_protocols?.length || 0} registrierte Protokolle fachlich blockiert; max. ${authority.max_protocols || 8} pro Gruppe. ${authority.reason || "Freigabe nicht verfuegbar."}`;
+    controls.append(note);
+    const rows = registered.map((protocol) => {
+      const question = this.questions.find((item) => item.id === protocol.research_question);
       const label = document.createElement("label");
       label.className = "workflow-batch-protocol";
-      if (protocol) {
-        const auditTemplate = protocol.execution_kind === "conceptual_audit";
-        label.dataset.executionKind = protocol.execution_kind || "native_experiment";
-        label.innerHTML = `<input type="checkbox" value="${escapeHtml(protocol.id)}" ${auditTemplate ? "" : "checked"}><span><strong>${escapeHtml(question.id)} · ${escapeHtml(question.label || "")}</strong><small>${auditTemplate ? "PRUEFVORLAGE / menschliche Bewertung offen: " : ""}${escapeHtml(protocol.label || protocol.id)} · registrierte Vorgaben</small><em><span>Seeds</span><input type="text" data-batch-seeds value="${escapeHtml(protocol.default_seed_expression || "42-44")}"><span>Ticks</span><input type="number" data-batch-ticks min="1" value="${escapeHtml(protocol.default_ticks || 1000)}"></em></span>`;
-      } else {
-        const hypothesis = this.hypotheses.find((item) => item.question_id === question.id);
-        const hypothesisId = hypothesis?.id || "EXPLORATORY-UNSPECIFIED";
-        const selection = `exploratory:${question.id}:${hypothesisId}`;
-        label.classList.add("workflow-batch-protocol-exploratory");
-        const selectable = question.workflow_selectable !== false;
-        if (!selectable) label.classList.add("workflow-batch-protocol-blocked");
-        const executionLabel = selectable
-          ? `EXPLORATORY · Runtime-Ticks${hypothesis ? ` · ${escapeHtml(hypothesis.id)}` : " · ohne registrierte Hypothese"} · automatische Diagnosevorgaben`
-          : `BLOCKED · ${escapeHtml(question.execution_status || "native adapter/review required")} · kein Generic-Ticks-Fallback`;
-        label.innerHTML = `<input type="checkbox" value="${escapeHtml(selection)}" ${selectable ? "checked" : "disabled"}><span><strong>${escapeHtml(question.id)} · ${escapeHtml(question.label || "")}</strong><small>${executionLabel}</small><em><span>Seeds</span><input type="text" data-batch-seeds value="42-44" readonly><span>Ticks</span><input type="number" data-batch-ticks min="1" value="1000" readonly></em></span>`;
-      }
+      label.dataset.executionKind = protocol.execution_kind || "native_experiment";
+      const audit = protocol.execution_kind === "conceptual_audit" ? "Methodenpruefung (kein direkter Test) | " : "";
+      const eligible = authority.allowed === true && protocol.batch_governance_eligible === true;
+      const governance = protocol.batch_governance_eligible === false ? ` | BLOCKIERT: ${escapeHtml(protocol.batch_governance_reason || "")}` : "";
+      label.innerHTML = `<input type="checkbox" value="${escapeHtml(protocol.id)}" ${eligible ? "" : "disabled"}><span><strong>${escapeHtml(protocol.research_question)} | ${escapeHtml(protocol.hypothesis || "")}</strong><small>${audit}${escapeHtml(protocol.label || protocol.id)} | ${escapeHtml(protocol.id)} | ${escapeHtml(question?.label || "")}${governance}</small><em><span>Seeds</span><input type="text" data-batch-seeds readonly value="${escapeHtml(protocol.default_seed_expression || "101-103")}"><span>${protocol.tick_aware ? "Ticks" : "Metadaten / interne Ticks"} </span><input type="number" data-batch-ticks readonly value="${escapeHtml(protocol.default_ticks || 1000)}"></em></span>`;
       return label;
-    }));
+    });
+    const blocked = this.questions.filter((question) => !operationalIds.has(question.id)).map((question) => {
+      const label = document.createElement("label");
+      label.className = "workflow-batch-protocol workflow-batch-protocol-blocked";
+      label.innerHTML = `<input type="checkbox" disabled><span><strong>${escapeHtml(question.id)} | ${escapeHtml(question.label || "")}</strong><small>Kein registriertes Protokoll; kein Runtime-Fallback.</small></span>`;
+      return label;
+    });
+    root.replaceChildren(controls, ...rows, ...blocked);
+    if (this.elements.batchStart) this.elements.batchStart.disabled = authority.allowed !== true;
   }
 
   async _runBatchWorkflow() {
@@ -389,7 +377,15 @@ export class ExperimentWorkflowPanel {
       if (this.elements.batchStatus) this.elements.batchStatus.textContent = "Mindestens ein Protokoll auswählen.";
       return;
     }
+    const authority = this.batchExecution || {};
+    if (authority.allowed !== true || selected.length > (authority.max_protocols || 8)) {
+      if (this.elements.batchStatus) this.elements.batchStatus.textContent = "Freigabe fehlt oder Gruppe ist zu gross.";
+      return;
+    }
+    if (!window.confirm(`Registrierte Gruppe starten: ${selected.length} Protokolle, Quellstand ${authority.source_commit}? Kein automatischer Evidenznachweis.`)) return;
     const payload = {
+      confirm_registered_batch: true,
+      source_commit: authority.source_commit,
       batch_id: this.elements.batchId?.value.trim() || undefined,
       ticks: Number(this.elements.batchTicks?.value || 1000),
       seeds: this.elements.batchSeeds?.value.trim() || "42-44",
@@ -417,7 +413,7 @@ export class ExperimentWorkflowPanel {
         body: JSON.stringify(payload),
       });
       if (this.elements.batchStatus) {
-        this.elements.batchStatus.textContent = `Abgeschlossen: ${result.completed} erfolgreich, ${result.failed} fehlgeschlagen.`;
+        this.elements.batchStatus.textContent = `Abgeschlossen: ${result.completed} abgeschlossen, ${result.failed} fehlgeschlagen/ungueltig, ${result.blocked || 0} blockiert, ${result.not_started || 0} nicht gestartet.`;
       }
       const resultText = [
           `Workflow: ${result.workflow_id}`,
@@ -425,14 +421,17 @@ export class ExperimentWorkflowPanel {
           `Markdown: ${result.report_markdown}`,
           `Erfolgreich: ${result.completed}`,
           `Fehlgeschlagen: ${result.failed}`,
+          `Blockiert: ${result.blocked || 0}`,
+          `Nicht gestartet: ${result.not_started || 0}`,
           ...(result.results || []).map((item) => `${item.protocol}: ${item.status}${item.error ? ` — ${item.error}` : ""}`),
         ].join("\n");
       if (this.elements.batchResult) this.elements.batchResult.textContent = resultText;
       if (this.elements.result) this.elements.result.textContent = resultText;
-      this._setStatus("Workflow-Bericht erstellt", "completed");
+      const incomplete = result.failed || result.blocked || result.not_started;
+      this._setStatus(incomplete ? "Workflow-Bericht mit offenen oder fehlgeschlagenen Laeufen" : "Workflow-Bericht erstellt", incomplete ? "error" : "completed");
       await this._loadExperimentCollections();
       document.dispatchEvent(new CustomEvent("brain5d:experiment-progress", {
-        detail: { active: false, preserveFooter: true, progress: 100, label: "Experiment-Workflow abgeschlossen", experimentId: result.workflow_id },
+        detail: { active: false, preserveFooter: true, progress: incomplete ? 0 : 100, label: incomplete ? "Experiment-Workflow unvollstaendig" : "Experiment-Workflow abgeschlossen", experimentId: result.workflow_id },
       }));
       if (typeof this.onCompleted === "function") await this.onCompleted();
       const dialog = this.elements.batchDialog;
@@ -461,6 +460,8 @@ export class ExperimentWorkflowPanel {
       this.facets = catalog.facets || {};
       this.hypotheses = catalog.hypotheses || [];
       this.protocols = catalog.protocols || [];
+      this.batchExecution = catalog.batch_execution || {};
+      this.batchCoverage = catalog.batch_coverage || {};
       this.nextExperimentId = catalog.next_experiment_id || "";
       if (this.elements.experimentId && !this.elements.experimentId.value) {
         this.elements.experimentId.placeholder = this.nextExperimentId || "automatisch";
