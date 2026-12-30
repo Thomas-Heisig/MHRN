@@ -259,7 +259,7 @@ def test_child_environment_does_not_receive_workflow_credentials() -> None:
             "GITHUB_OUTPUT": "synthetic",
             "ACTIONS_RUNTIME_TOKEN": "synthetic",
             "ACTIONS_ID_TOKEN_REQUEST_TOKEN": "synthetic",
-            "ordinary": "value",
+            "MHRN_ORDINARY_TEST": "value",
         },
     ):
         env = clean_child_env()
@@ -270,7 +270,7 @@ def test_child_environment_does_not_receive_workflow_credentials() -> None:
         and "ACTIONS_RUNTIME_TOKEN" not in env
         and "ACTIONS_ID_TOKEN_REQUEST_TOKEN" not in env
     )
-    assert env["ordinary"] == "value"
+    assert env["MHRN_ORDINARY_TEST"] == "value"
 
 
 def test_reusable_workflow_uses_allowlisted_env_and_no_historical_ci_rewrite() -> None:

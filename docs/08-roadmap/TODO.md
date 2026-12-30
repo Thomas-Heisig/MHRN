@@ -1,7 +1,7 @@
 # MHRN Current TODO
 
 **Canonical active TODO for `develop`; `main` is release-only**
-**Baseline:** `mhrn-core 0.6.0a8`
+**Baseline:** `mhrn-core 0.6.0a9`
 **Status review:** 2026-12-29
 **Alpha.8 release-blocking backlog:** **0** (historical release baseline)
 

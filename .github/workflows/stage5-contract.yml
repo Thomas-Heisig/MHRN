@@ -25,8 +25,17 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: '3.13'
+      - name: Prepare frozen verified Pillow binary
+        uses: ./.github/actions/mhrn-pillow-backport
+        with:
+          phase: prepare
       - name: Install runtime and scoped validation tools
         run: python -m pip install -e . pytest black==26.5.1 ruff==0.16.7
+      - name: Verify frozen Pillow after dependency resolution
+        uses: ./.github/actions/mhrn-pillow-backport
+        with:
+          phase: verify
+
       - name: Verify both Stage-5 branches and reader regressions
         run: >-
           python -m pytest -q
