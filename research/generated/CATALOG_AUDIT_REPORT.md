@@ -6,7 +6,7 @@ The canonical ResearchRegistry remains authoritative. Historical/design referenc
 
 ## Summary
 - Question references: 5935
-- Hypothesis references: 4429
+- Hypothesis references: 4430
 - Missing questions: 27
 - Missing hypotheses: 24
 - Registry link issues: 0
