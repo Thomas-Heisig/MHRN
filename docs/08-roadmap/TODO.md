@@ -3,6 +3,7 @@
 **Canonical active TODO for `develop`; `main` is release-only**
 **Baseline:** `mhrn-core 0.6.0a9`
 **Status review:** 2026-12-30
+**Alpha.8 release-blocking backlog:** **0** (historical release baseline)
 **Alpha.9 scoped release-blocking backlog:** **0** (published scoped pre-release; unrestricted global distribution remains blocked)
 
 Status markers distinguish implementation work from scientific conclusions:
