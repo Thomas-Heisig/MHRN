@@ -1,0 +1,117 @@
+{
+  "allow_list": {
+    "data": {
+      "historical_only": {
+        "H-GW-01": "Neural Symbiosis design hypothesis without a canonical protocol.",
+        "H-GW-02": "Neural Symbiosis design hypothesis without a canonical protocol.",
+        "H-GW-03": "Neural Symbiosis design hypothesis without a canonical protocol.",
+        "H-GW-04": "Neural Symbiosis design hypothesis without a canonical protocol.",
+        "H-GW-05": "Neural Symbiosis design hypothesis without a canonical protocol.",
+        "H-GW-06": "Neural Symbiosis design hypothesis without a canonical protocol.",
+        "H-MSBA-E": "MSBA programme family shorthand, not a canonical hypothesis ID.",
+        "RQ-AI-DESIGN-001": "Research-positioning design question without a canonical protocol.",
+        "RQ-AI-EFF-001": "Research-positioning efficiency question without a canonical protocol.",
+        "RQ-AUTO-CANDIDATE": "Legacy evidence-engine candidate identifier.",
+        "RQ-CAUSAL-001": "Research-positioning causal question without a canonical protocol.",
+        "RQ-LAT-001": "Research-positioning latency question without a canonical protocol.",
+        "RQ-LEARN-INTERF-001": "Follow-up programme question pending canonical registration.",
+        "RQ-MSBA-E": "MSBA programme family shorthand, not a canonical question ID.",
+        "RQ-PHIL-001": "Philosophical design question kept in its dedicated source file.",
+        "RQ-PHIL-002": "Philosophical design question kept in its dedicated source file.",
+        "RQ-PHIL-003": "Philosophical design question kept in its dedicated source file.",
+        "RQ-PHIL-004": "Philosophical design question kept in its dedicated source file.",
+        "RQ-PHIL-005": "Philosophical design question kept in its dedicated source file.",
+        "RQ-PHIL-006": "Philosophical design question kept in its dedicated source file.",
+        "RQ-PHIL-007": "Philosophical design question kept in its dedicated source file.",
+        "RQ-PHIL-008": "Philosophical design question kept in its dedicated source file.",
+        "RQ-PHIL-009": "Philosophical design question kept in its dedicated source file.",
+        "RQ-SELFMDL-001": "Research-positioning self-model question without a canonical protocol."
+      }
+    },
+    "projection_scope": "historical_only; separate unrelated categories remain in original source",
+    "sha256": "1bc64948c292f1b39f4ab6d4524e5852525d9567de2fefdc535ae42fbd19b8a3"
+  },
+  "classification": "HISTORICAL_DESIGN_ONLY_NOT_CANONICAL",
+  "hypotheses": [
+    {
+      "id": "H-GW-01",
+      "original_hypothesis": "task-relevant peripheral areas acquire higher effective gateway\n  influence than matched irrelevant controls.",
+      "source": "docs/02-architecture/NEURAL_SYMBIOSIS.md",
+      "status": "historical_only"
+    },
+    {
+      "id": "H-GW-02",
+      "original_hypothesis": "the system suppresses a deliberately noisy peripheral area more\n  strongly than an information-matched control area.",
+      "source": "docs/02-architecture/NEURAL_SYMBIOSIS.md",
+      "status": "historical_only"
+    },
+    {
+      "id": "H-GW-03",
+      "original_hypothesis": "structural gateway density changes with experimentally\n  manipulated predictive information, after controlling for raw activity.",
+      "source": "docs/02-architecture/NEURAL_SYMBIOSIS.md",
+      "status": "historical_only"
+    },
+    {
+      "id": "H-GW-04",
+      "original_hypothesis": "homeostatic regulation reduces a preregistered firing-rate error\n  metric relative to a no-regulation ablation.",
+      "source": "docs/02-architecture/NEURAL_SYMBIOSIS.md",
+      "status": "historical_only"
+    },
+    {
+      "id": "H-GW-05",
+      "original_hypothesis": "a planning/imagination area is activated before defined complex\n  decisions more often than in temporal-shuffle and random-gate controls.",
+      "source": "docs/02-architecture/NEURAL_SYMBIOSIS.md",
+      "status": "historical_only"
+    },
+    {
+      "id": "H-GW-06",
+      "original_hypothesis": "after a preregistered sensor lesion, alternative gateways change\n  in a direction that improves retained performance relative to frozen-gateway\n  and random-rewiring controls.",
+      "source": "docs/02-architecture/NEURAL_SYMBIOSIS.md",
+      "status": "historical_only"
+    }
+  ],
+  "questions": [
+    {
+      "id": "RQ-CAUSAL-001",
+      "original_question": "Which intervention and replay methods provide stable causal estimates when topology, weights and internal state are changing over time?",
+      "reason": "Research-positioning causal question without a canonical protocol.",
+      "source": "docs/06-research/RESEARCH_POSITIONING_AND_EVIDENCE_PROGRAM.md",
+      "status": "historical_only"
+    },
+    {
+      "id": "RQ-AI-DESIGN-001",
+      "original_question": "Do different LLMs produce systematically distinguishable topology, parameter or experimental-design proposals when given the same frozen research packet and the same authority limits?",
+      "reason": "Research-positioning design question without a canonical protocol.",
+      "source": "docs/06-research/RESEARCH_POSITIONING_AND_EVIDENCE_PROGRAM.md",
+      "status": "historical_only"
+    },
+    {
+      "id": "RQ-AI-EFF-001",
+      "original_question": "Can bounded research AI reduce time or errors in experiment design/review without increasing invalid runs, provenance violations or unsupported claims?",
+      "reason": "Research-positioning efficiency question without a canonical protocol.",
+      "source": "docs/06-research/RESEARCH_POSITIONING_AND_EVIDENCE_PROGRAM.md",
+      "status": "historical_only"
+    },
+    {
+      "id": "RQ-LAT-001",
+      "original_question": "How does controlled sensor-to-actuator latency affect closed-loop learning, stability and action effectiveness?",
+      "reason": "Research-positioning latency question without a canonical protocol.",
+      "source": "docs/06-research/RESEARCH_POSITIONING_AND_EVIDENCE_PROGRAM.md",
+      "status": "historical_only"
+    },
+    {
+      "id": "RQ-SELFMDL-001",
+      "original_question": "Does access to delayed/predicted machine-body state improve prediction, regulation or action selection compared with a matched system without that internal body-state representation?",
+      "reason": "Research-positioning self-model question without a canonical protocol.",
+      "source": "docs/06-research/RESEARCH_POSITIONING_AND_EVIDENCE_PROGRAM.md",
+      "status": "historical_only"
+    },
+    {
+      "id": "RQ-LEARN-INTERF-001",
+      "linked_reference": "linked_questions: [RQ-GEN-001, RQ-REPL-001, RQ-LEARN-INTERF-001]",
+      "reason": "Follow-up programme question pending canonical registration.",
+      "source": "research/protocols/EXP_GEN_0021_FOLLOWUP_PROGRAM.yaml",
+      "status": "historical_only"
+    }
+  ]
+}

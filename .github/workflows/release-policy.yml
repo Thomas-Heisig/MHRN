@@ -56,6 +56,11 @@ jobs:
           print(f"release policy metadata OK: version={version} status={status} target={target or 'pending'}")
           PY
 
+      - name: Require strict scoped source-release contract while temporary backport is active
+        shell: bash
+        run: |
+          python -I scripts/security/pillow_backport/check_release_profile.py --require-release-metadata
+
       - name: Require clean generated diff
         shell: bash
         run: |

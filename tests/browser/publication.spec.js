@@ -54,7 +54,8 @@ for (const port of [4174, 4175]) {
     const portalLinks = page.locator('.publication-network-links');
     await expect(portalLinks).toBeVisible();
     await expect(portalLinks.locator('[data-portal="orcid"]')).toHaveAttribute('href', 'https://orcid.org/0009-0002-9589-1872');
-    await expect(portalLinks.locator('[data-portal="osf"]')).toHaveAttribute('href', 'https://osf.io/p34uq/');
+    await expect(portalLinks.locator('[data-portal="osf"]')).toHaveAttribute('href', 'https://osf.io/user/p34uq');
+    await expect(portalLinks.locator('[data-portal="osf"]')).toContainText('Autorenprofil');
     await expect(portalLinks.locator('[data-portal="zenodo"]')).toHaveAttribute('href', 'https://zenodo.org/badge/latestdoi/1335973891');
     await expect(page.locator('.publication-network-links__doi img')).toHaveAttribute('src', 'https://zenodo.org/badge/1335973891.svg');
     await expect(portalLinks.locator('[data-portal="hf-source"]')).toHaveAttribute('href', 'https://huggingface.co/ThomasHeisig/MHRN');

@@ -1,5 +1,8 @@
 "use strict";
 
+import { COCKPIT_LAYOUT, buildCockpitRegistry, routeHash, parseRouteHash } from "./cockpit-navigation.js";
+import { initCockpitOverview, cockpitQuestionEntries, focusCockpitQuestion } from "./cockpit-overview.js";
+
 const STORAGE_KEY = "mhrn-workspace-router-v1";
 const ROUTED_CLASS = "mhrn-routed-local-tabs";
 const HIDDEN_CLASS = "mhrn-route-hidden";
@@ -27,8 +30,8 @@ function isPersistent(element) {
 const AREAS = Object.freeze({
   dashboard: {
     number: "01", label: "Dashboard", subtitle: "System & Betrieb", owner: "overview",
-    purpose: "Kompakte System- und Betriebsübersicht. Detailkarten bleiben erhalten, liegen aber außerhalb der aktiven Hauptnavigation.",
-    howto: ["Übersicht für den Systemzustand nutzen.", "System Info für technische Basisdaten öffnen.", "Weitere frühere Dashboard-Ansichten liegen unter OLD."],
+    purpose: "Kompakte System- und Betriebsübersicht. Detailkarten liegen in ihren fachlichen Arbeitsbereichen.",
+    howto: ["Übersicht für den Systemzustand nutzen.", "System Info für technische Basisdaten öffnen.", "Vitals, Snapshots und System Info liegen unter System & Steuerung."],
     contracts: ["/api/status", "/api/integration/status", "/api/snapshot-info"],
     routes: [
       ["overview", "Übersicht", "overview"],
@@ -48,8 +51,8 @@ const AREAS = Object.freeze({
   },
   wesen: {
     number: "03", label: "Runtime & Wesen", subtitle: "Körper & Verhalten", owner: "embodiment",
-    purpose: "Kompakte Einstiegsfläche für Runtime, Körpergrenze und Verhalten. Frühere Detailansichten bleiben unter OLD erhalten.",
-    howto: ["Übersicht als Einstiegspunkt verwenden.", "Technische Detailansichten bei Bedarf unter OLD öffnen.", "Verfügbarkeit niemals mit Autorisierung gleichsetzen."],
+    purpose: "Kompakte Einstiegsfläche für Runtime, Körpergrenze und Verhalten. Detailansichten sind in Wesen & Netzwerk eingeordnet.",
+    howto: ["Übersicht als Einstiegspunkt verwenden.", "Technische Detailansichten in den Rubriken Körper, Netzwerk und Kognition öffnen.", "Verfügbarkeit niemals mit Autorisierung gleichsetzen."],
     contracts: ["/api/embodiment/state", "/api/cognition/state", "/api/embodiment/gateways"],
     routes: [
       ["overview", "Übersicht", "embodiment"],
@@ -136,25 +139,25 @@ const AREAS = Object.freeze({
     ],
   },
   playground: {
-    number: "PG", label: "Playground", subtitle: "Exploration & Baukasten", owner: "playground",
-    purpose: "Nicht-kanonische Exploration von Neuronen, Netzen, Hyperzuständen und PAN-Ideen unter harter Nicht-Evidenz-Grenze.",
-    howto: ["Bausteine neutral kombinieren.", "PAN und andere Läufe nur explorativ interpretieren.", "Für Forschung neue Hypothese, Preregistration und kanonischen Lauf erzeugen."],
+    number: "07", label: "Experimentierlabor", subtitle: "Modelle & funktionelle Versuche", owner: "playground",
+    purpose: "Modelle, neuronale Netze, PAN, Rückkopplung und kontrollierte Testläufe konfigurieren, beobachten und vergleichen. Der Laufvertrag entscheidet über die registrierten Ergebnisse.",
+    howto: ["Modelle und Bausteine nach der Fragestellung kombinieren.", "PAN sowie offene und geschlossene Rückkopplung mit nachvollziehbaren Kontrollbedingungen vergleichen.", "Für kanonische DATA/EVID-Ergebnisse den registrierten Forschungsworkflow mit Protokoll und Review verwenden."],
     contracts: ["/api/playground/catalog", "/api/playground/sessions"],
     routes: [
       ["overview", "Übersicht", "playground"],
-      ["builder", "Builder", "playground", "generated", "builder"],
-      ["pan", "PAN-Kern", "playground", "focus", "#pg-pan-settings"],
-      ["cuda", "CUDA & Parität", "playground", "focus", "#pg-cuda-controls"],
+      ["builder", "Modellbaukasten & Versuchsaufbau", "playground", "generated", "builder"],
+      ["pan", "PAN, Open Loop & Feedback", "playground", "focus", "#pg-pan-settings"],
+      ["cuda", "Rechenbackend & CUDA-Parität", "playground", "focus", "#pg-cuda-controls"],
       ["pan-live", "PAN Live", "playground", "focus", "#pg-pan-live-monitor"],
       ["run", "Lauf & Auswertung", "playground", "generated", "run"],
       ["sessions", "Sessions", "playground", "generated", "sessions"],
-      ["catalog", "Bausteine", "playground", "generated", "catalog"],
+      ["catalog", "Modell- und Bausteinkatalog", "playground", "generated", "catalog"],
     ],
   },
   old: {
-    number: "OLD", label: "OLD", subtitle: "Archiv & Reserve", owner: "old",
-    purpose: "Vollständig erhaltene frühere Ansichten, geordnet nach ihrem ursprünglichen Bereich. Nichts wird gelöscht.",
-    howto: ["Ansichten nach ihrem Herkunftsbereich auswählen.", "OLD bleibt funktional, ist aber nicht Teil der aktiven Hauptstruktur.", "Eine spätere Reaktivierung oder Integration erfolgt bewusst und einzeln."],
+    number: "", label: "Ansichten & Werkzeuge", subtitle: "Fach- und Detailansichten", owner: "old",
+    purpose: "Direkter Zugang zu funktionsfähigen System-, Netzwerk-, Körper-, Lern- und Forschungsansichten. Dieselben Ansichten liegen auch in ihren fachlichen Arbeitsbereichen.",
+    howto: ["Ansichten nach ihrem Zweck auswählen oder über die Funktionssuche öffnen.", "Die Übersicht verbindet die vorhandenen Fachansichten; sie erzeugt keine doppelten Bedienflächen.", "Eine Einordnung als wissenschaftliche Evidenz ergibt sich ausschließlich aus dem jeweiligen Protokoll und Review."],
     contracts: [],
     routes: [
       ["overview", "Übersicht", "old"],
@@ -166,7 +169,7 @@ const AREAS = Object.freeze({
       ["dashboard-snapshot", "Dashboard · Snapshot", "overview", "overview", "snapshot"],
 
       ["science-network", "Wissenschaft · Netzwerk", "network", "view", "visual"],
-      ["science-cellmodel", "Wissenschaft · Cell Modell", "network", "focus", "#mhrn-neuron-model-science"],
+      ["science-cellmodel", "Zellmodell · Izhikevich und weitere Modelle", "network", "focus", "#mhrn-neuron-model-science"],
       ["science-dynamics", "Wissenschaft · Dynamik", "network", "view", "dynamics"],
       ["science-inspect", "Wissenschaft · Inspektor", "network", "view", "inspect"],
       ["science-data", "Wissenschaft · Daten", "network", "view", "data"],
@@ -177,9 +180,9 @@ const AREAS = Object.freeze({
       ["wesen-live", "Runtime & Wesen · Wesen Live", "wesen", "focus", ".wesen-layout,#mhrn-runtime-io"],
       ["wesen-anatomy", "Runtime & Wesen · Anatomie", "embodiment", "embodiment", "anatomy"],
       ["wesen-connections", "Runtime & Wesen · Verbindungen", "embodiment", "embodiment", "connections"],
-      ["wesen-pipeline", "Runtime & Wesen · Pipeline", "embodiment", "embodiment", "pipeline"],
+      ["wesen-pipeline", "Sensor-Aktor-Pipeline & Feedback", "embodiment", "embodiment", "pipeline"],
       ["wesen-clock", "Runtime & Wesen · Runtime-Clock", "embodiment", "embodiment", "clock"],
-      ["wesen-self", "Runtime & Wesen · Selbstbild", "embodiment", "embodiment", "self"],
+      ["wesen-self", "Runtime & Wesen · Selbstbild", "wesen", "focus", "[data-wesen-panel='self-model']"],
       ["wesen-neuron", "Runtime & Wesen · Neuron", "wesen", "focus", "#mhrn-runtime-neuron"],
       ["wesen-cognition", "Runtime & Wesen · Kognition", "wesen", "focus", "#mhrn-cognition"],
       ["wesen-profile", "Runtime & Wesen · Profil", "wesen", "focus", "#wesen-profile-identity"],
@@ -189,13 +192,15 @@ const AREAS = Object.freeze({
       ["wesen-recurrent", "Runtime & Wesen · Rekurrenz", "wesen", "focus", "#mhrn-runtime-recurrent"],
 
       ["control-runtime", "Control · Runtime", "control", "focusOnly", "#control-causal-flow,#runtime-control-card"],
-      ["control-experiments", "Control · Experiment Mode", "control", "focusOnly", "#experiment-panel"],
+      ["control-experiments", "Experiment-Modus · Laufsteuerung", "control", "focusOnly", "#experiment-panel"],
       ["control-snn", "Control · SNN-Parameter", "settings", "focus", "#mhrn-small-snn-control"],
       ["control-recurrent", "Control · Rekurrenz", "settings", "focus", "#mhrn-recurrent-control"],
     ],
   },
 });
 
+const COCKPIT = buildCockpitRegistry(AREAS);
+let routerInitialized = false;
 let currentArea = "dashboard";
 let currentRoute = "overview";
 let refreshTimer = null;
@@ -260,15 +265,15 @@ function createGeneratedWorkspace(id, label, kicker) {
 }
 
 function ensureGeneratedWorkspaces() {
-  createGeneratedWorkspace("playground", "Playground", "EXPLORATION · NON-CANONICAL");
-  createGeneratedWorkspace("old", "OLD", "ARCHIV · RESERVE");
+  createGeneratedWorkspace("playground", "Experimentierlabor", "MODELLE · VERSUCHSAUFBAU");
+  createGeneratedWorkspace("old", "Ansichten & Werkzeuge", "FACHANSICHTEN");
   const settings = createGeneratedWorkspace("appsettings", "Settings", "APPLICATION");
   if (settings && !byId("appsettings-content")) settings.insertAdjacentHTML("beforeend", `
     <div id="appsettings-content" class="mhrn-generated-panels">
       <section data-generated-panel="appearance" id="appsettings-appearance"><h3>Oberfläche & Accessibility</h3><p>Theme, Kontrast, Reader Mode, Accessibility und Hilfe bleiben UI-Einstellungen und verändern keine wissenschaftlichen Parameter.</p><div id="appearance-controls" class="appearance-grid"></div></section>
       <section data-generated-panel="ai"><h3>AI & Research Chat</h3><p>Provider, Modell, Kontext und Health über den kanonischen Research-Chat-Vertrag.</p><div id="appsettings-ai-detail" class="mhrn-kv-list">lade …</div><button type="button" id="appsettings-open-chat">Chat Settings öffnen</button></section>
       <section data-generated-panel="integrations"><h3>Integrationen</h3><p>Backend-/Frontend-Integration und verfügbare Komponenten.</p><div id="appsettings-integration-detail" class="mhrn-kv-list">lade …</div></section>
-      <section data-generated-panel="boundaries"><h3>Konfigurationsgrenzen</h3><p>App-Settings steuern Darstellung und Integrationen. Die zentrale Parameteransicht liegt jetzt unter <strong>Settings → Parameter</strong>; ihre Pending-Change-, Provenienz- und Approval-Grenzen bleiben unverändert.</p><button type="button" data-route-jump="settings:parameters">Parameter öffnen</button></section>
+      <section data-generated-panel="boundaries"><h3>Konfigurationsgrenzen</h3><p>App-Settings steuern Darstellung und Integrationen. Die zentrale Parameteransicht liegt jetzt unter <strong>System & Steuerung → Parameter</strong>; ihre Pending-Change-, Provenienz- und Approval-Grenzen bleiben unverändert.</p><button type="button" data-route-jump="settings:parameters">Parameter öffnen</button></section>
       <section data-generated-panel="network" id="appsettings-network"><h3>Netzwerk</h3><p>Dashboard-Host, Port und Erreichbarkeit. Alle Werte werden zentral in <code>src/dashboard/network_settings.py</code> definiert und von Launcher, Server und Startskripten gelesen.</p><div id="appsettings-network-detail" class="mhrn-kv-list">lade …</div></section>
     </div>`);
   const publication = rootFor("publication");
@@ -297,7 +302,7 @@ function ensureGeneratedWorkspaces() {
 function overviewMarkup(areaId, area) {
   const routes = area.routes.filter(([id]) => id !== "overview");
   return `<section class="mhrn-area-overview" data-area-overview="${areaId}">
-    <div class="mhrn-area-overview-grid"><article><h3>How to</h3><ol>${area.howto.map((item) => `<li>${item}</li>`).join("")}</ol></article><article><h3>Backend-Verträge</h3><div class="mhrn-contract-list">${area.contracts.map((endpoint) => `<div data-contract="${endpoint}"><code>${endpoint}</code><span>prüfe …</span></div>`).join("")}</div></article></div>
+    <details class="cockpit-contract-details"><summary>Bedienhinweise & Backend-Verträge</summary><div class="mhrn-area-overview-grid"><article><h3>Bedienhinweise</h3><ol>${area.howto.map((item) => `<li>${item}</li>`).join("")}</ol></article><article><h3>Backend-Verträge</h3><div class="mhrn-contract-list">${area.contracts.map((endpoint) => `<div data-contract="${endpoint}"><code>${endpoint}</code><span>prüfe …</span></div>`).join("")}</div></article></div></details>
     <div class="mhrn-area-route-grid">${routes.map(([id,label], index) => `<button type="button" data-route-card="${id}" title="${label} öffnen"><span>${String(index + 1).padStart(2,"0")}</span><strong>${label}</strong></button>`).join("")}</div>
   </section>`;
 }
@@ -314,17 +319,78 @@ function ensureOverview(areaId) {
   overview.querySelectorAll("[data-route-card]").forEach((button) => button.addEventListener("click", () => selectRoute(areaId, button.dataset.routeCard)));
 }
 
+function currentEntry() {
+  return COCKPIT.entries.find((entry) => entry.area === currentArea && entry.route === currentRoute);
+}
+
+function openGroup(groupId) {
+  const group = COCKPIT.groups.find((item) => item.id === groupId);
+  if (!group) return;
+  const [area, route] = group.default.split("/");
+  selectRoute(area, route);
+}
+
 function ensureNavigation() {
   let nav = document.querySelector(".brain5d-primary-nav");
   if (!nav) {
     nav = document.createElement("nav"); nav.className = "brain5d-primary-nav";
     document.body.prepend(nav);
   }
-  if (nav.dataset.router === "v1") return;
-  nav.dataset.router = "v1";
+  if (nav.dataset.router === "cockpit-v2") return;
+  nav.dataset.router = "cockpit-v2";
+  nav.id = "mhrn-primary-navigation";
   nav.setAttribute("aria-label", "MHRN Hauptnavigation");
-  nav.innerHTML = Object.entries(AREAS).map(([id, area]) => `<button type="button" data-mhrn-area="${id}" title="${area.label}: ${area.purpose}"><span class="mhrn-nav-number">${area.number}</span><span class="mhrn-nav-icon">${area.label.slice(0,1)}</span><span class="mhrn-nav-copy"><strong>${area.label}</strong><span>${area.subtitle}</span></span></button>`).join("");
-  nav.addEventListener("click", (event) => { const button = event.target.closest("[data-mhrn-area]"); if (button) selectRoute(button.dataset.mhrnArea, "overview"); });
+  nav.innerHTML = COCKPIT.groups.map((group) => `<button type="button" data-mhrn-group="${group.id}" data-mhrn-area="${group.default.split("/")[0]}" title="${group.label}"><span class="mhrn-nav-number">${group.number}</span><span class="mhrn-nav-icon" aria-hidden="true">${group.label.slice(0,1)}</span><span class="mhrn-nav-copy"><strong>${group.label}</strong><span>${group.subtitle}</span></span></button>`).join("");
+  nav.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-mhrn-group]");
+    if (button) { openGroup(button.dataset.mhrnGroup); setMobileMenu(false); }
+  });
+  const tools = document.querySelector(".topbar-right");
+  if (tools && !byId("mhrn-cockpit-search")) {
+    tools.insertAdjacentHTML("afterbegin", '<button id="mhrn-menu-toggle" class="icon-btn cockpit-mobile-toggle" type="button" aria-label="Menü öffnen" aria-controls="mhrn-primary-navigation" aria-expanded="false">☰</button><button id="mhrn-cockpit-search" class="icon-btn" type="button" data-experience-action="palette" title="Funktionen suchen (Strg+K)" aria-label="Funktionen suchen">⌕</button>');
+    byId("mhrn-menu-toggle").addEventListener("click", () => setMobileMenu(!nav.classList.contains("cockpit-menu-open")));
+  }
+  document.body.dataset.cockpit = "true";
+}
+
+function setMobileMenu(open) {
+  document.querySelector(".brain5d-primary-nav")?.classList.toggle("cockpit-menu-open", open);
+  const button = byId("mhrn-menu-toggle");
+  if (button) { button.setAttribute("aria-expanded", String(open)); button.setAttribute("aria-label", open ? "Menü schließen" : "Menü öffnen"); }
+}
+
+function syncCockpitContext(entry) {
+  if (!entry) return;
+  const main = document.querySelector("main");
+  if (!main) return;
+  let nav = byId("mhrn-cockpit-context");
+  if (!nav) {
+    nav = document.createElement("nav");
+    nav.id = "mhrn-cockpit-context";
+    nav.className = "mhrn-cockpit-context";
+    nav.setAttribute("aria-label", "Funktionen im aktuellen Bereich");
+    main.prepend(nav);
+    nav.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-cockpit-route]");
+      if (!button) return;
+      const [area, route] = button.dataset.cockpitRoute.split("/");
+      selectRoute(area, route);
+    });
+  }
+  if (nav.dataset.group !== entry.group) {
+    const groupEntries = COCKPIT.entries.filter((item) => item.group === entry.group);
+    const sections = [...new Set(groupEntries.map((item) => item.section))];
+    nav.dataset.group = entry.group;
+    nav.innerHTML = sections.map((section) => `<details data-cockpit-section="${escapeHtml(section)}"><summary>${escapeHtml(section)}</summary><div class="cockpit-context-links">${groupEntries.filter((item) => item.section === section).map((item) => `<button type="button" data-cockpit-route="${item.key}">${escapeHtml(item.label)}</button>`).join("")}</div></details>`).join("");
+  }
+  nav.querySelectorAll("details").forEach((details) => {
+    if (details.dataset.cockpitSection === entry.section) details.open = true;
+  });
+  nav.querySelectorAll("[data-cockpit-route]").forEach((button) => {
+    const active = button.dataset.cockpitRoute === entry.key;
+    button.classList.toggle("active", active);
+    if (active) button.setAttribute("aria-current", "page"); else button.removeAttribute("aria-current");
+  });
 }
 
 function ensureContextNav(areaId) {
@@ -377,6 +443,33 @@ function resetWorkspaceVisibility(workspace) {
   });
 }
 
+function focusRouteTargets(root, selector, routeTag, focusOnly = false) {
+  if (!root) return;
+  const candidates = [...root.querySelectorAll(`${selector},[data-mhrn-route="${routeTag}"]`)];
+  // A whole-panel target includes its descendants. Processing an overlapping
+  // nested target again would incorrectly isolate siblings inside that panel.
+  const targets = candidates.filter((node) => !candidates.some((other) => other !== node && other.contains(node)));
+  const onPath = (node) => targets.some((target) => node === target || node.contains(target));
+  for (const target of targets) {
+    for (let node = target; node && node !== root; node = node.parentElement) {
+      setRouteElementVisibility(node, true);
+      if (node instanceof HTMLDetailsElement) node.open = true;
+      if (node === target) continue;
+      for (const sibling of node.children) {
+        if (onPath(sibling) || isPersistent(sibling) || sibling.hidden) continue;
+        sibling.setAttribute("data-mhrn-focus-sibling", "");
+        setRouteElementVisibility(sibling, false);
+      }
+    }
+  }
+  if (focusOnly) {
+    for (const node of root.children) {
+      if (isPersistent(node) || node.matches(".workspace-header,.mhrn-context-nav,.mhrn-breadcrumb-bar")) continue;
+      setRouteElementVisibility(node, onPath(node));
+    }
+  }
+}
+
 function showRouteContent(areaId, route) {
   const [id, label, workspace, action, arg] = route;
 
@@ -427,9 +520,14 @@ function showRouteContent(areaId, route) {
   if (action === "embodiment") {
     const root = rootFor(workspace);
     if (root) {
-      root.querySelectorAll(".embodiment-subpanel").forEach((panel) => {
-        setRouteElementVisibility(panel, panel.dataset.subpanel === arg);
-      });
+      const panels = [...root.querySelectorAll(".embodiment-subpanel")];
+      panels.forEach((panel) => setRouteElementVisibility(panel, panel.dataset.subpanel === arg));
+      // These controls are real sections of the existing anatomy panel, not
+      // separate duplicated subtabs. Historical route IDs still address them.
+      const existingTarget = { connections: ".connection-manager", pipeline: ".embodiment-loop", clock: ".runtime-clock-panel" }[arg];
+      if (!panels.some(panel => panel.dataset.subpanel === arg) && existingTarget) {
+        focusRouteTargets(root, existingTarget, `${areaId}:${id}`, true);
+      }
     }
     return;
   }
@@ -452,33 +550,7 @@ function showRouteContent(areaId, route) {
   // Focus targets can be nested. Reveal their ancestor paths and isolate
   // sibling branches without globally opening the rest of a workspace.
   if ((action === "focus" || action === "focusOnly") && arg) {
-    const root = rootFor(workspace);
-    if (!root) return;
-    const routeTag = `${areaId}:${id}`;
-    const candidates = [...root.querySelectorAll(`${arg},[data-mhrn-route="${routeTag}"]`)];
-    // A whole-panel target includes its descendants. Processing an overlapping
-    // nested target again would incorrectly isolate siblings inside that panel.
-    const targets = candidates.filter((node) => !candidates.some((other) => other !== node && other.contains(node)));
-    const onPath = (node) => targets.some((target) => node === target || node.contains(target));
-    for (const target of targets) {
-      for (let node = target; node && node !== root; node = node.parentElement) {
-        setRouteElementVisibility(node, true);
-        // Reveal only the grouped Playground section containing this route.
-        if (node instanceof HTMLDetailsElement) node.open = true;
-        if (node === target) continue;
-        for (const sibling of node.children) {
-          if (onPath(sibling) || isPersistent(sibling) || sibling.hidden) continue;
-          sibling.setAttribute("data-mhrn-focus-sibling", "");
-          setRouteElementVisibility(sibling, false);
-        }
-      }
-    }
-    if (action === "focusOnly") {
-      for (const node of root.children) {
-        if (isPersistent(node) || node.matches(".workspace-header,.mhrn-context-nav,.mhrn-breadcrumb-bar")) continue;
-        setRouteElementVisibility(node, onPath(node));
-      }
-    }
+    focusRouteTargets(rootFor(workspace), arg, `${areaId}:${id}`, action === "focusOnly");
     return;
   }
 
@@ -561,6 +633,7 @@ function applyRoute(areaId, route) {
   const [id, , workspace, action, arg] = route;
   activateLegacy(workspace);
   requestAnimationFrame(() => {
+    if (currentArea !== areaId || currentRoute !== id) return;
     clearFocused(workspace);
 
     // Legacy click triggers (for modules that listen to these events)
@@ -581,7 +654,7 @@ function applyRoute(areaId, route) {
 
     // Set overview visibility — skip for publication (direct content tab)
     if (areaId !== "publication") {
-      setOverview(areaId, id === "overview");
+      setOverview(areaId, id === "overview", workspace);
     }
 
     // RUN RECONCILIATION — this is the central visibility authority
@@ -598,9 +671,10 @@ function showGenerated(workspace, id) {
   });
 }
 
-function setOverview(areaId, visible) {
-  const area = AREAS[areaId];
-  const root = rootFor(area.owner);
+function setOverview(areaId, visible, workspace) {
+  // Compatibility routes can target a different workspace than their area's overview.
+  // Clear overview hiding on the actual owner before reconciling its detail panels.
+  const root = rootFor(workspace);
   if (!root) return;
   const overview = root.querySelector(`[data-area-overview="${areaId}"]`);
   if (overview) overview.hidden = !visible;
@@ -639,19 +713,23 @@ function syncBreadcrumb() {
   const [, label, workspace] = route;
   const bar = ensureBreadcrumbBar(workspace);
   if (!bar) return;
-  const isOverview = currentRoute === "overview";
-  const routeCount = area.routes.filter(([id]) => id !== "overview").length;
-  if (isOverview) {
-    bar.innerHTML = `<span class="mhrn-breadcrumb-area">${area.number} · ${area.label}</span><span class="mhrn-breadcrumb-divider">/</span><span class="mhrn-breadcrumb-current">Übersicht</span><span class="mhrn-breadcrumb-pipe">|</span><span class="mhrn-breadcrumb-count">${routeCount} Unterbereiche</span>`;
-  } else {
-    bar.innerHTML = `<span class="mhrn-breadcrumb-area">${area.number} · ${area.label}</span><span class="mhrn-breadcrumb-divider">/</span><span class="mhrn-breadcrumb-current">${label}</span>`;
-  }
+  const entry = currentEntry();
+  const group = COCKPIT.groups.find((item) => item.id === entry?.group);
+  bar.setAttribute("aria-label", "Navigationspfad");
+  bar.innerHTML = `<span class="mhrn-breadcrumb-area">${escapeHtml(group?.label || area.label)}</span><span class="mhrn-breadcrumb-divider">/</span><span>${escapeHtml(entry?.section || "Übersicht")}</span><span class="mhrn-breadcrumb-divider">/</span><span class="mhrn-breadcrumb-current" aria-current="page">${escapeHtml(entry?.label || label)}</span>`;
 }
 
 function syncNav() {
   document.body.dataset.currentArea = currentArea;
   document.body.dataset.currentRoute = currentRoute;
-  document.querySelectorAll("[data-mhrn-area]").forEach((node) => node.classList.toggle("active", node.dataset.mhrnArea === currentArea));
+  const entry = currentEntry();
+  document.body.dataset.currentGroup = entry?.group || "cockpit";
+  document.querySelectorAll("[data-mhrn-group]").forEach((node) => {
+    const active = node.dataset.mhrnGroup === entry?.group;
+    node.classList.toggle("active", active);
+    if (active) node.setAttribute("aria-current", "true"); else node.removeAttribute("aria-current");
+  });
+  syncCockpitContext(entry);
   document.querySelectorAll(".mhrn-context-nav").forEach((nav) => {
     nav.hidden = nav.dataset.area !== currentArea;
     nav.querySelectorAll("[data-area-route]").forEach((node) => {
@@ -661,6 +739,7 @@ function syncNav() {
     });
   });
   syncBreadcrumb();
+  window.dispatchEvent(new CustomEvent("mhrn:route", { detail: { area: currentArea, route: currentRoute, group: entry?.group } }));
 }
 // â”€â”€ Contract probing and data refresh â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 async function probeContracts(areaId) {
@@ -844,11 +923,17 @@ function addHoverInfo() {
 }
 
 // â”€â”€ Public API â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-export function selectRoute(areaId, routeId = "overview") {
+export function selectRoute(areaId, routeId = "overview", historyMode = "push") {
   const area = AREAS[areaId] || AREAS.dashboard;
   const route = area.routes.find(([id]) => id === routeId) || area.routes[0];
   currentArea = AREAS[areaId] ? areaId : "dashboard";
   currentRoute = route[0];
+  const hash = routeHash(currentArea, currentRoute);
+  if (historyMode !== "none" && (location.hash !== hash || historyMode === "replace")) {
+    const depth = Number.isInteger(history.state?.mhrnDepth) ? history.state.mhrnDepth : 0;
+    const method = historyMode === "replace" ? "replaceState" : "pushState";
+    history[method]({ mhrnDepth: historyMode === "replace" ? depth : depth + 1 }, "", hash);
+  }
   ensureContextNav(currentArea);
   applyRoute(currentArea, route);
   probeContracts(currentArea);
@@ -860,6 +945,8 @@ export function selectRoute(areaId, routeId = "overview") {
 }
 
 function restore() {
+  const linked = parseRouteHash(location.hash, AREAS);
+  if (linked) return linked;
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
     if (saved && AREAS[saved.area] && AREAS[saved.area].routes.some(([id]) => id === saved.route)) return saved;
@@ -892,6 +979,8 @@ function observeChromeInsets() {
 }
 
 export function initWorkspaceRouter() {
+  if (routerInitialized) return;
+  routerInitialized = true;
   ensureGeneratedWorkspaces();
   ensureNavigation();
   observeChromeInsets();
@@ -906,7 +995,14 @@ export function initWorkspaceRouter() {
   addHoverInfo();
 
   const saved = restore();
-  selectRoute(saved.area, saved.route);
+  selectRoute(saved.area, saved.route, "replace");
+  const restoreLinkedRoute = () => {
+    const linked = parseRouteHash(location.hash, AREAS);
+    if (linked && (currentArea !== linked.area || currentRoute !== linked.route)) selectRoute(linked.area, linked.route, "none");
+  };
+  window.addEventListener("popstate", restoreLinkedRoute);
+  window.addEventListener("hashchange", restoreLinkedRoute);
+  initCockpitOverview(selectRoute);
 
   // MutationObserver: re-apply visibility after DOM changes (e.g. dynamically loaded modules)
   let observerRunning = false;
@@ -925,6 +1021,7 @@ export function initWorkspaceRouter() {
   observer.observe(document.querySelector("main") || document.body, { childList: true, subtree: true });
 
   refreshTimer = window.setInterval(() => {
+    if (document.hidden) return;
     probeContracts(currentArea);
     if (currentArea === "settings") refreshSettings();
     if (currentArea === "review") refreshReview();
@@ -932,5 +1029,9 @@ export function initWorkspaceRouter() {
 
   window.addEventListener("beforeunload", () => refreshTimer && clearInterval(refreshTimer), { once: true });
 
-  window.MHRNWorkspaceArchitecture = { selectRoute, areas: AREAS, refreshContracts: probeContracts };
+  window.MHRNWorkspaceArchitecture = {
+    selectRoute, areas: AREAS, refreshContracts: probeContracts,
+    navigationEntries: COCKPIT.entries, groups: COCKPIT.groups, openGroup, cockpitQuestionEntries, focusCockpitQuestion,
+    back: () => history.state?.mhrnDepth > 0 ? history.back() : selectRoute("dashboard", "overview", "replace"),
+  };
 }

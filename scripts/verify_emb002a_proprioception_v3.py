@@ -5,6 +5,9 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
+import subprocess
+from collections.abc import Mapping
 from pathlib import Path
 from typing import Any
 
@@ -23,6 +26,61 @@ def read_json(path: Path) -> dict[str, Any]:
 
 def sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+FROZEN_SOURCE_PATHS = {
+    "canonical_embodiment_source": "src/research/connectome_embodiment.py",
+    "runner_source": "scripts/run_emb002a_proprioception_v3.py",
+    "preregistration": "research/preregistrations/PREREG-EMB002A-PROPRIOCEPTION-DIRECT-V3.json",
+}
+
+
+def verify_frozen_source_hashes(
+    root: Path, source_commit: object, expected_hashes: Mapping[str, object]
+) -> None:
+    """Verify exact recorded historical Git bytes, never today's working source.
+
+    Missing history is a validation failure, not permission to rerun an experiment
+    or replace its recorded provenance.
+    """
+    if (
+        not isinstance(source_commit, str)
+        or re.fullmatch(r"[0-9a-f]{40}", source_commit) is None
+    ):
+        raise ValueError("Invalid recorded source freeze commit")
+    try:
+        kind = subprocess.run(
+            ["git", "cat-file", "-t", source_commit],
+            cwd=root,
+            check=True,
+            capture_output=True,
+            timeout=30,
+        ).stdout
+    except (OSError, subprocess.SubprocessError) as exc:
+        raise ValueError("Recorded source freeze commit is unavailable") from exc
+    if kind.strip() != b"commit":
+        raise ValueError("Recorded source freeze does not identify a Git commit")
+    for key, path in FROZEN_SOURCE_PATHS.items():
+        expected = expected_hashes.get(key)
+        if (
+            not isinstance(expected, str)
+            or re.fullmatch(r"[0-9a-f]{64}", expected) is None
+        ):
+            raise ValueError(f"Missing or invalid frozen source digest: {key}")
+        try:
+            content = subprocess.run(
+                ["git", "show", f"{source_commit}:{path}"],
+                cwd=root,
+                check=True,
+                capture_output=True,
+                timeout=30,
+            ).stdout
+        except (OSError, subprocess.SubprocessError) as exc:
+            raise ValueError(
+                f"Recorded frozen source path is unavailable: {path}"
+            ) from exc
+        if hashlib.sha256(content).hexdigest() != expected:
+            raise ValueError(f"Frozen source digest mismatch: {key}")
 
 
 def main() -> int:
@@ -88,9 +146,8 @@ def main() -> int:
     assert hashes["preregistration"] == sha256(PREREG)
     assert hashes["evaluation_data"] == sha256(OUT / "data/evaluation.json")
     assert hashes["statistics"] == sha256(OUT / "analysis/statistics.json")
-    assert hashes["canonical_embodiment_source"] == sha256(
-        ROOT / "src/research/connectome_embodiment.py"
-    )
+    # Persisted DATA bind the actual executed source, not later development.
+    verify_frozen_source_hashes(ROOT, manifest["source_freeze"]["commit"], hashes)
 
     for line in (OUT / "checksums.sha256").read_text(encoding="utf-8").splitlines():
         digest, relpath = line.split("  ", 1)

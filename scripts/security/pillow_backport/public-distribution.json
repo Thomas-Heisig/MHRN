@@ -1,0 +1,22 @@
+{
+  "temporary_backport_active": true,
+  "advisory": "CVE-2026-137940",
+  "public_default_resolver_verified": false,
+  "unverified_public_targets": [
+    "ordinary published MHRN wheel/default pip dependency resolution",
+    "CPython 3.11 and future unaudited Python ABIs",
+    "macOS and non-x86_64 platforms",
+    "ordinary Windows installation (despite verified x64 CPython 3.13 calibration) and any still-unverified installer/release channels"
+  ],
+  "scope": "Prospective release only; does not retroactively label historical releases",
+  "temporary_auto_update_disabled": true,
+  "exact_required_distribution": "Pillow==13.0.0+mhrn.cve2026137940.1",
+  "default_resolver_policy": "fail_closed_without_exact_verified_local_wheel",
+  "temporary_release_profile": "scoped_source_native_installer",
+  "verified_runtime_scope": [
+    "linux-x86_64-cpython313-native",
+    "windows-amd64-cpython313-native"
+  ],
+  "official_fixed_release_to_reverify": "13.1.0",
+  "global_release_authorized": false
+}

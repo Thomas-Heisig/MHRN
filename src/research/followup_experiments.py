@@ -10,7 +10,7 @@ import random
 import statistics
 import time
 from pathlib import Path
-from typing import Any, Mapping, cast
+from typing import Any, Mapping
 
 from src.core import NeuralNetwork
 from src.core.synapse import SynapseConfig
@@ -192,8 +192,8 @@ def run_generalization(
                     initial_weights,
                     trained_weights,
                 )
-                validation = cast(dict[str, object], partition_results["validation"])
-                holdout = cast(dict[str, object], partition_results["holdout"])
+                validation = partition_results["validation"]
+                holdout = partition_results["holdout"]
                 runs.append(
                     ScientificRun(
                         "EXP-GENL-0001",
@@ -223,23 +223,23 @@ def run_generalization(
                             "probe_after_training_only": True,
                             "partition_counts_are_declared": False,
                             "validation_episodes_executed": int(
-                                cast(int, validation["episodes_executed"])
+                                validation["episodes_executed"]
                             ),
                             "holdout_episodes_executed": int(
-                                cast(int, holdout["episodes_executed"])
+                                holdout["episodes_executed"]
                             ),
                             "validation_success_fraction": float(
-                                cast(float, validation["success_fraction"])
+                                validation["success_fraction"]
                             ),
                             "holdout_success_fraction": float(
-                                cast(float, holdout["success_fraction"])
+                                holdout["success_fraction"]
                             ),
                             "baseline_probes_executed": 1
-                            + cast(int, validation["episodes_executed"])
-                            + cast(int, holdout["episodes_executed"]),
+                            + int(validation["episodes_executed"])
+                            + int(holdout["episodes_executed"]),
                             "post_training_probes_executed": 1
-                            + cast(int, validation["episodes_executed"])
-                            + cast(int, holdout["episodes_executed"]),
+                            + int(validation["episodes_executed"])
+                            + int(holdout["episodes_executed"]),
                         },
                         "",
                         "",

@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "reviewed_integration_base": "55f7fa51b23dcf9e85d4cd9872ac7d9119db8444",
+  "editorial_source_snapshot": "f0079d0b3e961418904d574717f4a3dc7b87ebdb",
+  "source_documents_hash_verified": 25,
+  "exact_question_positions": 136,
+  "historical_question_labels": 6,
+  "historical_hypotheses": 6,
+  "heading_count": 340,
+  "relative_markdown_links_verified": 785,
+  "accessible_svg_count": 8,
+  "original_publication_registry_protocols_unchanged": true,
+  "scientific_experiment_execution": false,
+  "original_publication_pointer_unchanged": true,
+  "validation_scope": "editorial source integrity, local links, structure; not scientific evidence or release readiness"
+}

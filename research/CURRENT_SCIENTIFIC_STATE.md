@@ -29,11 +29,14 @@ Profilen getrennt; private Kontaktdaten aus dem ORCID-Datensatz werden nicht
 gespeichert.
 Für GitHub-Release-Archive ist `.zenodo.json` mit derselben öffentlichen
 ORCID-Creator-Verknüpfung hinterlegt. Der Alpha.6-Software-Record ist unter `https://zenodo.org/records/22860683`
-mit Versions-DOI `10.5281/zenodo.22860683` verifiziert. Alpha.7 und der
-separate Publikations-DOI von Edition 1.8 bleiben ausstehend; ein Software-DOI
+mit Versions-DOI `10.5281/zenodo.22860683` verifiziert. Alpha.7 und Alpha.8
+sind ebenfalls veröffentlicht; zuletzt verifizierter Software-DOI:
+`10.5281/zenodo.23437187`. Der separate Publikations-DOI von Edition 1.8
+bleibt ausstehend; ein Software-DOI
 ist weder Publikations-Peer-Review noch EVID.
-Das öffentliche OSF-Projekt ist als Forschungs-/Provenienzressource unter
-`https://osf.io/p34uq/` verknüpft.
+Das öffentliche OSF-Autorenprofil ist unter
+`https://osf.io/user/p34uq` verknüpft; ein öffentliches OSF-Projekt oder eine
+OSF-Registrierung für MHRN ist nicht verifiziert.
 
 Der aktuelle Hugging-Face-Publikationsnamespace ist `ThomasHeisig`; die
 historischen `superdigger`-Pfade bleiben als Legacy-Provenienz erhalten.

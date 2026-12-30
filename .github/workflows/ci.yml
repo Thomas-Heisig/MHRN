@@ -17,7 +17,7 @@ name: Continuous Integration
 
 on:
   push:
-    branches: [main, develop]
+    branches: [main, develop, dot/verified-linux-ci-pillow-20261229]
   pull_request:
     branches: [main, develop]
   schedule:
@@ -59,11 +59,19 @@ jobs:
           cache-dependency-path: |
             pyproject.toml
             requirements.txt
+      - name: Prepare verified native Pillow backport
+        uses: ./.github/actions/mhrn-pillow-backport
+        with:
+          phase: prepare
       - name: Install project and development tools
         run: |
           python -m pip install --upgrade pip setuptools wheel
           python -m pip install -e ".[dev,docs]"
           python -m pip install pre-commit bandit
+      - name: Verify actual installed Pillow backport
+        uses: ./.github/actions/mhrn-pillow-backport
+        with:
+          phase: verify
       - name: Black (src + tests + scripts)
         run: python -m black --check --diff src tests scripts
       - name: Ruff (fast linter + isort)
@@ -100,10 +108,18 @@ jobs:
           cache-dependency-path: |
             pyproject.toml
             requirements.txt
+      - name: Prepare verified native Pillow backport
+        uses: ./.github/actions/mhrn-pillow-backport
+        with:
+          phase: prepare
       - name: Install Wave 4 contract dependencies
         run: |
           python -m pip install --upgrade pip setuptools wheel
           python -m pip install -e ".[dev]"
+      - name: Verify actual installed Pillow backport
+        uses: ./.github/actions/mhrn-pillow-backport
+        with:
+          phase: verify
       - name: Gate 1 - canonical import direction
         run: python scripts/check_canonical_imports.py
       - name: Gate 2 - byte-identical CUDA kernel freeze
@@ -135,10 +151,18 @@ jobs:
           cache-dependency-path: |
             pyproject.toml
             requirements.txt
+      - name: Prepare verified native Pillow backport
+        uses: ./.github/actions/mhrn-pillow-backport
+        with:
+          phase: prepare
       - name: Install Frozen-Environment contract dependencies
         run: |
           python -m pip install --upgrade pip setuptools wheel
           python -m pip install -e ".[dev]"
+      - name: Verify actual installed Pillow backport
+        uses: ./.github/actions/mhrn-pillow-backport
+        with:
+          phase: verify
       - name: Frozen-Environment contract tests
         run: |
           python -m pytest -q \
@@ -175,10 +199,18 @@ jobs:
           cache-dependency-path: |
             pyproject.toml
             requirements.txt
+      - name: Prepare verified native Pillow backport
+        uses: ./.github/actions/mhrn-pillow-backport
+        with:
+          phase: prepare
       - name: Install project and development tools
         run: |
           python -m pip install --upgrade pip setuptools wheel
           python -m pip install -e ".[dev,docs]"
+      - name: Verify actual installed Pillow backport
+        uses: ./.github/actions/mhrn-pillow-backport
+        with:
+          phase: verify
       - name: Mypy (full src/)
         run: python -m mypy src/
       - name: Pyright (pyrightconfig.json scope)
@@ -219,10 +251,18 @@ jobs:
         with:
           python-version: "3.13"
           cache: pip
+      - name: Prepare verified native Pillow backport
+        uses: ./.github/actions/mhrn-pillow-backport
+        with:
+          phase: prepare
       - name: Install tools
         run: |
           python -m pip install --upgrade pip
           python -m pip install -e ".[docs]" bandit pip-audit
+      - name: Verify actual installed Pillow backport
+        uses: ./.github/actions/mhrn-pillow-backport
+        with:
+          phase: verify
       - name: Bandit SAST (src/)
         run: python -m bandit -c pyproject.toml -r src/ -ll -f json -o bandit-results.json
       - name: Upload Bandit report
@@ -231,12 +271,23 @@ jobs:
         with:
           name: bandit-results
           path: bandit-results.json
-      - name: pip-audit
+      - name: Strict unfiltered published-version audit of verified native backport
         run: |
-          # CVE-2026-137940 is present in the latest Pillow release but has no
-          # fix version. MHRN does not import Pillow/PIL or accept image uploads;
-          # retain a visible waiver rather than silently disabling pip-audit.
-          python -m pip_audit --skip-editable --ignore-vuln CVE-2026-137940
+          python -I scripts/security/pillow_backport/calibrate.py verify --output "$MHRN_BACKPORT_DIR"
+      - name: Security gate fail-closed negative controls
+        run: python scripts/security/pillow_backport/check_controls.py --output "$MHRN_BACKPORT_DIR"
+      - name: Upload complete strict audit and actual mitigation receipt
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: strict-pillow-mitigation-audit
+          path: |
+            ${{ env.MHRN_BACKPORT_DIR }}/build-receipt.json
+            ${{ env.MHRN_BACKPORT_DIR }}/installed-receipt.json
+            ${{ env.MHRN_BACKPORT_DIR }}/actual-published-versions.txt
+            ${{ env.MHRN_BACKPORT_DIR }}/strict-unfiltered-pip-audit.json
+            ${{ env.MHRN_BACKPORT_DIR }}/local-audit-receipt.json
+          retention-days: 7
       - name: Summary
         if: always()
         run: echo "### Security scan completed" >> $GITHUB_STEP_SUMMARY
@@ -260,16 +311,26 @@ jobs:
           cache-dependency-path: |
             pyproject.toml
             requirements.txt
+      - name: Prepare verified native Pillow backport
+        uses: ./.github/actions/mhrn-pillow-backport
+        with:
+          phase: prepare
       - name: Install project and dev dependencies
         run: |
           python -m pip install --upgrade pip setuptools wheel
           python -m pip install -e ".[dev,docs]"
+      - name: Verify actual installed Pillow backport
+        uses: ./.github/actions/mhrn-pillow-backport
+        with:
+          phase: verify
       - name: Smoke tests
         run: python -m pytest -m "smoke" -v --tb=short --junit-xml=test-results-smoke.xml
       - name: Full test suite (excluding slow)
         run: python -m pytest -m "not slow" -v --tb=short --junit-xml=test-results-fast.xml --cov=src --cov-report=xml:coverage.xml --cov-report=term-missing:skip-covered
       - name: Slow tests
         run: python -m pytest -m "slow" -v --tb=short --junit-xml=test-results-slow.xml
+      - name: Reverify actual installed artifact after all tests
+        run: python -I scripts/security/pillow_backport/install_guard.py verify --output "$MHRN_BACKPORT_DIR"
       - name: Upload test results
         if: always()
         uses: actions/upload-artifact@v7
@@ -306,6 +367,10 @@ jobs:
           python-version: "3.13"
           cache: pip
           cache-dependency-path: pyproject.toml
+      - name: Prepare verified native Pillow backport
+        uses: ./.github/actions/mhrn-pillow-backport
+        with:
+          phase: prepare
       - name: Install browser check dependencies
         run: |
           python -m pip install --upgrade pip setuptools wheel
@@ -319,6 +384,10 @@ jobs:
             fi
           done
           python -m playwright install --with-deps chromium
+      - name: Verify actual installed Pillow backport
+        uses: ./.github/actions/mhrn-pillow-backport
+        with:
+          phase: verify
       - name: Run Chromium dashboard smoke check
         run: python scripts/browser_check.py
       - name: Set up Node.js 22
@@ -330,6 +399,8 @@ jobs:
         run: npm ci
       - name: Run dashboard Chromium E2E suite
         run: npx playwright install --with-deps chromium && npm run test:e2e
+      - name: Reverify actual installed artifact after browser tests
+        run: python -I scripts/security/pillow_backport/install_guard.py verify --output "$MHRN_BACKPORT_DIR"
       - name: Upload browser reports and failure traces
         if: always()
         uses: actions/upload-artifact@v7
@@ -357,10 +428,18 @@ jobs:
           cache-dependency-path: |
             pyproject.toml
             requirements.txt
+      - name: Prepare verified native Pillow backport
+        uses: ./.github/actions/mhrn-pillow-backport
+        with:
+          phase: prepare
       - name: Install project and development tools
         run: |
           python -m pip install --upgrade pip setuptools wheel
           python -m pip install -e ".[dev]"
+      - name: Verify actual installed Pillow backport
+        uses: ./.github/actions/mhrn-pillow-backport
+        with:
+          phase: verify
       - name: Run opt-in large storage tests
         env:
           BRAIN5D_RUN_LARGE_STORAGE_TESTS: "1"
@@ -392,11 +471,16 @@ jobs:
       - name: Install Python and project
         run: |
           apt-get update
-          DEBIAN_FRONTEND=noninteractive apt-get install -y python3 python3-pip python3-venv
+          DEBIAN_FRONTEND=noninteractive apt-get install -y python3 python3-pip python3-venv python3-dev gcc libc6-dev binutils patch
           python3 -m venv /opt/mhrn-venv
+          BACKPORT=/tmp/mhrn-pillow-cuda
+          /opt/mhrn-venv/bin/python -I scripts/security/pillow_backport/install_guard.py prepare --output "$BACKPORT"
+          export PIP_CONSTRAINT="$BACKPORT/pillow-constraint.txt"
           /opt/mhrn-venv/bin/python -m pip install --upgrade pip setuptools wheel
           /opt/mhrn-venv/bin/python -m pip install -e .
           /opt/mhrn-venv/bin/python -m pip install pytest
+          /opt/mhrn-venv/bin/python -I scripts/security/pillow_backport/install_guard.py verify --output "$BACKPORT"
+          echo "PIP_CONSTRAINT=$PIP_CONSTRAINT" >> "$GITHUB_ENV"
       - name: CPU reference determinism and fail-closed CUDA parity
         run: |
           /opt/mhrn-venv/bin/python -m pytest -q \
@@ -405,6 +489,15 @@ jobs:
             tests/test_playground_cuda_fail_closed.py
       - name: Assemble generated Playground PTX
         run: /opt/mhrn-venv/bin/python scripts/validate_playground_ptx.py
+      - name: Reverify actual CUDA-container CPython runtime after tests
+        run: /opt/mhrn-venv/bin/python -I scripts/security/pillow_backport/install_guard.py verify --output /tmp/mhrn-pillow-cuda
+      - name: Upload actual CUDA-container Pillow receipt
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: verified-pillow-cuda-ptxas
+          path: /tmp/mhrn-pillow-cuda/installed-receipt.json
+          retention-days: 7
       - name: Upload measured ptxas artifacts
         if: always()
         uses: actions/upload-artifact@v7
@@ -428,10 +521,18 @@ jobs:
           cache-dependency-path: |
             pyproject.toml
             requirements.txt
+      - name: Prepare verified native Pillow backport
+        uses: ./.github/actions/mhrn-pillow-backport
+        with:
+          phase: prepare
       - name: Install project and development tools
         run: |
           python -m pip install --upgrade pip setuptools wheel
           python -m pip install -e ".[dev,docs]"
+      - name: Verify actual installed Pillow backport
+        uses: ./.github/actions/mhrn-pillow-backport
+        with:
+          phase: verify
       - name: Scientific Integrity Gate
         run: >-
           python -m pytest -q
@@ -470,10 +571,18 @@ jobs:
           python-version: "3.13"
           cache: pip
           cache-dependency-path: pyproject.toml
+      - name: Prepare verified native Pillow backport
+        uses: ./.github/actions/mhrn-pillow-backport
+        with:
+          phase: prepare
       - name: Install project
         run: |
           python -m pip install --upgrade pip setuptools wheel
           python -m pip install -e ".[dev]"
+      - name: Verify actual installed Pillow backport
+        uses: ./.github/actions/mhrn-pillow-backport
+        with:
+          phase: verify
       - name: Generate repository catalog audit report
         run: python scripts/generate_catalog_audit_report.py
       - name: Upload catalog audit reports
@@ -500,6 +609,10 @@ jobs:
         uses: actions/setup-python@v7
         with:
           python-version: "3.13"
+      - name: Prepare verified native Pillow backport
+        uses: ./.github/actions/mhrn-pillow-backport
+        with:
+          phase: prepare
       - name: Build wheel
         run: |
           python -m pip install --upgrade pip build
@@ -509,11 +622,24 @@ jobs:
           python -m pip install dist/*.whl
           cd "$(mktemp -d)"
           python -c "from src.version import BRAIN5D_VERSION; from src.dashboard import file_rendering; from pathlib import Path; assert Path(file_rendering.__file__).with_name('static').joinpath('file-renderer.js').is_file(); print(BRAIN5D_VERSION)"
+      - name: Verify actual installed Pillow backport
+        uses: ./.github/actions/mhrn-pillow-backport
+        with:
+          phase: verify
       - name: Upload wheel artifact
         uses: actions/upload-artifact@v7
         with:
           name: wheel
           path: dist/*.whl
+      - name: Upload attested Linux CI backport companion (not public release)
+        uses: actions/upload-artifact@v7
+        with:
+          name: linux-ci-pillow-backport-companion
+          path: |
+            ${{ env.MHRN_BACKPORT_DIR }}/pillow-*.whl
+            ${{ env.MHRN_BACKPORT_DIR }}/build-receipt.json
+            ${{ env.MHRN_BACKPORT_DIR }}/installed-receipt.json
+          retention-days: 7
       - name: Summary
         run: |
           echo "### Build successful" >> $GITHUB_STEP_SUMMARY
@@ -544,6 +670,7 @@ jobs:
           cache-to: type=gha,mode=max
       - name: Verify Docker image runs
         run: |
+          docker run --rm mhrn:ci python -I scripts/security/pillow_backport/install_guard.py verify-attested --output /opt/mhrn-backport
           docker run --rm mhrn:ci python -c "
           from src.core.neuron import Neuron;
           from src.core.network import NeuralNetwork;
@@ -551,6 +678,24 @@ jobs:
           from src.homeostasis.engine import HomeostasisEngine;
           print('Docker image OK');
           "
+      - name: Strict unfiltered actual Docker runtime dependency audit
+        run: |
+          mkdir -p docker-security-receipts
+          docker run --rm -v "$PWD/docker-security-receipts:/receipts" mhrn:ci sh -c '
+            status=0
+            python -m pip install --no-cache-dir pip-audit && python -I scripts/security/pillow_backport/install_guard.py audit-attested --output /opt/mhrn-backport || status=$?
+            for file in build-receipt.json installed-receipt.json technical-audit-receipt.json strict-unfiltered-pip-audit.json actual-published-versions.txt pip-audit-stderr.txt; do
+              if [ -f "/opt/mhrn-backport/$file" ]; then cp "/opt/mhrn-backport/$file" /receipts/ || exit 1; fi
+            done
+            exit "$status"
+          '
+      - name: Upload Docker actual runtime and raw dependency audit receipts
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: docker-verified-pillow-and-audit
+          path: docker-security-receipts/
+          retention-days: 7
       - name: Summary
         run: |
           echo "### Docker build passed" >> $GITHUB_STEP_SUMMARY
@@ -567,10 +712,18 @@ jobs:
         uses: actions/setup-python@v7
         with:
           python-version: "3.13"
+      - name: Prepare verified native Pillow backport
+        uses: ./.github/actions/mhrn-pillow-backport
+        with:
+          phase: prepare
       - name: Install documentation check dependencies
         run: |
           python -m pip install --upgrade pip setuptools wheel
           python -m pip install -e ".[dev,docs]"
+      - name: Verify actual installed Pillow backport
+        uses: ./.github/actions/mhrn-pillow-backport
+        with:
+          phase: verify
       - name: Check documentation links and consistency
         run: |
           python scripts/check_doc_consistency.py --check-tests
@@ -615,7 +768,7 @@ jobs:
           done
           echo "" >> $GITHUB_STEP_SUMMARY
           if [ "$ALL_PASSED" = true ]; then
-            echo "**All CI checks passed!**" >> $GITHUB_STEP_SUMMARY
+            echo "**All applicable Linux technical CI checks passed. This is not global distribution or scientific release authorization.**" >> $GITHUB_STEP_SUMMARY
           else
             echo "**Some checks did not pass — review logs above.**" >> $GITHUB_STEP_SUMMARY
             exit 1

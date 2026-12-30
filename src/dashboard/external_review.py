@@ -74,9 +74,12 @@ def build_external_review_status(repository_root: Path) -> dict[str, Any]:
             repository_root / "research/external_review/deployment_readiness.json"
         )
         try:
-            readiness = json.loads(readiness_path.read_text(encoding="utf-8"))
-            if not isinstance(readiness, dict):
+            raw_readiness: object = json.loads(
+                readiness_path.read_text(encoding="utf-8")
+            )
+            if not isinstance(raw_readiness, dict):
                 raise ValueError("Invalid deployment readiness")
+            readiness = cast(dict[str, Any], raw_readiness)
             if (
                 readiness.get("schema_version") != 1
                 or readiness.get("owner") != "research.external_review"
@@ -85,8 +88,11 @@ def build_external_review_status(repository_root: Path) -> dict[str, Any]:
             ):
                 raise ValueError("Invalid deployment readiness authority")
             status["deployment_readiness"] = readiness
+            public_address: object = readiness.get("public_address", {})
+            if not isinstance(public_address, dict):
+                raise ValueError("Invalid public review address")
             status["public_deployment"] = (
-                readiness.get("public_address", {}).get("live_verified", False) is True
+                cast(dict[str, object], public_address).get("live_verified") is True
             )
         except (OSError, json.JSONDecodeError, ValueError, TypeError):
             status["deployment_readiness"] = {
@@ -98,9 +104,12 @@ def build_external_review_status(repository_root: Path) -> dict[str, Any]:
             repository_root / "research/external_review/administration_programme.json"
         )
         try:
-            administration = json.loads(administration_path.read_text(encoding="utf-8"))
-            if not isinstance(administration, dict):
+            raw_administration: object = json.loads(
+                administration_path.read_text(encoding="utf-8")
+            )
+            if not isinstance(raw_administration, dict):
                 raise ValueError("Invalid administration programme")
+            administration = cast(dict[str, Any], raw_administration)
             if (
                 administration.get("schema_version") != 1
                 or administration.get("owner") != "research.external_review"
@@ -119,9 +128,12 @@ def build_external_review_status(repository_root: Path) -> dict[str, Any]:
             repository_root / "research/external_review/qualified_review_status.json"
         )
         try:
-            qualified = json.loads(qualified_status_path.read_text(encoding="utf-8"))
-            if not isinstance(qualified, dict):
+            raw_qualified: object = json.loads(
+                qualified_status_path.read_text(encoding="utf-8")
+            )
+            if not isinstance(raw_qualified, dict):
                 raise ValueError("Invalid qualified review status")
+            qualified = cast(dict[str, Any], raw_qualified)
             if (
                 qualified.get("schema_version") != 1
                 or qualified.get("owner") != "research.external_review"
@@ -141,9 +153,10 @@ def build_external_review_status(repository_root: Path) -> dict[str, Any]:
                 raise ValueError("Qualified AI external review artifact mismatch")
             if qualified.get("status") == "NOT_OBTAINED" and reviews != []:
                 raise ValueError("Qualified reviews may not be inferred")
-            ethics = qualified.get("institutional_ethics")
-            if not isinstance(ethics, dict):
+            raw_ethics: object = qualified.get("institutional_ethics")
+            if not isinstance(raw_ethics, dict):
                 raise ValueError("Institutional ethics status is invalid")
+            ethics = cast(dict[str, object], raw_ethics)
             if (
                 qualified.get("status") == "NOT_OBTAINED"
                 and ethics.get("status") != "NOT_RECORDED"

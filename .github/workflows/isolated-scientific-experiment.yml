@@ -18,59 +18,54 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 jobs:
   isolated-experiment:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    env:
+      MHRN_RUNNER: ${{ inputs.runner }}
+      MHRN_VERIFIER: ${{ inputs.verifier }}
+      MHRN_EXPERIMENT_ID: ${{ inputs.experiment_id }}
+      MHRN_REGRESSION_TESTS: ${{ inputs.regression_tests }}
     steps:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
+          persist-credentials: false
       - uses: actions/setup-python@v7
         with:
           python-version: '3.13'
           cache: pip
+      - name: Validate exact registered protocol and detect existing DATA
+        id: protocol
+        run: python -m scripts.authorize_isolated_experiment protocol
+      - name: Prepare verified local Linux Pillow backport
+        uses: ./.github/actions/mhrn-pillow-backport
+        with:
+          phase: prepare
       - name: Install
         run: python -m pip install -e '.[dev,docs]'
-      - name: Prove scientific source digest unchanged
-        run: |
-          python - <<'PY'
-          import json
-          from pathlib import Path
-          from src.dashboard.verification import compute_source_tree_digest
-
-          root = Path(".").resolve()
-          artifact = json.loads(
-              (root / "research/generated/verification/phase_b_gate_status.json")
-              .read_text(encoding="utf-8")
-          )
-          assert (
-              compute_source_tree_digest(root)
-              == artifact["source_freeze"]["tested_tree_digest"]
-          )
-          PY
-      - name: Verify regressions
-        shell: bash
-        run: python -m pytest -q ${{ inputs.regression_tests }}
-      - name: Assert primary checkout clean before execution
-        shell: bash
-        run: test -z "$(git status --porcelain --untracked-files=all)"
-      - name: Execute in isolated worktree
-        shell: bash
-        run: |
-          python scripts/run_experiment_isolated.py \
-            --runner '${{ inputs.runner }}' \
-            --verifier '${{ inputs.verifier }}' \
-            --experiment-id '${{ inputs.experiment_id }}' \
-            --export-dir "$RUNNER_TEMP/isolated-experiment"
-      - name: Assert primary checkout clean after execution
-        shell: bash
-        run: test -z "$(git status --porcelain --untracked-files=all)"
-      - name: Upload verified experiment bundle
+      - name: Verify the actual installed runtime
+        uses: ./.github/actions/mhrn-pillow-backport
+        with:
+          phase: verify
+      - name: Verify registered regression tests
+        run: python -m scripts.authorize_isolated_experiment regressions
+      - name: Verify already persisted DATA without rerunning
+        if: steps.protocol.outputs.persisted == 'true'
+        run: python -m scripts.authorize_isolated_experiment verify-existing
+      - name: Authorize exact current global gate, execute and revalidate before publishing
+        if: steps.protocol.outputs.persisted != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -m scripts.authorize_isolated_experiment execute
+      - name: Upload newly verified experiment bundle
+        if: steps.protocol.outputs.persisted != 'true'
         uses: actions/upload-artifact@v7
         with:
-          name: ${{ inputs.experiment_id }}
+          name: ${{ steps.protocol.outputs.experiment_id }}
           path: ${{ runner.temp }}/isolated-experiment/
           if-no-files-found: error
           retention-days: 14

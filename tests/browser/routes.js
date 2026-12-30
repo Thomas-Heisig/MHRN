@@ -2,10 +2,16 @@ import { expect } from '@playwright/test';
 
 // Exercise visible public navigation rather than clicking hidden legacy buttons.
 export async function selectRoute(page, area, route = 'overview') {
-  await page.locator(`[data-mhrn-area="${area}"]`).click();
-  if (route !== 'overview') {
-    await page.locator(`[data-area-overview="${area}"] [data-route-card="${route}"]`).click();
+  const entry = await page.evaluate(({area, route}) => window.MHRNWorkspaceArchitecture.navigationEntries.find(item => item.area === area && item.route === route), {area, route});
+  if (!entry) throw new Error(`Unknown route ${area}/${route}`);
+  const menu = page.locator('#mhrn-menu-toggle');
+  if (await page.locator("body").getAttribute("data-current-group") !== entry.group) {
+    if (!(await page.locator(`[data-mhrn-group="${entry.group}"]`).isVisible()) && await menu.isVisible()) await menu.click();
+    await page.locator(`[data-mhrn-group="${entry.group}"]`).click();
   }
+  const target = page.locator(`[data-cockpit-route="${area}/${route}"]`);
+  if (!(await target.isVisible())) await target.locator('xpath=ancestor::details').locator('summary').click();
+  await target.click();
   await expect(page.locator('body')).toHaveAttribute('data-current-area', area);
   await expect(page.locator('body')).toHaveAttribute('data-current-route', route);
 }

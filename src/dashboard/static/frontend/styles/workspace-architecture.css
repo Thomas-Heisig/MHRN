@@ -139,3 +139,27 @@ main{width:min(calc(100% - var(--gutter)*2 - var(--mhrn-sidebar-width)),var(--ma
 /* Keep all runtime controls accessible below measured responsive chrome. */
 body .brain5d-primary-nav { bottom:var(--mhrn-footer-height,70px); }
 main { padding-bottom:calc(var(--mhrn-footer-height,70px) + 30px); }
+
+/* Cockpit v2 — seven primary areas, one progressively disclosed route rail. */
+body[data-cockpit=true] .mhrn-context-nav{display:none!important}
+body[data-cockpit=true] .brain5d-primary-nav>button{min-height:54px!important;text-align:left;white-space:normal;overflow-wrap:anywhere;}
+body[data-cockpit=true] .brain5d-primary-nav .mhrn-nav-copy strong{font-size:.84rem;line-height:1.2}
+body[data-cockpit=true] .brain5d-primary-nav .mhrn-nav-copy span{font-size:.63rem;line-height:1.25;color:var(--ink-2)}
+.cockpit-mobile-toggle{display:none}
+.mhrn-cockpit-context{display:flex;align-items:flex-start;gap:8px;flex-wrap:wrap;padding:9px 0;margin:6px 0 12px;border-bottom:1px solid var(--rule);min-width:0}
+.mhrn-cockpit-context details{min-width:0;max-width:100%;border:1px solid var(--rule);border-radius:var(--r-md);background:var(--paper-2);flex:0 1 auto}
+.mhrn-cockpit-context summary{padding:10px 12px;min-height:44px;cursor:pointer;font-weight:650;color:var(--ink);font-size:.83rem}
+.cockpit-context-links{display:flex;flex-wrap:wrap;gap:5px;padding:0 8px 8px;max-width:100%}
+.cockpit-context-links button{min-height:44px;max-width:100%;white-space:normal;text-align:left;overflow-wrap:anywhere;padding:8px 10px;font-size:.78rem;color:var(--ink);background:var(--paper);border:1px solid var(--rule-2)}
+.cockpit-context-links button[aria-current=page]{border:2px solid var(--accent);background:var(--accent-wash);font-weight:700}
+.mhrn-cockpit-context button:focus-visible,.mhrn-cockpit-context summary:focus-visible,.brain5d-primary-nav button:focus-visible,#cockpit-summary button:focus-visible,#cockpit-rq-matrix button:focus-visible{outline:2px solid var(--accent-2);outline-offset:2px}
+.cockpit-intro{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 0}
+.cockpit-intro h2{font-size:clamp(1.2rem,2.4vw,1.8rem);margin:4px 0}.cockpit-intro p{max-width:60ch;margin:4px 0;color:var(--ink-2)}.cockpit-intro>div:last-child{display:grid;gap:6px}
+.cockpit-summary-grid,.cockpit-work-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;margin:12px 0}
+.cockpit-summary-grid>article,.cockpit-work-grid>article,#cockpit-rq-matrix{min-width:0;overflow-wrap:anywhere;background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--r-md);padding:14px;color:var(--ink)}
+.cockpit-summary-grid>article{display:flex;flex-direction:column;gap:8px}.cockpit-label{font-size:.78rem;font-weight:700;color:var(--ink-2)}.cockpit-summary-grid h3{margin:0;font-size:1.15rem;line-height:1.35}.cockpit-summary-grid dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px;margin:0;font-size:.78rem}.cockpit-summary-grid dd{margin:0;font-weight:650}.cockpit-summary-grid small{margin-top:auto;color:var(--ink-2);line-height:1.4}.cockpit-summary-grid button,.cockpit-work-grid button,.cockpit-pagination button{min-height:44px;white-space:normal;margin:3px 4px 3px 0;padding:8px 12px}.cockpit-work-grid svg{display:block;width:100%;height:auto;color:var(--accent);max-height:160px}.cockpit-work-grid p,.cockpit-work-grid li{font-size:.84rem;line-height:1.45}
+.cockpit-matrix-controls{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0}.cockpit-matrix-controls label{display:grid;gap:4px;flex:1 1 150px;min-width:0}.cockpit-matrix-controls input,.cockpit-matrix-controls select{width:100%;min-width:0;min-height:44px}.cockpit-table-scroll{max-width:100%;overflow:auto}.cockpit-table-scroll table{border-collapse:collapse;width:100%;min-width:640px;font-size:.85rem;line-height:1.5}.cockpit-table-scroll th,.cockpit-table-scroll td{padding:9px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}.cockpit-table-scroll th[scope=row]{max-width:42ch;font-weight:600}.cockpit-table-scroll caption{text-align:left;color:var(--ink-2)}.cockpit-pagination{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0}
+@media (max-width:720px){body[data-cockpit=true] .cockpit-mobile-toggle{display:inline-flex!important}body[data-cockpit=true] .brain5d-primary-nav{display:none!important}body[data-cockpit=true] .brain5d-primary-nav.cockpit-menu-open{display:flex!important;flex-direction:column!important;max-height:55vh;overflow-y:auto!important;overflow-x:hidden!important}body[data-cockpit=true] .brain5d-primary-nav>button{width:100%!important;min-width:0;flex:0 0 auto}.mhrn-cockpit-context{display:grid;grid-template-columns:minmax(0,1fr)}.cockpit-context-links{display:grid;grid-template-columns:minmax(0,1fr)}.cockpit-summary-grid,.cockpit-work-grid{grid-template-columns:minmax(0,1fr)}.cockpit-intro{display:grid}.mhrn-breadcrumb-bar{flex-wrap:wrap;line-height:1.4}}
+@media(prefers-reduced-motion:reduce){.mhrn-cockpit-context *,.cockpit-summary-grid *{scroll-behavior:auto!important;transition:none!important}}
+@media print{.mhrn-cockpit-context,.cockpit-mobile-toggle,#mhrn-cockpit-search{display:none!important}}
+.cockpit-contract-details{border:1px solid var(--rule);border-radius:var(--r-md);padding:8px;margin:12px 0;background:var(--paper-2)}.cockpit-contract-details summary{cursor:pointer;min-height:44px;padding:8px;color:var(--ink);font-weight:600}.cockpit-contract-details[open] summary{margin-bottom:8px}

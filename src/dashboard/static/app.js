@@ -2357,10 +2357,12 @@ function syncAppearancePanel() {
 
 // Initial sync when settings panel is shown
 document.addEventListener('click', (e) => {
-  if (e.target.closest('[data-mhrn-area="settings"]') || e.target.closest('[data-area-route="appearance"]')) {
+  if (e.target.closest('[data-cockpit-route="settings/appearance"]') || e.target.closest('[data-mhrn-area="settings"]') || e.target.closest('[data-area-route="appearance"]')) {
     setTimeout(syncAppearancePanel, 100);
   }
 });
+
+window.addEventListener('mhrn:route', event => { if(event.detail.area==='settings' && event.detail.route==='appearance') syncAppearancePanel(); });
 
 function setupAccessibilityToggle() {
   const btn = $('accessibility-toggle');
@@ -2420,8 +2422,9 @@ function setupGlobalChrome() {
     embodiment: ['Embodiment Workspace', 'Zeigt ausschließlich publizierte Sensor-, Aktuator-, Episoden- und Reward-Metriken. Unconfigured ist kein simulierter Zustand.'],
   };
 
-  home?.addEventListener('click', () => document.querySelector('.tab-btn[data-tab="overview"]')?.click());
+  home?.addEventListener('click', () => { const router=window.MHRNWorkspaceArchitecture; if(router) router.selectRoute('dashboard','overview'); else document.querySelector('.tab-btn[data-tab="overview"]')?.click(); });
   back?.addEventListener('click', () => {
+    if(window.MHRNWorkspaceArchitecture?.back) { window.MHRNWorkspaceArchitecture.back(); return; }
     const target = document.body.dataset.previousTab || 'overview';
     document.querySelector(`.tab-btn[data-tab="${target}"]`)?.click();
   });
@@ -2431,7 +2434,7 @@ function setupGlobalChrome() {
   });
   if (localStorage.getItem(CONTRAST_KEY) === 'true') document.body.classList.add('contrast-mode');
   help?.addEventListener('click', () => {
-    const [title, text] = helpCopy[document.body.dataset.currentTab || 'overview'];
+    const [title, text] = helpCopy[document.body.dataset.currentTab || 'overview'] || ['MHRN', 'Nutze die Bereichsnavigation und die jeweiligen Hinweise.'];
     setText('context-help-title', title);
     setText('context-help-text', text);
     helpDialog?.showModal();

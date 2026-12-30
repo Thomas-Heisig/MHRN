@@ -73,8 +73,9 @@ def test_visual_shell_v2_is_visible_and_exposes_global_routes() -> None:
         "old",
     ):
         assert f"  {area}: {{" in router
-    assert 'data-mhrn-area="${id}"' in router
-    assert "selectRoute(button.dataset.mhrnArea" in router
+    assert 'data-mhrn-group="${group.id}"' in router
+    assert "openGroup(button.dataset.mhrnGroup)" in router
+    assert "data-cockpit-route" in router
     assert "parameter-inspector-card" in router
     assert "/api/research/reviews" in router
     assert "#control-causal-flow,#runtime-control-card" in router

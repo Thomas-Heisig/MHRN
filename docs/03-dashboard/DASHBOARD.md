@@ -6,27 +6,28 @@ The dashboard is the operator and research interface for MHRN. It visualizes pub
 
 The current UI is a responsive, full-width workspace system with one shared visual language. Presentation layers do not manufacture scientific state and do not acquire hidden runtime authority.
 
-## Primary navigation
+## Primary navigation — Forschungscockpit
 
-Die Hauptnavigation bleibt bewusst nah an der etablierten MHRN-Struktur. Für die kommende Playground-Integration werden die aktiven Bereiche **reduziert**, während alle herausgenommenen Ansichten unter `OLD` funktionsfähig erhalten bleiben.
+Die bisherige 11-Bereiche-Routenstruktur bleibt als Kompatibilitäts- und View-Vertrag erhalten. Die Oberfläche ordnet **alle 77 bestehenden Routen (einschließlich 31 kompatibler Fachansichten mit technischer Route `old/*`)** genau einer fachlichen Heimat in sieben Hauptbereichen zu:
 
-1. **Dashboard · System & Betrieb** — Übersicht, System Info.
-2. **Wissenschaft · Evidenz & Analyse** — Übersicht, Observatory, Experimente.
-3. **Runtime & Wesen · Körper & Verhalten** — Übersicht.
-4. **Control · Steuerung & Parameter** — Übersicht, Konsole, Struktur & Lernen.
-5. **Release · Gate & Reife** — Übersicht, Gate, Releases, Vorschau, Timeline, Entwicklung, Wissenschaft, Gesamtarbeit, Roadmap.
-6. **Settings · App & Integrationen** — Übersicht, Oberfläche, AI & Chat, Integrationen, Grenzen, Parameter.
-7. **Review · Human Review & Prüfer** — Übersicht, Review Inbox, AI Reports, External Review, Prüferportal, Methoden & Ethik.
-8. **Dateien · Datei Viewer & Explorer** — Übersicht, Datei-Explorer.
-9. **Publikation · Wissenschaftliche Arbeit** — Einfach erklärt, Publikation, Paper, Open Wissenschaft, Impressum & Rechtliches.
-10. **Playground · Exploration & Baukasten** — Übersicht, Builder, Lauf & Auswertung, Sessions, Bausteine.
-11. **OLD · Archiv & Reserve** — alle übrigen früheren Ansichten, geordnet nach Dashboard, Wissenschaft, Runtime & Wesen und Control.
+1. **Cockpit** — Live-Abrufstatus, Runtime, offene Forschungsfragen, Review, Gate und Release. Keine automatische Status- oder Evidenzpromotion.
+2. **System & Steuerung** — Betrieb, Vitals, System Info, Runtime-Control, Konsole, Snapshots, Einstellungen, AI/Chat, Integrationen, Netzwerk, Parameter/Pending Changes.
+3. **Wesen & Netzwerk** — Körper/Embodiment, Verbindungen und Autorisierung, Pipeline, Clock, Selbstmodell, Neuronen/Netzwerk/Inspektor, SNN/Rekurrenz, Dynamik, Struktur/Lernen, Gedächtnis/Kognition, Profile, Symbiosis/Gateways.
+4. **Forschung & Evidenz** — vollständiger Registry-Katalog, Observatory, Experimente, DATA, EVID-Verweise, wissenschaftliche Reife. Die Registry-Projektion ist keine wissenschaftliche Interpretation eines Ergebnisses.
+5. **Review & Ethik** — Human Review, AI Reports separat, externe Prüfer, Prüferportal, Methoden & Ethik.
+6. **Entwicklung & Dokumente** — Release, Gate, CI/Source Freeze, Entwicklungstimeline, Roadmap/TODO, Dokumente, Datei-Explorer, Publikation/Reader/Papers/Open Science/Impressum.
+7. **Experimentierlabor** — Modellbaukasten, Izhikevich, PAN, Open/Closed Loop, Feedback, CUDA/Parität, Läufe, Auswertung und Sessions; der vorhandene `playground/*`-Laufvertrag bleibt getrennt vom registrierten Forschungsworkflow.
 
-`OLD` ist keine Löschung und kein technischer Rückbau. Die bisherigen Panels, Module, APIs und Datenpfade bleiben bestehen. Verschoben wird nur ihre primäre Navigation. Dazu gehören unter anderem Vitals/Organe/Gedächtnis/Struktur/Snapshot, Netzwerk/Cell Modell/Dynamik/Inspektor/Daten/Registry/SNN, die detaillierten Wesen-Ansichten sowie Runtime-/Experiment-/SNN-/Rekurrenz-Controls.
+Die sieben Einträge und ihre progressiv aufklappbaren Funktionsgruppen stammen aus `src/dashboard/static/frontend/cockpit-navigation.js`; bestehende `AREAS`-Route-IDs und View-Owner bleiben in `workspace-router.js`. Jede Route hat genau eine fachliche Heimat. Die Command-Palette durchsucht dieselbe Registry und die geladenen kanonischen RQ-/Hypothesen-IDs; private Dateien/Review-Inhalte werden nicht zusätzlich indexiert. bestehendes `selectRoute(area, route)` bleibt gültig. Direkte Links `#mhrn/<area>/<route>` und Browser-Zurück/Vorwärts benutzen die bestehende Route, ohne neue Control-Befehle auszulösen. Mobile Navigation klappt über ein Menü auf; lange Datentabellen erhalten eigene Scrollregionen.
 
-Die Parameteransicht wird aus Control in Settings eingeordnet; ihr Pending-Change-, Provenienz- und Approval-Verhalten bleibt unverändert.
+Die frühere Übersicht `old/overview` ist im Cockpit unter Ansichten & Werkzeuge aktiv erreichbar. Alle technischen Detailansichten bleiben zusätzlich unter ihrem funktionalen Hauptbereich erreichbar; dieselben Ansichten werden weder gelöscht noch doppelt implementiert. Die alten Route-IDs und `/api/playground/*` bleiben stabil. Die drei Embodiment-Detailrouten Verbindungen, Pipeline und Runtime-Clock zeigen ihre tatsächlich vorhandenen Elemente in der Anatomie statt leerer Tabs. Die Route `old/wesen-self` behält ihre URL, adressiert aber das bereits vorhandene Selbstmodell im Wesen-Workspace; damit wird der zuvor leere Zieltab korrigiert, ohne eine zweite Kopie des Selbstmodells oder neue Zustandslogik zu erzeugen. Die Funktionssuche erkennt Begriffe wie Izhikevich, Open Loop, Closed Loop, Feedback und PAN. Die strukturelle Analyse (Heatmap, Verlauf, Konfiguration) liegt als einzige bestehende Instanz in Struktur & Lernen; das Observatory entfernt beim Wechsel seine eigene vorherige Verbergung, damit die tatsächlich vorhandenen Messwerte erreichbar bleiben. Einstellungen/Parameter benutzen unverändert die vorhandenen Approval- und Provenienzgrenzen. Jeder neue Route-Schlüssel muss bei der Registry-Inventur einer bestehenden fachlichen Gruppe zugeordnet werden; andernfalls bleibt er als ungeordnet erkennbar, und die Vollständigkeitsprüfung schlägt fehl.
 
-Der neue Untertab **Paper** verweist auf die vorhandenen versionierten Arbeitsfassungen im Research-Publikationskatalog. Die Anzeige ändert weder Review-Status noch DATA/EVID-Klassifikation.
+### Quellenbindung
+
+- Runtime: vorhandenes `mhrn:global-status`-Ereignis aus `/api/status`, `/api/experiment/mode` und `/api/gate/status`. Die Abrufzeit ist nicht die Messzeit. Ohne Runtime-Indikator bleiben Messwerte unbekannt; der kleine Aktivitätsgraph enthält nur tatsächlich gelieferte, neue Tick-Samples dieser Ansicht.
+- Forschung: `/api/experiment/workflow/catalog` (alle Fragen des operativen Registry-Katalogs, Domänen, Status, DATA-Fortschritt, EVID-Verweise und Ausführungsgrenze). Das eigenständige `research/registry/philosophical_questions_claims.yaml` ist separat über den vorhandenen Datei-Explorer erreichbar und gehört nicht zu diesem Ausführungskatalog. Eine künftige typisierte, rein lesende Projektion philosophischer Fragen kann die Oberfläche erweitern; niemals als ausführbare Hypothese behandeln. Pagination/Filter ändern keine Daten. Ein EVID-Verweis ist keine gültige Human-Review-Promotion; ein unvollständiger Manifest-Scan wird markiert.
+- Review: vorhandene Inbox-Zählung aus `/api/research/reviews`, keine automatische Entscheidung.
+- Release: `release_readiness`, `ci_status` und `source_freeze` aus `/api/gate/status`. CI wird nur als bestätigt angezeigt, wenn head SHA, aktueller SHA, getesteter SHA und Source-Digest passen und kein Stale-Grund vorliegt. `/api/releases/current` ist das separate veröffentlichte Register, mit Datum und Freeze-Commit. Ein früherer Release ist kein Beweis für den aktuellen Source-Stand.
 
 ## Operator experience
 

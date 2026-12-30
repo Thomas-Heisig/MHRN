@@ -33,7 +33,7 @@ import time
 from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass, replace
 from enum import Enum
-from typing import Any, Protocol
+from typing import Any, Protocol, cast
 
 from src.runtime.backend import (
     AtomicLiveRewardExecutionBackend,
@@ -277,7 +277,7 @@ class RuntimeController:
         network: RuntimeNetworkLike,
         homeostasis: HomeostasisLike | None = None,
         *,
-        backend: object | None = None,
+        backend: ExecutionBackend | None = None,
         batch_size: int = 10,
         loop_delay_ms: float = 0.0,
         target_hz: float | None = None,
@@ -312,7 +312,9 @@ class RuntimeController:
             raise ValueError(f"target_hz must be > 0 or None, got {target_hz}")
         if max_manual_ticks <= 0:
             raise ValueError(f"max_manual_ticks must be > 0, got {max_manual_ticks}")
-        if backend is not None and not isinstance(backend, ExecutionBackend):
+        if backend is not None and not isinstance(
+            cast(object, backend), ExecutionBackend
+        ):
             raise TypeError("backend must implement ExecutionBackend")
         if backend is not None and homeostasis is not None:
             raise ValueError(

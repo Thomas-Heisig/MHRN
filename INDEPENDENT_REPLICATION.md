@@ -96,7 +96,7 @@ Suggested archival route:
 
 - Repository: https://github.com/Thomas-Heisig/MHRN
 - ORCID: https://orcid.org/0009-0002-9589-1872
-- OSF: https://osf.io/p34uq/
+- OSF author profile: https://osf.io/user/p34uq (not a project or preregistration)
 
 This call is an invitation to test the work, not a claim that external replication has already occurred.
 

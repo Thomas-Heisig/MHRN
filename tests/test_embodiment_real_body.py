@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
@@ -69,6 +70,83 @@ def test_host_snapshot_handles_platform_missing_optional_sensors(
     assert readings["temperature_c"] is None
     assert readings["fan_rpm"] is None
     assert readings["load_average"] is None
+
+
+def test_network_sensor_permission_denied_remains_unknown(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    def unavailable() -> None:
+        raise PermissionError("network introspection unavailable")
+
+    for name in ("net_if_stats", "net_if_addrs", "net_io_counters"):
+        monkeypatch.setattr(system_sensor.psutil, name, unavailable)
+    readings = host_system_readings(9)
+    assert readings["network_interfaces"] == {}
+    assert readings["network_up"] is None
+    assert readings["network_bytes_sent"] is None
+    assert readings["network_bytes_received"] is None
+    assert readings["network_packets_sent"] is None
+    assert readings["network_packets_received"] is None
+    assert readings["network_errors_in"] is None
+    assert readings["network_errors_out"] is None
+    assert isinstance(readings["memory_available_bytes"], int)
+
+
+def test_denied_addresses_preserve_measured_link_state(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    def unavailable() -> None:
+        raise PermissionError("address inspection unavailable")
+
+    monkeypatch.setattr(system_sensor.psutil, "net_if_addrs", unavailable)
+    for link_up in (True, False):
+        monkeypatch.setattr(
+            system_sensor.psutil,
+            "net_if_stats",
+            lambda up=link_up: {
+                "fixture": SimpleNamespace(isup=up, speed=100, mtu=1500)
+            },
+        )
+        readings = host_system_readings(10)
+        assert readings["network_up"] is link_up
+        assert readings["network_interfaces"] == {
+            "fixture": {
+                "is_up": link_up,
+                "speed_mbps": 100,
+                "mtu": 1500,
+                "addresses": None,
+            },
+        }
+
+
+def test_denied_link_state_preserves_measured_addresses(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    def unavailable() -> None:
+        raise PermissionError("link state unavailable")
+
+    monkeypatch.setattr(system_sensor.psutil, "net_if_stats", unavailable)
+    monkeypatch.setattr(
+        system_sensor.psutil,
+        "net_if_addrs",
+        lambda: {
+            "fixture": [
+                SimpleNamespace(family="AF_INET", address="192.0.2.1", netmask=None)
+            ]
+        },
+    )
+    readings = host_system_readings(11)
+    assert readings["network_up"] is None
+    assert readings["network_interfaces"] == {
+        "fixture": {
+            "is_up": None,
+            "speed_mbps": None,
+            "mtu": None,
+            "addresses": [
+                {"family": "AF_INET", "address": "192.0.2.1", "netmask": None}
+            ],
+        },
+    }
 
 
 def test_dynamic_self_model_is_real_data_driven_and_theme_safe() -> None:

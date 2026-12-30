@@ -1,6 +1,6 @@
 # MHRN Evidence Matrix
 
-*Generiert am 2026-10-17*
+*Generiert am 2026-12-30*
 
 RQ-Status und Claim-Status sind unterschiedliche wissenschaftliche Zustände und werden nicht gegenseitig abgeleitet.
 
@@ -66,6 +66,7 @@ RQ-Status und Claim-Status sind unterschiedliche wissenschaftliche Zustände und
 | `RQ-LEARN-SEM-001` | open | `H-LEARN-SEM-001-A`, `H-LEARN-SEM-001-B`, `H-LEARN-SEM-001-C` | — | — | 1 | — | — | offen |
 | `RQ-CPU-PAR-001` | open | `H-CPU-PAR-001-A` | — | — | 0 | — | — | offen |
 | `RQ-MEM-002` | open | `H-MEM-002-A` | — | — | 0 | `EXP-BATCH-20260909223705-44`, `EXP-EMP-20260910` | — | offen |
+| `RQ-MEM-COMP-001` | open | `H-MEM-COMP-001-A` | — | — | 0 | — | — | offen |
 | `RQ-WM-001` | open | `H-WM-001-A` | — | — | 0 | `EXP-BATCH-20260909223705-45`, `EXP-EMP-20260910` | — | offen |
 | `RQ-PROFILE-001` | open | `H-PROFILE-001-A` | — | — | 0 | `EXP-BATCH-20260909223705-46`, `EXP-EMP-20260910` | — | offen |
 | `RQ-S6-SEM-002` | answered | — | — | — | 0 | — | — | medium |
@@ -142,8 +143,8 @@ RQ-Status und Claim-Status sind unterschiedliche wissenschaftliche Zustände und
 | answered | 1 |
 | in_progress | 1 |
 | inconclusive | 3 |
-| open | 121 |
-| **Gesamt RQs** | **126** |
+| open | 122 |
+| **Gesamt RQs** | **127** |
 
 ### Claims (Claim-Status)
 

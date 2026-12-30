@@ -1,11 +1,11 @@
 # MHRN Research Catalog
 
-*Generiert am 2026-10-17*
+*Generiert am 2026-12-30*
 
 ## Übersicht
 
-- **Forschungsfragen:** 126
-- **Hypothesen:** 154
+- **Forschungsfragen:** 127
+- **Hypothesen:** 155
 - **Claims:** 12
 - **Literaturquellen:** 67
 
@@ -1298,6 +1298,20 @@
 > Auf DATA-Ebene bestätigt CL-003 keinen präregistrierten Vorteil semantischer Verdichtung gegenüber Raw-Replay über die Dosen 5, 20 und 40 Prozent. C1, C2 und C4 verfehlen die Erfolgsregeln; C3 zeigt zugleich, dass die semantische Repräsentation gegenüber einem Random-Prototype-Control relevante nicht-zufällige Struktur trägt.
 
 *Konfidenz: low*
+
+---
+
+## Memory Compression
+
+### RQ-MEM-COMP-001
+
+**Frage:** Kann semantisches Prototyp-Replay bei 10 Prozent des kanonischen Bytebudgets mindestens 95 Prozent der Retention von Full-Raw-Replay erhalten und zugleich matched-byte sowie randomisierte Kontrollen dominieren?
+
+**Status:** open
+**Relevanz:** Prüft einen eng begrenzten Speicherkompressionsvorteil unter vollständiger Byteabrechnung, gepaarten Seeds und vordefinierten Nicht-Unterlegenheitsgrenzen.
+
+**Hypothesen:**
+- `H-MEM-COMP-001-A`: Semantisches Replay mit 10 Prozent des Full-Raw-Bytebudgets erreicht unter dem gefrorenen R1-Protokoll alle drei konjunktiven Retentionsgrenzen gegenüber 95 Prozent Full-Raw-Retention, 95 Prozent matched-byte Raw-Replay-Retention und Random-Prototypen. *(untested)*
 
 ---
 

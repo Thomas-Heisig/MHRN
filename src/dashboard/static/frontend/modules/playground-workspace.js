@@ -94,7 +94,7 @@ export function initGuidedWorkspace({
   intro(
     "playground-run",
     "Lauf & Auswertung",
-    "Aktivität, Netzwerk und Lernmechanismen gemeinsam betrachten. Die Diagramme zeigen den zuletzt ausgeführten oder geladenen Playground-Lauf.",
+    "Aktivität, Netzwerk und Lernmechanismen gemeinsam betrachten. Die Diagramme zeigen den zuletzt ausgeführten oder geladenen Versuchslauf.",
   );
   intro(
     "playground-sessions",
@@ -251,7 +251,7 @@ export function initGuidedWorkspace({
         typeof data.settings !== "object" ||
         Array.isArray(data.settings)
       )
-        throw Error("Eine exportierte Playground-Konfiguration auswählen.");
+        throw Error("Eine exportierte Labor-Konfiguration auswählen.");
       const allowed = new Set(Object.keys(payload()));
       const entries = Object.entries(data.settings);
       if (
@@ -780,7 +780,7 @@ export function initGuidedWorkspace({
       if (r.execution?.components) {
         const caption = document.createElement("caption");
         caption.textContent =
-          "Tatsächliche Ausführung dieses Laufs · hybrider Playground, kein vollständiges CUDA-MHRN";
+          "Tatsächliche Ausführung dieses Laufs · hybrides Experimentierlabor, kein vollständiges CUDA-MHRN";
         backendTable.append(caption);
         for (const [component, backend] of Object.entries(
           r.execution.components,

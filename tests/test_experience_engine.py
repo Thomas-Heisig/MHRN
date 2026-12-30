@@ -130,7 +130,7 @@ def test_host_system_provider_exposes_explicit_live_metrics() -> None:
     assert readings["tick"] == 4
     assert isinstance(readings["cpu_percent"], float)
     assert isinstance(readings["memory_percent"], float)
-    assert isinstance(readings["network_up"], bool)
+    assert readings["network_up"] is None or isinstance(readings["network_up"], bool)
     assert isinstance(readings["process_count"], int)
 
 

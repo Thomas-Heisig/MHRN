@@ -52,6 +52,7 @@ import json
 from pathlib import Path
 from typing import Any, cast
 
+from src.ci_provenance import valid_ci_receipt, valid_linux_verification_environment
 from src.dashboard.models import JSONValue
 from src.dashboard.verification import (
     artifact_digest_matches,
@@ -273,9 +274,9 @@ class GateStatusBuilder:
         * ``ci_status`` — optional CI status injected by the caller (e.g. the
           GitHub Actions workflow). When omitted, the builder reports
           ``unknown``.
-        * ``release_readiness`` — derived combination of ``scientific_gate``
-          and ``ci_status``. It is ``ready`` only when both the scientific
-          gate is ``passed`` and CI is ``passed``.
+        * ``release_readiness`` — derived combination of ``scientific_gate``,
+          ``ci_status`` and the recorded deployment scope. A platform-limited
+          CI/runtime receipt cannot establish global deployment readiness.
 
         The legacy flat keys (``overall``, ``gate_a``, etc.) are kept for
         backward compatibility with existing dashboard consumers and tests.
@@ -307,7 +308,10 @@ class GateStatusBuilder:
         )
         ci_overall = str(ci.get("status", "unknown"))
 
-        release_ready = overall == G_PASSED and ci_overall == "passed"
+        deployment_scope_verified = ci.get("global_release_authorized") is not False
+        release_ready = (
+            overall == G_PASSED and ci_overall == "passed" and deployment_scope_verified
+        )
         release_readiness: dict[str, JSONValue] = {
             "ready": release_ready,
             "overall": "ready" if release_ready else "not_ready",
@@ -315,7 +319,7 @@ class GateStatusBuilder:
             "ci_status": ci_overall,
             "blockers": cast(
                 list[JSONValue],
-                self._release_blockers(overall, ci_overall),
+                self._release_blockers(overall, ci_overall, deployment_scope_verified),
             ),
         }
         source_freeze = self._source_freeze_diagnostics()
@@ -379,18 +383,34 @@ class GateStatusBuilder:
             if not isinstance(raw_ci, dict):
                 return None
             ci = cast(dict[str, Any], raw_ci)
-            head_sha = ci.get("head_sha")
             source_commit = source_freeze.get("commit")
-            if not isinstance(head_sha, str) or head_sha != source_commit:
+            if data.get("schema_version") != 2 or not valid_ci_receipt(
+                ci, source_commit
+            ):
                 return None
-            conclusion = ci.get("conclusion")
-            status = "passed" if conclusion == "success" else "failed"
+            head_sha = str(ci["head_sha"])
+            refresh = data.get("verification_refresh")
+            env = (
+                cast(dict[str, Any], refresh).get("environment")
+                if isinstance(refresh, dict)
+                else None
+            )
+            linux_runtime_verified = isinstance(
+                env, dict
+            ) and valid_linux_verification_environment(cast(dict[str, Any], env))
             return {
-                "status": status,
+                "status": "passed",
                 "source": "phase_b_gate_status",
                 "workflow": str(ci.get("workflow", "")),
                 "run_id": str(ci.get("run_id", "")),
                 "head_sha": head_sha,
+                "runtime_scope": (
+                    "linux_technical_runtime_only"
+                    if linux_runtime_verified
+                    else "not_verified"
+                ),
+                # A completed technical CI run alone is not cross-platform release evidence.
+                "global_release_authorized": False,
             }
         except (OSError, json.JSONDecodeError):
             return None
@@ -399,6 +419,7 @@ class GateStatusBuilder:
         self,
         scientific_overall: str,
         ci_overall: str,
+        deployment_scope_verified: bool,
     ) -> list[str]:
         """Return human-readable blockers for release readiness."""
         blockers: list[str] = []
@@ -406,6 +427,8 @@ class GateStatusBuilder:
             blockers.append(f"scientific_gate is {scientific_overall}")
         if ci_overall != "passed":
             blockers.append(f"ci_status is {ci_overall}")
+        if not deployment_scope_verified:
+            blockers.append("Global runtime/package deployment scope is not verified")
         return blockers
 
     # ------------------------------------------------------------------------
@@ -937,12 +960,20 @@ class GateStatusBuilder:
         )
 
         # --- Error visibility / scientific integrity ---
-        # Evidence from the live loop artifact: the live loop test verifies
-        # that the RuntimeAdapter runs without silent exceptions.
+        # Runtime hook errors are proven by the live loop, not by the
+        # experiment-validity/restore determinism artifact.
         live_loop_ok = self._live_loop_verified()
+        live_loop_source = (
+            "research/generated/verification/structural_live_loop.json"
+            if live_loop_ok
+            else "project_state"
+        )
+        live_loop_msg = (
+            "Verified by structural live loop artifact (tree digest matches)"
+            if live_loop_ok
+            else "Pending structural live loop verification — file existence is not evidence"
+        )
 
-        # Determinism infrastructure artifact (used for both error visibility
-        # and determinism criteria). Read once to avoid redundant I/O.
         determinism_verified = self._determinism_infrastructure_verified()
         determinism_source = (
             "research/generated/verification/determinism_infrastructure.json"
@@ -955,55 +986,49 @@ class GateStatusBuilder:
             else "Pending verification — file existence is not evidence"
         )
 
-        # Error visibility criteria use the live loop artifact (hook errors)
-        # and the determinism infrastructure artifact (experiment validity).
-        # File existence alone is NEVER sufficient.
-        validity_tested = determinism_verified
-
-        error_vis: list[tuple[str, str, str, str]] = [
+        # Keep each criterion tied to the artifact that verifies its status.
+        error_vis: list[tuple[str, str, bool, str, str]] = [
             (
                 "B-HOOK-ERROR-VISIBILITY",
                 "Structured hook-error visibility",
-                VERIFIED if live_loop_ok else INTEGRATED,
-                G_PASSED if live_loop_ok else G_PENDING,
+                live_loop_ok,
+                live_loop_source,
+                live_loop_msg,
             ),
             (
                 "B-NO-SILENT-EXCEPTIONS",
                 "No silent scientific-path exceptions",
-                VERIFIED if live_loop_ok else INTEGRATED,
-                G_PASSED if live_loop_ok else G_PENDING,
+                live_loop_ok,
+                live_loop_source,
+                live_loop_msg,
             ),
             (
                 "B-RUNTIME-EXCEPTIONS-MANIFEST",
                 "Runtime exceptions enter experiment manifest",
-                VERIFIED if validity_tested else INTEGRATED,
-                G_PASSED if validity_tested else G_PENDING,
+                determinism_verified,
+                determinism_source,
+                determinism_msg,
             ),
             (
                 "B-INVALID-RUN-NOT-EVIDENCE",
                 "Invalid run cannot become evidence",
-                VERIFIED if validity_tested else INTEGRATED,
-                G_PASSED if validity_tested else G_PENDING,
+                determinism_verified,
+                determinism_source,
+                determinism_msg,
             ),
         ]
-        for cid, label, maturity, status in error_vis:
+        for cid, label, verified, source, message in error_vis:
             items.append(
                 _criterion(
                     gate=GATE_B,
                     id=cid,
                     category="error_visibility",
                     label=label,
-                    status=status,
-                    maturity=maturity,
-                    source=determinism_source,
-                    message=determinism_msg,
-                    evidence=(
-                        {
-                            "artifact": "research/generated/verification/determinism_infrastructure.json"
-                        }
-                        if validity_tested
-                        else None
-                    ),
+                    status=G_PASSED if verified else G_PENDING,
+                    maturity=VERIFIED if verified else INTEGRATED,
+                    source=source,
+                    message=message,
+                    evidence={"artifact": source} if verified else None,
                 )
             )
 

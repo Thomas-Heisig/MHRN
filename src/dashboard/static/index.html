@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>MHRN Operator Dashboard</title>
   <link rel="stylesheet" href="/styles.css">
-  <link rel="stylesheet" href="/frontend/styles/index.css?v=research-popup-20260920a">
-  <link rel="stylesheet" href="/frontend/styles/shell.css?v=research-popup-20260920a">
+  <link rel="stylesheet" href="/frontend/styles/index.css?v=cockpit-20261229">
+  <link rel="stylesheet" href="/frontend/styles/shell.css?v=cockpit-20261229">
 </head>
 <body>
 
@@ -154,7 +154,7 @@
         <div class="publication-network-links__grid" aria-label="Wissenschaftsportale">
           <a href="https://github.com/Thomas-Heisig/MHRN" target="_blank" rel="noopener noreferrer" data-portal="github"><strong>GitHub · MHRN</strong><span>Kanonische Quelle</span></a>
           <a href="https://orcid.org/0009-0002-9589-1872" target="_blank" rel="noopener noreferrer" data-portal="orcid"><strong>ORCID</strong><span>0009-0002-9589-1872</span></a>
-          <a href="https://osf.io/p34uq/" target="_blank" rel="noopener noreferrer" data-portal="osf"><strong>Open Science Framework</strong><span>MHRN Projekt</span></a>
+          <a href="https://osf.io/user/p34uq" target="_blank" rel="noopener noreferrer" data-portal="osf"><strong>Open Science Framework</strong><span>Autorenprofil</span></a>
           <a href="https://zenodo.org/badge/latestdoi/1335973891" target="_blank" rel="noopener noreferrer" data-portal="zenodo"><strong>Zenodo · DOI</strong><span>Neueste archivierte Version</span></a>
           <a href="https://huggingface.co/ThomasHeisig/MHRN" target="_blank" rel="noopener noreferrer" data-portal="hf-source"><strong>Hugging Face · MHRN</strong><span>Source Mirror</span></a>
           <a href="https://huggingface.co/spaces/ThomasHeisig/MHRN-Space" target="_blank" rel="noopener noreferrer" data-portal="hf-space"><strong>Hugging Face · Space</strong><span>Dashboard</span></a>
@@ -844,6 +844,7 @@
             <div class="gate-overall-row"><strong>Continuous Integration</strong><span class="gate-badge pending" id="gate-ci">unknown</span></div>
             <div class="gate-overall-row"><strong>Release Readiness</strong><span class="gate-badge pending" id="gate-overall">not_ready</span></div>
           </div>
+          <ul id="gate-release-blockers" class="gate-release-blockers" aria-label="Release blockers" aria-live="polite" hidden></ul>
           <div class="gate-section gate-section-live" data-gate-section="summary"><h3>Live Runtime Profile <span class="gate-section-hint">current config</span></h3><div id="gate-live-list" class="gate-live-grid"></div></div>
           <div class="gate-sections-grid">
             <section class="gate-section" data-gate-section="gate-a"><h3>Gate A <span class="gate-section-hint">Technical Integration</span></h3><div id="gate-a-list" class="gate-criteria-table"></div></section>

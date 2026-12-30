@@ -695,6 +695,15 @@
       "citation": "cite_current_revision_as_draft_contract_only",
       "evidence_role": "semantic_contract_draft_not_data_or_evidence",
       "rationale": "Defines the Wave-7 inventory of CPU learning semantics and explicit CPU/CUDA divergence blockers. It is a reviewed draft, does not establish cross-backend learning equivalence and creates no DATA/EVID."
+    },
+    "research/publications/2026-12-29_recursive-epistemics_revision-candidate": {
+      "kind": "publication_revision_candidate",
+      "status": "current_wip",
+      "authority": "editorial_draft_not_current_publication",
+      "mutability": "editable_with_human_review",
+      "citation": "cite_original_source_and_unapproved_revision_as_draft_only",
+      "evidence_role": "interpretation_and_proposal_not_DATA_or_EVID",
+      "rationale": "Separate editorial reading revision; original active Edition 1.8, evidence, registry and publication pointer remain unchanged. No execution authorization, publication acceptance or automatic evidence promotion."
     }
   }
 }

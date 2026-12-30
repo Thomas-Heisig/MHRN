@@ -441,7 +441,10 @@ async function openInFileViewer(source, path) {
   const popupPreferred = popupToggle ? popupToggle.checked : localStorage.getItem("mhrn-fm-popup") !== "false";
 
   if (!popupPreferred) {
-    if (typeof window.selectRoute === "function") {
+    if (window.MHRNWorkspaceArchitecture?.selectRoute) {
+      window.MHRNWorkspaceArchitecture.selectRoute("files", "browse");
+      await nextFrame();
+    } else if (typeof window.selectRoute === "function") {
       window.selectRoute("files", "browse");
       await nextFrame();
     } else {

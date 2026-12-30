@@ -3,29 +3,160 @@
     "artifact": "tests/test_baseline.json",
     "collection_errors": 0,
     "failed": 0,
-    "passed": 2113,
-    "python": "3.13.16",
-    "skipped": 54
+    "passed": 2459,
+    "python": "3.13.18",
+    "skipped": 69
   },
   "continuous_integration": {
     "conclusion": "success",
-    "head_sha": "359b17b7759beadf883354ba61953e51c3a134f5",
-    "run_id": 40107936098,
-    "workflow": "Verification Refresh #197"
+    "event": "push",
+    "head_branch": "develop",
+    "head_sha": "cfa75d5150309a6ddc82463ab3d9275d1241f11e",
+    "jobs": {
+      "browser": {
+        "conclusion": "success",
+        "head_sha": "cfa75d5150309a6ddc82463ab3d9275d1241f11e",
+        "id": 163242193742,
+        "run_attempt": 1,
+        "run_id": 52743454679,
+        "status": "completed"
+      },
+      "build": {
+        "conclusion": "success",
+        "head_sha": "cfa75d5150309a6ddc82463ab3d9275d1241f11e",
+        "id": 163246329030,
+        "run_attempt": 1,
+        "run_id": 52743454679,
+        "status": "completed"
+      },
+      "catalog-audit": {
+        "conclusion": "success",
+        "head_sha": "cfa75d5150309a6ddc82463ab3d9275d1241f11e",
+        "id": 163242194026,
+        "run_attempt": 1,
+        "run_id": 52743454679,
+        "status": "completed"
+      },
+      "ci-status": {
+        "conclusion": "success",
+        "head_sha": "cfa75d5150309a6ddc82463ab3d9275d1241f11e",
+        "id": 163247728120,
+        "run_attempt": 1,
+        "run_id": 52743454679,
+        "status": "completed"
+      },
+      "cuda-ptxas": {
+        "conclusion": "success",
+        "head_sha": "cfa75d5150309a6ddc82463ab3d9275d1241f11e",
+        "id": 163242193771,
+        "run_attempt": 1,
+        "run_id": 52743454679,
+        "status": "completed"
+      },
+      "docker": {
+        "conclusion": "success",
+        "head_sha": "cfa75d5150309a6ddc82463ab3d9275d1241f11e",
+        "id": 163246872438,
+        "run_attempt": 1,
+        "run_id": 52743454679,
+        "status": "completed"
+      },
+      "docs": {
+        "conclusion": "success",
+        "head_sha": "cfa75d5150309a6ddc82463ab3d9275d1241f11e",
+        "id": 163242193743,
+        "run_attempt": 1,
+        "run_id": 52743454679,
+        "status": "completed"
+      },
+      "fe-contracts": {
+        "conclusion": "success",
+        "head_sha": "cfa75d5150309a6ddc82463ab3d9275d1241f11e",
+        "id": 163242193379,
+        "run_attempt": 1,
+        "run_id": 52743454679,
+        "status": "completed"
+      },
+      "large-storage": {
+        "conclusion": "skipped",
+        "head_sha": "cfa75d5150309a6ddc82463ab3d9275d1241f11e",
+        "id": 163242196095,
+        "run_attempt": 1,
+        "run_id": 52743454679,
+        "status": "completed"
+      },
+      "lint-format": {
+        "conclusion": "success",
+        "head_sha": "cfa75d5150309a6ddc82463ab3d9275d1241f11e",
+        "id": 163242193782,
+        "run_attempt": 1,
+        "run_id": 52743454679,
+        "status": "completed"
+      },
+      "scientific-integrity": {
+        "conclusion": "success",
+        "head_sha": "cfa75d5150309a6ddc82463ab3d9275d1241f11e",
+        "id": 163242193865,
+        "run_attempt": 1,
+        "run_id": 52743454679,
+        "status": "completed"
+      },
+      "security": {
+        "conclusion": "success",
+        "head_sha": "cfa75d5150309a6ddc82463ab3d9275d1241f11e",
+        "id": 163242193891,
+        "run_attempt": 1,
+        "run_id": 52743454679,
+        "status": "completed"
+      },
+      "tests (3.13)": {
+        "conclusion": "success",
+        "head_sha": "cfa75d5150309a6ddc82463ab3d9275d1241f11e",
+        "id": 163242193760,
+        "run_attempt": 1,
+        "run_id": 52743454679,
+        "status": "completed"
+      },
+      "type-check": {
+        "conclusion": "success",
+        "head_sha": "cfa75d5150309a6ddc82463ab3d9275d1241f11e",
+        "id": 163242193874,
+        "run_attempt": 1,
+        "run_id": 52743454679,
+        "status": "completed"
+      },
+      "wave4-contracts": {
+        "conclusion": "success",
+        "head_sha": "cfa75d5150309a6ddc82463ab3d9275d1241f11e",
+        "id": 163242194032,
+        "run_attempt": 1,
+        "run_id": 52743454679,
+        "status": "completed"
+      }
+    },
+    "repository": "Thomas-Heisig/MHRN",
+    "run_attempt": 1,
+    "run_id": 52743454679,
+    "run_number": 2875,
+    "status": "completed",
+    "workflow": "Continuous Integration #2875",
+    "workflow_id": 335739565,
+    "workflow_name": "Continuous Integration",
+    "workflow_path": ".github/workflows/ci.yml"
   },
   "final_validation": {
     "command": "python scripts/generate_baseline.py",
     "failed": 0,
-    "passed": 2113,
-    "skipped": 54
+    "passed": 2459,
+    "skipped": 69
   },
-  "generated": "2026-10-24T15:42:15.504162+00:00",
+  "generated": "2026-12-30T12:05:29.379735+00:00",
   "limitations": [
     "Scientific evidence status remains independent from release engineering readiness.",
     "External Hugging Face proxy smoke remains non-blocking operational follow-up."
   ],
-  "release_readiness": "ready",
-  "schema_version": 1,
+  "release_readiness": "not_ready",
+  "schema_version": 2,
   "scientific_gate": {
     "gate_a": {
       "passed": 22,
@@ -42,8 +173,8 @@
     "overall": "passed"
   },
   "source_freeze": {
-    "commit": "359b17b7759beadf883354ba61953e51c3a134f5",
-    "tested_tree_digest": "fd40f85877572792bc3df30279ce3f40c19cdfe32e3171bc030708d561d0a112"
+    "commit": "cfa75d5150309a6ddc82463ab3d9275d1241f11e",
+    "tested_tree_digest": "b675c18d706e3c19efaa1b75ac9bf8df746dc35d6d0443acae873b2c366f3262"
   },
   "status": "verified",
   "verification_artifacts": [
@@ -52,5 +183,47 @@
     "research/generated/verification/structural_live_loop.json",
     "research/generated/verification/single_listener.json",
     "research/generated/verification/determinism_infrastructure.json"
-  ]
+  ],
+  "verification_refresh": {
+    "environment": {
+      "actual_loaded_extension_sha256": "bd8d4d7d747fbcb8826319e5cd428ac8d3df2ae2028e19f594347e1bab65dcc1",
+      "actual_native_regression": "passed",
+      "advisory": "CVE-2026-137940",
+      "backport": "13.0.0+mhrn.cve2026137940.1",
+      "build_glibc": "2.43",
+      "compiler": "cc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+      "decision": "VERIFIED_LINUX_TECHNICAL_RUNTIME_ONLY",
+      "global_release_authorized": false,
+      "independent_rebuild_verified": true,
+      "installed_wheel_and_record": "verified",
+      "minimum_extension_glibc": "2.38",
+      "native_abi_version": "13.0.0",
+      "native_rebuild_byte_identical": true,
+      "official_release": false,
+      "official_source_sha256": "cdcd1ba258178f7356d74170c9a81ba4eab6a5d55748bc402a5a2a6fe6be3510",
+      "official_wheel_name": "pillow-13.0.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "official_wheel_sha256": "5f56499c1a74d2b862beb0c33b8016f99d095858455df9d21583bbbc1c15b582",
+      "original_extension_sha256": "cf21beac4c82e19474e429889201d9febb8688bd4e88795134b3600d04dbe2e8",
+      "patched_extension_path": "PIL/_imagingmath.cpython-313-x86_64-linux-gnu.so",
+      "patched_extension_sha256": "bd8d4d7d747fbcb8826319e5cd428ac8d3df2ae2028e19f594347e1bab65dcc1",
+      "pip_check": "passed",
+      "platform": "Linux x86_64 local build only; not a manylinux release",
+      "publication_audit_version": "13.0.0",
+      "published_base": "13.0.0",
+      "python_abi": "cp313",
+      "python_version": "3.13.18",
+      "unchanged_official_payload_files": 131,
+      "upstream_commit": "f1d7ae17507a9131ee5f7599dd045a6ef4d40e08",
+      "upstream_patch_sha256": "53975af1d4e10057ac91a745343b91dc259d60ce4ee101f68459c107fedce035",
+      "wheel_name": "pillow-13.0.0+mhrn.cve2026137940.1-cp313-cp313-linux_x86_64.whl",
+      "wheel_rebuild_byte_identical": true,
+      "wheel_sha256": "5e902721123cc218aeebf7dd3ff6c902675254c6c63ea424b9bcde3d2b74cc18"
+    },
+    "environment_receipt_sha256": "d73928a264a2938bf2cf3b2966ba1367dd2d2280f424524eb35381ee20004c13",
+    "proof_status": "generated",
+    "run_id": 52745612768,
+    "run_number": 201,
+    "source_commit": "cfa75d5150309a6ddc82463ab3d9275d1241f11e",
+    "workflow_sha": "cfa75d5150309a6ddc82463ab3d9275d1241f11e"
+  }
 }

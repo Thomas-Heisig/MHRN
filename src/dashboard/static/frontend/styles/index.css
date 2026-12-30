@@ -2,7 +2,7 @@
 @import url("./observational-compat.css");
 @import url("./observational-canvas.css");
 @import url("./scientific-metrics.css");
-@import url("./workspace-architecture.css");
+@import url("./workspace-architecture.css?v=cockpit-20261229");
 @import url("./experiment-lab.css?v=research-popup-20260920a");
 @import url("./runtime-neuron.css");
 @import url("./small-snn.css");

@@ -1,9 +1,8 @@
 # Multi-Scale Homeostatic Recurrence Network (MHRN)
 
-## Mehrskaliges homöostatisches Rekurrenznetzwerk
+**A research programme on adaptive recurrent spiking neural systems, causal function and reproducible evidence**
 
-**A Spiking Neural Architecture with Topological Plasticity**  
-*Eine spikende neuronale Architektur mit topologischer Plastizität*
+*Mehrskaliges homöostatisches Rekurrenznetzwerk – Forschungsprojekt mit offenen, überprüfbaren Fragestellungen*
 
 [![Release CI](https://github.com/Thomas-Heisig/MHRN/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Thomas-Heisig/MHRN/actions/workflows/ci.yml)
 [![Develop CI](https://github.com/Thomas-Heisig/MHRN/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/Thomas-Heisig/MHRN/actions/workflows/ci.yml)
@@ -12,289 +11,169 @@
 [![Publication](https://img.shields.io/badge/publication-1.8_WIP-blue.svg)](research/publications/CURRENT.md)
 [![License: MIT](https://img.shields.io/badge/license-MIT-yellow.svg)](LICENSE)
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0002--9589--1872-A6CE39?logo=orcid&logoColor=white)](https://orcid.org/0009-0002-9589-1872)
-[![OSF](https://img.shields.io/badge/OSF-p34uq-2CB9F1?logo=osf&logoColor=white)](https://osf.io/p34uq/)
+[![OSF author profile](https://img.shields.io/badge/OSF-author%20profile-2CB9F1?logo=osf&logoColor=white)](https://osf.io/user/p34uq)
 [![Hugging Face](https://img.shields.io/badge/Hugging%20Face-ThomasHeisig%2FMHRN-FFD21E)](https://huggingface.co/ThomasHeisig/MHRN)
 <!-- zenodo-doi-badge:start -->
 [![DOI](https://zenodo.org/badge/1335973891.svg)](https://zenodo.org/badge/latestdoi/1335973891)
 <!-- zenodo-doi-badge:end -->
 
-MHRN is an experimental research framework for studying recurrent spiking neural networks, plasticity, self-organization, embodiment, memory and world-model mechanisms under explicit provenance and evidence boundaries.
+[Scientific state](research/CURRENT_SCIENTIFIC_STATE.md) · [Manuscript](research/publications/CURRENT.md) · [Research programme](research/README.md) · [Independent replication](INDEPENDENT_REPLICATION.md) · [Quick start](#quick-start)
 
+## Why MHRN exists
 
-## Playground workspace
+**Can a recurrent spiking neural system acquire a verifiable function through its own internal adaptation, and can we reliably identify which mechanisms caused that function?**
 
-The Playground is an **exploratory, non-canonical workbench inside the normal
-repository line**. A persistent `playground` Git branch is not required for
-its operation. Playground runs are not DATA, not EVID, are invisible to the
-Research Registry and do not contribute to Scientific Maturity. PAN,
-Closed-Loop Builder, Live Sandbox, night-run tooling and the CUDA/PTX
-preflight remain explicitly non-scientific Playground functionality.
+MHRN is an experimental research framework and an evolving scientific investigation of this question. It combines time-dependent neural dynamics, recurrence, local synaptic plasticity, homeostatic regulation, structural change, persistent state and controlled sensorimotor interfaces. The scientific objective is not to accumulate features or declare an artificial brain complete, but to establish—or refute—specific causal relationships between these mechanisms and observable functions under controlled conditions.
 
-Potentially useful Playground observations are exposed only as
-`DRAFT_IDEA_NOT_PREREGISTERED` candidates. Any transition into MHRN research
-requires a new hypothesis, preregistration, freeze and a new canonical run.
+The project also studies the reliability of its own research process. How should source provenance, experiment design, AI-assisted work, negative results, human judgement and independent replication be organised so that a result can legitimately support a bounded scientific claim? This second research axis is developed in the manuscript *Recursive Epistemics / Rekursive Epistemik*.
 
-External Python use should prefer `from mhrn_playground import Playground`.
+> **Scientific boundary.** MHRN makes no claim of AGI, consciousness, sentience, biological equivalence, a proven general advantage of five-dimensional organisation, or a functioning autonomously learned logical gate. A software component, a passing test, a registered experimental design or a publication DOI is not in itself evidence for any of these claims.
 
+## Scientific concept
 
-The sparse **5D SNN remains the primary adaptive system**. Language models, research assistants, peripheral neural networks and digital gateways are bounded components; they do not receive implicit authority over canonical neural state, reward, experiment DATA or accepted EVID.
+The primary adaptive system is a recurrent sparse spiking neural network (SNN). Neurons and synapses have explicit dynamic states, events occur in time, and the defined learning rules can alter state or connectivity. Establishing causal ownership of a function requires controlled interventions and a fixed measurement contract, not simply observing changed activity or weights.
 
-> **Scientific boundary:** implementation, passing tests, dashboards, generated reports, registered protocols, software releases and DOI assignment are not automatically scientific evidence. MHRN currently makes no claim of AGI, consciousness, sentience, biological equivalence or a demonstrated general advantage of the 5D address space.
+The model distinguishes three aspects that are often conflated:
 
-> **AI transparency:** AI assistants materially support research leads, critique, code, tests and text. Their use is explicitly documented and is itself part of MHRN's methodological research programme. AI output is not treated as authorship, source authority or scientific evidence; Thomas Heisig retains human responsibility for selection, approval and publication.
+1. **Address space** — currently a five-coordinate representation (`5D`) for candidate geometry and organisation. Five coordinates do not imply five physical spatial dimensions or greater intelligence.
+2. **Materialised network** — the actual graph, recurrent connectivity, weights, delays and resource constraints generated from explicitly defined rules.
+3. **Dynamic state and learned function** — the realised time-dependent neural activity, adaptation and observable outputs. Any benefit attributed to geometry must survive matched graph, resource and experimental controls.
 
-## Research identity & open-science routes
+The architecture therefore allows meaningful ablations: what changes when recurrence, a learning rule, homeostasis, geometry, a gateway or a feedback path is removed, compared with appropriately matched sham, frozen, randomised or alternative controls?
 
-| Resource | Canonical route | Role |
+```text
+Controlled environment / digital or sensory input
+                    |
+          Explicit encoder and gateway
+                    |
+       +------------v-------------------+
+       | Adaptive recurrent spiking core |
+       | states, weights, delays, events |
+       | plasticity and regulation      |
+       +------------+-------------------+
+                    |
+        Fixed output / action decoder
+                    |
+          Observed outcome and feedback
+
+      External language models / tools / exact digital payloads
+                -> separately governed interfaces
+```
+
+A gateway controls communication between subsystem boundaries. Passing events through a gateway is not equivalent to learning a function. Likewise, storing a state is not automatically functional memory, and a one-step predictor is not by itself a world model. External language models, retrieval, advisors and peripheral networks may support the system, but their performance must not be attributed to the neural core without a causal isolation experiment.
+
+The technical model and the research questions are described in [Architecture](docs/02-architecture/ARCHITECTURE.md), the [research roadmap](docs/08-roadmap/RESEARCH_ROADMAP.md), and the [current manuscript](research/publications/CURRENT.md).
+
+## Research programme and present scientific questions
+
+On the reviewed 29 December 2026 source snapshot, the project contains **127 canonical research questions**, **9 separately maintained philosophical questions**, **155 registered hypotheses**, and **19 registered claims** (including philosophical claims). Historical design questions and earlier exploratory hypotheses also remain in their explicitly identified sources. These counts describe the research catalogue, not the number of completed experiments or established findings. The human-defined eleven-direction research map remains source-bound and must not be inferred from stages, chapter numbers or convenient summaries; its [registry](research/registry/directions.yaml) explicitly records that distinction.
+
+| Research strand | Examples of the questions being investigated |
+| --- | --- |
+| Neural dynamics | Under specified conditions, do individual neurons and recurrent networks exhibit reproducible temporal behaviour? |
+| Learning and homeostasis | Can local plasticity and regulation produce a causally attributable improvement that survives disjoint tests, appropriate controls and perturbation? |
+| Structure and geometry | Does a defined topological or dimensional organisation offer a measurable benefit under matched network and resource constraints? |
+| Functional gateways | Can adaptive neural components acquire useful, testable functions and transfer them, independent of external computation or target leakage? |
+| Embodiment and integration | Does closed-loop sensorimotor interaction improve specified behaviour relative to open-loop or ablated controls? |
+| Memory, prediction and world models | Which mechanisms contribute to retention, generalisation, action-conditioned prediction and decision benefit? |
+| Acceleration | Under which frozen conditions are CPU and CUDA implementations semantically equivalent? |
+| Scientific method, ethics and philosophy | Can research provenance, causal attribution, responsibility, corrigibility, safe interruption and epistemic criteria be evaluated without overstating selfhood or consciousness? |
+
+These are explanatory groups, not a renumbering or replacement of registered goals. The exact RQ/H/CLAIM definitions, limitations and protocol bindings remain authoritative in the [research registries](research/registry/), [protocol catalogue](research/protocols/), [preregistrations](research/preregistrations/) and [research register](research/publications/2026-09-17_recursive-epistemics_v1.8/RESEARCH_REGISTER.md).
+
+### What has been established, and what remains open?
+
+The evidence below is deliberately stated at the level supported by the relevant artefacts. The current [EVID registry](research/registry/evidence/) contains 19 retained records; repeated historical records describing the same underlying experiments are not 19 independent replications. For limitations and original evidence, read the linked records rather than treating this README as an evidence authority.
+
+| Research outcome | Bounded finding | Explicit limitation |
 | --- | --- | --- |
-| Source | [GitHub · Thomas-Heisig/MHRN](https://github.com/Thomas-Heisig/MHRN) | canonical code, history and governed research artefacts |
-| Published software release | [v0.6.0-alpha.8](https://github.com/Thomas-Heisig/MHRN/releases/tag/v0.6.0-alpha.8) | published pre-release from source freeze `466ae6e8` |
-| Author identity | [ORCID · 0009-0002-9589-1872](https://orcid.org/0009-0002-9589-1872) | persistent researcher identity |
-| Open Science Framework | [OSF · p34uq](https://osf.io/p34uq/) | project / open-science route |
-| Hugging Face | [ThomasHeisig/MHRN](https://huggingface.co/ThomasHeisig/MHRN) | rolling source/discovery mirror |
-| Hugging Face Space | [ThomasHeisig/MHRN-Space](https://huggingface.co/spaces/ThomasHeisig/MHRN-Space) | public dashboard mirror |
-| Research-data mirror | [ThomasHeisig/MHRN-Research-Data](https://huggingface.co/datasets/ThomasHeisig/MHRN-Research-Data) | rolling discovery mirror; not an immutable DOI dataset |
-| Zenodo software archive | [Alpha.8 record](https://zenodo.org/records/23437187) · [version DOI](https://doi.org/10.5281/zenodo.23437187) · [concept DOI](https://doi.org/10.5281/zenodo.22860682) | verified `0.6.0-alpha.8` archive; Alpha.7 remains available at [its version DOI](https://doi.org/10.5281/zenodo.23138847) |
+| State restoration and serialization | Historical `EXP-DET-0001` / `EXP-STOR-0001` support tested restart/restore and B5D-roundtrip contracts in repeated legacy EVID records `01–16`. | Two underlying experimental lines; not independent replications or biological evidence. |
+| Single-neuron model conformance ([EVID-2026-18](research/registry/evidence/EVID-2026-18.json)) | Internal promotion replication of scoped Izhikevich/LIF model contracts against the external reference, including refractory mapping. | Local transition/threshold/reset scope; the historical negative free-trajectory result remains. Independent authorship replication is outstanding. |
+| Topology and propagation ([EVID-2026-19](research/registry/evidence/EVID-2026-19.json)) | Six topology conditions, 64 neurons and 246 edges; internal replication on 20 fresh paired seeds reproduced the bounded propagation and latency result. | No general 5D superiority; null contrasts and activation saturation retained. No learning or scaling claim. |
+| Temporal-order classification ([EVID-2026-20](research/registry/evidence/EVID-2026-20.json)) | Six-neuron, two-channel task with a frozen decoder; 20 fresh paired seeds, 120 runs; intact forward/reverse median accuracy 1.0 versus 0.0 for identity-destroyed control. | Perfect-score saturation; simultaneous classification is a separate task-adequacy control. No acquired logic, memory, general temporal reasoning or independent replication. |
+| Semantic memory / replay ([historical Stage-6 balance](research/publications/2026-09-15_recursive-epistemics_v1.7/STAGE6_CL001_CL003_BALANCE.md)) | CL-001 showed a mechanism result against its naive baseline; CL-002 and CL-003 did not confirm the preregistered additional semantic-over-matched-raw-replay benefit. CL-003 includes 84 runs, a positive non-random-structure contrast, and a recorded [human interpretation review](research/experiments/EXP-S6-SEM-CL-003/results/results.json.review.json). | CL-003 remains DATA-only (`accepted_as_interpretation`), not accepted EVID. No general rejection of compression or automatic authorisation of a next campaign. |
+| 5D-specific advantage, efficiency | Stronger hypotheses remain open. The old 5D test was inadequate for the specific geometry claim; the Stage-1 efficiency preregistration failed its recruitment-matching calibration gate. | The missing evaluation is **not tested**, not a negative result about the stronger hypothesis. A prospective matched design and valid freeze are required. |
 
-Alpha.8 was published on 17 October 2026 as a GitHub pre-release at `v0.6.0-alpha.8`, bound to source freeze `466ae6e87de276549cff5a7ef52c55419843ace7` (release PR #283). Post-merge CI run `39035891664` passed on that exact commit. Zenodo record `23437187` and DOI `10.5281/zenodo.23437187` are publicly verified; the concept DOI remains `10.5281/zenodo.22860682`. The Hugging Face mirrors synchronized from the same commit. OSF and ORCID are linked routes without an automatic release-update workflow, and no institution-specific endpoint is registered. Release mechanics, tags and DOI assignment do not promote DATA to EVID.
+The [current scientific state](research/CURRENT_SCIENTIFIC_STATE.md) documents the detailed progression. Its scoped maturity figures (Stage 0: 92.5%; Stage 1: 85%) describe a particular project-internal contract, not intelligence or overall scientific completion. `EVID-2026-17` remains retired under the evidence validity contract; its identifier must not be reused. No new EVID follows from a README revision, software release or successful CI.
 
-### Citation model
+### Next falsifiable milestone: a learned neural function
 
-MHRN deliberately separates three citable research objects:
+An additional research direction is to test a small learned `AND`/`OR` function on the CPU, followed by a separate `XOR` study if the preceding evaluation warrants it. This is a proposed additional function test—not a replacement for existing RQs and not a newly registered or authorised experiment. Boolean classification by SNNs is established prior art; see, for example, [Bohte, La Poutré & Kok (2000), temporal XOR](https://ir.cwi.nl/pub/4369). The contribution sought here is the causal and reproducible verification of a function in **MHRN's own neural architecture**.
 
-| Object | Type | Current state |
-| --- | --- | --- |
-| **MHRN v0.6.0-alpha.8** | Software | published pre-release; verified Zenodo DOI `10.5281/zenodo.23437187` |
-| **Recursive Epistemics / Rekursive Epistemik 1.8** | Publication / preprint | separate Zenodo publication package prepared; DOI pending |
-| **MHRN research data** | Dataset(s) | rolling discovery mirror exists; immutable experiment DOI deposits remain separate |
+The crucial distinction is between learning a relation and merely returning a target supplied by an encoder, external tool or reward channel. A valid test must freeze the learned state and independent output decoder, disconnect the target and reward channels during evaluation, test every logical input combination on disjoint timing/order conditions, and compare multiple seeds against untrained/frozen, randomised and target-destroyed controls. A hand-coded reference can check task implementation but cannot stand in for the neural output. Failure or an inconclusive outcome is scientifically informative.
 
-Use the **software DOI** when citing the implementation, the **publication DOI** when citing the scientific manuscript, and a **dataset DOI** when citing a frozen experiment dataset. A DOI on any layer does not promote DATA to accepted EVID.
+The existing [gateway plasticity protocol](research/preregistrations/PREREG-GW-PLASTIC-FUNCTIONAL-R1.json) investigates reward-weighted event acceptance under controlled conditions. It is not a Boolean-output test and its [freeze record](research/preregistrations/PREREG-GW-PLASTIC-FUNCTIONAL-R1.freeze.json) remains separately authoritative. The existing gateway questions, protocols and all other scientific goals are preserved. A new task, independent decoder, proposed criteria and genuine source-bound freeze would be required before this additional study runs.
 
+Only after a scoped CPU function is established should the same frozen learned state be tested as CUDA inference. Canonical CUDA-native learning is a further, separate research and implementation challenge.
 
----
+## CPU, CUDA and engineering verification
+
+CPU execution, controlled state transitions and selective learning mechanisms are available as research infrastructure. The [29 December 2026 hardware report](docs/canonical/HARDWARE_ACCEPTANCE_2026-12-29.json) separately documents actual physical RTX 3060 verification: Wave-4 D1/D2, a Builder D3c bridge and scoped Frozen Environment FE-3 CPU–CUDA D3c trajectory parity. This is a meaningful engineering result within the tested contract; it is not proof of general neurocomputational equivalence, a learned logical function or a measured speedup.
+
+The [canonical CUDA backend contract](docs/canonical/CUDA_BACKEND.md) explicitly distinguishes D1 exact ordered event parity, D2 continuous-state compatibility within its declared tolerance, and D3 causal environment trajectory scope. The full recurrent/plasticity hardware matrix was not executed in that acceptance. CUDA plasticity is recorded as `NON_CANONICAL_DRAFT` with `ALIGNMENT_PENDING` learning semantics. A physical benchmark or existing kernel cannot establish untested rules, biological equivalence or scientific evidence.
+
+### Engineering and scientific maturity are separate
+
+Two independent progress dimensions are maintained:
+
+- **Engineering maturity:** correct implementation, testing, state restoration, interface and resource contracts, reproducible execution, hardware compatibility.
+- **Scientific maturity:** a precise registered claim, adequate prospective design, valid source-bound DATA, human review, well-defined evidence decision and appropriate independent replication.
+
+The 29 December test-baseline artefact [`tests/test_baseline.json`](tests/test_baseline.json) records 2,382 passed, 75 skipped and zero failed tests on its explicitly tested source commit (`48900810c3eff0088768a063d305061ae642d2a8`). It includes host-dependent and opt-in exclusions; it is not a promise that every later commit or physical CUDA configuration was tested. CI badges, [release record](releases/current.json), and [verification contract](docs/05-quality/RESEARCH_INTEGRITY_GATE.md) carry their own scopes. A later source change requires fresh applicable verification, not a manually rewritten green status.
+
+## How a claim becomes evidence
+
+```text
+Registered question and hypothesis
+     -> adequate preregistration and authorised source freeze
+     -> controlled execution on declared seeds and operating envelope
+     -> recorded DATA with complete provenance and validity
+     -> analysis, negative findings, limitations and human review
+     -> explicit EVID decision (never automatic)
+     -> constrained claim and independent replication where applicable
+```
+
+Exploratory observations, rejected or invalid runs, null and negative findings, previous editions and data artefacts are retained. The scientific question and its acceptance rule may not be changed after inspecting results to make a run appear successful. A software gate is not a scientific experiment freeze, and neither a dashboard projection nor a generated report replaces a primary artefact. The relevant source, configuration, seed and DATA digests must match the declared scope.
+
+- [Research integrity and attribution](research/INTEGRITY_AND_ATTRIBUTION.md)
+- [Seed DATA contract](research/specifications/SEED_DATA_CONTRACT.md)
+- [Document governance](docs/00-governance/DOCUMENT_GOVERNANCE.md)
+- [Independent replication invitation](INDEPENDENT_REPLICATION.md)
+
+AI assistance materially supports coding, research leads, criticism, test design, review suggestions and writing. Its contribution provenance is part of the methodological research programme. **AI output is neither formal authorship nor source/evidence authority.** Thomas Heisig retains scientific and publication responsibility; AI systems do not automatically change canonical neural state, experiment DATA or accepted EVID. Normative safety and philosophical hypotheses remain distinct from empirical measurements and do not become consciousness claims.
+
+## Scientific publication and citation
+
+**Separate editorial review candidate (not the current edition):** [proposed eleven-part reading edition](research/publications/2026-12-29_recursive-epistemics_revision-candidate/README.md), [complete question roadmap](research/publications/2026-12-29_recursive-epistemics_revision-candidate/RESEARCH_ROADMAP.md) and [additional gate protocol proposal](research/publications/2026-12-29_recursive-epistemics_revision-candidate/GATE_PROTOCOL_PROPOSAL.md). These files are a human-reviewable draft only; the official publication pointer and scientific status are unchanged.
 
 <!-- publication-current-1.8 -->
-## Scientific publication: edition 1.8 WIP
+The scientific work is documented in *Recursive Epistemics / Rekursive Epistemik*, **Edition 1.8 WIP**. Its eleven-part structure integrates the research genealogy, technical concept, empirical programme, infrastructure, epistemology, authorship, ethics, synthesis and open research. This is a scientific working manuscript, not software version 2.0, a peer-review certificate or an evidence decision.
 
-The eleven-part structure planned for publication 2.0 is implemented now as **edition 1.8 WIP**, independently of the MHRN software version. It integrates the reconstructed prehistory, architecture, empirical programme, engineering, epistemology, attribution, ethics, recursive epistemics and open research.
+Publication lineage: 1.8 current WIP → 1.7 predecessor → 1.5 frozen empirical baseline.
 
-- [Compact findings and glossary](research/publications/2026-09-17_recursive-epistemics_v1.8/parts/01_origin.md) — updated synthesis includes the failed September run and October conceptual audits; no new EVID.
-- [Current manuscript](research/publications/2026-09-17_recursive-epistemics_v1.8/MANUSCRIPT.md)
-- [Research questions and hypotheses](research/publications/2026-09-17_recursive-epistemics_v1.8/RESEARCH_REGISTER.md)
-- [Complete baseline source inventory](research/publications/2026-09-17_recursive-epistemics_v1.8/SOURCE_INDEX.md)
-- [Unabridged 1.7 source volume](research/publications/2026-09-17_recursive-epistemics_v1.8/LEGACY_V17.md)
-- [Prior research map](research/publications/2026-09-17_recursive-epistemics_v1.8/PRIOR_WORK_MAP.md)
-- [Extension and citation contract](research/publications/2026-09-17_recursive-epistemics_v1.8/EXTENDING.md)
-- [Scientific balance of Edition 1.8](research/publications/2026-09-17_recursive-epistemics_v1.8/SCIENTIFIC_BALANCE.md)
-- [Paper offshoots — six bounded publication strands](research/paper_offshoots/README.md)
-- [Edition and working-branch genealogy](research/publications/2026-09-17_recursive-epistemics_v1.8/EDITION_GENEALOGY.md)
-- [Publication-specific citation metadata](research/publications/2026-09-17_recursive-epistemics_v1.8/CITATION.cff)
+- [Current manuscript and edition index](research/publications/CURRENT.md)
+- [Scientific balance and original seven synthesis claims](research/publications/2026-09-17_recursive-epistemics_v1.8/SCIENTIFIC_BALANCE.md)
+- [Sources and literature](research/publications/2026-09-17_recursive-epistemics_v1.8/REFERENCES.md) · [Complete source inventory](research/publications/2026-09-17_recursive-epistemics_v1.8/SOURCE_INDEX.md)
+- [Original and predecessor editions](research/publications/README.md) · [Frozen 1.5](research/publications/FROZEN_V1.5.md) · [Prior research map](research/publications/2026-09-17_recursive-epistemics_v1.8/PRIOR_WORK_MAP.md)
+- [Paper offshoots and publication routes](research/paper_offshoots/README.md)
 
-Historical publication bytes and empirical artifacts are preserved. Reconstructed chat history remains S4 until original messages are source-bound.
+### Research identity and open-science routes
 
----
-
-## Current state — 29 December 2026
-
-| Area | Current state |
+| Research object | Resource and scope |
 | --- | --- |
-| Release branch | `main` — release-only, public frozen line |
-| Integration branch | `develop` — active development and research integration |
-| Package | `mhrn-core 0.6.0a8` / `v0.6.0-alpha.8` |
-| Release status | **v0.6.0-alpha.8 published** pre-release; Zenodo DOI `10.5281/zenodo.23437187` verified |
-| Source line | `main` is at the source-bound 29 December 2026 baseline; the current test baseline records **2382 passed**, **75 skipped**, **0 failed** |
-| Engineering | Stage 2 recurrent contract closed; Stage 3 plastic neural tissue reached; Stage 4/5 engineering contracts integrated; Stage 6 mechanisms and research programme active |
-| Verification | Full local pytest suite passed. Ruff and Black pass. Document and scientific-integrity checks pass. Source-digest staleness is separate from runtime availability and requires a clean, rerun freeze |
-| Scientific focus | Stage 0 / Stage 1 scoped EVID remains bounded by the existing human-review and independent-replication gates; Stage-6 human review and external evidence decisions remain open |
-| Current manuscript | **Recursive Epistemics / Rekursive Epistemik 1.8 — WIP** |
-| Publication lineage | 1.8 current WIP → 1.7 predecessor → 1.5 frozen empirical baseline |
-| Evidence policy | `implementation/test != DATA != reviewed EVID != independent replication`; release/DOI do not promote evidence |
-| AI methodology | AI assistance is explicitly disclosed; the human-AI research process is itself a methodological research object while human authorship and responsibility remain separate |
-| Playground/CUDA | Bounded CPU/CUDA replay, FE-1/FE-2/FE-3, D1/D2/D3 contracts and hardware acceptance tooling exist; plasticity, broader CUDA parity and physical closed-loop acceptance remain explicitly limited and non-canonical where documented |
-| Document governance | all `docs/` and `research/` files are classified by role, status, authority, mutability, citation rule and evidence role |
+| Source code | [GitHub — Thomas-Heisig/MHRN](https://github.com/Thomas-Heisig/MHRN) — canonical source/history |
+| Published software | [v0.6.0-alpha.8](https://github.com/Thomas-Heisig/MHRN/releases/tag/v0.6.0-alpha.8), published pre-release source `466ae6e87de276549cff5a7ef52c55419843ace7`; authoritative [historical release record](releases/v0.6.0-alpha.8.json); [Alpha.9 candidate](releases/current.json) |
+| Software archive | [Zenodo v0.6.0-alpha.8](https://zenodo.org/records/23437187), [version DOI 10.5281/zenodo.23437187](https://doi.org/10.5281/zenodo.23437187), [concept DOI 10.5281/zenodo.22860682](https://doi.org/10.5281/zenodo.22860682); [Alpha.7](https://doi.org/10.5281/zenodo.23138847) |
+| Scientific manuscript | [Publication citation metadata](research/publications/2026-09-17_recursive-epistemics_v1.8/CITATION.cff); separate publication DOI pending |
+| Research data | [Rolling research-data mirror](https://huggingface.co/datasets/ThomasHeisig/MHRN-Research-Data), not an immutable experiment DOI deposit |
+| Researcher identity | [Thomas Heisig, ORCID 0009-0002-9589-1872](https://orcid.org/0009-0002-9589-1872) |
+| Open science | [OSF author profile](https://osf.io/user/p34uq) (no public MHRN OSF project verified) · [Research network registry](research-network-registry.json) · [Hugging Face source mirror](https://huggingface.co/ThomasHeisig/MHRN) · [Public dashboard Space](https://huggingface.co/spaces/ThomasHeisig/MHRN-Space) |
 
-The authoritative machine-readable release record is [`releases/current.json`](releases/current.json). Project identity and naming rules are in [`project_identity.json`](project_identity.json) and [`NAMING.md`](NAMING.md).
-
-### Stage-0 / Stage-1 scientific snapshot
-
-- **Stage 0:** 92.5 % Scientific Maturity. The scoped model-conformance claim has canonical Human Review and `EVID-2026-18`; the remaining gap is independent replication.
-- **Stage 1:** 85 % Scientific Maturity. The topology line has `EVID-2026-19`; the independent Temporal-Order line has `EVID-2026-20`. Neither establishes 5D superiority, cognition, scaling, biological equivalence or independent replication.
-- **Reference replication:** the active project-side Brian2 2.10.1 path is `PREREG-S1-TOPO-REFERENCE-R2`. R1 was aborted before reference DATA after a mapping ambiguity was found. Brian2 remains external CeCILL 2.1 software and is scientifically attributed to Stimberg, Brette & Goodman (2019), eLife 8:e47314.
-- **Efficiency line:** the registered pre-freeze calibration failed its recruitment-matching gate; no evaluation/EVID or maturity credit was created.
-
-See [`research/CURRENT_SCIENTIFIC_STATE.md`](research/CURRENT_SCIENTIFIC_STATE.md) and [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) for the bounded interpretation and attribution details.
-
-### Current Stage-6 research
-
-The present scientific focus is deliberately narrower than the implemented feature set:
-
-- **`EXP-S6-SEM-CL-001`** produced a positive preregistered mechanism result against its own naive online/no-replay baseline.
-- **`EXP-S6-SEM-CL-002`** produced a preregistered paired **negative result** for the more specific claim that semantic prototypes outperform matched raw replay under that protocol. The preregistered H1 success criteria were not met.
-- **`EXP-S6-SEM-CL-003`** was executed exactly once under its frozen authorization as 84 runs (12 seeds × 7 conditions). The preregistered classification is `H1_negative_H2_negative`: no confirmed Semantic-over-Raw advantage and no confirmed dose interaction. C3 (`S20 − X20`) is positive at about +14.9 percentage points and shows that the semantic representation carries non-random task-relevant structure. The complete result remains **DATA pending human review**, not accepted EVID.
-
-The bounded DATA-level conclusion is therefore: **Replay contributes to the observed benefit; under the matched CL-002/CL-003 conditions semantic compression has not shown a preregistered additional advantage over Raw-Replay, although the semantic representation itself carries relevant structure.** Stage 6 is not declared solved; the Semantization/Replay subquestion is treated as **empirically narrowed** pending Human Review.
-
-See [`research/CURRENT_SCIENTIFIC_STATE.md`](research/CURRENT_SCIENTIFIC_STATE.md) for the current scientific interpretation and limitations. The historical DATA-only Stage-6 balance incorporated into Edition 1.8 remains preserved at [`research/publications/2026-09-15_recursive-epistemics_v1.7/STAGE6_CL001_CL003_BALANCE.md`](research/publications/2026-09-15_recursive-epistemics_v1.7/STAGE6_CL001_CL003_BALANCE.md).
-
----
-
-## Repository workflow
-
-MHRN uses a release-oriented branch model:
-
-```text
-feature / fix / research / chore
-            â†“
-          develop
-            â†“
-        release/*
-            â†“
-           main
-```
-
-- **`main`** contains only release-ready public states.
-- **`develop`** is the canonical integration branch for ongoing engineering, research tooling, documentation and publication work.
-- Normal pull requests target **`develop`**.
-- Only explicit **`release/*`** branches may target **`main`**.
-- Playground is a repository workspace, not a permanent release-topology branch.
-- Release merge requires green CI, the release-policy check, applicable integrity gates, and a clean tracked tree.
-- Force-pushes and history rewrites of `main` are outside project policy.
-
-See [Branching and release policy](docs/00-governance/BRANCHING_AND_RELEASE_POLICY.md).
-
----
-
-## Stable entry points
-
-The internal documentation and experiment taxonomy is being refined. The links below are intentionally the stable entry points and should be preferred over hard-coded historical paths:
-
-- **Documentation:** [`docs/README.md`](docs/README.md)
-- **Research:** [`research/README.md`](research/README.md)
-- **Open science / research networks:** [`OPEN_SCIENCE.md`](OPEN_SCIENCE.md)
-- **Machine-readable research-network registry:** [`research-network-registry.json`](research-network-registry.json)
-- **Independent replication call:** [`INDEPENDENT_REPLICATION.md`](INDEPENDENT_REPLICATION.md)
-- **Current scientific state:** [`research/CURRENT_SCIENTIFIC_STATE.md`](research/CURRENT_SCIENTIFIC_STATE.md)
-- **Seed DATA contract:** [`research/specifications/SEED_DATA_CONTRACT.md`](research/specifications/SEED_DATA_CONTRACT.md)
-- **Current publication pointer:** [`research/publications/CURRENT.md`](research/publications/CURRENT.md)
-- **Research software paper:** [MHRN Research Software Paper](research/publications/papers/2026-09-20_mhrn-research-software_v0.1/PAPER.md)
-- **Topology paper:** [Dimensional Embedding and Propagation Dynamics](research/publications/papers/2026-09-20_topology-dynamics_v0.1/PAPER.md)
-- **Methods paper:** [Provenance-Separated Reporting for AI-Assisted Research](research/publications/papers/2026-09-20_recursive-epistemics-methods_v0.1/PAPER.md)
-- **Publication catalog / viewer source:** [`research/publications/catalog.json`](research/publications/catalog.json)
-- **Frozen empirical baseline 1.5:** [`research/publications/FROZEN_V1.5.md`](research/publications/FROZEN_V1.5.md)
-- **Current release record:** [`releases/current.json`](releases/current.json)
-- **Release checklist:** [`docs/10-releases/RELEASE_CHECKLIST.md`](docs/10-releases/RELEASE_CHECKLIST.md)
-- **Engineering roadmap:** [`docs/08-roadmap/ROADMAP.md`](docs/08-roadmap/ROADMAP.md)
-- **Scientific maturity roadmap:** [`docs/08-roadmap/SCIENTIFIC_MATURITY_ROADMAP.md`](docs/08-roadmap/SCIENTIFIC_MATURITY_ROADMAP.md)
-- **Research roadmap:** [`docs/08-roadmap/RESEARCH_ROADMAP.md`](docs/08-roadmap/RESEARCH_ROADMAP.md)
-- **Current TODO:** [`docs/08-roadmap/TODO.md`](docs/08-roadmap/TODO.md)
-- **Privacy / Datenschutz:** [`PRIVACY.md`](PRIVACY.md)
-- **Public imprint metadata:** [`public_imprint.json`](public_imprint.json)
-
-The Publication Viewer follows the machine-readable publication catalog and should open the current WIP manuscript rather than a frozen predecessor.
-
----
-
-## System architecture
-
-```text
-External / simulated / virtual environment
-        |
-        v
-Sensors / audio / vision / digital data / devices
-        |
-        v
-Embodiment + authorization + provenance
-        |
-        +------ optional bounded peripheral neural / virtual areas
-        |                 |
-        |          Neural Symbiosis / MSBA gateway
-        |                 |
-        v                 v
-+--------------------------------------------------+
-|             Sparse 5D Spiking Neural Core        |
-| dynamics | recurrence | plasticity | regulation |
-+----------------------+---------------------------+
-                       |
-          +------------+-------------+
-          |                          |
-          v                          v
- Structural plasticity         Action proposals
- proposal -> approval          explicit decoding /
- -> mutation -> journal        actuator boundary
- -> undo/recovery                    |
-                                      v
-                               observed outcome
-                                      |
-                               feedback / reward
-
-Persistence, experiment provenance, DATA/EVID separation
-and integrity gates surround the complete loop.
-```
-
-### Implemented layers
-
-| Layer | Current capability |
-| --- | --- |
-| SNN core | sparse 5D coordinates, recurrent connectivity, delayed event propagation, deterministic RNG state, Izhikevich/LIF model paths |
-| Plasticity | STDP, eligibility traces, delayed reward / three-factor learning, homeostatic regulation and structural plasticity contracts |
-| Structural change | proposal → approval/rejection → bounded mutation → journal → undo/recovery |
-| Persistence | `.b5d` snapshots, checkpoints, journals, deterministic restore/continue and compatibility contracts |
-| Embodiment | typed sensors/actuators, authorization, audit trails, device discovery and machine-native interoception |
-| Neural Symbiosis / MSBA | bounded modality-specific and peripheral neural/virtual gateway contracts with explicit learning controls |
-| Memory / prediction | bounded working and episodic memory, replay/consolidation candidates, prediction/world-model infrastructure with explicit claim limits |
-| Research system | RQ/H registries, preregistration, experiment runner, DATA/EVID separation, source provenance, review and integrity gates |
-| Dashboard | operator/research UI, Research Observatory, Publication/File Viewer, Wesen/Embodiment, experiment and review workflows |
-| AI boundary | research AI / Language Organ / Cognitive Advisor remain read-only or proposal-only unless explicitly registered as an experimental treatment |
-
-Detailed architecture: [`docs/02-architecture/ARCHITECTURE.md`](docs/02-architecture/ARCHITECTURE.md).
-
----
-
-## Scientific and engineering separation
-
-MHRN uses two deliberately separate maturity axes:
-
-1. **Engineering maturity** — whether mechanisms, interfaces, persistence, UI and verification contracts exist and behave as specified.
-2. **Scientific maturity** — whether registered questions have suitable frozen protocols, source-bound DATA, reviewed EVID, replications, controls and defensible claim scope.
-
-A technically complete stage can therefore remain scientifically open.
-
-Key safeguards include:
-
-- no automatic DATA → EVID promotion;
-- historical DATA and frozen publications are not silently rewritten;
-- negative and null results remain part of the record;
-- exploratory runs are not relabelled as confirmatory evidence;
-- scientific claims remain bounded to the tested population, protocol, implementation and measurement;
-- external methods and prior work require attribution and provenance;
-- AI-generated or unverified sources are not treated as scientific authority.
-
-Governance: [`docs/00-governance/DOCUMENT_GOVERNANCE.md`](docs/00-governance/DOCUMENT_GOVERNANCE.md)  
-Integrity gate: [`docs/05-quality/RESEARCH_INTEGRITY_GATE.md`](docs/05-quality/RESEARCH_INTEGRITY_GATE.md)
-
----
-
-## Research workflow
-
-```text
-Research Question
-    -> Hypothesis
-    -> frozen / preregistered protocol
-    -> Experiment
-    -> DATA
-    -> analysis + limitations
-    -> human / independent review
-    -> EVID decision
-    -> bounded claim
-```
-
-The canonical research registries, schemas, protocols and experiment records live under [`research/`](research/). Their detailed taxonomy is maintained by the research index rather than duplicated here.
-
----
+Cite the software, scientific manuscript and individual frozen dataset as distinct artefacts. Consult [CITATION.cff](CITATION.cff), [open-science information](OPEN_SCIENCE.md) and [third-party attribution](THIRD_PARTY_NOTICES.md) for precise version-bound metadata. The published software DOI, release mechanics and rolling mirrors do not confer scientific evidence or external peer review.
 
 ## Quick start
 
-### Clone and create the environment
+MHRN is open-source research software, not a finished medical, behavioural or general-intelligence product. Python **3.11+** is required. The CPU path is the simplest starting point; optional reference comparisons and physical CUDA tests have additional requirements. Installing the software and interacting with the Playground does not authorise a scientific experiment.
 
 ```bash
 git clone https://github.com/Thomas-Heisig/MHRN.git
@@ -302,43 +181,46 @@ cd MHRN
 python -m venv .venv
 ```
 
-Linux/macOS:
+**Temporary security freeze:** MHRN's full source installation currently accepts only the native Pillow backport `13.0.0+mhrn.cve2026137940.1`. This deliberately blocks ordinary stock-wheel resolution. The verified temporary installation contract is x86-64 Linux / Windows, CPython 3.13 (native compiler and matching headers required); other environments remain unverified and must wait for the independently verified official fixed dependency. See the [security backport contract](scripts/security/pillow_backport/README.md).
+
+Linux x86-64 (matching CPython, C compiler, `patch`, `readelf`):
 
 ```bash
 source .venv/bin/activate
-pip install -e ".[dev]"
+python -m pip install --upgrade "pip>=26.2"
+export BACKPORT="$(mktemp -d)"
+python -I scripts/security/pillow_backport/calibrate.py install --output "$BACKPORT"
+export PIP_CONSTRAINT="$BACKPORT/pillow-constraint.txt"
+python -m pip install -e ".[dev]" pip-audit
+python -I scripts/security/pillow_backport/calibrate.py verify --output "$BACKPORT"
 ```
 
-Windows PowerShell:
+Windows x64 PowerShell (matching CPython and MSVC C++ build tools):
 
 ```powershell
 .\.venv\Scripts\Activate.ps1
-pip install -e ".[dev]"
+python -m pip install --upgrade "pip>=26.2"
+if ($LASTEXITCODE -ne 0) { throw "Secure pip upgrade failed" }
+$env:BACKPORT = Join-Path $env:TEMP ("mhrn-pillow-" + [guid]::NewGuid().ToString())
+python -I scripts/security/pillow_backport/calibrate.py install --output $env:BACKPORT
+if ($LASTEXITCODE -ne 0) { throw "Frozen Pillow installation failed" }
+$env:PIP_CONSTRAINT = Join-Path $env:BACKPORT "pillow-constraint.txt"
+python -m pip install -e ".[dev]" pip-audit
+if ($LASTEXITCODE -ne 0) { throw "Dependency installation failed" }
+python -I scripts/security/pillow_backport/calibrate.py verify --output $env:BACKPORT
+if ($LASTEXITCODE -ne 0) { throw "Frozen Pillow verification failed" }
+.\start.ps1 -DashboardHost 127.0.0.1
 ```
 
-### Start MHRN
-
-Windows with dashboard and browser:
-
-```powershell
-.\start.ps1
-```
-
-Direct Python start:
+Direct Python startup on the local operator Dashboard:
 
 ```bash
-python -m src.main --config configs/poc_alpha5_live.yaml
+python -m src.main --config configs/poc_alpha5_live.yaml --dashboard-host 127.0.0.1 --dashboard-port 8767
 ```
 
-The direct Python entry point binds the dashboard to loopback by default. The Windows wrappers are intended for trusted-LAN operation and bind to `0.0.0.0:8767` by default; use `-DashboardHost 127.0.0.1` for local-only access.
+Open <http://127.0.0.1:8767/> on the same host if that port is free. The dashboard starts idle; explicit operator control is required to run the simulation. The Windows wrapper's default trusted-LAN binding differs from the loopback example above. **Do not expose the operator, research or file-management dashboard directly to the public Internet.** The configuration may initialise local runtime artefacts and optional local AI components. Read the [dashboard guide](docs/03-dashboard/DASHBOARD.md), [launcher](scripts/mhrn_launcher.py) and [SECURITY.md](SECURITY.md) before networking it or running long workloads.
 
-Preferred launcher implementation: [`scripts/mhrn_launcher.py`](scripts/mhrn_launcher.py).
-
----
-
-## Verification
-
-Typical local checks:
+### Verification and optional dependencies
 
 ```bash
 python -m pytest -m "not slow"
@@ -350,161 +232,35 @@ python -m ruff check src tests scripts
 python -m pre_commit run --all-files
 ```
 
-Current source-bound baseline:
+With the same `PIP_CONSTRAINT` active, for optional Brian2 comparisons use `pip install -e ".[empirical]"` (pinned Brian2 2.10.1). Optional analysis, documentation and browser dependencies are defined in [`pyproject.toml`](pyproject.toml). Physical hardware, external-reference and large-storage tests have specific opt-in and resource prerequisites. Inspect those contracts before running. The CI status reflects applicable tests, not automatic scientific evidence or experimental execution permission.
 
-- **2382 passed**, **75 skipped**, **0 failed**
-- baseline artifact: [`tests/test_baseline.json`](tests/test_baseline.json)
-- local lint/format gates: Ruff and Black pass
-- documentation consistency and scientific-maturity integrity pass
-- physical CUDA, slow large-storage and optional external-framework checks remain opt-in or host-gated
+### Exploratory Playground
 
-The repository also uses dedicated workflows for scientific integrity, empirical-data integrity, cognition/research contracts, packaging, security and release verification. GitHub Actions status is visible on the CI badge above. A green software gate does not by itself promote a scientific claim.
+The Playground is a deliberately **non-canonical workbench** inside the normal repository. It includes PAN reference learning, switchable event/tick/hybrid execution, persistent in-process state, closed-loop builder, live sandbox and bounded CUDA preflight. Existing Python users can use `from mhrn_playground import Playground`. The selectable CUDA capacity profile is a design target; unimplemented register-native kernels, PTX-native gates and CUDA Dynamic Parallelism are not benchmarked capabilities. Event/tick trajectories are not claimed to be equivalent.
 
----
+The Playground supports optional long-running strategy-learning exercises with checkpoints, such as the documented [PAN night run](docs/playground/PAN_NIGHT_RUN.md). These are resource-consuming engineering experiments, not automatic scientific DATA or EVID. Useful observations can become `DRAFT_IDEA_NOT_PREREGISTERED` candidates only; any later scientific test requires a new registered and authorised protocol.
 
-## Repository map
+See [PAN architecture](docs/playground/PAN_COMPLETE_ARCHITECTURE.md), [Playground documentation](docs/playground/), [research guide](research/README.md) and [canonical acceleration contracts](docs/canonical/README.md).
 
-```text
-src/                     runtime implementation
-  core/                  recurrent sparse SNN
-  learning/              STDP, eligibility and reward learning
-  homeostasis/           regulatory mechanisms
-  self_organization/     structural plasticity and morphology
-  embodiment/            sensors, actuators and gateway contracts
-  experience/            closed-loop composition
-  storage/               snapshots, journals and recovery
-  research/              runtime research/evidence machinery
-  research_assistant/    bounded AI research tooling
-  dashboard/             APIs and operator/research frontend
+## Repository and contribution workflow
 
-research/                questions, hypotheses, protocols, experiments,
-                         DATA/EVID, literature, reviews and publications
+| Directory | Role |
+| --- | --- |
+| `src/` | SNN runtime, learning, homeostasis, structural plasticity, storage, embodiment, research machinery and operator interface |
+| `configs/` | Runtime and experimental configurations |
+| `research/` | Questions, hypotheses, protocols, experiments, DATA/EVID, literature, reviews, manuscript and scientific roadmap |
+| `docs/` | Technical and scientific documentation, governance and architecture |
+| `tests/`, `scripts/` | Regression tests, verification, governance checks and tooling |
+| `releases/` | Version-bound release metadata |
 
-docs/                    governed technical/scientific documentation
-configs/                 runtime and experiment configuration
-tests/                   regression and contract verification
-scripts/                 verification, governance and utility scripts
-releases/                machine-readable release records
-```
+The project follows a release-oriented branch policy: feature/fix/research branches integrate into `develop`; explicit `release/*` branches promote verified states into `main`. Force-pushes and history rewrites of `main` are outside project policy. See [Branching and release policy](docs/00-governance/BRANCHING_AND_RELEASE_POLICY.md), [Contribution guide](CONTRIBUTING.md), [Engineering roadmap](docs/08-roadmap/ROADMAP.md), [Scientific maturity roadmap](docs/08-roadmap/SCIENTIFIC_MATURITY_ROADMAP.md) and [Changelog](CHANGELOG.md). Scientific issues and independent replication attempts—including failures—are welcome via [GitHub Issues](https://github.com/Thomas-Heisig/MHRN/issues) and the [replication invitation](INDEPENDENT_REPLICATION.md).
 
-For the live directory taxonomy, use [`docs/README.md`](docs/README.md) and [`research/README.md`](research/README.md); they are the canonical navigation indexes.
+[Documentation index](docs/README.md) · [Research index](research/README.md) · [Publication catalogue](research/publications/catalog.json) · [Privacy](PRIVACY.md) · [Public imprint](public_imprint.json) · [Project identity](project_identity.json) · [Naming](NAMING.md)
 
----
+## Deutsche Kurzfassung
 
-## Current open scientific work
-
-Major open items include:
-
-- human scientific review of CL-003 and an explicit EVID decision;
-- a deliberate post-review Stage-6 research decision before any CL-004 is defined;
-- independent replication of central Stage 2–6 findings;
-- neuronally defined and ablatable prediction-error mechanisms;
-- multi-step action-conditioned world-model dynamics and decision benefit;
-- complete coupled-state checkpoint/restore identity for claim-relevant cognition state;
-- matched dimensional ablations for the 5D address-space hypothesis;
-- systematic prior-art, source and external similarity review before formal manuscript submission.
-
-These items are tracked in the canonical roadmaps rather than as fixed completion percentages in this README.
-
----
-
-## Security
-
-The dashboard exposes operator, research and file-management capabilities. Do not expose it directly to the public Internet. For trusted-LAN use, restrict TCP port `8767` to the intended private network.
-
-See [`SECURITY.md`](SECURITY.md) and [`docs/03-dashboard/DASHBOARD.md`](docs/03-dashboard/DASHBOARD.md).
-
----
-
-## Publication, citation and history
-
-Current scientific publication pointer: [`research/publications/CURRENT.md`](research/publications/CURRENT.md).  
-Publication archive: [`research/publications/README.md`](research/publications/README.md).  
-Change history: [`CHANGELOG.md`](CHANGELOG.md).  
-Contribution guide: [`CONTRIBUTING.md`](CONTRIBUTING.md).  
-Software citation metadata: [`CITATION.cff`](CITATION.cff).  
-Edition 1.8 publication citation metadata: [`research/publications/2026-09-17_recursive-epistemics_v1.8/CITATION.cff`](research/publications/2026-09-17_recursive-epistemics_v1.8/CITATION.cff).
-Machine-readable discovery metadata: [`codemeta.json`](codemeta.json).  
-Open-science routing and account-side publication checklist: [`OPEN_SCIENCE.md`](OPEN_SCIENCE.md).  
-Independent replication invitation: [`INDEPENDENT_REPLICATION.md`](INDEPENDENT_REPLICATION.md).
-
-```bibtex
-@software{heisig2026mhrn,
-  author  = {Thomas Heisig},
-  title   = {Multi-Scale Homeostatic Recurrence Network (MHRN)},
-  year    = {2026},
-  version = {0.6.0a8},
-  url     = {https://github.com/Thomas-Heisig/MHRN},
-  license = {MIT}
-}
-```
-
-Historical names, experiment identifiers, publication checksums and compatible `.b5d` files retain their documented meaning. Renaming the project does not constitute new scientific evidence.
+MHRN untersucht, ob ein rekurrentes spikendes neuronales Netz durch seine eigenen Lernmechanismen konkrete Funktionen erwerben kann, und wie sich deren Ursache nachvollziehbar prüfen lässt. Bisher sind klar begrenzte Befunde zur Zustandswiederherstellung, Einzelzell-Konformität, Topologie und Zeitordnung registriert. Die Fragen nach lernenden Funktionsgattern, möglichem Vorteil der 5D-Organisation, Gedächtnis, verkörperter Handlung, fortgeschrittener Kognition und vollständiger CUDA-Lernsemantik bleiben offen. Der nächste zusätzliche Funktionsnachweis soll zunächst auf der CPU erfolgen; alle bestehenden Forschungsziele bleiben bestehen. Die Manuskriptlinie *Rekursive Epistemik* untersucht parallel, wie wissenschaftliche Erkenntnis im KI-assistierten Entwicklungs- und Forschungsprozess verlässlich geprüft und begrenzt werden kann.
 
 ## License
 
-MIT License. See [`LICENSE`](LICENSE).
-
-
-### PAN Playground learning architecture
-
-The non-canonical Playground includes an executable PAN reference-learning
-stack: settings-derived gates, dual scheduling, bounded growth, functional
-thalamic-style gating, conditioned cortical layers with plastic gains, and
-reward-modulated behavioral policy learning.
-
-It deliberately reuses the existing **Neural Symbiosis / MSBA / Gateway /
-NetworkAreaAdapter** boundary for language models, digital sources, databases,
-tools and other peripherals instead of creating parallel PAN-specific external
-interfaces. Exact external payloads remain outside the SNN.
-
-A selectable 8-GB CUDA balanced profile documents capacity targets only.
-Register-native neuron kernels, PTX-native gates and CUDA Dynamic Parallelism
-are not yet implemented and are not presented as benchmarked capabilities.
-
-See [PAN complete Playground architecture](docs/playground/PAN_COMPLETE_ARCHITECTURE.md).
-
-
-### Switchable PAN Playground execution
-
-The non-canonical Playground can run PAN sessions in `EVENT_ONLY`,
-`TICK_ONLY` or activity-controlled `HYBRID_AUTO` mode. Hybrid switching uses
-hysteresis, dwell time and transition-state integrity hashes. Event and tick
-trajectories are not claimed to be mathematically equivalent, and the current
-Python event path has not been benchmarked as an O(events) implementation.
-
-
-### Stateful PAN Playground sessions
-
-The Playground now supports persistent in-process PAN sessions in addition to
-one-shot runs. The live path preserves neural and learning state across
-Dashboard calls, accepts bounded vector input, exposes output/activity state,
-and can drive a minimal local stick-figure sandbox.
-
-The PAN-AdEx reference bootstrap was adjusted to avoid the observed silent
-startup condition, and reward learning now refuses to treat silent episodes as
-successful learning. These remain exploratory Playground mechanisms and do not
-change research maturity or evidence.
-
-
-### PAN meta-learning night run
-
-The non-canonical Playground now has a resumable overnight meta-learning mode
-for strategy learning (`find / store / link`). A local hashing-vector index
-plus bounded file index stays outside the SNN while PAN learns context policies
-from reward. Full PAN state and policies are checkpointed by default every ten
-minutes.
-
-```bash
-python -m src.playground.night_run --hours 8 --max-episodes 10000
-python scripts/analyze_pan_night.py --session last
-```
-
-This remains Playground-only and cannot become scientific DATA or EVID
-automatically. Details: `docs/playground/PAN_NIGHT_RUN.md`.
-
-
-The default PAN night-run profile uses a reduced synaptic weight (`3.0`) and
-bounded live growth at activity threshold `0.05` to avoid carrying the highly
-synchronous diagnostic configuration into the overnight run. These are
-Playground engineering settings only.
+MHRN software is provided under the [MIT License](LICENSE). External dependencies, quotations, source material and research artefacts retain their documented attribution and applicable rights; see [third-party notices](THIRD_PARTY_NOTICES.md). Cite the exact software version via [CITATION.cff](CITATION.cff) when using the implementation.

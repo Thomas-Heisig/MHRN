@@ -133,10 +133,10 @@ class ActionAuditTrail:
         if not isinstance(raw_records, list) or not isinstance(digest, str):
             raise ValueError("invalid action audit state")
         trail = cls()
-        for raw in raw_records:
+        for raw in cast(list[object], raw_records):
             if not isinstance(raw, dict):
                 raise ValueError("action audit record must be an object")
-            trail._records.append(_decode_record(raw))
+            trail._records.append(_decode_record(cast(dict[str, object], raw)))
         trail._digest = digest
         if not trail.verify():
             raise ValueError("action audit chain verification failed")

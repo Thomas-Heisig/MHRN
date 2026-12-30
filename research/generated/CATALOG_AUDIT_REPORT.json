@@ -2,8 +2,8 @@
   "status": "clean",
   "audit": {
     "clean": false,
-    "question_reference_count": 5288,
-    "hypothesis_reference_count": 3937,
+    "question_reference_count": 5933,
+    "hypothesis_reference_count": 4429,
     "missing_questions": [
       "RQ-AI-DESIGN-001",
       "RQ-AI-EFF-001",
@@ -66,6 +66,9 @@
       "reason": "Neural Symbiosis design hypothesis without a canonical protocol.",
       "references": [
         "docs/02-architecture/NEURAL_SYMBIOSIS.md",
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/GOAL_INVENTORY.json",
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/HISTORICAL_GOALS.json",
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/RESEARCH_ROADMAP.md",
         "research/registry/catalog_audit_allow_list.yaml"
       ]
     },
@@ -73,6 +76,9 @@
       "reason": "Neural Symbiosis design hypothesis without a canonical protocol.",
       "references": [
         "docs/02-architecture/NEURAL_SYMBIOSIS.md",
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/GOAL_INVENTORY.json",
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/HISTORICAL_GOALS.json",
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/RESEARCH_ROADMAP.md",
         "research/registry/catalog_audit_allow_list.yaml"
       ]
     },
@@ -80,6 +86,9 @@
       "reason": "Neural Symbiosis design hypothesis without a canonical protocol.",
       "references": [
         "docs/02-architecture/NEURAL_SYMBIOSIS.md",
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/GOAL_INVENTORY.json",
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/HISTORICAL_GOALS.json",
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/RESEARCH_ROADMAP.md",
         "research/registry/catalog_audit_allow_list.yaml"
       ]
     },
@@ -87,6 +96,9 @@
       "reason": "Neural Symbiosis design hypothesis without a canonical protocol.",
       "references": [
         "docs/02-architecture/NEURAL_SYMBIOSIS.md",
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/GOAL_INVENTORY.json",
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/HISTORICAL_GOALS.json",
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/RESEARCH_ROADMAP.md",
         "research/registry/catalog_audit_allow_list.yaml"
       ]
     },
@@ -94,6 +106,9 @@
       "reason": "Neural Symbiosis design hypothesis without a canonical protocol.",
       "references": [
         "docs/02-architecture/NEURAL_SYMBIOSIS.md",
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/GOAL_INVENTORY.json",
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/HISTORICAL_GOALS.json",
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/RESEARCH_ROADMAP.md",
         "research/registry/catalog_audit_allow_list.yaml"
       ]
     },
@@ -101,12 +116,19 @@
       "reason": "Neural Symbiosis design hypothesis without a canonical protocol.",
       "references": [
         "docs/02-architecture/NEURAL_SYMBIOSIS.md",
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/GOAL_INVENTORY.json",
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/HISTORICAL_GOALS.json",
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/RESEARCH_ROADMAP.md",
         "research/registry/catalog_audit_allow_list.yaml"
       ]
     },
     "H-MSBA-E": {
       "reason": "MSBA programme family shorthand, not a canonical hypothesis ID.",
       "references": [
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/GOAL_INVENTORY.json",
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/HISTORICAL_GOALS.json",
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/RESEARCH_ROADMAP.md",
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/build_review_registers.py",
         "research/registry/catalog_audit_allow_list.yaml",
         "tests/test_research_registry_fragments.py"
       ]
@@ -118,6 +140,11 @@
         "research/publications/2026-09-17_recursive-epistemics_v1.8/MANUSCRIPT.md",
         "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/07_integrity.md",
         "research/publications/2026-09-17_recursive-epistemics_v1.8/registers/section_inventory.json",
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/DETAIL_MANUSCRIPT.md",
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/GOAL_INVENTORY.json",
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/HISTORICAL_GOALS.json",
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/RESEARCH_ROADMAP.md",
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/build_review_registers.py",
         "research/registry/catalog_audit_allow_list.yaml"
       ]
     },
@@ -128,12 +155,21 @@
         "research/publications/2026-09-17_recursive-epistemics_v1.8/MANUSCRIPT.md",
         "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/07_integrity.md",
         "research/publications/2026-09-17_recursive-epistemics_v1.8/registers/section_inventory.json",
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/DETAIL_MANUSCRIPT.md",
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/GOAL_INVENTORY.json",
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/HISTORICAL_GOALS.json",
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/RESEARCH_ROADMAP.md",
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/build_review_registers.py",
         "research/registry/catalog_audit_allow_list.yaml"
       ]
     },
     "RQ-AUTO-CANDIDATE": {
       "reason": "Legacy evidence-engine candidate identifier.",
       "references": [
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/GOAL_INVENTORY.json",
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/HISTORICAL_GOALS.json",
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/RESEARCH_ROADMAP.md",
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/build_review_registers.py",
         "research/registry/catalog_audit_allow_list.yaml",
         "src/research/evidence_engine.py"
       ]
@@ -143,6 +179,10 @@
       "references": [
         "docs/06-research/RESEARCH_POSITIONING_AND_EVIDENCE_PROGRAM.md",
         "research/publications/2026-09-17_recursive-epistemics_v1.8/registers/section_inventory.json",
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/GOAL_INVENTORY.json",
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/HISTORICAL_GOALS.json",
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/RESEARCH_ROADMAP.md",
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/build_review_registers.py",
         "research/registry/catalog_audit_allow_list.yaml"
       ]
     },
@@ -151,6 +191,10 @@
       "references": [
         "docs/06-research/RESEARCH_POSITIONING_AND_EVIDENCE_PROGRAM.md",
         "research/publications/2026-09-17_recursive-epistemics_v1.8/registers/section_inventory.json",
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/GOAL_INVENTORY.json",
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/HISTORICAL_GOALS.json",
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/RESEARCH_ROADMAP.md",
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/build_review_registers.py",
         "research/registry/catalog_audit_allow_list.yaml"
       ]
     },
@@ -158,12 +202,20 @@
       "reason": "Follow-up programme question pending canonical registration.",
       "references": [
         "research/protocols/EXP_GEN_0021_FOLLOWUP_PROGRAM.yaml",
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/GOAL_INVENTORY.json",
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/HISTORICAL_GOALS.json",
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/RESEARCH_ROADMAP.md",
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/build_review_registers.py",
         "research/registry/catalog_audit_allow_list.yaml"
       ]
     },
     "RQ-MSBA-E": {
       "reason": "MSBA programme family shorthand, not a canonical question ID.",
       "references": [
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/GOAL_INVENTORY.json",
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/HISTORICAL_GOALS.json",
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/RESEARCH_ROADMAP.md",
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/build_review_registers.py",
         "research/registry/catalog_audit_allow_list.yaml",
         "tests/test_research_registry_fragments.py"
       ]
@@ -176,6 +228,14 @@
         "research/publications/2026-09-17_recursive-epistemics_v1.8/MANUSCRIPT.md",
         "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/08_ethics_safety.md",
         "research/publications/2026-09-17_recursive-epistemics_v1.8/registers/section_inventory.json",
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/DETAIL_MANUSCRIPT.md",
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/GOAL_INVENTORY.json",
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/HISTORICAL_GOALS.json",
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/MANUSCRIPT.md",
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/RESEARCH_ROADMAP.md",
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/RQ_EXECUTION_ORDER.json",
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/SECTION_CROSSWALK.json",
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/SECTION_CROSSWALK.md",
         "research/registry/catalog_audit_allow_list.yaml",
         "research/registry/philosophical_questions_claims.yaml"
       ]
@@ -187,6 +247,13 @@
         "research/publications/2026-09-17_recursive-epistemics_v1.8/MANUSCRIPT.md",
         "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/08_ethics_safety.md",
         "research/publications/2026-09-17_recursive-epistemics_v1.8/registers/section_inventory.json",
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/DETAIL_MANUSCRIPT.md",
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/GOAL_INVENTORY.json",
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/HISTORICAL_GOALS.json",
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/RESEARCH_ROADMAP.md",
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/RQ_EXECUTION_ORDER.json",
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/SECTION_CROSSWALK.json",
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/SECTION_CROSSWALK.md",
         "research/registry/catalog_audit_allow_list.yaml",
         "research/registry/philosophical_questions_claims.yaml"
       ]
@@ -198,6 +265,13 @@
         "research/publications/2026-09-17_recursive-epistemics_v1.8/MANUSCRIPT.md",
         "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/08_ethics_safety.md",
         "research/publications/2026-09-17_recursive-epistemics_v1.8/registers/section_inventory.json",
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/DETAIL_MANUSCRIPT.md",
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/GOAL_INVENTORY.json",
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/HISTORICAL_GOALS.json",
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/RESEARCH_ROADMAP.md",
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/RQ_EXECUTION_ORDER.json",
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/SECTION_CROSSWALK.json",
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/SECTION_CROSSWALK.md",
         "research/registry/catalog_audit_allow_list.yaml",
         "research/registry/philosophical_questions_claims.yaml"
       ]
@@ -209,6 +283,13 @@
         "research/publications/2026-09-17_recursive-epistemics_v1.8/MANUSCRIPT.md",
         "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/08_ethics_safety.md",
         "research/publications/2026-09-17_recursive-epistemics_v1.8/registers/section_inventory.json",
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/DETAIL_MANUSCRIPT.md",
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/GOAL_INVENTORY.json",
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/HISTORICAL_GOALS.json",
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/RESEARCH_ROADMAP.md",
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/RQ_EXECUTION_ORDER.json",
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/SECTION_CROSSWALK.json",
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/SECTION_CROSSWALK.md",
         "research/registry/catalog_audit_allow_list.yaml",
         "research/registry/philosophical_questions_claims.yaml"
       ]
@@ -220,6 +301,13 @@
         "research/publications/2026-09-17_recursive-epistemics_v1.8/MANUSCRIPT.md",
         "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/08_ethics_safety.md",
         "research/publications/2026-09-17_recursive-epistemics_v1.8/registers/section_inventory.json",
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/DETAIL_MANUSCRIPT.md",
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/GOAL_INVENTORY.json",
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/HISTORICAL_GOALS.json",
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/RESEARCH_ROADMAP.md",
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/RQ_EXECUTION_ORDER.json",
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/SECTION_CROSSWALK.json",
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/SECTION_CROSSWALK.md",
         "research/registry/catalog_audit_allow_list.yaml",
         "research/registry/philosophical_questions_claims.yaml"
       ]
@@ -231,6 +319,13 @@
         "research/publications/2026-09-17_recursive-epistemics_v1.8/MANUSCRIPT.md",
         "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/08_ethics_safety.md",
         "research/publications/2026-09-17_recursive-epistemics_v1.8/registers/section_inventory.json",
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/DETAIL_MANUSCRIPT.md",
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/GOAL_INVENTORY.json",
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/HISTORICAL_GOALS.json",
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/RESEARCH_ROADMAP.md",
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/RQ_EXECUTION_ORDER.json",
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/SECTION_CROSSWALK.json",
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/SECTION_CROSSWALK.md",
         "research/registry/catalog_audit_allow_list.yaml",
         "research/registry/philosophical_questions_claims.yaml"
       ]
@@ -242,6 +337,13 @@
         "research/publications/2026-09-17_recursive-epistemics_v1.8/MANUSCRIPT.md",
         "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/08_ethics_safety.md",
         "research/publications/2026-09-17_recursive-epistemics_v1.8/registers/section_inventory.json",
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/DETAIL_MANUSCRIPT.md",
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/GOAL_INVENTORY.json",
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/HISTORICAL_GOALS.json",
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/RESEARCH_ROADMAP.md",
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/RQ_EXECUTION_ORDER.json",
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/SECTION_CROSSWALK.json",
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/SECTION_CROSSWALK.md",
         "research/registry/catalog_audit_allow_list.yaml",
         "research/registry/philosophical_questions_claims.yaml"
       ]
@@ -253,6 +355,13 @@
         "research/publications/2026-09-17_recursive-epistemics_v1.8/MANUSCRIPT.md",
         "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/08_ethics_safety.md",
         "research/publications/2026-09-17_recursive-epistemics_v1.8/registers/section_inventory.json",
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/DETAIL_MANUSCRIPT.md",
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/GOAL_INVENTORY.json",
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/HISTORICAL_GOALS.json",
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/RESEARCH_ROADMAP.md",
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/RQ_EXECUTION_ORDER.json",
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/SECTION_CROSSWALK.json",
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/SECTION_CROSSWALK.md",
         "research/registry/catalog_audit_allow_list.yaml",
         "research/registry/philosophical_questions_claims.yaml"
       ]
@@ -265,8 +374,16 @@
         "research/publications/2026-09-17_recursive-epistemics_v1.8/MANUSCRIPT.md",
         "research/publications/2026-09-17_recursive-epistemics_v1.8/parts/08_ethics_safety.md",
         "research/publications/2026-09-17_recursive-epistemics_v1.8/registers/section_inventory.json",
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/DETAIL_MANUSCRIPT.md",
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/GOAL_INVENTORY.json",
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/HISTORICAL_GOALS.json",
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/RESEARCH_ROADMAP.md",
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/RQ_EXECUTION_ORDER.json",
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/SECTION_CROSSWALK.json",
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/SECTION_CROSSWALK.md",
         "research/registry/catalog_audit_allow_list.yaml",
-        "research/registry/philosophical_questions_claims.yaml"
+        "research/registry/philosophical_questions_claims.yaml",
+        "tests/browser/cockpit-navigation.spec.js"
       ]
     },
     "RQ-SELFMDL-001": {
@@ -274,6 +391,10 @@
       "references": [
         "docs/06-research/RESEARCH_POSITIONING_AND_EVIDENCE_PROGRAM.md",
         "research/publications/2026-09-17_recursive-epistemics_v1.8/registers/section_inventory.json",
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/GOAL_INVENTORY.json",
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/HISTORICAL_GOALS.json",
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/RESEARCH_ROADMAP.md",
+        "research/publications/2026-12-29_recursive-epistemics_revision-candidate/build_review_registers.py",
         "research/registry/catalog_audit_allow_list.yaml"
       ]
     }

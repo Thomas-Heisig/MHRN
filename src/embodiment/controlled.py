@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import json
 import math
-from collections.abc import Callable, Mapping
+from collections.abc import Mapping
 from dataclasses import dataclass, field
 from typing import cast
 
@@ -140,12 +140,10 @@ class ControlledEmbodimentAgent:
             raise RuntimeError("simulated environment lacks a frozen-state contract")
         if self._approved_override_ticks:
             raise RuntimeError("checkpointing pending human overrides is not supported")
-        snapshot_method = cast(Callable[[], object], snapshot)
-        world_state = snapshot_method()  # pylint: disable=not-callable
+        world_state = snapshot()
         if not isinstance(world_state, Mapping):
             raise RuntimeError("environment snapshot must be a mapping")
-        rng_method = cast(Callable[[], object], rng_fingerprint)
-        fingerprint = rng_method()  # pylint: disable=not-callable
+        fingerprint = rng_fingerprint()
         if not isinstance(fingerprint, str) or not fingerprint:
             raise RuntimeError("environment RNG fingerprint must be stable")
         if not self.audit.verify():
@@ -192,7 +190,7 @@ class ControlledEmbodimentAgent:
                 "environment_id": environment.environment_id,
                 "kind": environment.kind.value,
                 "rng_fingerprint": fingerprint,
-                "state": dict(world_state),
+                "state": dict(cast(Mapping[str, object], world_state)),
             },
             "actuator": {
                 "actuator_id": self.actuator.actuator_id,
@@ -315,10 +313,11 @@ class ControlledEmbodimentAgent:
         budget = agent_state.get("dispatch_budget")
         if not isinstance(budget, Mapping):
             raise RuntimeError("invalid embodiment dispatch budget")
-        if set(budget) != {"tick", "attempts"}:
+        budget_map = cast(Mapping[str, object], budget)
+        if set(budget_map) != {"tick", "attempts"}:
             raise RuntimeError("invalid embodiment dispatch budget")
-        budget_tick = budget.get("tick")
-        attempts = budget.get("attempts")
+        budget_tick = budget_map.get("tick")
+        attempts = budget_map.get("attempts")
         if (
             (budget_tick is not None and not valid_tick(cast(int, budget_tick)))
             or type(attempts) is not int
@@ -360,7 +359,7 @@ class ControlledEmbodimentAgent:
         restore = getattr(self.environment, "restore_state")
         snapshot = getattr(self.environment, "snapshot_state")
         restore(world_state)
-        if dict(snapshot()) != dict(world_state):
+        if dict(snapshot()) != dict(cast(Mapping[str, object], world_state)):
             self.emergency_stop()
             raise RuntimeError("environment restore did not reproduce checkpoint state")
         fingerprint = getattr(self.environment, "rng_fingerprint")()
@@ -390,12 +389,14 @@ class ControlledEmbodimentAgent:
     def _validate_last_action(value: object) -> None:
         if value is None:
             return
+        if not isinstance(value, Mapping):
+            raise RuntimeError("invalid last embodiment action")
+        raw = cast(Mapping[str, object], value)
         if (
-            not isinstance(value, Mapping)
-            or set(value) != {"actuator_id", "tick", "action", "payload"}
-            or not isinstance(value.get("actuator_id"), str)
-            or not valid_tick(cast(int, value.get("tick")))
-            or not isinstance(value.get("action"), str)
+            set(raw) != {"actuator_id", "tick", "action", "payload"}
+            or not isinstance(raw.get("actuator_id"), str)
+            or not valid_tick(cast(int, raw.get("tick")))
+            or not isinstance(raw.get("action"), str)
         ):
             raise RuntimeError("invalid last embodiment action")
 
@@ -403,16 +404,18 @@ class ControlledEmbodimentAgent:
     def _validate_last_observation(value: object) -> None:
         if value is None:
             return
+        if not isinstance(value, Mapping):
+            raise RuntimeError("invalid last environment observation")
+        raw = cast(Mapping[str, object], value)
         if (
-            not isinstance(value, Mapping)
-            or set(value) != {"tick", "state", "reward", "terminated", "truncated"}
-            or not valid_tick(cast(int, value.get("tick")))
-            or not isinstance(value.get("state"), Mapping)
-            or isinstance(value.get("reward"), bool)
-            or not isinstance(value.get("reward"), (int, float))
-            or not math.isfinite(cast(float, value.get("reward")))
-            or type(value.get("terminated")) is not bool
-            or type(value.get("truncated")) is not bool
+            set(raw) != {"tick", "state", "reward", "terminated", "truncated"}
+            or not valid_tick(cast(int, raw.get("tick")))
+            or not isinstance(raw.get("state"), Mapping)
+            or isinstance(raw.get("reward"), bool)
+            or not isinstance(raw.get("reward"), (int, float))
+            or not math.isfinite(cast(float, raw.get("reward")))
+            or type(raw.get("terminated")) is not bool
+            or type(raw.get("truncated")) is not bool
         ):
             raise RuntimeError("invalid last environment observation")
 
@@ -422,7 +425,8 @@ class ControlledEmbodimentAgent:
             return
         if not isinstance(value, Mapping):
             raise RuntimeError("invalid last action receipt")
-        if set(value) != {
+        raw = cast(Mapping[str, object], value)
+        if set(raw) != {
             "command_id",
             "accepted",
             "started",
@@ -436,19 +440,19 @@ class ControlledEmbodimentAgent:
             raise RuntimeError("invalid last action receipt")
         required_bools = ("accepted", "started", "completed", "failed")
         if (
-            not isinstance(value.get("command_id"), str)
-            or any(type(value.get(name)) is not bool for name in required_bools)
+            not isinstance(raw.get("command_id"), str)
+            or any(type(raw.get(name)) is not bool for name in required_bools)
             or (
-                value.get("latency") is not None
-                and not valid_tick(cast(int, value.get("latency")))
+                raw.get("latency") is not None
+                and not valid_tick(cast(int, raw.get("latency")))
             )
             or any(
-                value.get(name) is not None and not isinstance(value.get(name), str)
+                raw.get(name) is not None and not isinstance(raw.get(name), str)
                 for name in ("error", "safety_clamp")
             )
             or (
-                value.get("effect_observed") is not None
-                and type(value.get("effect_observed")) is not bool
+                raw.get("effect_observed") is not None
+                and type(raw.get("effect_observed")) is not bool
             )
         ):
             raise RuntimeError("invalid last action receipt")

@@ -19,12 +19,8 @@
   "pythonVersion": "3.13",
   "typeCheckingMode": "strict",
   "reportMissingTypeStubs": "warning",
-  "reportUnknownArgumentType": "none",
-  "reportUnknownMemberType": "none",
-  "reportUnknownParameterType": "none",
-  "reportUnknownVariableType": "none",
-  "reportUnnecessaryIsInstance": "none",
-  "reportUnnecessaryCast": "none",
-  "reportUnnecessaryComparison": "none",
-  "reportUnusedVariable": "none"
+  "reportUnknownArgumentType": "error",
+  "reportUnknownMemberType": "error",
+  "reportUnknownParameterType": "error",
+  "reportUnknownVariableType": "error"
 }

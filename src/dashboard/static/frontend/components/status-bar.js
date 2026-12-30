@@ -11,9 +11,10 @@ function runtimeState(status) {
 function runtimeTick(status) {
   return status?.system?.tick ?? status?.runtime?.tick ?? "unknown";
 }
-function testStatus(integration) {
-  const item = Array.isArray(integration?.items) ? integration.items.find((entry) => entry?.name === "Tests") : null;
-  return item?.status || integration?.overall || "unknown";
+function testStatus(gate) {
+  const ci=gate?.ci_status; const freeze=gate?.source_freeze;
+  const exact=Boolean(freeze?.current_commit && freeze.tested_commit===freeze.current_commit && ci?.head_sha===freeze.current_commit && !freeze.stale_reason && freeze.expected_tree_digest && freeze.expected_tree_digest===freeze.current_tree_digest);
+  return exact ? ci.status || "unknown" : ci?.head_sha ? "stale" : "unknown";
 }
 function activeExperiment(mode) {
   const session = mode?.active_session;
@@ -62,7 +63,7 @@ async function refresh() {
   if (tickEl) tickEl.textContent = runtimeTick(status);
 
   // Update footer CI / Gate / Age
-  set(bar, "ci", testStatus(integration));
+  set(bar, "ci", testStatus(gate));
   set(bar, "gate", gate?.overall || gate?.status || "unknown");
   set(bar, "age", ageLabel());
 

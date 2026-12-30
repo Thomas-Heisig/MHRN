@@ -28,33 +28,33 @@ const BUILTIN_PLAYGROUND_PRESETS = {
 };
 const PLAYGROUND_REPO_ELEMENTS = [
   ["NetworkAreaAdapter", "Repo · Embodiment", "Gemeinsamer Adaptervertrag für autorisierte neuronale Netzwerkbereiche und externe Modalitäten.", "src/embodiment/neural_symbiosis.py"],
-  ["NeuralIOInterface", "Playground · Neural I/O", "Referenzschnittstelle für Codec, Decoder, Rollen, Phasen und Provenienz; Payloads bleiben außerhalb des SNN.", "src/playground/neural_io/interface.py"],
-  ["PANRuntime", "Playground · PAN", "Bündelt Hyperzustand, Health, Energie, Aktivität, Feedback und Apoptose als explorative Runtime-Schicht.", "src/playground/pan/runtime.py"],
-  ["BehavioralLearningEngine", "Playground · Lernen", "Begrenzte Policy-Referenz mit Aktivitätstraces, Reward und Exploration; kein biologischer Lernnachweis.", "src/playground/pan/behavioral_learning.py"],
-  ["StickFigureSandbox", "Playground · Embodiment", "Deterministische Punktmassen-/Feder-Sandbox mit Sensorik, Aktoren, Posture-Reward und Episodenreset.", "src/playground/pan/sandbox.py"],
-  ["ResearchRegistry", "Repo · Wissenschaft", "Kanonischer Registry-Bereich für Forschungsfragen, Hypothesen, Claims und EVID; Playground-Ergebnisse werden nicht automatisch eingetragen.", "src/research/registry.py"],
-  ["EvidenceEngine", "Repo · Wissenschaft", "Verarbeitet Quellen- und Reviewverträge zu EVID; nicht Teil einer explorativen Playground-Ausführung.", "src/research/evidence_engine.py"],
+  ["NeuralIOInterface", "Experimentierlabor · Neural I/O", "Referenzschnittstelle für Codec, Decoder, Rollen, Phasen und Provenienz; Payloads bleiben außerhalb des SNN.", "src/playground/neural_io/interface.py"],
+  ["PANRuntime", "Experimentierlabor · PAN", "Bündelt Hyperzustand, Health, Energie, Aktivität, Feedback und Apoptose als explorative Runtime-Schicht.", "src/playground/pan/runtime.py"],
+  ["BehavioralLearningEngine", "Experimentierlabor · Lernen", "Begrenzte Policy-Referenz mit Aktivitätstraces, Reward und Exploration; kein biologischer Lernnachweis.", "src/playground/pan/behavioral_learning.py"],
+  ["StickFigureSandbox", "Experimentierlabor · Embodiment", "Deterministische Punktmassen-/Feder-Sandbox mit Sensorik, Aktoren, Posture-Reward und Episodenreset.", "src/playground/pan/sandbox.py"],
+  ["ResearchRegistry", "Repo · Wissenschaft", "Kanonischer Registry-Bereich für Forschungsfragen, Hypothesen, Claims und EVID; Labor-Ergebnisse werden nicht automatisch eingetragen.", "src/research/registry.py"],
+  ["EvidenceEngine", "Repo · Wissenschaft", "Verarbeitet Quellen- und Reviewverträge zu EVID; nicht Teil einer explorativen Labor-Ausführung.", "src/research/evidence_engine.py"],
   ["pack_coords", "Repo · Core", "Kanonischer Koordinaten-Packvertrag für native MHRN-5D-IDs.", "src/core/spatial_index.py"],
-  ["NightRunManager", "Playground · Meta", "Begrenzter, resumierbarer Meta-Lauf für Strategie-/Routing-Experimente außerhalb des SNN.", "src/playground/night_run.py"],
+  ["NightRunManager", "Experimentierlabor · Meta", "Begrenzter, resumierbarer Meta-Lauf für Strategie-/Routing-Experimente außerhalb des SNN.", "src/playground/night_run.py"],
 ];
 
 function playgroundEscape(value){return String(value??"").replace(/[&<>"']/g,character=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[character]));}
 
 const CATALOG_CATEGORY_COPY = {
-  en: { models: "Neuron models", topologies: "Topologies", stimuli: "Stimuli", synapses: "Synapses", plasticity: "Plasticity", readouts: "Readouts", panCandidates: "PAN research candidates", panLiterature: "PAN literature context", geometryLiterature: "Geometry literature context", neuralIO: "Neural I/O codecs", analyses: "Analyses", robustness: "Robustness controls", cudaCompiler: "CUDA gate compiler", cudaParity: "CUDA parity", repo: "Repo & Playground components" },
-  de: { models: "Neuronmodelle", topologies: "Topologien", stimuli: "Stimuli", synapses: "Synapsen", plasticity: "Plastizität", readouts: "Readouts", panCandidates: "PAN Research Candidates", panLiterature: "PAN Literaturkontext", geometryLiterature: "Geometrie-Literaturkontext", neuralIO: "Neural-I/O-Codecs", analyses: "Analysen", robustness: "Robustheitskontrollen", cudaCompiler: "CUDA Gate Compiler", cudaParity: "CUDA Parität", repo: "Repo- und Playground-Komponenten" },
+  en: { models: "Neuron models", topologies: "Topologies", stimuli: "Stimuli", synapses: "Synapses", plasticity: "Plasticity", readouts: "Readouts", panCandidates: "PAN research candidates", panLiterature: "PAN literature context", geometryLiterature: "Geometry literature context", neuralIO: "Neural I/O codecs", analyses: "Analyses", robustness: "Robustness controls", cudaCompiler: "CUDA gate compiler", cudaParity: "CUDA parity", repo: "Repo & experiment lab components" },
+  de: { models: "Neuronmodelle", topologies: "Topologien", stimuli: "Stimuli", synapses: "Synapsen", plasticity: "Plastizität", readouts: "Readouts", panCandidates: "PAN Research Candidates", panLiterature: "PAN Literaturkontext", geometryLiterature: "Geometrie-Literaturkontext", neuralIO: "Neural-I/O-Codecs", analyses: "Analysen", robustness: "Robustheitskontrollen", cudaCompiler: "CUDA Gate Compiler", cudaParity: "CUDA Parität", repo: "Repo- und Labor-Komponenten" },
 };
 
 const CATALOG_DESCRIPTION_COPY = {
   izhikevich_rs: { en: "A regular-spiking point-neuron model with a compact two-variable membrane state. It is useful as a deterministic reference because its parameters make tonic firing and spike timing easy to inspect; it does not represent a complete biological neuron.", de: "Ein Point-Neuron-Modell für reguläres Spiking mit einem kompakten Membranzustand aus zwei Variablen. Es eignet sich als deterministische Referenz, weil tonisches Feuern und Spike-Zeitpunkte gut untersuchbar sind; ein vollständiges biologisches Neuron wird damit nicht dargestellt." },
   izhikevich_fs: { en: "A fast-spiking Izhikevich variant with parameters chosen for brief, frequent action potentials. Compare it with the regular-spiking variant under matched input, topology, seed, and tick budget rather than treating the label as a biological classification.", de: "Eine schnell feuernde Izhikevich-Variante mit Parametern für kurze, häufige Aktionspotenziale. Sie sollte unter identischem Input, identischer Topologie, identischem Seed und Tick-Budget mit der Regular-Spiking-Variante verglichen werden; das Label ist keine biologische Klassifikation." },
   lif: { en: "The leaky integrate-and-fire baseline accumulates current, relaxes toward a resting potential, emits a threshold event, and resets. It is intentionally simple and makes a useful control for separating network effects from nonlinear intrinsic dynamics.", de: "Die Leaky-Integrate-and-Fire-Basis akkumuliert Strom, kehrt zum Ruhepotenzial zurück, erzeugt bei einer Schwelle ein Ereignis und wird zurückgesetzt. Sie ist bewusst einfach und dient als Kontrolle, um Netzwerkeffekte von nichtlinearen intrinsischen Dynamiken zu trennen." },
-  adex: { en: "Adaptive exponential integrate-and-fire adds an adaptation variable and an exponential spike onset to the membrane equation. In the Playground it is an executable reference model, not a claim that the chosen parameters reproduce a particular cell type.", de: "Adaptive Exponential Integrate-and-Fire ergänzt die Membrangleichung um eine Adaptationsvariable und einen exponentiellen Spikebeginn. Im Playground ist es ein ausführbares Referenzmodell und keine Behauptung, dass die Parameter einen bestimmten Zelltyp reproduzieren." },
+  adex: { en: "Adaptive exponential integrate-and-fire adds an adaptation variable and an exponential spike onset to the membrane equation. In the experiment lab it is an executable reference model, not a claim that the chosen parameters reproduce a particular cell type.", de: "Adaptive Exponential Integrate-and-Fire ergänzt die Membrangleichung um eine Adaptationsvariable und einen exponentiellen Spikebeginn. Im Experimentierlabor ist es ein ausführbares Referenzmodell und keine Behauptung, dass die Parameter einen bestimmten Zelltyp reproduzieren." },
   pan_adex_5d: { en: "An AdEx membrane model combined with the exploratory PAN health, energy, feedback, and hyperstate layer. The additional state is a software experiment surface; it is explicitly outside canonical MHRN evidence and requires matched controls for interpretation.", de: "Ein AdEx-Membranmodell mit der explorativen PAN-Schicht für Health, Energie, Feedback und Hyperzustand. Der zusätzliche Zustand ist eine Software-Experimentierfläche, liegt ausdrücklich außerhalb kanonischer MHRN-Evidenz und benötigt gematchte Kontrollen für jede Interpretation." },
   static: { en: "A fixed weighted connection whose weight is applied without synaptic learning. Use it as the cleanest control when the question concerns neuron, topology, stimulus, or geometry effects rather than adaptation.", de: "Eine feste gewichtete Verbindung, deren Gewicht ohne synaptisches Lernen angewendet wird. Sie ist die sauberste Kontrolle, wenn es um Neuron, Topologie, Stimulus oder Geometrie und nicht um Anpassung geht." },
-  stdp: { en: "Pair-based spike-timing-dependent plasticity updates a connection from the relative timing of pre- and postsynaptic spikes. The Playground implementation is bounded and exploratory; learning-rate, trace, seed, and weight-clamp settings must be reported with every comparison.", de: "Paarbasierte Spike-Timing-Dependent Plasticity aktualisiert eine Verbindung anhand des relativen Zeitpunkts prä- und postsynaptischer Spikes. Die Playground-Implementierung ist begrenzt und explorativ; Lernrate, Traces, Seed und Gewichtsklammer müssen bei jedem Vergleich dokumentiert werden." },
+  stdp: { en: "Pair-based spike-timing-dependent plasticity updates a connection from the relative timing of pre- and postsynaptic spikes. The experiment lab implementation is bounded and exploratory; learning-rate, trace, seed, and weight-clamp settings must be reported with every comparison.", de: "Paarbasierte Spike-Timing-Dependent Plasticity aktualisiert eine Verbindung anhand des relativen Zeitpunkts prä- und postsynaptischer Spikes. Die Labor-Implementierung ist begrenzt und explorativ; Lernrate, Traces, Seed und Gewichtsklammer müssen bei jedem Vergleich dokumentiert werden." },
   triplet_stdp: { en: "A trace-based triplet approximation extends pair timing with additional pre/post activity history. It can expose sensitivity to burst structure, but it is not a validated implementation of a universal triplet rule.", de: "Eine Trace-basierte Triplet-Näherung ergänzt Paar-Timing um zusätzliche Prä-/Post-Aktivitätshistorie. Sie kann Empfindlichkeit für Burst-Strukturen zeigen, ist aber keine validierte Implementierung einer universellen Triplet-Regel." },
-  eligibility_trace: { en: "Stores a temporary eligibility signal so that a later modulator can influence a connection. This separates local spike timing from delayed credit assignment, while remaining a bounded Playground mechanism.", de: "Speichert ein temporäres Eligibility-Signal, damit ein späterer Modulator eine Verbindung beeinflussen kann. Dadurch werden lokales Spike-Timing und verzögerte Credit-Zuweisung getrennt; es bleibt jedoch ein begrenzter Playground-Mechanismus." },
+  eligibility_trace: { en: "Stores a temporary eligibility signal so that a later modulator can influence a connection. This separates local spike timing from delayed credit assignment, while remaining a bounded experiment-lab mechanism.", de: "Speichert ein temporäres Eligibility-Signal, damit ein späterer Modulator eine Verbindung beeinflussen kann. Dadurch werden lokales Spike-Timing und verzögerte Credit-Zuweisung getrennt; es bleibt jedoch ein begrenzter Labor-Mechanismus." },
   three_factor: { en: "Combines local eligibility with a third modulatory factor such as reward or oscillatory state. The entry is useful for controlled software comparisons, not evidence for a biological three-factor learning mechanism.", de: "Verbindet lokale Eligibility mit einem dritten modulierenden Faktor wie Reward oder Oszillationszustand. Der Eintrag dient kontrollierten Softwarevergleichen und ist keine Evidenz für einen biologischen Drei-Faktoren-Lernmechanismus." },
   none: { en: "Disables the corresponding adaptive mechanism. This is the reference condition for asking whether an observed change actually depends on learning, plasticity, or reward routing.", de: "Deaktiviert den jeweiligen adaptiven Mechanismus. Dies ist die Referenzbedingung für die Frage, ob eine beobachtete Änderung tatsächlich von Lernen, Plastizität oder Reward-Routing abhängt." },
   linear: { en: "Returns the mean activity across the selected population. It preserves a continuous signal and is suitable when downstream analysis should reflect magnitude rather than a binary decision.", de: "Gibt die mittlere Aktivität der ausgewählten Population zurück. Das Signal bleibt kontinuierlich und eignet sich, wenn nachgelagerte Analysen die Stärke statt einer binären Entscheidung abbilden sollen." },
@@ -70,10 +70,10 @@ const CATALOG_DESCRIPTION_COPY = {
   NetworkAreaAdapter: { en: "The adapter boundary connects authorized neural network areas and external modalities without silently merging their ownership or evidence status. It is an integration contract for routing and inspection, not a claim that the connected areas form one validated biological system.", de: "Die Adaptergrenze verbindet autorisierte neuronale Netzwerkbereiche und externe Modalitäten, ohne Besitz- oder Evidenzstatus stillschweigend zu vermischen. Sie ist ein Integrationsvertrag für Routing und Inspektion, keine Behauptung eines validierten biologischen Gesamtsystems." },
   NeuralIOInterface: { en: "This interface separates external payload handling, codec selection, gateway roles, lifecycle phases, and provenance from the internal neural state. It makes the boundary auditable and prevents a transport payload from being mistaken for a neural representation.", de: "Diese Schnittstelle trennt externen Payload, Codec-Auswahl, Gateway-Rollen, Lebenszyklusphasen und Provenienz vom internen neuronalen Zustand. Dadurch bleibt die Grenze prüfbar und ein Transport-Payload wird nicht mit einer neuronalen Repräsentation verwechselt." },
   PANRuntime: { en: "The PAN runtime groups health, energy, activity, feedback, hyperstate, and apoptosis bookkeeping around an exploratory network run. It provides bounded software state and telemetry; it is not a validated physiological model or a scientific evidence layer.", de: "Die PAN-Runtime bündelt Health, Energie, Aktivität, Feedback, Hyperzustand und Apoptose-Buchhaltung um einen explorativen Netzwerklauf. Sie liefert begrenzten Softwarezustand und Telemetrie, ist aber kein validiertes physiologisches Modell und keine wissenschaftliche Evidenzschicht." },
-  BehavioralLearningEngine: { en: "A bounded activity-gated policy reference that maps observations to actions and updates parameters from reward. It is intended for reproducible Playground comparisons, with explicit episode, exploration, and reward settings rather than an implicit claim of animal-like learning.", de: "Eine begrenzte, aktivitätsbewachte Policy-Referenz, die Beobachtungen auf Aktionen abbildet und Parameter über Reward aktualisiert. Sie dient reproduzierbaren Playground-Vergleichen mit expliziten Episoden-, Explorations- und Reward-Einstellungen und behauptet kein tierähnliches Lernen." },
+  BehavioralLearningEngine: { en: "A bounded activity-gated policy reference that maps observations to actions and updates parameters from reward. It is intended for reproducible experiment-lab comparisons, with explicit episode, exploration, and reward settings rather than an implicit claim of animal-like learning.", de: "Eine begrenzte, aktivitätsbewachte Policy-Referenz, die Beobachtungen auf Aktionen abbildet und Parameter über Reward aktualisiert. Sie dient reproduzierbaren Labor-Vergleichen mit expliziten Episoden-, Explorations- und Reward-Einstellungen und behauptet kein tierähnliches Lernen." },
   StickFigureSandbox: { en: "A deterministic point-mass and spring sandbox with sensors, actuators, posture analysis, reward channels, friction, boundaries, and episode reset. It tests closed-loop plumbing and reward timing; it is not a biomechanical body simulation.", de: "Eine deterministische Punktmassen- und Feder-Sandbox mit Sensoren, Aktoren, Posture-Analyse, Reward-Kanälen, Reibung, Grenzen und Episodenreset. Sie testet Closed-Loop-Verkabelung und Reward-Timing, ist aber keine biomechanische Körpersimulation." },
-  ResearchRegistry: { en: "The registry is the canonical place for research questions, hypotheses, claims, identifiers, and evidence status. Playground output stays outside it unless a separate human-controlled workflow creates and reviews a scientific record.", de: "Die Registry ist der kanonische Ort für Forschungsfragen, Hypothesen, Claims, Kennungen und Evidenzstatus. Playground-Ausgaben bleiben außerhalb, sofern kein separater, menschlich kontrollierter Workflow einen wissenschaftlichen Datensatz anlegt und prüft." },
-  EvidenceEngine: { en: "This area turns source and review contracts into EVID artifacts under explicit provenance rules. It is intentionally separated from exploratory execution so that a descriptive Playground result cannot promote itself into evidence.", de: "Dieser Bereich verarbeitet Quellen- und Reviewverträge unter expliziten Provenienzregeln zu EVID-Artefakten. Er bleibt bewusst von der explorativen Ausführung getrennt, damit ein beschreibendes Playground-Ergebnis sich nicht selbst zu Evidenz hochstufen kann." },
+  ResearchRegistry: { en: "The registry is the canonical place for research questions, hypotheses, claims, identifiers, and evidence status. Experiment lab output stays outside it unless a separate human-controlled workflow creates and reviews a scientific record.", de: "Die Registry ist der kanonische Ort für Forschungsfragen, Hypothesen, Claims, Kennungen und Evidenzstatus. Labor-Ausgaben bleiben außerhalb, sofern kein separater, menschlich kontrollierter Workflow einen wissenschaftlichen Datensatz anlegt und prüft." },
+  EvidenceEngine: { en: "This area turns source and review contracts into EVID artifacts under explicit provenance rules. It is intentionally separated from exploratory execution so that a descriptive experiment lab result cannot promote itself into evidence.", de: "Dieser Bereich verarbeitet Quellen- und Reviewverträge unter expliziten Provenienzregeln zu EVID-Artefakten. Er bleibt bewusst von der explorativen Ausführung getrennt, damit ein beschreibendes Labor-Ergebnis sich nicht selbst zu Evidenz hochstufen kann." },
   pack_coords: { en: "The coordinate packing contract converts canonical x, y, z, d4, and d5 coordinates into stable native identifiers. It protects identity and lookup semantics at the MHRN boundary; it does not choose a topology or prove a geometric hypothesis.", de: "Der Koordinaten-Packvertrag wandelt kanonische x-, y-, z-, d4- und d5-Koordinaten in stabile native Kennungen um. Er schützt Identitäts- und Lookup-Semantik an der MHRN-Grenze, wählt aber keine Topologie und beweist keine geometrische Hypothese." },
   NightRunManager: { en: "A bounded, resumable manager for long-running strategy, routing, or meta-learning experiments. Checkpoints preserve exploratory state and policy parameters; they do not turn an overnight run into a preregistered scientific result.", de: "Ein begrenzter, fortsetzbarer Manager für länger laufende Strategie-, Routing- oder Meta-Learning-Experimente. Checkpoints erhalten explorativen Zustand und Policy-Parameter; ein Nachtlauf wird dadurch nicht zu einem preregistrierten wissenschaftlichen Ergebnis." },
 };
@@ -92,13 +92,13 @@ function describeCatalogItem(item, category, language=catalogLanguage()){
   const source=String(item?.note||item?.description||"").trim();
   const name=String(item?.label||item?.name||"Baustein");
   if(categoryId==="panCandidates")return language==="de"?`Eine explorative PAN-Forschungsidee: ${source||name}. Der Eintrag ist weder registrierte Hypothese noch Evidenz. Für eine wissenschaftliche Prüfung wären Vorabdefinition, gematchte Kontrollen, Seeds und ein eingefrorenes Protokoll erforderlich.`:`An exploratory PAN research idea: ${source||name}. This entry is neither a registered hypothesis nor evidence. Scientific examination would require a preregistered definition, matched controls, fixed seeds, and a frozen protocol.`;
-  if(categoryId==="panLiterature"||categoryId==="geometryLiterature")return language==="de"?`Kontextquelle für die Einordnung von ${name}. Sie liefert Orientierung und Begriffe für den explorativen Playground, ersetzt aber weder eine systematische Review noch einen Nachweis für eine Playground-Ausführung.`:`Context source for interpreting ${name}. It provides orientation and terminology for the exploratory Playground, but it is neither a systematic review nor evidence for a Playground execution.`;
+  if(categoryId==="panLiterature"||categoryId==="geometryLiterature")return language==="de"?`Kontextquelle für die Einordnung von ${name}. Sie liefert Orientierung und Begriffe für den experimentellen Modellbaukasten, ersetzt aber weder eine systematische Review noch einen Nachweis für eine Labor-Ausführung.`:`Context source for interpreting ${name}. It provides orientation and terminology for the experiment lab, but it is neither a systematic review nor evidence for a experiment lab execution.`;
   if(categoryId==="analyses")return language==="de"?`Diagnostik ${name}: Diese Auswertung verdichtet einen beobachtbaren Laufzustand zu einer beschreibenden Kennzahl oder Strukturansicht. Sie erklärt keine Ursache und wird erst durch Seeds, Kontrollen, Rohdaten und Protokoll interpretierbar.`:`Diagnostic ${name}: this analysis condenses an observable run state into a descriptive metric or structural view. It does not establish causality and becomes interpretable only with seeds, controls, raw data, and a recorded protocol.`;
   if(categoryId==="robustness")return language==="de"?`Robustheitskontrolle ${name}: Diese Variation prüft, ob ein beobachtetes Muster gegenüber einer gezielten Störung oder alternativen Konfiguration bestehen bleibt. Sie ist ein Kontrollwerkzeug, kein automatischer Robustheitsnachweis.`:`Robustness control ${name}: this variation checks whether an observed pattern survives a targeted perturbation or alternative configuration. It is a control tool, not an automatic proof of robustness.`;
   if(categoryId==="topologies")return language==="de"?`Netzwerk-Baustein ${name}: Er definiert, wie Neuronen im explorativen Graphen räumlich oder logisch verbunden werden. Kantenbudget, Dimensionen, Seed und Geometrie bestimmen das tatsächlich erzeugte Netzwerk; der Name ist keine Qualitätswertung.`:`Network building block ${name}: it defines how neurons are connected in the exploratory graph, spatially or logically. Edge budget, dimensions, seed, and geometry determine the realized network; the name is not a quality ranking.`;
   if(categoryId==="stimuli")return language==="de"?`Input-Baustein ${name}: Er erzeugt den externen Stromverlauf für den Lauf. Rate, Amplitude, Seed und zeitliche Struktur beeinflussen die Ausführung und müssen bei Vergleichen zusammen mit dem Neuronen- und Netzwerkzustand angegeben werden.`:`Input building block ${name}: it generates the external current sequence for a run. Rate, amplitude, seed, and timing affect the execution and must be reported together with neuron and network state for comparisons.`;
   if(categoryId==="neuralIO")return language==="de"?`Schnittstellen-Baustein ${name}: Er beschreibt die kontrollierte Grenze zwischen externem Payload, Codec und neuronaler Repräsentation. Der Eintrag macht keine Aussage darüber, dass ein Payload im SNN selbst semantisch gespeichert ist.`:`Interface building block ${name}: it describes the controlled boundary between external payload, codec, and neural representation. It does not claim that a payload is semantically stored inside the SNN.`;
-  return language==="de"?`Explorativer Playground-Baustein ${name}. ${source||"Der Eintrag steuert einen klar abgegrenzten Teil der Konfiguration oder Auswertung."} Er ist ausführbar oder auswertbar innerhalb des Playground-Vertrags, erzeugt aber keine DATA- oder EVID-Einstufung.`:`Exploratory Playground building block ${name}. ${source||"The entry controls a bounded part of the configuration or analysis."} It is executable or inspectable within the Playground contract, but it does not create a DATA or EVID classification.`;
+  return language==="de"?`Experimenteller Labor-Baustein ${name}. ${source||"Der Eintrag steuert einen klar abgegrenzten Teil der Konfiguration oder Auswertung."} Er ist ausführbar oder auswertbar innerhalb des Labor-Laufvertrags, erzeugt aber keine DATA- oder EVID-Einstufung.`:`Experiment lab building block ${name}. ${source||"The entry controls a bounded part of the configuration or analysis."} It is executable or inspectable within the experiment lab contract, but it does not create a DATA or EVID classification.`;
 }
 
 const PLAYGROUND_DEFAULT_HINTS = {
@@ -163,7 +163,7 @@ function optionMarkup(items, labelKey = "label") {
     const executable = item.executable !== false;
     const minimum = Number(item.min_dimensions || 0);
     const status = executable ? "" : " · nur Katalog";
-    const note = item.note || (executable ? "Ausführbarer Playground-Referenzpfad." : "Nicht ausführbar; nur dokumentierter Katalogeintrag.");
+    const note = item.note || (executable ? "Ausführbarer Labor-Referenzpfad." : "Nicht ausführbar; nur dokumentierter Katalogeintrag.");
     return `<option value="${playgroundEscape(item.name)}" data-min-dimensions="${minimum}" data-executable="${String(executable)}" title="${playgroundEscape(note)}"${executable && !minimum ? "" : " disabled"}>${playgroundEscape(label)}${status}</option>`;
   }).join("");
 }
@@ -186,7 +186,7 @@ function ensurePermanentBoundary(root) {
   boundary.id = "pg-permanent-boundary";
   boundary.className = "pg-permanent-boundary";
   boundary.dataset.mhrnPersistent = "";
-  boundary.innerHTML = `<span>🧪</span><div><strong>PLAYGROUND · explorativ, nicht-wissenschaftlich, keine EVID-Bindung</strong><p>Bausteine dürfen frei kombiniert werden. Ergebnisse sind weder DATA noch EVID und verändern Registry, Dissertation Map oder Scientific Maturity nicht.</p></div>`;
+  boundary.innerHTML = `<span>🧪</span><div><strong>EXPERIMENTIERLABOR · Laufvertrag & Nachweisstatus</strong><p>Bausteine können frei kombiniert und kontrolliert untersucht werden. Dieser Laufvertrag erstellt keine kanonischen DATA-/EVID-Artefakte; Registry, Dissertation Map und Scientific Maturity ändern sich nicht automatisch.</p></div>`;
   const header = root.querySelector(":scope > .workspace-header, :scope > header");
   header?.insertAdjacentElement("afterend", boundary) || root.prepend(boundary);
 }
@@ -197,7 +197,7 @@ function buildPanels(root) {
     <section data-generated-panel="builder" id="playground-builder">
       <div class="pg-neutral-note"><strong>Neutraler Baukasten:</strong> Keine Modell- oder Topologieauswahl ist eine Empfehlung. <code>MHRN 5D</code> ist der Architektur-Default, weil er den nativen MHRN-Vertrag <code>(x,y,z,d4,d5)</code> verwendet — nicht weil 5D als überlegen gilt.</div>
       <section class="playground-preset-deck" aria-labelledby="pg-preset-deck-title">
-        <div class="playground-preset-copy"><div><h3 id="pg-preset-deck-title">Preset Lab</h3><p>Empfohlene Startpunkte für Izhikevich und PAN. Presets verändern nur den Playground. Eigene Profile liegen im Browser; der Katalog kommt vom Server.</p></div></div>
+        <div class="playground-preset-copy"><div><h3 id="pg-preset-deck-title">Preset Lab</h3><p>Empfohlene Startpunkte für Izhikevich und PAN. Presets verändern nur den lokalen Versuchsaufbau. Eigene Profile liegen im Browser; der Katalog kommt vom Server.</p></div></div>
         <div class="playground-preset-controls"><label>Profil<select id="pg-user-preset-select"></select></label><label>Eigenes Preset speichern<input id="pg-user-preset-name" type="text" placeholder="z. B. PAN · Seed 2"></label><button type="button" id="pg-user-preset-apply">Anwenden</button><button type="button" id="pg-user-preset-save">Speichern</button><button type="button" id="pg-user-preset-delete">Eigenes löschen</button><p id="pg-user-preset-description" class="playground-preset-description">Preset auswählen oder eigene Einstellungen speichern.</p></div>
       </section>
       <div class="playground-grid">
@@ -237,7 +237,7 @@ function buildPanels(root) {
         <article class="playground-card" id="pg-pan-settings"><h3>05 · PAN-Hyperstate</h3>
           <label><span><input id="pg-pan-enabled" type="checkbox"> PAN explorativ aktivieren</span></label>
           <label>PAN-Dimensionen<input id="pg-pan-dimensions" type="number" min="5" max="32" value="5"></label>
-          <label><span><input id="pg-pan-closed-loop" type="checkbox" checked> Closed Loop</span></label>
+          <label><span><input id="pg-pan-closed-loop" type="checkbox" checked> PAN Closed Loop (aus: PAN Open Loop)</span></label>
           <label>Feedback-Gain<input id="pg-pan-feedback-gain" type="number" min="0" max="5" step="0.01" value="0.05"></label>
           <label>Feedback Delay<input id="pg-pan-feedback-delay" type="number" min="0" max="64" value="0"></label>
           <label>Feedback Quelle<select id="pg-pan-feedback-source"><option value="population">population</option><option value="layer">layer</option><option value="subset">subset</option><option value="hypervector">hypervector</option></select></label>
@@ -305,7 +305,7 @@ function buildPanels(root) {
           <label>Exploration ε<input id="pg-behavior-epsilon" type="number" min="0" max="1" step="0.01" value="0.2"></label>
           <label>Episode (Ticks)<input id="pg-behavior-episode" type="number" min="1" max="2048" value="16"></label>
           <label>Policy Bias-Strom<input id="pg-behavior-bias" type="number" min="0" max="100" step="0.5" value="3"></label>
-          <small>Lernpfad speichert Policy-Parameter, Aktivitätstraces und Reward-Historie, keine exakten externen Payloads. Thalamus/Kortex sind funktionale Playground-Abstraktionen, keine biologische Gleichsetzung.</small>
+          <small>Lernpfad speichert Policy-Parameter, Aktivitätstraces und Reward-Historie, keine exakten externen Payloads. Thalamus/Kortex sind funktionale Labor-Abstraktionen, keine biologische Gleichsetzung.</small>
         </article>
         <article class="playground-card"><h3>09 · Neural I/O Interface</h3>
           <label><span><input id="pg-neural-io-enabled" type="checkbox"> neuronales I/O aktivieren</span></label>
@@ -321,7 +321,7 @@ function buildPanels(root) {
           <label>Phase<select id="pg-neural-io-phase"><option>QUERY</option><option>IDLE</option><option>WAIT</option><option>RESPONSE</option><option>TIMEOUT</option></select></label>
           <label>Modality<input id="pg-neural-io-modality" value="digital"></label>
           <label>Source ID<input id="pg-neural-io-source" value="playground.input"></label>
-          <small><strong>Payload ≠ Neural Representation.</strong> Exakte Nutzdaten bleiben außerhalb des SNN. Query/Response werden durch Richtung, Phase, <code>correlation_id</code> und Provenienz getrennt. Tools/Aktoren werden im Playground nie ausgeführt.</small>
+          <small><strong>Payload ≠ Neural Representation.</strong> Exakte Nutzdaten bleiben außerhalb des SNN. Query/Response werden durch Richtung, Phase, <code>correlation_id</code> und Provenienz getrennt. Tools/Aktoren werden im Experimentierlabor nie ausgeführt.</small>
         </article>
         <article class="playground-card"><h3>10 · Input-Kanäle</h3>
           <label>Input-Topologie<select id="pg-input-topology"><option value="uniform">uniform</option><option value="channel_partitioned">channel_partitioned</option><option value="spatial_gradient">spatial_gradient</option><option value="random_per_neuron">random_per_neuron</option></select></label>
@@ -336,7 +336,7 @@ function buildPanels(root) {
           <label>Action-Feedback Kanal<input id="pg-action-feedback-channel" type="number" min="0" max="63" value="0"></label>
         </article>
         <article class="playground-card"><h3>11 · Aktions-Loop</h3>
-          <label><span><input id="pg-action-loop-enabled" type="checkbox"> Aktions-Loop aktiv</span></label>
+          <label><span><input id="pg-action-loop-enabled" type="checkbox"> Aktions-Loop aktiv (Closed Loop)</span></label>
           <label>Loop Delay<input id="pg-action-loop-delay" type="number" min="1" max="64" value="1"></label>
           <label>Persistenz<input id="pg-action-persistence" type="number" min="1" max="128" value="1"></label>
           <label>Aktionsraum<input id="pg-action-space-size" type="number" min="1" max="32" value="4"></label>
@@ -387,7 +387,7 @@ function buildPanels(root) {
           <label>Oszillation Hz<input id="pg-oscillation-frequency" type="number" min="0.5" max="100" step="0.5" value="8"></label>
         </article>
       </div>
-      <div class="playground-actions"><button type="button" class="primary" id="pg-run">▶ Playground starten</button><button type="button" id="pg-robustness">Robustheitskontrollen</button><button type="button" id="pg-reset">Standardwerte</button></div>
+      <div class="playground-actions"><button type="button" class="primary" id="pg-run">▶ Versuch starten</button><button type="button" id="pg-robustness">Robustheitskontrollen</button><button type="button" id="pg-reset">Standardwerte</button></div>
       <article class="playground-card playground-live-launcher" id="pg-pan-live-monitor"><h3>17 · PAN Live Monitor</h3><p>Die laufende PAN-Session mit Start/Pause, Input, Sandbox-Männchen und allen Live-Grafiken im Monitor-Popup.</p><div class="playground-actions"><button type="button" class="primary" id="pg-live-open">Live Monitor öffnen</button><button type="button" id="pg-live-clear">Temporäre Sessions löschen</button></div><pre id="pg-live-state">Keine Live-Session geöffnet.</pre></article>
       <article class="playground-card" id="pg-cuda-controls"><h3>18 · CUDA & Parität</h3>
         <div class="playground-grid">
@@ -414,7 +414,7 @@ function buildPanels(root) {
           <button type="button" id="pg-cuda-builder-parity">D3 · Builder CPU/CUDA vergleichen</button>
           <button type="button" id="pg-cuda-plasticity">CUDA-1.5 · STP/STDP-Parität</button>
         </div>
-        <p>Jeder Diagnoseaufruf zeigt seinen eigenen Laufstatus. Projektweite Wave-, FE-3-, Hardware- und PAN-Gates stehen im <a href="#mhrn-acceleration-playground">Integrationsstatus</a>; Playground-Antworten werden nicht als Akzeptanzartefakte gespeichert.</p>
+        <p>Jeder Diagnoseaufruf zeigt seinen eigenen Laufstatus. Projektweite Wave-, FE-3-, Hardware- und PAN-Gates stehen im <a href="#mhrn-acceleration-playground">Integrationsstatus</a>; Labor-Antworten werden nicht als Akzeptanzartefakte gespeichert.</p>
         <small>D1 = exakte Spike-Ereignisse · D2 = numerische Zustandsparität · D3 = Verhaltens-/Metrikparität. CUDA-1.3 prüft den 17-Parameter-Gate-ABI gegen dieselbe CPU-Gate-Referenz. GPU-Portierung von Membran-/Adaptations-/Refractory-State, Synapsen, Delays, Plastizität und Sandbox folgt in CUDA-1.4 bis 1.6.</small>
         <div class="playground-analysis-grid">
           <article class="playground-analysis-card"><h3>CUDA Reifegrad</h3><pre id="pg-cuda-stage-state">Status noch nicht geladen.</pre></article>
@@ -468,7 +468,7 @@ function buildPanels(root) {
         <label><span><input id="pg-episode-termination-enabled" type="checkbox" checked> Episode-Terminierung</span></label>
         <label>Episode Max Ticks<input id="pg-episode-max-ticks" type="number" min="1" max="1000000" value="256"></label>
         <label><span><input id="pg-episode-reset-on-collapse" type="checkbox" checked> Reset bei Kollaps</span></label>
-        <small>Score- und Event-Kanal bleiben getrennt von Target- und Action-Kanal. Playground-only, keine automatische EVID.</small>
+        <small>Score- und Event-Kanal bleiben getrennt von Target- und Action-Kanal. Labor-Laufvertrag, keine automatische EVID.</small>
       </article>
       <div class="playground-status" id="pg-status" data-state="idle">Katalog wird geladen …</div>
     </section>
@@ -489,7 +489,7 @@ function buildPanels(root) {
         <article class="playground-analysis-card"><h3>Plastizität & Performance</h3><pre id="pg-analysis-plasticity">—</pre></article>
         <article class="playground-analysis-card"><h3>Input / Output / Neural Interface</h3><pre id="pg-analysis-io">—</pre></article>
       </div>
-      <pre class="playground-status" id="pg-run-json">Noch kein Playground-Lauf.</pre>
+      <pre class="playground-status" id="pg-run-json">Noch kein Versuchslauf.</pre>
     </section>
     <section data-generated-panel="sessions" id="playground-sessions"><div class="pg-neutral-note">Sessions bleiben lokal unter <code>playground_sessions/</code>, sind nicht kanonisch und werden von Git ignoriert.</div><div class="playground-session-list" id="pg-session-list">lade …</div></section>
     <section data-generated-panel="catalog" id="playground-catalog"><div class="playground-catalog" id="pg-catalog-grid"></div></section>
@@ -762,7 +762,7 @@ function drawDegree(result){
 
 function renderResult(result){
   lastResult=result;const m=result.metrics||{},a=result.analysis||{},net=a.network||{},dim=a.dimensionality||{};
-  const values=[["Class",result.manifest?.class||"PLAYGROUND"],["Spikes",m.total_spikes??"—"],["Mean Hz",Number(m.mean_rate_hz||0).toFixed(2)],["Active",Number(m.active_fraction||0).toLocaleString(undefined,{style:"percent",maximumFractionDigits:1})],["Neuronen",result.topology?.neuron_count??"—"],["Kanten",result.topology?.edge_count??"—"],["Dimensionen",result.topology?.dimensions??"—"],["Eff. Dim.",Number(dim.effective_dimensionality||0).toFixed(2)]];
+  const values=[["Class",result.manifest?.class||"—"],["Spikes",m.total_spikes??"—"],["Mean Hz",Number(m.mean_rate_hz||0).toFixed(2)],["Active",Number(m.active_fraction||0).toLocaleString(undefined,{style:"percent",maximumFractionDigits:1})],["Neuronen",result.topology?.neuron_count??"—"],["Kanten",result.topology?.edge_count??"—"],["Dimensionen",result.topology?.dimensions??"—"],["Eff. Dim.",Number(dim.effective_dimensionality||0).toFixed(2)]];
   byId("pg-metrics").innerHTML=values.map(([k,v])=>`<div class="playground-metric"><span>${k}</span><strong>${v}</strong></div>`).join("");
   byId("pg-analysis-spike").textContent=JSON.stringify(a.spike_time||{},null,2);
   byId("pg-analysis-network").textContent=JSON.stringify({network:net,dimensionality:dim,ensemble:result.ensemble||null,pan:result.pan||null,closed_loop:result.closed_loop||null,heterogeneity:result.heterogeneity||null,temporal_dynamics:result.temporal_dynamics||null,geometry:result.geometry||null,gates:result.gates||null,clock:result.clock||null,execution:result.execution||null,growth:result.growth||null,storage:result.storage||null},null,2);
@@ -1159,12 +1159,13 @@ async function compileCudaGates(){
 
 async function runCancelableJob(route,payload,statusNode,labelPrefix){
   if(!statusNode)throw new Error("Status element missing");
-  const start=await apiPost("/api/playground/jobs/start",{...payload,route});
-  const jobId=start.job_id;
-  if(!jobId)throw new Error("Job ID missing");
   statusNode.dataset.state="running";
-  let cancelButton=statusNode.parentElement?.querySelector(`[data-cancel-job="${jobId}"]`);
-  if(!cancelButton){
+  statusNode.textContent=`${labelPrefix||"Lauf"} · wird gestartet …`;
+  let cancelButton;
+  try{
+    const start=await apiPost("/api/playground/jobs/start",{...payload,route});
+    const jobId=start.job_id;
+    if(!jobId)throw new Error("Job ID missing");
     cancelButton=document.createElement("button");
     cancelButton.type="button";
     cancelButton.dataset.cancelJob=jobId;
@@ -1172,30 +1173,45 @@ async function runCancelableJob(route,payload,statusNode,labelPrefix){
     cancelButton.addEventListener("click",async()=>{
       cancelButton.disabled=true;
       try{await apiPost(`/api/playground/jobs/${encodeURIComponent(jobId)}/cancel`,{});}
-      catch(error){statusNode.textContent=`Abbruch fehlgeschlagen: ${error.message||error}`;}
+      catch(error){cancelButton.disabled=false;statusNode.textContent=`Abbruch fehlgeschlagen: ${error.message||error}`;}
     });
     statusNode.insertAdjacentElement("afterend",cancelButton);
-  }
-  while(true){
-    const job=await apiGet(`/api/playground/jobs/${encodeURIComponent(jobId)}`);
-    const progress=job.progress||{};
-    const percent=Number(progress.percent||0);
-    statusNode.textContent=`${labelPrefix||"Lauf"} · ${percent.toFixed(1)} % · Tick ${progress.tick||0}/${progress.ticks||1}`;
-    if(job.status==="completed"){
-      cancelButton.remove();
-      return job.result;
+    while(true){
+      const job=await apiGet(`/api/playground/jobs/${encodeURIComponent(jobId)}`);
+      const progress=job.progress||{};
+      const percent=Number(progress.percent||0);
+      statusNode.textContent=`${labelPrefix||"Lauf"} · ${percent.toFixed(1)} % · Tick ${progress.tick||0}/${progress.ticks||1}`;
+      if(job.status==="completed"){
+        statusNode.dataset.state="ok";
+        return job.result;
+      }
+      if(job.status==="cancelled"){
+        const error=new Error("Durch Abbruch beendet; keine weiteren Laufdaten werden erzeugt.");
+        error.cancelled=true;
+        throw error;
+      }
+      if(job.status==="failed")throw new Error(job.error||"Experiment job failed");
+      await new Promise(resolve=>setTimeout(resolve,250));
     }
-    if(job.status==="cancelled"){
-      cancelButton.remove();
-      const error=new Error("Durch Abbruch beendet; keine weiteren Laufdaten werden erzeugt.");
-      error.cancelled=true;
-      throw error;
-    }
-    if(job.status==="failed"){
-      cancelButton.remove();
-      throw new Error(job.error||"Playground job failed");
-    }
-    await new Promise(resolve=>setTimeout(resolve,250));
+  }catch(error){
+    statusNode.dataset.state=error.cancelled?"cancelled":"error";
+    statusNode.textContent=`${labelPrefix||"Lauf"} ${error.cancelled?"abgebrochen":"fehlgeschlagen"}: ${error.message||error}`;
+    throw error;
+  }finally{cancelButton?.remove();}
+}
+
+async function runCancelableDiagnostic(route,payload,nodeId,label,statusId=null){
+  const node=byId(nodeId);
+  const status=statusId?byId(statusId):node?.parentElement?.querySelector(`[data-pg-run-status][data-for="${nodeId}"]`);
+  if(!node||!status)throw new Error("Status element missing");
+  node.textContent="Lauf vorbereitet …";
+  try{
+    const result=await runCancelableJob(route,payload,status,label);
+    node.textContent=JSON.stringify(result,null,2);
+    return result;
+  }catch(error){
+    node.textContent=`${label} ${error.cancelled?"abgebrochen":"fehlgeschlagen"}: ${error.message||error}`;
+    throw error;
   }
 }
 
@@ -1203,13 +1219,13 @@ async function runSession(){
   const status=byId("pg-status");status.dataset.state="running";
   const payload=formPayload();
   const cancellable=payload.neuron_backend==="cpu";
-  status.textContent=cancellable?"Playground läuft · 0 %":"Playground läuft · Abbruch für diesen CUDA-Lauf nicht angeboten";
+  status.textContent=cancellable?"Versuch läuft · 0 %":"Versuch läuft · Abbruch für diesen CUDA-Lauf nicht angeboten";
   try{
     const result=cancellable
       ? await runCancelableJob("/api/playground/run",payload,status,"pg-status")
       : await apiPost("/api/playground/run",payload);
-    renderResult(result);status.dataset.state="ok";status.textContent=`Lauf abgeschlossen · ${result.session_id} · PLAYGROUND · keine Evidenz`;window.MHRNWorkspaceArchitecture?.selectRoute?.("playground","run");if(result.persisted_path)await refreshSessions();}
-  catch(error){status.dataset.state="error";status.textContent=`Playground ${error.cancelled?"abgebrochen":"fehlgeschlagen"}: ${error.message||error}`;}
+    renderResult(result);status.dataset.state="ok";status.textContent=`Lauf abgeschlossen · ${result.session_id} · Labor-Laufvertrag · kein kanonisches EVID-Artefakt`;window.MHRNWorkspaceArchitecture?.selectRoute?.("playground","run");if(result.persisted_path)await refreshSessions();}
+  catch(error){status.dataset.state="error";status.textContent=`Versuch ${error.cancelled?"abgebrochen":"fehlgeschlagen"}: ${error.message||error}`;}
 }
 
 async function runRobustness(){
@@ -1275,7 +1291,7 @@ function applyUserPreset(){
 function saveUserPreset(){
   const name=byId("pg-user-preset-name")?.value.trim();if(!name){byId("pg-user-preset-description").textContent="Bitte zuerst einen Namen vergeben.";return;}
   const key=name.toLowerCase().replace(/[^a-z0-9]+/g,"_").replace(/^_|_$/g,"")||`preset_${Date.now()}`;
-  const presets=readSavedPlaygroundPresets();presets[key]={label:name,description:"Eigene lokal gespeicherte Playground-Konfiguration.",settings:formPayload(),saved_at:new Date().toISOString()};writeSavedPlaygroundPresets(presets);renderUserPresetOptions();byId("pg-user-preset-select").value=key;byId("pg-user-preset-description").textContent=`${name}\nLokal gespeichert.`;
+  const presets=readSavedPlaygroundPresets();presets[key]={label:name,description:"Eigene lokal gespeicherte Labor-Konfiguration.",settings:formPayload(),saved_at:new Date().toISOString()};writeSavedPlaygroundPresets(presets);renderUserPresetOptions();byId("pg-user-preset-select").value=key;byId("pg-user-preset-description").textContent=`${name}\nLokal gespeichert.`;
 }
 
 function deleteUserPreset(){
@@ -1314,7 +1330,7 @@ function resetForm(){
 
 async function refreshSessions(){
   const root=byId("pg-session-list");if(!root)return;
-  try{const data=await apiGet("/api/playground/sessions"),sessions=data.sessions||[];root.innerHTML=sessions.length?sessions.map(s=>`<article class="playground-session"><div><strong>${s.name||s.session_id}</strong><small>${s.session_id} · ${s.created_at||""} · ${s.class||"PLAYGROUND"}</small></div><button type="button" data-pg-replay="${s.session_id}">Replay</button></article>`).join(""):"<p>Noch keine lokal gespeicherten Playground-Sessions.</p>";root.querySelectorAll("[data-pg-replay]").forEach(button=>button.addEventListener("click",async()=>{try{const result=await apiGet(`/api/playground/sessions/${encodeURIComponent(button.dataset.pgReplay)}`);renderResult(result);window.MHRNWorkspaceArchitecture?.selectRoute?.("playground","run");}catch(error){root.textContent=`Replay fehlgeschlagen: ${error.message}`;}}));}
+  try{const data=await apiGet("/api/playground/sessions"),sessions=data.sessions||[];root.innerHTML=sessions.length?sessions.map(s=>`<article class="playground-session"><div><strong>${s.name||s.session_id}</strong><small>${s.session_id} · ${s.created_at||""} · ${s.class||"—"}</small></div><button type="button" data-pg-replay="${s.session_id}">Replay</button></article>`).join(""):"<p>Noch keine lokal gespeicherten Labor-Sessions.</p>";root.querySelectorAll("[data-pg-replay]").forEach(button=>button.addEventListener("click",async()=>{try{const result=await apiGet(`/api/playground/sessions/${encodeURIComponent(button.dataset.pgReplay)}`);renderResult(result);window.MHRNWorkspaceArchitecture?.selectRoute?.("playground","run");}catch(error){root.textContent=`Replay fehlgeschlagen: ${error.message}`;}}));}
   catch(error){root.textContent=`Sessions nicht verfügbar: ${error.message}`;}
 }
 
@@ -1382,7 +1398,7 @@ function integrationStatusLabel(status){
     SEMANTIC_CONTRACT_DRAFT:"Semantikvertrag in Arbeit",
     WAVE6_CONTRACT_DRAFT:"Wave 6 · Structural-Approval-Draft",
     WAVE7_CONTRACT_DRAFT:"Wave 7 · Learning-Contract-Draft",
-    RETAINED_NOT_CORE:"Unter OLD behalten",
+    RETAINED_NOT_CORE:"Im System erhalten · nicht im Core integriert",
     FE3_LIVE_ADAPTER_IMPLEMENTED:"FE-3 Adapter integriert · Hardware-Status im Abnahmebericht",
   }[status]||status;
 }
@@ -1395,8 +1411,8 @@ function ensureMhrnIntegrationPanel(){
   panel.className="playground-card pg-wide";
   panel.innerHTML=`
     <h3>MHRN Integration</h3>
-    <p>Playground-Bausteine kontrolliert in die kanonische MHRN-Struktur übernehmen. Der Transfer erzeugt keine DATA/EVID und verändert niemals Repository-Quellcode zur Laufzeit.</p>
-    <div class="pg-summary"><strong>Richtung:</strong> Playground → MHRN. MHRN importiert niemals Playground.</div>
+    <p>Labor-Bausteine kontrolliert in die kanonische MHRN-Struktur übernehmen. Der Transfer erzeugt keine DATA/EVID und verändert niemals Repository-Quellcode zur Laufzeit.</p>
+    <div class="pg-summary"><strong>Richtung:</strong> Experimentierlabor → MHRN. Der MHRN-Core importiert das Labor-Modul nicht.</div>
     <div id="pg-mhrn-integration-list" class="playground-analysis-grid"><p>Integrationsstatus wird geladen …</p></div>
     <pre id="pg-mhrn-integration-state" class="pg-config-preview">Noch keine Transferprüfung ausgeführt.</pre>
   `;
@@ -1412,8 +1428,8 @@ function renderIntegrationCatalog(catalog){
       <h4>${playgroundEscape(item.label)}</h4>
       <p><strong>${playgroundEscape(integrationStatusLabel(item.status))}</strong></p>
       <p>${playgroundEscape(item.notes||"")}</p>
-      <small>Quelle: ${playgroundEscape((item.source_paths||[]).join(", ")||"—")}<br>Ziel: ${playgroundEscape((item.target_paths||[]).join(", ")||"OLD / kein Core-Ziel")}<br>Nächstes Gate: ${playgroundEscape(item.next_gate||"—")}</small>
-      ${(item.old_routes||[]).length?`<p><small>OLD: ${playgroundEscape(item.old_routes.join(", "))}</small></p>`:""}
+      <small>Quelle: ${playgroundEscape((item.source_paths||[]).join(", ")||"—")}<br>Ziel: ${playgroundEscape((item.target_paths||[]).join(", ")||"Kein Core-Ziel zugeordnet")}<br>Nächstes Gate: ${playgroundEscape(item.next_gate||"—")}</small>
+      ${(item.old_routes||[]).length?`<p><small>Kompatibilitätsrouten: ${playgroundEscape(item.old_routes.join(", "))}</small></p>`:""}
       <button type="button" data-pg-transfer="${playgroundEscape(item.element_id)}">${item.status==="INTEGRATED"?"Übertragung prüfen":"Übernahme vorbereiten"}</button>
     </article>
   `).join("");
@@ -1446,13 +1462,13 @@ export async function initPlayground(){
   root.addEventListener("click",event=>{const button=event.target.closest("[data-pg-transfer]");if(button)transferIntegrationElement(button.dataset.pgTransfer).catch(()=>{});});
   byId("pg-synaptic-transfer")?.addEventListener("click",async()=>{
     const summary=byId("pg-transfer-summary");summary.textContent="Vortraining und zwei gepaarte Transferlaeufe ...";
-    try{const payload=formPayload();const state=byId("pg-transfer-run-status");const detail=byId("pg-transfer-state");const result=payload.neuron_backend==="cpu"?await runCancelableJob("/api/playground/research/synaptic-transfer",payload,state,"Transfer"):await runCudaDiagnostic("pg-transfer-state",()=>apiPost("/api/playground/research/synaptic-transfer",payload),undefined,"pg-transfer-run-status");if(detail)detail.textContent=JSON.stringify(result,null,2);summary.textContent=`Vergleich abgeschlossen · ${result.changed_pretraining_weights} veraenderte Gewichte. Externer Aktivitaetsdecoder; kein automatischer Nachweis schnellerer neuronaler Aufgabenloesung.`;}catch(error){summary.textContent=`Transfer-Vergleich ${error.cancelled?"abgebrochen":"fehlgeschlagen"}: ${error.message}`;}
+    try{const payload=formPayload();const result=payload.neuron_backend==="cpu"?await runCancelableDiagnostic("/api/playground/research/synaptic-transfer",payload,"pg-transfer-state","Transfer","pg-transfer-run-status"):await runCudaDiagnostic("pg-transfer-state",()=>apiPost("/api/playground/research/synaptic-transfer",payload),undefined,"pg-transfer-run-status");summary.textContent=`Vergleich abgeschlossen · ${result.changed_pretraining_weights} veraenderte Gewichte. Externer Aktivitaetsdecoder; kein automatischer Nachweis schnellerer neuronaler Aufgabenloesung.`;}catch(error){summary.textContent=`Transfer-Vergleich ${error.cancelled?"abgebrochen":"fehlgeschlagen"}: ${error.message}`;}
   });
   byId("pg-cue-controls")?.addEventListener("click",async()=>{
-    try{const payload=formPayload();const state=byId("pg-cue-controls-state");if(payload.neuron_backend==="cpu"){const result=await runCancelableJob("/api/playground/research/cue-controls",payload,state,"Cue-Controllen");state.dataset.state="ok";state.textContent=JSON.stringify(result,null,2);}else{await runCudaDiagnostic("pg-cue-controls-state",()=>apiPost("/api/playground/research/cue-controls",payload));}}catch(error){if(error?.message&&byId("pg-cue-controls-state"))byId("pg-cue-controls-state").textContent=`Cue-Controllen fehlgeschlagen: ${error.message}`;}
+    try{const payload=formPayload();if(payload.neuron_backend==="cpu"){await runCancelableDiagnostic("/api/playground/research/cue-controls",payload,"pg-cue-controls-state","Cue-Controllen");}else{await runCudaDiagnostic("pg-cue-controls-state",()=>apiPost("/api/playground/research/cue-controls",payload));}}catch{}
   });
   byId("pg-cuda-builder-parity")?.addEventListener("click",async()=>{
-    try{const payload=formPayload();const state=byId("pg-cuda-builder-parity-state");if(payload.neuron_backend==="cpu"){await runCancelableJob("/api/playground/cuda/builder-parity",payload,state,"Builder-CPU");}else{state.textContent="CUDA Builder-Abbruch nicht angeboten: kein verifizierter kooperativer CUDA-Abbruch- und Cleanup-Grenzpunkt.";await runCudaDiagnostic("pg-cuda-builder-parity-state",()=>apiPost("/api/playground/cuda/builder-parity",payload));}}catch{}
+    try{const payload=formPayload();const state=byId("pg-cuda-builder-parity-state");if(payload.neuron_backend==="cpu"){await runCancelableDiagnostic("/api/playground/cuda/builder-parity",payload,"pg-cuda-builder-parity-state","Builder-CPU");}else{state.textContent="CUDA Builder-Abbruch nicht angeboten: kein verifizierter kooperativer CUDA-Abbruch- und Cleanup-Grenzpunkt.";await runCudaDiagnostic("pg-cuda-builder-parity-state",()=>apiPost("/api/playground/cuda/builder-parity",payload));}}catch{}
   });
   byId("pg-cuda-recurrent")?.addEventListener("click",runCudaRecurrentParity);
   byId("pg-cuda-plasticity")?.addEventListener("click",()=>runCudaRecurrentParity(true));

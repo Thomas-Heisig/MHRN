@@ -1,3 +1,4 @@
+import json
 from pathlib import Path
 
 STATIC = Path("src/dashboard/static")
@@ -20,8 +21,22 @@ def test_curated_workspaces_and_parameter_ownership() -> None:
     ):
         assert f"  {area}: {{" in router
     assert 'number: "09"' in router
-    assert 'number: "PG"' in router
-    assert 'number: "OLD"' in router
+    taxonomy = (STATIC / "frontend" / "cockpit-navigation.js").read_text(
+        encoding="utf-8"
+    )
+    groups = json.loads(taxonomy.split("Object.freeze(", 1)[1].split(");", 1)[0])
+    assert [group["label"] for group in groups if group["id"] == "playground"] == [
+        "Experimentierlabor"
+    ]
+    assert any(
+        heading == "Ansichten & Werkzeuge" and keys == ["old/overview"]
+        for group in groups
+        if group["id"] == "cockpit"
+        for heading, keys in group["sections"]
+    )
+    assert all(group["label"] not in {"OLD", "Playground"} for group in groups)
+    assert 'label: "Ansichten & Werkzeuge"' in router
+    assert 'label: "Experimentierlabor"' in router
     assert '["parameters", "Parameter", "settings"]' in router
     assert 'owner: "appsettings"' in router
     assert 'owner: "review"' in router
@@ -260,15 +275,53 @@ def test_runtime_wesen_detail_views_are_preserved_under_old() -> None:
     )
 
 
-def test_control_keeps_console_and_structure_while_other_controls_move_to_old() -> None:
+def test_control_routes_preserve_controls_in_active_functional_groups() -> None:
     router = (STATIC / "frontend" / "workspace-router.js").read_text(encoding="utf-8")
-    assert '"console", "Konsole", "control", "focusOnly"' in router
-    assert '"structural", "Struktur & Lernen", "control", "focusOnly"' in router
-    assert '"control-runtime", "Control · Runtime", "control", "focusOnly"' in router
     assert (
-        '"control-experiments", "Control · Experiment Mode", "control", "focusOnly"'
+        '["console", "Konsole", "control", "focusOnly", "#operator-console"]' in router
+    )
+    assert (
+        '["structural", "Struktur & Lernen", "control", "focusOnly", '
+        '"#structural-live-strip,#mhrn-learning-prep,#mhrn-structural-inspector"]'
         in router
     )
+    assert (
+        '["control-runtime", "Control · Runtime", "control", "focusOnly", '
+        '"#control-causal-flow,#runtime-control-card"]' in router
+    )
+    assert (
+        '["control-experiments", "Experiment-Modus · Laufsteuerung", '
+        '"control", "focusOnly", "#experiment-panel"]' in router
+    )
+    assert (
+        '["control-snn", "Control · SNN-Parameter", "settings", "focus", '
+        '"#mhrn-small-snn-control"]' in router
+    )
+    assert (
+        '["control-recurrent", "Control · Rekurrenz", "settings", "focus", '
+        '"#mhrn-recurrent-control"]' in router
+    )
+    taxonomy = (STATIC / "frontend" / "cockpit-navigation.js").read_text(
+        encoding="utf-8"
+    )
+    groups = json.loads(taxonomy.split("Object.freeze(", 1)[1].split(");", 1)[0])
+    homes = {
+        key: (group["id"], heading)
+        for group in groups
+        for heading, keys in group["sections"]
+        for key in keys
+    }
+    assert homes["control/console"] == ("system", "Betrieb")
+    assert homes["old/control-runtime"] == ("system", "Betrieb")
+    assert homes["control/structural"] == ("being", "Gedächtnis, Kognition & Struktur")
+    assert homes["old/control-experiments"] == ("research", "Experimente")
+    assert homes["old/control-snn"] == ("system", "Parameter & Freigaben")
+    assert homes["old/control-recurrent"] == ("system", "Parameter & Freigaben")
+    inspector = (STATIC / "frontend" / "modules" / "structural-inspector.js").read_text(
+        encoding="utf-8"
+    )
+    assert 'document.getElementById("tab-control")' in inspector
+    assert 'panel.dataset.mhrnRoute = "control:structural"' in inspector
 
 
 def test_parameter_route_is_exposed_from_settings() -> None:

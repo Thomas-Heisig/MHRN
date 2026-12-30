@@ -6,11 +6,13 @@ let refreshTimer = null;
 function ensurePanel() {
   let panel = document.getElementById("mhrn-structural-inspector");
   if (panel) return panel;
-  const workspace = document.getElementById("tab-network");
+  // The existing Structure & Learning route owns this single read-only panel.
+  const workspace = document.getElementById("tab-control");
   if (!workspace) return null;
   panel = document.createElement("section");
   panel.id = "mhrn-structural-inspector";
   panel.className = "mhrn-structural-inspector card";
+  panel.dataset.mhrnRoute = "control:structural";
   panel.hidden = true;
   panel.innerHTML = `
     <header>

@@ -48,6 +48,12 @@ function repairWorkspaceActivation(button) {
 }
 
 function activateWorkspace(name) {
+  const architecture = window.MHRNWorkspaceArchitecture;
+  const legacyArea = { overview: "dashboard", network: "old", control: "control", research: "science", gate: "release", settings: "settings", embodiment: "wesen" };
+  if (architecture && legacyArea[name]) {
+    architecture.selectRoute(legacyArea[name], name === "network" ? "science-network" : "overview");
+    return;
+  }
   const button = document.querySelector(`.tab-btn[data-tab="${name}"]`);
   if (!button) return;
   button.click();
@@ -100,7 +106,7 @@ function buildPalette() {
   dialog.innerHTML = `
     <form method="dialog" class="experience-dialog-frame">
       <header><div><span class="experience-eyebrow">COMMAND PALETTE</span><h2>Navigate MHRN</h2></div><button value="cancel" aria-label="Close">×</button></header>
-      <label class="experience-command-search"><span>⌕</span><input type="search" autocomplete="off" placeholder="Workspace oder Funktion suchen …" data-experience-search></label>
+      <label class="experience-command-search"><span>⌕</span><input type="search" autocomplete="off" placeholder="Bereich, Funktion oder Route suchen …" data-experience-search></label>
       <div class="experience-command-results" data-experience-results></div>
       <footer><span><kbd>↑</kbd><kbd>↓</kbd> wählen</span><span><kbd>Enter</kbd> öffnen</span><span><kbd>Esc</kbd> schließen</span></footer>
     </form>`;
@@ -114,15 +120,23 @@ function buildPalette() {
 }
 
 function commandItems() {
-  const workspaceItems = Object.entries(WORKSPACES).map(([id, meta]) => ({
+  const architecture = window.MHRNWorkspaceArchitecture;
+  const cockpitItems = architecture?.navigationEntries?.map(item => ({
+    id: `route:${item.key}`, icon: "⌕", label: item.label,
+    meta: `${item.groupLabel} · ${item.section} · ${item.key}${item.searchTerms ? ` · ${item.searchTerms}` : ""}`,
+    run: () => architecture.selectRoute(item.area, item.route),
+  }));
+  const workspaceItems = cockpitItems || Object.entries(WORKSPACES).map(([id, meta]) => ({
     id: `workspace:${id}`,
     icon: meta.icon,
     label: meta.label,
     meta: `${meta.group} · ${meta.hint}`,
     run: () => activateWorkspace(id),
   }));
+  const questions = (architecture?.cockpitQuestionEntries?.() || []).map(item=>({ id:`question:${item.id}`, icon:"RQ", label:`${item.id} · ${item.label}`, meta:`Forschung · Registry ${item.keywords}`, run:()=>architecture.focusCockpitQuestion(item.id) }));
   return [
     ...workspaceItems,
+    ...questions,
     { id: "action:refresh", icon: "↻", label: "Refresh active view", meta: "Read-only UI refresh", run: () => document.querySelector(".tab-content.active [data-dashboard-action='refresh']")?.click() },
     { id: "action:shortcuts", icon: "?", label: "Keyboard shortcuts", meta: "Show operator navigation keys", run: openShortcuts },
   ];
@@ -132,7 +146,7 @@ function renderPaletteResults(query) {
   const root = document.querySelector("[data-experience-results]");
   if (!root) return;
   const needle = query.trim().toLowerCase();
-  const items = commandItems().filter((item) => `${item.label} ${item.meta}`.toLowerCase().includes(needle));
+  const items = commandItems().filter((item) => `${item.label} ${item.meta}`.toLowerCase().includes(needle)).slice(0,needle?150:30);
   root.innerHTML = "";
   items.forEach((item, index) => {
     const button = document.createElement("button");
@@ -140,7 +154,9 @@ function renderPaletteResults(query) {
     button.className = "experience-command-item";
     button.dataset.commandId = item.id;
     button.dataset.commandIndex = String(index);
-    button.innerHTML = `<span class="experience-command-icon">${item.icon}</span><span><strong>${item.label}</strong><small>${item.meta}</small></span><kbd>↵</kbd>`;
+    const icon=document.createElement("span");icon.className="experience-command-icon";icon.textContent=item.icon;
+    const copy=document.createElement("span");const label=document.createElement("strong");label.textContent=item.label;const meta=document.createElement("small");meta.textContent=item.meta;copy.append(label,meta);
+    const key=document.createElement("kbd");key.textContent="↵";button.append(icon,copy,key);
     button.addEventListener("click", () => runCommand(item));
     root.appendChild(button);
   });
@@ -153,6 +169,7 @@ function runCommand(item) {
 }
 
 function handlePaletteKeys(event) {
+  if (event.key === "Escape") { event.preventDefault(); document.getElementById("experience-command-palette")?.close(); return; }
   if (!["ArrowDown", "ArrowUp", "Enter"].includes(event.key)) return;
   const buttons = [...document.querySelectorAll(".experience-command-item")];
   if (!buttons.length) return;
@@ -191,7 +208,8 @@ function buildShortcuts() {
 function openPalette() {
   const dialog = document.getElementById("experience-command-palette");
   if (!dialog) return;
-  dialog.showModal();
+  if (!dialog.open) dialog.showModal();
+  renderPaletteResults(dialog.querySelector("[data-experience-search]")?.value || "");
   requestAnimationFrame(() => dialog.querySelector("[data-experience-search]")?.focus());
 }
 
@@ -243,11 +261,15 @@ function bindActions() {
     }
     if (typing) return;
     if (event.key === "?") openShortcuts();
-    if (/^[1-7]$/.test(event.key)) activateWorkspace(Object.keys(WORKSPACES)[Number(event.key) - 1]);
+    if (/^[1-7]$/.test(event.key)) {
+      const architecture = window.MHRNWorkspaceArchitecture;
+      if (architecture?.groups) architecture.openGroup(architecture.groups[Number(event.key)-1].id);
+      else activateWorkspace(Object.keys(WORKSPACES)[Number(event.key) - 1]);
+    }
   });
 
   document.querySelectorAll(".tab-btn[data-tab]").forEach((button) => button.addEventListener("click", () => {
-    repairWorkspaceActivation(button);
+    if (!window.MHRNWorkspaceArchitecture) repairWorkspaceActivation(button);
     requestAnimationFrame(syncChrome);
   }));
 }

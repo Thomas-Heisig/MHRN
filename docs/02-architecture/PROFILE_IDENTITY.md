@@ -24,13 +24,14 @@ not copied into the repository.
 Zenodo release metadata is stored in `.zenodo.json` and uses the same public
 ORCID creator identifier. The published Alpha.6 software archive is verified at
 `https://zenodo.org/records/22860683` (version DOI
-`10.5281/zenodo.22860683`, concept DOI `10.5281/zenodo.22860682`). The Alpha.7
-archive and the separate publication DOI remain pending until their own records
-are published and verified.
+`10.5281/zenodo.22860683`, concept DOI `10.5281/zenodo.22860682`). Alpha.7 and Alpha.8 software records are also published and verified; the
+latest verified software record is `10.5281/zenodo.23437187`. The separate
+publication DOI remains pending.
 
-The public OSF project resource is linked as `https://osf.io/p34uq/` through
-`project_identity.json`, `pyproject.toml`, `CITATION.cff` and
-`src.identity.public_project_resources()`.
+The public OSF author profile is `https://osf.io/user/p34uq`, not an MHRN
+project or registration. It is linked through `project_identity.json`,
+`pyproject.toml` and the backwards-compatible `osf` key in
+`src.identity.public_project_resources()`. `CITATION.cff` links the project portal.
 
 ## Separation of state
 

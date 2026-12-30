@@ -24,8 +24,16 @@ jobs:
         with:
           python-version: "3.13"
 
+      - name: Prepare frozen verified Pillow binary
+        uses: ./.github/actions/mhrn-pillow-backport
+        with:
+          phase: prepare
       - name: Install project
         run: python -m pip install -e '.[dev]'
+      - name: Verify frozen Pillow after dependency resolution
+        uses: ./.github/actions/mhrn-pillow-backport
+        with:
+          phase: verify
 
       - name: Verify Stage-1 software contract
         run: python -m pytest tests/test_small_snn_contract.py -q

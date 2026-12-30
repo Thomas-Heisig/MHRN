@@ -1,7 +1,7 @@
 # MHRN Development Roadmap
 
 **Canonical roadmap for active `develop`; `main` is release-only**  
-**Baseline:** `mhrn-core 0.6.0a8`
+**Baseline:** `mhrn-core 0.6.0a9`
 **Updated:** 2026-12-29
 
 **Status correction:** the 2026-12-29 hardware acceptance documents bounded

@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.6.0-alpha.9 (release candidate) - 2026-12-30
+
+- Verified exact Develop source-bound CI (52743454679) and official Verification Refresh (52745612768): gates A22/B24/C17, 2459 Python checks passed, 69 skips, zero failures; global ordinary distribution readiness remains explicitly blocked.
+- Correct publisher identity and Alpha.9 Zenodo metadata, and distinguish the verified OSF author profile from a research project or registration. No new DOI is claimed before actual publication.
+
+- Integrate the research cockpit, retained functional routes, reviewed scientific text restructuring and source-bound determinism/CI checks without changing historical DATA or EVID.
+- Temporarily freeze the exact verified native Pillow security backport, disable automatic Pillow updates and route install paths through native hash and installed-artifact checks.
+- Limit this prerelease to the verified source/native-installer profile on Linux x86-64 and Windows amd64 CPython 3.13. Unrestricted public wheel distribution remains blocked pending independent verification of the official fixed dependency.
+- Publication of the candidate requires the actual exact release CI; no new scientific finding, maturity upgrade or external DOI is claimed by this candidate.
+
 ## 0.6.0-alpha.3 - 2026-09-13
 
 Source-bound scientific audit and publication reconciliation. Fix recursive document cache dispatch; fail closed for skipped Stage-3 verification groups; bind frontend checks to loaded assets and the canonical router; record experiment environments, validate DATA receipts and distinguish conceptual/boundary audits from simulation studies. Historical DATA and publication editions remain immutable. Publication edition 1.5 and the research report are separate from software release readiness; no automatic EVID promotion. Exact-commit CI remains authoritative.
