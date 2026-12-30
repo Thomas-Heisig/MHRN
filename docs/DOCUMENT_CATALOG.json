@@ -4,10 +4,10 @@
   "scope": "docs",
   "warning": "Classification describes document role; it does not promote DATA to EVID or certify scientific validity.",
   "summary": {
-    "file_count": 213,
+    "file_count": 214,
     "status": {
       "archive": 8,
-      "current": 135,
+      "current": 136,
       "current_wip": 4,
       "experimental": 2,
       "historical": 64
@@ -34,7 +34,7 @@
       "playground_documentation": 30,
       "quality_policy": 21,
       "release_record": 11,
-      "research_documentation": 19,
+      "research_documentation": 20,
       "roadmap": 19,
       "sprint_record": 10,
       "update_record": 4
@@ -65,7 +65,7 @@
       "normative_structural_approval_contract_draft": 1,
       "operator_or_developer_guidance": 9,
       "planning": 19,
-      "research_context": 11,
+      "research_context": 12,
       "technical_interface_documentation": 4
     },
     "review_required": 0
@@ -1282,6 +1282,19 @@
     },
     {
       "path": "docs/06-research/RESEARCH_POSITIONING_AND_EVIDENCE_PROGRAM.md",
+      "domain": "docs",
+      "kind": "research_documentation",
+      "status": "current",
+      "authority": "research_context",
+      "mutability": "editable",
+      "citation": "cite_exact_path_and_revision",
+      "evidence_role": "interpretation_only",
+      "rationale": "Rule-classified repository documentation; exact scientific authority depends on referenced DATA/EVID.",
+      "classification_rule": "docs-zone:06-research",
+      "review_required": false
+    },
+    {
+      "path": "docs/06-research/isolated-registered-reproduction.md",
       "domain": "docs",
       "kind": "research_documentation",
       "status": "current",

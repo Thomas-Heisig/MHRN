@@ -7,6 +7,10 @@
 
 Dieses README ist ein Navigations- und Autoritätsindex. Historische DATA, EVID-Entscheidungen, feste Testzahlen und frühere Publikationsstände bleiben erhalten und werden nicht rückwirkend an die aktuelle Interpretation angepasst.
 
+## Neue gemeinsame Leseführung (redaktionelle Prüfung)
+
+[Zentraler wissenschaftlicher Einstieg](publications/2026-12-30_mhrn-reader-revision/README.md) mit drei Lesewegen, [sprachlich neu gefasstem elfteiligen Manuskript](publications/2026-12-30_mhrn-reader-revision/MANUSCRIPT.md), [allen Originalfragen/Hypothesen/Claims](publications/2026-12-30_mhrn-reader-revision/THEMENREGISTER.md), [Originalabschnittsnachweis](publications/2026-12-30_mhrn-reader-revision/KAPITELNACHWEIS.md), [Befunden und Grenzen](publications/2026-12-30_mhrn-reader-revision/BEFUNDE.md) und [zusätzlichen prospektiven Entwicklungsfragen](publications/2026-12-30_mhrn-reader-revision/PROSPEKTIVE_AKTIVITAET.md). Kein neuer offizieller Publikationspointer, keine DATA-/EVID- oder Ausführungsfreigabe. Der Originalquellenapparat bleibt erhalten.
+
 ## Aktuelle Publikation
 
 - [CURRENT](publications/CURRENT.md)

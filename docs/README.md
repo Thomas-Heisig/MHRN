@@ -21,6 +21,14 @@ Wenn Dokumente widersprechen, gilt:
 
 `test passed != experiment DATA != accepted EVID != interpretation`.
 
+## Gemeinsame Leseführung (Redaktionsentwurf)
+
+- [Wissenschaftliche Arbeit, Themen/Dissertationen und Lesepfade](../research/publications/2026-12-30_mhrn-reader-revision/README.md)
+- [Sprachlich neu gefasstes Gesamtmanuskript (elf Teile)](../research/publications/2026-12-30_mhrn-reader-revision/MANUSCRIPT.md), [ungekürzter Originalabschnittsnachweis](../research/publications/2026-12-30_mhrn-reader-revision/KAPITELNACHWEIS.md), [Befundübersicht](../research/publications/2026-12-30_mhrn-reader-revision/BEFUNDE.md)
+- [Software-Installation und technische Prüfpfade](../README.md#software-und-installation), [offene prospektive Aktivitätsfragen](../research/publications/2026-12-30_mhrn-reader-revision/PROSPEKTIVE_AKTIVITAET.md)
+
+Der gesonderte redaktionelle Entwurf vom 30. Dezember bleibt zur Prüfung; er ersetzt die nachfolgende aktuelle Publikation nicht und ändert keinen wissenschaftlichen oder technischen Freigabestatus.
+
 ## Aktuelle wissenschaftliche Fassung
 
 - [Publication Current Pointer](../research/publications/CURRENT.md)
