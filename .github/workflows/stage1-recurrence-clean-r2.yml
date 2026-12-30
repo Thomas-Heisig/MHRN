@@ -33,8 +33,17 @@ jobs:
         with:
           python-version: '3.13'
           cache: pip
+      - name: Prepare frozen verified Pillow binary
+        uses: ./.github/actions/mhrn-pillow-backport
+        with:
+          phase: prepare
       - name: Install repository development environment
         run: python -m pip install -e '.[dev]'
+      - name: Verify frozen Pillow after dependency resolution
+        uses: ./.github/actions/mhrn-pillow-backport
+        with:
+          phase: verify
+
       - name: Verify recurrence contract regressions
         run: >-
           python -m pytest -q

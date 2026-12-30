@@ -27,7 +27,16 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: '3.13'
+      - name: Prepare frozen verified Pillow binary
+        uses: ./.github/actions/mhrn-pillow-backport
+        with:
+          phase: prepare
       - run: python -m pip install -e '.[empirical]'
+      - name: Verify frozen Pillow after dependency resolution
+        uses: ./.github/actions/mhrn-pillow-backport
+        with:
+          phase: verify
+
       - name: Execute declared budgets and retain negative outcomes
         env:
           CAMPAIGN_ID: ${{ inputs.campaign_id }}

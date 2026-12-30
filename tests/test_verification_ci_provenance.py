@@ -411,3 +411,100 @@ def test_scoped_linux_runtime_proves_technical_ci_but_not_global_release() -> No
     assert readiness["blockers"] == [
         "Global runtime/package deployment scope is not verified"
     ]
+
+
+def test_scoped_pillow_release_profile_fail_closed(tmp_path: Path) -> None:
+    from shutil import copyfile
+
+    from scripts.security.pillow_backport.check_release_profile import (
+        LOCK,
+        PLATFORMS,
+        PROFILE,
+        check,
+    )
+
+    checkout = Path(__file__).resolve().parents[1]
+    check(checkout)
+    files = [
+        "pyproject.toml",
+        "requirements.txt",
+        ".github/dependabot.yml",
+        "scripts/security/pillow_backport/public-distribution.json",
+        "scripts/security/pillow_backport/upstream-f1d7ae175.patch.b64",
+    ]
+    for name in files:
+        target = tmp_path / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        copyfile(checkout / name, target)
+    import tomllib
+
+    version = tomllib.loads((tmp_path / "pyproject.toml").read_text(encoding="utf-8"))[
+        "project"
+    ]["version"]
+    metadata = tmp_path / "releases/current.json"
+    metadata.parent.mkdir()
+    record = {
+        "pep440": version,
+        "release_distribution": {
+            "profile": PROFILE,
+            "supported_platforms": PLATFORMS,
+            "global_release_authorized": False,
+            "public_package_upload": False,
+            "pillow_lock": LOCK,
+        },
+    }
+    metadata.write_text(json.dumps(record), encoding="utf-8")
+    check(tmp_path, True)
+    record["release_distribution"]["global_release_authorized"] = True
+    metadata.write_text(json.dumps(record), encoding="utf-8")
+    with pytest.raises(ValueError, match="metadata"):
+        check(tmp_path, True)
+    package = tmp_path / "pyproject.toml"
+    package.write_text(
+        package.read_text(encoding="utf-8").replace(LOCK, "Pillow>=13.0.0"),
+        encoding="utf-8",
+    )
+    with pytest.raises(ValueError, match="dependency"):
+        check(tmp_path)
+
+
+def test_frozen_install_workflows_keep_native_guard() -> None:
+    import re
+
+    import yaml
+    from packaging.requirements import Requirement
+
+    root = Path(__file__).resolve().parents[1]
+    rule = Requirement("Pillow==13.0.0+mhrn.cve2026137940.1")
+    assert "13.0.0" not in rule.specifier
+    assert "13.0.0+mhrn.cve2026137940.1" in rule.specifier
+    assert "13.1.0" not in rule.specifier
+    for path in (root / ".github/workflows").glob("*.yml"):
+        source = path.read_text(encoding="utf-8")
+        if path.name in {
+            "ci.yml",
+            "verification-refresh.yml",
+            "pillow-backport-calibration.yml",
+        }:
+            # These have separate, explicitly tested native build/control paths.
+            continue
+        for name, job in yaml.safe_load(source).get("jobs", {}).items():
+            steps = job.get("steps", [])
+            for index, step in enumerate(steps):
+                if not re.search(r"pip install -e [\'\"]?\.", str(step.get("run", ""))):
+                    continue
+                prepare = [
+                    i
+                    for i, x in enumerate(steps)
+                    if x.get("uses") == "./.github/actions/mhrn-pillow-backport"
+                    and x.get("with", {}).get("phase") == "prepare"
+                ]
+                verify = [
+                    i
+                    for i, x in enumerate(steps)
+                    if x.get("uses") == "./.github/actions/mhrn-pillow-backport"
+                    and x.get("with", {}).get("phase") == "verify"
+                ]
+                assert any(i < index for i in prepare) and any(
+                    i > index for i in verify
+                ), (path.name, name)

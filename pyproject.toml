@@ -35,6 +35,8 @@ dependencies = [
   "defusedxml>=0.7.1",
   "PyYAML>=6.0",
   "matplotlib>=3.8",
+  # Temporary reviewed native security backport; stock Pillow must never be resolved.
+  "Pillow==13.0.0+mhrn.cve2026137940.1",
   "numpy>=1.26",
   "psutil>=5.9",
 ]

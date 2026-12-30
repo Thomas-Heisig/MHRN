@@ -20,8 +20,17 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.13"
+      - name: Prepare frozen verified Pillow binary
+        uses: ./.github/actions/mhrn-pillow-backport
+        with:
+          phase: prepare
       - name: Install empirical baseline
         run: python -m pip install -e '.[empirical]'
+      - name: Verify frozen Pillow after dependency resolution
+        uses: ./.github/actions/mhrn-pillow-backport
+        with:
+          phase: verify
+
       - name: Run phase/model diagnostic
         run: python scripts/stage0_phase_model_diagnostic.py
       - name: Run local-transition conformance candidate

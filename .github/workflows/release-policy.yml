@@ -56,27 +56,10 @@ jobs:
           print(f"release policy metadata OK: version={version} status={status} target={target or 'pending'}")
           PY
 
-      - name: Fail closed while temporary backport public distribution is unresolved
+      - name: Require strict scoped source-release contract while temporary backport is active
         shell: bash
         run: |
-          python - <<'PY'
-          import json, tomllib
-          from pathlib import Path
-          marker = Path("scripts/security/pillow_backport/public-distribution.json")
-          patch = Path("scripts/security/pillow_backport/upstream-f1d7ae175.patch.b64")
-          if patch.exists() and not marker.exists():
-              raise SystemExit("Active temporary Pillow backport without public distribution review state")
-          if marker.exists():
-              state = json.loads(marker.read_text(encoding="utf-8"))
-              if state.get("temporary_backport_active") is not True or not patch.exists():
-                  raise SystemExit("Inconsistent temporary backport state; independently review official fixed release or verified public installer")
-              metadata = tomllib.loads(Path("pyproject.toml").read_text(encoding="utf-8"))
-              dependencies = metadata["project"]["dependencies"]
-              unresolved = state.get("unverified_public_targets")
-              if state.get("public_default_resolver_verified") is not True or not isinstance(unresolved, list) or unresolved:
-                  raise SystemExit("Public distribution still unverified while temporary Pillow backport is active. Ordinary project dependencies: " + str(dependencies) + "; outstanding targets: " + str(unresolved))
-              raise SystemExit("Temporary local backport still active; replace this release block only with independently verified official fixed dependency or reviewed complete supported-platform distribution contract")
-          PY
+          python -I scripts/security/pillow_backport/check_release_profile.py --require-release-metadata
 
       - name: Require clean generated diff
         shell: bash

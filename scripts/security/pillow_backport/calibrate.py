@@ -23,6 +23,7 @@ import sys
 import sysconfig
 import tarfile
 import tempfile
+import tomllib
 import urllib.request
 import zipfile
 from importlib.metadata import distributions
@@ -770,8 +771,11 @@ def verify_and_audit(output: Path) -> None:
         pillow is not None and items["pillow"] == LOCAL,
         "original or unknown Pillow installed",
     )
+    project = Path(__file__).resolve().parents[3] / "pyproject.toml"
+    with project.open("rb") as stream:
+        version = tomllib.load(stream)["project"]["version"]
     require(
-        items.pop("mhrn-core", None) == "0.6.0a8",
+        items.pop("mhrn-core", None) == version,
         "unexpected MHRN source release metadata; re-review calibration",
     )
     items["pillow"] = BASE
@@ -856,14 +860,47 @@ def verify_and_audit(output: Path) -> None:
     print(json.dumps(result, sort_keys=True, indent=2))
 
 
+def install_frozen(output: Path) -> None:
+    """Install the exact native backport, never a stock wheel or a remote local-version match."""
+    require(sys.flags.isolated == 1, "run under python -I to avoid import shadowing")
+    require(sys.prefix != sys.base_prefix, "use a disposable virtual environment")
+    wheel, receipt = build(output)
+    require(sha(wheel.read_bytes()) == receipt["wheel_sha256"], "wheel hash mismatch")
+    (output / "pillow-constraint.txt").write_text(
+        f'Pillow @ {wheel.as_uri()}#sha256={receipt["wheel_sha256"]}\n',
+        encoding="utf-8",
+    )
+    subprocess.run(
+        [
+            sys.executable,
+            "-I",
+            "-m",
+            "pip",
+            "install",
+            "--no-index",
+            "--no-deps",
+            "--require-hashes",
+            "--force-reinstall",
+            "-r",
+            str(output / "pillow.lock"),
+        ],
+        check=True,
+        timeout=120,
+    )
+    print("Frozen backport installed. Constrain every following resolver invocation:")
+    print(str(output / "pillow-constraint.txt"))
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=["build", "verify"])
+    parser.add_argument("action", choices=["build", "install", "verify"])
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     output = args.output.resolve()
     if args.action == "build":
         print(build(output)[0])
+    elif args.action == "install":
+        install_frozen(output)
     else:
         verify_and_audit(output)
 

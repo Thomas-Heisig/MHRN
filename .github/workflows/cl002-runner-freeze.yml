@@ -30,8 +30,17 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
+      - name: Prepare frozen verified Pillow binary
+        uses: ./.github/actions/mhrn-pillow-backport
+        with:
+          phase: prepare
       - name: Install package
         run: python -m pip install -e '.[dev]'
+      - name: Verify frozen Pillow after dependency resolution
+        uses: ./.github/actions/mhrn-pillow-backport
+        with:
+          phase: verify
+
       - name: Normalize frozen Python sources
         run: |
           python -m black src/research/continual_semantization_controls.py scripts/run_semantization_split_mnist_cl002.py scripts/generate_cl002_freeze_manifest.py tests/test_continual_semantization_controls.py

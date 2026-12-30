@@ -22,6 +22,9 @@ updates:
       prefix-development: "chore(deps-dev)"
     open-pull-requests-limit: 10
     rebase-strategy: "auto"
+    # Temporary freeze: keep the exact verified upstream backport until 13.1.0 is independently checked.
+    ignore:
+      - dependency-name: "pillow"
     groups:
       dev-dependencies:
         patterns:
