@@ -65,7 +65,7 @@ operator-provided JSON.
 
 ## Inventory and repeat plan
 
-* Freeze a read-only inventory of every historical manifest by original relative
+* Use the read-only CLI `python -m src.research.reproduction_inventory --research-root <frozen research path>` (stdout JSON, never writes originals). Freeze a read-only inventory of every historical manifest by original relative
   path and SHA256, embedded ID, protocol, status, validity and linked data
   digests. The candidate inventory observed 421 tracked manifests, 419 unique
   embedded IDs, 305 metadata-only archived items, 154 tracked review JSON files
