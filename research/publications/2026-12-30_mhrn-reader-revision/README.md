@@ -63,7 +63,7 @@ Diese sieben Navigationszeilen (drei konkrete Working-Paper-Objekte, sechs teilw
 
 ### Prospektiver zusätzlicher Entwicklungsstrang
 
-[Erster Spike, Rekrutierung und regulierte interne Aktivität](PROSPEKTIVE_AKTIVITAET.md) führt eine zentrale ergänzende Leitfrage und zehn kontrollierbare Arbeitsfragen aus, mit biologischen Primärquellen, Negativbedingungen, vorgeschlagener Größenreihe und expliziter Baseline-/Review-Voraussetzung. Keine neue Registry-ID, keine umgedeuteten Ergebnisse oder Freigabe.
+[Erster Spike, Rekrutierung und regulierte interne Aktivität](PROSPEKTIVE_AKTIVITAET.md) führt eine zentrale ergänzende Leitfrage und vierzehn kontrollierbare Arbeitsfragen aus, mit biologischen Primärquellen, Negativbedingungen, vorgeschlagener Größenreihe, individuellen Schwellen, getrenntem begrenztem Zell-/Synapsenwachstum, anschließenden sensorischen Kanälen und expliziter Baseline-/Review-Voraussetzung. Keine neue Registry-ID, keine umgedeuteten Ergebnisse oder Freigabe.
 
 ## Stand, Quellen und Benutzung
 

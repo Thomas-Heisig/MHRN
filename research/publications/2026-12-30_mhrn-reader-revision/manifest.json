@@ -21,7 +21,7 @@
   },
   "preserved_original_sections": 340,
   "original_chapters": 11,
-  "additional_unregistered_prospective_questions": 10,
+  "additional_unregistered_prospective_questions": 14,
   "canonical_direction_assignment": "awaiting_canonical_source",
   "prior_revision_manifest_sha256": "d02d24b85735059d5f3c84a395b41679eb281f604c7df8c49b4242b60f1f7636",
   "original_edition_manifest_sha256": "a8e7da15cfcd4445e195f052e45a1db2487c1ec26ec64743ca1e3aabf1ca6193",
@@ -31,18 +31,18 @@
     "prior_revision_output_files": 24
   },
   "entry_point_sha256": {
-    "README.md": "80fa9efab7e51511831f35803db43000aea91d01953bf4869a326b0753d5a1bd",
+    "README.md": "cebc5f093e745534c6a96eaf4968507e76d2f359da9f1be12681f94becb66bbb",
     "docs/README.md": "e7a6cd86280e60c166321de3babd96b11a1a4f3a0a3b4ad64fe763e3fcd5e964",
     "research/README.md": "789a9b39a061f08446155f5a2d121b1554b33a9e644351054c6fef1b132105ed"
   },
   "revision_output_sha256": {
-    "BEFUNDE.md": "3769a58a7423b26bbc9d89d0be9acd8876058709e0f92e99c65a21c3286b2160",
+    "BEFUNDE.md": "d66c7903ec24260f23f74a19fe6465e6ad91d03a6e4effd06f039b1724739879",
     "GLOSSAR.md": "e98406d0cc08b81573ac57b9bf7e263144d317e919dd4f8785a3f93a48f61ad2",
     "KAPITELNACHWEIS.md": "ef04517c8cd0ef30489505b9d9235b8c34e0c6f1aacc32aead9fdc91c2cd1420",
-    "MANUSCRIPT.md": "fc200e2590b2a726e8fd5f92b56e77a44c6faa2e5329bc7f160ec74a14f40f7d",
-    "PROSPEKTIVE_AKTIVITAET.md": "1827f2efebc777c740efdc316b25d04920ce614705dd46eba67519a3232a5b9e",
-    "README.md": "db074f86f5f42412bf48bee8e97426d7f787d7775b27b1966fcbf6287be986bb",
-    "REVIEW.md": "10a68e4f2447a82f25fb6b70bbe53da1ecd056add94f10b44113f3971edbaabb",
+    "MANUSCRIPT.md": "c2427aa2185a6507b52b21108792f57bcce5c307bd710acd5d972884e93ccee8",
+    "PROSPEKTIVE_AKTIVITAET.md": "e591b824c20c94b92c5afee3574d52ca909fce495485609b2b26ebf983dde78f",
+    "README.md": "b0ca4b69762ca165a5fc4920cb9c44e1d6a7d684421ab8dd81026273fc926070",
+    "REVIEW.md": "1187717e5c9c95fc95b448a837f9e8fe39a52d762f241582f13bda267d8f4de7",
     "THEMENREGISTER.md": "10c02012471c40397e9b95fb192c32a1cc8037a6dc0d5992acf94d6dc37111e0",
     "build_reader_index.py": "c698eec524c40c7b41ac5fc3e10c4f101de029b9e74ec9a81f3c354e1512b09b",
     "figures/lesewege.svg": "8230a0ca74037d882e1429493b4e2935b2f669fc3d8a395ced501d473b5b3b0e"
