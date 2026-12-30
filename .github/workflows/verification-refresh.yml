@@ -104,10 +104,15 @@ jobs:
       - name: Regenerate source-bound verification
         run: |
           python scripts/generate_baseline.py --junit-output "$RUNNER_TEMP/gate-a-junit.xml"
+          python scripts/check_verification_publish_scope.py --inspect baseline
           python scripts/generate_determinism_artifact.py
+          python scripts/check_verification_publish_scope.py --inspect determinism
           python scripts/check_doc_consistency.py --check-tests
+          python scripts/check_verification_publish_scope.py --inspect documents
           python scripts/check_scientific_maturity_integrity.py
+          python scripts/check_verification_publish_scope.py --inspect scientific-integrity
           python scripts/check_connectome_integrity.py
+          python scripts/check_verification_publish_scope.py --inspect connectome-integrity
 
       - name: Retain raw JUnit verification receipt
         if: always()
@@ -117,14 +122,22 @@ jobs:
           path: ${{ runner.temp }}/gate-a-junit.xml
           if-no-files-found: error
 
+      - name: Inspect publication scope after raw JUnit upload
+        run: python scripts/check_verification_publish_scope.py --inspect raw-junit-upload
+
       - name: Verify the actual installed runtime again after native proofs
-        run: python -I scripts/security/pillow_backport/install_guard.py verify --output "$MHRN_BACKPORT_DIR"
+        run: |
+          python -I scripts/security/pillow_backport/install_guard.py verify --output "$MHRN_BACKPORT_DIR"
+          python scripts/check_verification_publish_scope.py --inspect native-runtime-reverification
 
       - name: Revalidate CI after local verification
         id: final_ci
         env:
           GH_TOKEN: ${{ github.token }}
         run: python -m scripts.resolve_verification_ci
+
+      - name: Inspect publication scope after CI revalidation
+        run: python scripts/check_verification_publish_scope.py --inspect ci-revalidation
 
       - name: Publish verified gate provenance
         env:
@@ -271,6 +284,18 @@ jobs:
               raise
           PY
 
+      - name: Retain the seven gate-verified receipts before publication
+        run: |
+          python scripts/check_verification_publish_scope.py --inspect gate-provenance
+          python scripts/check_verification_publish_scope.py --retain-verified-output "$RUNNER_TEMP/verification-receipt-bundle"
+
+      - name: Upload the exact staged verification receipt bundle
+        uses: actions/upload-artifact@v7
+        with:
+          name: verification-receipts-staged-source-bound
+          path: ${{ runner.temp }}/verification-receipt-bundle/
+          if-no-files-found: error
+
       - name: Commit only refreshed verification for unchanged develop
         shell: bash
         env:
@@ -279,25 +304,7 @@ jobs:
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
           test "$(git ls-remote --exit-code origin refs/heads/develop | cut -f1)" = "$SOURCE_SHA"
-          python - <<'PY'
-          import subprocess
-          from pathlib import Path
-          allowed = {
-              "tests/test_baseline.json",
-              "research/generated/verification/determinism_infrastructure.json",
-              "research/generated/verification/phase_b_gate_status.json",
-              "research/generated/verification/restore_determinism.json",
-              "research/generated/verification/single_listener.json",
-              "research/generated/verification/structural_e2e.json",
-              "research/generated/verification/structural_live_loop.json",
-          }
-          changed = set(subprocess.check_output(["git", "diff", "--name-only", "HEAD"], text=True).splitlines())
-          untracked = subprocess.check_output(["git", "ls-files", "--others", "--exclude-standard"], text=True).splitlines()
-          if not changed <= allowed or untracked or not all(Path(path).is_file() and not Path(path).is_symlink() for path in allowed):
-              raise SystemExit("Unexpected changes during verification; no commit is allowed")
-          if changed:
-              subprocess.run(["git", "add", "--", *sorted(changed)], check=True)
-          PY
+          python scripts/check_verification_publish_scope.py --stage
           git diff --cached --check
           if git diff --cached --quiet; then
             echo "Verification artifacts already current."
