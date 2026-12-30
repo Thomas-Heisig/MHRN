@@ -219,34 +219,36 @@ def test_run_writes_traceable_manifest_plan_and_report(tmp_path: Path) -> None:
     assert "KI-Ausgaben" in report
 
 
-def test_exploratory_batch_runs_through_runtime_ticks(tmp_path: Path) -> None:
-    _write_registry(tmp_path)
-    service = ExperimentWorkflowService(tmp_path)
-    state = {"tick": 0, "neurons": 3, "synapses": 2}
-
-    def run_ticks(ticks: int) -> None:
-        state["tick"] += ticks
-
-    result = service.run_batch(
-        {
-            "batch_id": "EXP-EXPLORATORY-0001",
-            "protocols": ["exploratory:RQ-SNN-001:H-SNN-001-A"],
-            "ticks": 5,
-            "seeds": "42",
+def _fake_batch_authority(
+    service: ExperimentWorkflowService, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(
+        service,
+        "_batch_authorization",
+        lambda: {
+            "allowed": True,
+            "source_commit": "synthetic-only",
+            "reason": "synthetic fixture",
         },
-        run_ticks=run_ticks,
-        before=lambda: dict(state),
-        after=lambda: dict(state),
     )
 
-    assert result["completed"] == 1
-    assert result["failed"] == 0
-    child = tmp_path / "experiments" / "EXP-EXPLORATORY-0001-01"
-    manifest = json.loads((child / "manifest.json").read_text(encoding="utf-8"))
-    assert manifest["research_run_mode"] == "EXPLORATORY"
-    assert manifest["results"]["observed_ticks"] == 5
-    assert (child / "DATA" / "runs.json").is_file()
-    assert (child / "summary.md").is_file()
+
+def test_batch_refuses_generic_runtime_and_unconfirmed(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    service = ExperimentWorkflowService(tmp_path)
+    _fake_batch_authority(service, monkeypatch)
+    with pytest.raises(WorkflowValidationError, match="Explicit confirmation"):
+        service.run_batch({"protocols": ["exploratory:RQ-TEST:H-TEST"]})
+    with pytest.raises(WorkflowValidationError, match="no generic runtime fallback"):
+        service.run_batch(
+            {
+                "protocols": ["exploratory:RQ-TEST:H-TEST"],
+                "confirm_registered_batch": True,
+                "source_commit": "synthetic-only",
+            }
+        )
+    assert not (tmp_path / "experiments").exists()
 
 
 def test_batch_runs_operational_protocols_in_order_with_per_protocol_options(
@@ -255,57 +257,75 @@ def test_batch_runs_operational_protocols_in_order_with_per_protocol_options(
     import src.dashboard.experiment_workflow as workflow_module
 
     _write_registry(tmp_path)
-
-    def fake_catalog(_root: Path) -> list[dict[str, object]]:
-        return [
+    service = ExperimentWorkflowService(tmp_path)
+    _fake_batch_authority(service, monkeypatch)
+    monkeypatch.setattr(
+        workflow_module,
+        "protocol_catalog",
+        lambda root: [
             {
                 "id": "protocol_a",
                 "research_question": "RQ-SNN-001",
                 "hypothesis": "H-SNN-001-A",
-                "preregistration": "prereg-a.json",
+                "preregistration": "a.json",
+                "default_ticks": 12,
+                "default_seed_expression": "1-2",
             },
             {
                 "id": "protocol_b",
-                "research_question": "RQ-SNN-002",
-                "hypothesis": "H-SNN-002-A",
-                "preregistration": "prereg-b.json",
+                "research_question": "RQ-SNN-001",
+                "hypothesis": "H-SNN-001-A",
+                "preregistration": "b.json",
+                "default_ticks": 34,
+                "default_seed_expression": "7-16",
             },
-        ]
-
-    monkeypatch.setattr(workflow_module, "protocol_catalog", fake_catalog)
-    service = ExperimentWorkflowService(tmp_path)
-    calls: list[tuple[str, int, str]] = []
-
-    def fake_run_science(body: dict[str, object]) -> dict[str, object]:
-        tick_value = body["ticks"]
-        assert isinstance(tick_value, int)
-        calls.append((str(body["protocol"]), tick_value, str(body["seeds"])))
-        if body["protocol"] == "protocol_b":
-            raise RuntimeError("child failure")
-        return {"experiment_id": body["experiment_id"], "report": "report.md"}
-
-    service.run_science = fake_run_science  # type: ignore[method-assign]
-    result = service.run_batch(
-        {
-            "batch_id": "EXP-BATCH-CONTRACT",
-            "protocols": ["protocol_a", "protocol_b"],
-            "protocol_options": {
-                "protocol_a": {"ticks": 12, "seeds": "1-2"},
-                "protocol_b": {"ticks": 34, "seeds": "7-16"},
-            },
-        }
+        ],
     )
+    calls = []
 
-    assert calls == [("protocol_a", 12, "1-2"), ("protocol_b", 34, "7-16")]
+    def execute(body, recorder, *, seeds=None):
+        calls.append((body["protocol"], body["ticks"], body["seeds"]))
+        if body["protocol"] == "protocol_b":
+            raise RuntimeError("child failure before execution")
+        recorder.mark_completed().save()
+        return {"experiment_id": body["experiment_id"], "status": "completed"}
+
+    monkeypatch.setattr(service, "_execute_science", execute)
+    request = {
+        "batch_id": "EXP-BATCH-CONTRACT",
+        "protocols": ["protocol_a", "protocol_b"],
+        "confirm_registered_batch": True,
+        "source_commit": "synthetic-only",
+    }
+    result = service.run_batch(request)
+    assert calls == [("protocol_a", 12, [1, 2]), ("protocol_b", 34, list(range(7, 17)))]
     assert result["completed"] == 1
     assert result["failed"] == 1
-    results = result["results"]
-    assert isinstance(results, list)
-    failure = cast(list[dict[str, object]], results)[1]["error"]
-    assert isinstance(failure, str)
-    assert failure.startswith("RuntimeError: child failure")
-    assert (tmp_path / "workflows" / "EXP-BATCH-CONTRACT.json").is_file()
-    assert (tmp_path / "workflows" / "EXP-BATCH-CONTRACT.md").is_file()
+    manifest = json.loads(
+        (
+            tmp_path / "experiments" / "EXP-BATCH-CONTRACT-02" / "manifest.json"
+        ).read_text()
+    )
+    assert manifest["experiment_status"] == "failed"
+    assert manifest["validity"]["valid"] is False
+    assert (
+        manifest["runtime_errors"][0]["phase"]
+        == "workflow.preflight_or_science_execution"
+    )
+    original = (tmp_path / "workflows" / "EXP-BATCH-CONTRACT.json").read_bytes()
+    with pytest.raises(WorkflowValidationError, match="already exists"):
+        service.run_batch(request)
+    assert (tmp_path / "workflows" / "EXP-BATCH-CONTRACT.json").read_bytes() == original
+    with pytest.raises(WorkflowValidationError, match="Duplicate"):
+        service.run_batch({**request, "protocols": ["protocol_a", "protocol_a"]})
+    with pytest.raises(WorkflowValidationError, match="defaults"):
+        service.run_batch(
+            {
+                **request,
+                "batch_id": "EXP-BATCH-PARAMETERS",
+                "protocol_options": {"protocol_a": {"ticks": 1}},
+            }
+        )
 
 
 def test_run_can_append_ai_report_only_after_completed_run(tmp_path: Path) -> None:
