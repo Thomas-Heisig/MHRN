@@ -351,7 +351,7 @@ def test_verification_workflow_uses_completed_ci_receipt_and_exact_checkout() ->
     )
     assert (
         subprocess.run(
-            ["bash", "-n"], input=commit_script, text=True, check=False
+            ["bash", "-n"], input=commit_script.encode("utf-8"), check=False
         ).returncode
         == 0
     )
