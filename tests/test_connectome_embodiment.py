@@ -260,8 +260,16 @@ def test_existing_studies_keep_their_permission() -> None:
     )
 
 
-def test_workflow_cannot_fallback_or_override_draft_status() -> None:
-    service = ExperimentWorkflowService(RESEARCH)
+def test_workflow_cannot_fallback_or_override_draft_status(tmp_path: Path) -> None:
+    source_research = RESEARCH
+    canonical = source_research / "experiments" / "EXP-TEST-NO-FALLBACK"
+    canonical_manifest = canonical / "manifest.json"
+    existed = canonical.exists()
+    previous = canonical_manifest.read_bytes() if canonical_manifest.exists() else None
+    research_root = tmp_path / "research"
+    for folder in ("registry", "protocols", "preregistrations", "literature", "ethics"):
+        shutil.copytree(source_research / folder, research_root / folder)
+    service = ExperimentWorkflowService(research_root)
     with pytest.raises(WorkflowValidationError, match="CONNECTOME_ADAPTER"):
         service.run_science(
             {
@@ -274,6 +282,24 @@ def test_workflow_cannot_fallback_or_override_draft_status() -> None:
                 "ticks": 120,
             }
         )
+
+    # Rejected submissions are recorded durably, but only in the isolated root.
+    manifest = json.loads(
+        (
+            research_root / "experiments" / "EXP-TEST-NO-FALLBACK" / "manifest.json"
+        ).read_text(encoding="utf-8")
+    )
+    assert manifest["experiment_status"] == "failed"
+    assert manifest["validity"]["valid"] is False
+    assert manifest["workflow_submission"]["scientific_evidence"] is False
+    error = manifest["runtime_errors"][0]
+    assert error["phase"] == "workflow.preflight_or_science_execution"
+    assert error["fatal"] is True
+    assert "CONNECTOME_ADAPTER" in error["message"]
+    assert canonical.exists() == existed
+    assert (
+        canonical_manifest.read_bytes() if canonical_manifest.exists() else None
+    ) == previous
 
 
 def test_protocol_fragments_reject_duplicate_ids(tmp_path: Path) -> None:

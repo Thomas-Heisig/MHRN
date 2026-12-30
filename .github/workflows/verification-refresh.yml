@@ -134,9 +134,10 @@ jobs:
         id: final_ci
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          python -m scripts.resolve_verification_ci
-          python scripts/check_verification_publish_scope.py --inspect ci-revalidation
+        run: python -m scripts.resolve_verification_ci
+
+      - name: Inspect publication scope after CI revalidation
+        run: python scripts/check_verification_publish_scope.py --inspect ci-revalidation
 
       - name: Publish verified gate provenance
         env:
