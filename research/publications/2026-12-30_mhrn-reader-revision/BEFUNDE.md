@@ -35,6 +35,10 @@ Weitere historische Arbeitsstände sind im [vollständigen Originalmanuskript](.
 | [Software-Release Alpha.9](../../../releases/v0.6.0-alpha.9.json) | Source-freeze `cfa75d5150309a6ddc82463ab3d9275d1241f11e`, gebundene technische Baseline 2459 passed/69 skipped/0 failed; Gate A22/B24/C17. Kontrollierter CPython-3.13-Nativinstaller für definierte Platformen. | Getrennt von wissenschaftlichen Versuchsergebnissen. Globaler gewöhnlicher Paketvertrieb `not_ready`; keine ungebundene Release-, Installations- oder Ausführungsfreigabe. |
 | Integrationsquellenstand 30.12. | Develop `a72c38c984a7e1309599dddaa81b0df82d048b3b`, vor Autorenrevision geprüfte CI 14/14 erforderliche technische Jobs erfolgreich. | Kein Rückschluss auf später geänderten Source-Hash, keine nachträgliche Übertragung auf die Manuskript-/Experimentdaten. |
 
+## Datierte aktuelle technische Wiederholung (nichtkanonisch)
+
+[Zwischenvermerk 30.12.2026, 15:06 CET](KAMPAGNENNOTIZ_2026-12-30.md), tatsächliche zu diesem Zeitpunkt berichtete 14 Serien/497 technische Rohbeobachtungen auf veröffentlichtem Alpha.9-Stand. Enthält begrenzte Lernkontrollen, Nullaktivität, fehlende Zeitordnungsdiskrimination, divergierende historische Zustands-/Sequenzhashes und gemessene modellbezogene Vergleiche; keine neue wissenschaftliche DATA/EVID oder unabhängige Reviewentscheidung. Die laufende Kampagnenakte bleibt separat, neue Resultate werden erst bei tatsächlicher Review in einen späteren Manuskriptstand integriert.
+
 ## Nächste Fragen (keine neue Versuchsausführung)
 
 1. Vollständige bestehende Baseline-Experimentreihe im festgelegten sauberen Umfeld einschließlich zulässiger Wiederholungs- und Reviewentscheidung abschließen. Ergebnisse, Nullfälle und nicht auswertbare Versuche dokumentieren. Kein Ersatz durch eine neue Demonstration.
@@ -43,3 +47,5 @@ Weitere historische Arbeitsstände sind im [vollständigen Originalmanuskript](.
 4. Nach tatsächlicher scoped CPU-Validierung kann mit separatem Vertrag CUDA-Inferenz untersucht werden; Ausrichtung aller Lernregeln und vollständige D1/D2/D3-Matrix bleibt eine weitere Arbeit.
 
 Alle vier Zeilen sind Arbeitsvorschläge bzw. Voraussetzungen, keine neu eingetragenen kanonischen Richtungen oder Ergebnisse. Die bestehende Terminologie/Registry wird vollständig erhalten. [Unabhängige Replikation, Fehlermeldung und externe Reproduktion](../../../INDEPENDENT_REPLICATION.md) ermöglichen eine sachliche Korrektur dieser Bilanz.
+
+Die vollständigen [P0–P4-Entwurfsbedingungen](EXPERIMENT_FIRST_SPIKE_DEVELOPMENT.md) und [gesonderten Funktions-, GPU-, Architektur- und Benchmarkprotokolle](ENTWICKLUNG_UND_VALIDIERUNG.md) machen diese offenen Fragen operational prüfbar, ohne irgendeine bereits bestätigte Eigenschaft zu behaupten.

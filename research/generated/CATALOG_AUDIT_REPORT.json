@@ -2,8 +2,8 @@
   "status": "clean",
   "audit": {
     "clean": false,
-    "question_reference_count": 6103,
-    "hypothesis_reference_count": 4590,
+    "question_reference_count": 6107,
+    "hypothesis_reference_count": 4591,
     "missing_questions": [
       "RQ-AI-DESIGN-001",
       "RQ-AI-EFF-001",

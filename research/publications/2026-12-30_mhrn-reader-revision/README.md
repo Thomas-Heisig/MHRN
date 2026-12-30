@@ -10,6 +10,14 @@ Diese neue Leseführung verbindet die vollständige historische Arbeit, die spra
 
 *Abbildung: Redaktionelle Navigation, keine Forschungsrichtung, kein Ergebnisdiagramm.*
 
+## In einer Minute
+
+| Tatsächliche Befunde | Offene Grenze | Nächster entscheidender Schritt |
+| --- | --- | --- |
+| Definierte Persistenz, Einzelzell-Konformität, Topologie und begrenzte Zeitordnung; kontrollierte CPU-Logikdemo. | Autonomer AND/OR-Erwerb, XOR, genereller 5D-Vorteil, Skalierung, gesamte GPU-Lernsemantik und unabhängige Replikation noch nicht gezeigt. | Baseline abschließen/reviewen; dann [kausal kontrollierte Funktionsprotokolle](ENTWICKLUNG_UND_VALIDIERUNG.md) und separat [P0–P4](EXPERIMENT_FIRST_SPIKE_DEVELOPMENT.md), nur nach jeweiliger tatsächlicher Freigabe. |
+
+[Genau begrenzte Befunde](BEFUNDE.md) · [Überblicksmanuskript](MANUSCRIPT.md#zusammenfassung) · [Software starten](../../../README.md#quick-start). Die Zusammenfassung ist keine Neu-Evidenz; negative und ungetestete Ergebnisse bleiben unterschiedlich.
+
 ## Drei Lesepfade
 
 | Interesse | Empfohlener Weg | Ergebnis der Lektüre |
@@ -64,6 +72,12 @@ Diese sieben Navigationszeilen (drei konkrete Working-Paper-Objekte, sechs teilw
 ### Prospektiver zusätzlicher Entwicklungsstrang
 
 [Erster Spike, Rekrutierung und regulierte interne Aktivität](PROSPEKTIVE_AKTIVITAET.md) führt eine zentrale ergänzende Leitfrage und vierzehn kontrollierbare Arbeitsfragen aus, mit biologischen Primärquellen, Negativbedingungen, vorgeschlagener Größenreihe, individuellen Schwellen, getrenntem begrenztem Zell-/Synapsenwachstum, anschließenden sensorischen Kanälen und expliziter Baseline-/Review-Voraussetzung. Keine neue Registry-ID, keine umgedeuteten Ergebnisse oder Freigabe.
+
+### Vollständige neue Experiment- und Entwicklungsentwürfe
+
+- [Experiment vom ersten Spike bis zur späteren Kanalverarbeitung, P0–P4](EXPERIMENT_FIRST_SPIKE_DEVELOPMENT.md): vollständiges vorgeschlagenes mehrstufiges Protokoll mit Ausgangshypothesen, Primärquellen, operationalen Definitionen, Kandidatenparametern, Seed-/Paarplan, Negativkontrollen, Rohdaten-/Statistik- und Qualitätsschritten. `DRAFT_NOT_FROZEN`, nicht ausgeführt.
+- [Kritische Lücken und Entwicklungsprotokolle](ENTWICKLUNG_UND_VALIDIERUNG.md): evidence-first Maßnahmen, reward-only CPU AND/OR, eigene XOR- und CUDA-Inferenz-/GPU-Lernsemantikversuche, bestehender unveränderter 5D-Design-Freeze, faire Skalierung und Vergleich gegen externe SNN-Systeme. Getrennter Development-Bereich erst nach vollständiger Baseline-/Review-Erfahrung, keine Installation/Übernahme des laufenden Systems.
+- [Zeitgebundener nichtkanonischer Kampagnenzwischenbericht vom 30.12.](KAMPAGNENNOTIZ_2026-12-30.md) (tatsächliche technische Kontrollen, Nullbefunde und Divergenzen; 14 Serien und 497 Rohbeobachtungen um 15:06 CET). Gesonderter laufender Kampagnenbericht und menschliche Reviewentscheidung bleiben maßgeblich; keine neue DATA/EVID.
 
 ## Stand, Quellen und Benutzung
 

@@ -74,6 +74,8 @@ Die voranstehenden zehn Vorschläge behalten ihre Fragestellungen. Die folgenden
 
 ## Experimentvertrag vor einer zukünftigen Umsetzung
 
+Die [vollständige vorgeschlagene P0–P4-Experimentplanung](EXPERIMENT_FIRST_SPIKE_DEVELOPMENT.md) konkretisiert Kandidatenwerte, Seed- und Stichprobenplan, Kontrollen, Zeitfenster, Analyse, Budget und Implementierungslücken. Sie ist keine vorgezogene Präregistrierung oder Laufgenehmigung.
+
 Die Forschungsfragen sollen in dieser Reihenfolge als eigene, ausreichend schmale registrierbare Protokolle ausgearbeitet werden, nicht als eine beliebig vergrößerbare Kampagne. Ein kombinierter Größen-/Gewichts-/Plastizitätssweep ohne vorherige Primärfrage würde das Risiko zufälliger Treffer erhöhen.
 
 1. Nach vollständig beendetem bisherigem Prüflauf und Review wird der unveränderte Baseline-Quellstand als Referenz archiviert. Kein Eingriff während der bereits festgelegten Studie. Das neue Protokoll bekommt erst dann eine eindeutige eigene Registry-/Freeze-Bindung und dokumentierte Freigabe.

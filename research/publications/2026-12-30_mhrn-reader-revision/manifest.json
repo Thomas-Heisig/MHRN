@@ -31,21 +31,61 @@
     "prior_revision_output_files": 24
   },
   "entry_point_sha256": {
-    "README.md": "cebc5f093e745534c6a96eaf4968507e76d2f359da9f1be12681f94becb66bbb",
-    "docs/README.md": "e7a6cd86280e60c166321de3babd96b11a1a4f3a0a3b4ad64fe763e3fcd5e964",
-    "research/README.md": "789a9b39a061f08446155f5a2d121b1554b33a9e644351054c6fef1b132105ed"
+    "README.md": "10e5c91e4dee50ea6a9031f8c7b33973a078d14b214d8c7949a86ae63bbe50e1",
+    "docs/README.md": "3b0048a67742d1c545d8cc415d63aa7fc1639a77eb1e2f00ce0e446ae0dd8b0e",
+    "research/README.md": "1e9aedbbc7810473041881a14d041e7748030af340c265d8b04f3e3b6236142c"
   },
   "revision_output_sha256": {
-    "BEFUNDE.md": "d66c7903ec24260f23f74a19fe6465e6ad91d03a6e4effd06f039b1724739879",
+    "BEFUNDE.md": "86bd55546aa500bffaa0d41f8a7cc683032c2b9cfbb0936ed0020eed7ae47153",
+    "ENTWICKLUNG_UND_VALIDIERUNG.md": "6a87fb70c84a0a7d5ba9269c90f2ea9a8e9c06f77fa87259028200d7d04ca0cd",
+    "EXPERIMENT_FIRST_SPIKE_DEVELOPMENT.md": "d37f0bcfba3a4b6e642e4fae0f218a8c440552b4582ee7f106515d4d9ed7ea7c",
     "GLOSSAR.md": "e98406d0cc08b81573ac57b9bf7e263144d317e919dd4f8785a3f93a48f61ad2",
+    "KAMPAGNENNOTIZ_2026-12-30.md": "220f27518b5c268910bb191d87c9e93b2d1bd289f0ca5b487de5de383f88f0e1",
     "KAPITELNACHWEIS.md": "ef04517c8cd0ef30489505b9d9235b8c34e0c6f1aacc32aead9fdc91c2cd1420",
-    "MANUSCRIPT.md": "c2427aa2185a6507b52b21108792f57bcce5c307bd710acd5d972884e93ccee8",
-    "PROSPEKTIVE_AKTIVITAET.md": "e591b824c20c94b92c5afee3574d52ca909fce495485609b2b26ebf983dde78f",
-    "README.md": "b0ca4b69762ca165a5fc4920cb9c44e1d6a7d684421ab8dd81026273fc926070",
-    "REVIEW.md": "1187717e5c9c95fc95b448a837f9e8fe39a52d762f241582f13bda267d8f4de7",
+    "MANUSCRIPT.md": "0fd4aacbd3515c348798e940c4ea99803966293aecee123c9c1ce031e7cc1c14",
+    "PROSPEKTIVE_AKTIVITAET.md": "594efb2ebd32c80ae1ce70f98a390bbeb0966ab4b79f5892b3cd62a3d8ae37d6",
+    "README.md": "8750187aa56e4b72eace4975fc7ce25194d6a166f2280f9461d5ef88d02143ca",
+    "REVIEW.md": "2806506819eb22a5acc75096c18071e65c4d4232be81f1908d76b73d79f3b7dd",
     "THEMENREGISTER.md": "10c02012471c40397e9b95fb192c32a1cc8037a6dc0d5992acf94d6dc37111e0",
     "build_reader_index.py": "c698eec524c40c7b41ac5fc3e10c4f101de029b9e74ec9a81f3c354e1512b09b",
     "figures/lesewege.svg": "8230a0ca74037d882e1429493b4e2935b2f669fc3d8a395ced501d473b5b3b0e"
   },
-  "review_scope": "Literary and navigation revision with actual local integrity and existing regression checks; no new scientific results, no external peer review and no full source line-by-line replacement."
+  "review_scope": "Literary and navigation revision with actual local integrity and existing regression checks; no new scientific results, no external peer review and no full source line-by-line replacement.",
+  "prospective_protocols": [
+    "PROPOSAL-FIRST-SPIKE-DEVELOPMENT",
+    "PROPOSAL-NATIVE-REWARD-AND-OR",
+    "PROPOSAL-NATIVE-REWARD-XOR",
+    "PROPOSAL-NATIVE-FROZEN-INFERENCE-PARITY",
+    "PROPOSAL-NATIVE-CUDA-LEARNING-ALIGNMENT",
+    "PROPOSAL-MATCHED-SCALING-R3",
+    "PROPOSAL-SNN-CROSS-FRAMEWORK-MATCHED"
+  ],
+  "dated_noncanonical_campaign_summary": {
+    "release_source": "cd2f242636b85256c2de35467c7a684fa70f7309",
+    "observation_cutoff": "2026-12-30T15:06:00+01:00",
+    "series": 14,
+    "raw_observations": 497,
+    "scientific_evidence": false,
+    "not_live_counter": true,
+    "subsequent_snapshots": [
+      {
+        "date": "2026-12-30",
+        "series": 22,
+        "raw_observations": 896
+      },
+      {
+        "date": "2026-12-30",
+        "series": 23,
+        "raw_observations": 936
+      },
+      {
+        "date": "2026-12-30",
+        "series": 24,
+        "raw_observations": 1056,
+        "unique_canonical_rq_touched": 23
+      }
+    ],
+    "not_final_campaign_count": true,
+    "new_evidence": 0
+  }
 }

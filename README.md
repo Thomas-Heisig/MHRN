@@ -19,7 +19,15 @@
 
 [Wissenschaftliche Arbeit](#wissenschaftliche-arbeit) · [Leseführung und Gesamtmanuskript](research/publications/2026-12-30_mhrn-reader-revision/README.md) · [Software und Installation](#software-und-installation) · [Unabhängige Replikation](INDEPENDENT_REPLICATION.md) · [Documentation](docs/README.md)
 
-**MHRN has two connected but distinct subjects:** the scientific investigation of adaptive spiking networks and of the reliability of AI-assisted research, and the software used to run, inspect and reproduce its experiments. This README separates them: a software feature is not a scientific finding, and an experimental plan is not a release authorisation. An English orientation follows the German reading guide below.
+**Kernfrage:** Kann ein rekurrentes spikendes Netz durch eigene adaptive Mechanismen eine nachweisbare Funktion erwerben – und lässt sich ihre tatsächliche Ursache überprüfen? Forschung und Software sind getrennte Gegenstände.
+
+| Was funktioniert? | Was wurde noch nicht gezeigt? | Was ist der nächste Versuch? |
+| --- | --- | --- |
+| Eng begrenzte Zustands-/Einzelzell-, Topologie- und zeitliche Klassifikationsbefunde; kontrollierte CPU-AND/OR-Demo (fest verdrahtet/Teacher-Pairing); scoped CPU/CUDA-Engineering-Parität. | Autonomer skalarer Gattererwerb, XOR, allgemeiner 5D-Vorteil, reproduzierbarer größerer Funktionsnachweis, vollständiges CUDA-natives Lernen, unabhängige externe Replikation. | Laufende Baseline vollständig beenden und reviewen; danach tatsächlich kausal kontrollierte reward-only AND/OR-Akquisition, gematchte 5D-Prüfung und eigener Entwicklungsversuch P0–P4. Weitere Protokolle erst nach ihren echten Voraussetzungen. |
+
+[Was belegt ist und was scheiterte](research/publications/2026-12-30_mhrn-reader-revision/BEFUNDE.md) · [Konkrete nächste Entwicklungsprotokolle](research/publications/2026-12-30_mhrn-reader-revision/ENTWICKLUNG_UND_VALIDIERUNG.md) · [P0–P4-Experimententwurf](research/publications/2026-12-30_mhrn-reader-revision/EXPERIMENT_FIRST_SPIKE_DEVELOPMENT.md) · [Installieren (verifizierter Alpha.9-Scope)](#quick-start)
+
+**Offizieller Stand:** Software Alpha.9, wissenschaftliche Edition 1.8 WIP. Neuverfasste Lesefassung und weitere Protokolle = redaktioneller Development-Entwurf, nicht die laufende Software, keine ausgeführten neuen wissenschaftlichen Versuche. Kein Installieren/Umschalten vor Abschluss der bestehenden Baseline und Review. English readers: [orientation](#english-orientation).
 
 ## Wissenschaftliche Arbeit
 
@@ -92,6 +100,12 @@ Registrierte Frage/Hypothese → gültige Präregistrierung und Source-Freeze
 ```
 
 Technische Tests und nachgewiesene Hardwarekompatibilität sind notwendige, aber nicht ausreichende Voraussetzungen für wissenschaftliche Reife. [Seed-DATA-Vertrag](research/specifications/SEED_DATA_CONTRACT.md), [Integrität und Attribution](research/INTEGRITY_AND_ATTRIBUTION.md) und [Dokumentgovernance](docs/00-governance/DOCUMENT_GOVERNANCE.md). AI unterstützt Code, Recherche, Kritik, Testentwurf und Redaktion. AI-Ausgaben sind keine formale Autorschaft, Quellenautorität oder Evidenzentscheidung. Thomas Heisig trägt die wissenschaftliche und Publikationsverantwortung.
+
+### Was noch fehlt und was konkret entwickelt werden soll
+
+[Auf empirische Resultate ausgerichteter Entwicklungsfahrplan](research/publications/2026-12-30_mhrn-reader-revision/ENTWICKLUNG_UND_VALIDIERUNG.md): Primär autonomer(er) reward-only CPU-Funktionserwerb mit negativen Kontrollen, danach XOR, skalierbare gematchte 5D-Untersuchungen, echte eingefrorene CPU/CUDA-Inferenz, vollständige native CUDA-Lernsemantik, faire Aufgaben-/Ressourcenvergleiche gegen Brian2, BindsNET, SpikingJelly und Norse und tatsächliche externe Replikation. Keine neue breite Taxonomie; bestehende Forschungsziele bleiben vollständig. Der neue [P0–P4-Experimententwurf](research/publications/2026-12-30_mhrn-reader-revision/EXPERIMENT_FIRST_SPIKE_DEVELOPMENT.md) formuliert Erstaktivität, regulierte Selbsterhaltung, Wachstum und spätere Kanäle als vollständiges vorgeschlagenes kontrolliertes Experiment mit Seed-/Mess-/Negativregeln. Alles im separaten, noch nicht eingefrorenen Entwicklungsbereich. Die bestehende vollständige Baseline und ihr Review gehen vor; neue Beobachtungen werden erst danach nachvollziehbar integriert. Kein frühzeitiges Installieren oder Übernehmen in den laufenden Main-Stand.
+
+[Datierter nichtkanonischer technischer Zwischenvermerk vom 30.12.2026](research/publications/2026-12-30_mhrn-reader-revision/KAMPAGNENNOTIZ_2026-12-30.md) gibt den berichteten Zwischenzustand mit echten Kontrollen, Nullbefunden und Divergenzen wieder; keine neue wissenschaftliche Evidenz oder unabhängige Reviewentscheidung.
 
 ### Publikationen und Zitierweise
 
