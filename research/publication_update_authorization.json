@@ -40,12 +40,12 @@
     },
     "zenodo": {
       "status": "VERIFIED_ARCHIVAL_ROUTE",
-      "target": "https://zenodo.org/records/23437187",
-      "doi": "10.5281/zenodo.23437187",
+      "target": "https://zenodo.org/records/25792552",
+      "doi": "10.5281/zenodo.25792552",
       "update_mode": "github_release_archive",
       "authorization": "repository-maintainer_and_zenodo_integration",
       "automatic_write": true,
-      "evidence": "GitHub pre-release and Zenodo integration"
+      "evidence": "Verified GitHub pre-release v0.6.0-alpha.9, Zenodo record and DataCite metadata; no new account authorization"
     },
     "huggingface": {
       "status": "CONFIGURED_AUTHORIZED_MIRROR",
