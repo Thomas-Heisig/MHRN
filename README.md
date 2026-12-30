@@ -162,7 +162,7 @@ Publication lineage: 1.8 current WIP → 1.7 predecessor → 1.5 frozen empirica
 | Research object | Resource and scope |
 | --- | --- |
 | Source code | [GitHub — Thomas-Heisig/MHRN](https://github.com/Thomas-Heisig/MHRN) — canonical source/history |
-| Published software | [v0.6.0-alpha.8](https://github.com/Thomas-Heisig/MHRN/releases/tag/v0.6.0-alpha.8), published pre-release source `466ae6e87de276549cff5a7ef52c55419843ace7`; authoritative [release record](releases/current.json) |
+| Published software | [v0.6.0-alpha.8](https://github.com/Thomas-Heisig/MHRN/releases/tag/v0.6.0-alpha.8), published pre-release source `466ae6e87de276549cff5a7ef52c55419843ace7`; authoritative [historical release record](releases/v0.6.0-alpha.8.json); [Alpha.9 candidate](releases/current.json) |
 | Software archive | [Zenodo v0.6.0-alpha.8](https://zenodo.org/records/23437187), [version DOI 10.5281/zenodo.23437187](https://doi.org/10.5281/zenodo.23437187), [concept DOI 10.5281/zenodo.22860682](https://doi.org/10.5281/zenodo.22860682); [Alpha.7](https://doi.org/10.5281/zenodo.23138847) |
 | Scientific manuscript | [Publication citation metadata](research/publications/2026-09-17_recursive-epistemics_v1.8/CITATION.cff); separate publication DOI pending |
 | Research data | [Rolling research-data mirror](https://huggingface.co/datasets/ThomasHeisig/MHRN-Research-Data), not an immutable experiment DOI deposit |
@@ -181,18 +181,34 @@ cd MHRN
 python -m venv .venv
 ```
 
-Linux / macOS:
+**Temporary security freeze:** MHRN's full source installation currently accepts only the native Pillow backport `13.0.0+mhrn.cve2026137940.1`. This deliberately blocks ordinary stock-wheel resolution. The verified temporary installation contract is x86-64 Linux / Windows, CPython 3.13 (native compiler and matching headers required); other environments remain unverified and must wait for the independently verified official fixed dependency. See the [security backport contract](scripts/security/pillow_backport/README.md).
+
+Linux x86-64 (matching CPython, C compiler, `patch`, `readelf`):
 
 ```bash
 source .venv/bin/activate
-pip install -e ".[dev]"
+python -m pip install --upgrade "pip>=26.2"
+export BACKPORT="$(mktemp -d)"
+python -I scripts/security/pillow_backport/calibrate.py install --output "$BACKPORT"
+export PIP_CONSTRAINT="$BACKPORT/pillow-constraint.txt"
+python -m pip install -e ".[dev]" pip-audit
+python -I scripts/security/pillow_backport/calibrate.py verify --output "$BACKPORT"
 ```
 
-Windows PowerShell:
+Windows x64 PowerShell (matching CPython and MSVC C++ build tools):
 
 ```powershell
 .\.venv\Scripts\Activate.ps1
-pip install -e ".[dev]"
+python -m pip install --upgrade "pip>=26.2"
+if ($LASTEXITCODE -ne 0) { throw "Secure pip upgrade failed" }
+$env:BACKPORT = Join-Path $env:TEMP ("mhrn-pillow-" + [guid]::NewGuid().ToString())
+python -I scripts/security/pillow_backport/calibrate.py install --output $env:BACKPORT
+if ($LASTEXITCODE -ne 0) { throw "Frozen Pillow installation failed" }
+$env:PIP_CONSTRAINT = Join-Path $env:BACKPORT "pillow-constraint.txt"
+python -m pip install -e ".[dev]" pip-audit
+if ($LASTEXITCODE -ne 0) { throw "Dependency installation failed" }
+python -I scripts/security/pillow_backport/calibrate.py verify --output $env:BACKPORT
+if ($LASTEXITCODE -ne 0) { throw "Frozen Pillow verification failed" }
 .\start.ps1 -DashboardHost 127.0.0.1
 ```
 
@@ -216,7 +232,7 @@ python -m ruff check src tests scripts
 python -m pre_commit run --all-files
 ```
 
-For optional Brian2 comparisons use `pip install -e ".[empirical]"` (pinned Brian2 2.10.1). Optional analysis, documentation and browser dependencies are defined in [`pyproject.toml`](pyproject.toml). Physical hardware, external-reference and large-storage tests have specific opt-in and resource prerequisites. Inspect those contracts before running. The CI status reflects applicable tests, not automatic scientific evidence or experimental execution permission.
+With the same `PIP_CONSTRAINT` active, for optional Brian2 comparisons use `pip install -e ".[empirical]"` (pinned Brian2 2.10.1). Optional analysis, documentation and browser dependencies are defined in [`pyproject.toml`](pyproject.toml). Physical hardware, external-reference and large-storage tests have specific opt-in and resource prerequisites. Inspect those contracts before running. The CI status reflects applicable tests, not automatic scientific evidence or experimental execution permission.
 
 ### Exploratory Playground
 

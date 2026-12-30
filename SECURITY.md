@@ -60,12 +60,7 @@ No fixed response-time SLA is promised in this experimental development phase.
 
 ## Dependency updates
 
-For editable development installs:
-
-```powershell
-.\.venv\Scripts\python.exe -m pip install --upgrade pip
-.\.venv\Scripts\python.exe -m pip install -e ".[dev]"
-```
+For the duration of the upstream security incident, the exact native Pillow backport is pinned in the authoritative project metadata and requirements, and automatic Pillow dependency updates are disabled. The standard resolver cannot silently install stock Pillow. Use the verified, isolated installer in the [Pillow backport contract](scripts/security/pillow_backport/README.md) and retain the generated `PIP_CONSTRAINT` for subsequent installs. Do not waive the published CVE or enable unsupported platforms. Remove the freeze only after the official fixed release and its installation channels have been independently verified.
 
 Review dependency changes before merging them.
 
