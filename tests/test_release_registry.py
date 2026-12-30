@@ -124,9 +124,7 @@ def test_zenodo_archive_is_bound_to_published_alpha9() -> None:
     assert alpha9["publication_state"]["github_release"] == "published"
     assert alpha9["publication_state"]["zenodo"] == "published_verified"
     assert alpha9["publication_state"]["doi"] == "10.5281/zenodo.25792552"
-    assert alpha9["publication_state"]["concept_doi"] == (
-        "10.5281/zenodo.22860682"
-    )
+    assert alpha9["publication_state"]["concept_doi"] == ("10.5281/zenodo.22860682")
     assert alpha9["publication_state"]["previous_verified_release"]["doi"] == (
         alpha8["publication_state"]["doi"]
     )
@@ -163,7 +161,8 @@ def test_alpha9_release_keeps_scoped_source_and_global_readiness_distinct() -> N
     assert release["release_distribution"]["public_package_upload"] is False
     assert release["scientific_state"]["automatic_evidence_promotion"] is False
     assert (
-        release["scientific_state"]["independent_replication"] == "requested_not_complete"
+        release["scientific_state"]["independent_replication"]
+        == "requested_not_complete"
     )
 
 
