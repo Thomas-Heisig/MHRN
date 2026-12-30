@@ -57,11 +57,7 @@ before permitting an engineering launch:
    explicitly proposed synthetic engineering protocols until preregistered,
    and cannot be passed to the existing native batch as an arbitrary callback.
 
-This document is a design/launch checklist. The scoped engineering worker and
-independent runtime receipt verification are **not implemented** by the global
-batch patch. No current live server may be started or used to bypass these
-requirements. No permission is inferred from filenames, technical CI alone or
-operator-provided JSON.
+The separate CLI `python -m src.research.engineering_reproduction` implements scoped preflight and a one-protocol CPU-only pilot adapter. Required options: `--campaign <new disposable root> --checkout <root/release detached published tag checkout> --python <root/runtime disposable venv python> --build-dir <root/native-build private native build>`. Default is independently verified preflight only. To run exactly one pilot add `--run-one --confirm-one --protocol <registered functional ID> --historical-manifest <exact tracked research/experiments/.../manifest.json>`. It rechecks real GitHub release and exact source-bound CI/Gates, independently calibrates the actual installed pinned native Pillow, and supervises the fresh external observation with a hard process-tree timeout. Use a fresh campaign; never reuse an old native log or lock. A file named cancel at campaign root requests cancellation. A separate raw native observation manifest is retained alongside a deliberately noncanonical engineering wrapper and per-artifact verified hashes. No current live server may be started or used to bypass these requirements. No permission is inferred from filenames, technical CI alone or operator-provided JSON. Only synthetic guards and child-process fixtures were tested prior to release; the actual one-protocol pilot remains unexecuted and requires review and the genuine release.
 
 ## Inventory and repeat plan
 
@@ -118,3 +114,30 @@ observe process tree and GPU state, stop only its own worker, retain partial fil
 and write an explicit failed/invalid termination record. Never kill the primary
 dashboard or change physical runtime controls. No scale authorization inferred
 from these caps.
+
+### Proposed first oddball stress preregistration (not executable through registered adapter)
+
+Register a new synthetic engineering protocol only after actual scoped pilot and
+review. Use matched seeds 101/102/103, 1,000 ticks each, identical fixed network
+and initial checkpoint in both conditions. Control: constant zero external
+stimulus. Treatment: alternate positive/negative bounded input at each tick for
+400 ticks (amplitude 80% of the existing documented valid input bound, never
+infer a range from observed outcomes), then zero input for 600 ticks. Freeze
+bound and actual amplitude after the configuration is validated, before execution.
+The primary engineering recovery threshold is a mean absolute difference in
+normalized state from matched control of <=0.05 over the final 100 ticks, with
+finite state at every tick and no weight/config bound violation. If normalization
+or the validated input bound cannot be established, the protocol is blocked.
+Report all three seeds separately plus median/worst recovery; no retrospective
+threshold tuning. CPU-only limits: one child; <=4 assigned CPU cores on Windows,
+<=12 GiB process-tree memory including native limit on Windows, leave 4 GiB
+free RAM, 20 GiB disk; 900 seconds hard timeout, cancel file. A missing native
+protocol or failed contract is a failed/blocked engineering outcome, never EVID.
+
+Suggested first registered pilot after source/runtime verification:
+`deterministic_replica_v1` (RQ-DET-001, native `run_ping_v2`),
+256 ticks, registered seeds 101–103. Historical manifest path
+`research/experiments/EXP-BATCH-20260914074039-03/manifest.json`, observed
+SHA-256 `6763d144c60fc516311fb86648041417b861aceeb50082f5c95b2c21e4218396` on
+the earlier candidate; independently confirm actual released source path and
+digest before launch. The fixed tag is not selectable through caller arguments.
