@@ -127,3 +127,28 @@ def test_matched_schedule_and_yoked_counts():
         assert trace[0]["before"] == scalar_log[0]["before"]
     with pytest.raises(ValueError, match="complete matched"):
         attempt.train("AND", "yoked", 42, 1)
+
+
+def test_output_guard_refuses_other_repositories_and_canonical_paths(tmp_path):
+    own = tmp_path / "own"
+    own.mkdir()
+    other = tmp_path / "another"
+    other.mkdir()
+    (other / ".git").mkdir()
+    canonical = tmp_path / "external" / "DATA"
+    canonical.mkdir(parents=True)
+    evidence = tmp_path / "EVID"
+    evidence.mkdir()
+    valid = tmp_path / "fresh.json"
+    assert attempt.external_output(valid, own) == valid
+    for target in (
+        own / "out.json",
+        other / "out.json",
+        canonical / "out.json",
+        evidence / "out.json",
+    ):
+        with pytest.raises(ValueError, match="noncanonical"):
+            attempt.external_output(target, own)
+    valid.touch()
+    with pytest.raises(ValueError, match="noncanonical"):
+        attempt.external_output(valid, own)

@@ -375,6 +375,22 @@ def run_prospective() -> dict[str, object]:
     }
 
 
+def external_output(path: Path, repository: Path) -> Path:
+    """Refuse any canonical DATA/EVID or Git worktree, not just this clone."""
+    target = path.resolve()
+    if (
+        target.is_relative_to(repository.resolve())
+        or any(part.upper() in {"DATA", "EVID"} for part in target.parts)
+        or any((parent / ".git").exists() for parent in target.parents)
+        or not target.parent.is_dir()
+        or target.exists()
+    ):
+        raise ValueError(
+            "output must be a fresh file in an external noncanonical directory"
+        )
+    return target
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--confirm-noncanonical", action="store_true", required=True)
@@ -404,9 +420,10 @@ def main() -> None:
     ):
         parser.error("exact clean reviewed source commit required")
     root = Path(__file__).resolve().parents[3]
-    target = args.output.resolve()
-    if target.is_relative_to(root) or not target.parent.is_dir():
-        parser.error("output must be an existing external directory and a fresh file")
+    try:
+        target = external_output(args.output, root)
+    except ValueError as exc:
+        parser.error(str(exc))
     # Exclusive creation prevents overwriting earlier observations.
     with target.open("x", encoding="utf-8") as file:
         try:

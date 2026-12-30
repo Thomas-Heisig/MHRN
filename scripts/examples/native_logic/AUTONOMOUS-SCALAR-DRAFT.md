@@ -54,7 +54,7 @@ berichten. Keine nachträgliche Seed-Auswahl, Parameteroptimierung oder
 Schwellenänderung. Falls nicht erfüllt: negativer/unbestimmter Befund; die
 frühere negative matched-rail Variante bleibt unabhängig dokumentiert.
 
-Die fünf kleinen Unit-Fixtures prüfen Struktur, keine Zielantwort in commit,
+Die kleinen Unit-Fixtures prüfen Struktur, keine Zielantwort in commit,
 native Spike-Entscheidung, gleiche Explorationswerte unabhängig von
 Sensorinput, Vorzeichen-Reward gegenüber Null/Sham/Off, Einzelreward nach
 Commit, verlässlich episodische Wiederherstellung und gleiche Cases/Yoked-
