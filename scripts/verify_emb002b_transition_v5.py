@@ -5,6 +5,8 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
+import subprocess
 from pathlib import Path
 from typing import Any
 
@@ -14,6 +16,12 @@ OUT = ROOT / "research/experiments" / EXP_ID
 PREREG = (
     ROOT / "research/preregistrations/PREREG-EMB002B-PROPRIOCEPTION-TRANSITION-V5.json"
 )
+FROZEN_SOURCE_PATHS = {
+    "canonical_embodiment_source": "src/research/connectome_embodiment.py",
+    "runner_source": "scripts/run_emb002b_transition_v5.py",
+    "config": "configs/learning_experiment.yaml",
+    "preregistration": PREREG.relative_to(ROOT).as_posix(),
+}
 EXPECTED_DELAYS = (0, 50, 60, 70, 80, 90, 100)
 EXPECTED_CONDITIONS = {
     *(f"delay_{delay}" for delay in EXPECTED_DELAYS),
@@ -30,6 +38,36 @@ def read_json(path: Path) -> dict[str, Any]:
 
 def sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def verify_frozen_source_hashes(
+    source_commit: str, hashes: dict[str, Any], root: Path = ROOT
+) -> None:
+    # Persisted DATA bind the executed Git commit, not later runtime development.
+    # Require a full commit object reachable from this checkout; no fallback to HEAD.
+    assert re.fullmatch(r"[0-9a-f]{40}", source_commit), "invalid source freeze commit"
+    object_type = subprocess.run(
+        ["git", "cat-file", "-t", source_commit],
+        cwd=root,
+        check=True,
+        capture_output=True,
+        text=True,
+    ).stdout.strip()
+    assert object_type == "commit", "source freeze is not a Git commit"
+    subprocess.run(
+        ["git", "merge-base", "--is-ancestor", source_commit, "HEAD"],
+        cwd=root,
+        check=True,
+        capture_output=True,
+    )
+    for key, path in FROZEN_SOURCE_PATHS.items():
+        source = subprocess.run(
+            ["git", "show", f"{source_commit}:{path}"],
+            cwd=root,
+            check=True,
+            capture_output=True,
+        ).stdout
+        assert hashes[key] == hashlib.sha256(source).hexdigest(), key
 
 
 def main() -> int:
@@ -119,9 +157,7 @@ def main() -> int:
     assert hashes["preregistration"] == sha256(PREREG)
     assert hashes["evaluation_data"] == sha256(OUT / "data/evaluation.json")
     assert hashes["statistics"] == sha256(OUT / "analysis/statistics.json")
-    assert hashes["canonical_embodiment_source"] == sha256(
-        ROOT / "src/research/connectome_embodiment.py"
-    )
+    verify_frozen_source_hashes(manifest["source_freeze"]["commit"], hashes)
 
     for line in (OUT / "checksums.sha256").read_text(encoding="utf-8").splitlines():
         digest, relpath = line.split("  ", 1)
