@@ -2,7 +2,7 @@
 
 These tests prove the architectural guarantees:
 
-1. Gate A criteria are evidence-based (test files exist), not hardcoded.
+1. Gate A requires actual source-bound per-node verification, not file existence.
 2. A disabled runtime feature is NOT automatically failed at the gate.
 3. A disabled runtime feature does NOT automatically pass release verification.
 4. Config enabled + component missing = ERROR, not "disabled by config".
@@ -68,7 +68,7 @@ def _repo_root() -> Path:
 
 
 def test_gate_a_criteria_carry_test_evidence() -> None:
-    """Gate A criteria must reference test files as evidence."""
+    """Gate A carries the exact required node identities, including pending nodes."""
     builder = GateStatusBuilder(
         bridge=_bridge(_build_network()), repo_root=_repo_root()
     )
@@ -91,24 +91,45 @@ def test_gate_a_criteria_carry_test_evidence() -> None:
             test_ids = evidence.get("test_ids")  # type: ignore[union-attr]
             assert isinstance(test_ids, list)
             assert len(test_ids) > 0  # type: ignore[arg-type]
+            required_nodes = evidence.get("required_node_ids")
+            assert isinstance(required_nodes, list) and required_nodes
+            assert all("::" in node for node in required_nodes)
 
 
-def test_gate_a_passed_criteria_have_existing_test_files() -> None:
-    """Gate A criteria marked passed must have all referenced test files existing."""
-    builder = GateStatusBuilder(
-        bridge=_bridge(_build_network()), repo_root=_repo_root()
+def test_gate_a_file_existence_cannot_establish_pass(tmp_path: Path) -> None:
+    """Even all actual test files plus an old success baseline cannot pass."""
+    from src.dashboard.gate_a_receipt import REQUIRED_TEST_NODES_BY_FILE
+
+    for test_file in REQUIRED_TEST_NODES_BY_FILE:
+        path = tmp_path / test_file
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text("# test exists, no execution evidence", encoding="utf-8")
+    (tmp_path / "tests/test_baseline.json").write_text(
+        json.dumps({"full_suite": {"passed": 1000, "failed": 0}}), encoding="utf-8"
     )
-    status = builder.build()
-    for item in status["gate_a"]["items"]:  # type: ignore[index]  # type: ignore[index]
-        if item["category"] == "technical_integration" and item["status"] == G_PASSED:  # type: ignore[union-attr]  # type: ignore[union-attr]
-            evidence = item.get("evidence")  # type: ignore[union-attr]
-            if evidence is None:
-                continue  # e.g. A-SINGLE-LISTENER has no evidence dict
-            test_ids = evidence.get("test_ids")  # type: ignore[union-attr]
-            if not isinstance(test_ids, list):
-                continue
-            for tid in test_ids:  # type: ignore[var-annotated]
-                assert (_repo_root() / tid).exists(), f"test file {tid} should exist"  # type: ignore[var-annotated]
+    builder = GateStatusBuilder(repo_root=tmp_path)
+    items = builder._build_gate_a()
+    node_items = [item for item in items if item["source"] == "verified_baseline"]
+    assert len(node_items) == 14
+    assert all(item["status"] == G_PENDING for item in node_items)
+
+
+def test_malformed_baseline_does_not_crash_dashboard_gate(tmp_path: Path) -> None:
+    path = tmp_path / "tests/test_baseline.json"
+    path.parent.mkdir()
+    path.write_text("[1, 2, 3]", encoding="utf-8")
+    builder = GateStatusBuilder(repo_root=tmp_path)
+    assert all(
+        item["status"] != G_PASSED
+        for item in builder._build_gate_a()
+        if item["source"] == "verified_baseline"
+    )
+    assert all(
+        item["status"] == G_STALE
+        for item in builder._build_gate_b()
+        if item["category"] == "test_baseline"
+    )
+    assert builder.build()["overall"] != G_PASSED
 
 
 def test_disabled_structural_does_not_fail_gate(tmp_path: Path) -> None:
