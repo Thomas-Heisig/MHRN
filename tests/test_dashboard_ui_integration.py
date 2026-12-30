@@ -34,7 +34,21 @@ def test_experiment_workflow_batch_ui_is_bound_and_lists_all_questions() -> None
     assert "_bindBatchWorkflow" in source
     assert "_runBatchWorkflow" in source
     assert "/api/experiment/workflow/batch" in source
-    assert "this.questions.map" in source
+    # All registered protocol IDs are retained even for the same RQ; missing
+    # RQs have a disabled information row rather than a generic runtime job.
+    assert "registered.map" in source
+    assert "this.questions.filter" in source
+    assert "batch_governance_eligible" in source
+    assert "Kein registriertes Protokoll; kein Runtime-Fallback." in source
+    assert "confirm_registered_batch: true" in source
+    assert (
+        "new Map("
+        not in source[
+            source.index("_renderBatchProtocols() {") : source.index(
+                "async _runBatchWorkflow()"
+            )
+        ]
+    )
     assert 'id="workflow-batch-open"' in html
     assert 'id="workflow-batch-start"' in html
 
