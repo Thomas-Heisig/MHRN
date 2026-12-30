@@ -2,6 +2,8 @@
 
 **Status: nichtkanonische Engineering-Beobachtungen, keine neue wissenschaftliche DATA/EVID, keine Review-/Promotionsfreigabe.** Quelle der wiederholten Software: veröffentlichter Alpha.9-Tag `cd2f242636b85256c2de35467c7a684fa70f7309`, [Release](https://github.com/Thomas-Heisig/MHRN/releases/tag/v0.6.0-alpha.9) und [Releaseakte](../../../releases/v0.6.0-alpha.9.json). Beobachtungs-/Berichtszeit ist Teil der Aussage. Die getrennte technische Kampagne wurde während dieser redaktionellen Arbeit auf ihrem eigenen geprüften Host-/Quellenstand durchgeführt; der Redaktionsentwurf hat sie nicht ausgeführt, keine Rohdaten rekonstruiert und nicht verändert.
 
+**Späterer aktueller Abschlussstand der qualifizierten Ausführung:** [Archivkampagne V38](ARCHIVKAMPAGNE_V38.md). Die nachstehenden früheren Zwischenstände sind zeitgebunden und werden nicht rückwirkend zu Abschlusszahlen umgedeutet.
+
 ## Tatsächlich berichteter, begrenzter Zwischenstand 15:06 CET
 
 In 14 wiederholten Serien waren bis zu diesem Zeitpunkt 497 technische Rohbeobachtungen Gegenstand der gesonderten internen Prüfung. Die Zahl ist eine zeitgebundene Kampagnenzählung, keine Anzahl unabhängiger wissenschaftlicher Experimente oder unabhängiger Replikationen. Zwischen- und Endberichte sollen weiterhin in der separaten, fortgeschriebenen Engineering-Kampagnenakte anhand tatsächlicher Ergebnisse, Vergleichsartefakte und Reviewentscheidungen erfolgen. Diese Seite ist ein **eingefrorener redaktioneller Zwischenverweis**, nicht deren laufender Live-Zähler. Nicht genannte Serien sind hier nicht beurteilt.

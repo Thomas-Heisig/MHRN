@@ -5,6 +5,8 @@
 **Autoren-/Reviewstatus:** redaktioneller, zur menschlichen Prüfung vorbereiteter Entwurf; keine genehmigte Präregistrierung, kein Runner-Auftrag, keine DATA, EVID oder bereits beobachteten Resultate.
 **Quellenstand für die Beschreibung des vorhandenen Systems:** Develop `a72c38c984a7e1309599dddaa81b0df82d048b3b`. **Versuchsquelle noch einzufrieren:** erst nach der vollständigen bisherigen Baseline-Experimentreihe und ihrer Reviewentscheidung. Die Ausführungsquelle, Umgebung, endgültigen Parameter und Hashes werden in einer künftigen genehmigten Präregistrierung festgelegt, nicht rückwirkend.
 
+**V38-Status:** [Archivbilanz](ARCHIVKAMPAGNE_V38.md) beendet nur den aktuell sicher qualifizierten bisherigen Ausführungsscope. Die vorhandenen offenen Holds, divergierenden Traces, ungeklärten Quellen-/Tickverträge und ausstehenden Reviews schließen Freigabe/Installation dieses neuen Entwurfs aus. Erst vollständige Baseline-Aufarbeitung/Ausführung und Integration der Erkenntnisse.
+
 [Leseführung](README.md) · [Monographischer Kontext](MANUSCRIPT.md#xi-forschungslandschaft-und-offene-entscheidungen) · [14 ergänzende Fragen A1–A14 und Primärliteratur](PROSPEKTIVE_AKTIVITAET.md) · [Unveränderte Original-RQ/H/Claims](THEMENREGISTER.md) · [Seed-DATA-Vertrag](../../specifications/SEED_DATA_CONTRACT.md)
 
 ## 1. Forschungsgegenstand, Begründung und hypothesengeleitete Ziele

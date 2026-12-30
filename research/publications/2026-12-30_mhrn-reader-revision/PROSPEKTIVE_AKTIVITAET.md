@@ -1,6 +1,6 @@
 # Ergänzender Forschungsstrang: vom ersten Spike zur regulierten Netzwerkaktivität
 
-**Status: prospektive, nicht präregistrierte Fragestellung; kein Versuch durchgeführt, keine DATA, keine EVID und keine Ausführungsfreigabe.** Die bereits laufende vollständige Baseline-Wiederholung und ihr Review gehen vor. Bestehende Forschungsfragen, Hypothesen, Claims, historische Ergebnisse und die elf noch autoritativ zuzuordnenden Forschungsrichtungen bleiben unverändert. Die folgenden Arbeitskennzeichen sind ausdrücklich nur redaktionelle Vorschlagsnummern, keine neuen Registry-IDs.
+**Status: prospektive, nicht präregistrierte Fragestellung; kein Versuch durchgeführt, keine DATA, keine EVID und keine Ausführungsfreigabe.** Die vollständige bisherige Baseline-Wiederholung und ihr Review gehen vor. [V38](ARCHIVKAMPAGNE_V38.md) hat den aktuell qualifizierten Teil abgeschlossen bzw. gestoppt; die übrigen konkreten Holds, Abweichungen und ausstehenden Experimente bleiben offen. Keine Neuinstallation des Entwicklungsbereichs. Bestehende Forschungsfragen, Hypothesen, Claims, historische Ergebnisse und die elf noch autoritativ zuzuordnenden Forschungsrichtungen bleiben unverändert. Die folgenden Arbeitskennzeichen sind ausdrücklich nur redaktionelle Vorschlagsnummern, keine neuen Registry-IDs.
 
 [Leseführung](README.md) · [Manuskript XI](MANUSCRIPT.md#xi-forschungslandschaft-und-offene-entscheidungen) · [vollständiges Original-Fragenregister](THEMENREGISTER.md) · [Original-Forschungsfahrplan](../2026-12-29_recursive-epistemics_revision-candidate/RESEARCH_ROADMAP.md)
 
@@ -44,7 +44,7 @@ Spätere externe Kanäle: einzeln, getrennt, gemeinsam
 Beobachtbare Anpassung / kausal zurechenbare Funktion
 ```
 
-Das sind vorgeschlagene Prüfphasen, keine bereits implementierte Entwicklungsfolge, keine künstliche Embryologie und keine neuen kanonischen Forschungsrichtungen. Vor jeder neuen Modelländerung ist die laufende Baseline vollständig abzuschließen und zu reviewen. Insbesondere muss ein simuliertes schnelles Wachstum bezüglich Zeiteinheiten, Anzahl neuronaler Entitäten, Verbindungen und Ressourcenbudget exakt angegeben werden; eine behauptete höhere Zahl an Spikes allein erklärt keinen Zellzuwachs. Der Übergang zum späteren Input ist eine getrennte, kontrollierte Bedingung, deren Nutzen – statt offensichtlicher Reaktion auf äußere Reize – erst nachgewiesen werden muss.
+Das sind vorgeschlagene Prüfphasen, keine bereits implementierte Entwicklungsfolge, keine künstliche Embryologie und keine neuen kanonischen Forschungsrichtungen. Vor Übernahme/Installation neuer Modelländerungen sind die V38-Blocker zu klären, sämtliche verbleibenden vorgesehenen Baseline-Versuche vollständig aufzuarbeiten/auszuführen, ihre Erkenntnisse zu integrieren und tatsächlich zu reviewen. Insbesondere muss ein simuliertes schnelles Wachstum bezüglich Zeiteinheiten, Anzahl neuronaler Entitäten, Verbindungen und Ressourcenbudget exakt angegeben werden; eine behauptete höhere Zahl an Spikes allein erklärt keinen Zellzuwachs. Der Übergang zum späteren Input ist eine getrennte, kontrollierte Bedingung, deren Nutzen – statt offensichtlicher Reaktion auf äußere Reize – erst nachgewiesen werden muss.
 
 ## Konkrete offene Fragen und falsifizierbare Vorschläge
 

@@ -14,7 +14,9 @@ Diese neue Leseführung verbindet die vollständige historische Arbeit, die spra
 
 | Tatsächliche Befunde | Offene Grenze | Nächster entscheidender Schritt |
 | --- | --- | --- |
-| Definierte Persistenz, Einzelzell-Konformität, Topologie und begrenzte Zeitordnung; kontrollierte CPU-Logikdemo. | Autonomer AND/OR-Erwerb, XOR, genereller 5D-Vorteil, Skalierung, gesamte GPU-Lernsemantik und unabhängige Replikation noch nicht gezeigt. | Baseline abschließen/reviewen; dann [kausal kontrollierte Funktionsprotokolle](ENTWICKLUNG_UND_VALIDIERUNG.md) und separat [P0–P4](EXPERIMENT_FIRST_SPIKE_DEVELOPMENT.md), nur nach jeweiliger tatsächlicher Freigabe. |
+| Definierte Persistenz, Einzelzell-Konformität, Topologie und begrenzte Zeitordnung; kontrollierte CPU-Logikdemo. | Autonomer AND/OR-Erwerb, XOR, genereller 5D-Vorteil, Skalierung, gesamte GPU-Lernsemantik und unabhängige Replikation noch nicht gezeigt. | Die V38-Holds/Abweichungen aufklären, vollständige Baseline abschließen/reviewen; dann [kausal kontrollierte Funktionsprotokolle](ENTWICKLUNG_UND_VALIDIERUNG.md) und separat [P0–P4](EXPERIMENT_FIRST_SPIKE_DEVELOPMENT.md), nur nach jeweiliger tatsächlicher Freigabe. |
+
+**V38:** 115/419 vollständig gemessene/interne technisch geprüfte Archivfälle, 5.808 Rohzeilen und 43/127 reguläre RQs berührt; zusätzlich 73 technische Fälle, 188 eigenständige IDs insgesamt. 231 übrige Fälle einschließlich Teilarchiven und Holds. Aktuell qualifizierter Scope beendet/gestoppt, keine vollständige Forschungsentscheidung. 0 neue EVID, 0 unabhängige externe/menschliche wissenschaftliche Reviews. [Archivbilanz, tatsächliche Befunde und konkrete nächste Schritte](ARCHIVKAMPAGNE_V38.md).
 
 [Genau begrenzte Befunde](BEFUNDE.md) · [Überblicksmanuskript](MANUSCRIPT.md#zusammenfassung) · [Software starten](../../../README.md#quick-start). Die Zusammenfassung ist keine Neu-Evidenz; negative und ungetestete Ergebnisse bleiben unterschiedlich.
 
@@ -76,8 +78,8 @@ Diese sieben Navigationszeilen (drei konkrete Working-Paper-Objekte, sechs teilw
 ### Vollständige neue Experiment- und Entwicklungsentwürfe
 
 - [Experiment vom ersten Spike bis zur späteren Kanalverarbeitung, P0–P4](EXPERIMENT_FIRST_SPIKE_DEVELOPMENT.md): vollständiges vorgeschlagenes mehrstufiges Protokoll mit Ausgangshypothesen, Primärquellen, operationalen Definitionen, Kandidatenparametern, Seed-/Paarplan, Negativkontrollen, Rohdaten-/Statistik- und Qualitätsschritten. `DRAFT_NOT_FROZEN`, nicht ausgeführt.
-- [Kritische Lücken und Entwicklungsprotokolle](ENTWICKLUNG_UND_VALIDIERUNG.md): evidence-first Maßnahmen, reward-only CPU AND/OR, eigene XOR- und CUDA-Inferenz-/GPU-Lernsemantikversuche, bestehender unveränderter 5D-Design-Freeze, faire Skalierung und Vergleich gegen externe SNN-Systeme. Getrennter Development-Bereich erst nach vollständiger Baseline-/Review-Erfahrung, keine Installation/Übernahme des laufenden Systems.
-- [Zeitgebundener nichtkanonischer Kampagnenzwischenbericht vom 30.12.](KAMPAGNENNOTIZ_2026-12-30.md) (tatsächliche technische Kontrollen, Nullbefunde und Divergenzen; 14 Serien und 497 Rohbeobachtungen um 15:06 CET). Gesonderter laufender Kampagnenbericht und menschliche Reviewentscheidung bleiben maßgeblich; keine neue DATA/EVID.
+- [Kritische Lücken und Entwicklungsprotokolle](ENTWICKLUNG_UND_VALIDIERUNG.md): evidence-first Maßnahmen, reward-only CPU AND/OR, eigene XOR- und CUDA-Inferenz-/GPU-Lernsemantikversuche, bestehender unveränderter 5D-Design-Freeze, faire Skalierung und Vergleich gegen externe SNN-Systeme. Getrennte Entwürfe; erst nach vollständiger Aufarbeitung/Ausführung, Integration der V38-Erfahrungen und tatsächlicher Review darf über Installation/Übernahme entschieden werden.
+- [V38-Abschlussstand der aktuell qualifizierten Archivkampagne](ARCHIVKAMPAGNE_V38.md): genaue Zählung, gemessene Kontrollen, historische Endzustands- und tatsächliche Traceabweichungen, Seed-/Quellvertragsblocker, konkrete weitere Arbeitsaufträge. Die [früheren zeitgebundenen Zwischenstände](KAMPAGNENNOTIZ_2026-12-30.md) bleiben erhalten. Keine neue DATA/EVID oder unabhängige wissenschaftliche Reviewentscheidung.
 
 ## Stand, Quellen und Benutzung
 

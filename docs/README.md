@@ -25,6 +25,7 @@ Wenn Dokumente widersprechen, gilt:
 
 - [Wissenschaftliche Arbeit, Themen/Dissertationen und Lesepfade](../research/publications/2026-12-30_mhrn-reader-revision/README.md)
 - [Sprachlich neu gefasstes Gesamtmanuskript (elf Teile)](../research/publications/2026-12-30_mhrn-reader-revision/MANUSCRIPT.md), [ungekürzter Originalabschnittsnachweis](../research/publications/2026-12-30_mhrn-reader-revision/KAPITELNACHWEIS.md), [Befundübersicht](../research/publications/2026-12-30_mhrn-reader-revision/BEFUNDE.md)
+- [Archivkampagne V38: tatsächlich qualifizierte Fälle, negative Befunde und verbleibende Blocker](../research/publications/2026-12-30_mhrn-reader-revision/ARCHIVKAMPAGNE_V38.md) – interne technische Review, keine neue EVID oder Entwicklungsfreigabe.
 - [Software-Installation und technische Prüfpfade](../README.md#software-und-installation), [offene prospektive Aktivitätsfragen](../research/publications/2026-12-30_mhrn-reader-revision/PROSPEKTIVE_AKTIVITAET.md), [vollständiger P0–P4-Experimententwurf](../research/publications/2026-12-30_mhrn-reader-revision/EXPERIMENT_FIRST_SPIKE_DEVELOPMENT.md), [funktionaler Entwicklungs- und Vergleichsplan](../research/publications/2026-12-30_mhrn-reader-revision/ENTWICKLUNG_UND_VALIDIERUNG.md)
 
 Der gesonderte redaktionelle Entwurf vom 30. Dezember bleibt zur Prüfung; er ersetzt die nachfolgende aktuelle Publikation nicht und ändert keinen wissenschaftlichen oder technischen Freigabestatus.
