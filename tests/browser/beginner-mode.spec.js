@@ -104,65 +104,78 @@ test('Mobile beginner layout fits the screen and explicit expert handoff only op
 });
 
 test('Measured flow pulses only observed new activity; no invented edge events, idle, offline or unwanted motion', async ({page}) => {
-  test.setTimeout(75_000);
   const writes = observeWrites(page);
-  const baseStatus = await (await page.request.get(`${BASE}api/status`)).json();
-  const baseIO = await (await page.request.get(`${BASE}api/live/io-flow`)).json();
-  let tick = 10, spikes = 0, input = 5, output = 7, stdp = 10, reward = 20, state = 'running', offline = false;
-  await page.route('**/api/status', route => offline ? route.fulfill({status:503,json:{error:'fixture offline'}}) : route.fulfill({json:{...baseStatus,status:state,runtime:{...baseStatus.runtime,controller_state:state},system:{...baseStatus.system,tick,spikes_last_tick:spikes,neurons:64,synapses:128},learning:{...baseStatus.learning,engine_attached:true,stdp_updates:stdp,reward_updates:reward}}}));
-  await page.route('**/api/live/io-flow', route => offline ? route.fulfill({status:503,json:{error:'fixture offline'}}) : route.fulfill({json:{...baseIO,source:'live_runtime',current_tick:tick,input_count:3,output_count:2,total_input_spikes:input,total_output_spikes:output,input_mean_rate:0,hidden_mean_rate:0,output_mean_rate:0}}));
-  await page.addInitScript(() => {
-    window.__measuredPulseLog = [];
-    const start = () => new MutationObserver(records => {
-      for (const record of records) if (record.target.dataset.livePulse === 'true') window.__measuredPulseLog.push(record.target.dataset.flowNode);
-    }).observe(document.body,{subtree:true,attributes:true,attributeFilter:['data-live-pulse']});
-    if (document.body) start(); else document.addEventListener('DOMContentLoaded',start,{once:true});
-  });
-  const value = key => page.locator(`[data-flow-node="${key}"] [data-flow-value]`);
+  const initialStatus = await (await page.request.get(`${BASE}api/status`)).json();
+  const initialIO = await (await page.request.get(`${BASE}api/live/io-flow`)).json();
+  // The actual HTTP feed must bind both responses to the same native source.
+  expect(initialStatus.runtime.observation_generation).toMatch(/^[a-f0-9]{32}$/);
+  expect(initialIO.observation_generation).toEqual(initialStatus.runtime.observation_generation);
   await page.goto(BASE);
   await mode(page,'beginner').click();
   await expect(page.locator('#mhrn-beginner-flow')).toBeVisible();
-  await expect(value('neurons')).toHaveText('0');
-  await expect(value('synapses')).toHaveText('128');
-  await expect(page.locator('#mhrn-beginner-flow-time')).toContainText('I/O tick 10');
-  expect(await page.evaluate(() => window.__measuredPulseLog)).toEqual([]);
 
-  tick=11; spikes=4; input=8; output=9; stdp=11; reward=22;
-  await expect(value('neurons')).toHaveText('4');
-  await expect(value('learning')).toHaveText('3');
-  await expect(value('input')).toHaveText('3');
-  await expect(value('output')).toHaveText('2');
-  await expect.poll(() => page.evaluate(() => [...new Set(window.__measuredPulseLog)].sort())).toEqual(['input','learning','neurons','output']);
-  // Inventory is real, but no per-synapse transfer telemetry exists here.
-  await expect(page.locator('[data-flow-node="synapses"]')).not.toHaveAttribute('data-live-pulse','true');
-  await page.locator('#mhrn-beginner-motion').click();
-  await expect(page.locator('#mhrn-beginner-motion')).toHaveAttribute('aria-pressed','false');
-  await page.evaluate(() => {window.__measuredPulseLog=[];});
-  tick=12; spikes=5; input=9; output=11; stdp=12; reward=23;
-  await expect(value('neurons')).toHaveText('5');
-  await expect(page.locator('#mhrn-beginner-flow-time')).toContainText('I/O tick 12');
-  expect(await page.evaluate(() => window.__measuredPulseLog)).toEqual([]);
+  // Inject deterministic *sample events*, not fabricated production data.
+  // Drive the same two public event contracts used by the real pollers; take
+  // synchronous snapshots so unrelated repeated polls cannot erase a pulse
+  // between asynchronous assertions. No network operation or runtime mutation.
+  const results = await page.evaluate(() => {
+    const epochA = 'a'.repeat(32), epochB = 'b'.repeat(32);
+    function core(epoch,tick,spikes,stdp,reward,state='running') {
+      window.dispatchEvent(new CustomEvent('mhrn:global-status',{detail:{status:{status:state,runtime:{observation_generation:epoch,observation_controller_state:state},system:{tick,spikes_last_tick:spikes,neurons:64,synapses:128},learning:{engine_attached:true,stdp_updates:stdp,reward_updates:reward}}}}));
+    }
+    function io(epoch,tick,input,output,state='running') {
+      window.dispatchEvent(new CustomEvent('mhrn:io-flow',{detail:{source:'live_runtime',observation_generation:epoch,observation_controller_state:state,current_tick:tick,input_count:3,output_count:2,total_input_spikes:input,total_output_spikes:output}}));
+    }
+    function sample() {
+      const values = Object.fromEntries([...document.querySelectorAll('[data-flow-node]')].map(node=>[node.dataset.flowNode,node.querySelector('[data-flow-value]').textContent]));
+      const pulses = [...document.querySelectorAll('[data-flow-node][data-live-pulse="true"]')].map(node=>node.dataset.flowNode).sort();
+      return {values,pulses,time:document.getElementById('mhrn-beginner-flow-time').textContent,note:document.getElementById('mhrn-beginner-flow-motion-note').textContent};
+    }
+    core(epochA,10,0,10,20); io(epochA,10,5,7);
+    const baseline = sample();
+    core(epochA,11,4,11,22); io(epochA,11,8,9);
+    const active = sample();
+    // Higher restored ticks/counters are not evidence of new activity, even if
+    // I/O arrives before the core publication for that generation.
+    io(epochB,100,800,900); core(epochB,100,50,1200,2300);
+    const restored = sample();
+    core(epochB,101,4,1201,2302); io(epochB,101,803,902);
+    const resumed = sample();
+    document.getElementById('mhrn-beginner-motion').click();
+    core(epochB,102,5,1202,2303); io(epochB,102,804,904);
+    const disabled = sample();
+    document.getElementById('mhrn-beginner-motion').click();
+    core(epochB,103,0,1203,2304,'idle'); io(epochB,103,805,905,'idle');
+    const idle = sample();
+    core(null,104,9,1300,2400); io(null,104,990,991);
+    const unknown = sample();
+    return {baseline,active,restored,resumed,disabled,idle,unknown};
+  });
+  expect(results.baseline.values).toEqual({input:'—',neurons:'0',synapses:'128',learning:'—',output:'—'});
+  expect(results.baseline.pulses).toEqual([]);
+  expect(results.active.values).toEqual({input:'3',neurons:'4',synapses:'128',learning:'3',output:'2'});
+  expect(results.active.pulses).toEqual(['input','learning','neurons','output']);
+  expect(results.restored.time).toContain('Core tick 100');
+  expect(results.restored.values.input).toBe('—');
+  expect(results.restored.values.learning).toBe('—');
+  expect(results.restored.pulses).toEqual([]);
+  expect(results.resumed.pulses).toEqual(['input','learning','neurons','output']);
+  expect(results.disabled.pulses).toEqual([]);
+  expect(results.idle.pulses).toEqual([]);
+  expect(results.unknown.note).toContain('measurement source is not confirmed');
+  expect(results.unknown.pulses).toEqual([]);
 
   await page.emulateMedia({reducedMotion:'reduce'});
-  await page.locator('#mhrn-beginner-motion').click();
   await expect(page.locator('#mhrn-beginner-flow-motion-note')).toContainText('Reduced motion');
-  tick=13; spikes=6; input=10; output=12; stdp=13; reward=24;
-  await expect(value('neurons')).toHaveText('6');
-  await expect(page.locator('#mhrn-beginner-flow-time')).toContainText('I/O tick 13');
-  expect(await page.evaluate(() => window.__measuredPulseLog)).toEqual([]);
+  expect(await page.evaluate(()=>{
+    const epoch='c'.repeat(32), emit=tick=>window.dispatchEvent(new CustomEvent('mhrn:global-status',{detail:{status:{runtime:{observation_generation:epoch,observation_controller_state:'running'},system:{tick,spikes_last_tick:3},learning:{engine_attached:true,stdp_updates:tick,reward_updates:tick}}}}));
+    emit(1);emit(2);
+    return document.querySelectorAll('[data-flow-node][data-live-pulse="true"]').length;
+  })).toBe(0);
 
-  state='idle'; spikes=0;
-  await page.emulateMedia({reducedMotion:'no-preference'});
-  await expect(page.locator('#mhrn-beginner-status-runtime')).toHaveText('Idle');
-  tick=14;
-  await expect(value('neurons')).toHaveText('0');
-  await expect(page.locator('#mhrn-beginner-flow-time')).toContainText('I/O tick 14');
-  expect(await page.evaluate(() => window.__measuredPulseLog)).toEqual([]);
-
-  offline=true;
-  await expect(value('neurons')).toHaveText('—');
-  await expect(value('input')).toHaveText('—');
-  await expect(value('output')).toHaveText('—');
+  // Exercise actual HTTP polling failure as well as deterministic event replay.
+  await page.route('**/api/status', route => route.fulfill({status:503,json:{error:'fixture offline'}}));
+  await page.route('**/api/live/io-flow', route => route.fulfill({status:503,json:{error:'fixture offline'}}));
   await expect(page.locator('#mhrn-beginner-flow-time')).toHaveText('Unavailable / no new sample');
   expect(writes).toEqual([]);
 });

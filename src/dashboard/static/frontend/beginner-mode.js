@@ -127,7 +127,7 @@ function paintStatus() {
   const exact = Boolean(freeze?.current_commit && freeze.tested_commit === freeze.current_commit && ci?.head_sha === freeze.current_commit && !freeze.stale_reason && freeze.expected_tree_digest && freeze.expected_tree_digest === freeze.current_tree_digest);
   // Reuse the status bar's source-binding condition; never treat old CI as current.
   const values = {
-    runtime: status?.runtime?.controller_state || status?.runtime?.state || status?.status,
+    runtime: status?.runtime?.observation_controller_state || status?.runtime?.controller_state || status?.runtime?.state || status?.status,
     ci: exact ? ci.status : ci?.head_sha ? "stale" : "unknown",
     gate: freeze?.stale_reason ? "stale" : gate?.scientific_gate?.overall,
     release: gate?.release_readiness?.overall,

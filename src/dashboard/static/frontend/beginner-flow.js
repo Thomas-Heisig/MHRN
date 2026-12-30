@@ -13,6 +13,7 @@ const words = Object.freeze({
   unknown: ["Nicht verfügbar / keine neue Stichprobe", "Unavailable / no new sample"],
   motion: ["Animation", "Animation"], reduced: ["Reduzierte Bewegung ist systemweit aktiviert.", "Reduced motion is enabled in your system."],
   paused: ["Keine laufende Runtime oder keine neue Aktivität. Keine Bewegung.", "No running runtime or new activity. No motion."],
+  unbound: ["Die aktuelle Messquelle ist noch nicht bestätigt. Keine Bewegung über einen Neustart oder eine Wiederherstellung hinweg.", "The current measurement source is not confirmed yet. No animation across restart or restore."],
   note: ["I/O: beobachtete Spikes von Eingangs- und Ausgangszellen zwischen zwei Abrufen. Lernen: Änderungen der STDP- und Reward-Zähler bei angeschlossenem Lernmodul. Das beweist weder Signalkausalität noch erfolgreiches Lernen. Synapsen zeigen nur den Bestand; einzelne Kantenereignisse liegen hier nicht vor.", "I/O: spikes of input and output populations observed between two fetches. Learning: differences in STDP and reward counters when the learning engine is attached. This proves neither causal signal flow nor successful learning. Synapses show inventory only; individual edge events are not available here."],
 });
 const labels = () => document.documentElement.lang === "de" ? 0 : 1;
@@ -21,7 +22,10 @@ const finiteCount = value => Number.isSafeInteger(value) && value >= 0 ? value :
 const fresh = sample => sample && Date.now() - sample.at <= MAX_SAMPLE_AGE_MS;
 const delta = (a, b) => a !== null && b !== null && b >= a ? b - a : null;
 const number = value => value === null ? "—" : new Intl.NumberFormat(labels() === 0 ? "de-DE" : "en-US").format(value);
-const runtimeState = status => status?.runtime?.controller_state || status?.runtime?.state || status?.status;
+const generation = value => typeof value === "string" && /^[a-f0-9]{32}$/.test(value) ? value : null;
+const coreGeneration = status => generation(status?.runtime?.observation_generation);
+const ioGeneration = data => generation(data?.observation_generation);
+const runtimeState = status => status?.runtime?.observation_controller_state;
 const readMotion = () => { try { return localStorage.getItem(MOTION_KEY) !== "off"; } catch (_) { return true; } };
 const nodeKeys = ["input", "neurons", "synapses", "learning", "output"];
 const captions = {input:"deltaSpikes", neurons:"lastTick", synapses:"inventory", learning:"deltaWeights", output:"deltaSpikes"};
@@ -43,7 +47,7 @@ export function initBeginnerFlow() {
   let lastCoreDelta = null;
   let lastIODeltas = [null, null];
   const visible = () => document.body.dataset.beginnerHome === "true" && !document.hidden;
-  const canPulse = () => visible() && motion && !reduced.matches && fresh(core) && runtimeState(core.status) === "running";
+  const canPulse = () => visible() && motion && !reduced.matches && fresh(core) && coreGeneration(core.status) !== null && runtimeState(core.status) === "running";
   const clearPulse = node => { delete node.dataset.livePulse; };
   const clearAll = () => Object.values(nodes).forEach(clearPulse);
   function pulse(key, value) {
@@ -66,18 +70,19 @@ export function initBeginnerFlow() {
     const status = fresh(core) ? core.status : null;
     const data = fresh(io) ? io.data : null;
     const system = status?.system;
-    setValue("input", data ? lastIODeltas[0] : null, finiteCount(data?.input_count));
+    const boundIO = data && coreGeneration(status) !== null && coreGeneration(status) === ioGeneration(data);
+    setValue("input", boundIO ? lastIODeltas[0] : null, finiteCount(data?.input_count));
     setValue("neurons", finiteCount(system?.spikes_last_tick), finiteCount(system?.neurons));
     setValue("synapses", finiteCount(system?.synapses));
-    setValue("learning", status?.learning?.engine_attached === true ? lastCoreDelta : null);
-    setValue("output", data ? lastIODeltas[1] : null, finiteCount(data?.output_count));
+    setValue("learning", coreGeneration(status) !== null && status?.learning?.engine_attached === true ? lastCoreDelta : null);
+    setValue("output", boundIO ? lastIODeltas[1] : null, finiteCount(data?.output_count));
     const coreTick = finiteCount(system?.tick);
     const ioTick = finiteCount(data?.current_tick);
     const detail = coreTick === null && ioTick === null ? t("unknown") : `${t("measurement")}: ${t("coreTick")} ${number(coreTick)} · ${t("ioTick")} ${number(ioTick)}`;
     setText(root.querySelector("#mhrn-beginner-flow-time"), detail);
-    setText(root.querySelector("#mhrn-beginner-flow-motion-note"), reduced.matches ? t("reduced") : !fresh(core) || runtimeState(core?.status) !== "running" ? t("paused") : "");
+    setText(root.querySelector("#mhrn-beginner-flow-motion-note"), reduced.matches ? t("reduced") : coreGeneration(status) === null ? t("unbound") : runtimeState(status) !== "running" ? t("paused") : "");
     if (!canPulse()) clearAll();
-    if (!data) { clearPulse(nodes.input); clearPulse(nodes.output); }
+    if (!boundIO) { clearPulse(nodes.input); clearPulse(nodes.output); }
   }
   function localize() {
     root.querySelectorAll("[data-flow-word]").forEach(element => setText(element,t(element.dataset.flowWord)));
@@ -98,8 +103,15 @@ export function initBeginnerFlow() {
     const previous = fresh(core) ? core.status : null;
     const tick = finiteCount(status?.system?.tick);
     const prevTick = finiteCount(previous?.system?.tick);
-    const newTick = tick !== null && prevTick !== null && tick > prevTick;
+    const epoch = coreGeneration(status);
+    const sameGeneration = epoch !== null && epoch === coreGeneration(previous);
+    const newTick = sameGeneration && runtimeState(previous) === "running" && tick !== null && prevTick !== null && tick > prevTick;
     core = status ? {status, at:Date.now()} : null;
+    if (!sameGeneration) {
+      clearAll();
+      lastIODeltas = [null, null];
+      if (epoch === null || ioGeneration(io?.data) !== epoch) io = null;
+    }
     lastCoreDelta = newTick ? learningDelta(previous, status) : null;
     paint();
     if (newTick) {
@@ -112,12 +124,16 @@ export function initBeginnerFlow() {
     const previous = fresh(io) ? io.data : null;
     const tick = finiteCount(data?.current_tick);
     const prevTick = finiteCount(previous?.current_tick);
-    const newTick = tick !== null && prevTick !== null && tick > prevTick;
+    const epoch = ioGeneration(data);
+    const sameGeneration = epoch !== null && epoch === ioGeneration(previous);
+    const boundCore = epoch !== null && fresh(core) && epoch === coreGeneration(core.status);
+    const newTick = sameGeneration && boundCore && tick !== null && prevTick !== null && tick > prevTick;
     io = data ? {data, at:Date.now()} : null;
     lastIODeltas = newTick ? [delta(finiteCount(previous.total_input_spikes), finiteCount(data.total_input_spikes)), delta(finiteCount(previous.total_output_spikes), finiteCount(data.total_output_spikes))] : [null, null];
     paint();
-    pulse("input", lastIODeltas[0]);
-    pulse("output", lastIODeltas[1]);
+    const running = data?.observation_controller_state === "running";
+    pulse("input", running ? lastIODeltas[0] : null);
+    pulse("output", running ? lastIODeltas[1] : null);
   });
   motionButton.addEventListener("click", () => {
     motion = !motion;

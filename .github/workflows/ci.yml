@@ -356,7 +356,8 @@ jobs:
 
   browser:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    # Full existing Chromium suite already exceeds 14 minutes on hosted runners.
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v7
         with:
