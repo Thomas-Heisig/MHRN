@@ -13,6 +13,7 @@ from pathlib import Path
 from random import Random
 from typing import Literal
 
+from scripts.examples.native_logic.autonomous_protocol import PROTOCOL
 from scripts.examples.native_logic.native_logic_gate import (
     DRIVE,
     POPULATION,
@@ -404,14 +405,7 @@ def main() -> None:
         parser.error(
             "protocol byte digest does not match explicit operator confirmation"
         )
-    if json.loads(protocol) != {
-        "schema": SCHEMA,
-        "scope": "NONCANONICAL_ENGINEERING_ONLY",
-        "seeds": list(range(31001, 31021)),
-        "epochs": 20,
-        "conditions": list(CONDITIONS),
-        "holdout_seed_offset": 100000,
-    }:
+    if json.loads(protocol) != PROTOCOL:
         parser.error("unrecognized prospective protocol")
     identity = source_identity()
     if (

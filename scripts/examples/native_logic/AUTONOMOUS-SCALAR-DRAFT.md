@@ -47,12 +47,32 @@ historische positive Kontrollen werden nicht überschrieben; majority
 Je Seed/Arm 48 Holdout-Fälle (12 pro Wahrheitszeile), getrennte Seeds 131001–
 131020. Vorausberechnet 16.000 Trainings- plus 9.600 Holdout-Episoden, jeweils
 12 Ticks (307.200 native Netzwerkticks, keine kanonische Ausführung).
-Vorab vorgeschlagene Erfolgsgrenzen: ≥90% Makrogenauigkeit, ≥80% pro Wahrheit-
-Zeile, ≥90% Coverage, gepaarte Verbesserung über **alle** Negativkontrollen
-bzw. Mehrheitsbaseline in beiden Aufgaben, 95%-Intervall der Seed-Paare
-berichten. Keine nachträgliche Seed-Auswahl, Parameteroptimierung oder
-Schwellenänderung. Falls nicht erfüllt: negativer/unbestimmter Befund; die
-frühere negative matched-rail Variante bleibt unabhängig dokumentiert.
+Vorab im hashgebundenen Protokoll festgelegte technische Erfolgsgrenzen:
+≥90% Makrogenauigkeit, ≥80% pro Wahrheitszeile, ≥90% Coverage **je** Aufgabe.
+Inferenzeinheit ist der gepaarte unabhängige Initialisierungsseed (20 Paare),
+nie die 48 korrelierten Holdout-Zeilen. Je Aufgabe sechs Vergleiche (vier
+Negativarme und Mehrheits-/Zufallsbaseline): strikt positive mittlere
+Seed-Differenz, strikt positive Untergrenze des paarweise über Seeds
+gezogenen 95%-Bootstrap-Intervalls (10.000 Ziehungen, festgelegter Seed,
+Ordnungsstatistik 249/9749) und einseitiger exakter Vorzeichentest
+(Nullpaare ausgeschlossen, keine Verbesserung bei ausschließlich Bindungen),
+Holm-Korrektur über alle zwölf Vergleiche bei α=0,05. Kein nachträglicher
+Seed-Ausschluss, Optimieren oder Ändern der Schwellen. Vollständiger
+prüfbarer Lauf ohne Erfüllung aller Kriterien: NO_SUPPORT. Fehlender,
+mehrdeutiger, unvollständiger, nichtfiniter oder widersprüchlicher Rohbefund:
+INCONCLUSIVE. Nur alle Bedingungen erfüllt: PASS_ENGINEERING_THRESHOLDS,
+weiterhin ausdrücklich keine wissenschaftliche Evidenz.
+
+Der getrennte, lesende Scorer imports keine Policy, keinen Simulator,
+keinen Learner und keinen Decoder. Er rekonstruiert Wahrheitstabellenauswertung,
+Seed-Zeitmuster sowie Exploration und Random-Baseline unabhängig,
+prüft 200 vollständige Arme, 80 Trainings- und 48 Holdout-Zeilen je Arm,
+native Ausgangsspike-Zählung/Commitment, Weight-Chain, skalaren
+Reward nach Commitment, kontrollierte Reward-Sequenz und
+vollständige Paare. Deklarierte Ergebnisfelder sind kein Beweis, sondern
+werden gegen die Rohspikes und Sollwerte geprüft. Er liest Dateien und
+druckt ein maschinenlesbares Ergebnis mit Eingabe-/Scorerhash; niemals
+DATA/EVID oder automatisch wissenschaftlicher Gültigkeitsstatus.
 
 Die kleinen Unit-Fixtures prüfen Struktur, keine Zielantwort in commit,
 native Spike-Entscheidung, gleiche Explorationswerte unabhängig von
@@ -84,3 +104,14 @@ python -m scripts.examples.native_logic.autonomous_scalar_attempt \
 Der Entwurf ist **keine Freigabe zum Starten**. Die spätere Beobachtung
 bleibt ungültig für wissenschaftliche Evidenz; vollständige Ergebnisse
 und negative Fälle werden getrennt geprüft.
+
+Der Scorer wird **erst nach Abschluss** der getrennt genehmigten
+Beobachtung von einer unabhängigen Person bzw. Prüfinstanz ausgeführt:
+
+```sh
+python -m scripts.examples.native_logic.score_autonomous_scalar   --observation /external/unique-observation.json   --protocol scripts/examples/native_logic/prospective-autonomous-protocol-draft.json   --protocol-sha256 <approved-sha256> --expected-commit <reviewed-commit>   --policy-source-sha256 <reviewed-policy-sha256>
+```
+
+Die Scorer-Tests verwenden ausschließlich synthetische, konstruierte
+Rohprotokolle, inklusive Positiv-, Null-, Abbruch- und Manipulationsfällen.
+Kein vollständiger neuronaler Trainingslauf ist dadurch erfolgt.
