@@ -387,6 +387,7 @@ def preflight(
         max_rss_bytes=12 * 1024**3,
         min_free_ram_bytes=4 * 1024**3,
         min_free_disk_bytes=20 * 1024**3,
+        cancelled=lambda: (campaign / "cancel").is_file(),
     )
     require(
         result["status"] == "completed" and receipt_path.is_file(),
@@ -777,6 +778,16 @@ def run_one(
     if native is not None and actual_valid:
         try:
             artifact_hashes = verify_native_artifacts(fresh, native, plan)
+            provenance = native.get("provenance_digests", {})
+            require(
+                provenance.get("config")
+                == sha(output / "configs/learning_experiment.yaml")
+                and provenance.get("code")
+                == sha(checkout / "src/research/experiment_suite.py")
+                and provenance.get("prompt")
+                == hashlib.sha256(b"NO_PROMPT").hexdigest(),
+                "Actual released code/config/no-prompt provenance digest mismatch",
+            )
         except (ValueError, OSError, KeyError, TypeError) as exc:
             error = str(exc)
             actual_valid = False

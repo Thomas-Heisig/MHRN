@@ -37,14 +37,23 @@ def _terminate(
         proc.kill()
     proc.wait(timeout=10)
     _, alive = psutil.wait_procs(list(descendants.values()), timeout=10)
-    if alive:
-        raise RuntimeError("Owned child descendants could not be reaped")
+    living = []
+    for process in alive:
+        try:
+            if process.status() != psutil.STATUS_ZOMBIE:
+                living.append(process)
+        except psutil.NoSuchProcess:
+            pass
+    if living:
+        raise RuntimeError("Owned child descendants could not be stopped")
 
 
 @contextmanager
 def _exclusive_local_worker() -> Iterator[BinaryIO]:
     """Cross-process mutex for engineering children of this account."""
     path = Path(tempfile.gettempdir()) / "mhrn-engineering-supervisor.lock"
+    if path.is_symlink() or (path.exists() and not path.is_file()):
+        raise RuntimeError("Unsafe local engineering supervisor lock")
     with path.open("a+b") as lock:
         if path.stat().st_size == 0:
             lock.write(b"0")
