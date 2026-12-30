@@ -110,6 +110,16 @@ def verify_rows(path: Path, manifest: dict[str, Any]) -> dict[str, Any]:
     records = manifest["runs"]
     if len(records) != len(expected):
         raise ValueError("R2 requires exactly 180 complete cells")
+    expected_names = {"manifest.json"}
+    if manifest.get("status") == "COMPLETE_PENDING_HUMAN_REVIEW":
+        expected_names.add("analysis.json")
+    expected_names.update(f"{seed}-{arm}.json" for seed, arm in expected)
+    expected_names.update(f"{seed}-{arm}.stderr" for seed, arm in expected)
+    entries = list(path.iterdir())
+    if {entry.name for entry in entries} != expected_names or any(
+        entry.is_symlink() or not entry.is_file() for entry in entries
+    ):
+        raise ValueError("R2 unexpected or missing output artifact")
     cpu = 0.0
     for record in records:
         seed, arm = record["seed"], record["arm"]
@@ -119,6 +129,12 @@ def verify_rows(path: Path, manifest: dict[str, Any]) -> dict[str, Any]:
         name = f"{seed}-{arm}.json"
         if record["file"] != name:
             raise ValueError("R2 trace path mismatch")
+        stderr = path / f"{seed}-{arm}.stderr"
+        if (
+            record["stderr_file"] != stderr.name
+            or design.sha256(stderr) != record["stderr_sha256"]
+        ):
+            raise ValueError("R2 worker stderr binding mismatch")
         file = path / name
         if file.is_symlink() or design.sha256(file) != record["sha256"]:
             raise ValueError("R2 trace hash mismatch")
@@ -197,6 +213,17 @@ def main() -> int:
     manifest = json.loads((args.campaign / "manifest.json").read_text(encoding="utf-8"))
     if manifest.get("status") != "COMPLETE_PENDING_HUMAN_REVIEW":
         raise RuntimeError("R2 campaign is not complete")
+    freeze = design.load_freeze()
+    if (
+        manifest.get("freeze_sha256") != design.sha256(design.FREEZE)
+        or manifest.get("authorization_sha256") != design.sha256(design.AUTHORIZATION)
+        or manifest.get("source_bindings") != freeze.get("source_bindings")
+        or manifest.get("environment") != freeze.get("environment")
+        or manifest.get("cpu_seconds", float("inf"))
+        + manifest.get("parent_cpu_seconds", float("inf"))
+        > 3 * 3600
+    ):
+        raise RuntimeError("R2 manifest source/authorization/resource binding mismatch")
     result = verify_rows(args.campaign, manifest)
     stored = args.campaign / "analysis.json"
     if (

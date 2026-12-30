@@ -369,6 +369,8 @@ def run_cell(output: Path, arm: str, seed: int, remaining_cpu: float) -> dict[st
     return {
         "file": target.name,
         "sha256": design.sha256(target),
+        "stderr_file": error_path.name,
+        "stderr_sha256": design.sha256(error_path),
         "seed": seed,
         "arm": arm,
         "cpu_seconds": row["cpu_seconds"],

@@ -101,6 +101,73 @@ def test_oversized_artifact_refused_before_write(tmp_path, monkeypatch) -> None:
     assert not list(tmp_path.iterdir())
 
 
+def test_unexpected_completed_artifact_refused(tmp_path, monkeypatch) -> None:
+    from scripts import run_5d_matched_r2 as runner
+    from scripts.verify_5d_matched_r2 import verify_rows
+
+    monkeypatch.setattr(runner, "EVALUATION_SEEDS", (31,))
+    (tmp_path / "manifest.json").touch()
+    for arm in ARMS:
+        (tmp_path / f"31-{arm}.json").touch()
+        (tmp_path / f"31-{arm}.stderr").touch()
+    (tmp_path / "foreign.txt").touch()
+    with pytest.raises(ValueError, match="unexpected or missing"):
+        verify_rows(
+            tmp_path,
+            {"runs": [{"seed": 31, "arm": arm} for arm in ARMS]},
+        )
+
+
+def test_failed_cell_retains_partial_artifact_and_not_tested(
+    tmp_path, monkeypatch
+) -> None:
+    import json
+
+    from scripts import matched_5d_campaign as campaign
+    from scripts import run_5d_matched_r2 as runner
+
+    output = tmp_path / "synthetic-campaign"
+    freeze_path = tmp_path / "synthetic-freeze.json"
+    freeze = {"source_bindings": {}, "environment": {}}
+    freeze_path.write_text(json.dumps(freeze), encoding="utf-8")
+    auth_path = tmp_path / "synthetic-authorization.json"
+    authorization = {
+        "protocol_id": "PREREG-5D-MATCHED-R2",
+        "execution_authorized": True,
+        "freeze_sha256": runner.sha256(freeze_path),
+        "output_directory": str(output.resolve()),
+        "authorized_by": "SYNTHETIC TEST",
+        "authorized_at": "2026-01-01T00:00:00Z",
+    }
+    auth_path.write_text(json.dumps(authorization), encoding="utf-8")
+    monkeypatch.setattr(runner, "FREEZE", freeze_path)
+    monkeypatch.setattr(runner, "AUTHORIZATION", auth_path)
+    monkeypatch.setattr(runner, "EVALUATION_SEEDS", (31,))
+    monkeypatch.setattr(runner, "load_freeze", lambda: freeze)
+    monkeypatch.setattr(runner, "git", lambda *args: "")
+    monkeypatch.setattr(campaign, "validate_package", lambda freeze: None)
+    monkeypatch.setattr(campaign, "seed_freshness", lambda: {"collisions": []})
+    monkeypatch.setattr(campaign, "RSS_LIMIT", 1)
+    monkeypatch.setattr(campaign, "OUTPUT_LIMIT", 100_000)
+
+    def failed_cell(path, arm, seed, remaining_cpu):
+        assert seed == 31
+        (path / f"{seed}-{arm}.pending").write_text(
+            "synthetic failure", encoding="utf-8"
+        )
+        raise RuntimeError("synthetic worker failed")
+
+    monkeypatch.setattr(campaign, "run_cell", failed_cell)
+    with pytest.raises(RuntimeError, match="partial artifacts retained"):
+        campaign.run_campaign(output, freeze=freeze, authorization=authorization)
+    manifest = json.loads((output / "manifest.json").read_text(encoding="utf-8"))
+    assert manifest["status"] == "NOT_TESTED"
+    assert "synthetic worker failed" in manifest["error"]
+    assert manifest["scientific_evidence"] is False
+    assert not (output / "analysis.json").exists()
+    assert (output / "31-1d.pending").read_text(encoding="utf-8") == "synthetic failure"
+
+
 def test_r2_parent_refuses_wrong_output_or_missing_auth(tmp_path, monkeypatch) -> None:
     import json
 
