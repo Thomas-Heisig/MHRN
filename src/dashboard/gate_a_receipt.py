@@ -43,6 +43,7 @@ NODE_RECEIPT_SCOPE = (
     + [
         "scripts/generate_baseline.py",
         "scripts/baseline_nodeids.py",
+        "scripts/check_verification_publish_scope.py",
         ".github/workflows/verification-refresh.yml",
     ]
 )
