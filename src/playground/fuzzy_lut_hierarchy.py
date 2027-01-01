@@ -8,11 +8,12 @@ from __future__ import annotations
 
 import json
 import os
-from math import isqrt
 from dataclasses import dataclass, field, fields
+from math import isqrt
 from pathlib import Path
 
 from .fuzzy_lut_config import FuzzyLUTConfig, Q
+
 Vector = tuple[int, ...]
 
 
@@ -59,7 +60,9 @@ class Prototype:
         distance = _distance(vector, self.center, metric)
         return max(0, (self.radius - distance) * Q // self.radius)
 
-    def update(self, vector: Vector, episode: int, target: int | None, config: FuzzyLUTConfig) -> None:
+    def update(
+        self, vector: Vector, episode: int, target: int | None, config: FuzzyLUTConfig
+    ) -> None:
         if not self.sums:
             self.sums = [0] * len(vector)
         self.count += 1
@@ -147,8 +150,8 @@ class FuzzyHierarchy(FuzzyLUTConfig):
     sequence_eligibility: dict[int, tuple[int, ...]] = field(default_factory=dict)
     coactivation_eligibility: dict[int, tuple[int, ...]] = field(default_factory=dict)
     episodes: set[int] = field(default_factory=set)
-    eligibility: dict[int, tuple[int, tuple[int, ...], tuple[int, ...]]] = (
-        field(default_factory=dict)
+    eligibility: dict[int, tuple[int, tuple[int, ...], tuple[int, ...]]] = field(
+        default_factory=dict
     )
     feedback: dict[int, tuple[int, int]] = field(default_factory=dict)
     clock: int = 0
@@ -162,26 +165,42 @@ class FuzzyHierarchy(FuzzyLUTConfig):
                 os.fsync(journal.fileno())
 
     @classmethod
-    def from_config(cls, config: FuzzyLUTConfig, *, journal_path: Path | None = None) -> FuzzyHierarchy:
+    def from_config(
+        cls, config: FuzzyLUTConfig, *, journal_path: Path | None = None
+    ) -> FuzzyHierarchy:
         return cls(**config.settings(), journal_path=journal_path)
 
     def effective_config(self) -> dict[str, object]:
-        config = FuzzyLUTConfig(**{f.name: getattr(self, f.name) for f in fields(FuzzyLUTConfig)})
-        return {"schema_version": 1, "settings": config.settings(), "sha256": config.digest(),
-                "inactive": config.inactive_fields(), "backend": "cpu_reference"}
+        config = FuzzyLUTConfig(
+            **{f.name: getattr(self, f.name) for f in fields(FuzzyLUTConfig)}
+        )
+        return {
+            "schema_version": 1,
+            "settings": config.settings(),
+            "sha256": config.digest(),
+            "inactive": config.inactive_fields(),
+            "backend": "cpu_reference",
+        }
 
     def _extrapolate(self, vector: Vector) -> Recall:
         if self.extrapolation_mode != "local_slope":
             return Recall(None, 0, None, True, ())
-        pairs = sorted((p.center[0], p.output, p.identifier) for p in self.prototypes.values()
-                       if p.active and p.output is not None)
+        pairs = sorted(
+            (p.center[0], p.output, p.identifier)
+            for p in self.prototypes.values()
+            if p.active and p.output is not None
+        )
         if len(pairs) < 2:
             return Recall(None, 0, None, True, ())
         x = vector[0]
         if x > pairs[-1][0]:
-            near, far = pairs[-1], next((p for p in reversed(pairs[:-1]) if p[0] < pairs[-1][0]), pairs[-1])
+            near, far = pairs[-1], next(
+                (p for p in reversed(pairs[:-1]) if p[0] < pairs[-1][0]), pairs[-1]
+            )
         elif x < pairs[0][0]:
-            near, far = pairs[0], next((p for p in pairs[1:] if p[0] > pairs[0][0]), pairs[0])
+            near, far = pairs[0], next(
+                (p for p in pairs[1:] if p[0] > pairs[0][0]), pairs[0]
+            )
         else:
             return Recall(None, 0, None, True, ())
         if abs(x - near[0]) > self.extrapolation_distance or near[0] == far[0]:
@@ -199,32 +218,45 @@ class FuzzyHierarchy(FuzzyLUTConfig):
         matches = [
             (p, p.membership(vector, self.distance_metric))
             for p in self.prototypes.values()
-            if p.active and (not higher_only or (self.promotion_enabled and len(p.episodes) >= self.promotion_episodes))
+            if p.active
+            and (
+                not higher_only
+                or (
+                    self.promotion_enabled
+                    and len(p.episodes) >= self.promotion_episodes
+                )
+            )
         ]
-        matches = [(p, weight) for p, weight in matches if weight >= self.min_membership]
+        matches = [
+            (p, weight) for p, weight in matches if weight >= self.min_membership
+        ]
         if not matches:
-            return self._extrapolate(vector) if not higher_only else Recall(None, 0, None, True, ())
+            return (
+                self._extrapolate(vector)
+                if not higher_only
+                else Recall(None, 0, None, True, ())
+            )
         known = [(p, w) for p, w in matches if p.output is not None]
         if self.inhibition_strength and len(known) > 1:
             winner = max(known, key=lambda pair: (pair[1], -pair[0].identifier))[0]
-            known = [(p, w if p is winner else w * (Q - self.inhibition_strength) // Q)
-                     for p, w in known]
+            known = [
+                (p, w if p is winner else w * (Q - self.inhibition_strength) // Q)
+                for p, w in known
+            ]
             known = [(p, w) for p, w in known if w > 0]
         if not known:
             value = None
         elif self.recall_mode == "winner":
-            value = max(known, key=lambda pair: (pair[1], -pair[0].identifier))[0].output
+            value = max(known, key=lambda pair: (pair[1], -pair[0].identifier))[
+                0
+            ].output
         else:
             denominator = sum(w for _, w in known)
-            value = sum(
-                (p.output or 0) * w for p, w in known
-            ) // denominator
+            value = sum((p.output or 0) * w for p, w in known) // denominator
         voted = [(p, w) for p, w in matches if p.support + p.opposition > 0]
         confidence = (
-            sum(
-                (Q * p.support // (p.support + p.opposition)) * w
-                for p, w in voted
-            ) // sum(w for _, w in voted)
+            sum((Q * p.support // (p.support + p.opposition)) * w for p, w in voted)
+            // sum(w for _, w in voted)
             if voted
             else None
         )
@@ -240,12 +272,19 @@ class FuzzyHierarchy(FuzzyLUTConfig):
     def promoted(self) -> tuple[int, ...]:
         """IDs of recurring categories, not copies of raw observations."""
         return tuple(
-            p.identifier for p in self.prototypes.values()
-            if p.active and self.promotion_enabled and len(p.episodes) >= self.promotion_episodes
+            p.identifier
+            for p in self.prototypes.values()
+            if p.active
+            and self.promotion_enabled
+            and len(p.episodes) >= self.promotion_episodes
         )
 
     def _binding_promoted(self, node: Composition, threshold: int) -> bool:
-        episodes = node.episodes if self.binding_relevance == "frequency" else node.positive_episodes
+        episodes = (
+            node.episodes
+            if self.binding_relevance == "frequency"
+            else node.positive_episodes
+        )
         return len(episodes) >= threshold
 
     def _lower_active(self, parts: tuple[int, ...]) -> bool:
@@ -254,8 +293,13 @@ class FuzzyHierarchy(FuzzyLUTConfig):
     @property
     def promoted_compositions(self) -> tuple[tuple[int, ...], ...]:
         return tuple(
-            parts for parts, node in self.compositions.items()
-            if self.composition_enabled and self._lower_active(parts) and self._binding_promoted(node, self.composition_episodes or self.promotion_episodes)
+            parts
+            for parts, node in self.compositions.items()
+            if self.composition_enabled
+            and self._lower_active(parts)
+            and self._binding_promoted(
+                node, self.composition_episodes or self.promotion_episodes
+            )
         )
 
     def _record(
@@ -266,13 +310,20 @@ class FuzzyHierarchy(FuzzyLUTConfig):
             identifier = len(self.prototypes)
             radius = self.initial_radius
             if self.novelty_policy == "resource_adaptive":
-                radius += (self.maximum_radius - radius) * len(self.prototypes) // self.max_prototypes
+                radius += (
+                    (self.maximum_radius - radius)
+                    * len(self.prototypes)
+                    // self.max_prototypes
+                )
             prototype = Prototype(identifier, vector, radius)
             self.prototypes[identifier] = prototype
         else:
             prototype = max(
                 (self.prototypes[i] for i in before.matched),
-                key=lambda p: (p.membership(vector, self.distance_metric), -p.identifier),
+                key=lambda p: (
+                    p.membership(vector, self.distance_metric),
+                    -p.identifier,
+                ),
             )
             identifier = prototype.identifier
         outcome = "unlabelled" if target is None else "unknown_prediction"
@@ -290,16 +341,22 @@ class FuzzyHierarchy(FuzzyLUTConfig):
                 prototype.support += 1
                 if outcome == "TP" and self.radius_expand:
                     prototype.radius = min(
-                        self.maximum_radius, prototype.radius + max(1, prototype.radius * self.radius_expand // Q)
+                        self.maximum_radius,
+                        prototype.radius
+                        + max(1, prototype.radius * self.radius_expand // Q),
                     )
             elif outcome in ("FP", "FN") and self.negative_evidence:
                 prototype.opposition += 1
                 if self.radius_shrink:
                     prototype.radius = max(
-                        self.minimum_radius, prototype.radius - max(1, prototype.radius * self.radius_shrink // Q)
+                        self.minimum_radius,
+                        prototype.radius
+                        - max(1, prototype.radius * self.radius_shrink // Q),
                     )
         self.archive.append(
-            Observation(episode, position, vector, target, before.value, identifier, outcome)
+            Observation(
+                episode, position, vector, target, before.value, identifier, outcome
+            )
         )
         prototype.update(vector, episode, target, self)
         return identifier
@@ -309,7 +366,9 @@ class FuzzyHierarchy(FuzzyLUTConfig):
         episode: int,
         vectors: tuple[Vector, ...],
         targets: tuple[int | None, ...] | None = None,
-        *, ticks: tuple[int, ...] | None = None, composition_target: int | None = None,
+        *,
+        ticks: tuple[int, ...] | None = None,
+        composition_target: int | None = None,
     ) -> tuple[int, ...] | None:
         """Record raw inputs first, then self-form categories and sequences.
 
@@ -319,13 +378,19 @@ class FuzzyHierarchy(FuzzyLUTConfig):
         """
         if type(episode) is not int or episode < 0 or episode in self.raw_episodes:
             raise ValueError("episode must be new and nonnegative")
-        if composition_target is not None and (type(composition_target) is not int or not 0 <= composition_target <= Q):
+        if composition_target is not None and (
+            type(composition_target) is not int or not 0 <= composition_target <= Q
+        ):
             raise ValueError("invalid analog composition target")
         if not vectors:
             raise ValueError("empty episode")
         labels = (None,) * len(vectors) if targets is None else targets
         time = tuple(range(len(vectors))) if ticks is None else ticks
-        if len(time) != len(vectors) or any(type(t) is not int or t < 0 for t in time) or tuple(sorted(time)) != time:
+        if (
+            len(time) != len(vectors)
+            or any(type(t) is not int or t < 0 for t in time)
+            or tuple(sorted(time)) != time
+        ):
             raise ValueError("ticks must be nondecreasing nonnegative integers")
         if len(labels) != len(vectors):
             raise ValueError("target count mismatch")
@@ -337,10 +402,20 @@ class FuzzyHierarchy(FuzzyLUTConfig):
             raise BufferError("raw storage full; episode not accepted, retain upstream")
         raw = RawEpisode(episode, vectors, labels, time, composition_target)
         if self.journal_path is not None:
-            payload = json.dumps(
-                {"episode": episode, "vectors": vectors, "targets": labels, "ticks": time, "composition_target": composition_target},
-                separators=(",", ":"), sort_keys=True,
-            ).encode("utf-8") + b"\n"
+            payload = (
+                json.dumps(
+                    {
+                        "episode": episode,
+                        "vectors": vectors,
+                        "targets": labels,
+                        "ticks": time,
+                        "composition_target": composition_target,
+                    },
+                    separators=(",", ":"),
+                    sort_keys=True,
+                ).encode("utf-8")
+                + b"\n"
+            )
             with self.journal_path.open("ab") as journal:
                 journal.write(payload)
                 journal.flush()
@@ -360,9 +435,19 @@ class FuzzyHierarchy(FuzzyLUTConfig):
         vectors, labels = raw.vectors, raw.targets
         if (
             len(self.prototypes) + len(vectors) > self.max_prototypes
-            or (self.composition_enabled and len(self.compositions) + max(0, len(vectors) - 1) > self.max_compositions)
-            or (self.coactivation_enabled and len(self.coactivations) + len(vectors) > self.max_coactivations)
-            or (self.sequence_enabled and len(self.sequences) + max(0, len(vectors) - 2) > self.max_sequences)
+            or (
+                self.composition_enabled
+                and len(self.compositions) + max(0, len(vectors) - 1)
+                > self.max_compositions
+            )
+            or (
+                self.coactivation_enabled
+                and len(self.coactivations) + len(vectors) > self.max_coactivations
+            )
+            or (
+                self.sequence_enabled
+                and len(self.sequences) + max(0, len(vectors) - 2) > self.max_sequences
+            )
         ):
             return None
         self.episodes.add(episode)
@@ -376,8 +461,11 @@ class FuzzyHierarchy(FuzzyLUTConfig):
         active_compositions: set[int] = set()
         active_pair_order: list[int | None] = []
         for pos, parts in enumerate(zip(identifiers, identifiers[1:])):
-            if (not self.composition_enabled or raw.ticks[pos + 1] <= raw.ticks[pos]
-                    or not all(part in initial_promoted for part in parts)):
+            if (
+                not self.composition_enabled
+                or raw.ticks[pos + 1] <= raw.ticks[pos]
+                or not all(part in initial_promoted for part in parts)
+            ):
                 active_pair_order.append(None)
                 continue
             node = self.compositions.get(parts)
@@ -387,24 +475,35 @@ class FuzzyHierarchy(FuzzyLUTConfig):
             node.episodes.add(episode)
             node.observe_target(episode, raw.composition_target)
             active_compositions.add(node.identifier)
-            if self._binding_promoted(node, self.composition_episodes or self.promotion_episodes):
+            if self._binding_promoted(
+                node, self.composition_episodes or self.promotion_episodes
+            ):
                 active_pair_order.append(node.identifier)
             else:
                 active_pair_order.append(None)
         # Simultaneous tick groups route by unique lower-level IDs.
         active_coactivation = set()
         for tick in sorted(set(raw.ticks)):
-            parts = tuple(sorted({identifier for identifier, t in zip(identifiers, raw.ticks, strict=True)
-                                  if t == tick and identifier in initial_promoted}))
-            if not self.coactivation_enabled or len(parts) < 2:
+            coactive_parts = tuple(
+                sorted(
+                    {
+                        identifier
+                        for identifier, t in zip(identifiers, raw.ticks, strict=True)
+                        if t == tick and identifier in initial_promoted
+                    }
+                )
+            )
+            if not self.coactivation_enabled or len(coactive_parts) < 2:
                 continue
-            if len(parts) > self.binding_max_members:
-                self.binding_rejections.append((episode, tick, "active_set_exceeds_bound"))
+            if len(coactive_parts) > self.binding_max_members:
+                self.binding_rejections.append(
+                    (episode, tick, "active_set_exceeds_bound")
+                )
                 continue
-            node = self.coactivations.get(parts)
+            node = self.coactivations.get(coactive_parts)
             if node is None:
-                node = Composition(len(self.coactivations), parts)
-                self.coactivations[parts] = node
+                node = Composition(len(self.coactivations), coactive_parts)
+                self.coactivations[coactive_parts] = node
             node.episodes.add(episode)
             node.observe_target(episode, raw.composition_target)
             active_coactivation.add(node.identifier)
@@ -413,25 +512,38 @@ class FuzzyHierarchy(FuzzyLUTConfig):
             for left, right in zip(active_pair_order, active_pair_order[1:]):
                 if left is None or right is None:
                     continue
-                parts = (left, right)
-                node = self.sequences.get(parts)
+                coactive_parts = (left, right)
+                node = self.sequences.get(coactive_parts)
                 if node is None:
-                    node = Composition(len(self.sequences), parts)
-                    self.sequences[parts] = node
+                    node = Composition(len(self.sequences), coactive_parts)
+                    self.sequences[coactive_parts] = node
                 node.episodes.add(episode)
                 node.observe_target(episode, raw.composition_target)
                 active_sequences.add(node.identifier)
         self.coactivation_eligibility[episode] = tuple(sorted(active_coactivation))
         self.sequence_eligibility[episode] = tuple(sorted(active_sequences))
         self.eligibility[episode] = (
-            self.clock, tuple(sorted(set(identifiers))), tuple(sorted(active_compositions))
+            self.clock,
+            tuple(sorted(set(identifiers))),
+            tuple(sorted(active_compositions)),
         )
         self.pending.remove(episode)
         return identifiers
 
-    def apply_feedback(self, episode: int, reward: int, *, source: str = "external", delay_ticks: int | None = None) -> None:
+    def apply_feedback(
+        self,
+        episode: int,
+        reward: int,
+        *,
+        source: str = "external",
+        delay_ticks: int | None = None,
+    ) -> None:
         """Signed, delayed, episode-local credit; negative is not absence."""
-        if not self.signed_reward_enabled or source != self.feedback_source or source == "none":
+        if (
+            not self.signed_reward_enabled
+            or source != self.feedback_source
+            or source == "none"
+        ):
             raise ValueError("feedback source or signed reward disabled")
         if type(reward) is not int or not -Q <= reward <= Q:
             raise ValueError("invalid signed reward")
@@ -445,7 +557,9 @@ class FuzzyHierarchy(FuzzyLUTConfig):
             delay = delay_ticks
         elif delay_ticks is not None:
             raise ValueError("tick delay is inapplicable to episode timebase")
-        delta = (abs(reward) // (1 << min(delay // self.credit_decay_episodes, 32))) * (1 if reward >= 0 else -1)
+        delta = (abs(reward) // (1 << min(delay // self.credit_decay_episodes, 32))) * (
+            1 if reward >= 0 else -1
+        )
         if delay > self.credit_window:
             delta = 0
         for identifier in lower:
@@ -455,7 +569,9 @@ class FuzzyHierarchy(FuzzyLUTConfig):
             if node.identifier in higher:
                 if reward > 0 and delta > 0:
                     node.positive_episodes.add(episode)
-                node.credit = _clamp(node.credit + delta, -self.credit_limit, self.credit_limit)
+                node.credit = _clamp(
+                    node.credit + delta, -self.credit_limit, self.credit_limit
+                )
         for mapping, ids in (
             (self.coactivations, self.coactivation_eligibility[episode]),
             (self.sequences, self.sequence_eligibility[episode]),
@@ -464,15 +580,34 @@ class FuzzyHierarchy(FuzzyLUTConfig):
                 if node.identifier in ids:
                     if reward > 0 and delta > 0:
                         node.positive_episodes.add(episode)
-                    node.credit = _clamp(node.credit + delta, -self.credit_limit, self.credit_limit)
+                    node.credit = _clamp(
+                        node.credit + delta, -self.credit_limit, self.credit_limit
+                    )
         self.feedback[episode] = (reward, delta)
 
-    def apply_intrinsic_error(self, episode: int, previous_error: int, observed_error: int, *, delay_ticks: int | None = None) -> None:
-        if any(type(value) is not int or not 0 <= value <= Q for value in (previous_error, observed_error)):
+    def apply_intrinsic_error(
+        self,
+        episode: int,
+        previous_error: int,
+        observed_error: int,
+        *,
+        delay_ticks: int | None = None,
+    ) -> None:
+        if any(
+            type(value) is not int or not 0 <= value <= Q
+            for value in (previous_error, observed_error)
+        ):
             raise ValueError("explicit normalized prediction errors required")
-        self.apply_feedback(episode, previous_error - observed_error, source="intrinsic_prediction", delay_ticks=delay_ticks)
+        self.apply_feedback(
+            episode,
+            previous_error - observed_error,
+            source="intrinsic_prediction",
+            delay_ticks=delay_ticks,
+        )
 
-    def apply_confirmed_omission(self, episode: int, penalty: int, *, delay_ticks: int | None = None) -> None:
+    def apply_confirmed_omission(
+        self, episode: int, penalty: int, *, delay_ticks: int | None = None
+    ) -> None:
         if self.omission_policy != "confirmed_failure":
             raise ValueError("missing feedback is not failure under this configuration")
         if type(penalty) is not int or not 1 <= penalty <= Q:
@@ -480,8 +615,13 @@ class FuzzyHierarchy(FuzzyLUTConfig):
         self.apply_feedback(episode, -penalty, delay_ticks=delay_ticks)
 
     def observe_connection_feedback(
-        self, source: int, target: int, *, pre_active: bool,
-        post_active: bool, post_expected: bool | None,
+        self,
+        source: int,
+        target: int,
+        *,
+        pre_active: bool,
+        post_active: bool,
+        post_expected: bool | None,
     ) -> int:
         if not self.anti_hebbian_enabled:
             raise ValueError("connection feedback disabled")
@@ -503,16 +643,33 @@ class FuzzyHierarchy(FuzzyLUTConfig):
 
     @property
     def promoted_coactivations(self) -> tuple[tuple[int, ...], ...]:
-        return tuple(parts for parts, node in self.coactivations.items()
-                     if self._lower_active(parts) and self._binding_promoted(node, self.composition_episodes or self.promotion_episodes))
+        return tuple(
+            parts
+            for parts, node in self.coactivations.items()
+            if self._lower_active(parts)
+            and self._binding_promoted(
+                node, self.composition_episodes or self.promotion_episodes
+            )
+        )
 
     @property
     def promoted_sequences(self) -> tuple[tuple[int, ...], ...]:
-        return tuple(parts for parts, node in self.sequences.items()
-                     if self._binding_promoted(node, self.sequence_episodes or self.promotion_episodes)
-                     and all(identifier in {n.identifier for pair, n in self.compositions.items()
-                                             if pair in self.promoted_compositions}
-                             for identifier in parts))
+        return tuple(
+            parts
+            for parts, node in self.sequences.items()
+            if self._binding_promoted(
+                node, self.sequence_episodes or self.promotion_episodes
+            )
+            and all(
+                identifier
+                in {
+                    n.identifier
+                    for pair, n in self.compositions.items()
+                    if pair in self.promoted_compositions
+                }
+                for identifier in parts
+            )
+        )
 
     def retire_prototype(self, identifier: int) -> None:
         if self.pruning_policy != "tombstone":
@@ -525,24 +682,42 @@ class FuzzyHierarchy(FuzzyLUTConfig):
         # are filtered from active views. Capacity reclamation requires a
         # separate verified compaction/replay protocol.
 
-    def recall_composition(self, parts: tuple[int, ...], *, kind: str = "ordered") -> Recall:
+    def recall_composition(
+        self, parts: tuple[int, ...], *, kind: str = "ordered"
+    ) -> Recall:
         """Read-only higher analog lookup; explicit fallback is a hypothesis."""
         if kind not in ("ordered", "simultaneous", "sequence") or not parts:
             raise ValueError("invalid composition kind or parts")
         if kind == "simultaneous":
             parts = tuple(sorted(set(parts)))
         if kind == "sequence":
-            active = {node.identifier: node for key, node in self.compositions.items()
-                      if key in self.promoted_compositions}
+            active = {
+                node.identifier: node
+                for key, node in self.compositions.items()
+                if key in self.promoted_compositions
+            }
             values = [active[i].output if i in active else None for i in parts]
             mapping, promoted = self.sequences, self.promoted_sequences
         else:
-            values = [self.prototypes[i].output if i in self.prototypes and self.prototypes[i].active else None for i in parts]
-            mapping, promoted = (self.compositions, self.promoted_compositions) if kind == "ordered" else (self.coactivations, self.promoted_coactivations)
+            values = [
+                (
+                    self.prototypes[i].output
+                    if i in self.prototypes and self.prototypes[i].active
+                    else None
+                )
+                for i in parts
+            ]
+            mapping, promoted = (
+                (self.compositions, self.promoted_compositions)
+                if kind == "ordered"
+                else (self.coactivations, self.promoted_coactivations)
+            )
         node = mapping.get(parts)
         if node is not None and parts in promoted and node.output is not None:
             return Recall(node.output, Q, None, False, (node.identifier,))
-        if self.composition_readout == "learned_only" or any(value is None for value in values):
+        if self.composition_readout == "learned_only" or any(
+            value is None for value in values
+        ):
             return Recall(None, 0, None, True, ())
         numeric = [value for value in values if value is not None]
         if self.composition_readout == "component_mean":

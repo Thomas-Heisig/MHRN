@@ -127,6 +127,8 @@ from .models import (
     ParameterSchema,
     PendingParameterChange,
 )
+from .network_design_api import PREFIX as NETWORK_DESIGN_PREFIX
+from .network_design_api import get_design, post_design
 from .network_inspector import NetworkInspector
 from .observation_identity import (
     invalidate_observation_generation,
@@ -134,7 +136,6 @@ from .observation_identity import (
 )
 from .openapi_contract import build_openapi_contract
 from .operator_bridge import OperatorBridge
-from .network_design_api import PREFIX as NETWORK_DESIGN_PREFIX, get_design, post_design
 from .playground_api import (
     PlaygroundBusyError,
     PlaygroundRateLimitError,
@@ -403,9 +404,15 @@ class DashboardRequestHandler(BaseHTTPRequestHandler):
 
             if path.startswith(NETWORK_DESIGN_PREFIX):
                 if not self._model_lab_local_only():
-                    self._send_json({"error": "Network design is local-only"}, HTTPStatus.FORBIDDEN)
+                    self._send_json(
+                        {"error": "Network design is local-only"}, HTTPStatus.FORBIDDEN
+                    )
                     return
-                design_get = get_design(path.removeprefix(NETWORK_DESIGN_PREFIX)) if not query else None
+                design_get = (
+                    get_design(path.removeprefix(NETWORK_DESIGN_PREFIX))
+                    if not query
+                    else None
+                )
                 if design_get is None:
                     self._send_api_not_found(path)
                 else:
@@ -958,20 +965,32 @@ class DashboardRequestHandler(BaseHTTPRequestHandler):
 
             if path.startswith(NETWORK_DESIGN_PREFIX):
                 if not self._model_lab_local_only():
-                    self._send_json({"error": "Network design is local-only"}, HTTPStatus.FORBIDDEN)
+                    self._send_json(
+                        {"error": "Network design is local-only"}, HTTPStatus.FORBIDDEN
+                    )
                     return
                 if parsed.query:
                     self._send_api_not_found(path)
                     return
                 operation = path.removeprefix(NETWORK_DESIGN_PREFIX)
-                if operation in {"gate/trace", "recurrent/trace"} and self.dashboard_server.dashboard_state.snapshot().experiment_state.active_session is not None:
-                    self._send_json({"error": "Active experiment session; trace paused"}, HTTPStatus.CONFLICT)
+                if (
+                    operation in {"gate/trace", "recurrent/trace"}
+                    and self.dashboard_server.dashboard_state.snapshot().experiment_state.active_session
+                    is not None
+                ):
+                    self._send_json(
+                        {"error": "Active experiment session; trace paused"},
+                        HTTPStatus.CONFLICT,
+                    )
                     return
                 body_design = self._read_json_object()
                 try:
                     design_post = post_design(operation, body_design)
                 except (KeyError, TypeError, ValueError, OverflowError) as exc:
-                    self._send_json({"error": str(exc), "scientific_evidence": False}, HTTPStatus.BAD_REQUEST)
+                    self._send_json(
+                        {"error": str(exc), "scientific_evidence": False},
+                        HTTPStatus.BAD_REQUEST,
+                    )
                     return
                 if design_post is None:
                     self._send_api_not_found(path)

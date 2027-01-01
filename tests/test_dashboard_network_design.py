@@ -20,14 +20,23 @@ def test_local_dashboard_network_design_and_real_trace() -> None:
         assert status == 200 and "signal_gate" in cat["engines"]
         status, benchmark = request_json(server, "GET", prefix + "benchmark/catalog")
         assert status == 200 and not benchmark["launch_allowed"]
-        assert any(x["id"] == "brian2_cpu" and x["status"] == "measured_scoped" for x in benchmark["adapters"])
+        assert any(
+            x["id"] == "brian2_cpu" and x["status"] == "measured_scoped"
+            for x in benchmark["adapters"]
+        )
         status, catalog = request_json(server, "GET", prefix + "gate/catalog")
-        assert status == 200 and not catalog["engineering_receipts"]["scientific_evidence"]
+        assert (
+            status == 200 and not catalog["engineering_receipts"]["scientific_evidence"]
+        )
         for name, count in (("focused-110-example", 110), ("n2-14-example", 14)):
             status, fixture = request_json(server, "GET", prefix + "gate/" + name)
             assert status == 200 and len(fixture["graph"]["gates"]) == count
-            status, trace = request_json(server, "POST", prefix + "gate/trace",
-                {"graph": fixture["graph"], "frames": [fixture["frame"]]})
+            status, trace = request_json(
+                server,
+                "POST",
+                prefix + "gate/trace",
+                {"graph": fixture["graph"], "frames": [fixture["frame"]]},
+            )
             assert status == 200 and not trace["scientific_evidence"]
         status, example = request_json(server, "GET", prefix + "gate/learning-example")
         assert status == 200
@@ -35,24 +44,41 @@ def test_local_dashboard_network_design_and_real_trace() -> None:
         status, compiled = request_json(server, "POST", prefix + "gate/compile", graph)
         assert status == 200 and compiled["gate_count"] == 149
         status, trace = request_json(
-            server, "POST", prefix + "gate/trace", {"graph": graph, "frames": [frame] * 6}
+            server,
+            "POST",
+            prefix + "gate/trace",
+            {"graph": graph, "frames": [frame] * 6},
         )
         assert status == 200 and trace["scientific_evidence"] is False
         assert trace["traces"][-1]["signals"]["S1.weight"] != 4
         status, result = request_json(
-            server, "POST", prefix + "validate",
-            {"regions": [{"id": "cluster", "engine": "signal_gate", "settings": graph}], "connections": []},
+            server,
+            "POST",
+            prefix + "validate",
+            {
+                "regions": [
+                    {"id": "cluster", "engine": "signal_gate", "settings": graph}
+                ],
+                "connections": [],
+            },
         )
         assert status == 200 and result["execution_allowed"] is False
         assert store.snapshot().experiment_state.active_session is None
-        status, _ = request_json(server, "POST", prefix + "gate/trace", {"graph": graph, "frames": [frame] * 33})
+        status, _ = request_json(
+            server,
+            "POST",
+            prefix + "gate/trace",
+            {"graph": graph, "frames": [frame] * 33},
+        )
         assert status in (400, 413)
         status, _ = request_json(server, "POST", prefix + "launch", {})
         assert status == 404
         host, port = server.server_address
         conn = HTTPConnection(host, port, timeout=5)
         try:
-            conn.request("GET", prefix + "catalog", headers={"Origin": "https://example.invalid"})
+            conn.request(
+                "GET", prefix + "catalog", headers={"Origin": "https://example.invalid"}
+            )
             assert conn.getresponse().status == 403
         finally:
             conn.close()
@@ -60,6 +86,7 @@ def test_local_dashboard_network_design_and_real_trace() -> None:
         server.shutdown()
         server.server_close()
         worker.join(timeout=5)
+
 
 def test_recurrent_design_http_contract_and_active_session_guard():
     store = DashboardStateStore()
@@ -70,8 +97,16 @@ def test_recurrent_design_http_contract_and_active_session_guard():
         prefix = "/api/network-design/"
         status, cat = request_json(server, "GET", prefix + "catalog")
         assert status == 200 and "native_recurrent" in cat["engines"]
-        plan = {"regions": [{"id": "test", "engine": "native_recurrent",
-                             "settings": example_settings()}], "connections": []}
+        plan = {
+            "regions": [
+                {
+                    "id": "test",
+                    "engine": "native_recurrent",
+                    "settings": example_settings(),
+                }
+            ],
+            "connections": [],
+        }
         status, receipt = request_json(server, "POST", prefix + "validate", plan)
         assert status == 200 and receipt["local_preview_allowed"]
         body = {"plan": plan, "plan_sha256": receipt["plan_sha256"]}
@@ -80,15 +115,25 @@ def test_recurrent_design_http_contract_and_active_session_guard():
         assert result["plan_sha256"] == body["plan_sha256"]
         assert not result["scientific_evidence"]
         assert store.snapshot().experiment_state.active_session is None
-        status, result = request_json(server, "POST", prefix + "recurrent/trace",
-                                      {**body, "plan_sha256": "0"*64})
+        status, result = request_json(
+            server,
+            "POST",
+            prefix + "recurrent/trace",
+            {**body, "plan_sha256": "0" * 64},
+        )
         assert status == 400
-        status, result = request_json(server, "POST", "/api/experiment/session/start",
-                                      {"session_id": "test-only", "mode": "experiment"})
+        status, result = request_json(
+            server,
+            "POST",
+            "/api/experiment/session/start",
+            {"session_id": "test-only", "mode": "experiment"},
+        )
         assert status == 200
         status, _ = request_json(server, "POST", prefix + "recurrent/trace", body)
         assert status == 409
-        assert store.snapshot().experiment_state.active_session.session_id == "test-only"
+        assert (
+            store.snapshot().experiment_state.active_session.session_id == "test-only"
+        )
     finally:
         server.shutdown()
         server.server_close()

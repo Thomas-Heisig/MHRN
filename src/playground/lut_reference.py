@@ -181,9 +181,9 @@ class TickReference:
             outputs[index] = self.neurons[index].predict(patterns[index])
         if targets is not None:
             for index in iteration:
-                target = targets[index]
-                if target is not None:
-                    self.neurons[index].reinforce(patterns[index], target, self.tick)
+                intended = targets[index]
+                if intended is not None:
+                    self.neurons[index].reinforce(patterns[index], intended, self.tick)
         for edge in self.edges:
             if outputs[edge.source]:
                 remaining.append((self.tick + edge.delay, edge.target, edge.input_bit))

@@ -374,8 +374,8 @@ class NeuralTissueController:
     def _run_plasticity(self, result: StepResult) -> float:
         spent = 0.0
         spikes = set(result.spike_ids)
-        for neuron_id, state in self.neurons.items():
-            state.plasticity_step(1.0 if neuron_id in spikes else 0.0)
+        for neuron_id, neuron_state in self.neurons.items():
+            neuron_state.plasticity_step(1.0 if neuron_id in spikes else 0.0)
 
         for (pre_id, post_id), state in self.synapses.items():
             state.recover(self.config)
@@ -417,8 +417,8 @@ class NeuralTissueController:
         return spent
 
     def _run_consolidation(self) -> None:
-        for state in self.neurons.values():
-            state.consolidate()
+        for neuron_state in self.neurons.values():
+            neuron_state.consolidate()
         for state in self.synapses.values():
             state.consolidate(self.config)
 

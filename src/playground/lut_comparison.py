@@ -85,7 +85,9 @@ def fit_local_teacher(
     return model
 
 
-def evaluate(model: ConfidenceLUT, samples: Sequence[Sample]) -> tuple[int, int, int, int]:
+def evaluate(
+    model: ConfidenceLUT, samples: Sequence[Sample]
+) -> tuple[int, int, int, int]:
     """Return TN, FP, FN, TP; evaluation never mutates the trained model."""
     counts = [0, 0, 0, 0]
     for pattern, label in samples:
@@ -141,6 +143,7 @@ def fit_arm(
         learning=arm != "learning_off",
         shuffled_labels=arm == "shuffled",
     )
+
 
 def majority_baseline(
     train: Sequence[Sample], samples: Sequence[Sample]

@@ -5,7 +5,12 @@ from pathlib import Path
 
 import pytest
 
-from src.playground.fuzzy_lut_config import FuzzyLUTConfig, Q, configuration_schema, comparison_presets
+from src.playground.fuzzy_lut_config import (
+    FuzzyLUTConfig,
+    Q,
+    comparison_presets,
+    configuration_schema,
+)
 from src.playground.fuzzy_lut_hierarchy import FuzzyHierarchy
 
 
@@ -16,7 +21,10 @@ def test_config_roundtrip_and_effective_receipt():
     assert resolved["settings"] == config.settings()
     assert resolved["sha256"] == config.digest()
     assert "maximum_slope_q" in resolved["inactive"]
-    assert FuzzyLUTConfig.from_mapping(json.loads(example.read_text())).digest() == config.digest()
+    assert (
+        FuzzyLUTConfig.from_mapping(json.loads(example.read_text())).digest()
+        == config.digest()
+    )
     with pytest.raises(ValueError):
         FuzzyLUTConfig.from_mapping({"dimensions": 1, "mystery": 5})
     with pytest.raises(ValueError):
@@ -24,15 +32,21 @@ def test_config_roundtrip_and_effective_receipt():
     with pytest.raises(ValueError):
         FuzzyLUTConfig(dimensions=1, formation="GNG")
     with pytest.raises(ValueError):
-        FuzzyLUTConfig(dimensions=2, extrapolation_mode="local_slope", extrapolation_distance=10)
+        FuzzyLUTConfig(
+            dimensions=2, extrapolation_mode="local_slope", extrapolation_distance=10
+        )
 
 
 def test_alternative_interpolation_and_extrapolation_are_explicit():
     common = dict(dimensions=1, initial_radius=1024, minimum_radius=100)
     abstain = FuzzyHierarchy.from_config(FuzzyLUTConfig(**common))
-    slope = FuzzyHierarchy.from_config(FuzzyLUTConfig(
-        **common, extrapolation_mode="local_slope", extrapolation_distance=10000,
-    ))
+    slope = FuzzyHierarchy.from_config(
+        FuzzyLUTConfig(
+            **common,
+            extrapolation_mode="local_slope",
+            extrapolation_distance=10000,
+        )
+    )
     for model in (abstain, slope):
         model.observe_episode(0, ((0,),), (0,))
         model.observe_episode(1, ((32768,),), (30000,))
@@ -46,23 +60,34 @@ def test_alternative_interpolation_and_extrapolation_are_explicit():
 
 def test_distance_and_center_learning_switches_change_behavior():
     a = FuzzyHierarchy.from_config(FuzzyLUTConfig(dimensions=2, initial_radius=10000))
-    b = FuzzyHierarchy.from_config(FuzzyLUTConfig(
-        dimensions=2, initial_radius=10000, distance_metric="chebyshev",
-    ))
+    b = FuzzyHierarchy.from_config(
+        FuzzyLUTConfig(
+            dimensions=2,
+            initial_radius=10000,
+            distance_metric="chebyshev",
+        )
+    )
     a.observe_episode(0, ((0, 0),))
     b.observe_episode(0, ((0, 0),))
     assert not a.recall((15000, 0)).novel
     assert b.recall((15000, 0)).novel
-    e = FuzzyHierarchy.from_config(FuzzyLUTConfig(dimensions=1, formation="ema", center_learning_rate=0))
+    e = FuzzyHierarchy.from_config(
+        FuzzyLUTConfig(dimensions=1, formation="ema", center_learning_rate=0)
+    )
     e.observe_episode(0, ((0,),))
     e.observe_episode(1, ((4000,),))
     assert e.prototypes[0].center == (0,)
 
 
 def test_coactivation_and_temporal_sequence_are_separate_and_self_form():
-    model = FuzzyHierarchy.from_config(FuzzyLUTConfig(
-        dimensions=1, promotion_episodes=2, composition_episodes=2, sequence_episodes=2,
-    ))
+    model = FuzzyHierarchy.from_config(
+        FuzzyLUTConfig(
+            dimensions=1,
+            promotion_episodes=2,
+            composition_episodes=2,
+            sequence_episodes=2,
+        )
+    )
     for i in range(3):
         model.observe_episode(i, ((0,), (Q,)), ticks=(0, 0))
     assert model.promoted_coactivations == ((0, 1),)
@@ -75,23 +100,40 @@ def test_coactivation_and_temporal_sequence_are_separate_and_self_form():
 
 
 def test_negatives_omission_inhibition_and_credit_configuration():
-    c = FuzzyLUTConfig(dimensions=1, anti_hebbian_enabled=True,
-                       omission_policy="confirmed_failure", credit_decay_episodes=2)
+    c = FuzzyLUTConfig(
+        dimensions=1,
+        anti_hebbian_enabled=True,
+        omission_policy="confirmed_failure",
+        credit_decay_episodes=2,
+    )
     model = FuzzyHierarchy.from_config(c)
     model.observe_episode(0, ((0,), (Q,)))
-    assert model.observe_connection_feedback(0, 1, pre_active=True, post_active=False, post_expected=None) == 0
-    assert model.observe_connection_feedback(0, 1, pre_active=True, post_active=False, post_expected=False) < 0
+    assert (
+        model.observe_connection_feedback(
+            0, 1, pre_active=True, post_active=False, post_expected=None
+        )
+        == 0
+    )
+    assert (
+        model.observe_connection_feedback(
+            0, 1, pre_active=True, post_active=False, post_expected=False
+        )
+        < 0
+    )
     model.apply_confirmed_omission(0, 100)
     assert model.prototypes[0].credit == -100
     with pytest.raises(ValueError):
         FuzzyHierarchy(1).apply_confirmed_omission(0, 100)
-    off = FuzzyHierarchy.from_config(FuzzyLUTConfig(dimensions=1, negative_evidence=False, promotion_enabled=False))
+    off = FuzzyHierarchy.from_config(
+        FuzzyLUTConfig(dimensions=1, negative_evidence=False, promotion_enabled=False)
+    )
     off.observe_episode(0, ((0,),), (0,))
     off.observe_episode(1, ((0,),), (Q,))
     off.observe_episode(2, ((0,),), (0,))
     assert off.prototypes[0].opposition == 0
     assert not off.promoted
     assert off.recall((0,), higher_only=True).novel
+
 
 def test_schema_covers_every_configuration_and_presets_are_resolved():
     cfg = FuzzyLUTConfig(dimensions=1)
@@ -104,13 +146,21 @@ def test_schema_covers_every_configuration_and_presets_are_resolved():
     assert variants["bounded_extrapolation"].extrapolation_mode == "local_slope"
     assert variants["no_signed_reward"].inactive_fields()["credit_decay_episodes"]
     for variant in variants.values():
-        assert FuzzyLUTConfig.from_mapping(variant.settings()).digest() == variant.digest()
+        assert (
+            FuzzyLUTConfig.from_mapping(variant.settings()).digest() == variant.digest()
+        )
+
 
 def test_credit_timebase_window_intrinsic_and_no_feedback_are_distinct():
-    model = FuzzyHierarchy.from_config(FuzzyLUTConfig(
-        dimensions=1, feedback_source="intrinsic_prediction", credit_timebase="logical_ticks",
-        credit_decay_episodes=20, credit_window=200,
-    ))
+    model = FuzzyHierarchy.from_config(
+        FuzzyLUTConfig(
+            dimensions=1,
+            feedback_source="intrinsic_prediction",
+            credit_timebase="logical_ticks",
+            credit_decay_episodes=20,
+            credit_window=200,
+        )
+    )
     model.observe_episode(0, ((0,),))
     with pytest.raises(ValueError):
         model.apply_feedback(0, Q, delay_ticks=50)
@@ -122,11 +172,16 @@ def test_credit_timebase_window_intrinsic_and_no_feedback_are_distinct():
 
 
 def test_binding_cap_relevance_and_retirement_preserve_raw():
-    model = FuzzyHierarchy.from_config(FuzzyLUTConfig(
-        dimensions=1, promotion_episodes=2, binding_max_members=2,
-        binding_relevance="positive_feedback", pruning_policy="tombstone",
-        prune_credit_threshold=-10,
-    ))
+    model = FuzzyHierarchy.from_config(
+        FuzzyLUTConfig(
+            dimensions=1,
+            promotion_episodes=2,
+            binding_max_members=2,
+            binding_relevance="positive_feedback",
+            pruning_policy="tombstone",
+            prune_credit_threshold=-10,
+        )
+    )
     for i in range(3):
         model.observe_episode(i, ((0,), (Q,)), ticks=(0, 0))
     assert not model.promoted_coactivations

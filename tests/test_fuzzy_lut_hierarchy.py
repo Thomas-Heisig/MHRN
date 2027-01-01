@@ -43,7 +43,12 @@ def test_all_four_outcomes_and_negative_evidence():
     memory.observe_episode(4, ((Q,),), (Q,))
     memory.observe_episode(5, ((Q,),), (0,))
     assert [row.outcome for row in memory.archive] == [
-        "unknown_prediction", "TN", "FN", "unknown_prediction", "TP", "FP"
+        "unknown_prediction",
+        "TN",
+        "FN",
+        "unknown_prediction",
+        "TP",
+        "FP",
     ]
     assert memory.prototypes[0].support == 1
     assert memory.prototypes[0].opposition == 1
@@ -85,6 +90,7 @@ def test_backpressure_retains_prior_archive_and_is_explicit():
     assert 1 not in memory.episodes
     assert len(memory.prototypes) == 1
 
+
 def test_raw_journal_precedes_processing_and_pending_can_recover(tmp_path):
     journal = tmp_path / "raw.jsonl"
     memory = FuzzyHierarchy(1, max_prototypes=1, journal_path=journal)
@@ -93,8 +99,20 @@ def test_raw_journal_precedes_processing_and_pending_can_recover(tmp_path):
     assert memory.pending == {1}
     rows = [json.loads(line) for line in journal.read_text().splitlines()]
     assert rows == [
-        {"episode": 0, "targets": [None], "vectors": [[0]], "ticks": [0], "composition_target": None},
-        {"episode": 1, "targets": [Q], "vectors": [[Q]], "ticks": [0], "composition_target": None},
+        {
+            "episode": 0,
+            "targets": [None],
+            "vectors": [[0]],
+            "ticks": [0],
+            "composition_target": None,
+        },
+        {
+            "episode": 1,
+            "targets": [Q],
+            "vectors": [[Q]],
+            "ticks": [0],
+            "composition_target": None,
+        },
     ]
     assert len(memory.archive) == 1
     memory.max_prototypes = 2
@@ -103,6 +121,7 @@ def test_raw_journal_precedes_processing_and_pending_can_recover(tmp_path):
     assert len(journal.read_text().splitlines()) == 2
     with pytest.raises(FileExistsError):
         FuzzyHierarchy(1, journal_path=journal)
+
 
 def test_higher_level_analog_targets_and_configured_composition_fallback():
     model = FuzzyHierarchy(1, promotion_episodes=2, composition_episodes=2)

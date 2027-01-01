@@ -7,10 +7,24 @@ import json
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-from src.research.benchmark_exchange import capability_catalog
 from src.dashboard.network_design_api import post_design
-from src.playground.network_configurator import configuration_catalog, validate_network_plan
-from src.playground.signal_gate_graph import focused_cluster_example, active_n2_example, catalog as gate_catalog, compile_graph, example_graph, example_frame, learning_example_graph, learning_example_frame, threshold_example_graph, threshold_example_frame
+from src.playground.network_configurator import (
+    configuration_catalog,
+    validate_network_plan,
+)
+from src.playground.signal_gate_graph import (
+    active_n2_example,
+    compile_graph,
+    example_frame,
+    example_graph,
+    focused_cluster_example,
+    learning_example_frame,
+    learning_example_graph,
+    threshold_example_frame,
+    threshold_example_graph,
+)
+from src.playground.signal_gate_graph import catalog as gate_catalog
+from src.research.benchmark_exchange import capability_catalog
 
 ROOT = Path(__file__).resolve().parents[1]
 HTML = ROOT / "src/dashboard/static/network-configurator-preview.html"
@@ -37,7 +51,11 @@ class PreviewHandler(BaseHTTPRequestHandler):
         self.wfile.write(data)
 
     def _json(self, code: int, data: object) -> None:
-        self._respond(code, json.dumps(data, ensure_ascii=False, default=str).encode(), "application/json")
+        self._respond(
+            code,
+            json.dumps(data, ensure_ascii=False, default=str).encode(),
+            "application/json",
+        )
 
     def do_GET(self) -> None:
         if not self._local():
@@ -45,15 +63,35 @@ class PreviewHandler(BaseHTTPRequestHandler):
         if self.path in ("/", "/network-configurator-preview.html"):
             return self._respond(200, HTML.read_bytes(), "text/html; charset=utf-8")
         if self.path in ("/gates", "/signal-gate-room.html"):
-            return self._respond(200, (HTML.parent / "signal-gate-room.html").read_bytes(), "text/html; charset=utf-8")
+            return self._respond(
+                200,
+                (HTML.parent / "signal-gate-room.html").read_bytes(),
+                "text/html; charset=utf-8",
+            )
         if self.path == "/api/network-design/gate/catalog":
             return self._json(200, gate_catalog())
         if self.path == "/api/network-design/gate/learning-example":
-            return self._json(200, {"graph": learning_example_graph(), "frame": learning_example_frame()})
+            return self._json(
+                200,
+                {"graph": learning_example_graph(), "frame": learning_example_frame()},
+            )
         if self.path == "/api/network-design/gate/threshold-example":
-            return self._json(200, {"graph": threshold_example_graph(), "frame": threshold_example_frame()})
-        if self.path in ("/api/network-design/gate/focused-110-example", "/api/network-design/gate/n2-14-example"):
-            graph, frame = focused_cluster_example() if "focused-110" in self.path else active_n2_example()
+            return self._json(
+                200,
+                {
+                    "graph": threshold_example_graph(),
+                    "frame": threshold_example_frame(),
+                },
+            )
+        if self.path in (
+            "/api/network-design/gate/focused-110-example",
+            "/api/network-design/gate/n2-14-example",
+        ):
+            graph, frame = (
+                focused_cluster_example()
+                if "focused-110" in self.path
+                else active_n2_example()
+            )
             return self._json(200, {"graph": graph, "frame": frame})
         if self.path == "/api/network-design/gate/example":
             return self._json(200, {"graph": example_graph(), "frame": example_frame()})
@@ -66,7 +104,12 @@ class PreviewHandler(BaseHTTPRequestHandler):
     def do_POST(self) -> None:
         if not self._local():
             return self._json(403, {"error": "loopback only"})
-        if self.path not in ("/api/network-design/validate", "/api/network-design/gate/compile", "/api/network-design/gate/trace", "/api/network-design/recurrent/trace"):
+        if self.path not in (
+            "/api/network-design/validate",
+            "/api/network-design/gate/compile",
+            "/api/network-design/gate/trace",
+            "/api/network-design/recurrent/trace",
+        ):
             return self._json(404, {"error": "no execution endpoint"})
         try:
             length = int(self.headers.get("Content-Length", "0"))
@@ -75,8 +118,13 @@ class PreviewHandler(BaseHTTPRequestHandler):
             plan = json.loads(self.rfile.read(length))
             if self.path == "/api/network-design/gate/compile":
                 receipt = compile_graph(plan)
-            elif self.path in ("/api/network-design/gate/trace", "/api/network-design/recurrent/trace"):
-                receipt = post_design(self.path.removeprefix("/api/network-design/"), plan)
+            elif self.path in (
+                "/api/network-design/gate/trace",
+                "/api/network-design/recurrent/trace",
+            ):
+                receipt = post_design(
+                    self.path.removeprefix("/api/network-design/"), plan
+                )
             else:
                 receipt = validate_network_plan(plan)
         except (ValueError, KeyError, TypeError, OverflowError) as exc:

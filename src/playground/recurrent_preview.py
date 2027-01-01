@@ -15,9 +15,9 @@ from typing import Any, cast
 from src.acceleration.cuda.plasticity.contracts import REFERENCE_PLASTICITY_RULE_VERSION
 from src.acceleration.cuda.plasticity.reference import SynapseConfig
 from src.acceleration.cuda.recurrent import (
+    SUPPORTED_MODELS,
     CPUReferenceBackend,
     RecurrentInputs,
-    SUPPORTED_MODELS,
     cpu_recurrent_reference,
     recurrent_inputs_from_mapping,
     recurrent_inputs_to_mapping,
@@ -89,9 +89,7 @@ def recurrent_catalog() -> dict[str, Any]:
             for name in sorted(SUPPORTED_MODELS)
         },
         "synapse_defaults": {
-            k: v
-            for k, v in asdict(SynapseConfig()).items()
-            if v is not None
+            k: v for k, v in asdict(SynapseConfig()).items() if v is not None
         },
         "synapse_rule_versions": [REFERENCE_PLASTICITY_RULE_VERSION],
         "limits": {"neurons": MAX_NEURONS, "ticks": MAX_TICKS, "edges": MAX_EDGES},
@@ -115,12 +113,16 @@ def _wire_to_backend(config: dict[str, Any]) -> dict[str, Any]:
         for value in raw:
             if type(value) is str and value.isascii() and value.isdecimal():
                 if len(value) > 20 or (len(value) > 1 and value.startswith("0")):
-                    raise ValueError(f"{field} requires canonical decimal uint64 strings")
+                    raise ValueError(
+                        f"{field} requires canonical decimal uint64 strings"
+                    )
                 number = int(value)
             elif type(value) is int and 0 <= value <= 2**53 - 1:
                 number = value
             else:
-                raise ValueError(f"{field} requires exact decimal strings above 2**53-1")
+                raise ValueError(
+                    f"{field} requires exact decimal strings above 2**53-1"
+                )
             if not 0 <= number < 2**64:
                 raise ValueError(f"{field} outside uint64 range")
             converted.append(number)
@@ -173,17 +175,21 @@ def run_recurrent(settings: dict[str, Any]) -> dict[str, Any]:
     # absent from StepResult. Cross-check the interface against a separate call;
     # this is not an independent implementation or scientific replication.
     raw_oracle = cpu_recurrent_reference(inputs)
-    validate_recurrent_outputs(raw_oracle, n_neurons=inputs.n_neurons, ticks=inputs.ticks)
+    validate_recurrent_outputs(
+        raw_oracle, n_neurons=inputs.n_neurons, ticks=inputs.ticks
+    )
     oracle = cast(dict[str, list[float | int]], raw_oracle)
     logical_ids = backend.neuron_ids_in_dense_order()
-    traces = []
+    traces: list[dict[str, Any]] = []
     for index, step in enumerate(run.steps):
         start = index * inputs.n_neurons
         stop = start + inputs.n_neurons
         voltage = oracle["voltage"][start:stop]
         adaptation = oracle["adaptation"][start:stop]
         spikes = oracle["spikes"][start:stop]
-        expected_spikes = tuple(sorted(i for i, spike in zip(logical_ids, spikes) if spike))
+        expected_spikes = tuple(
+            sorted(i for i, spike in zip(logical_ids, spikes) if spike)
+        )
         if (
             step.tick != index + 1
             or tuple(step.spikes) != expected_spikes
@@ -204,22 +210,30 @@ def run_recurrent(settings: dict[str, Any]) -> dict[str, Any]:
             }
         )
 
-    edges = []
+    edges: list[dict[str, Any]] = []
     for target in range(inputs.n_neurons):
         for index in range(inputs.offsets[target], inputs.offsets[target + 1]):
             edges.append(
                 {
                     "index": index,
-                    "edge_id": str(inputs.edge_ids[index] if inputs.edge_ids else index),
+                    "edge_id": str(
+                        inputs.edge_ids[index] if inputs.edge_ids else index
+                    ),
                     "source": str(logical_ids[inputs.sources[index]]),
                     "target": str(logical_ids[target]),
                     "delay_ticks": inputs.delays[index],
                     "initial_weight": inputs.weights[index],
                     "final_weight": (
-                        oracle["weights"][index] if inputs.synapses else inputs.weights[index]
+                        oracle["weights"][index]
+                        if inputs.synapses
+                        else inputs.weights[index]
                     ),
-                    "eligibility": oracle["eligibility"][index] if inputs.synapses else None,
-                    "available": oracle["available"][index] if inputs.synapses else None,
+                    "eligibility": (
+                        oracle["eligibility"][index] if inputs.synapses else None
+                    ),
+                    "available": (
+                        oracle["available"][index] if inputs.synapses else None
+                    ),
                 }
             )
 
@@ -237,8 +251,10 @@ def run_recurrent(settings: dict[str, Any]) -> dict[str, Any]:
         "src/verification/parity/fingerprint.py",
     )
     result = {
-        "source_sha256": {name: sha256((root / name).read_bytes()).hexdigest()
-                          for name in source_files},
+        "source_sha256": {
+            name: sha256((root / name).read_bytes()).hexdigest()
+            for name in source_files
+        },
         "classification": "LOCAL_RECURRENT_ENGINEERING_PREVIEW",
         "scientific_evidence": False,
         "experiment_launch": False,

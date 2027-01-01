@@ -15,7 +15,13 @@ from src.playground.recurrent_preview import (
 
 def plan():
     return {
-        "regions": [{"id": "network", "engine": "native_recurrent", "settings": example_settings()}],
+        "regions": [
+            {
+                "id": "network",
+                "engine": "native_recurrent",
+                "settings": example_settings(),
+            }
+        ],
         "connections": [],
     }
 
@@ -46,16 +52,24 @@ def test_preview_plan_binds_validated_hash_and_rejects_mixed_plan():
     receipt = validate_network_plan(p)
     assert receipt["local_preview_allowed"] is True
     assert receipt["execution_allowed"] is False
-    out = post_design("recurrent/trace", {"plan": p, "plan_sha256": receipt["plan_sha256"]})
+    out = post_design(
+        "recurrent/trace", {"plan": p, "plan_sha256": receipt["plan_sha256"]}
+    )
     assert out["plan_sha256"] == receipt["plan_sha256"]
     p["regions"][0]["settings"]["weights"] = [0]
     with pytest.raises(ValueError, match="hash"):
-        post_design("recurrent/trace", {"plan": p, "plan_sha256": receipt["plan_sha256"]})
-    p["regions"].append({"id": "another", "engine": "native_recurrent", "settings": example_settings()})
+        post_design(
+            "recurrent/trace", {"plan": p, "plan_sha256": receipt["plan_sha256"]}
+        )
+    p["regions"].append(
+        {"id": "another", "engine": "native_recurrent", "settings": example_settings()}
+    )
     receipt = validate_network_plan(p)
     assert receipt["local_preview_allowed"] is False
     with pytest.raises(ValueError, match="single"):
-        post_design("recurrent/trace", {"plan": p, "plan_sha256": receipt["plan_sha256"]})
+        post_design(
+            "recurrent/trace", {"plan": p, "plan_sha256": receipt["plan_sha256"]}
+        )
 
 
 @pytest.mark.parametrize(
@@ -82,16 +96,25 @@ def test_preview_plasticity_records_actual_weight_and_eligibility():
     settings["weights"] = [2.0]
     settings["external"] = [400, 0, 0, 400] + [0.0] * 12
     settings["rewards"] = [0.0] * 8
-    settings["synapses"] = {"stdp": True, "stp": False, "reward_modulated": False, "weight_decay": 0.0}
+    settings["synapses"] = {
+        "stdp": True,
+        "stp": False,
+        "reward_modulated": False,
+        "weight_decay": 0.0,
+    }
     out = run_recurrent(settings)
     assert out["edges"][0]["final_weight"] > 2.0
     assert out["edges"][0]["eligibility"] is not None
     assert out["capabilities"]["plasticity_semantics"] != "CANONICAL"
 
+
 def test_preview_preserves_uint64_identity_across_json_roundtrip():
     settings = example_settings()
-    settings.update(neuron_ids=["18446744073709551615", "9007199254740993"],
-                    edge_ids=["18446744073709551614"], topology_identity_version=1)
+    settings.update(
+        neuron_ids=["18446744073709551615", "9007199254740993"],
+        edge_ids=["18446744073709551614"],
+        topology_identity_version=1,
+    )
     settings["external"] = [400, 400] + [0.0] * 14
     out = run_recurrent(settings)
     assert out["neuron_ids"] == settings["neuron_ids"]

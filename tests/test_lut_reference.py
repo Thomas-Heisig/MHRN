@@ -54,9 +54,7 @@ def create_reference(delay: int = 1) -> TickReference:
     for _ in range(5):
         first.reinforce(1, 1, 0)
         second.reinforce(2, 1, 0)
-    return TickReference(
-        [first, second], (0, 1), (DelayedEdge(0, 1, 1, delay),)
-    )
+    return TickReference([first, second], (0, 1), (DelayedEdge(0, 1, 1, delay),))
 
 
 @pytest.mark.parametrize("delay", [1, 2])
