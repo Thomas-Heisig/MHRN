@@ -233,7 +233,7 @@ def scaled_inference(weights: Weights, gain: int) -> tuple[dict[str, Any], Weigh
 
 
 def protocol() -> dict[str, Any]:
-    return {
+    payload = {
         "schema": SCHEMA,
         "status": "PROSPECTIVE_DIAGNOSTIC_DATA_CANDIDATE",
         "seeds": list(SEEDS),
@@ -269,6 +269,8 @@ def protocol() -> dict[str, Any]:
         ],
         "no_evid_promotion": True,
     }
+    # All embedded dataclass tuples use their canonical JSON wire representation.
+    return cast(dict[str, Any], json.loads(json.dumps(payload, allow_nan=False)))
 
 
 def source_identity() -> dict[str, Any]:
@@ -352,7 +354,7 @@ def analyze(rows: list[dict[str, Any]], controls_ok: bool) -> dict[str, Any]:
         and p <= 0.05
     )
     refute = controls_ok and all(
-        ix[s, "learning_on", 512]["no_output"] == 8 for s in SEEDS
+        ix[s, "learning_on", g]["no_output"] == 8 for s in SEEDS for g in GAINS
     )
     result = (
         "SUPPORTS_BOUNDED_TRANSMISSION_LIMIT_HYPOTHESIS"
