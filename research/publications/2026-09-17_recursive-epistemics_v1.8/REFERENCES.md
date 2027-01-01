@@ -253,3 +253,7 @@ Prüfumfang: primary_text_checked; geprüft am 2026-09-27. Primary eLife article
 ## Ergänzende Literatur und Gegenpositionen (01.01.2027, Arbeitsnachtrag)
 
 Ein [quellengeprüfter Literatur-Nachtrag](../../literature/LUT-PLASTICITY-COMPILERS-2027-01-01.md) ordnet zeitkodierte LUTs (Izhikevich 2025; Liang et al. 2022), anti-Hebbsche Stabilisierung und SAL (Baron et al. 2026; Gierlich et al. 2026), hierarchische Sequenzkomposition (Maes et al. 2021), präzisionsspezifische Compiler-Parität (García Gener und Rollón de Pinedo 2026), alternatives lokales Lernen (Wang et al. 2026; Kubo 2026; Nallani und Shah 2026) und Continual Learning (Hajizada et al. 2026) ein. Die dort aufgeführten Primärquellen, Einschränkungen und Gegenhypothesen sind Teil der Arbeitsfassung, nicht Teil der eingefrorenen empirischen Baseline.
+
+## Adaptive Schwellen und Aktivitätsfenster (Arbeitsnachtrag 01.01.2027)
+
+Glackin et al. (2011), Nguyen (2026, Preprint), Kumaresan und Sivasubramani (2026, Preprint), Mishra et al. (2025), Liu et al. (2026), Yang et al. (2026): [bibliografische Angaben, DOI, geprüfter Umfang und Abgrenzung](../../literature/ADAPTIVE-THRESHOLD-ACTIVITY-SCHEDULING-2027-01-01.md).

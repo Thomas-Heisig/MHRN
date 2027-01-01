@@ -188,3 +188,7 @@ This structure prevents literature authority, code existence and MHRN evidence f
 ## Ergänzende Quellen zur LUT-, Plastizitäts- und Compiler-Forschung (01.01.2027)
 
 [Verifizierte Primärquellen, Gegenpositionen und prospektive R7-Fragen](literature/LUT-PLASTICITY-COMPILERS-2027-01-01.md). Externe Befunde bleiben von MHRN-EVID getrennt.
+
+## Adaptive Schwellen und Publikationsplanung (01.01.2027)
+
+[Sechs weitere Primärquellen und R8-Fragen](literature/ADAPTIVE-THRESHOLD-ACTIVITY-SCHEDULING-2027-01-01.md) · [Drei Neuheitskandidaten R9 und Publikations-Abnahmepunkte](PUBLICATION-ROADMAP-2027-01-01.md).
