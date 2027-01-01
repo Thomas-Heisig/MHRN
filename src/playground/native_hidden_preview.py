@@ -38,6 +38,7 @@ KEYS = {
     "explore",
     "learning",
     "scalar",
+    "plasticity_scope",
 }
 
 
@@ -53,6 +54,7 @@ def example_settings() -> dict[str, Any]:
         "explore": False,
         "learning": False,
         "scalar": 0.0,
+        "plasticity_scope": "all",
     }
 
 
@@ -68,6 +70,7 @@ def hidden_catalog() -> dict[str, Any]:
         "explore": "target-blind output exploration current",
         "learning": "enable actual native eligibility and post-commit scalar update",
         "scalar": "explicit external scalar -1, 0 or +1 applied only after action; no label",
+        "plasticity_scope": "all edges or output_only (fixed explicit 96 native readout edges, 128 frozen sensory edges); CPU only",
     }
     defaults = example_settings()
     topology_graph = describe_circuit(build_circuit(initialize(defaults["seed"])))
@@ -123,6 +126,8 @@ def resolve_hidden(settings: dict[str, Any]) -> dict[str, Any]:
             raise ValueError(f"{key} must be a boolean")
     for key in ("offsets_a", "offsets_b"):
         effective[key] = _offsets(effective[key], key)
+    if effective["plasticity_scope"] not in ("all", "output_only"):
+        raise ValueError("unsupported CPU plasticity scope")
     scalar = effective["scalar"]
     if type(scalar) not in (int, float) or scalar not in (-1.0, 0.0, 1.0):
         raise ValueError("scalar must be -1, 0 or 1")
@@ -158,7 +163,11 @@ def run_hidden(settings: dict[str, Any]) -> dict[str, Any]:
         tuple(effective["offsets_b"]),
     )
     ep = commit(
-        state, sensory, explore=effective["explore"], learning=effective["learning"]
+        state,
+        sensory,
+        explore=effective["explore"],
+        learning=effective["learning"],
+        plasticity_scope=effective["plasticity_scope"],
     )
     trace = ep.commitment
     graph = describe_circuit(ep.circuit)
@@ -171,6 +180,13 @@ def run_hidden(settings: dict[str, Any]) -> dict[str, Any]:
         )
         for pre, post in ep.circuit.edges
     ]
+    mask = [
+        ep.engine.is_plastic(pre, post) if ep.engine is not None else False
+        for pre, post in ep.circuit.edges
+    ]
+    mask_manifest = (
+        ep.engine.plasticity_scope_manifest() if ep.engine is not None else None
+    )
     after, updates = feedback(ep, effective["scalar"])
     edges = [
         {
@@ -182,6 +198,7 @@ def run_hidden(settings: dict[str, Any]) -> dict[str, Any]:
             "initial_weight": syn["weight"],
             "final_weight": after.weights[i],
             "eligibility": eligibility[i],
+            "native_plasticity_enabled": mask[i],
             "available": None,
         }
         for i, syn in enumerate(synapses)
@@ -231,6 +248,8 @@ def run_hidden(settings: dict[str, Any]) -> dict[str, Any]:
         "action": trace.action,
         "post_commit_scalar": effective["scalar"],
         "weight_updates": updates,
+        "native_plasticity_scope": mask_manifest,
+        "plastic_edge_count": sum(mask),
         "eligibility_timing": "before scalar feedback",
         "next_episode_state": {
             "seed": after.seed,

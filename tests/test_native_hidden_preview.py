@@ -59,3 +59,28 @@ def test_signed_scalar_is_post_commit_and_no_task_keys():
     ):
         with pytest.raises(ValueError):
             run_hidden({**example_settings(), **bad})
+
+
+def test_native_hidden_preview_reports_actual_plasticity_mask() -> None:
+    s = example_settings()
+    s.update(
+        {
+            "learning": True,
+            "scalar": 1,
+            "plasticity_scope": "output_only",
+            "weights": [60.0] * 128 + [100.0] * 96,
+        }
+    )
+    result = run_hidden(s)
+    assert result["plastic_edge_count"] == 96
+    assert all(
+        not e["native_plasticity_enabled"] and e["initial_weight"] == e["final_weight"]
+        for e in result["edges"][:128]
+    )
+    assert all(e["native_plasticity_enabled"] for e in result["edges"][128:])
+    assert (
+        result["weight_updates"] > 0
+        and result["effective"]["plasticity_scope"] == "output_only"
+    )
+    with pytest.raises(ValueError, match="scope"):
+        run_hidden({**s, "plasticity_scope": "unsupported"})
