@@ -1,5 +1,8 @@
 /* Experiment Laboratory — flat, route-isolated research workflow */
 .experiment-lab {
+  /* Match the application palette in both paper and night-paper themes. */
+  --paper-1: var(--paper);
+  --rule-1: var(--rule);
   display: grid;
   gap: 12px;
   min-width: 0;
@@ -42,7 +45,7 @@
   font: 600 .64rem/1.2 var(--font-mono, ui-monospace, monospace);
   letter-spacing: .08em;
   text-transform: uppercase;
-  color: var(--ink-4, #746c62);
+  color: var(--ink-3, #5f584f);
 }
 
 .experiment-lab-header-state strong {
@@ -54,27 +57,36 @@
 
 .experiment-lab-nav {
   display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 112px), 1fr));
   gap: 0;
   border: 1px solid var(--rule-2, #b7ad9f);
   background: var(--paper-1, #f4efe6);
-  overflow-x: auto;
+  overflow: visible;
 }
 
 .experiment-lab-nav button {
-  min-width: 112px;
+  min-width: 0;
+  overflow-wrap: anywhere;
   min-height: 44px;
   padding: 7px 10px;
   border: 0;
   border-right: 1px solid var(--rule-1, #d3cabd);
   background: transparent;
   color: var(--ink-3, #5f584f);
-  font: 650 .69rem/1.15 var(--font-ui, system-ui, sans-serif);
+  font: 650 .78rem/1.3 var(--font-ui, system-ui, sans-serif);
   cursor: pointer;
   text-align: left;
 }
 
 .experiment-lab-nav button:last-child { border-right: 0; }
+.experiment-lab-nav button:focus-visible,
+.experiment-lab-stage-map button:focus-visible,
+.experiment-lab-panel:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -3px;
+  z-index: 1;
+}
+.experiment-lab-nav button[aria-selected="true"] { text-decoration: underline; text-underline-offset: .24em; }
 .experiment-lab-nav button:hover { background: var(--paper-2, #ebe4d8); color: var(--ink, #1a1714); }
 .experiment-lab-nav button.active {
   background: var(--paper-2, #ebe4d8);
@@ -87,7 +99,7 @@
   margin-bottom: 3px;
   font: 700 .58rem/1 var(--font-mono, ui-monospace, monospace);
   letter-spacing: .1em;
-  color: var(--ink-4, #746c62);
+  color: var(--ink-3, #5f584f);
 }
 
 .experiment-lab-panels { min-width: 0; }
@@ -968,14 +980,15 @@
 }
 
 @media (max-width: 1100px) {
-  .experiment-lab-nav { grid-template-columns: repeat(4, minmax(140px, 1fr)); }
   .experiment-lab-stage-map { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 760px) {
   .experiment-lab-header { align-items: start; flex-direction: column; }
   .experiment-lab-header-state { width: 100%; justify-content: space-between; }
-  .experiment-lab-nav { grid-template-columns: repeat(7, minmax(132px, 1fr)); }
+  .experiment-lab-nav { grid-template-columns: repeat(auto-fit, minmax(min(100%, 112px), 1fr)); }
+  .experiment-lab-header-state { flex-wrap: wrap; }
+  .experiment-lab-header-state span { min-width: 0; }
   .experiment-lab-stage-map { grid-template-columns: 1fr; }
   .experiment-lab-panel { padding: 13px; }
   .experiment-lab-panel .workflow-form-grid { grid-template-columns: 1fr; }
@@ -1002,3 +1015,11 @@
   .experiment-lab-nav { display: none; }
   .experiment-lab-panel[hidden] { display: none !important; }
 }
+
+/* Two paths, one workspace; no classification or automatic transitions. */
+.experiment-lab-mode { display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:8px; }
+.experiment-lab-mode>button,.experiment-lab-mode>a {display:grid;align-content:center;gap:4px;padding:12px;text-align:left;min-height:64px;color:var(--ink);background:var(--paper-2);border:1px solid var(--rule-2);border-radius:var(--r-md);font-weight:650;text-decoration:none;}
+.experiment-lab-mode small {font-size:.75rem;color:var(--ink-3);font-weight:400;}
+.experiment-lab-mode>button[aria-pressed=true] {border-left:4px solid var(--accent);text-decoration:underline;text-underline-offset:.2em;}
+.experiment-lab-mode>:focus-visible {outline:2px solid var(--accent);outline-offset:2px;}
+#registered-labor {display:grid;gap:12px;min-width:0;}

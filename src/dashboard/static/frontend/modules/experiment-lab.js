@@ -1,5 +1,7 @@
 "use strict";
 
+import { initModelLab } from "./model-lab.js";
+
 const LAB_STORAGE_KEY = "mhrn-science-experiment-lab-stage-v1";
 
 const LAB_STAGES = Object.freeze([
@@ -13,6 +15,7 @@ const LAB_STAGES = Object.freeze([
 ]);
 
 let activeStage = restoreStage();
+let labMode = "registered";
 let observer = null;
 let scheduled = false;
 let initialized = false;
@@ -46,7 +49,7 @@ function stageMarkup(stage) {
       </div>
       <div class="experiment-lab-boundary"><strong>Wissenschaftliche Grenze</strong><span>DATA → Analyse → Human Review → EVIDENCE. AI-Ausgaben bleiben Interpretation und werden nicht automatisch zu Evidenz.</span></div>`
     : `<div class="experiment-lab-mount" data-lab-mount="${stage.id}"></div>`;
-  return `<section class="card experiment-lab-panel" data-lab-stage="${stage.id}" aria-labelledby="experiment-lab-title-${stage.id}"${stage.id === "overview" ? "" : " hidden"}>
+  return `<section id="experiment-lab-${stage.id}" class="card experiment-lab-panel" data-lab-stage="${stage.id}" role="tabpanel" tabindex="0" aria-labelledby="experiment-lab-tab-${stage.id}"${stage.id === "overview" ? "" : " hidden"}>
     <header class="experiment-lab-panel-title"><div><span class="workspace-kicker">${stage.number} / EXPERIMENT LAB</span><h3 id="experiment-lab-title-${stage.id}">${stage.title}</h3><p>${stage.description}</p></div></header>
     ${extra}
   </section>`;
@@ -68,25 +71,59 @@ function ensureLabShell() {
     lab.className = "experiment-lab";
     lab.innerHTML = `
       <header class="experiment-lab-header">
-        <div><span class="workspace-kicker">02 · WISSENSCHAFT / EXPERIMENTE</span><h2>Experiment-Labor</h2><p>Die zentrale Arbeitsfläche für registrierte, reproduzierbare Experimente – in der tatsächlichen Reihenfolge des wissenschaftlichen Ablaufs.</p></div>
+        <div><span class="workspace-kicker">02 · WISSENSCHAFT / EXPERIMENTE</span><h2>Forschungs- &amp; Modell-Labor</h2><p>Zwei getrennte Wege: registrierte Wissenschaft mit Review und interaktive native Modell-Praxis ohne Evidenz.</p></div>
         <div class="experiment-lab-header-state"><span>Quelle<strong>Registry + Runtime</strong></span><span>Grenze<strong>Human Review</strong></span></div>
       </header>
+      <div class="experiment-lab-mode" role="group" aria-label="Labor-Arbeitsbereich">
+        <button type="button" data-lab-mode="registered" aria-pressed="true" aria-controls="registered-labor">Registrierte Experimente <small>Frage → Plan → Ausführung → Review</small></button>
+        <button type="button" data-lab-mode="model" aria-pressed="false" aria-controls="interactive-model-labor">Modell-Labor <small>Native Praxis · lernen und prüfen</small></button>
+        <a href="#mhrn/playground/overview">Experimentierlabor / PAN <small>Freie Modelle, CUDA, Feedback</small></a>
+      </div>
+      <div id="registered-labor">
       <nav class="experiment-lab-nav" role="tablist" aria-label="Experiment-Labor Schritte">
-        ${LAB_STAGES.map((stage) => `<button type="button" role="tab" data-lab-stage-button="${stage.id}" aria-controls="experiment-lab-${stage.id}" aria-selected="${String(stage.id === activeStage)}"><span>${stage.number}</span>${stage.label}</button>`).join("")}
+        ${LAB_STAGES.map((stage) => `<button id="experiment-lab-tab-${stage.id}" type="button" role="tab" data-lab-stage-button="${stage.id}" aria-controls="experiment-lab-${stage.id}" aria-selected="${String(stage.id === activeStage)}"><span>${stage.number}</span>${stage.label}</button>`).join("")}
       </nav>
-      <div class="experiment-lab-panels">${LAB_STAGES.map(stageMarkup).join("")}</div>`;
+      <div class="experiment-lab-panels">${LAB_STAGES.map(stageMarkup).join("")}</div></div>
+      <section id="interactive-model-labor" class="model-lab" aria-label="Interaktives Modell-Labor" hidden inert></section>`;
 
     const source = byId("experiment-workflow");
     if (source) source.insertAdjacentElement("beforebegin", lab);
     else host.prepend(lab);
 
     lab.addEventListener("click", (event) => {
+      const mode = event.target.closest("[data-lab-mode]");
+      if (mode) { selectLabMode(mode.dataset.labMode); return; }
       const target = event.target.closest("[data-lab-stage-button], [data-lab-jump]");
       if (!target) return;
-      selectExperimentLabStage(target.dataset.labStageButton || target.dataset.labJump, { scroll: Boolean(target.dataset.labJump) });
+      selectExperimentLabStage(target.dataset.labStageButton || target.dataset.labJump, { scroll: Boolean(target.dataset.labJump), focus: Boolean(target.dataset.labJump) });
+    });
+    // ARIA tabs use roving tabindex: Arrow*, Home and End support keyboard navigation.
+    lab.querySelector(".experiment-lab-nav").addEventListener("keydown", (event) => {
+      const current = event.target.closest("[data-lab-stage-button]");
+      if (!current) return;
+      const tabs = [...lab.querySelectorAll("[data-lab-stage-button]")];
+      const index = tabs.indexOf(current);
+      let next;
+      if (event.key === "ArrowRight" || event.key === "ArrowDown") next = (index + 1) % tabs.length;
+      else if (event.key === "ArrowLeft" || event.key === "ArrowUp") next = (index + tabs.length - 1) % tabs.length;
+      else if (event.key === "Home") next = 0;
+      else if (event.key === "End") next = tabs.length - 1;
+      else return;
+      event.preventDefault();
+      selectExperimentLabStage(tabs[next].dataset.labStageButton, { focus: true });
     });
   }
   return lab;
+}
+
+function selectLabMode(mode) {
+  if (mode !== "model" && mode !== "registered") return;
+  labMode = mode;
+  for (const button of document.querySelectorAll("[data-lab-mode]")) button.setAttribute("aria-pressed", String(button.dataset.labMode === mode));
+  setVisibility(byId("registered-labor"), mode === "registered");
+  const model = byId("interactive-model-labor");
+  setVisibility(model, mode === "model");
+  if (mode === "model") initModelLab(model);
 }
 
 function mount(stageId) {
@@ -190,7 +227,7 @@ function scheduleOrganize() {
   });
 }
 
-export function selectExperimentLabStage(stageId, { scroll = false, persist = true } = {}) {
+export function selectExperimentLabStage(stageId, { scroll = false, persist = true, focus = false } = {}) {
   if (!LAB_STAGES.some((stage) => stage.id === stageId)) stageId = "overview";
   activeStage = stageId;
   if (persist) persistStage(stageId);
@@ -205,7 +242,11 @@ export function selectExperimentLabStage(stageId, { scroll = false, persist = tr
     button.tabIndex = active ? 0 : -1;
   });
 
-  if (scroll) byId("mhrn-experiment-lab")?.scrollIntoView({ block: "start", behavior: "smooth" });
+  if (focus) byId(`experiment-lab-tab-${stageId}`)?.focus({ preventScroll: true });
+  if (scroll) {
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    byId("mhrn-experiment-lab")?.scrollIntoView({ block: "start", behavior: reduced ? "auto" : "smooth" });
+  }
 }
 
 export function initExperimentLab() {
@@ -230,10 +271,19 @@ export function initExperimentLab() {
 
   document.addEventListener("brain5d:experiment-progress", (event) => {
     const detail = event.detail || {};
-    if (detail.active) selectExperimentLabStage("run");
-    else if (Number(detail.progress || 0) >= 100) selectExperimentLabStage("results");
+    syncRunStatus();
+    // Do not steal focus or tab selection while the user is inspecting another route/stage.
+    const inLab = document.body.dataset.currentArea === "science" && document.body.dataset.currentRoute === "experiments";
+    if (inLab && labMode === "registered" && !detail.active && activeStage === "run" && Number(detail.progress || 0) >= 100) {
+      const focus = Boolean(document.activeElement?.closest("[data-lab-stage=run]"));
+      selectExperimentLabStage("results", { focus });
+    }
   });
 
-  document.addEventListener("mhrn:research-review-completed", () => selectExperimentLabStage("evidence"));
-  window.MHRNExperimentLab = { selectStage: selectExperimentLabStage, stages: LAB_STAGES };
+  document.addEventListener("mhrn:research-review-completed", () => {
+    if (document.body.dataset.currentArea === "science" && document.body.dataset.currentRoute === "experiments" && activeStage === "evidence") {
+      selectExperimentLabStage("evidence", { persist: false });
+    }
+  });
+  window.MHRNExperimentLab = { selectStage: (stage, options) => { selectLabMode("registered"); selectExperimentLabStage(stage, options); }, stages: LAB_STAGES };
 }

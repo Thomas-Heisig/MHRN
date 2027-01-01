@@ -31,6 +31,7 @@ from __future__ import annotations
 import argparse
 import base64
 import datetime
+import ipaddress
 import json
 import math
 import os
@@ -116,6 +117,7 @@ from .live_projection import (
     compute_rate_histogram,
     compute_spike_raster,
 )
+from .model_lab_api import ModelLabService
 from .models import (
     ExperimentSession,
     JSONScalar,
@@ -232,6 +234,7 @@ class DashboardServer(ThreadingHTTPServer):
         super().__init__(address, DashboardRequestHandler)
 
         self.dashboard_state = state
+        self.model_lab = ModelLabService()
         self.heatmap_source = heatmaps
         self.structural_bridge = structural_bridge
         self.docs_source = docs_source
@@ -317,6 +320,33 @@ class DashboardRequestHandler(BaseHTTPRequestHandler):
 
         return bridge
 
+    def _model_lab_local_only(self) -> bool:
+        """Reject non-loopback, DNS-rebinding and cross-origin model requests."""
+        try:
+            if not ipaddress.ip_address(self.client_address[0]).is_loopback:
+                return False
+            host = self.headers.get("Host", "")
+            target = urlparse(f"http://{host}")
+            if (
+                target.hostname not in {"localhost", "127.0.0.1", "::1"}
+                or target.port != self.dashboard_server.server_address[1]
+                or target.path
+                or target.params
+                or target.query
+                or target.fragment
+                or target.username is not None
+            ):
+                return False
+            origin = self.headers.get("Origin")
+            if origin is not None and origin != f"http://{host}":
+                return False
+            return self.headers.get("Sec-Fetch-Site", "same-origin") in {
+                "same-origin",
+                "none",
+            }
+        except ValueError:
+            return False
+
     # ========================================================================
     # GET
     # ========================================================================
@@ -331,6 +361,19 @@ class DashboardRequestHandler(BaseHTTPRequestHandler):
             # ----------------------------------------------------------------
             # Playground API — non-canonical, non-evidential
             # ----------------------------------------------------------------
+
+            if path.startswith("/api/model-lab/"):
+                if not self._model_lab_local_only():
+                    self._send_json(
+                        {"error": "Model lab is local-only"}, HTTPStatus.FORBIDDEN
+                    )
+                elif path == "/api/model-lab/status" and not query:
+                    self._send_json(
+                        cast(Mapping[str, JSONValue], server.model_lab.status())
+                    )
+                else:
+                    self._send_api_not_found(path)
+                return
 
             if path.startswith("/api/playground/"):
                 payload = get_playground(path)
@@ -856,6 +899,47 @@ class DashboardRequestHandler(BaseHTTPRequestHandler):
             # ----------------------------------------------------------------
             # Playground API — non-canonical, non-evidential
             # ----------------------------------------------------------------
+
+            if path.startswith("/api/model-lab/"):
+                if not self._model_lab_local_only():
+                    self._send_json(
+                        {"error": "Model lab is local-only"}, HTTPStatus.FORBIDDEN
+                    )
+                    return
+                if parsed.query or path.removeprefix("/api/model-lab/") not in {
+                    "practice/new",
+                    "practice/train",
+                    "practice/predict",
+                    "practice/close",
+                    "practice/save",
+                    "practice/load",
+                    "practice/reset",
+                    "reference/predict",
+                }:
+                    self._send_api_not_found(path)
+                    return
+                if int(self.headers.get("Content-Length", "0")) > 8192:
+                    self._send_json(
+                        {"error": "Model lab request too large"},
+                        HTTPStatus.REQUEST_ENTITY_TOO_LARGE,
+                    )
+                    return
+                if (
+                    path != "/api/model-lab/practice/close"
+                    and self.dashboard_server.dashboard_state.snapshot().experiment_state.active_session
+                    is not None
+                ):
+                    self._send_json(
+                        {"error": "Active experiment session; pause model practice"},
+                        HTTPStatus.CONFLICT,
+                    )
+                    return
+                body = self._read_json_object()
+                result = self.dashboard_server.model_lab.post(
+                    path.removeprefix("/api/model-lab/"), body
+                )
+                self._send_json(cast(Mapping[str, JSONValue], result))
+                return
 
             if path.startswith("/api/playground/"):
                 body = self._read_json_object()
