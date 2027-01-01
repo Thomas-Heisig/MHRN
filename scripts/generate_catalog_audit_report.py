@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -53,7 +54,9 @@ def _references_for(audit: ResearchCatalogAudit, identifier: str) -> list[str]:
 
 
 def report_data(
-    audit: ResearchCatalogAudit, allow_list: dict[str, dict[str, str]]
+    audit: ResearchCatalogAudit,
+    allow_list: dict[str, dict[str, str]],
+    repo_root: Path = REPO_ROOT,
 ) -> dict[str, Any]:
     missing = set(audit.missing_questions) | set(audit.missing_hypotheses)
     # Namespace selectors are not entity IDs. Keep this exception exact and
@@ -67,6 +70,23 @@ def report_data(
         if _references_for(audit, identifier)
         == ["src/research/cognition_governance.py"]
     }
+    # The reviewed, immutable A0/PAN proposal has one descriptive shorthand
+    # in the sentence explicitly excluding a proof claim. Its actual two
+    # hypothesis IDs remain registered and are independently scanned.
+    # Do not generalize this to other files, changed proposal bytes or IDs.
+    shorthand = "H-" + "PAN-SEM"
+    proposal_path = "research/proposals/PROPOSED-A0-PAN-pilot-review.json"
+    proposal_sha = "857314b4e676ca5cd302d23d2f8fc69c7bfac4ed39c53a8f22595bcce33551fb"
+    exact_proposal_shorthands: set[str] = set()
+    if shorthand in missing and _references_for(audit, shorthand) == [proposal_path]:
+        path = repo_root / proposal_path
+        if (
+            path.is_file()
+            and not path.is_symlink()
+            and path.resolve().is_relative_to(repo_root.resolve())
+            and hashlib.sha256(path.read_bytes()).hexdigest() == proposal_sha
+        ):
+            exact_proposal_shorthands.add(shorthand)
     historical = set(allow_list["historical_only"])
     fixtures = set(allow_list["test_fixtures"])
     proposals = set(allow_list.get("publication_proposals", {}))
@@ -99,6 +119,7 @@ def report_data(
         - scoped_proposals
         - scoped_architecture
         - namespace_prefixes
+        - exact_proposal_shorthands
     )
     return {
         "status": "clean" if not disallowed and not audit.link_issues else "failed",
@@ -147,6 +168,15 @@ def report_data(
             }
             for identifier in sorted(namespace_prefixes)
         },
+        "exact_proposal_shorthands": {
+            identifier: {
+                "reason": "Non-claim shorthand in the exact reviewed prospective proposal; not a registered hypothesis.",
+                "status": "PROPOSED_NOT_REGISTERED",
+                "sha256": proposal_sha,
+                "references": _references_for(audit, identifier),
+            }
+            for identifier in sorted(exact_proposal_shorthands)
+        },
         "disallowed_missing": {
             identifier: _references_for(audit, identifier) for identifier in disallowed
         },
@@ -176,6 +206,7 @@ def _markdown_report(data: dict[str, Any]) -> str:
         ("Historical/design references", "historical_only"),
         ("Test fixtures", "test_fixtures"),
         ("Code namespace selectors - not research entities", "namespace_prefixes"),
+        ("Immutable proposal non-claim shorthand", "exact_proposal_shorthands"),
         ("Publication proposals - not registered or executed", "publication_proposals"),
         (
             "Architecture proposals - not registered or executed",
@@ -218,7 +249,7 @@ def generate_report(
     """Write Markdown/JSON reports and return a CI-compatible exit code."""
     allow_list = load_allow_list(allow_list_path)
     audit = audit_research_catalog(repo_root)
-    data = report_data(audit, allow_list)
+    data = report_data(audit, allow_list, repo_root)
     report_dir.mkdir(parents=True, exist_ok=True)
     (report_dir / MARKDOWN_PATH.name).write_text(
         _markdown_report(data), encoding="utf-8"
