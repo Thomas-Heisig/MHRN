@@ -184,3 +184,7 @@ For each mechanism section, authors should explicitly separate:
 5. **interpretation and limits**.
 
 This structure prevents literature authority, code existence and MHRN evidence from being conflated.
+
+## Ergänzende Quellen zur LUT-, Plastizitäts- und Compiler-Forschung (01.01.2027)
+
+[Verifizierte Primärquellen, Gegenpositionen und prospektive R7-Fragen](literature/LUT-PLASTICITY-COMPILERS-2027-01-01.md). Externe Befunde bleiben von MHRN-EVID getrennt.
