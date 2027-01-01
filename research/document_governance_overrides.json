@@ -75,6 +75,15 @@
       "evidence_role": "planning_only",
       "rationale": "Tracks intentionally non-release-blocking roadmap programmes."
     },
+    "research/reports/cloud-import-20270101": {
+      "kind": "imported_research_context",
+      "status": "archive",
+      "authority": "owner_imported_provenance_and_technical_context",
+      "mutability": "immutable_imported_bytes",
+      "citation": "cite_original_commit_path_digest_and_underlying_manifest",
+      "evidence_role": "contextual_review_or_planning_not_accepted_evidence",
+      "rationale": "The dated owner-supplied import contains provenance, technical reviews, diagnostics and prospective planning. Preserve original bytes; classification describes file role only, never human review, scientific validation, accepted EVID, or independent replication. Assess each claim against its underlying source manifest and actual review separately."
+    },
     "research/publication_update_authorization.json": {
       "kind": "authorization_artifact",
       "status": "current",
