@@ -1,0 +1,45 @@
+VERIFIED 5280 replays 1008 controls {'validation': 48, 'holdout': 48} SHA 1badacd1eb229bb3a2a91dbcbf1e0707b4eadde1ccaba5f6c6175e985ef84939
+{
+  "classification": "LOCAL_CONFIRMATION_DATA_CANDIDATE_REQUIRES_REVIEW",
+  "all_predeclared_requirements_met": true,
+  "requirements": {
+    "measurement_controls_and_integrity": true,
+    "primary_accuracy": true,
+    "seed_robustness": true,
+    "scale_robustness": true,
+    "off_sham_numeric": true,
+    "random_and_permutation_numeric": true,
+    "all_primary_holm": true
+  },
+  "correct_total_by_condition": {
+    "learning_on": 562,
+    "learning_off": 0,
+    "sham_replay": 0,
+    "random_label": 82,
+    "permuted_weights": 112
+  },
+  "learning_correct_by_scale": {
+    "1.0": 187,
+    "0.85": 188,
+    "1.15": 187
+  },
+  "raw_p": {
+    "learning_off": 5.960464477539063e-08,
+    "sham_replay": 5.960464477539063e-08,
+    "random_label": 5.960464477539063e-08,
+    "permuted_weights": 5.960464477539063e-08
+  },
+  "holm_p": {
+    "learning_off": 2.384185791015625e-07,
+    "permuted_weights": 2.384185791015625e-07,
+    "random_label": 2.384185791015625e-07,
+    "sham_replay": 2.384185791015625e-07
+  },
+  "descriptive_seed_mean_accuracy": 0.9756944444444444,
+  "descriptive_t95_seed_interval": [
+    0.9549954669172019,
+    0.9963934219716869
+  ],
+  "scope": "fixed-gain teacher-supervised association between two known families; new seeds and novel partial patterns with jittered amplitudes, not autonomous Boolean or unseen class learning",
+  "evidence_promoted": false
+}

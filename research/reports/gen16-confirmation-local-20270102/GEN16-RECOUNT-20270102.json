@@ -1,0 +1,3631 @@
+{
+  "analysis_sha256": "ad50e0242d6d1cc1ec6cae0e05997f4a8ee4a06439247fc3e66fb030046af091",
+  "classification": "AI_TECHNICAL_RECOUNT_NOT_HUMAN_REVIEW_NOT_EVID",
+  "complete": true,
+  "controls": {
+    "holdout": 48,
+    "validation": 48
+  },
+  "episodes_recounted": 5280,
+  "frozen_sha256": "1da3559bdfed30699f4ab544a3c7c5df343a7437cdb625409011e9288b181682",
+  "hashes": [
+    {
+      "bytes": 113760,
+      "path": "seed-95301.jsonl.gz",
+      "sha256": "57573ff030e49adc33d0b53c653746e75a0f672d1302e3157417d3b781247669"
+    },
+    {
+      "bytes": 111739,
+      "path": "seed-95302.jsonl.gz",
+      "sha256": "8cbccfd6424018b70a2ce96170d8f7e2c84cc0613469777a7b7a7e7adea2dad9"
+    },
+    {
+      "bytes": 111051,
+      "path": "seed-95303.jsonl.gz",
+      "sha256": "a98cdb7642aee6d75d48171f502f8cbb3446c3f120fd8d17bd8e717cba25690e"
+    },
+    {
+      "bytes": 112261,
+      "path": "seed-95304.jsonl.gz",
+      "sha256": "00635bb77f2df9c3e4eacda11f38eb3a716c0044876a4c079e00021ad3115c64"
+    },
+    {
+      "bytes": 113043,
+      "path": "seed-95305.jsonl.gz",
+      "sha256": "b2c4c8e636f6c15f3ade5f9da92c315ab35045e03312ec45137e67bd2d9cf5d8"
+    },
+    {
+      "bytes": 111319,
+      "path": "seed-95306.jsonl.gz",
+      "sha256": "12fbd64b1f85f3598ae6d0535d038724e116148a975334fa27484fc179e0dc97"
+    },
+    {
+      "bytes": 112041,
+      "path": "seed-95307.jsonl.gz",
+      "sha256": "79e9c92f71845c64fbc8997e5fb24a0b884c117040ab9fb33cf76e1a5032f4a5"
+    },
+    {
+      "bytes": 114221,
+      "path": "seed-95308.jsonl.gz",
+      "sha256": "845bd38fc91911719ef5c57505b4ee2ee74b83acaf76973d4028589b3f4d02f5"
+    },
+    {
+      "bytes": 112422,
+      "path": "seed-95309.jsonl.gz",
+      "sha256": "dc53fca1fab927cb28364731534b9a0654d88a5926011f53491803e850b17929"
+    },
+    {
+      "bytes": 111606,
+      "path": "seed-95310.jsonl.gz",
+      "sha256": "f7471b857d8f575fab626b8cbe806d6eb54d45d98518d6bf1c34ec37f849fef9"
+    },
+    {
+      "bytes": 112598,
+      "path": "seed-95311.jsonl.gz",
+      "sha256": "72067f1326ba629e59f169c530f1dada9b2a2abcca5aaa59b708e2a7d2074da1"
+    },
+    {
+      "bytes": 111475,
+      "path": "seed-95312.jsonl.gz",
+      "sha256": "473d89a49d6bb657144c1ad52f6eda76ab577a6a93b5906945c35b426710b5eb"
+    },
+    {
+      "bytes": 112032,
+      "path": "seed-95313.jsonl.gz",
+      "sha256": "7d224a6cde6f6089335c97f16d7d779931f63709d5d1f1390c1226886be13b44"
+    },
+    {
+      "bytes": 112400,
+      "path": "seed-95314.jsonl.gz",
+      "sha256": "bb0859247f8c5cd37008bd4fb5c1c75a3a67ba04847dbb0c7f17ca08b13974d8"
+    },
+    {
+      "bytes": 112231,
+      "path": "seed-95315.jsonl.gz",
+      "sha256": "26643bfcfc56fd072cb5134a5133187b4119cf72409e146e3d808f6e78a7e0a8"
+    },
+    {
+      "bytes": 112706,
+      "path": "seed-95316.jsonl.gz",
+      "sha256": "de466116692527f0acafd6e63e6660e924f82fae7f3dbcfca636e3996829aa3a"
+    },
+    {
+      "bytes": 111570,
+      "path": "seed-95317.jsonl.gz",
+      "sha256": "95fcf83b1cec2ab78ecd5f8827cba66b39bae2ac333abdc5827e98cda3a481a2"
+    },
+    {
+      "bytes": 112734,
+      "path": "seed-95318.jsonl.gz",
+      "sha256": "4993873e334e984bb21dcb8910d0af8ee46145e47584ba3b4ee414e4afdfb5d3"
+    },
+    {
+      "bytes": 111904,
+      "path": "seed-95319.jsonl.gz",
+      "sha256": "add4a29aecea0553fe9a6a39757d77fb717e31e300207cbc29430d91f2380a7e"
+    },
+    {
+      "bytes": 112510,
+      "path": "seed-95320.jsonl.gz",
+      "sha256": "b2c9427a0bfaa35e107b15aa039ee9be201e766833db2142220d0ab3014df82b"
+    },
+    {
+      "bytes": 112453,
+      "path": "seed-95321.jsonl.gz",
+      "sha256": "56f6c67ceb0ab679eba6bf0335ee7ed5dd8e31ef0f31a216f5420f8ea872e005"
+    },
+    {
+      "bytes": 112821,
+      "path": "seed-95322.jsonl.gz",
+      "sha256": "6d283777aa65943badfe1ffad24dbdaa0e43b1b36dacfe730b9be0a00f4a4f0d"
+    },
+    {
+      "bytes": 112857,
+      "path": "seed-95323.jsonl.gz",
+      "sha256": "308aa4cf5b6c877d62bf4ef555c2c8315c98eff6807882ac883260b08f77409d"
+    },
+    {
+      "bytes": 112262,
+      "path": "seed-95324.jsonl.gz",
+      "sha256": "13ad3d8146b02ae5f210a8f822ec1a0fc3ec669931c22226be81104b2466e69e"
+    }
+  ],
+  "independent_seed_signflip_recount": true,
+  "native_input_spikes_by_condition_scale": [
+    {
+      "condition": "learning_off",
+      "scale": "0.85",
+      "spikes": 1152
+    },
+    {
+      "condition": "learning_off",
+      "scale": "1.0",
+      "spikes": 1152
+    },
+    {
+      "condition": "learning_off",
+      "scale": "1.15",
+      "spikes": 1152
+    },
+    {
+      "condition": "learning_on",
+      "scale": "0.85",
+      "spikes": 1152
+    },
+    {
+      "condition": "learning_on",
+      "scale": "1.0",
+      "spikes": 1152
+    },
+    {
+      "condition": "learning_on",
+      "scale": "1.15",
+      "spikes": 1152
+    },
+    {
+      "condition": "permuted_weights",
+      "scale": "0.85",
+      "spikes": 1152
+    },
+    {
+      "condition": "permuted_weights",
+      "scale": "1.0",
+      "spikes": 1152
+    },
+    {
+      "condition": "permuted_weights",
+      "scale": "1.15",
+      "spikes": 1152
+    },
+    {
+      "condition": "random_label",
+      "scale": "0.85",
+      "spikes": 1152
+    },
+    {
+      "condition": "random_label",
+      "scale": "1.0",
+      "spikes": 1152
+    },
+    {
+      "condition": "random_label",
+      "scale": "1.15",
+      "spikes": 1152
+    },
+    {
+      "condition": "sham_replay",
+      "scale": "0.85",
+      "spikes": 1152
+    },
+    {
+      "condition": "sham_replay",
+      "scale": "1.0",
+      "spikes": 1152
+    },
+    {
+      "condition": "sham_replay",
+      "scale": "1.15",
+      "spikes": 1152
+    }
+  ],
+  "result": {
+    "all_predeclared_requirements_met": true,
+    "cells": [
+      {
+        "condition": "learning_on",
+        "correct": 8,
+        "multiple_outputs": 0,
+        "no_output": 0,
+        "scale": 1.0,
+        "seed": 95301,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_on",
+        "correct": 8,
+        "multiple_outputs": 0,
+        "no_output": 0,
+        "scale": 0.85,
+        "seed": 95301,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_on",
+        "correct": 8,
+        "multiple_outputs": 0,
+        "no_output": 0,
+        "scale": 1.15,
+        "seed": 95301,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_off",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 1.0,
+        "seed": 95301,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_off",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 0.85,
+        "seed": 95301,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_off",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 1.15,
+        "seed": 95301,
+        "wrong_output": 0
+      },
+      {
+        "condition": "sham_replay",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 1.0,
+        "seed": 95301,
+        "wrong_output": 0
+      },
+      {
+        "condition": "sham_replay",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 0.85,
+        "seed": 95301,
+        "wrong_output": 0
+      },
+      {
+        "condition": "sham_replay",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 1.15,
+        "seed": 95301,
+        "wrong_output": 0
+      },
+      {
+        "condition": "random_label",
+        "correct": 0,
+        "multiple_outputs": 5,
+        "no_output": 3,
+        "scale": 1.0,
+        "seed": 95301,
+        "wrong_output": 0
+      },
+      {
+        "condition": "random_label",
+        "correct": 1,
+        "multiple_outputs": 3,
+        "no_output": 3,
+        "scale": 0.85,
+        "seed": 95301,
+        "wrong_output": 1
+      },
+      {
+        "condition": "random_label",
+        "correct": 0,
+        "multiple_outputs": 5,
+        "no_output": 3,
+        "scale": 1.15,
+        "seed": 95301,
+        "wrong_output": 0
+      },
+      {
+        "condition": "permuted_weights",
+        "correct": 0,
+        "multiple_outputs": 1,
+        "no_output": 3,
+        "scale": 1.0,
+        "seed": 95301,
+        "wrong_output": 4
+      },
+      {
+        "condition": "permuted_weights",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 4,
+        "scale": 0.85,
+        "seed": 95301,
+        "wrong_output": 4
+      },
+      {
+        "condition": "permuted_weights",
+        "correct": 0,
+        "multiple_outputs": 1,
+        "no_output": 3,
+        "scale": 1.15,
+        "seed": 95301,
+        "wrong_output": 4
+      },
+      {
+        "condition": "learning_on",
+        "correct": 7,
+        "multiple_outputs": 1,
+        "no_output": 0,
+        "scale": 1.0,
+        "seed": 95302,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_on",
+        "correct": 8,
+        "multiple_outputs": 0,
+        "no_output": 0,
+        "scale": 0.85,
+        "seed": 95302,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_on",
+        "correct": 7,
+        "multiple_outputs": 1,
+        "no_output": 0,
+        "scale": 1.15,
+        "seed": 95302,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_off",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 1.0,
+        "seed": 95302,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_off",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 0.85,
+        "seed": 95302,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_off",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 1.15,
+        "seed": 95302,
+        "wrong_output": 0
+      },
+      {
+        "condition": "sham_replay",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 1.0,
+        "seed": 95302,
+        "wrong_output": 0
+      },
+      {
+        "condition": "sham_replay",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 0.85,
+        "seed": 95302,
+        "wrong_output": 0
+      },
+      {
+        "condition": "sham_replay",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 1.15,
+        "seed": 95302,
+        "wrong_output": 0
+      },
+      {
+        "condition": "random_label",
+        "correct": 0,
+        "multiple_outputs": 4,
+        "no_output": 3,
+        "scale": 1.0,
+        "seed": 95302,
+        "wrong_output": 1
+      },
+      {
+        "condition": "random_label",
+        "correct": 0,
+        "multiple_outputs": 2,
+        "no_output": 5,
+        "scale": 0.85,
+        "seed": 95302,
+        "wrong_output": 1
+      },
+      {
+        "condition": "random_label",
+        "correct": 0,
+        "multiple_outputs": 4,
+        "no_output": 3,
+        "scale": 1.15,
+        "seed": 95302,
+        "wrong_output": 1
+      },
+      {
+        "condition": "permuted_weights",
+        "correct": 3,
+        "multiple_outputs": 0,
+        "no_output": 2,
+        "scale": 1.0,
+        "seed": 95302,
+        "wrong_output": 3
+      },
+      {
+        "condition": "permuted_weights",
+        "correct": 3,
+        "multiple_outputs": 0,
+        "no_output": 3,
+        "scale": 0.85,
+        "seed": 95302,
+        "wrong_output": 2
+      },
+      {
+        "condition": "permuted_weights",
+        "correct": 3,
+        "multiple_outputs": 0,
+        "no_output": 2,
+        "scale": 1.15,
+        "seed": 95302,
+        "wrong_output": 3
+      },
+      {
+        "condition": "learning_on",
+        "correct": 8,
+        "multiple_outputs": 0,
+        "no_output": 0,
+        "scale": 1.0,
+        "seed": 95303,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_on",
+        "correct": 8,
+        "multiple_outputs": 0,
+        "no_output": 0,
+        "scale": 0.85,
+        "seed": 95303,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_on",
+        "correct": 8,
+        "multiple_outputs": 0,
+        "no_output": 0,
+        "scale": 1.15,
+        "seed": 95303,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_off",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 1.0,
+        "seed": 95303,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_off",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 0.85,
+        "seed": 95303,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_off",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 1.15,
+        "seed": 95303,
+        "wrong_output": 0
+      },
+      {
+        "condition": "sham_replay",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 1.0,
+        "seed": 95303,
+        "wrong_output": 0
+      },
+      {
+        "condition": "sham_replay",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 0.85,
+        "seed": 95303,
+        "wrong_output": 0
+      },
+      {
+        "condition": "sham_replay",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 1.15,
+        "seed": 95303,
+        "wrong_output": 0
+      },
+      {
+        "condition": "random_label",
+        "correct": 1,
+        "multiple_outputs": 4,
+        "no_output": 2,
+        "scale": 1.0,
+        "seed": 95303,
+        "wrong_output": 1
+      },
+      {
+        "condition": "random_label",
+        "correct": 2,
+        "multiple_outputs": 2,
+        "no_output": 4,
+        "scale": 0.85,
+        "seed": 95303,
+        "wrong_output": 0
+      },
+      {
+        "condition": "random_label",
+        "correct": 1,
+        "multiple_outputs": 4,
+        "no_output": 2,
+        "scale": 1.15,
+        "seed": 95303,
+        "wrong_output": 1
+      },
+      {
+        "condition": "permuted_weights",
+        "correct": 2,
+        "multiple_outputs": 3,
+        "no_output": 1,
+        "scale": 1.0,
+        "seed": 95303,
+        "wrong_output": 2
+      },
+      {
+        "condition": "permuted_weights",
+        "correct": 2,
+        "multiple_outputs": 3,
+        "no_output": 1,
+        "scale": 0.85,
+        "seed": 95303,
+        "wrong_output": 2
+      },
+      {
+        "condition": "permuted_weights",
+        "correct": 2,
+        "multiple_outputs": 3,
+        "no_output": 1,
+        "scale": 1.15,
+        "seed": 95303,
+        "wrong_output": 2
+      },
+      {
+        "condition": "learning_on",
+        "correct": 7,
+        "multiple_outputs": 1,
+        "no_output": 0,
+        "scale": 1.0,
+        "seed": 95304,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_on",
+        "correct": 7,
+        "multiple_outputs": 1,
+        "no_output": 0,
+        "scale": 0.85,
+        "seed": 95304,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_on",
+        "correct": 7,
+        "multiple_outputs": 1,
+        "no_output": 0,
+        "scale": 1.15,
+        "seed": 95304,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_off",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 1.0,
+        "seed": 95304,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_off",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 0.85,
+        "seed": 95304,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_off",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 1.15,
+        "seed": 95304,
+        "wrong_output": 0
+      },
+      {
+        "condition": "sham_replay",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 1.0,
+        "seed": 95304,
+        "wrong_output": 0
+      },
+      {
+        "condition": "sham_replay",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 0.85,
+        "seed": 95304,
+        "wrong_output": 0
+      },
+      {
+        "condition": "sham_replay",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 1.15,
+        "seed": 95304,
+        "wrong_output": 0
+      },
+      {
+        "condition": "random_label",
+        "correct": 0,
+        "multiple_outputs": 5,
+        "no_output": 3,
+        "scale": 1.0,
+        "seed": 95304,
+        "wrong_output": 0
+      },
+      {
+        "condition": "random_label",
+        "correct": 0,
+        "multiple_outputs": 4,
+        "no_output": 4,
+        "scale": 0.85,
+        "seed": 95304,
+        "wrong_output": 0
+      },
+      {
+        "condition": "random_label",
+        "correct": 0,
+        "multiple_outputs": 5,
+        "no_output": 3,
+        "scale": 1.15,
+        "seed": 95304,
+        "wrong_output": 0
+      },
+      {
+        "condition": "permuted_weights",
+        "correct": 1,
+        "multiple_outputs": 2,
+        "no_output": 1,
+        "scale": 1.0,
+        "seed": 95304,
+        "wrong_output": 4
+      },
+      {
+        "condition": "permuted_weights",
+        "correct": 1,
+        "multiple_outputs": 2,
+        "no_output": 1,
+        "scale": 0.85,
+        "seed": 95304,
+        "wrong_output": 4
+      },
+      {
+        "condition": "permuted_weights",
+        "correct": 1,
+        "multiple_outputs": 2,
+        "no_output": 1,
+        "scale": 1.15,
+        "seed": 95304,
+        "wrong_output": 4
+      },
+      {
+        "condition": "learning_on",
+        "correct": 8,
+        "multiple_outputs": 0,
+        "no_output": 0,
+        "scale": 1.0,
+        "seed": 95305,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_on",
+        "correct": 8,
+        "multiple_outputs": 0,
+        "no_output": 0,
+        "scale": 0.85,
+        "seed": 95305,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_on",
+        "correct": 8,
+        "multiple_outputs": 0,
+        "no_output": 0,
+        "scale": 1.15,
+        "seed": 95305,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_off",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 1.0,
+        "seed": 95305,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_off",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 0.85,
+        "seed": 95305,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_off",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 1.15,
+        "seed": 95305,
+        "wrong_output": 0
+      },
+      {
+        "condition": "sham_replay",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 1.0,
+        "seed": 95305,
+        "wrong_output": 0
+      },
+      {
+        "condition": "sham_replay",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 0.85,
+        "seed": 95305,
+        "wrong_output": 0
+      },
+      {
+        "condition": "sham_replay",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 1.15,
+        "seed": 95305,
+        "wrong_output": 0
+      },
+      {
+        "condition": "random_label",
+        "correct": 0,
+        "multiple_outputs": 6,
+        "no_output": 1,
+        "scale": 1.0,
+        "seed": 95305,
+        "wrong_output": 1
+      },
+      {
+        "condition": "random_label",
+        "correct": 1,
+        "multiple_outputs": 4,
+        "no_output": 3,
+        "scale": 0.85,
+        "seed": 95305,
+        "wrong_output": 0
+      },
+      {
+        "condition": "random_label",
+        "correct": 0,
+        "multiple_outputs": 6,
+        "no_output": 1,
+        "scale": 1.15,
+        "seed": 95305,
+        "wrong_output": 1
+      },
+      {
+        "condition": "permuted_weights",
+        "correct": 5,
+        "multiple_outputs": 1,
+        "no_output": 1,
+        "scale": 1.0,
+        "seed": 95305,
+        "wrong_output": 1
+      },
+      {
+        "condition": "permuted_weights",
+        "correct": 4,
+        "multiple_outputs": 1,
+        "no_output": 2,
+        "scale": 0.85,
+        "seed": 95305,
+        "wrong_output": 1
+      },
+      {
+        "condition": "permuted_weights",
+        "correct": 5,
+        "multiple_outputs": 1,
+        "no_output": 1,
+        "scale": 1.15,
+        "seed": 95305,
+        "wrong_output": 1
+      },
+      {
+        "condition": "learning_on",
+        "correct": 8,
+        "multiple_outputs": 0,
+        "no_output": 0,
+        "scale": 1.0,
+        "seed": 95306,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_on",
+        "correct": 8,
+        "multiple_outputs": 0,
+        "no_output": 0,
+        "scale": 0.85,
+        "seed": 95306,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_on",
+        "correct": 8,
+        "multiple_outputs": 0,
+        "no_output": 0,
+        "scale": 1.15,
+        "seed": 95306,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_off",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 1.0,
+        "seed": 95306,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_off",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 0.85,
+        "seed": 95306,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_off",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 1.15,
+        "seed": 95306,
+        "wrong_output": 0
+      },
+      {
+        "condition": "sham_replay",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 1.0,
+        "seed": 95306,
+        "wrong_output": 0
+      },
+      {
+        "condition": "sham_replay",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 0.85,
+        "seed": 95306,
+        "wrong_output": 0
+      },
+      {
+        "condition": "sham_replay",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 1.15,
+        "seed": 95306,
+        "wrong_output": 0
+      },
+      {
+        "condition": "random_label",
+        "correct": 3,
+        "multiple_outputs": 4,
+        "no_output": 1,
+        "scale": 1.0,
+        "seed": 95306,
+        "wrong_output": 0
+      },
+      {
+        "condition": "random_label",
+        "correct": 3,
+        "multiple_outputs": 3,
+        "no_output": 1,
+        "scale": 0.85,
+        "seed": 95306,
+        "wrong_output": 1
+      },
+      {
+        "condition": "random_label",
+        "correct": 3,
+        "multiple_outputs": 4,
+        "no_output": 1,
+        "scale": 1.15,
+        "seed": 95306,
+        "wrong_output": 0
+      },
+      {
+        "condition": "permuted_weights",
+        "correct": 0,
+        "multiple_outputs": 2,
+        "no_output": 1,
+        "scale": 1.0,
+        "seed": 95306,
+        "wrong_output": 5
+      },
+      {
+        "condition": "permuted_weights",
+        "correct": 0,
+        "multiple_outputs": 2,
+        "no_output": 2,
+        "scale": 0.85,
+        "seed": 95306,
+        "wrong_output": 4
+      },
+      {
+        "condition": "permuted_weights",
+        "correct": 0,
+        "multiple_outputs": 2,
+        "no_output": 1,
+        "scale": 1.15,
+        "seed": 95306,
+        "wrong_output": 5
+      },
+      {
+        "condition": "learning_on",
+        "correct": 8,
+        "multiple_outputs": 0,
+        "no_output": 0,
+        "scale": 1.0,
+        "seed": 95307,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_on",
+        "correct": 8,
+        "multiple_outputs": 0,
+        "no_output": 0,
+        "scale": 0.85,
+        "seed": 95307,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_on",
+        "correct": 8,
+        "multiple_outputs": 0,
+        "no_output": 0,
+        "scale": 1.15,
+        "seed": 95307,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_off",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 1.0,
+        "seed": 95307,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_off",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 0.85,
+        "seed": 95307,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_off",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 1.15,
+        "seed": 95307,
+        "wrong_output": 0
+      },
+      {
+        "condition": "sham_replay",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 1.0,
+        "seed": 95307,
+        "wrong_output": 0
+      },
+      {
+        "condition": "sham_replay",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 0.85,
+        "seed": 95307,
+        "wrong_output": 0
+      },
+      {
+        "condition": "sham_replay",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 1.15,
+        "seed": 95307,
+        "wrong_output": 0
+      },
+      {
+        "condition": "random_label",
+        "correct": 0,
+        "multiple_outputs": 3,
+        "no_output": 4,
+        "scale": 1.0,
+        "seed": 95307,
+        "wrong_output": 1
+      },
+      {
+        "condition": "random_label",
+        "correct": 0,
+        "multiple_outputs": 4,
+        "no_output": 3,
+        "scale": 0.85,
+        "seed": 95307,
+        "wrong_output": 1
+      },
+      {
+        "condition": "random_label",
+        "correct": 0,
+        "multiple_outputs": 3,
+        "no_output": 4,
+        "scale": 1.15,
+        "seed": 95307,
+        "wrong_output": 1
+      },
+      {
+        "condition": "permuted_weights",
+        "correct": 3,
+        "multiple_outputs": 1,
+        "no_output": 1,
+        "scale": 1.0,
+        "seed": 95307,
+        "wrong_output": 3
+      },
+      {
+        "condition": "permuted_weights",
+        "correct": 2,
+        "multiple_outputs": 1,
+        "no_output": 4,
+        "scale": 0.85,
+        "seed": 95307,
+        "wrong_output": 1
+      },
+      {
+        "condition": "permuted_weights",
+        "correct": 3,
+        "multiple_outputs": 1,
+        "no_output": 1,
+        "scale": 1.15,
+        "seed": 95307,
+        "wrong_output": 3
+      },
+      {
+        "condition": "learning_on",
+        "correct": 8,
+        "multiple_outputs": 0,
+        "no_output": 0,
+        "scale": 1.0,
+        "seed": 95308,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_on",
+        "correct": 8,
+        "multiple_outputs": 0,
+        "no_output": 0,
+        "scale": 0.85,
+        "seed": 95308,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_on",
+        "correct": 8,
+        "multiple_outputs": 0,
+        "no_output": 0,
+        "scale": 1.15,
+        "seed": 95308,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_off",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 1.0,
+        "seed": 95308,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_off",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 0.85,
+        "seed": 95308,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_off",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 1.15,
+        "seed": 95308,
+        "wrong_output": 0
+      },
+      {
+        "condition": "sham_replay",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 1.0,
+        "seed": 95308,
+        "wrong_output": 0
+      },
+      {
+        "condition": "sham_replay",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 0.85,
+        "seed": 95308,
+        "wrong_output": 0
+      },
+      {
+        "condition": "sham_replay",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 1.15,
+        "seed": 95308,
+        "wrong_output": 0
+      },
+      {
+        "condition": "random_label",
+        "correct": 1,
+        "multiple_outputs": 2,
+        "no_output": 1,
+        "scale": 1.0,
+        "seed": 95308,
+        "wrong_output": 4
+      },
+      {
+        "condition": "random_label",
+        "correct": 2,
+        "multiple_outputs": 1,
+        "no_output": 2,
+        "scale": 0.85,
+        "seed": 95308,
+        "wrong_output": 3
+      },
+      {
+        "condition": "random_label",
+        "correct": 1,
+        "multiple_outputs": 2,
+        "no_output": 1,
+        "scale": 1.15,
+        "seed": 95308,
+        "wrong_output": 4
+      },
+      {
+        "condition": "permuted_weights",
+        "correct": 1,
+        "multiple_outputs": 1,
+        "no_output": 2,
+        "scale": 1.0,
+        "seed": 95308,
+        "wrong_output": 4
+      },
+      {
+        "condition": "permuted_weights",
+        "correct": 1,
+        "multiple_outputs": 1,
+        "no_output": 3,
+        "scale": 0.85,
+        "seed": 95308,
+        "wrong_output": 3
+      },
+      {
+        "condition": "permuted_weights",
+        "correct": 1,
+        "multiple_outputs": 1,
+        "no_output": 2,
+        "scale": 1.15,
+        "seed": 95308,
+        "wrong_output": 4
+      },
+      {
+        "condition": "learning_on",
+        "correct": 7,
+        "multiple_outputs": 1,
+        "no_output": 0,
+        "scale": 1.0,
+        "seed": 95309,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_on",
+        "correct": 7,
+        "multiple_outputs": 1,
+        "no_output": 0,
+        "scale": 0.85,
+        "seed": 95309,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_on",
+        "correct": 7,
+        "multiple_outputs": 1,
+        "no_output": 0,
+        "scale": 1.15,
+        "seed": 95309,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_off",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 1.0,
+        "seed": 95309,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_off",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 0.85,
+        "seed": 95309,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_off",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 1.15,
+        "seed": 95309,
+        "wrong_output": 0
+      },
+      {
+        "condition": "sham_replay",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 1.0,
+        "seed": 95309,
+        "wrong_output": 0
+      },
+      {
+        "condition": "sham_replay",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 0.85,
+        "seed": 95309,
+        "wrong_output": 0
+      },
+      {
+        "condition": "sham_replay",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 1.15,
+        "seed": 95309,
+        "wrong_output": 0
+      },
+      {
+        "condition": "random_label",
+        "correct": 4,
+        "multiple_outputs": 4,
+        "no_output": 0,
+        "scale": 1.0,
+        "seed": 95309,
+        "wrong_output": 0
+      },
+      {
+        "condition": "random_label",
+        "correct": 2,
+        "multiple_outputs": 4,
+        "no_output": 2,
+        "scale": 0.85,
+        "seed": 95309,
+        "wrong_output": 0
+      },
+      {
+        "condition": "random_label",
+        "correct": 4,
+        "multiple_outputs": 4,
+        "no_output": 0,
+        "scale": 1.15,
+        "seed": 95309,
+        "wrong_output": 0
+      },
+      {
+        "condition": "permuted_weights",
+        "correct": 2,
+        "multiple_outputs": 0,
+        "no_output": 5,
+        "scale": 1.0,
+        "seed": 95309,
+        "wrong_output": 1
+      },
+      {
+        "condition": "permuted_weights",
+        "correct": 1,
+        "multiple_outputs": 1,
+        "no_output": 5,
+        "scale": 0.85,
+        "seed": 95309,
+        "wrong_output": 1
+      },
+      {
+        "condition": "permuted_weights",
+        "correct": 2,
+        "multiple_outputs": 0,
+        "no_output": 5,
+        "scale": 1.15,
+        "seed": 95309,
+        "wrong_output": 1
+      },
+      {
+        "condition": "learning_on",
+        "correct": 8,
+        "multiple_outputs": 0,
+        "no_output": 0,
+        "scale": 1.0,
+        "seed": 95310,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_on",
+        "correct": 8,
+        "multiple_outputs": 0,
+        "no_output": 0,
+        "scale": 0.85,
+        "seed": 95310,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_on",
+        "correct": 8,
+        "multiple_outputs": 0,
+        "no_output": 0,
+        "scale": 1.15,
+        "seed": 95310,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_off",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 1.0,
+        "seed": 95310,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_off",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 0.85,
+        "seed": 95310,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_off",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 1.15,
+        "seed": 95310,
+        "wrong_output": 0
+      },
+      {
+        "condition": "sham_replay",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 1.0,
+        "seed": 95310,
+        "wrong_output": 0
+      },
+      {
+        "condition": "sham_replay",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 0.85,
+        "seed": 95310,
+        "wrong_output": 0
+      },
+      {
+        "condition": "sham_replay",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 1.15,
+        "seed": 95310,
+        "wrong_output": 0
+      },
+      {
+        "condition": "random_label",
+        "correct": 1,
+        "multiple_outputs": 2,
+        "no_output": 3,
+        "scale": 1.0,
+        "seed": 95310,
+        "wrong_output": 2
+      },
+      {
+        "condition": "random_label",
+        "correct": 0,
+        "multiple_outputs": 2,
+        "no_output": 5,
+        "scale": 0.85,
+        "seed": 95310,
+        "wrong_output": 1
+      },
+      {
+        "condition": "random_label",
+        "correct": 1,
+        "multiple_outputs": 2,
+        "no_output": 3,
+        "scale": 1.15,
+        "seed": 95310,
+        "wrong_output": 2
+      },
+      {
+        "condition": "permuted_weights",
+        "correct": 1,
+        "multiple_outputs": 4,
+        "no_output": 1,
+        "scale": 1.0,
+        "seed": 95310,
+        "wrong_output": 2
+      },
+      {
+        "condition": "permuted_weights",
+        "correct": 1,
+        "multiple_outputs": 4,
+        "no_output": 2,
+        "scale": 0.85,
+        "seed": 95310,
+        "wrong_output": 1
+      },
+      {
+        "condition": "permuted_weights",
+        "correct": 1,
+        "multiple_outputs": 4,
+        "no_output": 1,
+        "scale": 1.15,
+        "seed": 95310,
+        "wrong_output": 2
+      },
+      {
+        "condition": "learning_on",
+        "correct": 8,
+        "multiple_outputs": 0,
+        "no_output": 0,
+        "scale": 1.0,
+        "seed": 95311,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_on",
+        "correct": 8,
+        "multiple_outputs": 0,
+        "no_output": 0,
+        "scale": 0.85,
+        "seed": 95311,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_on",
+        "correct": 8,
+        "multiple_outputs": 0,
+        "no_output": 0,
+        "scale": 1.15,
+        "seed": 95311,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_off",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 1.0,
+        "seed": 95311,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_off",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 0.85,
+        "seed": 95311,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_off",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 1.15,
+        "seed": 95311,
+        "wrong_output": 0
+      },
+      {
+        "condition": "sham_replay",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 1.0,
+        "seed": 95311,
+        "wrong_output": 0
+      },
+      {
+        "condition": "sham_replay",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 0.85,
+        "seed": 95311,
+        "wrong_output": 0
+      },
+      {
+        "condition": "sham_replay",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 1.15,
+        "seed": 95311,
+        "wrong_output": 0
+      },
+      {
+        "condition": "random_label",
+        "correct": 0,
+        "multiple_outputs": 5,
+        "no_output": 3,
+        "scale": 1.0,
+        "seed": 95311,
+        "wrong_output": 0
+      },
+      {
+        "condition": "random_label",
+        "correct": 1,
+        "multiple_outputs": 3,
+        "no_output": 4,
+        "scale": 0.85,
+        "seed": 95311,
+        "wrong_output": 0
+      },
+      {
+        "condition": "random_label",
+        "correct": 0,
+        "multiple_outputs": 5,
+        "no_output": 3,
+        "scale": 1.15,
+        "seed": 95311,
+        "wrong_output": 0
+      },
+      {
+        "condition": "permuted_weights",
+        "correct": 1,
+        "multiple_outputs": 0,
+        "no_output": 1,
+        "scale": 1.0,
+        "seed": 95311,
+        "wrong_output": 6
+      },
+      {
+        "condition": "permuted_weights",
+        "correct": 1,
+        "multiple_outputs": 1,
+        "no_output": 2,
+        "scale": 0.85,
+        "seed": 95311,
+        "wrong_output": 4
+      },
+      {
+        "condition": "permuted_weights",
+        "correct": 1,
+        "multiple_outputs": 0,
+        "no_output": 1,
+        "scale": 1.15,
+        "seed": 95311,
+        "wrong_output": 6
+      },
+      {
+        "condition": "learning_on",
+        "correct": 8,
+        "multiple_outputs": 0,
+        "no_output": 0,
+        "scale": 1.0,
+        "seed": 95312,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_on",
+        "correct": 8,
+        "multiple_outputs": 0,
+        "no_output": 0,
+        "scale": 0.85,
+        "seed": 95312,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_on",
+        "correct": 8,
+        "multiple_outputs": 0,
+        "no_output": 0,
+        "scale": 1.15,
+        "seed": 95312,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_off",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 1.0,
+        "seed": 95312,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_off",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 0.85,
+        "seed": 95312,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_off",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 1.15,
+        "seed": 95312,
+        "wrong_output": 0
+      },
+      {
+        "condition": "sham_replay",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 1.0,
+        "seed": 95312,
+        "wrong_output": 0
+      },
+      {
+        "condition": "sham_replay",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 0.85,
+        "seed": 95312,
+        "wrong_output": 0
+      },
+      {
+        "condition": "sham_replay",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 1.15,
+        "seed": 95312,
+        "wrong_output": 0
+      },
+      {
+        "condition": "random_label",
+        "correct": 0,
+        "multiple_outputs": 1,
+        "no_output": 6,
+        "scale": 1.0,
+        "seed": 95312,
+        "wrong_output": 1
+      },
+      {
+        "condition": "random_label",
+        "correct": 0,
+        "multiple_outputs": 1,
+        "no_output": 6,
+        "scale": 0.85,
+        "seed": 95312,
+        "wrong_output": 1
+      },
+      {
+        "condition": "random_label",
+        "correct": 0,
+        "multiple_outputs": 1,
+        "no_output": 6,
+        "scale": 1.15,
+        "seed": 95312,
+        "wrong_output": 1
+      },
+      {
+        "condition": "permuted_weights",
+        "correct": 1,
+        "multiple_outputs": 3,
+        "no_output": 4,
+        "scale": 1.0,
+        "seed": 95312,
+        "wrong_output": 0
+      },
+      {
+        "condition": "permuted_weights",
+        "correct": 1,
+        "multiple_outputs": 3,
+        "no_output": 4,
+        "scale": 0.85,
+        "seed": 95312,
+        "wrong_output": 0
+      },
+      {
+        "condition": "permuted_weights",
+        "correct": 1,
+        "multiple_outputs": 3,
+        "no_output": 4,
+        "scale": 1.15,
+        "seed": 95312,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_on",
+        "correct": 8,
+        "multiple_outputs": 0,
+        "no_output": 0,
+        "scale": 1.0,
+        "seed": 95313,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_on",
+        "correct": 8,
+        "multiple_outputs": 0,
+        "no_output": 0,
+        "scale": 0.85,
+        "seed": 95313,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_on",
+        "correct": 8,
+        "multiple_outputs": 0,
+        "no_output": 0,
+        "scale": 1.15,
+        "seed": 95313,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_off",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 1.0,
+        "seed": 95313,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_off",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 0.85,
+        "seed": 95313,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_off",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 1.15,
+        "seed": 95313,
+        "wrong_output": 0
+      },
+      {
+        "condition": "sham_replay",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 1.0,
+        "seed": 95313,
+        "wrong_output": 0
+      },
+      {
+        "condition": "sham_replay",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 0.85,
+        "seed": 95313,
+        "wrong_output": 0
+      },
+      {
+        "condition": "sham_replay",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 1.15,
+        "seed": 95313,
+        "wrong_output": 0
+      },
+      {
+        "condition": "random_label",
+        "correct": 0,
+        "multiple_outputs": 4,
+        "no_output": 2,
+        "scale": 1.0,
+        "seed": 95313,
+        "wrong_output": 2
+      },
+      {
+        "condition": "random_label",
+        "correct": 1,
+        "multiple_outputs": 3,
+        "no_output": 2,
+        "scale": 0.85,
+        "seed": 95313,
+        "wrong_output": 2
+      },
+      {
+        "condition": "random_label",
+        "correct": 0,
+        "multiple_outputs": 4,
+        "no_output": 2,
+        "scale": 1.15,
+        "seed": 95313,
+        "wrong_output": 2
+      },
+      {
+        "condition": "permuted_weights",
+        "correct": 1,
+        "multiple_outputs": 0,
+        "no_output": 4,
+        "scale": 1.0,
+        "seed": 95313,
+        "wrong_output": 3
+      },
+      {
+        "condition": "permuted_weights",
+        "correct": 1,
+        "multiple_outputs": 0,
+        "no_output": 5,
+        "scale": 0.85,
+        "seed": 95313,
+        "wrong_output": 2
+      },
+      {
+        "condition": "permuted_weights",
+        "correct": 1,
+        "multiple_outputs": 0,
+        "no_output": 4,
+        "scale": 1.15,
+        "seed": 95313,
+        "wrong_output": 3
+      },
+      {
+        "condition": "learning_on",
+        "correct": 7,
+        "multiple_outputs": 1,
+        "no_output": 0,
+        "scale": 1.0,
+        "seed": 95314,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_on",
+        "correct": 7,
+        "multiple_outputs": 1,
+        "no_output": 0,
+        "scale": 0.85,
+        "seed": 95314,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_on",
+        "correct": 7,
+        "multiple_outputs": 1,
+        "no_output": 0,
+        "scale": 1.15,
+        "seed": 95314,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_off",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 1.0,
+        "seed": 95314,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_off",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 0.85,
+        "seed": 95314,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_off",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 1.15,
+        "seed": 95314,
+        "wrong_output": 0
+      },
+      {
+        "condition": "sham_replay",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 1.0,
+        "seed": 95314,
+        "wrong_output": 0
+      },
+      {
+        "condition": "sham_replay",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 0.85,
+        "seed": 95314,
+        "wrong_output": 0
+      },
+      {
+        "condition": "sham_replay",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 1.15,
+        "seed": 95314,
+        "wrong_output": 0
+      },
+      {
+        "condition": "random_label",
+        "correct": 0,
+        "multiple_outputs": 4,
+        "no_output": 3,
+        "scale": 1.0,
+        "seed": 95314,
+        "wrong_output": 1
+      },
+      {
+        "condition": "random_label",
+        "correct": 1,
+        "multiple_outputs": 3,
+        "no_output": 4,
+        "scale": 0.85,
+        "seed": 95314,
+        "wrong_output": 0
+      },
+      {
+        "condition": "random_label",
+        "correct": 0,
+        "multiple_outputs": 4,
+        "no_output": 3,
+        "scale": 1.15,
+        "seed": 95314,
+        "wrong_output": 1
+      },
+      {
+        "condition": "permuted_weights",
+        "correct": 2,
+        "multiple_outputs": 1,
+        "no_output": 4,
+        "scale": 1.0,
+        "seed": 95314,
+        "wrong_output": 1
+      },
+      {
+        "condition": "permuted_weights",
+        "correct": 2,
+        "multiple_outputs": 2,
+        "no_output": 4,
+        "scale": 0.85,
+        "seed": 95314,
+        "wrong_output": 0
+      },
+      {
+        "condition": "permuted_weights",
+        "correct": 2,
+        "multiple_outputs": 1,
+        "no_output": 4,
+        "scale": 1.15,
+        "seed": 95314,
+        "wrong_output": 1
+      },
+      {
+        "condition": "learning_on",
+        "correct": 8,
+        "multiple_outputs": 0,
+        "no_output": 0,
+        "scale": 1.0,
+        "seed": 95315,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_on",
+        "correct": 8,
+        "multiple_outputs": 0,
+        "no_output": 0,
+        "scale": 0.85,
+        "seed": 95315,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_on",
+        "correct": 8,
+        "multiple_outputs": 0,
+        "no_output": 0,
+        "scale": 1.15,
+        "seed": 95315,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_off",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 1.0,
+        "seed": 95315,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_off",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 0.85,
+        "seed": 95315,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_off",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 1.15,
+        "seed": 95315,
+        "wrong_output": 0
+      },
+      {
+        "condition": "sham_replay",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 1.0,
+        "seed": 95315,
+        "wrong_output": 0
+      },
+      {
+        "condition": "sham_replay",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 0.85,
+        "seed": 95315,
+        "wrong_output": 0
+      },
+      {
+        "condition": "sham_replay",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 1.15,
+        "seed": 95315,
+        "wrong_output": 0
+      },
+      {
+        "condition": "random_label",
+        "correct": 4,
+        "multiple_outputs": 3,
+        "no_output": 1,
+        "scale": 1.0,
+        "seed": 95315,
+        "wrong_output": 0
+      },
+      {
+        "condition": "random_label",
+        "correct": 0,
+        "multiple_outputs": 1,
+        "no_output": 5,
+        "scale": 0.85,
+        "seed": 95315,
+        "wrong_output": 2
+      },
+      {
+        "condition": "random_label",
+        "correct": 4,
+        "multiple_outputs": 3,
+        "no_output": 1,
+        "scale": 1.15,
+        "seed": 95315,
+        "wrong_output": 0
+      },
+      {
+        "condition": "permuted_weights",
+        "correct": 1,
+        "multiple_outputs": 1,
+        "no_output": 4,
+        "scale": 1.0,
+        "seed": 95315,
+        "wrong_output": 2
+      },
+      {
+        "condition": "permuted_weights",
+        "correct": 1,
+        "multiple_outputs": 1,
+        "no_output": 5,
+        "scale": 0.85,
+        "seed": 95315,
+        "wrong_output": 1
+      },
+      {
+        "condition": "permuted_weights",
+        "correct": 1,
+        "multiple_outputs": 1,
+        "no_output": 4,
+        "scale": 1.15,
+        "seed": 95315,
+        "wrong_output": 2
+      },
+      {
+        "condition": "learning_on",
+        "correct": 8,
+        "multiple_outputs": 0,
+        "no_output": 0,
+        "scale": 1.0,
+        "seed": 95316,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_on",
+        "correct": 8,
+        "multiple_outputs": 0,
+        "no_output": 0,
+        "scale": 0.85,
+        "seed": 95316,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_on",
+        "correct": 8,
+        "multiple_outputs": 0,
+        "no_output": 0,
+        "scale": 1.15,
+        "seed": 95316,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_off",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 1.0,
+        "seed": 95316,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_off",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 0.85,
+        "seed": 95316,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_off",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 1.15,
+        "seed": 95316,
+        "wrong_output": 0
+      },
+      {
+        "condition": "sham_replay",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 1.0,
+        "seed": 95316,
+        "wrong_output": 0
+      },
+      {
+        "condition": "sham_replay",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 0.85,
+        "seed": 95316,
+        "wrong_output": 0
+      },
+      {
+        "condition": "sham_replay",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 1.15,
+        "seed": 95316,
+        "wrong_output": 0
+      },
+      {
+        "condition": "random_label",
+        "correct": 4,
+        "multiple_outputs": 1,
+        "no_output": 3,
+        "scale": 1.0,
+        "seed": 95316,
+        "wrong_output": 0
+      },
+      {
+        "condition": "random_label",
+        "correct": 3,
+        "multiple_outputs": 1,
+        "no_output": 4,
+        "scale": 0.85,
+        "seed": 95316,
+        "wrong_output": 0
+      },
+      {
+        "condition": "random_label",
+        "correct": 4,
+        "multiple_outputs": 1,
+        "no_output": 3,
+        "scale": 1.15,
+        "seed": 95316,
+        "wrong_output": 0
+      },
+      {
+        "condition": "permuted_weights",
+        "correct": 2,
+        "multiple_outputs": 2,
+        "no_output": 3,
+        "scale": 1.0,
+        "seed": 95316,
+        "wrong_output": 1
+      },
+      {
+        "condition": "permuted_weights",
+        "correct": 2,
+        "multiple_outputs": 2,
+        "no_output": 3,
+        "scale": 0.85,
+        "seed": 95316,
+        "wrong_output": 1
+      },
+      {
+        "condition": "permuted_weights",
+        "correct": 2,
+        "multiple_outputs": 2,
+        "no_output": 3,
+        "scale": 1.15,
+        "seed": 95316,
+        "wrong_output": 1
+      },
+      {
+        "condition": "learning_on",
+        "correct": 8,
+        "multiple_outputs": 0,
+        "no_output": 0,
+        "scale": 1.0,
+        "seed": 95317,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_on",
+        "correct": 8,
+        "multiple_outputs": 0,
+        "no_output": 0,
+        "scale": 0.85,
+        "seed": 95317,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_on",
+        "correct": 8,
+        "multiple_outputs": 0,
+        "no_output": 0,
+        "scale": 1.15,
+        "seed": 95317,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_off",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 1.0,
+        "seed": 95317,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_off",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 0.85,
+        "seed": 95317,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_off",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 1.15,
+        "seed": 95317,
+        "wrong_output": 0
+      },
+      {
+        "condition": "sham_replay",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 1.0,
+        "seed": 95317,
+        "wrong_output": 0
+      },
+      {
+        "condition": "sham_replay",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 0.85,
+        "seed": 95317,
+        "wrong_output": 0
+      },
+      {
+        "condition": "sham_replay",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 1.15,
+        "seed": 95317,
+        "wrong_output": 0
+      },
+      {
+        "condition": "random_label",
+        "correct": 2,
+        "multiple_outputs": 1,
+        "no_output": 4,
+        "scale": 1.0,
+        "seed": 95317,
+        "wrong_output": 1
+      },
+      {
+        "condition": "random_label",
+        "correct": 2,
+        "multiple_outputs": 1,
+        "no_output": 4,
+        "scale": 0.85,
+        "seed": 95317,
+        "wrong_output": 1
+      },
+      {
+        "condition": "random_label",
+        "correct": 2,
+        "multiple_outputs": 1,
+        "no_output": 4,
+        "scale": 1.15,
+        "seed": 95317,
+        "wrong_output": 1
+      },
+      {
+        "condition": "permuted_weights",
+        "correct": 1,
+        "multiple_outputs": 2,
+        "no_output": 5,
+        "scale": 1.0,
+        "seed": 95317,
+        "wrong_output": 0
+      },
+      {
+        "condition": "permuted_weights",
+        "correct": 1,
+        "multiple_outputs": 2,
+        "no_output": 5,
+        "scale": 0.85,
+        "seed": 95317,
+        "wrong_output": 0
+      },
+      {
+        "condition": "permuted_weights",
+        "correct": 1,
+        "multiple_outputs": 2,
+        "no_output": 5,
+        "scale": 1.15,
+        "seed": 95317,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_on",
+        "correct": 8,
+        "multiple_outputs": 0,
+        "no_output": 0,
+        "scale": 1.0,
+        "seed": 95318,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_on",
+        "correct": 8,
+        "multiple_outputs": 0,
+        "no_output": 0,
+        "scale": 0.85,
+        "seed": 95318,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_on",
+        "correct": 8,
+        "multiple_outputs": 0,
+        "no_output": 0,
+        "scale": 1.15,
+        "seed": 95318,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_off",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 1.0,
+        "seed": 95318,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_off",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 0.85,
+        "seed": 95318,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_off",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 1.15,
+        "seed": 95318,
+        "wrong_output": 0
+      },
+      {
+        "condition": "sham_replay",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 1.0,
+        "seed": 95318,
+        "wrong_output": 0
+      },
+      {
+        "condition": "sham_replay",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 0.85,
+        "seed": 95318,
+        "wrong_output": 0
+      },
+      {
+        "condition": "sham_replay",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 1.15,
+        "seed": 95318,
+        "wrong_output": 0
+      },
+      {
+        "condition": "random_label",
+        "correct": 0,
+        "multiple_outputs": 2,
+        "no_output": 5,
+        "scale": 1.0,
+        "seed": 95318,
+        "wrong_output": 1
+      },
+      {
+        "condition": "random_label",
+        "correct": 1,
+        "multiple_outputs": 0,
+        "no_output": 7,
+        "scale": 0.85,
+        "seed": 95318,
+        "wrong_output": 0
+      },
+      {
+        "condition": "random_label",
+        "correct": 0,
+        "multiple_outputs": 2,
+        "no_output": 5,
+        "scale": 1.15,
+        "seed": 95318,
+        "wrong_output": 1
+      },
+      {
+        "condition": "permuted_weights",
+        "correct": 2,
+        "multiple_outputs": 0,
+        "no_output": 2,
+        "scale": 1.0,
+        "seed": 95318,
+        "wrong_output": 4
+      },
+      {
+        "condition": "permuted_weights",
+        "correct": 2,
+        "multiple_outputs": 0,
+        "no_output": 2,
+        "scale": 0.85,
+        "seed": 95318,
+        "wrong_output": 4
+      },
+      {
+        "condition": "permuted_weights",
+        "correct": 2,
+        "multiple_outputs": 0,
+        "no_output": 2,
+        "scale": 1.15,
+        "seed": 95318,
+        "wrong_output": 4
+      },
+      {
+        "condition": "learning_on",
+        "correct": 8,
+        "multiple_outputs": 0,
+        "no_output": 0,
+        "scale": 1.0,
+        "seed": 95319,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_on",
+        "correct": 8,
+        "multiple_outputs": 0,
+        "no_output": 0,
+        "scale": 0.85,
+        "seed": 95319,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_on",
+        "correct": 8,
+        "multiple_outputs": 0,
+        "no_output": 0,
+        "scale": 1.15,
+        "seed": 95319,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_off",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 1.0,
+        "seed": 95319,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_off",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 0.85,
+        "seed": 95319,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_off",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 1.15,
+        "seed": 95319,
+        "wrong_output": 0
+      },
+      {
+        "condition": "sham_replay",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 1.0,
+        "seed": 95319,
+        "wrong_output": 0
+      },
+      {
+        "condition": "sham_replay",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 0.85,
+        "seed": 95319,
+        "wrong_output": 0
+      },
+      {
+        "condition": "sham_replay",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 1.15,
+        "seed": 95319,
+        "wrong_output": 0
+      },
+      {
+        "condition": "random_label",
+        "correct": 1,
+        "multiple_outputs": 4,
+        "no_output": 2,
+        "scale": 1.0,
+        "seed": 95319,
+        "wrong_output": 1
+      },
+      {
+        "condition": "random_label",
+        "correct": 4,
+        "multiple_outputs": 1,
+        "no_output": 2,
+        "scale": 0.85,
+        "seed": 95319,
+        "wrong_output": 1
+      },
+      {
+        "condition": "random_label",
+        "correct": 1,
+        "multiple_outputs": 4,
+        "no_output": 2,
+        "scale": 1.15,
+        "seed": 95319,
+        "wrong_output": 1
+      },
+      {
+        "condition": "permuted_weights",
+        "correct": 0,
+        "multiple_outputs": 3,
+        "no_output": 2,
+        "scale": 1.0,
+        "seed": 95319,
+        "wrong_output": 3
+      },
+      {
+        "condition": "permuted_weights",
+        "correct": 0,
+        "multiple_outputs": 2,
+        "no_output": 2,
+        "scale": 0.85,
+        "seed": 95319,
+        "wrong_output": 4
+      },
+      {
+        "condition": "permuted_weights",
+        "correct": 0,
+        "multiple_outputs": 3,
+        "no_output": 2,
+        "scale": 1.15,
+        "seed": 95319,
+        "wrong_output": 3
+      },
+      {
+        "condition": "learning_on",
+        "correct": 8,
+        "multiple_outputs": 0,
+        "no_output": 0,
+        "scale": 1.0,
+        "seed": 95320,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_on",
+        "correct": 8,
+        "multiple_outputs": 0,
+        "no_output": 0,
+        "scale": 0.85,
+        "seed": 95320,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_on",
+        "correct": 8,
+        "multiple_outputs": 0,
+        "no_output": 0,
+        "scale": 1.15,
+        "seed": 95320,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_off",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 1.0,
+        "seed": 95320,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_off",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 0.85,
+        "seed": 95320,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_off",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 1.15,
+        "seed": 95320,
+        "wrong_output": 0
+      },
+      {
+        "condition": "sham_replay",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 1.0,
+        "seed": 95320,
+        "wrong_output": 0
+      },
+      {
+        "condition": "sham_replay",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 0.85,
+        "seed": 95320,
+        "wrong_output": 0
+      },
+      {
+        "condition": "sham_replay",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 1.15,
+        "seed": 95320,
+        "wrong_output": 0
+      },
+      {
+        "condition": "random_label",
+        "correct": 3,
+        "multiple_outputs": 3,
+        "no_output": 2,
+        "scale": 1.0,
+        "seed": 95320,
+        "wrong_output": 0
+      },
+      {
+        "condition": "random_label",
+        "correct": 2,
+        "multiple_outputs": 2,
+        "no_output": 3,
+        "scale": 0.85,
+        "seed": 95320,
+        "wrong_output": 1
+      },
+      {
+        "condition": "random_label",
+        "correct": 3,
+        "multiple_outputs": 3,
+        "no_output": 2,
+        "scale": 1.15,
+        "seed": 95320,
+        "wrong_output": 0
+      },
+      {
+        "condition": "permuted_weights",
+        "correct": 0,
+        "multiple_outputs": 1,
+        "no_output": 2,
+        "scale": 1.0,
+        "seed": 95320,
+        "wrong_output": 5
+      },
+      {
+        "condition": "permuted_weights",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 2,
+        "scale": 0.85,
+        "seed": 95320,
+        "wrong_output": 6
+      },
+      {
+        "condition": "permuted_weights",
+        "correct": 0,
+        "multiple_outputs": 1,
+        "no_output": 2,
+        "scale": 1.15,
+        "seed": 95320,
+        "wrong_output": 5
+      },
+      {
+        "condition": "learning_on",
+        "correct": 8,
+        "multiple_outputs": 0,
+        "no_output": 0,
+        "scale": 1.0,
+        "seed": 95321,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_on",
+        "correct": 8,
+        "multiple_outputs": 0,
+        "no_output": 0,
+        "scale": 0.85,
+        "seed": 95321,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_on",
+        "correct": 8,
+        "multiple_outputs": 0,
+        "no_output": 0,
+        "scale": 1.15,
+        "seed": 95321,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_off",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 1.0,
+        "seed": 95321,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_off",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 0.85,
+        "seed": 95321,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_off",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 1.15,
+        "seed": 95321,
+        "wrong_output": 0
+      },
+      {
+        "condition": "sham_replay",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 1.0,
+        "seed": 95321,
+        "wrong_output": 0
+      },
+      {
+        "condition": "sham_replay",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 0.85,
+        "seed": 95321,
+        "wrong_output": 0
+      },
+      {
+        "condition": "sham_replay",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 1.15,
+        "seed": 95321,
+        "wrong_output": 0
+      },
+      {
+        "condition": "random_label",
+        "correct": 0,
+        "multiple_outputs": 6,
+        "no_output": 2,
+        "scale": 1.0,
+        "seed": 95321,
+        "wrong_output": 0
+      },
+      {
+        "condition": "random_label",
+        "correct": 0,
+        "multiple_outputs": 3,
+        "no_output": 2,
+        "scale": 0.85,
+        "seed": 95321,
+        "wrong_output": 3
+      },
+      {
+        "condition": "random_label",
+        "correct": 0,
+        "multiple_outputs": 6,
+        "no_output": 2,
+        "scale": 1.15,
+        "seed": 95321,
+        "wrong_output": 0
+      },
+      {
+        "condition": "permuted_weights",
+        "correct": 3,
+        "multiple_outputs": 3,
+        "no_output": 2,
+        "scale": 1.0,
+        "seed": 95321,
+        "wrong_output": 0
+      },
+      {
+        "condition": "permuted_weights",
+        "correct": 2,
+        "multiple_outputs": 1,
+        "no_output": 3,
+        "scale": 0.85,
+        "seed": 95321,
+        "wrong_output": 2
+      },
+      {
+        "condition": "permuted_weights",
+        "correct": 3,
+        "multiple_outputs": 3,
+        "no_output": 2,
+        "scale": 1.15,
+        "seed": 95321,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_on",
+        "correct": 7,
+        "multiple_outputs": 1,
+        "no_output": 0,
+        "scale": 1.0,
+        "seed": 95322,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_on",
+        "correct": 7,
+        "multiple_outputs": 1,
+        "no_output": 0,
+        "scale": 0.85,
+        "seed": 95322,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_on",
+        "correct": 7,
+        "multiple_outputs": 1,
+        "no_output": 0,
+        "scale": 1.15,
+        "seed": 95322,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_off",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 1.0,
+        "seed": 95322,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_off",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 0.85,
+        "seed": 95322,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_off",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 1.15,
+        "seed": 95322,
+        "wrong_output": 0
+      },
+      {
+        "condition": "sham_replay",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 1.0,
+        "seed": 95322,
+        "wrong_output": 0
+      },
+      {
+        "condition": "sham_replay",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 0.85,
+        "seed": 95322,
+        "wrong_output": 0
+      },
+      {
+        "condition": "sham_replay",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 1.15,
+        "seed": 95322,
+        "wrong_output": 0
+      },
+      {
+        "condition": "random_label",
+        "correct": 2,
+        "multiple_outputs": 3,
+        "no_output": 3,
+        "scale": 1.0,
+        "seed": 95322,
+        "wrong_output": 0
+      },
+      {
+        "condition": "random_label",
+        "correct": 1,
+        "multiple_outputs": 2,
+        "no_output": 5,
+        "scale": 0.85,
+        "seed": 95322,
+        "wrong_output": 0
+      },
+      {
+        "condition": "random_label",
+        "correct": 2,
+        "multiple_outputs": 3,
+        "no_output": 3,
+        "scale": 1.15,
+        "seed": 95322,
+        "wrong_output": 0
+      },
+      {
+        "condition": "permuted_weights",
+        "correct": 2,
+        "multiple_outputs": 2,
+        "no_output": 4,
+        "scale": 1.0,
+        "seed": 95322,
+        "wrong_output": 0
+      },
+      {
+        "condition": "permuted_weights",
+        "correct": 1,
+        "multiple_outputs": 2,
+        "no_output": 5,
+        "scale": 0.85,
+        "seed": 95322,
+        "wrong_output": 0
+      },
+      {
+        "condition": "permuted_weights",
+        "correct": 2,
+        "multiple_outputs": 2,
+        "no_output": 4,
+        "scale": 1.15,
+        "seed": 95322,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_on",
+        "correct": 8,
+        "multiple_outputs": 0,
+        "no_output": 0,
+        "scale": 1.0,
+        "seed": 95323,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_on",
+        "correct": 8,
+        "multiple_outputs": 0,
+        "no_output": 0,
+        "scale": 0.85,
+        "seed": 95323,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_on",
+        "correct": 8,
+        "multiple_outputs": 0,
+        "no_output": 0,
+        "scale": 1.15,
+        "seed": 95323,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_off",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 1.0,
+        "seed": 95323,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_off",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 0.85,
+        "seed": 95323,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_off",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 1.15,
+        "seed": 95323,
+        "wrong_output": 0
+      },
+      {
+        "condition": "sham_replay",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 1.0,
+        "seed": 95323,
+        "wrong_output": 0
+      },
+      {
+        "condition": "sham_replay",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 0.85,
+        "seed": 95323,
+        "wrong_output": 0
+      },
+      {
+        "condition": "sham_replay",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 1.15,
+        "seed": 95323,
+        "wrong_output": 0
+      },
+      {
+        "condition": "random_label",
+        "correct": 0,
+        "multiple_outputs": 5,
+        "no_output": 1,
+        "scale": 1.0,
+        "seed": 95323,
+        "wrong_output": 2
+      },
+      {
+        "condition": "random_label",
+        "correct": 1,
+        "multiple_outputs": 3,
+        "no_output": 2,
+        "scale": 0.85,
+        "seed": 95323,
+        "wrong_output": 2
+      },
+      {
+        "condition": "random_label",
+        "correct": 0,
+        "multiple_outputs": 5,
+        "no_output": 1,
+        "scale": 1.15,
+        "seed": 95323,
+        "wrong_output": 2
+      },
+      {
+        "condition": "permuted_weights",
+        "correct": 4,
+        "multiple_outputs": 1,
+        "no_output": 2,
+        "scale": 1.0,
+        "seed": 95323,
+        "wrong_output": 1
+      },
+      {
+        "condition": "permuted_weights",
+        "correct": 1,
+        "multiple_outputs": 1,
+        "no_output": 5,
+        "scale": 0.85,
+        "seed": 95323,
+        "wrong_output": 1
+      },
+      {
+        "condition": "permuted_weights",
+        "correct": 4,
+        "multiple_outputs": 1,
+        "no_output": 2,
+        "scale": 1.15,
+        "seed": 95323,
+        "wrong_output": 1
+      },
+      {
+        "condition": "learning_on",
+        "correct": 8,
+        "multiple_outputs": 0,
+        "no_output": 0,
+        "scale": 1.0,
+        "seed": 95324,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_on",
+        "correct": 8,
+        "multiple_outputs": 0,
+        "no_output": 0,
+        "scale": 0.85,
+        "seed": 95324,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_on",
+        "correct": 8,
+        "multiple_outputs": 0,
+        "no_output": 0,
+        "scale": 1.15,
+        "seed": 95324,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_off",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 1.0,
+        "seed": 95324,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_off",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 0.85,
+        "seed": 95324,
+        "wrong_output": 0
+      },
+      {
+        "condition": "learning_off",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 1.15,
+        "seed": 95324,
+        "wrong_output": 0
+      },
+      {
+        "condition": "sham_replay",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 1.0,
+        "seed": 95324,
+        "wrong_output": 0
+      },
+      {
+        "condition": "sham_replay",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 0.85,
+        "seed": 95324,
+        "wrong_output": 0
+      },
+      {
+        "condition": "sham_replay",
+        "correct": 0,
+        "multiple_outputs": 0,
+        "no_output": 8,
+        "scale": 1.15,
+        "seed": 95324,
+        "wrong_output": 0
+      },
+      {
+        "condition": "random_label",
+        "correct": 1,
+        "multiple_outputs": 3,
+        "no_output": 4,
+        "scale": 1.0,
+        "seed": 95324,
+        "wrong_output": 0
+      },
+      {
+        "condition": "random_label",
+        "correct": 0,
+        "multiple_outputs": 1,
+        "no_output": 7,
+        "scale": 0.85,
+        "seed": 95324,
+        "wrong_output": 0
+      },
+      {
+        "condition": "random_label",
+        "correct": 1,
+        "multiple_outputs": 3,
+        "no_output": 4,
+        "scale": 1.15,
+        "seed": 95324,
+        "wrong_output": 0
+      },
+      {
+        "condition": "permuted_weights",
+        "correct": 2,
+        "multiple_outputs": 1,
+        "no_output": 5,
+        "scale": 1.0,
+        "seed": 95324,
+        "wrong_output": 0
+      },
+      {
+        "condition": "permuted_weights",
+        "correct": 2,
+        "multiple_outputs": 1,
+        "no_output": 5,
+        "scale": 0.85,
+        "seed": 95324,
+        "wrong_output": 0
+      },
+      {
+        "condition": "permuted_weights",
+        "correct": 2,
+        "multiple_outputs": 1,
+        "no_output": 5,
+        "scale": 1.15,
+        "seed": 95324,
+        "wrong_output": 0
+      }
+    ],
+    "classification": "LOCAL_CONFIRMATION_DATA_CANDIDATE_REQUIRES_REVIEW",
+    "correct_by_seed": {
+      "learning_off": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "learning_on": [
+        24,
+        22,
+        24,
+        21,
+        24,
+        24,
+        24,
+        24,
+        21,
+        24,
+        24,
+        24,
+        24,
+        21,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        21,
+        24,
+        24
+      ],
+      "permuted_weights": [
+        0,
+        9,
+        6,
+        3,
+        14,
+        0,
+        8,
+        3,
+        5,
+        3,
+        3,
+        3,
+        3,
+        6,
+        3,
+        6,
+        3,
+        6,
+        0,
+        0,
+        8,
+        5,
+        9,
+        6
+      ],
+      "random_label": [
+        1,
+        0,
+        4,
+        0,
+        1,
+        9,
+        0,
+        4,
+        10,
+        2,
+        1,
+        0,
+        1,
+        1,
+        8,
+        11,
+        6,
+        1,
+        6,
+        8,
+        0,
+        5,
+        1,
+        2
+      ],
+      "sham_replay": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "correct_total_by_condition": {
+      "learning_off": 0,
+      "learning_on": 562,
+      "permuted_weights": 112,
+      "random_label": 82,
+      "sham_replay": 0
+    },
+    "descriptive_seed_mean_accuracy": 0.9756944444444444,
+    "descriptive_t95_seed_interval": [
+      0.9549954669172019,
+      0.9963934219716869
+    ],
+    "evidence_promoted": false,
+    "holm_p": {
+      "learning_off": 2.384185791015625e-07,
+      "permuted_weights": 2.384185791015625e-07,
+      "random_label": 2.384185791015625e-07,
+      "sham_replay": 2.384185791015625e-07
+    },
+    "learning_correct_by_scale": {
+      "0.85": 188,
+      "1.0": 187,
+      "1.15": 187
+    },
+    "raw_p": {
+      "learning_off": 5.960464477539063e-08,
+      "permuted_weights": 5.960464477539063e-08,
+      "random_label": 5.960464477539063e-08,
+      "sham_replay": 5.960464477539063e-08
+    },
+    "requirements": {
+      "all_primary_holm": true,
+      "measurement_controls_and_integrity": true,
+      "off_sham_numeric": true,
+      "primary_accuracy": true,
+      "random_and_permutation_numeric": true,
+      "scale_robustness": true,
+      "seed_robustness": true
+    },
+    "scope": "fixed-gain teacher-supervised association between two known families; new seeds and novel partial patterns with jittered amplitudes, not autonomous Boolean or unseen class learning"
+  },
+  "same_engine_replay_witnesses": 1008,
+  "source_commit": "505e24c4f2bfc57c13cbe7089341791b73a5106c"
+}

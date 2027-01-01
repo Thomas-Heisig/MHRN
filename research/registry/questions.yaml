@@ -624,14 +624,13 @@
   hypotheses:
   - H-GEN-001-A
   evidence: []
-  status: open
+  status: in_progress
   answer:
-    current: null
-    confidence: none
-    limitations: Generalisierung muss gegenüber Learning-off und Sham-Replay getrennt
-      werden.
+    current: 'Vorläufige DATA-Antwort (AI-verifiziert, menschliche Review offen): GEN001-V2 blieb 0/480; mit vorab fixiertem Gain 16 erzielte GEN16 auf neuen Teilmustern zweier trainierter Familien 562/576 (97,57 %) gegenüber Learning-off und Sham je 0/576, Random-Labels 82/576 und Gewichtspermutation 112/576. Alle vorab definierten Kriterien erfüllt. Keine allgemeine Generalisierung oder autonome Logik.'
+    confidence: low
+    limitations: 'Nur feste Gain-16-Konfiguration, keine unabhängige externe Replikation oder EVID-Promotion. Rohdaten und AI-Review: research/reports/gen16-confirmation-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md; tatsächliche menschliche Entscheidung offen.'
   created: '2026-09-05'
-  updated: '2026-09-05'
+  updated: '2027-01-02'
 - id: RQ-REPL-001
   domain: Replication
   question: Bleiben die in EXP-GEN-0021 beobachteten Rekurrenz- und Learning-Effekte

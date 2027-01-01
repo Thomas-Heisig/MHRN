@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "kind": "LOCAL_EVIDENCE_REVIEW_CANDIDATE_NOT_EVID",
+  "experiment_id": "EXP-LOCAL-GEN16-CONFIRM-20270102",
+  "research_question": "RQ-GEN-001",
+  "hypothesis_id": "H-GEN-001-A",
+  "review_state": "AI_TECHNICAL_VERIFIED_HUMAN_REVIEW_PENDING",
+  "recommended_scope": "supports only fixed gain16 native supervised association on novel partial patterns of two trained families; original GEN001-V2 negative preserved",
+  "evidence_id": null,
+  "evidence_promoted": false,
+  "external_independent_authorship_replication": false,
+  "source_commit": "505e24c4f2bfc57c13cbe7089341791b73a5106c",
+  "protocol_sha256": "b3bd6666f04ac1c25d9fa57505b77f68dd764ad2d68fddf4b845925fe121e979",
+  "freeze_sha256": "1da3559bdfed30699f4ab544a3c7c5df343a7437cdb625409011e9288b181682",
+  "analysis_sha256": "ad50e0242d6d1cc1ec6cae0e05997f4a8ee4a06439247fc3e66fb030046af091",
+  "recount_sha256": "1badacd1eb229bb3a2a91dbcbf1e0707b4eadde1ccaba5f6c6175e985ef84939",
+  "conditions": {
+    "learning_on": 562,
+    "learning_off": 0,
+    "sham_replay": 0,
+    "random_label": 82,
+    "permuted_weights": 112
+  },
+  "n_per_condition": 576,
+  "seeds": 24,
+  "episodes": 5280,
+  "all_predeclared_requirements_met": true,
+  "holm_p_each": 2.384185791015625e-7,
+  "reviewer": null,
+  "decision": null
+}
