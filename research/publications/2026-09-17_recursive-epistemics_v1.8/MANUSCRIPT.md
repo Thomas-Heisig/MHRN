@@ -3475,3 +3475,7 @@ Die Quellenbestandsaufnahme belegt referenzierte Datei-Erhaltung am angegebenen 
 ## Ergänzende Literatur und Gegenpositionen (01.01.2027, Arbeitsnachtrag)
 
 Ein [quellengeprüfter Literatur-Nachtrag](../../literature/LUT-PLASTICITY-COMPILERS-2027-01-01.md) ordnet zeitkodierte LUTs (Izhikevich 2025; Liang et al. 2022), anti-Hebbsche Stabilisierung und SAL (Baron et al. 2026; Gierlich et al. 2026), hierarchische Sequenzkomposition (Maes et al. 2021), präzisionsspezifische Compiler-Parität (García Gener und Rollón de Pinedo 2026), alternatives lokales Lernen (Wang et al. 2026; Kubo 2026; Nallani und Shah 2026) und Continual Learning (Hajizada et al. 2026) ein. Die dort aufgeführten Primärquellen, Einschränkungen und Gegenhypothesen sind Teil der Arbeitsfassung, nicht Teil der eingefrorenen empirischen Baseline.
+
+## Prospektiver Architektur- und Publikationsnachtrag (01.01.2027)
+
+Graduelle Membership, modulierte Schwellen und Aktivitätsfenster sind getrennte Hypothesen mit externen Vorläufern; siehe [R8-Literatur](../../literature/ADAPTIVE-THRESHOLD-ACTIVITY-SCHEDULING-2027-01-01.md). Die drei Kandidaten Referenzhierarchie, vier Lernfälle und Speicher-Tiering benötigen [R9-Ablationen und Neuheitsprüfung](../../PUBLICATION-ROADMAP-2027-01-01.md). Keine neue Evidenz aus diesem Arbeitsnachtrag.
