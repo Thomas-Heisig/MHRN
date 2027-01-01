@@ -1,5 +1,6 @@
 /** Optional navigation and status presentation only; canonical routes keep authority. */
 import { ciPresentation } from "./core/ci-presentation.js";
+import { createResearchNetworkPanel } from "./research-network-links.js";
 
 const GROUPS = Object.freeze([
   ["overview", "Übersicht", "Overview"],
@@ -10,7 +11,7 @@ const GROUPS = Object.freeze([
 ]);
 const WORDS = {
   open: ["Arbeitsbereiche", "Workspaces"], close: ["Schließen", "Close"], route: ["Funktionen", "Routes"],
-  status: ["Komponentenstatus", "Component status"], all: ["Alle", "All"], favorites: ["Favoriten", "Favorites"],
+  networks: ["Forschungsnetzwerke & Git", "Research networks & Git"], status: ["Komponentenstatus", "Component status"], all: ["Alle", "All"], favorites: ["Favoriten", "Favorites"],
   recent: ["Zuletzt verwendet", "Recent"], search: ["Funktion oder Route suchen", "Find a function or route"],
   noRoutes: ["Keine passende Route.", "No matching route."], unknown: ["Unbekannt", "Unknown"],
   current: ["Aktuelle Ansicht", "Current view"], favorite: ["Zu Favoriten hinzufügen", "Add to favorites"],
@@ -137,14 +138,16 @@ export function initQuickNavigation(architecture = window.MHRNWorkspaceArchitect
   dialog.setAttribute("aria-labelledby", "quick-nav-title");
   // Fixed markup only; dynamic route names and observations always use textContent.
   dialog.innerHTML = `<header><h2 id="quick-nav-title" data-quick-word="open"></h2><button type="button" data-quick-close data-quick-word="close"></button></header>
-    <nav class="quick-tabs" aria-label="Workspaces"><button type="button" data-quick-page="routes" data-quick-word="route"></button><button type="button" data-quick-page="status" data-quick-word="status"></button></nav>
+    <nav class="quick-tabs" aria-label="Workspaces"><button type="button" data-quick-page="routes" data-quick-word="route"></button><button type="button" data-quick-page="status" data-quick-word="status"></button><button type="button" data-quick-page="networks" data-quick-word="networks"></button></nav>
     <section data-quick-route-panel><label for="quick-nav-search" data-quick-word="search"></label><input id="quick-nav-search" type="search" autocomplete="off" />
       <nav class="quick-groups" data-quick-groups aria-label="Groups"></nav><p class="quick-muted" data-quick-word="local"></p><p data-quick-count role="status" aria-live="polite"></p>
       <ul class="quick-routes" data-quick-results></ul></section>
-    <section data-quick-status-panel hidden><p data-quick-word="statusNote"></p><div data-quick-status-results></div></section>`;
+    <section data-quick-status-panel hidden><p data-quick-word="statusNote"></p><div data-quick-status-results></div></section>
+    <section data-quick-networks-panel hidden></section>`;
   document.body.append(dialog);
   const $ = selector => dialog.querySelector(selector);
   const search = $("#quick-nav-search");
+  const networkPanel = createResearchNetworkPanel($("[data-quick-networks-panel]"), openStatusRoute);
   const filters = $("[data-quick-groups]");
   const filterIds = ["all", ...GROUPS.map(([id]) => id), "favorites", "recent"];
   for (const id of filterIds) {
@@ -238,8 +241,10 @@ export function initQuickNavigation(architecture = window.MHRNWorkspaceArchitect
     if (page !== "status" && expiryTimer !== null) {clearTimeout(expiryTimer); expiryTimer = null;}
     $("[data-quick-route-panel]").hidden = value !== "routes";
     $("[data-quick-status-panel]").hidden = value !== "status";
+    $("[data-quick-networks-panel]").hidden = value !== "networks";
+    if (value !== "networks") networkPanel.hide();
     for (const tab of dialog.querySelectorAll("[data-quick-page]")) tab.setAttribute("aria-pressed", String(tab.dataset.quickPage === page));
-    if (page === "routes") renderRoutes(); else renderStatus();
+    if (page === "routes") renderRoutes(); else if (page === "status") renderStatus(); else networkPanel.show();
   }
   function localize() {
     button.setAttribute("aria-label", t("open")); button.title = t("open");
@@ -252,7 +257,7 @@ export function initQuickNavigation(architecture = window.MHRNWorkspaceArchitect
     search.value = ""; group = "all"; dialog.showModal(); button.setAttribute("aria-expanded", "true");
     setPage("routes"); search.focus();
   });
-  dialog.addEventListener("close", () => { if (expiryTimer !== null) clearTimeout(expiryTimer); expiryTimer = null; button.setAttribute("aria-expanded", "false"); button.focus(); });
+  dialog.addEventListener("close", () => { networkPanel.hide(); if (expiryTimer !== null) clearTimeout(expiryTimer); expiryTimer = null; button.setAttribute("aria-expanded", "false"); button.focus(); });
   $("[data-quick-close]").addEventListener("click", () => dialog.close());
   dialog.querySelectorAll("[data-quick-page]").forEach(tab => tab.addEventListener("click", () => setPage(tab.dataset.quickPage)));
   filters.addEventListener("click", event => { const target = event.target.closest("[data-quick-group]"); if (target) {group = target.dataset.quickGroup; renderRoutes();} });
@@ -270,6 +275,7 @@ export function initQuickNavigation(architecture = window.MHRNWorkspaceArchitect
     if (detail?.gate?.source === "live_backend" && Number.isFinite(detail.gateObservedAt)) {
       gate = detail.gate; gateAt = detail.gateObservedAt;
     } else {gate = null; gateAt = 0;}
+    networkPanel.status(gate, gateAt);
     if (dialog.open && page === "status") renderStatus();
   });
   document.addEventListener("visibilitychange", () => { if (!document.hidden && dialog.open && page === "status") renderStatus(); });
