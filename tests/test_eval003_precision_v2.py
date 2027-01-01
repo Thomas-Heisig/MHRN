@@ -227,3 +227,47 @@ def test_supervisor_does_not_accept_arbitrary_command(tmp_path: Path) -> None:
             ["not-the-worker"], cwd=tmp_path, log_path=tmp_path / "log", environment={}
         )
     assert not list(tmp_path.iterdir())
+
+
+def test_integrated_catalog_preserves_local_authorization_and_no_batch(
+    tmp_path: Path,
+) -> None:
+    from src.dashboard.experiment_workflow import (
+        ExperimentWorkflowService,
+        WorkflowValidationError,
+    )
+
+    catalog = ExperimentWorkflowService(ROOT / "research").catalog()
+    protocols = catalog["protocols"]
+    assert isinstance(protocols, list)
+    contract = next(
+        item
+        for item in protocols
+        if isinstance(item, dict) and item.get("id") == c.PROTOCOL
+    )
+    assert isinstance(contract, dict)
+    assert contract["local_authorization_required"] is True
+    assert contract["batch_governance_eligible"] is False
+    assert contract["default_seed_expression"] == ",".join(
+        str(seed) for seed in c.SEEDS
+    )
+    questions = catalog["questions"]
+    assert isinstance(questions, list)
+    question = next(
+        item
+        for item in questions
+        if isinstance(item, dict) and item.get("id") == c.QUESTION
+    )
+    assert isinstance(question, dict)
+    assert (
+        question["execution_status"]
+        == "REVIEW_READY_LOCAL_SOURCE_ENVIRONMENT_AUTHORIZATION_REQUIRED"
+    )
+    assert question["answer_state"] == "unknown"
+    service = ExperimentWorkflowService(tmp_path)
+    # This guard is exercised before any registry, authorization or output access.
+    with pytest.raises(WorkflowValidationError, match="no batch"):
+        service._run_registered_batch(
+            {"protocols": [c.PROTOCOL]}, {}
+        )  # pyright: ignore[reportPrivateUsage]
+    assert not list(tmp_path.iterdir())
