@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "purpose": "Source-hash-bound working RQ syntheses; no new EVID or human scientific review.",
+  "bundles": [
+    {
+      "path": "reports/rq-bounded-answers-review-20270102/ANSWER-SOURCES.json",
+      "sha256": "0bf9aee30f65303b5a004b0583d6455faebb8f46a485d83fb2613508f8b43dea"
+    }
+  ]
+}
