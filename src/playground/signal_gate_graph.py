@@ -281,3 +281,38 @@ def learning_example_frame():
                  eligibility_decay=.95,reward=1,reward_gain=.1,w_min=0,w_max=8,
                  idx_max=15,idx_gain=2,idx_offset=0)
     return value
+
+def threshold_example_graph():
+    """Adaptive LUT plus explicit bounded noradrenaline threshold and membership."""
+    graph = learning_example_graph()
+    graph["inputs"] += ["na_level", "na_baseline", "na_gain", "theta_min",
+                        "theta_max", "half", "one", "membership_slope"]
+    gates = graph["gates"]
+    def add(id, op, refs, group="threshold", **params):
+        gates.append(dict(id=id,op=op,phase="evaluation",inputs=refs,group=group,params=params))
+        return id
+    def clamp(key, value, low, high, group="threshold"):
+        a=add(key+".lo_cmp","G_CMP",[value,low],group,relation="lt")
+        b=add(key+".lo","G_SEL",[a,low,value],group)
+        c=add(key+".hi_cmp","G_CMP",[b,high],group,relation="gt")
+        return add(key+".hi","G_SEL",[c,high,b],group)
+    neg=add("NA.neg_level","G_MUL",["na_level","minus_one"])
+    delta=add("NA.delta","G_ADD",["na_baseline",neg])
+    theta=add("NA.theta_raw","G_FMA",[delta,"na_gain","threshold"])
+    theta=clamp("NA.threshold",theta,"theta_min","theta_max")
+    minus_theta=add("NA.neg_theta","G_MUL",[theta,"minus_one"])
+    for n in ("N2","N3","N4","N5"):
+        target=next(g for g in gates if g["id"]==n+".spike")
+        target["inputs"][1]=theta
+        margin=add(n+".margin","G_ADD",[n+".analog",minus_theta],n)
+        score=add(n+".membership_raw","G_FMA",[margin,"membership_slope","half"],n)
+        membership=clamp(n+".membership",score,"zero","one",n)
+    graph["outputs"] += ["NA.threshold.hi","N5.membership.hi"]
+    return graph
+
+
+def threshold_example_frame():
+    value=learning_example_frame()
+    value.update(na_level=1,na_baseline=1,na_gain=5,theta_min=0,theta_max=255,
+                 half=.5,one=1,membership_slope=.02)
+    return value

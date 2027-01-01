@@ -8,7 +8,7 @@ from typing import Any
 from src.playground.network_configurator import configuration_catalog, validate_network_plan
 from src.playground.signal_gate_graph import (
     catalog, compile_graph, example_frame, example_graph, learning_example_frame,
-    learning_example_graph, run_reference,
+    learning_example_graph, run_reference, threshold_example_graph, threshold_example_frame,
 )
 
 PREFIX = "/api/network-design/"
@@ -23,6 +23,8 @@ def get_design(operation: str) -> dict[str, Any] | None:
         return {"graph": example_graph(), "frame": example_frame()}
     if operation == "gate/learning-example":
         return {"graph": learning_example_graph(), "frame": learning_example_frame()}
+    if operation == "gate/threshold-example":
+        return {"graph": threshold_example_graph(), "frame": threshold_example_frame()}
     return None
 
 

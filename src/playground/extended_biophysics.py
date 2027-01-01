@@ -298,12 +298,77 @@ class ExchangeConfig:
             raise ValueError("unsupported exchange format")
 
 
+@dataclass(frozen=True)
+class AnalogThresholdConfig:
+    enabled: bool = False
+    mode: str = "linear"
+    base_threshold: float = 99.0
+    threshold_min: float = 0.0
+    threshold_max: float = 255.0
+    norepinephrine_baseline: float = 1.0
+    norepinephrine_gain: float = 5.0
+    membership_width: float = 50.0
+
+    def __post_init__(self) -> None:
+        _boolean(self.enabled, "analog threshold enabled")
+        if self.mode not in ("hard", "linear", "sigmoid"):
+            raise ValueError("invalid threshold membership mode")
+        _number(self.threshold_min, 0, 255, "minimum threshold")
+        _number(self.threshold_max, self.threshold_min, 255, "maximum threshold")
+        _number(self.base_threshold, self.threshold_min, self.threshold_max, "base threshold")
+        _number(self.norepinephrine_baseline, 0, 2, "modulator baseline")
+        _number(self.norepinephrine_gain, -255, 255, "modulator threshold gain")
+        _number(self.membership_width, .001, 255, "membership width")
+
+
+def analog_threshold(value: float, norepinephrine: float, config: AnalogThresholdConfig) -> dict[str, float | bool]:
+    """Bounded deterministic fuzzy activation; binary spike remains distinct."""
+    _number(value, 0, 255, "analog input")
+    _number(norepinephrine, 0, 2, "normalized modulator")
+    threshold = config.base_threshold
+    if config.enabled:
+        threshold = max(config.threshold_min, min(config.threshold_max,
+            threshold - config.norepinephrine_gain * (norepinephrine - config.norepinephrine_baseline)))
+    margin = value - threshold
+    spike = margin > 0
+    if not config.enabled or config.mode == "hard":
+        membership = float(spike)
+    elif config.mode == "linear":
+        membership = max(0.0, min(1.0, .5 + margin / config.membership_width))
+    else:
+        z = margin / config.membership_width
+        membership = 1 / (1 + math.exp(-max(-60, min(60, z))))
+    return {"effective_threshold": threshold, "membership": membership, "spike": spike}
+
+
+@dataclass(frozen=True)
+class ActivityWindowConfig:
+    enabled: bool = False
+    target_hz: int = 50
+    activity_cutoff: float = .05
+    max_idle_stride_ticks: int = 5
+
+    def __post_init__(self) -> None:
+        _boolean(self.enabled, "activity window enabled")
+        _integer(self.target_hz, 1, 1000, "wall clock target")
+        _number(self.activity_cutoff, 0, 1, "activity cutoff")
+        _integer(self.max_idle_stride_ticks, 1, 1000, "idle stride")
+
+
+def suggested_window(activity: float, pending_event: bool, config: ActivityWindowConfig) -> int:
+    """Proposal only: no logical ticks or state evolution are skipped."""
+    _number(activity, 0, 1, "activity")
+    _boolean(pending_event, "event pending")
+    if not config.enabled or pending_event or activity >= config.activity_cutoff:
+        return 1
+    return config.max_idle_stride_ticks
+
 def extension_config_contract() -> dict[str, Any]:
     groups = {
         "astrocyte": AstrocyteExtensionConfig, "neuromodulator_channel": ModulatorChannelConfig,
         "dendrite": DendriteExtensionConfig, "plasticity_interaction": PlasticityInteractionConfig,
         "learning": LearningApproachConfig, "population_encoding": PopulationEncodingConfig,
-        "exchange": ExchangeConfig,
+        "exchange": ExchangeConfig, "analog_threshold": AnalogThresholdConfig, "activity_window": ActivityWindowConfig,
     }
     return {
         "groups": {name: {"default": asdict(cls()), "fields": [f.name for f in fields(cls)]}
@@ -312,12 +377,12 @@ def extension_config_contract() -> dict[str, Any]:
         "implemented_reference_only": [
             "astrocyte threshold/recovery/release", "independent modulation gains",
             "dendrite plateau/branch coupling", "proposal ordering",
-            "surrogate derivative", "population encoding",
+            "surrogate derivative", "population encoding", "analog threshold and membership", "activity-window proposal",
         ],
         "not_operational": [
             "full hierarchical predictive coding", "equilibrium propagation training",
             "surrogate-gradient training adapter", "native integration of extension mechanisms",
-            "PyNN and NeuroML import/export adapters",
+            "PyNN and NeuroML import/export adapters", "event-window runtime scheduling and parity",
         ],
     }
 
@@ -326,7 +391,7 @@ def resolve_extensions(settings: dict[str, Any]) -> dict[str, Any]:
     classes = {
         "astrocyte": AstrocyteExtensionConfig, "dendrite": DendriteExtensionConfig,
         "plasticity_interaction": PlasticityInteractionConfig, "learning": LearningApproachConfig,
-        "population_encoding": PopulationEncodingConfig, "exchange": ExchangeConfig,
+        "population_encoding": PopulationEncodingConfig, "exchange": ExchangeConfig, "analog_threshold": AnalogThresholdConfig, "activity_window": ActivityWindowConfig,
     }
     if set(settings) - (set(classes) | {"neuromodulators"}):
         raise ValueError("unknown extension group")
