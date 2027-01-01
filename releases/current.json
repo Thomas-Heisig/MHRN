@@ -10,7 +10,7 @@
   "milestone_status": "alpha7_1_scoped_source_release_candidate_pending_verification",
   "release_blockers": 1,
   "release_blocker_details": [
-    "Complete exact next-source Develop and Main CI, trusted verification refresh and independently verify the Clean export; obtain release authorization. Unrestricted distribution remains blocked separately."
+    "Complete exact Main integration/post-merge CI, independently verify the Clean export, and obtain separate release authorization. Unrestricted distribution remains blocked separately."
   ],
   "scope": [
     "release-only main with develop as canonical integration branch",
@@ -62,16 +62,16 @@
     "novelty_claim": "requires_prior_art_review"
   },
   "research_boundary": "Engineering implementation, technical verification, UI/API availability and DATA collection are not equivalent to scientific EVID. Scientific maturity is tracked independently through registered questions, frozen protocols, source-bound DATA, human-reviewed EVID, independent replication and attribution. No stage score establishes AGI, consciousness, sentience or biological equivalence.",
-  "note": "Unpublished development candidate. Alpha.10 predecessor publication/tag and DOI are verified. This new source has no current trusted source-bound verification receipt or tag/release/DOI. Unrestricted distribution is not authorized, and scientific EVID and independent replication boundaries remain unchanged.",
+  "note": "Unpublished development candidate. Alpha.10 predecessor publication/tag and DOI are verified. The current source has a trusted scoped technical verification receipt (see development_state.verified_technical_source_observation); final release freeze, tag/release/DOI and publication approval remain pending. Unrestricted distribution is not authorized, and scientific EVID and independent replication boundaries remain unchanged.",
   "target_tag": "v0.7.0-alpha.1",
   "publish_requested": false,
   "release_type": "pre-release",
   "development_state": {
     "status": "release_candidate",
-    "engineering": "private_consolidation_pending_current_source_verification",
+    "engineering": "current_source_verified_scoped_next_release_unpublished",
     "integration_branch": "develop",
     "release_branch": "release/v0.7.0-alpha.1",
-    "summary": "Optional engineering features and prospective protocol integration await exact current-source CI and trusted fresh verification; predecessor verification receipts do not validate this changed source.",
+    "summary": "Exact current-source Develop CI and trusted fresh verification passed the scoped technical gates; this does not authorize publication, unrestricted package distribution, external replication, or scientific evidence promotion. Final Main integration/Clean verification/publication approval remain separate.",
     "source_freeze_commit": null,
     "tested_tree_digest": null,
     "verified_develop_ci_run": null,
@@ -92,6 +92,42 @@
       "tag": "v0.6.0-alpha.10",
       "doi": "10.5281/zenodo.25866616",
       "post_merge_ci_run": 53136502448
+    },
+    "verified_technical_source_observation": {
+      "status": "verified_scoped_technical",
+      "source_freeze_commit": "10d89cd75287036f1d9bbfbc7c0559388078266c",
+      "tested_tree_digest": "7c23ba6939da8e064c1c60d4486e69a8f7694137f18075ba852adfc33cd2f098",
+      "verified_develop_ci_run": 53141624254,
+      "verification_refresh_run": 53143080607,
+      "refresh_workflow_sha": "a45c29f701bdd3d28bbdf33dc55cb0201be44fec",
+      "receipt_commit": "a83b5343be5d8e0d5f9031b91219eeacc371ab0d",
+      "scientific_gate": {
+        "gate_a": {
+          "passed": 22,
+          "total": 22
+        },
+        "gate_b": {
+          "passed": 24,
+          "total": 24
+        },
+        "gate_c": {
+          "passed": 17,
+          "total": 17
+        },
+        "overall": "passed"
+      },
+      "baseline": {
+        "artifact": "tests/test_baseline.json",
+        "collection_errors": 0,
+        "failed": 0,
+        "gate_a_node_receipt_sha256": "d764a0af78e5b5b61aa29460ef07001c5f05f4d882a71bcd5a21631880ce88dd",
+        "passed": 2726,
+        "python": "3.13.18",
+        "skipped": 70
+      },
+      "global_release_readiness": "not_ready",
+      "release_pr": 366,
+      "release_publication_authorized": false
     }
   },
   "scientific_state": {
