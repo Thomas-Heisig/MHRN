@@ -417,7 +417,11 @@ def test_exact_supervisor_and_windows_redirector(
         local._parent(tmp_path, identifier, seed)
 
 
-def test_immutable_monitor_timeout_and_invalid_marker(tmp_path: Path) -> None:
+def test_immutable_monitor_timeout_and_invalid_marker(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # The fixture uses synthetic absolute times; CI runners can have uptime <100s.
+    monkeypatch.setattr(local.time, "monotonic", lambda: 1000.0)
     arm = a0.Arm(1, 1, "native_cpu", "LIF", "fixture", (0,))
     folder = local._arm_path(tmp_path, arm)
     assert local._monitor_stop_reason(tmp_path, (arm,), 100.0) is None
@@ -472,9 +476,10 @@ def test_immutable_monitor_concurrent_552_marker_pairs(tmp_path: Path) -> None:
         worker.start()
         try:
             while not done.is_set():
-                assert local._monitor_stop_reason(
-                    tmp_path, selected, time.monotonic()
-                ) is None
+                assert (
+                    local._monitor_stop_reason(tmp_path, selected, time.monotonic())
+                    is None
+                )
                 time.sleep(0.001)
         finally:
             worker.join(timeout=10)
