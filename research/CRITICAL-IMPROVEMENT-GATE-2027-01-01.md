@@ -38,3 +38,8 @@ Verweise: [Externe Benchmarks R11](EXTERNAL-BENCHMARKS-2027-01-01.md), [Simulato
 ## D01-Abschluss: nächste überprüfbare Grenze
 
 Der vorregistriert abgegrenzte D01-Lauf ist abgeschlossen, aber die Funktionsabnahme nicht erfüllt: 50 % richtige, 50 % unentschiedene native Ausgabe. [Originaldaten und begrenzte Interpretation](reports/d01-native-local-20270101/TECHNICAL-SCIENTIFIC-REVIEW.md). Eine separate Diagnose von Koinzidenzselektivität und Ausgangskonkurrenz ist nun wichtiger als höhere Skalierung. Kein nachträgliches Verändern der Schwelle, kein EVID- oder Release-Upgrade.
+
+
+## D03: positive enge Mechanismendiagnose und neue Bestätigung
+
+[Abschlussbericht 02.01.2027](reports/d03-gain-diagnostic-fix01-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md): Messkette korrekt, primärer Gain-256-Aktivitätskorridor bestätigt, explorativ Gain-16-Selektivität 92/96 vs 0/96 beide Kontrollarme. Nächster priorisierter Schritt ist bewusst unabhängige Bestätigung bei festem Gain 16 mit neuen Seeds, gematchten Störreizen und Random-Labels-/Gewichtspermutationskontrolle. Kein nachträgliches Verändern der ursprünglichen Schwellen oder Claim-Eskalation.
