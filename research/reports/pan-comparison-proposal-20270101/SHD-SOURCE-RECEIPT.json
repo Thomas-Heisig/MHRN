@@ -1,0 +1,42 @@
+{
+  "dataset": "Spiking Heidelberg Digits (SHD)",
+  "license": "CC BY 4.0",
+  "provider": "Zenke Lab",
+  "citation": "Cramer et al. 2022, doi:10.1109/TNNLS.2020.3044364",
+  "publisher_spec": "https://zenkelab.org/resources/spiking-heidelberg-datasets-shd/",
+  "publisher_md5": "https://zenkelab.org/datasets/md5sums.txt",
+  "expected_counts": {
+    "train": 8156,
+    "test": 2264
+  },
+  "data_scope": "recorded speech converted to spike streams by simulated cochlea; no neural measurements or audio archive; no speaker metadata accessed or experiment performed",
+  "files": [
+    {
+      "filename": "shd_train.h5.gz",
+      "url": "https://zenkelab.org/datasets/shd/shd_train.h5.gz",
+      "bytes": 130839480,
+      "publisher_md5": "d47c9825dee33347913e8ce0f2be08b0",
+      "actual_md5": "d47c9825dee33347913e8ce0f2be08b0",
+      "sha256": "e95bdc00c03c36537ff587d85d14efeee14a01b3846e14a70defc7e8a14e387c",
+      "uncompressed_bytes": 268826085,
+      "uncompressed_sha256": "2bddb4bd46732f09982b7d1631b7c29c19853c73d3d240e3eb32bba909bdd6c1",
+      "gzip_crc_checked": true,
+      "hdf5_magic_checked": true
+    },
+    {
+      "filename": "shd_test.h5.gz",
+      "url": "https://zenkelab.org/datasets/shd/shd_test.h5.gz",
+      "bytes": 38137408,
+      "publisher_md5": "3062a80ec0c5719404d5b02e166543b1",
+      "actual_md5": "3062a80ec0c5719404d5b02e166543b1",
+      "sha256": "bfd3d30d08a1eab1e9549f1b7f08d36044f38efa260f32241bafdf6e42bd2326",
+      "uncompressed_bytes": 78719235,
+      "uncompressed_sha256": "47d8621a092cb483bea9448a93c0a3375a6726d370045090c2f7a77f70f95df3",
+      "gzip_crc_checked": true,
+      "hdf5_magic_checked": true
+    }
+  ],
+  "checked_at": "2027-01-01T15:50:44.748171+00:00",
+  "status": "downloaded_integrity_verified_not_ingested",
+  "training_or_experiment_started": false
+}
