@@ -1244,6 +1244,15 @@
       "citation": "cite_candidate_and_original_measurement_hashes",
       "evidence_role": "data_candidate_not_accepted_evidence",
       "rationale": "Hash-bound provisional answers, never reviewed EVID or authority."
+    },
+    "research/reports/rq-evidence-audit-20270102": {
+      "kind": "research_question_triage",
+      "status": "current_wip",
+      "authority": "source_bound_local_research_artifact",
+      "mutability": "append_only_successive_audits",
+      "citation": "cite_source_commit_exact_artifact_hash",
+      "evidence_role": "planning_not_data_or_evidence",
+      "rationale": "Complete local RQ and EVID linkage audit from canonical registry and manifest source hashes; no evidence or human review inferred."
     }
   }
 }
