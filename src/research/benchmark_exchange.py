@@ -115,7 +115,7 @@ def export_brian2_archive(source: Path, destination: Path) -> dict[str, Any]:
     runs=data["runs"]
     if len(runs)!=receipt["run_count"] or [r["seed"] for r in runs]!=selection["seeds"]:
         raise ValueError("run/seed coverage mismatch")
-    rows=[]; summaries=[]
+    rows=[]; summaries=[]; events=[]
     for r in runs:
         if r["runtime_error"] is not None:
             raise ValueError("invalid run")
@@ -127,7 +127,7 @@ def export_brian2_archive(source: Path, destination: Path) -> dict[str, Any]:
         ns,bs=_spikes(m["native_spikes"],t,n),_spikes(m["brian2_spikes"],t,n)
         max_v=max(abs(a-b) for ra,rb in zip(values[1],values[2]) for a,b in zip(ra,rb))
         max_u=max(abs(a-b) for ra,rb in zip(values[3],values[4]) for a,b in zip(ra,rb))
-        equal=ns==bs
+        equal=m["native_spikes"]==m["brian2_spikes"]
         if (max_v!=m["max_abs_voltage_error"] or max_u!=m["max_abs_recovery_error"]
                 or equal is not m["spike_events_equal"]
                 or (equal and max_v<=1e-8 and max_u<=1e-8) is not m["conformance_within_1e_8"]):
@@ -136,6 +136,8 @@ def export_brian2_archive(source: Path, destination: Path) -> dict[str, Any]:
             for cell in range(n):
                 rows.append([r["seed"],tick,dt,cell,*[v[tick][cell] for v in values],
                              int((tick,cell) in ns),int((tick,cell) in bs)])
+        for engine, field in (("native", "native_spikes"), ("brian2", "brian2_spikes")):
+            events.extend([r["seed"],engine,i,tick,cell] for i,(tick,cell) in enumerate(m[field]))
         summaries.append({"seed":r["seed"],"max_abs_voltage_error":max_v,"max_abs_recovery_error":max_u,
                           "spike_events_equal":equal,"conformance_within_1e_8":m["conformance_within_1e_8"],
                           "native_spikes":len(ns),"brian2_spikes":len(bs),"backend":m["backend"],"version":m["brian2_version"],
@@ -147,6 +149,11 @@ def export_brian2_archive(source: Path, destination: Path) -> dict[str, Any]:
         w.writerow(["seed","source_tick","dt_ms","cell_index","input_model_units","native_v","brian2_v",
                     "native_u","brian2_u","native_spike","brian2_spike"])
         w.writerows(rows)
+    event_path=target/"spikes.csv"
+    with event_path.open("w",encoding="utf-8",newline="") as f:
+        w=csv.writer(f)
+        w.writerow(["seed","engine","source_event_index","source_tick","cell_index"])
+        w.writerows(events)
     report={"schema":SCHEMA,"classification":"Derived read-only export of existing DATA",
             "new_measurement":False,"EVID_promoted":False,"external_replication":False,
             "source_experiment":manifest["experiment_id"],"source_commit":manifest["git"]["commit"],
@@ -155,6 +162,6 @@ def export_brian2_archive(source: Path, destination: Path) -> dict[str, Any]:
             "units":{"dt_ms":"ms","native_v":"model units","brian2_v":"model units (dimensionless Brian2 variable)",
                      "native_u":"model units","brian2_u":"model units","input_model_units":"model units",
                      "source_tick":"zero-based source tick index; end-of-step state and source spike index preserved"},
-            "summaries":summaries,"outputs":{"trace.csv":_digest(trace.read_bytes())}}
+            "summaries":summaries,"spike_events":len(events),"outputs":{"trace.csv":_digest(trace.read_bytes()),"spikes.csv":_digest(event_path.read_bytes())}}
     (target/"manifest.json").write_text(json.dumps(report,indent=2,allow_nan=False)+"\n",encoding="utf-8")
     return report
