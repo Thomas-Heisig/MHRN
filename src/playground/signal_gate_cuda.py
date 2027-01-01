@@ -76,7 +76,6 @@ def lower_scalar_graph(graph: dict[str, Any]) -> dict[str, Any]:
     if len(nodes) > 512:
         raise ValueError("engineering scalar graph limit is 512 gates")
     body = [
-        '#include <math.h>',
         'extern "C" __global__ void mhrn_scalar_tick(const double* in, double* state, double* trace, unsigned int tick, unsigned int* err) {',
         'if (threadIdx.x || blockIdx.x) return;',
         '*err = 0;',
