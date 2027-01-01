@@ -255,6 +255,160 @@ def catalog_answers(
     return result
 
 
+DATA_CANDIDATE_FILE = "notes/catalog-data-candidates-v1.json"
+_REPORT = re.compile(r"[a-z0-9][a-z0-9-]{0,95}")
+
+
+def catalog_data_candidates(
+    root: Path, registry: ResearchRegistry
+) -> dict[str, dict[str, Any]]:
+    """Project complete, independently recounted local DATA; never a human review/EVID.
+
+    A versioned, curated note binds the exact review candidate, analysis, freeze
+    and independent recount. A source change makes the provisional display unknown.
+    Reviewed EVID stays under catalog_answers and takes precedence in the caller.
+    """
+    payload = _json(_read(root, DATA_CANDIDATE_FILE, MAX_JSON))
+    entries = payload.get("answers")
+    if (
+        type(payload.get("schema_version")) is not int
+        or payload.get("schema_version") != 1
+        or not isinstance(entries, list)
+        or len(cast(list[object], entries)) > MAX_SUMMARIES
+    ):
+        return {}
+    result: dict[str, dict[str, Any]] = {}
+    seen: set[str] = set()
+    for raw in cast(list[object], entries):
+        e = _mapping(raw)
+        rq, h, exp, report, recount = (
+            e.get(key)
+            for key in (
+                "question_id",
+                "hypothesis_id",
+                "experiment_id",
+                "report",
+                "recount",
+            )
+        )
+        if not isinstance(rq, str):
+            continue
+        if rq in seen:
+            result.pop(rq, None)
+            continue
+        seen.add(rq)
+        if (
+            not all(_valid_identity(value) for value in (rq, h, exp))
+            or not isinstance(report, str)
+            or not _REPORT.fullmatch(report)
+            or not isinstance(recount, str)
+            or not re.fullmatch(r"[A-Z0-9][A-Z0-9-]{0,100}\.json", recount)
+        ):
+            continue
+        q = registry.questions.get(rq)
+        hypothesis = registry.hypotheses.get(str(h))
+        short = e.get("answer_summary")
+        if (
+            not q
+            or not hypothesis
+            or hypothesis.research_question != rq
+            or hypothesis.id not in q.hypotheses
+            or not isinstance(short, str)
+            or not short.strip()
+            or len(short) > 400
+        ):
+            continue
+        base = f"reports/{report}"
+        paths = {
+            "candidate": f"{base}/EVIDENCE-REVIEW-CANDIDATE.json",
+            "analysis": f"{base}/original-run/analysis.json",
+            "freeze": f"{base}/original-run/frozen.json",
+            "recount": f"{base}/{recount}",
+        }
+        hashes = _mapping(e.get("sha256"))
+        if set(hashes) != set(paths):
+            continue
+        checked: dict[str, bytes] = {}
+        for key, path in paths.items():
+            value = _read(root, path, MAX_ARTIFACT)
+            if (
+                value is None
+                or not _valid_digest(hashes.get(key))
+                or _digest(value) != hashes[key]
+            ):
+                break
+            checked[key] = value
+        if set(checked) != set(paths):
+            continue
+        candidate, analysis, freeze, review = (
+            _json(checked[key])
+            for key in ("candidate", "analysis", "freeze", "recount")
+        )
+        success = candidate.get("all_predeclared_requirements_met")
+        source = candidate.get("source_commit")
+        episodes = candidate.get("episodes")
+        conditions = _mapping(candidate.get("conditions"))
+        if (
+            candidate.get("schema_version") != 1
+            or candidate.get("kind") != "LOCAL_EVIDENCE_REVIEW_CANDIDATE_NOT_EVID"
+            or candidate.get("research_question") != rq
+            or candidate.get("hypothesis_id") != h
+            or candidate.get("experiment_id") != exp
+            or candidate.get("review_state")
+            != "AI_TECHNICAL_VERIFIED_HUMAN_REVIEW_PENDING"
+            or candidate.get("evidence_id") is not None
+            or candidate.get("reviewer") is not None
+            or candidate.get("decision") is not None
+            or candidate.get("evidence_promoted") is not False
+            or candidate.get("external_independent_authorship_replication") is not False
+            or not isinstance(source, str)
+            or not re.fullmatch(r"[a-f0-9]{40}", source)
+            or candidate.get("analysis_sha256") != hashes["analysis"]
+            or candidate.get("freeze_sha256") != hashes["freeze"]
+            or candidate.get("recount_sha256") != hashes["recount"]
+            or not _valid_digest(candidate.get("protocol_sha256"))
+            or freeze.get("protocol_sha256") != candidate.get("protocol_sha256")
+            or type(success) is not bool
+            or analysis.get("all_predeclared_requirements_met") is not success
+            or analysis.get("source_commit") != source
+            or analysis.get("frozen_sha256") != hashes["freeze"]
+            or analysis.get("evidence_promoted") is not False
+            or type(episodes) is not int
+            or episodes <= 0
+            or analysis.get("episodes") != episodes
+            or not conditions
+            or analysis.get("correct_total_by_condition") != conditions
+            or review.get("complete") is not True
+            or review.get("classification")
+            != "AI_TECHNICAL_RECOUNT_NOT_HUMAN_REVIEW_NOT_EVID"
+            or review.get("source_commit") != source
+            or review.get("analysis_sha256") != hashes["analysis"]
+            or review.get("frozen_sha256") != hashes["freeze"]
+            or review.get("episodes_recounted") != episodes
+            or review.get("independent_seed_signflip_recount") is not True
+            or _mapping(review.get("result")).get("all_predeclared_requirements_met")
+            is not success
+            or _mapping(review.get("result")).get("correct_total_by_condition")
+            != conditions
+        ):
+            continue
+        result[rq] = {
+            "answer_summary": short.strip(),
+            "answer_state": "bounded_data_candidate",
+            "answer_outcome": None,
+            "answer_evidence_ids": [],
+            "answer_candidate_result": (
+                "criteria_met" if success else "criteria_not_met"
+            ),
+            "answer_experiment_id": exp,
+            "answer_human_review_recorded": False,
+            "answer_independent_authorship_replication": False,
+            "answer_source_sha256": hashes["analysis"],
+            "answer_candidate_sha256": hashes["candidate"],
+        }
+    return result
+
+
 def verified_measurement_bytes(
     root: Path, manifest: dict[str, Any], experiment_dir: Path, budget: int
 ) -> int:

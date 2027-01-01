@@ -138,3 +138,160 @@ def test_original_topology_summary_preserves_nulls_and_boundaries() -> None:
     assert "Kein belegter 5D-Vorteil" in topology["answer_summary"]
     assert topology["answer_independent_authorship_replication"] is False
     assert set(answers) == {"RQ-SNN-003", "RQ-TEMP-002"}
+
+
+def _candidate_fixture(root: Path, success: bool = True) -> Path:
+    from src.research.catalog_answers import DATA_CANDIDATE_FILE
+
+    folder = root / "reports" / "synthetic-candidate"
+    (folder / "original-run").mkdir(parents=True)
+    made = {}
+
+    def put(key, path, value):
+        target = folder / path
+        target.write_text(json.dumps(value), encoding="utf-8")
+        made[key] = hashlib.sha256(target.read_bytes()).hexdigest()
+
+    source = "1" * 40
+    protocol = "2" * 64
+    conditions = {"learning_on": 9 if success else 0, "learning_off": 0}
+    put("freeze", "original-run/frozen.json", {"protocol_sha256": protocol})
+    put(
+        "analysis",
+        "original-run/analysis.json",
+        {
+            "source_commit": source,
+            "frozen_sha256": made["freeze"],
+            "evidence_promoted": False,
+            "episodes": 20,
+            "all_predeclared_requirements_met": success,
+            "correct_total_by_condition": conditions,
+        },
+    )
+    put(
+        "recount",
+        "SYNTHETIC-RECOUNT.json",
+        {
+            "classification": "AI_TECHNICAL_RECOUNT_NOT_HUMAN_REVIEW_NOT_EVID",
+            "complete": True,
+            "source_commit": source,
+            "analysis_sha256": made["analysis"],
+            "frozen_sha256": made["freeze"],
+            "episodes_recounted": 20,
+            "independent_seed_signflip_recount": True,
+            "result": {
+                "all_predeclared_requirements_met": success,
+                "correct_total_by_condition": conditions,
+            },
+        },
+    )
+    put(
+        "candidate",
+        "EVIDENCE-REVIEW-CANDIDATE.json",
+        {
+            "schema_version": 1,
+            "kind": "LOCAL_EVIDENCE_REVIEW_CANDIDATE_NOT_EVID",
+            "research_question": "RQ-GEN-001",
+            "hypothesis_id": "H-GEN-001-A",
+            "experiment_id": "EXP-SYNTHETIC-TEST",
+            "review_state": "AI_TECHNICAL_VERIFIED_HUMAN_REVIEW_PENDING",
+            "evidence_id": None,
+            "reviewer": None,
+            "decision": None,
+            "evidence_promoted": False,
+            "external_independent_authorship_replication": False,
+            "source_commit": source,
+            "protocol_sha256": protocol,
+            "freeze_sha256": made["freeze"],
+            "analysis_sha256": made["analysis"],
+            "recount_sha256": made["recount"],
+            "episodes": 20,
+            "conditions": conditions,
+            "all_predeclared_requirements_met": success,
+        },
+    )
+    path = root / DATA_CANDIDATE_FILE
+    path.write_text(
+        json.dumps(
+            {
+                "schema_version": 1,
+                "answers": [
+                    {
+                        "question_id": "RQ-GEN-001",
+                        "hypothesis_id": "H-GEN-001-A",
+                        "experiment_id": "EXP-SYNTHETIC-TEST",
+                        "report": "synthetic-candidate",
+                        "recount": "SYNTHETIC-RECOUNT.json",
+                        "sha256": made,
+                        "answer_summary": "Engineering fixture only; not a scientific answer.",
+                    }
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+    return folder
+
+
+@pytest.mark.parametrize("success", [True, False])
+def test_local_data_candidate_distinct_from_reviewed_evidence(source_tree, success):
+    _candidate_fixture(source_tree, success)
+    rows = _rows(source_tree)
+    g = rows["RQ-GEN-001"]
+    assert g["answer_state"] == "bounded_data_candidate"
+    assert g["answer_outcome"] is None and g["answer_evidence_ids"] == []
+    assert g["answer_human_review_recorded"] is False
+    assert g["answer_candidate_result"] == (
+        "criteria_met" if success else "criteria_not_met"
+    )
+    assert g["evidence_status"] == "none"
+    assert rows["RQ-TEMP-002"]["answer_state"] == "bounded_reviewed"
+
+
+@pytest.mark.parametrize(
+    "filename",
+    [
+        "EVIDENCE-REVIEW-CANDIDATE.json",
+        "SYNTHETIC-RECOUNT.json",
+        "original-run/frozen.json",
+        "original-run/analysis.json",
+    ],
+)
+def test_local_data_candidate_tampering_blocks_display(source_tree, filename):
+    folder = _candidate_fixture(source_tree)
+    path = folder / filename
+    path.write_bytes(path.read_bytes() + b"\n")
+    assert _rows(source_tree)["RQ-GEN-001"]["answer_state"] == "unknown"
+
+
+def test_candidate_review_claim_even_when_rehashed_blocks_display(source_tree):
+    from src.research.catalog_answers import DATA_CANDIDATE_FILE
+
+    folder = _candidate_fixture(source_tree)
+    path = folder / "EVIDENCE-REVIEW-CANDIDATE.json"
+    d = json.loads(path.read_bytes())
+    d["reviewer"] = "Pretended human"
+    d["decision"] = "supports"
+    path.write_text(json.dumps(d), encoding="utf-8")
+    note = source_tree / DATA_CANDIDATE_FILE
+    index = json.loads(note.read_bytes())
+    index["answers"][0]["sha256"]["candidate"] = hashlib.sha256(
+        path.read_bytes()
+    ).hexdigest()
+    note.write_text(json.dumps(index), encoding="utf-8")
+    assert _rows(source_tree)["RQ-GEN-001"]["answer_state"] == "unknown"
+
+
+def test_candidate_duplicate_and_path_traversal_fail_closed(source_tree):
+    from src.research.catalog_answers import DATA_CANDIDATE_FILE
+
+    _candidate_fixture(source_tree)
+    path = source_tree / DATA_CANDIDATE_FILE
+    v = json.loads(path.read_bytes())
+    v["answers"].append(v["answers"][0])
+    path.write_text(json.dumps(v))
+    assert _rows(source_tree)["RQ-GEN-001"]["answer_state"] == "unknown"
+    v["answers"] = v["answers"][:1]
+    v["answers"][0]["report"] = "../synthetic-candidate"
+    path.write_text(json.dumps(v))
+    assert _rows(source_tree)["RQ-GEN-001"]["answer_state"] == "unknown"

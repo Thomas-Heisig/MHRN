@@ -22,8 +22,9 @@ const independenceLabel = (value) => value === true ? "Ja (dokumentiert)" : valu
 function answerMarkup(question) {
   const summary = question.answer_summary || "Noch keine belastbare Antwort";
   const reviewed = question.answer_state === "bounded_reviewed";
-  const provenance = reviewed ? [decisionLabel(question.answer_outcome), "menschlicher Quellreview dokumentiert", question.answer_replication_class === "INTERNAL_PROMOTION_REPLICATION" ? "interne Replikation" : null, question.answer_independent_authorship_replication === false ? "nicht unabhängig repliziert" : question.answer_independent_authorship_replication === true ? "unabhängige Replikation dokumentiert" : "Unabhängigkeit nicht dokumentiert", ...(Array.isArray(question.answer_evidence_ids) ? question.answer_evidence_ids : [])].filter(Boolean).join(" · ") : question.answer_measurement_status;
-  return `<span class="research-rq-answer"><small>${reviewed ? "Begrenzte Antwort" : "Antwortstand"}</small><strong>${escapeHtml(summary)}</strong>${provenance ? `<small>${escapeHtml(provenance)}</small>` : ""}</span>`;
+  const candidate = question.answer_state === "bounded_data_candidate";
+  const provenance = reviewed ? [decisionLabel(question.answer_outcome), "menschlicher Quellreview dokumentiert", question.answer_replication_class === "INTERNAL_PROMOTION_REPLICATION" ? "interne Replikation" : null, question.answer_independent_authorship_replication === false ? "nicht unabhängig repliziert" : question.answer_independent_authorship_replication === true ? "unabhängige Replikation dokumentiert" : "Unabhängigkeit nicht dokumentiert", ...(Array.isArray(question.answer_evidence_ids) ? question.answer_evidence_ids : [])].filter(Boolean).join(" · ") : candidate ? [question.answer_candidate_result === "criteria_met" ? "Vorab-Kriterien erreicht" : "Vorab-Kriterien nicht erreicht", "AI-Nachrechnung", "menschliche Review offen", "kein EVID"].join(" · ") : question.answer_measurement_status;
+  return `<span class="research-rq-answer"><small>${reviewed ? "Begrenzte Antwort" : candidate ? "Vorläufige DATA-Antwort" : "Antwortstand"}</small><strong>${escapeHtml(summary)}</strong>${provenance ? `<small>${escapeHtml(provenance)}</small>` : ""}</span>`;
 }
 function completedValidity(question) {
   const counts = question.completed_manifest_validity_counts;
