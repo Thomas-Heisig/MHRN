@@ -1,0 +1,1 @@
+{"arm":{"arm_id":"A0028","input_sha256":"b069c9f48021d3625f6dbc252273515c641c40411111f722906c72e731530a11","path":"playground_cpu","profile":"izhikevich_sensory","seed":970101,"ticks":512,"waveform":"frequency_train"},"started_at":"2027-01-01T20:13:50.564708+00:00"}

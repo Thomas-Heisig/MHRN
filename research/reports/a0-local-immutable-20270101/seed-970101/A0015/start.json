@@ -1,0 +1,1 @@
+{"arm":{"arm_id":"A0015","input_sha256":"432f2201b56ff0e8fc0281b652ee1be98c9943d200f84b2bf78515ac267c560f","path":"playground_cpu","profile":"izhikevich_chattering","seed":970101,"ticks":512,"waveform":"brief_pulse_train"},"started_at":"2027-01-01T20:13:49.400975+00:00"}

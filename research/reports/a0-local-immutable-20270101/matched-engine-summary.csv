@@ -1,0 +1,10 @@
+native,playground,pairs,exact_voltage_and_spike,spike_sequence_equal,max_voltage_difference
+REGULAR_SPIKING,izhikevich_rs,24,24,24,0
+FAST_SPIKING,izhikevich_fs,24,24,24,0
+INTRINSICALLY_BURSTING,izhikevich_ib,24,24,24,0
+CHATTERING,izhikevich_chattering,24,24,24,0
+LOW_THRESHOLD_SPIKING,izhikevich_lts,24,24,24,0
+RESONATOR,izhikevich_resonator,24,24,24,0
+MOTOR,izhikevich_motor,24,24,24,0
+SENSORY,izhikevich_sensory,24,24,24,0
+LIF,lif,24,23,24,7.105427357601002e-15
