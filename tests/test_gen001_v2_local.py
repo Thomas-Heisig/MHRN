@@ -297,7 +297,11 @@ else:
         ancestry.append({{"pid": parent.pid, "exe": parent.exe(), "cmd": parent.cmdline()}})
         parent = parent.parent()
     print(json.dumps({{"worker_pid": worker.pid, "worker_exe": worker.exe(), "ancestry": ancestry}}), flush=True)
-    local._parent_is_supervisor(root, identifier, seed + (1 if scenario == "wrong_worker_seed" else 0), int((root / "marker.txt").read_text()))
+    try:
+        local._parent_is_supervisor(root, identifier, seed + (1 if scenario == "wrong_worker_seed" else 0), int((root / "marker.txt").read_text()))
+    except ValueError as exc:
+        print(json.dumps({{"exception": type(exc).__name__, "reason": str(exc)}}), flush=True)
+        raise SystemExit(23)
     print("ENGINEERING_ANCESTRY_OK", flush=True)
 """,
             encoding="utf-8",
@@ -326,9 +330,17 @@ else:
             assert owner_pid in [entry["pid"] for entry in ancestor["ancestry"]]
         else:
             assert report["status"] == "failed", log
-            assert report["returncode"] != 0
+            assert report["returncode"] == 23
             assert "ENGINEERING_ANCESTRY_OK" not in log
-            assert "ValueError:" in log
+            refusal = json.loads(log.splitlines()[-1])
+            assert refusal == {
+                "exception": "ValueError",
+                "reason": (
+                    "worker lacks fixed local campaign supervisor parent or marker owner"
+                    if scenario == "wrong_owner"
+                    else "worker argv/cwd does not match fixed local command"
+                ),
+            }
 
 
 def test_exact_venv_redirector_guard(
