@@ -1,7 +1,7 @@
 {
   "schema_version": 3,
-  "tested_commit": "caa5511f2d66eb9bde75586c858f9bf25eafd9ec",
-  "tested_tree_digest": "79ae6da914baadda431f39d5aaf594cf29e7e2e7d2ad907ded97f6022298e788",
+  "tested_commit": "5bbb7cf15bc714272ab3864e73e5e5965b9cb01a",
+  "tested_tree_digest": "5efcaa41b0087363ba8e764e8cd89d993dc77645bee86012545b745fd207fc55",
   "tree_digest_paths": [
     "src/",
     "configs/",
@@ -12,20 +12,20 @@
   "tree_digest_excludes": [
     "tests/test_baseline.json"
   ],
-  "timestamp": "2027-01-01T16:20:31.143846+00:00",
+  "timestamp": "2027-01-01T17:10:05.733141+00:00",
   "python": "3.13.18",
-  "platform": "Linux-7.0.0-1021-aws-x86_64-with-glibc2.43",
+  "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
   "source_unchanged_during_run": true,
   "full_collection": {
     "status": "passed",
-    "collected": 2863,
+    "collected": 2908,
     "collection_errors": 0
   },
   "full_suite": {
     "command": "python -m pytest tests/ -q -ra -p scripts.baseline_nodeids --junitxml=<temporary-report>",
     "status": "passed",
     "exit_code": 0,
-    "passed": 2793,
+    "passed": 2838,
     "failed": 0,
     "errors": 0,
     "skipped": 70,
@@ -106,14 +106,14 @@
   },
   "node_receipt": {
     "schema_version": 1,
-    "tested_commit": "caa5511f2d66eb9bde75586c858f9bf25eafd9ec",
-    "tested_tree_digest": "79ae6da914baadda431f39d5aaf594cf29e7e2e7d2ad907ded97f6022298e788",
-    "scope_digest": "aeb2eab9aa1ba61b8ba6286055cf450c0e19d0f3555faa7df27a9ca3090f907f",
+    "tested_commit": "5bbb7cf15bc714272ab3864e73e5e5965b9cb01a",
+    "tested_tree_digest": "5efcaa41b0087363ba8e764e8cd89d993dc77645bee86012545b745fd207fc55",
+    "scope_digest": "926a6887bf94275153745cf7e506434585f19af0bfd1e4a4b4a362e0915b5e71",
     "clean_input": true,
     "source_unchanged_during_run": true,
     "command": "python -m pytest tests/ -q -ra -p scripts.baseline_nodeids --junitxml=<temporary-report>",
     "selection": "complete tests/; no filters or ignored paths",
-    "junit_sha256": "18727cb76117e2f648c616c87c4377a5a687d0caf82284b9d17ed0a2726bdddb",
+    "junit_sha256": "39e6bf0b3add6121641eb1e96074060f0131aa59424ed33b7904807e18a0840b",
     "nodes": [
       {
         "node_id": "tests/test_5d_matched_r2.py::test_exhausted_budget_stops_before_spawning",
@@ -172,6 +172,51 @@
       },
       {
         "node_id": "tests/test_5d_matched_r2.py::test_worker_rejects_non_evaluation_seed",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_a0_comparison.py::test_disjoint_authorization_and_no_retry",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_a0_comparison.py::test_exact_plan_and_552_cpu_arms",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_a0_comparison.py::test_exact_supervisor_and_windows_redirector",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_a0_comparison.py::test_failed_arm_stops_campaign",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_a0_comparison.py::test_nan_is_preserved_as_invalid",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_a0_comparison.py::test_raw_budget_and_alias_failure_remain_visible",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_a0_comparison.py::test_reducer_rejects_mutated_or_partial_trace",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_a0_comparison.py::test_synthetic_seed_worker_and_raw_readback",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_a0_comparison.py::test_tiny_native_and_playground_receipts",
         "outcome": "passed",
         "skip_reason": ""
       },
@@ -897,6 +942,11 @@
       },
       {
         "node_id": "tests/test_catalog_audit_report.py::test_catalog_audit_report_keeps_unknown_ids_blocking",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_catalog_audit_report.py::test_exact_a0_pan_proposal_shorthand_is_not_a_global_allowance",
         "outcome": "passed",
         "skip_reason": ""
       },
@@ -8291,6 +8341,116 @@
         "skip_reason": ""
       },
       {
+        "node_id": "tests/test_pan_cpu_state_checkpoint.py::test_binary64_signed_zero_and_tiny_difference",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_pan_cpu_state_checkpoint.py::test_detached_pack_and_inputs_and_runtime_binding",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_pan_cpu_state_checkpoint.py::test_exact_cpu_roundtrip_and_continuation_fixture[10]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_pan_cpu_state_checkpoint.py::test_exact_cpu_roundtrip_and_continuation_fixture[32]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_pan_cpu_state_checkpoint.py::test_exact_cpu_roundtrip_and_continuation_fixture[5]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_pan_cpu_state_checkpoint.py::test_failed_restore_is_transactional[inf]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_pan_cpu_state_checkpoint.py::test_failed_restore_is_transactional[missing_history]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_pan_cpu_state_checkpoint.py::test_failed_restore_is_transactional[missing_threshold]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_pan_cpu_state_checkpoint.py::test_failed_restore_is_transactional[nan]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_pan_cpu_state_checkpoint.py::test_failed_restore_is_transactional[truncated_history]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_pan_cpu_state_checkpoint.py::test_failed_restore_is_transactional[weight_digest]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_pan_cpu_state_checkpoint.py::test_failed_restore_is_transactional[wrong_config]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_pan_cpu_state_checkpoint.py::test_failed_restore_is_transactional[wrong_counter]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_pan_cpu_state_checkpoint.py::test_failed_restore_is_transactional[wrong_dimensions]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_pan_cpu_state_checkpoint.py::test_failed_restore_is_transactional[wrong_id]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_pan_cpu_state_checkpoint.py::test_failed_restore_is_transactional[wrong_input]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_pan_cpu_state_checkpoint.py::test_failed_restore_is_transactional[wrong_mask]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_pan_cpu_state_checkpoint.py::test_failed_restore_is_transactional[wrong_order]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_pan_cpu_state_checkpoint.py::test_failed_restore_is_transactional[wrong_tick]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_pan_cpu_state_checkpoint.py::test_failed_restore_is_transactional[wrong_version]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_pan_cpu_state_checkpoint.py::test_independent_data_only_validation_detects_bad_receipts",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_pan_cpu_state_checkpoint.py::test_input_binding_rejects_malformed_schedule",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
         "node_id": "tests/test_pan_cue_decoding.py::test_activity_only_probe_recovers_held_out_code_and_reports_controls",
         "outcome": "passed",
         "skip_reason": ""
@@ -8347,6 +8507,71 @@
       },
       {
         "node_id": "tests/test_pan_embodied_integration.py::test_shared_environment_preserves_physics_and_time_step",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_pan_p0_local.py::test_actual_subprocess_only_worker_ancestry",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_pan_p0_local.py::test_exact_direct_and_one_venv_redirector_ancestry",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_pan_p0_local.py::test_independent_reducer_config_matches_static_source_defaults",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_pan_p0_local.py::test_invalid_prefix_does_not_count_as_valid",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_pan_p0_local.py::test_nonlocal_host_is_rejected",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_pan_p0_local.py::test_owner_approval_flags_and_time_window_fail_closed",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_pan_p0_local.py::test_raw_limit_and_no_overwrite",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_pan_p0_local.py::test_real_gate_reader_refuses_absent_source_receipts",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_pan_p0_local.py::test_record_and_independent_reduce_tiny_arm[fresh_exact_repeat]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_pan_p0_local.py::test_record_and_independent_reduce_tiny_arm[split_restore_at_cursor_128]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_pan_p0_local.py::test_record_and_independent_reduce_tiny_arm[uninterrupted]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_pan_p0_local.py::test_seed_collision_is_blocking",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_pan_p0_local.py::test_valid_a_difference_is_not_invalid_execution",
         "outcome": "passed",
         "skip_reason": ""
       },
@@ -14432,7 +14657,7 @@
       }
     ]
   },
-  "node_receipt_sha256": "5b4eec04d023b0f9ac2aff56fa70dd03f355bd896ee17d9f1496fd0924e0fb2d",
+  "node_receipt_sha256": "94235d0c1cd2ff527773c8918099627096a169a9c909bcd81e2853a0c241441a",
   "source_files": {
     "src/__init__.py": "d4338ff560ef4f0b3c7ef71a523cb7ed096448286b8643966ec94af43b8ffb6e",
     "src/acceleration/__init__.py": "9d5d763130bcdf7508bcc01ca025dd7f25d3f06501a6a6d4b76f52bb0f4eddf2",
@@ -14806,6 +15031,8 @@
     "src/playground/pan/runtime.py": "a56b5661b69bffde4b986eb6f9bcec434c242acd2fd1a9628d35bdb2cef4310b",
     "src/playground/pan/sandbox.py": "bcb77106b8cd24d103ac759f69fe52faee2f99928b89eb0c2bd937816594aa42",
     "src/playground/pan/ssd_offloader.py": "e1b848db5a33cb078e544cc8f1baf5d8ed3a4d2d747d0ba568573514597315f4",
+    "src/playground/pan/state_checkpoint.py": "34349f64f16b2c973aaabdacfda80b8ef0b16889b02c961cbc25703e7306ba47",
+    "src/playground/pan/state_trace_validation.py": "c088ae38d8fef787ffe55ce5ae83a3e45295095c8ffaf2071b0208c93083b37f",
     "src/playground/pan/synaptic_checkpoint.py": "87d23d74c7ecc1eedefd6374bd33e01f0e20665736a2c963b967f7034011efde",
     "src/playground/pan/thalamic_gating.py": "578c9784c121d91ecff8a5afe484ed34cbaae36da2a6557803b90e2d6e09df3b",
     "src/playground/pan/transfer.py": "a0a9e0ee0965b1da28f11519253767783ad02524bad4ee27d427787ebcfcbe24",
@@ -14831,6 +15058,9 @@
     "src/profiles/behavior.py": "6c51f90e2c7c7ac817c111d20fba6e8ea07edec1ea0c6b2fefa3c97c9594dae6",
     "src/profiles/service.py": "cdbbf69786b68be677fa22880525b9f17f41fe32e4af5c316913f67108dd49da",
     "src/research/__init__.py": "b23976caf4986ae087792fed93e235492645e7111ef77d0545cc066458599eb5",
+    "src/research/a0_comparison.py": "b9a7211c693d72f5687537101ecb5438ea1b00d33b973c0cedd90c89867bfd3f",
+    "src/research/a0_comparison_authority.py": "28c6604e33dc5706c585b4edd4b610a2b49de70b6568e4731d0e77b9a98e4fed",
+    "src/research/a0_comparison_local.py": "bcbd8ddcc396551c74ef1ac95f054cd12269652456afe5f4607905ac8d090c6a",
     "src/research/associative_model.py": "edf757ea89b2b7846eec9920e7b8f5aa73acc1a197b099ce1a5f1a5b97c3c71a",
     "src/research/brian2_worker.py": "afca28efcadbec395c009f41b7df37c54db237a4eadc0fec7b9a762091bcfbfb",
     "src/research/canonical_state.py": "00c5697a6e506e56bcab3d205436029180810c11f313a51da0136924657efb27",
@@ -15044,6 +15274,7 @@
     "tests/helpers/topology_digest.py": "0aed0e8a9d16002688f61bee006efb65d0eb51ed6ae0b4340bdaba4136f27a93",
     "tests/js/polling-governor.test.mjs": "bf4cf714839e4fb608488373f3196a3f7cde985a220faea1f1ceb2f0d1ed498c",
     "tests/test_5d_matched_r2.py": "37995bd123152f5f63bd22666ec3ebf08249d5494ed209c9bb7d84b8ec43841d",
+    "tests/test_a0_comparison.py": "b649e9e380e9d5c37245a329a0237745f66dac89fc54763ff4d116c46782fed3",
     "tests/test_ai_boundaries.py": "1cff924a5824b609e6cbf54d21a08c6b0ed4eed56027f97119b32c6b5f6a24e6",
     "tests/test_ai_governance.py": "31ad81a944a15c34acfa6c42fb90beacf62cfa431d075598e32af58c11b84695",
     "tests/test_ai_research_object.py": "b6f048af0afc5b59cd31564867beeda72e60dad3aa92c00466524a2797e13999",
@@ -15068,7 +15299,7 @@
     "tests/test_brian2_worker.py": "a0f474c1c5dd4c550429c3838d26b117a71f09be190ca2ad6baf4b63bace70bc",
     "tests/test_canonical_state.py": "c79a8106a6f0677e6778b8e8a13a3a2c4148ca9675172e5d59645b966a5b52b9",
     "tests/test_catalog_answers.py": "817203a1a72c78300115dff449d75d0838d1470c0fb2dc97dc858ebd966b040b",
-    "tests/test_catalog_audit_report.py": "a9fbf2753f3de568bf663af02b45ebf81900ecc17f788f24443451acaf234d08",
+    "tests/test_catalog_audit_report.py": "9890a190644e7923c6e243008cf310db41c55e3256ffeffc30e7d34eeb8d00fe",
     "tests/test_catalog_namespace_prefixes.py": "23434abe48e892bc019fd7e5b446fa61aa534ed917b11c43ab4d9ce3b67979f6",
     "tests/test_catalog_status.py": "280d88b722b99fc9d1049b86d20c0973be4457338f9ca372d9d9e1f7868b9b39",
     "tests/test_causal_instrument_boundary_status.py": "ba6ebe5bc12cae3ad6b674ed6b670d9a6efe91cc3573938c30ce8792be800854",
@@ -15225,9 +15456,11 @@
     "tests/test_observatory_data.py": "e822371d7aba76912e4cadc5e98827f3ae4439e3fcb7f0378657b06f703b0b76",
     "tests/test_optical_codec.py": "b1d6c4df35d7db04beea624cc934ce4e7868ec3148698a7bb5889b0f7534a8fb",
     "tests/test_pan_context_policy.py": "6e0dc3fd5791e89c70b2380da5f7635a0689c45baac7e28c8e7523e5d71d994e",
+    "tests/test_pan_cpu_state_checkpoint.py": "a1491800b1b24999466959bc4523000b5b500452a63fa70c8e744cf6960d1dcd",
     "tests/test_pan_cue_decoding.py": "44bbf39d2969fc7bf04862d20b72ddc52a47fa28cea35ef8d20b652994fec07c",
     "tests/test_pan_default_preset.py": "a19d724af1f5219c34913b1d210af0971d782760ad850f9c52bb7f467025c5de",
     "tests/test_pan_embodied_integration.py": "ac57b5bedec02a8b800cd8548e87eff76050c302438048f9a3879767889b99a0",
+    "tests/test_pan_p0_local.py": "fda1ca6de319b9be2072cfb4f9f5a06722a8f789fb97e190d78734ec30fa5cd3",
     "tests/test_pan_semantic_contract.py": "9c5ee3ed4eb6f5edc2cdf19bfbf3582a7903d6822c4739e1989c652408d54748",
     "tests/test_pan_synaptic_transfer.py": "31e037d3576fcfd6aa0327398d9dc918065c8de0b8b199411a7e2a6d08eb99e5",
     "tests/test_pan_wave5b_preflight.py": "3dd28fdb03998b961aa5d74428090884ede59de865db70d6f19863b57ea4ac64",
