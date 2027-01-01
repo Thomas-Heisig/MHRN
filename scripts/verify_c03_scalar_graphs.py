@@ -53,52 +53,70 @@ def run_graph(out: Path, name: str, graph: dict, runs: list[list[dict]]) -> dict
         n, g = len(lowering["inputs"]), len(lowering["order"])
         initial = lowering["initial_delay"]
         inp = (ctypes.c_double * n)()
+        ink = (ctypes.c_uint8 * n)()
         state = (ctypes.c_double * max(1, len(initial)))()
+        sk = (ctypes.c_uint8 * max(1,len(initial)))()
         trace = (ctypes.c_double * g)()
+        tk = (ctypes.c_uint8 * g)()
         err = (ctypes.c_uint32 * 1)()
-        for host in (inp, state, trace, err):
+        for host in (inp, ink, state, sk, trace, tk, err):
             allocated.append(driver.alloc_device(ctypes.sizeof(host)))
-        ai, ast, at, ae = allocated
+        ai, aik, ast, ask, at, atk, ae = allocated
         cpu_results, gpu_results, mismatches = [], [], []
+        cpu_kinds, gpu_kinds = [], []
         pass_runs = 0
         for ri, frames in enumerate(runs):
             ref = run_reference(graph, frames)
             cpu_trace = []
             cuda_trace = []
+            cpu_kind_trace, gpu_kind_trace = [], []
             state[:] = initial or [0.0]
+            sk[:] = lowering["initial_delay_kind"] or [0]
             driver.copy_host_to_device(ast, state)
+            driver.copy_host_to_device(ask, sk)
             failed = False
             for tick, (frame, row) in enumerate(zip(frames, ref["traces"])):
                 inp[:] = [float(frame[k]) for k in lowering["inputs"]]
+                ink[:] = [int(type(frame[k]) is int) for k in lowering["inputs"]]
                 driver.copy_host_to_device(ai, inp)
+                driver.copy_host_to_device(aik, ink)
                 driver.launch_kernel(loaded, grid=(1,1,1), block=(1,1,1),
-                                     arguments=[ctypes.c_uint64(ai.ptr), ctypes.c_uint64(ast.ptr),
-                                                ctypes.c_uint64(at.ptr), ctypes.c_uint32(tick),
+                                     arguments=[ctypes.c_uint64(ai.ptr), ctypes.c_uint64(aik.ptr), ctypes.c_uint64(ast.ptr), ctypes.c_uint64(ask.ptr),
+                                                ctypes.c_uint64(at.ptr), ctypes.c_uint64(atk.ptr), ctypes.c_uint32(tick),
                                                 ctypes.c_uint64(ae.ptr)])
                 driver.synchronize()
                 driver.copy_device_to_host(err, ae)
                 if err[0]:
                     raise RuntimeError(f"device invalid: {name}, run {ri}, tick {tick}, gate {err[0]}")
                 driver.copy_device_to_host(trace, at)
+                driver.copy_device_to_host(tk, atk)
                 expected = [bits(float(row["signals"][k])) for k in lowering["order"]]
                 observed = [bits(float(z)) for z in trace]
                 cpu_trace.append(expected)
                 cuda_trace.append(observed)
-                for gi, (a, b) in enumerate(zip(expected, observed)):
-                    if a != b:
+                expected_kind = [int(type(row["signals"][k]) is int) for k in lowering["order"]]
+                observed_kind = list(tk)
+                cpu_kind_trace.append(expected_kind)
+                gpu_kind_trace.append(observed_kind)
+                for gi, (a,b,ka,kb) in enumerate(zip(expected,observed,expected_kind,observed_kind)):
+                    if a != b or ka != kb:
                         mismatches.append({"run":ri,"tick":tick,"gate":lowering["order"][gi],
-                                           "cpu":a,"gpu":b})
+                                           "cpu":a,"gpu":b,"cpu_int":ka,"gpu_int":kb})
                         failed = True
             cpu_results.append(cpu_trace)
             gpu_results.append(cuda_trace)
+            cpu_kinds.append(cpu_kind_trace)
+            gpu_kinds.append(gpu_kind_trace)
             pass_runs += not failed
         write_json(out / "cpu_trace_bits.json", cpu_results)
         write_json(out / "gpu_trace_bits.json", gpu_results)
         write_json(out / "mismatches.json", mismatches)
+        write_json(out / "cpu_trace_types.json", cpu_kinds)
+        write_json(out / "gpu_trace_types.json", gpu_kinds)
         summary = {"graph":name, "gates":g, "runs":len(runs),
                    "ticks_per_run":len(runs[0]), "matching_runs":pass_runs,
                    "mismatches":len(mismatches), "classification":"Engineering Verification",
-                   "DATA":False,"EVID":False, "contract":"binary64 numeric signal projection",
+                   "DATA":False,"EVID":False, "contract":"typed binary64 numeric signal projection, exact bounded integer tag and signed zero",
                    "status":"PASS" if pass_runs==len(runs) else "FAIL",
                    "graph_sha256":lowering["config_sha256"],
                    "signals_order":lowering["order"],
