@@ -31,3 +31,7 @@ Literatur: [RELATED_WORK](RELATED_WORK.md), [LUT und Plastizität](literature/LU
 ## Gesamtwerk und R10
 
 [Kontinuierliche Dynamik, neue Forschungsfragen und Buchstruktur](CONTINUOUS-DYNAMICS-AND-BOOK-2027-01-01.md). Das Gesamtwerk wird modular gegliedert; Fachartikel entstehen anschließend aus belegten Teilresultaten.
+
+## Externe Benchmarks und Kooperation
+
+[Vergleichsregister und R11-Benchmark-Gate](EXTERNAL-BENCHMARKS-2027-01-01.md): faire Reproduktion, anschließende gemeinsame Messungen, Kontakt zu Forschenden erst nach Ergebnisprüfung.
