@@ -138,3 +138,85 @@ def test_recurrent_design_http_contract_and_active_session_guard():
         server.shutdown()
         server.server_close()
         worker.join(timeout=5)
+
+
+def test_native_hidden_core_http_contract_isolated_and_hash_bound():
+    from src.playground.native_hidden_preview import example_settings as hidden_settings
+
+    store = DashboardStateStore()
+    server = DashboardServer(("127.0.0.1", 0), store, None, None)
+    worker = Thread(target=server.serve_forever, daemon=True)
+    worker.start()
+    try:
+        prefix = "/api/network-design/"
+        status, cat = request_json(server, "GET", prefix + "catalog")
+        assert (
+            status == 200
+            and cat["engines"]["native_hidden"]["scientific_evidence"] is False
+        )
+        plan = {
+            "regions": [
+                {"id": "test", "engine": "native_hidden", "settings": hidden_settings()}
+            ],
+            "connections": [],
+        }
+        status, receipt = request_json(server, "POST", prefix + "validate", plan)
+        assert status == 200 and receipt["local_preview_allowed"]
+        assert receipt["local_preview_kind"] == "native_hidden"
+        assert receipt["execution_allowed"] is False
+        body = {"plan": plan, "plan_sha256": receipt["plan_sha256"]}
+        status, result = request_json(
+            server, "POST", prefix + "native-hidden/trace", body
+        )
+        assert (
+            status == 200
+            and len(result["neurons"]) == 38
+            and len(result["edges"]) == 224
+        )
+        assert result["plan_sha256"] == body["plan_sha256"]
+        assert result["hidden_counts"] == [0, 4, 0, 0]
+        assert result["scientific_evidence"] is False and not result["persisted"]
+        assert store.snapshot().experiment_state.active_session is None
+        status, _ = request_json(server, "POST", prefix + "recurrent/trace", body)
+        assert status == 400
+        status, _ = request_json(
+            server,
+            "POST",
+            prefix + "native-hidden/trace",
+            {**body, "plan_sha256": "0" * 64},
+        )
+        assert status == 400
+        mixed = {
+            "regions": plan["regions"]
+            + [
+                {
+                    "id": "other",
+                    "engine": "native_recurrent",
+                    "settings": example_settings(),
+                }
+            ],
+            "connections": [],
+        }
+        status, draft = request_json(server, "POST", prefix + "validate", mixed)
+        assert status == 200 and not draft["local_preview_allowed"]
+        status, _ = request_json(
+            server,
+            "POST",
+            prefix + "native-hidden/trace",
+            {"plan": mixed, "plan_sha256": draft["plan_sha256"]},
+        )
+        assert status == 400
+        status, _ = request_json(
+            server,
+            "POST",
+            "/api/experiment/session/start",
+            {"session_id": "guard", "mode": "experiment"},
+        )
+        assert status == 200
+        status, _ = request_json(server, "POST", prefix + "native-hidden/trace", body)
+        assert status == 409
+        assert store.snapshot().experiment_state.active_session.session_id == "guard"
+    finally:
+        server.shutdown()
+        server.server_close()
+        worker.join(timeout=5)

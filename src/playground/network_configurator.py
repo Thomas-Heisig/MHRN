@@ -37,6 +37,7 @@ from src.playground.service import catalog as playground_catalog
 
 from .extended_biophysics import extension_config_contract, resolve_extensions
 from .fuzzy_lut_config import FuzzyLUTConfig, configuration_schema
+from .native_hidden_preview import hidden_catalog, resolve_hidden
 from .recurrent_preview import recurrent_catalog, resolve_recurrent
 from .signal_gate_graph import catalog as signal_gate_catalog
 from .signal_gate_graph import (
@@ -262,6 +263,7 @@ def configuration_catalog() -> dict[str, Any]:
                 "registries": pg,
             },
             "native_recurrent": recurrent_catalog(),
+            "native_hidden": hidden_catalog(),
             "binary_lut": {
                 "authority": "ConfidenceLUT",
                 "fields": {
@@ -304,6 +306,7 @@ def configuration_catalog() -> dict[str, Any]:
                     "fuzzy_lut",
                     "signal_gate",
                     "native_recurrent",
+                    "native_hidden",
                 ],
                 "settings": "engine-specific validated object",
             },
@@ -389,6 +392,11 @@ def validate_profile(engine: str, settings: dict[str, Any]) -> dict[str, Any]:
                 unresolved.append(f"{field}: catalog-only, no execution adapter")
         if instance.neuron_backend != "cpu":
             unresolved.append("neuron_backend: hardware and parity preflight required")
+    elif engine == "native_hidden":
+        resolved = resolve_hidden(settings)
+        inactive["mixed_runtime"] = (
+            "fixed 5D coincidence graph; one native Core engineering episode only"
+        )
     elif engine == "native_recurrent":
         resolved = resolve_recurrent(settings)
         inactive["mixed_runtime"] = "bounded independent recurrent preview only"
@@ -539,18 +547,20 @@ def validate_network_plan(plan: dict[str, Any]) -> dict[str, Any]:
         and not components
         and not extensions
         and all(
-            profile["engine"] == "native_recurrent"
+            profile["engine"] in {"native_recurrent", "native_hidden"}
             and not profile.get("components")
             and not profile.get("extensions")
             and not profile["unresolved"]
             for profile in regions.values()
         )
     )
+    preview_kind = next(iter(regions.values()))["engine"] if preview_allowed else None
     return {
         "schema_version": 1,
         "regions": regions,
         "connections": links,
         "local_preview_allowed": preview_allowed,
+        "local_preview_kind": preview_kind,
         "components": components,
         "extensions": extensions,
         "plan_sha256": _hash(
@@ -563,8 +573,12 @@ def validate_network_plan(plan: dict[str, Any]) -> dict[str, Any]:
         ),
         "status": (
             "VALIDATED_RECURRENT_PREVIEW"
-            if preview_allowed
-            else "MIXED_ENGINE_DESIGN_ONLY"
+            if preview_kind == "native_recurrent"
+            else (
+                "VALIDATED_NATIVE_CORE_PREVIEW"
+                if preview_kind == "native_hidden"
+                else "MIXED_ENGINE_DESIGN_ONLY"
+            )
         ),
         "execution_allowed": False,
         "scientific_evidence": False,

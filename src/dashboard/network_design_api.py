@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 from typing import Any, cast
 
+from src.playground.native_hidden_preview import run_hidden
 from src.playground.network_configurator import (
     configuration_catalog,
     validate_network_plan,
@@ -56,18 +57,28 @@ def post_design(operation: str, body: dict[str, Any]) -> dict[str, Any] | None:
         return validate_network_plan(body)
     if operation == "gate/compile":
         return compile_graph(body)
-    if operation == "recurrent/trace":
+    if operation in {"recurrent/trace", "native-hidden/trace"}:
         if set(body) != {"plan", "plan_sha256"}:
             raise ValueError("recurrent trace requires validated plan and hash")
         receipt = validate_network_plan(body["plan"])
         if receipt["plan_sha256"] != body["plan_sha256"]:
             raise ValueError("recurrent preview plan hash mismatch; validate again")
-        if not receipt["local_preview_allowed"]:
+        expected = (
+            "native_recurrent" if operation == "recurrent/trace" else "native_hidden"
+        )
+        if (
+            not receipt["local_preview_allowed"]
+            or receipt["local_preview_kind"] != expected
+        ):
             raise ValueError(
-                "recurrent preview requires a single isolated recurrent region"
+                "preview requires a single isolated region of the requested engine"
             )
         profile = next(iter(receipt["regions"].values()))
-        result = run_recurrent(profile["effective"])
+        result = (
+            run_recurrent(profile["effective"])
+            if expected == "native_recurrent"
+            else run_hidden(profile["effective"])
+        )
         result["plan_sha256"] = receipt["plan_sha256"]
         return result
     if operation != "gate/trace":

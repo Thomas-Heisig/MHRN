@@ -109,6 +109,7 @@ class PreviewHandler(BaseHTTPRequestHandler):
             "/api/network-design/gate/compile",
             "/api/network-design/gate/trace",
             "/api/network-design/recurrent/trace",
+            "/api/network-design/native-hidden/trace",
         ):
             return self._json(404, {"error": "no execution endpoint"})
         try:
@@ -121,6 +122,7 @@ class PreviewHandler(BaseHTTPRequestHandler):
             elif self.path in (
                 "/api/network-design/gate/trace",
                 "/api/network-design/recurrent/trace",
+                "/api/network-design/native-hidden/trace",
             ):
                 receipt = post_design(
                     self.path.removeprefix("/api/network-design/"), plan

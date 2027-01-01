@@ -974,7 +974,8 @@ class DashboardRequestHandler(BaseHTTPRequestHandler):
                     return
                 operation = path.removeprefix(NETWORK_DESIGN_PREFIX)
                 if (
-                    operation in {"gate/trace", "recurrent/trace"}
+                    operation
+                    in {"gate/trace", "recurrent/trace", "native-hidden/trace"}
                     and self.dashboard_server.dashboard_state.snapshot().experiment_state.active_session
                     is not None
                 ):
