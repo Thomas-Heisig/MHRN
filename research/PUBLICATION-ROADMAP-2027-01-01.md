@@ -35,3 +35,7 @@ Literatur: [RELATED_WORK](RELATED_WORK.md), [LUT und Plastizität](literature/LU
 ## Externe Benchmarks und Kooperation
 
 [Vergleichsregister und R11-Benchmark-Gate](EXTERNAL-BENCHMARKS-2027-01-01.md): faire Reproduktion, anschließende gemeinsame Messungen, Kontakt zu Forschenden erst nach Ergebnisprüfung.
+
+## Simulator-Interoperabilität
+
+[MHRN als offenes Simulations- und Benchmarklabor, R12](SIMULATOR-INTEROPERABILITY-2027-01-01.md): vollständiges Funktionsinventar, Adapter, Backend-Parität, offene Exportformate und unabhängige Auswertbarkeit.
