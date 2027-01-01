@@ -1001,6 +1001,7 @@ class DashboardRequestHandler(BaseHTTPRequestHandler):
 
             if path.startswith("/api/model-lab/"):
                 if not self._model_lab_local_only():
+                    self._discard_rejected_model_lab_body()
                     self._send_json(
                         {"error": "Model lab is local-only"}, HTTPStatus.FORBIDDEN
                     )
@@ -1015,9 +1016,11 @@ class DashboardRequestHandler(BaseHTTPRequestHandler):
                     "practice/reset",
                     "reference/predict",
                 }:
+                    self._discard_rejected_model_lab_body()
                     self._send_api_not_found(path)
                     return
                 if int(self.headers.get("Content-Length", "0")) > 8192:
+                    self._discard_rejected_model_lab_body()
                     self._send_json(
                         {"error": "Model lab request too large"},
                         HTTPStatus.REQUEST_ENTITY_TOO_LARGE,
@@ -1028,6 +1031,7 @@ class DashboardRequestHandler(BaseHTTPRequestHandler):
                     and self.dashboard_server.dashboard_state.snapshot().experiment_state.active_session
                     is not None
                 ):
+                    self._discard_rejected_model_lab_body()
                     self._send_json(
                         {"error": "Active experiment session; pause model practice"},
                         HTTPStatus.CONFLICT,
@@ -6058,6 +6062,34 @@ class DashboardRequestHandler(BaseHTTPRequestHandler):
     # ========================================================================
     # Request parsing
     # ========================================================================
+
+    def _discard_rejected_model_lab_body(self) -> None:
+        """Drain only a bounded rejected POST body before closing its socket.
+
+        Windows can abort an otherwise delivered 403/404/413 when unread
+        request bytes are present. This does not parse content or authorize
+        an operation. Unbounded/ambiguous framing is never drained, and a
+        short deadline prevents a client from holding the rejection open.
+        """
+        self.close_connection = True
+        lengths = self.headers.get_all("Content-Length") or []
+        if len(lengths) != 1 or self.headers.get("Transfer-Encoding") is not None:
+            return
+        try:
+            length = int(lengths[0])
+        except ValueError:
+            return
+        if not 0 < length <= _MAX_BODY_SIZE:
+            return
+        previous = self.connection.gettimeout()
+        try:
+            self.connection.settimeout(0.5 if previous is None else min(previous, 0.5))
+            self.rfile.read(length)
+        except OSError:
+            # Never grant authorization if a rejecting client stalls or disconnects.
+            pass
+        finally:
+            self.connection.settimeout(previous)
 
     def _read_json_object(
         self,
