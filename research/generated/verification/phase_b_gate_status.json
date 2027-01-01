@@ -3,8 +3,8 @@
     "artifact": "tests/test_baseline.json",
     "collection_errors": 0,
     "failed": 0,
-    "gate_a_node_receipt_sha256": "e1a0bc33d2892e98872970030d69edb54936e5099925e8d034425b65be1763b8",
-    "passed": 2637,
+    "gate_a_node_receipt_sha256": "d764a0af78e5b5b61aa29460ef07001c5f05f4d882a71bcd5a21631880ce88dd",
+    "passed": 2726,
     "python": "3.13.18",
     "skipped": 70
   },
@@ -12,135 +12,135 @@
     "conclusion": "success",
     "event": "push",
     "head_branch": "develop",
-    "head_sha": "17c3dea2ee28c5c620a272dcb45f2d4e8eddd3ab",
+    "head_sha": "10d89cd75287036f1d9bbfbc7c0559388078266c",
     "jobs": {
       "browser": {
         "conclusion": "success",
-        "head_sha": "17c3dea2ee28c5c620a272dcb45f2d4e8eddd3ab",
-        "id": 164527868176,
+        "head_sha": "10d89cd75287036f1d9bbfbc7c0559388078266c",
+        "id": 164560469879,
         "run_attempt": 1,
-        "run_id": 53131142138,
+        "run_id": 53141624254,
         "status": "completed"
       },
       "build": {
         "conclusion": "success",
-        "head_sha": "17c3dea2ee28c5c620a272dcb45f2d4e8eddd3ab",
-        "id": 164531252251,
+        "head_sha": "10d89cd75287036f1d9bbfbc7c0559388078266c",
+        "id": 164564145583,
         "run_attempt": 1,
-        "run_id": 53131142138,
+        "run_id": 53141624254,
         "status": "completed"
       },
       "catalog-audit": {
         "conclusion": "success",
-        "head_sha": "17c3dea2ee28c5c620a272dcb45f2d4e8eddd3ab",
-        "id": 164527868334,
+        "head_sha": "10d89cd75287036f1d9bbfbc7c0559388078266c",
+        "id": 164560469921,
         "run_attempt": 1,
-        "run_id": 53131142138,
+        "run_id": 53141624254,
         "status": "completed"
       },
       "ci-status": {
         "conclusion": "success",
-        "head_sha": "17c3dea2ee28c5c620a272dcb45f2d4e8eddd3ab",
-        "id": 164532036292,
+        "head_sha": "10d89cd75287036f1d9bbfbc7c0559388078266c",
+        "id": 164564996780,
         "run_attempt": 1,
-        "run_id": 53131142138,
+        "run_id": 53141624254,
         "status": "completed"
       },
       "cuda-ptxas": {
         "conclusion": "success",
-        "head_sha": "17c3dea2ee28c5c620a272dcb45f2d4e8eddd3ab",
-        "id": 164527868253,
+        "head_sha": "10d89cd75287036f1d9bbfbc7c0559388078266c",
+        "id": 164560469775,
         "run_attempt": 1,
-        "run_id": 53131142138,
+        "run_id": 53141624254,
         "status": "completed"
       },
       "docker": {
         "conclusion": "success",
-        "head_sha": "17c3dea2ee28c5c620a272dcb45f2d4e8eddd3ab",
-        "id": 164531517798,
+        "head_sha": "10d89cd75287036f1d9bbfbc7c0559388078266c",
+        "id": 164564392585,
         "run_attempt": 1,
-        "run_id": 53131142138,
+        "run_id": 53141624254,
         "status": "completed"
       },
       "docs": {
         "conclusion": "success",
-        "head_sha": "17c3dea2ee28c5c620a272dcb45f2d4e8eddd3ab",
-        "id": 164527868151,
+        "head_sha": "10d89cd75287036f1d9bbfbc7c0559388078266c",
+        "id": 164560469907,
         "run_attempt": 1,
-        "run_id": 53131142138,
+        "run_id": 53141624254,
         "status": "completed"
       },
       "fe-contracts": {
         "conclusion": "success",
-        "head_sha": "17c3dea2ee28c5c620a272dcb45f2d4e8eddd3ab",
-        "id": 164527868380,
+        "head_sha": "10d89cd75287036f1d9bbfbc7c0559388078266c",
+        "id": 164560469771,
         "run_attempt": 1,
-        "run_id": 53131142138,
+        "run_id": 53141624254,
         "status": "completed"
       },
       "large-storage": {
         "conclusion": "skipped",
-        "head_sha": "17c3dea2ee28c5c620a272dcb45f2d4e8eddd3ab",
-        "id": 164527869670,
+        "head_sha": "10d89cd75287036f1d9bbfbc7c0559388078266c",
+        "id": 164560470842,
         "run_attempt": 1,
-        "run_id": 53131142138,
+        "run_id": 53141624254,
         "status": "completed"
       },
       "lint-format": {
         "conclusion": "success",
-        "head_sha": "17c3dea2ee28c5c620a272dcb45f2d4e8eddd3ab",
-        "id": 164527868165,
+        "head_sha": "10d89cd75287036f1d9bbfbc7c0559388078266c",
+        "id": 164560469846,
         "run_attempt": 1,
-        "run_id": 53131142138,
+        "run_id": 53141624254,
         "status": "completed"
       },
       "scientific-integrity": {
         "conclusion": "success",
-        "head_sha": "17c3dea2ee28c5c620a272dcb45f2d4e8eddd3ab",
-        "id": 164527868327,
+        "head_sha": "10d89cd75287036f1d9bbfbc7c0559388078266c",
+        "id": 164560469856,
         "run_attempt": 1,
-        "run_id": 53131142138,
+        "run_id": 53141624254,
         "status": "completed"
       },
       "security": {
         "conclusion": "success",
-        "head_sha": "17c3dea2ee28c5c620a272dcb45f2d4e8eddd3ab",
-        "id": 164527868242,
+        "head_sha": "10d89cd75287036f1d9bbfbc7c0559388078266c",
+        "id": 164560469861,
         "run_attempt": 1,
-        "run_id": 53131142138,
+        "run_id": 53141624254,
         "status": "completed"
       },
       "tests (3.13)": {
         "conclusion": "success",
-        "head_sha": "17c3dea2ee28c5c620a272dcb45f2d4e8eddd3ab",
-        "id": 164527868162,
+        "head_sha": "10d89cd75287036f1d9bbfbc7c0559388078266c",
+        "id": 164560469849,
         "run_attempt": 1,
-        "run_id": 53131142138,
+        "run_id": 53141624254,
         "status": "completed"
       },
       "type-check": {
         "conclusion": "success",
-        "head_sha": "17c3dea2ee28c5c620a272dcb45f2d4e8eddd3ab",
-        "id": 164527868457,
+        "head_sha": "10d89cd75287036f1d9bbfbc7c0559388078266c",
+        "id": 164560469878,
         "run_attempt": 1,
-        "run_id": 53131142138,
+        "run_id": 53141624254,
         "status": "completed"
       },
       "wave4-contracts": {
         "conclusion": "success",
-        "head_sha": "17c3dea2ee28c5c620a272dcb45f2d4e8eddd3ab",
-        "id": 164527867873,
+        "head_sha": "10d89cd75287036f1d9bbfbc7c0559388078266c",
+        "id": 164560470070,
         "run_attempt": 1,
-        "run_id": 53131142138,
+        "run_id": 53141624254,
         "status": "completed"
       }
     },
     "repository": "Thomas-Heisig/MHRN",
     "run_attempt": 1,
-    "run_id": 53131142138,
-    "run_number": 2927,
+    "run_id": 53141624254,
+    "run_number": 2935,
     "status": "completed",
-    "workflow": "Continuous Integration #2927",
+    "workflow": "Continuous Integration #2935",
     "workflow_id": 335739565,
     "workflow_name": "Continuous Integration",
     "workflow_path": ".github/workflows/ci.yml"
@@ -148,10 +148,10 @@
   "final_validation": {
     "command": "python scripts/generate_baseline.py",
     "failed": 0,
-    "passed": 2637,
+    "passed": 2726,
     "skipped": 70
   },
-  "generated": "2027-01-01T11:47:10.814792+00:00",
+  "generated": "2027-01-01T13:16:59.304099+00:00",
   "limitations": [
     "Scientific evidence status remains independent from release engineering readiness.",
     "External Hugging Face proxy smoke remains non-blocking operational follow-up."
@@ -174,8 +174,8 @@
     "overall": "passed"
   },
   "source_freeze": {
-    "commit": "17c3dea2ee28c5c620a272dcb45f2d4e8eddd3ab",
-    "tested_tree_digest": "2dca9308ca5f38e15a43e4ae160fbe05cb702706f63aa8fb04548c23a7c5aeb3"
+    "commit": "10d89cd75287036f1d9bbfbc7c0559388078266c",
+    "tested_tree_digest": "7c23ba6939da8e064c1c60d4486e69a8f7694137f18075ba852adfc33cd2f098"
   },
   "status": "verified",
   "verification_artifacts": [
@@ -222,9 +222,9 @@
     },
     "environment_receipt_sha256": "d73928a264a2938bf2cf3b2966ba1367dd2d2280f424524eb35381ee20004c13",
     "proof_status": "generated",
-    "run_id": 53133531393,
-    "run_number": 213,
-    "source_commit": "17c3dea2ee28c5c620a272dcb45f2d4e8eddd3ab",
-    "workflow_sha": "17c3dea2ee28c5c620a272dcb45f2d4e8eddd3ab"
+    "run_id": 53143080607,
+    "run_number": 214,
+    "source_commit": "10d89cd75287036f1d9bbfbc7c0559388078266c",
+    "workflow_sha": "a45c29f701bdd3d28bbdf33dc55cb0201be44fec"
   }
 }
