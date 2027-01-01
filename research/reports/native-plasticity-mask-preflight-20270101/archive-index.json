@@ -1,0 +1,15 @@
+{
+  "classification": "ENGINEERING_VERIFICATION_NOT_DATA_EVID",
+  "files": [
+    {
+      "bytes": 487770,
+      "path": "native-mask-engineering-08f8cae2.json",
+      "sha256": "e95f0719ee68f4ba4ce47b87917b2b5edbc7f531ce810898415257bd7910c5f7"
+    },
+    {
+      "bytes": 32473,
+      "path": "mask-preview-08f8cae2.js",
+      "sha256": "f904abe9471b9878c6eff7650ec1cedc67b17e41b6fdd772f7cb1e78122f5353"
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+Superseded software test only: tighten bounded reject-drain to absolute wall deadline before experiment.

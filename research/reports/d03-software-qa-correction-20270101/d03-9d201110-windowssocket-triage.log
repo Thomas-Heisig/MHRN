@@ -1,0 +1,65 @@
+Prior full regression failed with actual WinError10053 after 413 response: retaining complete old JUnit; no gate bypass. Isolated reproduction checks on frozen unchanged commit.
+F                                                                        [100%]
+================================== FAILURES ===================================
+__________________ test_routes_local_origin_and_fail_closed ___________________
+
+server = <src.dashboard.server.DashboardServer object at 0x000001F10C2970E0>
+
+    def test_routes_local_origin_and_fail_closed(server: DashboardServer) -> None:
+        assert request(server, "GET", "status")[0] == 200
+        assert (
+            request(server, "GET", "status", headers={"Host": "evil.example:80"})[0] == 403
+        )
+        assert (
+            request(server, "POST", "practice/new", {}, {"Origin": "http://evil.example"})[
+                0
+            ]
+            == 403
+        )
+        assert (
+>           request(server, "POST", "practice/new", {}, {"Sec-Fetch-Site": "cross-site"})[0]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            == 403
+        )
+
+tests\test_dashboard_model_lab.py:173: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_dashboard_model_lab.py:155: in request
+    response = connection.getresponse()
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\http\client.py:1459: in getresponse
+    response.begin()
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\http\client.py:336: in begin
+    version, status, reason = self._read_status()
+                              ^^^^^^^^^^^^^^^^^^^
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\http\client.py:297: in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <socket.SocketIO object at 0x000001F124F4D420>
+b = <memory at 0x000001F10C257040>
+
+    def readinto(self, b):
+        """Read up to len(b) bytes into the writable buffer *b* and return
+        the number of bytes read.  If the socket is non-blocking and no bytes
+        are available, None is returned.
+    
+        If *b* is non-empty, a 0 return value indicates that the connection
+        was shutdown at the other end.
+        """
+        self._checkClosed()
+        self._checkReadable()
+        if self._timeout_occurred:
+            raise OSError("cannot read from timed out object")
+        try:
+>           return self._sock.recv_into(b)
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+E           ConnectionAbortedError: [WinError 10053] Eine bestehende Verbindung wurde softwaregesteuert
+
+E           durch den Hostcomputer abgebrochen
+
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\socket.py:723: ConnectionAbortedError
+=========================== short test summary info ===========================
+FAILED tests/test_dashboard_model_lab.py::test_routes_local_origin_and_fail_closed
+1 failed in 3.36s

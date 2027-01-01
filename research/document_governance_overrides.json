@@ -1172,6 +1172,24 @@
       "citation": "cite_exact_invalid_run_manifest_and_hash",
       "evidence_role": "invalid_incomplete_run_not_data_or_evidence",
       "rationale": "First D03 one-use frozen run stopped at training versus inference outcome validation; four controls and exact original logs preserved; no result or EVID."
+    },
+    "research/reports/d03-software-qa-correction-20270101": {
+      "kind": "engineering_verification_artifact",
+      "status": "archive",
+      "authority": "engineering_verification",
+      "mutability": "immutable_originals_with_append_only_reviews",
+      "citation": "cite_source_commit_exact_artifact_hash",
+      "evidence_role": "engineering_verification_not_scientific_evidence",
+      "rationale": "Exact local QA and raw engineering traces; pending final integration, no DATA/EVID or release."
+    },
+    "research/reports/native-plasticity-mask-preflight-20270101": {
+      "kind": "engineering_verification_artifact",
+      "status": "archive",
+      "authority": "engineering_verification",
+      "mutability": "immutable_originals_with_append_only_reviews",
+      "citation": "cite_source_commit_exact_artifact_hash",
+      "evidence_role": "engineering_verification_not_scientific_evidence",
+      "rationale": "Exact local QA and raw engineering traces; pending final integration, no DATA/EVID or release."
     }
   }
 }
