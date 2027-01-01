@@ -1,7 +1,7 @@
 {
   "schema_version": 3,
-  "tested_commit": "10d89cd75287036f1d9bbfbc7c0559388078266c",
-  "tested_tree_digest": "7c23ba6939da8e064c1c60d4486e69a8f7694137f18075ba852adfc33cd2f098",
+  "tested_commit": "b76878ddb4efc56851fe0358e332ce6b3ed8b210",
+  "tested_tree_digest": "342ef36e8df79ad5843987354e19f20c8fb18dab03fbe7a2d0d2d3eff52afe85",
   "tree_digest_paths": [
     "src/",
     "configs/",
@@ -12,20 +12,20 @@
   "tree_digest_excludes": [
     "tests/test_baseline.json"
   ],
-  "timestamp": "2027-01-01T13:16:29.729116+00:00",
+  "timestamp": "2027-01-01T15:29:36.454804+00:00",
   "python": "3.13.18",
   "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
   "source_unchanged_during_run": true,
   "full_collection": {
     "status": "passed",
-    "collected": 2796,
+    "collected": 2861,
     "collection_errors": 0
   },
   "full_suite": {
     "command": "python -m pytest tests/ -q -ra -p scripts.baseline_nodeids --junitxml=<temporary-report>",
     "status": "passed",
     "exit_code": 0,
-    "passed": 2726,
+    "passed": 2791,
     "failed": 0,
     "errors": 0,
     "skipped": 70,
@@ -106,14 +106,14 @@
   },
   "node_receipt": {
     "schema_version": 1,
-    "tested_commit": "10d89cd75287036f1d9bbfbc7c0559388078266c",
-    "tested_tree_digest": "7c23ba6939da8e064c1c60d4486e69a8f7694137f18075ba852adfc33cd2f098",
-    "scope_digest": "cd70f4fa3cb1b2a76350cf6ea1f18ce1a39925f519284a2cfa1bac672546365e",
+    "tested_commit": "b76878ddb4efc56851fe0358e332ce6b3ed8b210",
+    "tested_tree_digest": "342ef36e8df79ad5843987354e19f20c8fb18dab03fbe7a2d0d2d3eff52afe85",
+    "scope_digest": "b986f28feb5efc0d8911d7b5ba8b41aaddfb9f13eee46a92d7d310474e6205ce",
     "clean_input": true,
     "source_unchanged_during_run": true,
     "command": "python -m pytest tests/ -q -ra -p scripts.baseline_nodeids --junitxml=<temporary-report>",
     "selection": "complete tests/; no filters or ignored paths",
-    "junit_sha256": "836b6107ea348d60bd08be628aedabc5a17fbdd7976e51be909e0e3ba7f7fdf3",
+    "junit_sha256": "2d9ac26d50a5dea9c54124ea821bfc49d5fd226ffbe5339f739145589f148413",
     "nodes": [
       {
         "node_id": "tests/test_5d_matched_r2.py::test_exhausted_budget_stops_before_spawning",
@@ -3941,6 +3941,51 @@
         "skip_reason": ""
       },
       {
+        "node_id": "tests/test_empirical_campaign_runner_resolution.py::test_actual_campaign_plan_resolves_all_selected_runners_without_execution",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_empirical_campaign_runner_resolution.py::test_every_registered_runner_resolves_without_execution",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_empirical_campaign_runner_resolution.py::test_foundational_composite_is_the_exact_explicit_runner",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_empirical_campaign_runner_resolution.py::test_sustained_stability_v2_resolves_exact_registered_callable",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_empirical_campaign_runner_resolution.py::test_unregistered_runner_names_are_rejected[Path]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_empirical_campaign_runner_resolution.py::test_unregistered_runner_names_are_rejected[__dict__]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_empirical_campaign_runner_resolution.py::test_unregistered_runner_names_are_rejected[run_nonexistent_protocol]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_empirical_campaign_runner_resolution.py::test_unregistered_runner_names_are_rejected[src.research.experiment_suite.run_all]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_empirical_campaign_runner_resolution.py::test_unregistered_runner_names_are_rejected[src.research.stability_followups.run_sustained_stability_v2]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
         "node_id": "tests/test_empirical_evaluation.py::test_association_probes_are_frozen_and_share_inputs",
         "outcome": "passed",
         "skip_reason": ""
@@ -5732,6 +5777,286 @@
       },
       {
         "node_id": "tests/test_gateway_runtime.py::test_structural_journal_is_bounded_and_limits_throttle",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_gen001_v2_authority.py::test_actual_gate_requires_source_bound_node_receipts",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_gen001_v2_authority.py::test_duplicate_fields_rejected",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_gen001_v2_authority.py::test_gate_phase_mismatch_fails_closed[-status-pending]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_gen001_v2_authority.py::test_gate_phase_mismatch_fails_closed[baseline-gate_a_node_receipt_sha256-0000000000000000000000000000000000000000000000000000000000000000]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_gen001_v2_authority.py::test_gate_phase_mismatch_fails_closed[continuous_integration-conclusion-failure]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_gen001_v2_authority.py::test_gate_phase_mismatch_fails_closed[continuous_integration-event-pull_request]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_gen001_v2_authority.py::test_gate_phase_mismatch_fails_closed[scientific_gate-gate_b-value7]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_gen001_v2_authority.py::test_gate_phase_mismatch_fails_closed[scientific_gate-gate_c-value8]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_gen001_v2_authority.py::test_gate_phase_mismatch_fails_closed[scientific_gate-overall-pending]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_gen001_v2_authority.py::test_gate_phase_mismatch_fails_closed[source_freeze-commit-0000000000000000000000000000000000000000]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_gen001_v2_authority.py::test_gate_phase_mismatch_fails_closed[source_freeze-tested_tree_digest-0000000000000000000000000000000000000000000000000000000000000000]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_gen001_v2_authority.py::test_gate_phase_mismatch_fails_closed[verification_refresh-source_commit-0000000000000000000000000000000000000000]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_gen001_v2_authority.py::test_mismatched_review_scope_never_consumed[mutation0]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_gen001_v2_authority.py::test_mismatched_review_scope_never_consumed[mutation1]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_gen001_v2_authority.py::test_mismatched_review_scope_never_consumed[mutation2]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_gen001_v2_authority.py::test_mismatched_review_scope_never_consumed[mutation3]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_gen001_v2_authority.py::test_mismatched_review_scope_never_consumed[mutation4]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_gen001_v2_authority.py::test_mismatched_review_scope_never_consumed[mutation5]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_gen001_v2_authority.py::test_mismatched_review_scope_never_consumed[mutation6]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_gen001_v2_authority.py::test_missing_authority_writes_nothing_and_rejects_traversal",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_gen001_v2_authority.py::test_missing_required_generalization_or_dispatch_node_fails",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_gen001_v2_authority.py::test_one_use_and_exact_worker_binding",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_gen001_v2_authority.py::test_scoped_green_not_global_release",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_gen001_v2_authority.py::test_wrong_host_is_rejected",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_gen001_v2_execution.py::test_complete_synthetic_arithmetic_conditional_only_and_both_controls",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_gen001_v2_execution.py::test_exact_integer_sign_flip_and_threshold_tail_with_ties",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_gen001_v2_execution.py::test_incomplete_cohort_retains_valid_subset_without_benchmark_or_pvalues",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_gen001_v2_execution.py::test_independent_raw_reducer_matches_tiny_native_fixture_only",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_gen001_v2_execution.py::test_no_consumed_owner_authority_means_no_execution",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_gen001_v2_execution.py::test_tiny_failed_teacher_retains_actual_prefix_without_result",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_gen001_v2_local.py::test_complete_fixed_sequence_synthetic_not_evidence",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_gen001_v2_local.py::test_exclusive_campaign_marker_does_not_override",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_gen001_v2_local.py::test_fail_closed_after_one_valid_seed",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_gen001_v2_local.py::test_idle_and_unique_id_checks",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_gen001_v2_local.py::test_missing_authority_never_writes_or_starts",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_gen001_v2_local.py::test_raw_stream_bounds_and_integrity",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_gen001_v2_local.py::test_read_only_inspection",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_gen001_v2_plan.py::test_exact_review_package_all_twenty_unique_balanced_schedules",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_gen001_v2_plan.py::test_explicit_prior_seed_collision_blocks_review",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_gen001_v2_plan.py::test_frozen_native_config_explicit_and_weight_bounds_consistent",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_gen001_v2_plan.py::test_review_package_tampering_refused",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_generalization_episode_v2.py::test_cross_scale_alias_rejected_even_when_nominal_inputs_differ",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_generalization_episode_v2.py::test_diagnostic_success_cannot_turn_failed_holdout_into_generalization",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_generalization_episode_v2.py::test_draft_formal_entry_hard_fails",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_generalization_episode_v2.py::test_duplicate_injection_keys_and_out_of_budget_channels_fail_closed",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_generalization_episode_v2.py::test_exact_proposed_seed_runtime_refuses_even_primitive_entry",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_generalization_episode_v2.py::test_manifest_only_proposed_seeds_deterministic_class_balanced",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_generalization_episode_v2.py::test_manifest_schedule_identity_excludes_labels_and_ids",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_generalization_episode_v2.py::test_native_probe_records_actual_trace_and_no_teacher_or_reward",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_generalization_episode_v2.py::test_native_tiny_training_control_keeps_weights_and_matched_teacher[learning_off]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_generalization_episode_v2.py::test_native_tiny_training_control_keeps_weights_and_matched_teacher[sham_replay]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_generalization_episode_v2.py::test_output_scoring_exclusive_target_not_any_spike",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_generalization_episode_v2.py::test_paired_holdout_must_beat_both_controls_and_every_scale",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_generalization_episode_v2.py::test_proposal_remains_unregistered_and_unapproved",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_generalization_episode_v2.py::test_teacher_cannot_be_applied_to_holdout",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_generalization_episode_v2.py::test_tiny_paired_native_trace_fixture_and_independent_reducer",
         "outcome": "passed",
         "skip_reason": ""
       },
@@ -14097,7 +14422,7 @@
       }
     ]
   },
-  "node_receipt_sha256": "d764a0af78e5b5b61aa29460ef07001c5f05f4d882a71bcd5a21631880ce88dd",
+  "node_receipt_sha256": "bdb8a4534c458000a14023935f23e9f88a582029c3e6973f674a12420da26576",
   "source_files": {
     "src/__init__.py": "d4338ff560ef4f0b3c7ef71a523cb7ed096448286b8643966ec94af43b8ffb6e",
     "src/acceleration/__init__.py": "9d5d763130bcdf7508bcc01ca025dd7f25d3f06501a6a6d4b76f52bb0f4eddf2",
@@ -14529,6 +14854,11 @@
     "src/research/experiment_suite.py": "914e1f9f99a8c9bea0644d7f63dbe18630c74fa070773a08e5809d0d5212cd7d",
     "src/research/experiment_summary.py": "0eccef5fc59c6131b0b9263b6306f0137a30590b1a2354d0ba21725a3a8512dc",
     "src/research/followup_experiments.py": "d295c4f9d98e00e8d66a9ea2e59e140571519d2794fc8990b3ef12ac035e3768",
+    "src/research/gen001_v2_authority.py": "659d9464cb4262e13c17796a709b26d6849e96cf165a7bfbe4b2335be5c91ddd",
+    "src/research/gen001_v2_execution.py": "c553c3d6e6ebdfc77ce8e3f7e4fe2bc4e449674ed6d85097285d3c2ed74cac56",
+    "src/research/gen001_v2_local.py": "b26bfcf15269634294082769330d8ac49ef2f131ee9f71f9a9bfa939a043fbfa",
+    "src/research/gen001_v2_plan.py": "9ef8e6741ebe8a32c99187d40a6e604ccac42f06cb521dd7b377a33073363b83",
+    "src/research/generalization_episode_v2.py": "033611d011b0fe7b2b03952395f7ce1d589da2c929b203b1d59293315baa4ed6",
     "src/research/literature_registry.py": "c2a311a9a7d2e8a6660dae24847e77b2d0d8272fe7b26562108e7520480304f5",
     "src/research/meta_system.py": "969cb19019366e3e843ce89e26d664283ef9d72cc8b4897cd32c9f5e5b7d99d8",
     "src/research/network_probe.py": "6fff43d0b162a2ada352e47c266abd8720012269518fb3e5acf26504d24bbbf9",
@@ -14802,6 +15132,7 @@
     "tests/test_embodiment_lab.py": "abd6a9617c35dd23cf3a897e39247ef9de4e5f2081e247c84e7571c69fe895fd",
     "tests/test_embodiment_real_body.py": "25db881e8d383210650bcf9ace341ea2ea480b8a3762a584248ea8af2f95c0c8",
     "tests/test_embodiment_safety.py": "5044a106321430144d1d5f44a42a9bcba91525ff9fa491a5318292291ea76ff2",
+    "tests/test_empirical_campaign_runner_resolution.py": "02d7c45814aea8fd2339f7ac6b3bc3d690fb1585ea33b613c8b9ffdfd2b02656",
     "tests/test_empirical_evaluation.py": "6c9568d5d04f0c8d8536a390d5e85878bc6e1f6229a6ed43557477a224af6cbc",
     "tests/test_empirical_publication.py": "821752e35eb2d814ae77d43f1159a15674f79cff44c94b8276240c369fc8d734",
     "tests/test_engine_restore.py": "7e37056fe78186a47ca360850a88b69c7cffef3ad6edd74360c8b6599a64e6dd",
@@ -14835,6 +15166,11 @@
     "tests/test_gate_frontend_layout.py": "c62e09e1fc969acef54dbf5ed0365702736603bef2c3f2f6dba0ab45ecc445d5",
     "tests/test_gate_status.py": "a0fe97555ada2fdc473cefb2dec94d4e799d1f3de95671c51fe79460271280e9",
     "tests/test_gateway_runtime.py": "0ae6ec1951ac274936b8b3c690fec98a226d9232ec51ab46f8515282f5ec4fcb",
+    "tests/test_gen001_v2_authority.py": "a1653ee5ed89a9be73f2b8da432b7cb8863a7840333bc763698d6b2a0563c613",
+    "tests/test_gen001_v2_execution.py": "24c566cfcaf4d0a6dcc3745fe5ca778737ec62294a500baa69fdb9ba3dc2d126",
+    "tests/test_gen001_v2_local.py": "2822382e765d2289e60cd2db2a4986c0d8442d2e595dbd3f26b4b4dda4629a02",
+    "tests/test_gen001_v2_plan.py": "0ba8387b70ec44837470744297fc939ca53ae8ba9d11a0fa97aeaf52081a0ea5",
+    "tests/test_generalization_episode_v2.py": "22664dd0d3e611009bf6afed24e16f0d4b6b22b9f0bb84087353cfee8237c352",
     "tests/test_golden_chain.py": "e6beaefb0fb66b6dc6e670b8309a43f7ab91b33641cc3e7baec2f5a61b19acf0",
     "tests/test_heatmap.py": "d6ed96dafc9cde4f7e8612ff57c58786681cfb613dff121117ad3c365a87ce2c",
     "tests/test_homeostasis_engine.py": "eed0e6c93e4e2920a6a41411c7b5789bc6308ca677ed35e8085d8aa870a25055",
