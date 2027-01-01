@@ -27,3 +27,7 @@ Die sechs Komponenten sind **Architekturhypothesen**, kein Beweis autonomen Lern
 Das Projekt untersucht, ob eine referenzbasierte hierarchische Speicherstruktur, graduelle LUT-Ausgaben und vorzeichenbehaftetes Lernen gemeinsam robuste, reproduzierbare Funktionen auf Standard-Hardware ermöglichen. Es prüft getrennt, ob aktivitätsorientiertes Speicher-Tiering die Ressourcen bei unverändertem kausalem Verhalten senkt. Diese Fragestellung ist prüfbar; der Nutzen und die Neuheit der Kombination sind zum Zeitpunkt dieser Planung nicht gesichert.
 
 Literatur: [RELATED_WORK](RELATED_WORK.md), [LUT und Plastizität](literature/LUT-PLASTICITY-COMPILERS-2027-01-01.md), [Adaptive Schwelle und Zeitfenster](literature/ADAPTIVE-THRESHOLD-ACTIVITY-SCHEDULING-2027-01-01.md).
+
+## Gesamtwerk und R10
+
+[Kontinuierliche Dynamik, neue Forschungsfragen und Buchstruktur](CONTINUOUS-DYNAMICS-AND-BOOK-2027-01-01.md). Das Gesamtwerk wird modular gegliedert; Fachartikel entstehen anschließend aus belegten Teilresultaten.

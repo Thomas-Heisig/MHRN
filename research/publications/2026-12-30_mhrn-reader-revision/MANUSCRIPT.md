@@ -546,3 +546,7 @@ Ein [quellengeprüfter Literatur-Nachtrag](../../literature/LUT-PLASTICITY-COMPI
 ## Nächste Forschungs- und Publikationsphase
 
 [Adaptive Schwellen und Aktivitätsfenster](../../literature/ADAPTIVE-THRESHOLD-ACTIVITY-SCHEDULING-2027-01-01.md) · [Neuheitskandidaten, Experimentplan und Publikationsstrategie](../../PUBLICATION-ROADMAP-2027-01-01.md). Diese Arbeitsplanung verändert keine bisherigen Befunde.
+
+## Lesepfade des Gesamtwerks
+
+[Modulare Buchstruktur und R10-Forschungsplanung](../../CONTINUOUS-DYNAMICS-AND-BOOK-2027-01-01.md).
