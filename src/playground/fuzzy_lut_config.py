@@ -49,6 +49,15 @@ class FuzzyLUTConfig:
     extrapolation_mode: str = "abstain"
     extrapolation_distance: int = 0
     maximum_slope_q: int = 4 * Q
+    feedback_source: str = "external"
+    credit_timebase: str = "episodes"
+    credit_window: int = 256
+    binding_relevance: str = "frequency"
+    binding_max_members: int = 32
+    novelty_policy: str = "fixed"
+    pruning_policy: str = "disabled"
+    prune_credit_threshold: int = -Q // 2
+    composition_readout: str = "learned_only"
 
     def __post_init__(self) -> None:
         boolean_fields = (
@@ -62,7 +71,7 @@ class FuzzyLUTConfig:
         for field in fields(FuzzyLUTConfig):
             value = getattr(self, field.name)
             if field.name in (
-                "distance_metric", "formation", "recall_mode", "omission_policy", "extrapolation_mode"
+                "distance_metric", "formation", "recall_mode", "omission_policy", "extrapolation_mode", "feedback_source", "credit_timebase", "binding_relevance", "novelty_policy", "pruning_policy", "composition_readout"
             ) or field.name in boolean_fields:
                 continue
             if field.name in ("composition_episodes", "sequence_episodes") and value is None:
@@ -88,6 +97,9 @@ class FuzzyLUTConfig:
             and 1 <= self.credit_limit <= Q
             and 0 <= self.extrapolation_distance <= Q
             and 1 <= self.maximum_slope_q <= 16 * Q
+            and 1 <= self.credit_window <= 1000000
+            and 2 <= self.binding_max_members <= 4096
+            and -Q <= self.prune_credit_threshold <= 0
         ):
             raise ValueError("invalid fuzzy LUT configuration bounds")
         if self.distance_metric not in ("manhattan", "chebyshev", "rms"):
@@ -100,6 +112,24 @@ class FuzzyLUTConfig:
             raise ValueError("unsupported omission policy")
         if self.extrapolation_mode not in ("abstain", "local_slope"):
             raise ValueError("unsupported extrapolation mode")
+        if self.feedback_source not in ("external", "intrinsic_prediction", "none"):
+            raise ValueError("unsupported feedback source")
+        if self.credit_timebase not in ("episodes", "logical_ticks"):
+            raise ValueError("unsupported credit timebase")
+        if self.binding_relevance not in ("frequency", "positive_feedback"):
+            raise ValueError("unsupported binding relevance")
+        if self.novelty_policy not in ("fixed", "resource_adaptive"):
+            raise ValueError("unsupported novelty policy")
+        if self.pruning_policy not in ("disabled", "tombstone"):
+            raise ValueError("unsupported pruning policy")
+        if self.composition_readout not in ("learned_only", "component_mean", "component_sum", "component_product"):
+            raise ValueError("unsupported composition readout")
+        if self.binding_relevance == "positive_feedback" and (
+            self.feedback_source == "none" or not self.signed_reward_enabled
+        ):
+            raise ValueError("reward-confirmed binding requires selected feedback channel")
+        if self.omission_policy == "confirmed_failure" and self.feedback_source != "external":
+            raise ValueError("confirmed missing external feedback requires external source")
         if self.extrapolation_mode == "local_slope" and (
             self.dimensions != 1 or self.extrapolation_distance == 0
         ):
@@ -121,6 +151,14 @@ class FuzzyLUTConfig:
             result["composition_episodes"] = "composition and coactivation disabled"
         if not self.sequence_enabled or not self.composition_enabled:
             result["sequence_episodes"] = "sequence formation disabled"
+        if self.novelty_policy == "fixed":
+            if not self.radius_expand:
+                result["maximum_radius"] = "fixed novelty and no radius expansion"
+        if self.pruning_policy == "disabled":
+            result["prune_credit_threshold"] = "pruning disabled"
+        if self.feedback_source == "none":
+            result["credit_window"] = "no feedback source"
+            result["credit_timebase"] = "no feedback source"
         if not self.negative_evidence:
             result["radius_shrink"] = "negative prediction evidence disabled"
         return result
@@ -150,6 +188,12 @@ ENUMS = {
     "recall_mode": ["weighted", "winner"],
     "omission_policy": ["ignore", "confirmed_failure"],
     "extrapolation_mode": ["abstain", "local_slope"],
+    "feedback_source": ["external", "intrinsic_prediction", "none"],
+    "credit_timebase": ["episodes", "logical_ticks"],
+    "binding_relevance": ["frequency", "positive_feedback"],
+    "novelty_policy": ["fixed", "resource_adaptive"],
+    "pruning_policy": ["disabled", "tombstone"],
+    "composition_readout": ["learned_only", "component_mean", "component_sum", "component_product"],
 }
 BOUNDS = {
     "dimensions": (1, 4096), "initial_radius": (1, Q),
@@ -163,6 +207,8 @@ BOUNDS = {
     "inhibition_strength": (0, Q), "connection_step": (1, Q),
     "credit_decay_episodes": (1, None), "credit_limit": (1, Q),
     "extrapolation_distance": (0, Q), "maximum_slope_q": (1, 16 * Q),
+    "credit_window": (1, 1000000), "binding_max_members": (2, 4096),
+    "prune_credit_threshold": (-Q, 0),
 }
 UNITS = {
     "dimensions": "features", "initial_radius": "q16_input",
@@ -174,7 +220,8 @@ UNITS = {
     "extrapolation_distance": "q16_input", "maximum_slope_q": "q16_output_per_input",
     "max_archive": "observations", "max_prototypes": "nodes",
     "max_compositions": "nodes", "max_coactivations": "nodes",
-    "max_sequences": "nodes",
+    "max_sequences": "nodes", "credit_window": "selected_timebase",
+    "binding_max_members": "members", "prune_credit_threshold": "q16_signed_credit",
 }
 
 
@@ -234,7 +281,15 @@ def comparison_presets(config: FuzzyLUTConfig) -> dict[str, FuzzyLUTConfig]:
         "no_signed_reward": {"signed_reward_enabled": False},
         "lateral_inhibition": {"inhibition_strength": Q // 2},
         "anti_hebbian": {"anti_hebbian_enabled": True},
-        "confirmed_omission": {"omission_policy": "confirmed_failure"},
+        "confirmed_omission": {"omission_policy": "confirmed_failure", "feedback_source": "external"},
+        "resource_adaptive_novelty": {"novelty_policy": "resource_adaptive"},
+        "short_credit_window": {"credit_window": 20},
+        "long_tick_credit": {"credit_timebase": "logical_ticks", "credit_window": 256},
+        "reward_confirmed_binding": {"binding_relevance": "positive_feedback", "feedback_source": "external", "signed_reward_enabled": True},
+        "intrinsic_prediction": {"feedback_source": "intrinsic_prediction", "omission_policy": "ignore"},
+        "no_feedback": {"feedback_source": "none", "binding_relevance": "frequency", "omission_policy": "ignore"},
+        "bounded_binding": {"binding_max_members": 2},
+        "tombstone_pruning": {"pruning_policy": "tombstone"},
     }
     if config.dimensions == 1:
         changes["bounded_extrapolation"] = {

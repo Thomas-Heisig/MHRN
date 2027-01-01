@@ -7,11 +7,15 @@ cross-engine execution adapter is validated.
 
 from __future__ import annotations
 
+import ast
 import hashlib
+import inspect
+import textwrap
 import json
 import re
 import tempfile
-from dataclasses import fields
+from dataclasses import asdict, fields, is_dataclass
+from enum import Enum
 from pathlib import Path
 from typing import Any, get_type_hints
 
@@ -23,6 +27,24 @@ from src.core.neuron_models import MODEL_REGISTRY
 from src.playground.models import PlaygroundConfig
 from src.playground.service import catalog as playground_catalog
 from .fuzzy_lut_config import FuzzyLUTConfig, configuration_schema
+from .extended_biophysics import extension_config_contract, resolve_extensions
+from .signal_gate_graph import catalog as signal_gate_catalog
+from src.core.biophysical_factory import BiophysicalNeuronConfig
+from src.core.compartment_neuron import CompartmentConfig
+from src.core.glia.astrocyte import AstrocyteConfig
+from src.core.glia.microglia import MicrogliaConfig
+from src.core.hh_neuron import HHConfig
+from src.core.neural_tissue import NeuralTissueConfig, TimescaleConfig
+from src.core.synapse_stochastic import QuantalSynapseConfig
+from src.learning.prediction_error import PredictionErrorPlasticityConfig
+
+EXISTING_COMPONENTS = {
+    "biophysical_neuron": BiophysicalNeuronConfig, "compartment": CompartmentConfig,
+    "astrocyte": AstrocyteConfig, "microglia": MicrogliaConfig,
+    "hodgkin_huxley": HHConfig, "neural_tissue": NeuralTissueConfig,
+    "timescales": TimescaleConfig, "quantal_synapse": QuantalSynapseConfig,
+    "prediction_error_plasticity": PredictionErrorPlasticityConfig,
+}
 
 ROOT = Path(__file__).resolve().parents[2]
 PROFILE_ID = re.compile(r"[a-zA-Z][a-zA-Z0-9_-]{0,63}\Z")
@@ -67,11 +89,80 @@ def _core_declared_fields() -> dict[str, str]:
     return result
 
 
+def _playground_validator_choices() -> dict[str, list[str]]:
+    """Extract explicit string-enum checks from the current real validator."""
+    tree = ast.parse(textwrap.dedent(inspect.getsource(PlaygroundConfig.validate)))
+    options: dict[str, set[str]] = {}
+    for node in ast.walk(tree):
+        if not isinstance(node, ast.Compare) or len(node.ops) != 1 or not isinstance(node.ops[0], ast.NotIn):
+            continue
+        left = node.left
+        right = node.comparators[0]
+        if (isinstance(left, ast.Attribute) and isinstance(left.value, ast.Name)
+                and left.value.id == "self" and isinstance(right, (ast.Set, ast.Tuple, ast.List))
+                and all(isinstance(item, ast.Constant) and isinstance(item.value, str) for item in right.elts)):
+            options.setdefault(left.attr, set()).update(item.value for item in right.elts)
+    return {key: sorted(values) for key, values in options.items()}
+
+
 SELECTORS = {
     "neuron_model": "models", "synapse_model": "synapses",
     "plasticity_rule": "plasticity", "topology": "topologies",
     "stimulus": "stimuli", "readout": "readouts",
 }
+
+
+def _component_descriptor(cls: type[Any]) -> dict[str, Any]:
+    instance = cls()
+    properties = {}
+    for item in fields(cls):
+        value = getattr(instance, item.name)
+        if isinstance(value, Enum):
+            properties[item.name] = {"default": value.value, "choices": [v.value for v in type(value)]}
+        elif is_dataclass(value):
+            properties[item.name] = _component_descriptor(type(value))
+        else:
+            properties[item.name] = {"default": value, "type": str(item.type)}
+    return {"source": cls.__module__, "fields": properties,
+            "execution_status": "EXISTING_STANDALONE_OR_SIDECAR; INTEGRATION_PREFLIGHT_REQUIRED"}
+
+
+def _resolve_component(cls: type[Any], settings: dict[str, Any]) -> Any:
+    settings = _mapping(settings, cls.__name__)
+    instance = cls()
+    known = {item.name for item in fields(cls)}
+    if set(settings) - known:
+        raise ValueError(f"unknown {cls.__name__} config keys: {sorted(set(settings) - known)}")
+    output = {}
+    for key, value in settings.items():
+        default = getattr(instance, key)
+        if isinstance(default, Enum):
+            output[key] = type(default)(value)
+        elif is_dataclass(default):
+            output[key] = _resolve_component(type(default), value)
+        elif isinstance(default, bool):
+            if type(value) is not bool:
+                raise ValueError(f"{key} must be Boolean")
+            output[key] = value
+        elif type(default) is int:
+            if type(value) is not int:
+                raise ValueError(f"{key} must be integer")
+            output[key] = value
+        elif isinstance(default, float):
+            if isinstance(value, bool) or not isinstance(value, (int, float)):
+                raise ValueError(f"{key} must be numeric")
+            _hash(value)
+            output[key] = value
+        else:
+            output[key] = value
+    return cls(**output)
+
+
+def validate_components(settings: dict[str, Any]) -> dict[str, Any]:
+    if set(settings) - set(EXISTING_COMPONENTS):
+        raise ValueError("unknown existing biophysical component")
+    return {name: asdict(_resolve_component(EXISTING_COMPONENTS[name], config))
+            for name, config in settings.items()}
 
 
 def configuration_catalog() -> dict[str, Any]:
@@ -80,10 +171,21 @@ def configuration_catalog() -> dict[str, Any]:
     defaults = PlaygroundConfig()
     annotations = get_type_hints(PlaygroundConfig)
     pg_fields = {}
+    explicit_choices = _playground_validator_choices()
     for field in fields(PlaygroundConfig):
         definition = {"type": str(annotations[field.name]), "default": getattr(defaults, field.name)}
         if field.name in SELECTORS:
             definition["choices"] = pg[SELECTORS[field.name]]
+        elif field.name in explicit_choices:
+            definition["choices"] = [{"name": choice, "executable": True,
+                                       "execution_status": "VALIDATOR_ACCEPTS; compatibility preflight"}
+                                      for choice in explicit_choices[field.name]]
+        if field.name == "closed_loop_preset":
+            from src.playground.closed_loop import CLOSED_LOOP_PRESETS
+            definition["choices"] = [{"name": "custom", "executable": True}] + [
+                {"name": name, "executable": True, "execution_status": "PRESET; validate resolved fields"}
+                for name in CLOSED_LOOP_PRESETS
+            ]
         if field.name == "neural_io_input_payload":
             definition["transient_only"] = True
         pg_fields[field.name] = definition
@@ -122,6 +224,10 @@ def configuration_catalog() -> dict[str, Any]:
                 "execution_status": "LOCAL_REFERENCE_ONLY",
             },
         },
+        "existing_component_contracts": {name: _component_descriptor(cls)
+                                         for name, cls in EXISTING_COMPONENTS.items()},
+        "experimental_extension_contract": extension_config_contract(),
+        "signal_gate_contract": signal_gate_catalog(),
         "network_plan": {
             "regions": {"id": "unique name", "engine": ["core", "playground", "binary_lut", "fuzzy_lut"],
                         "settings": "engine-specific validated object"},
@@ -208,21 +314,44 @@ def validate_profile(engine: str, settings: dict[str, Any]) -> dict[str, Any]:
 
 def validate_network_plan(plan: dict[str, Any]) -> dict[str, Any]:
     plan = _mapping(plan, "network plan")
-    if set(plan) != {"regions", "connections"}:
+    if not {"regions", "connections"} <= set(plan) or set(plan) - {"regions", "connections", "components", "extensions"}:
         raise ValueError("network plan requires regions and connections")
     if not isinstance(plan["regions"], list) or not plan["regions"]:
         raise ValueError("at least one region required")
     if not isinstance(plan["connections"], list):
         raise ValueError("connections must be an array")
+    components = validate_components(_mapping(plan.get("components", {}), "components"))
+    extensions = (
+        resolve_extensions(_mapping(plan["extensions"], "extensions"))
+        if "extensions" in plan else {}
+    )
     regions = {}
     for raw in plan["regions"]:
         region = _mapping(raw, "region")
-        if set(region) != {"id", "engine", "settings"}:
+        if not {"id", "engine", "settings"} <= set(region) or set(region) - {"id", "engine", "settings", "components", "extensions", "model_parameters"}:
             raise ValueError("region requires id, engine and settings")
         identifier = region["id"]
         if not isinstance(identifier, str) or not PROFILE_ID.fullmatch(identifier) or identifier in regions:
             raise ValueError("invalid or duplicate region id")
-        regions[identifier] = validate_profile(region["engine"], region["settings"])
+        profile = validate_profile(region["engine"], region["settings"])
+        if "components" in region:
+            profile["components"] = validate_components(_mapping(region["components"], "region components"))
+        if "extensions" in region:
+            profile["extensions"] = resolve_extensions(_mapping(region["extensions"], "region extensions"))
+        if "model_parameters" in region:
+            if region["engine"] != "playground":
+                raise ValueError("model_parameters is a Playground design-only override")
+            available = next(item for item in playground_catalog()["models"]
+                             if item["name"] == profile["effective"]["neuron_model"])["parameters"]
+            overrides = _mapping(region["model_parameters"], "model_parameters")
+            if set(overrides) - set(available):
+                raise ValueError("unknown neuron model parameters for selected model")
+            if any(type(value) not in (int, float) for value in overrides.values()):
+                raise ValueError("model parameter values must be numeric")
+            _hash(overrides)
+            profile["model_parameters"] = {**available, **overrides}
+            profile["unresolved"].append("model_parameters: direct runtime override adapter required")
+        regions[identifier] = profile
     links = []
     for raw in plan["connections"]:
         edge = _mapping(raw, "connection")
@@ -250,7 +379,31 @@ def validate_network_plan(plan: dict[str, Any]) -> dict[str, Any]:
         links.append(edge)
     return {
         "schema_version": 1, "regions": regions, "connections": links,
-        "plan_sha256": _hash({"regions": regions, "connections": links}),
+        "components": components, "extensions": extensions,
+        "plan_sha256": _hash({"regions": regions, "connections": links,
+                              "components": components, "extensions": extensions}),
         "status": "MIXED_ENGINE_DESIGN_ONLY", "execution_allowed": False,
         "scientific_evidence": False,
     }
+
+
+def main() -> None:
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    modes = parser.add_mutually_exclusive_group(required=True)
+    modes.add_argument("--catalog", action="store_true")
+    modes.add_argument("--plan", type=Path)
+    modes.add_argument("--profile", type=Path)
+    args = parser.parse_args()
+    if args.catalog:
+        result = configuration_catalog()
+    elif args.plan:
+        result = validate_network_plan(json.loads(args.plan.read_text(encoding="utf-8")))
+    else:
+        raw = json.loads(args.profile.read_text(encoding="utf-8"))
+        result = validate_profile(raw["engine"], raw["settings"])
+    print(json.dumps(result, indent=2, ensure_ascii=False, default=str))
+
+
+if __name__ == "__main__":
+    main()

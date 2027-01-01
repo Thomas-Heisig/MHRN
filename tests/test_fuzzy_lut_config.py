@@ -99,9 +99,46 @@ def test_schema_covers_every_configuration_and_presets_are_resolved():
     assert set(schema["properties"]) == set(cfg.settings())
     assert schema["additionalProperties"] is False
     variants = comparison_presets(cfg)
-    assert len(variants) == 16
+    assert len(variants) == 24
     assert len({variant.digest() for variant in variants.values()}) == len(variants)
     assert variants["bounded_extrapolation"].extrapolation_mode == "local_slope"
     assert variants["no_signed_reward"].inactive_fields()["credit_decay_episodes"]
     for variant in variants.values():
         assert FuzzyLUTConfig.from_mapping(variant.settings()).digest() == variant.digest()
+
+def test_credit_timebase_window_intrinsic_and_no_feedback_are_distinct():
+    model = FuzzyHierarchy.from_config(FuzzyLUTConfig(
+        dimensions=1, feedback_source="intrinsic_prediction", credit_timebase="logical_ticks",
+        credit_decay_episodes=20, credit_window=200,
+    ))
+    model.observe_episode(0, ((0,),))
+    with pytest.raises(ValueError):
+        model.apply_feedback(0, Q, delay_ticks=50)
+    model.apply_intrinsic_error(0, 0, Q, delay_ticks=40)
+    assert model.prototypes[0].credit == -(Q // 4)
+    model.observe_episode(1, ((Q,),))
+    model.apply_intrinsic_error(1, Q, 0, delay_ticks=201)
+    assert model.prototypes[1].credit == 0
+
+
+def test_binding_cap_relevance_and_retirement_preserve_raw():
+    model = FuzzyHierarchy.from_config(FuzzyLUTConfig(
+        dimensions=1, promotion_episodes=2, binding_max_members=2,
+        binding_relevance="positive_feedback", pruning_policy="tombstone",
+        prune_credit_threshold=-10,
+    ))
+    for i in range(3):
+        model.observe_episode(i, ((0,), (Q,)), ticks=(0, 0))
+    assert not model.promoted_coactivations
+    model.apply_feedback(1, Q)
+    model.apply_feedback(2, Q)
+    assert model.promoted_coactivations == ((0, 1),)
+    model.observe_episode(3, ((0,),))
+    model.apply_feedback(3, -Q)
+    model.observe_episode(4, ((0,),))
+    model.apply_feedback(4, -Q)
+    model.retire_prototype(0)
+    assert 0 in model.prototypes and not model.prototypes[0].active
+    assert model.recall((0,)).novel
+    assert not model.promoted_coactivations
+    assert len(model.raw_episodes) == 5

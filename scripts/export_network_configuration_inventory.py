@@ -87,6 +87,29 @@ def inventory(root: Path) -> tuple[list[dict[str, str]], dict[str, Any]]:
         add("Fuzzy LUT R2/R3", key, value, "src/playground/fuzzy_lut_config.py",
             "local CPU reference, no formal experiment")
 
+    def component_fields(desc, prefix=""):
+        for key, value in desc["fields"].items():
+            name = prefix + key
+            if "fields" in value:
+                yield from component_fields(value, name + ".")
+            else:
+                yield name, value
+
+    for name, desc in cat["existing_component_contracts"].items():
+        for key, value in component_fields(desc):
+            add("Existing biophysical component", name + "." + key, value, desc["source"], desc["execution_status"])
+    extensions = cat["experimental_extension_contract"]
+    for name, desc in extensions["groups"].items():
+        if name == "neuromodulator_channel":
+            for channel in extensions["neuromodulator_types"]:
+                for key, value in desc["default"].items():
+                    add("Experimental biophysics", channel + "." + key, value, "src/playground/extended_biophysics.py", "CPU reference; integration required")
+        else:
+            for key, value in desc["default"].items():
+                add("Experimental biophysics", name + "." + key, value, "src/playground/extended_biophysics.py", "configuration contract; check module capability")
+    for op in cat["signal_gate_contract"]["operations"]:
+        add("Signal-gate operations", op["id"], op, "src/playground/signal_gate_graph.py", "CPU reference" if op["cpu_reference"] else "adapter required")
+
     # Discover config-specific declarations, CLI options and direct reads.
     # This layer is explicitly not a claim that every source field is editable.
     class_pattern = re.compile(r"(Config|Settings|Options|Parameters|Profile|Policy|Preset|Schema)$")

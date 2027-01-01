@@ -93,8 +93,8 @@ def test_raw_journal_precedes_processing_and_pending_can_recover(tmp_path):
     assert memory.pending == {1}
     rows = [json.loads(line) for line in journal.read_text().splitlines()]
     assert rows == [
-        {"episode": 0, "targets": [None], "vectors": [[0]], "ticks": [0]},
-        {"episode": 1, "targets": [Q], "vectors": [[Q]], "ticks": [0]},
+        {"episode": 0, "targets": [None], "vectors": [[0]], "ticks": [0], "composition_target": None},
+        {"episode": 1, "targets": [Q], "vectors": [[Q]], "ticks": [0], "composition_target": None},
     ]
     assert len(memory.archive) == 1
     memory.max_prototypes = 2
@@ -103,3 +103,16 @@ def test_raw_journal_precedes_processing_and_pending_can_recover(tmp_path):
     assert len(journal.read_text().splitlines()) == 2
     with pytest.raises(FileExistsError):
         FuzzyHierarchy(1, journal_path=journal)
+
+def test_higher_level_analog_targets_and_configured_composition_fallback():
+    model = FuzzyHierarchy(1, promotion_episodes=2, composition_episodes=2)
+    for i in range(3):
+        model.observe_episode(i, ((0,), (Q,)), (1000, 9000), composition_target=12000)
+    assert model.recall_composition((0, 1)).value == 12000
+    assert model.recall_composition((1, 0)).value is None
+    candidate = FuzzyHierarchy(1, composition_readout="component_sum")
+    candidate.observe_episode(0, ((0,), (Q,)), (1000, 9000))
+    before = len(candidate.archive)
+    result = candidate.recall_composition((1, 0))
+    assert result.novel and result.extrapolated and result.value == 10000
+    assert len(candidate.archive) == before

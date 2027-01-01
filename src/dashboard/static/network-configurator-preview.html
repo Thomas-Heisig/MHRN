@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MHRN · Netzwerk-Konfigurator (Entwurf)</title>
+<style>
+:root{color-scheme:dark;--bg:#0e1828;--panel:#17263a;--line:#354d64;--accent:#65d7d0;--text:#e5f0ff;--muted:#a6bad0}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px system-ui,sans-serif}header{padding:24px 32px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}h1{font-size:clamp(22px,3vw,34px);margin:3px 0}h2{font-size:18px;margin:0 0 12px}.eyebrow{color:var(--accent);font-weight:650;font-size:12px;letter-spacing:1px}.note{color:var(--muted);max-width:70ch}.badge{padding:7px 12px;border:1px solid #d5ab73;border-radius:20px;color:#ffd9a8;font-size:13px}main{display:grid;grid-template-columns: minmax(270px,1fr) minmax(370px,1.35fr) minmax(300px,1fr);gap:16px;padding:20px;align-items:start}.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;min-width:0}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}input,select,button,textarea{font:inherit;color:var(--text);background:#101d2d;border:1px solid var(--line);border-radius:8px;padding:8px}input,select{min-width:0}button{cursor:pointer}button:hover,button:focus-visible{border-color:var(--accent)}button.primary{background:var(--accent);color:#101d2d;font-weight:650}.card{padding:14px;border:1px solid var(--line);border-radius:10px;margin-bottom:8px}.card b{color:var(--accent)}.field{display:grid;grid-template-columns:1fr minmax(100px,1fr);gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:7px 0;overflow-wrap:anywhere}.field input,.field select{width:100%}.scroll{max-height:52vh;overflow:auto}textarea{width:100%;min-height:300px;resize:vertical;font:13px ui-monospace,Consolas,monospace}pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:55vh;overflow:auto;color:var(--muted)}small{color:var(--muted)}#status{font-size:13px;color:var(--accent)}@media(max-width:1100px){main{grid-template-columns:1fr 1fr}.report{grid-column:1/-1}}@media(max-width:700px){main{grid-template-columns:1fr}header{padding:18px;align-items:flex-start;flex-direction:column}.report{grid-column:auto}}
+</style></head>
+<body><header><div><div class="eyebrow">MHRN / MODEL ARCHITECTURE</div><h1>Zentraler Netzwerk-Konfigurator</h1><div class="note">Core · Playground · LUT · Biophysik | Freie, versionierbare Bereiche und Verbindungen. Validierung ohne Start eines Experiments.</div></div><div class="badge">ISOLIERTER ENTWURF · KEINE FORSCHUNGSDATEN</div></header>
+<div style="padding:12px 20px"><a style="color:#65d7d0" href="/gates">Zentraler Funktionsraum · Signal-Gatter &amp; reale CPU-Spur</a></div><main><section class="panel"><h2>1. Netzwerk & Bereiche</h2><p class="note">Jeder Bereich erhält ein eigenes Modell und Einstellungen.</p><div class="row"><input id="region-id" placeholder="Bereichsname" value="bereich2"><select id="engine"><option>core</option><option>playground</option><option>binary_lut</option><option>fuzzy_lut</option></select><button id="add">+ Bereich</button></div><div id="regions"></div><h2>2. Verbindungen</h2><div class="row"><select id="source"></select><select id="target"></select><select id="rule"><option>random</option><option>one_to_one</option><option>all_to_all</option></select><input id="budget" type="number" value="4" min="1" aria-label="Kantenbudget" style="width:90px"><input id="delay" type="number" value="1" min="1" aria-label="Verzögerung" style="width:75px"><button id="link">+ Verbindung</button></div><div id="links"></div><h2>3. Modulgruppen</h2><select id="modules"></select><button id="module-add">+ Zentral hinzufügen</button><div id="module-fields" class="scroll"></div><small>Bestehende und experimentelle Module. Kompatibilität zur Ausführung separat prüfen.</small></section>
+<section class="panel"><h2>4. Parameter des ausgewählten Bereichs</h2><input id="query" placeholder="Parameter suchen …" style="width:100%"><div id="fields" class="scroll"></div><h2 style="margin-top:20px">5. Vollständiger JSON-Entwurf</h2><p class="note">Alle Bereiche, Module, eigene Verbindungen und Parameter direkt editieren. Keine Zugangsdaten oder privaten Eingaben.</p><textarea id="draft" spellcheck="false"></textarea><div class="row"><button id="apply">JSON übernehmen</button><button id="save">Entwurf herunterladen</button><button class="primary" id="validate">Entwurf prüfen</button></div><div id="status" role="status"></div></section>
+<section class="panel report"><h2>6. Prüfbeleg</h2><p class="note">Ergebnis enthält den tatsächlich aufgelösten Stand, nicht angewendete Parameter, Hash und Ausführungsgrenzen.</p><pre id="receipt">Noch keine Prüfung.</pre></section></main>
+<script>
+"use strict";
+let catalog, plan={regions:[{id:"simulation",engine:"playground",settings:{}}],connections:[]}, selected=0;
+const el=id=>document.getElementById(id);
+function node(tag,text){const n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n}
+function opt(select,value,label=value){let o=node("option",String(label));o.value=value;select.append(o)}
+function showStatus(text){el("status").textContent=text}
+function current(){return plan.regions[selected]}
+function getPath(object,path){return path.split(".").reduce((o,k)=>o?.[k],object)}
+function setPath(object,path,value){const parts=path.split(".");let owner=object;for(const k of parts.slice(0,-1)){if(!owner[k]||typeof owner[k]!=="object"||Array.isArray(owner[k]))owner[k]={};owner=owner[k]}owner[parts.at(-1)]=value}
+function definitions(region){
+ const e=catalog.engines[region.engine];
+ if(region.engine==="playground")return e.fields;
+ if(region.engine==="fuzzy_lut")return e.schema.properties;
+ if(region.engine==="binary_lut")return e.fields;
+ const defs={};for(const [key,type] of Object.entries(e.declared))defs[key]={type,default:getPath(e.defaults,key)};
+ for(const keys of Object.values(e.template_keys))for(const key of keys)if(!defs[key])defs[key]={type:"legacy/template key; JSON value"};
+ defs.dimensions.default=[8,8,8,8,8];defs.initial_neurons.default=128;
+ defs["neuron.model"].choices=e.neuron_models.map(x=>({name:x.model,executable:true}));
+ defs.state_mode.choices=e.state_modes.map(name=>({name,executable:true}));
+ defs.observability.choices=e.observability_profiles.map(name=>({name,executable:true}));return defs;
+}
+function renderFields(){
+ const root=el("fields");root.replaceChildren();let region=current();if(!region)return;
+ const q=el("query").value.toLowerCase(),defs=definitions(region);
+ for(const [key,d] of Object.entries(defs)){
+  if(!key.toLowerCase().includes(q))continue;
+  if(d.transient_only){const row=node("div");row.className="field";row.append(node("label",key),node("small","Separater transienter I/O-Kanal; kein Profilwert"));root.append(row);continue;}
+  const row=node("div");row.className="field";const label=node("label",key);row.append(label);
+  let value=getPath(region.settings,key);if(value===undefined)value=d.default;
+  let input;
+  const choices=d.choices??(d.enum??[]).map(name=>({name,executable:true}));
+  if(choices.length){input=node("select");for(const c of choices){opt(input,c.name,c.name+(c.executable===false?" (Katalog)":""))}input.value=String(value??"");input.onchange=()=>{setPath(region.settings,key,input.value);syncDraft()}}
+  else if(typeof value==="boolean"||d.type==="boolean"){input=node("input");input.type="checkbox";input.checked=Boolean(value);input.onchange=()=>{setPath(region.settings,key,input.checked);syncDraft()}}
+  else{input=node("input");input.type="text";input.value=value===undefined?"":typeof value==="string"?value:JSON.stringify(value);
+   input.onchange=()=>{try{let v;if(typeof value==="string"&&d.type!=="integer"&&d.type!=="number"&&!((d.type||"").includes("tuple")&&input.value.trim().startsWith("[")))v=input.value;else v=JSON.parse(input.value);setPath(region.settings,key,v);syncDraft();showStatus("Entwurf geändert.")}catch{showStatus("Ungültiger JSON-Wert für "+key)}}}
+  input.setAttribute("aria-label",key);row.append(input);root.append(row)
+ }
+}
+function syncDraft(){el("draft").value=JSON.stringify(plan,null,2)}
+function render(){
+ el("regions").replaceChildren();el("source").replaceChildren();el("target").replaceChildren();el("links").replaceChildren();
+ plan.regions.forEach((r,i)=>{const div=node("div");div.className="card";div.append(node("b",r.id),node("p",r.engine));const b=node("button",i===selected?"Ausgewählt":"Bearbeiten");b.onclick=()=>{selected=i;render()};div.append(b);el("regions").append(div);opt(el("source"),r.id);opt(el("target"),r.id)});
+ plan.connections.forEach(c=>el("links").append(node("div",c.source+" → "+c.target+" · "+c.rule+" · "+c.budget+" Kanten · "+c.delay_ticks+" Ticks")));
+ renderFields();renderModule();syncDraft()
+}
+el("query").oninput=renderFields;
+el("add").onclick=()=>{let id=el("region-id").value.trim(),engine=el("engine").value;if(!/^[A-Za-z][A-Za-z0-9_-]{0,63}$/.test(id)||plan.regions.some(r=>r.id===id)){showStatus("Eindeutigen Bereichsnamen wählen.");return}let settings=engine==="fuzzy_lut"?{dimensions:4}:engine==="core"?{dimensions:[8,8,8,8,8],initial_neurons:128}:{};plan.regions.push({id,engine,settings});selected=plan.regions.length-1;render()};
+el("link").onclick=()=>{plan.connections.push({source:el("source").value,target:el("target").value,rule:el("rule").value,budget:Number(el("budget").value),delay_ticks:Number(el("delay").value)});render()};
+function componentDefaults(desc){const result={};for(const [key,value] of Object.entries(desc.fields)){result[key]=value.fields?componentDefaults(value):structuredClone(value.default)}return result}
+function moduleDefaults(kind,key){if(kind==="existing")return componentDefaults(catalog.existing_component_contracts[key]);if(key==="neuromodulators")return Object.fromEntries(catalog.experimental_extension_contract.neuromodulator_types.map(name=>[name,structuredClone(catalog.experimental_extension_contract.groups.neuromodulator_channel.default)]));return structuredClone(catalog.experimental_extension_contract.groups[key].default)}
+function renderModule(){const box=el("module-fields");box.replaceChildren();if(!catalog||!el("modules").value)return;const [kind,key]=el("modules").value.split(":");const section=kind==="existing"?plan.components:plan.extensions;const existing=section?.[key];if(!existing){box.append(node("small","Modul noch nicht hinzugefügt."));return}const defaults=moduleDefaults(kind,key);function walk(obj,path){for(const [name,value] of Object.entries(obj)){const full=path?path+"."+name:name;if(value&&typeof value==="object"&&!Array.isArray(value)){walk(value,full);continue}const row=node("div");row.className="field";row.append(node("label",full));const input=node("input");const currentValue=getPath(existing,full)??value;if(typeof value==="boolean"){input.type="checkbox";input.checked=currentValue;input.onchange=()=>{setPath(existing,full,input.checked);syncDraft()}}else{input.type="text";input.value=typeof currentValue==="string"?currentValue:JSON.stringify(currentValue);input.onchange=()=>{try{setPath(existing,full,typeof value==="string"?input.value:JSON.parse(input.value));syncDraft()}catch{showStatus("Ungültiger Modulparameter: "+full)}}}input.setAttribute("aria-label",key+"."+full);row.append(input);box.append(row)}}walk(defaults,"")}
+el("modules").onchange=renderModule;
+el("module-add").onclick=()=>{const [kind,key]=el("modules").value.split(":");const section=kind==="existing"?(plan.components??={}):(plan.extensions??={});section[key]??=moduleDefaults(kind,key);syncDraft();renderModule();showStatus("Modul im JSON-Entwurf verfügbar.")};
+el("apply").onclick=()=>{try{const next=JSON.parse(el("draft").value);if(!Array.isArray(next.regions)||!next.regions.length||!Array.isArray(next.connections)||next.regions.some(r=>!catalog.engines[r.engine]||typeof r.settings!=="object"))throw Error("Bereiche, Engines und Verbindungen prüfen");plan=next;selected=0;render();showStatus("JSON-Entwurf übernommen.")}catch(e){showStatus(String(e.message))}};
+el("save").onclick=()=>{const a=node("a");const url=URL.createObjectURL(new Blob([el("draft").value],{type:"application/json"}));a.href=url;a.download="mhrn-network-plan-draft.json";a.click();URL.revokeObjectURL(url)};
+el("validate").onclick=async()=>{try{const response=await fetch("/api/validate",{method:"POST",headers:{"Content-Type":"application/json"},body:el("draft").value});const receipt=await response.json();el("receipt").textContent=JSON.stringify(receipt,null,2);showStatus(response.ok?"Entwurfsprüfung abgeschlossen. Keine Ausführung.":"Entwurf enthält Fehler.")}catch(e){showStatus("Prüfung: "+e.message)}};
+fetch("/api/catalog").then(r=>r.json()).then(data=>{catalog=data;for(const key of Object.keys(data.existing_component_contracts))opt(el("modules"),"existing:"+key,"Vorhanden: "+key);for(const key of Object.keys(data.experimental_extension_contract.groups).filter(k=>k!=="neuromodulator_channel"))opt(el("modules"),"extension:"+key,"Experimentell: "+key);opt(el("modules"),"extension:neuromodulators","Experimentell: neuromodulators");render()}).catch(e=>showStatus(e.message));
+</script></body></html>
