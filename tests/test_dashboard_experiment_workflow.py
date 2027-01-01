@@ -13,6 +13,7 @@ from src.dashboard.experiment_evaluation import (
     read_experiment_evaluation,
     write_experiment_evaluation,
 )
+from src.dashboard.experiment_resources import ExperimentResourceMonitor
 from src.dashboard.experiment_workflow import (
     ExperimentWorkflowService,
     WorkflowValidationError,
@@ -39,8 +40,10 @@ def test_generated_cognition_runner_alias_passes_source_integrity_gate() -> None
     assert runtime_digest == source_digest
 
 
+@pytest.mark.parametrize("observe_resources", [False, True])
 def test_conceptual_audit_writes_human_review_request_without_ai_or_evid(
     tmp_path: Path,
+    observe_resources: bool,
 ) -> None:
     research_root = tmp_path / "research"
     _write_registry(research_root)
@@ -102,8 +105,12 @@ def test_conceptual_audit_writes_human_review_request_without_ai_or_evid(
         encoding="utf-8",
     )
 
-    result = ExperimentWorkflowService(research_root).run_science(
+    monitor = ExperimentResourceMonitor(lambda _: {}, lambda: None)
+    result = ExperimentWorkflowService(
+        research_root, resource_monitor=monitor
+    ).run_science(
         {
+            "resource_monitoring": observe_resources,
             "experiment_id": "EXP-COG-AUDIT-TEST",
             "question_id": "RQ-CNS-101",
             "hypothesis_id": "H-CNS-101-A",
@@ -129,6 +136,12 @@ def test_conceptual_audit_writes_human_review_request_without_ai_or_evid(
     assert manifest["artifacts"]["review_request"] == "review_request.json"
     assert manifest["execution_semantics"]["kind"] == "conceptual_audit"
     assert manifest["execution_semantics"]["scientific_evidence"] is False
+    if observe_resources:
+        assert manifest["resource_observation"]["scientific_evidence"] is False
+        assert manifest["resource_observation"]["workload"]["observed_ticks"] is None
+        assert monitor.status()["active"] is None
+    else:
+        assert "resource_observation" not in manifest
     assert request["human_review_status"] == "PENDING"
     assert request["direct_test_of_hypothesis"] is False
     assert inbox["open"] == 1

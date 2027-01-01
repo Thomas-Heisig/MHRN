@@ -1,6 +1,7 @@
 "use strict";
 
 import { openFMFile } from "./file-viewer.js";
+import { mountExperimentResources, resourceMonitoringEnabled, resourceRecordText } from "./frontend/modules/experiment-resources.js";
 
 function byId(id) {
   return document.getElementById(id);
@@ -158,6 +159,7 @@ export class ExperimentWorkflowPanel {
   _ensureResearchUX() {
     const form = this.elements.protocol?.closest(".workflow-form-grid") || this.elements.run?.closest("section");
     if (!form) return;
+    mountExperimentResources(form);
 
     const labels = [...form.querySelectorAll("label")];
     for (const label of labels) {
@@ -385,6 +387,7 @@ export class ExperimentWorkflowPanel {
     if (!window.confirm(`Registrierte Gruppe starten: ${selected.length} Protokolle, Quellstand ${authority.source_commit}? Kein automatischer Evidenznachweis.`)) return;
     const payload = {
       confirm_registered_batch: true,
+      resource_monitoring: resourceMonitoringEnabled(),
       source_commit: authority.source_commit,
       batch_id: this.elements.batchId?.value.trim() || undefined,
       ticks: Number(this.elements.batchTicks?.value || 1000),
@@ -603,6 +606,7 @@ export class ExperimentWorkflowPanel {
       ["Code-Digest", manifest.provenance_digests?.code || "—"],
       ["Konfigurations-Digest", manifest.provenance_digests?.config || "—"],
       ["Daten-Digest", manifest.provenance_digests?.data || "—"],
+      ["Ressourcenbeobachtung (optional, keine Evidenz)", resourceRecordText(manifest.resource_observation)],
       ["Evidenz", manifest.scientific_evidence === true ? "wissenschaftliche Evidenz markiert" : "keine automatische Evidenz"],
     ];
     const detailRows = detailFields
@@ -988,6 +992,7 @@ export class ExperimentWorkflowPanel {
     const payload = {
       question_id: this.elements.question?.value || "",
       hypothesis_id: this.elements.hypothesis?.value || "",
+      resource_monitoring: resourceMonitoringEnabled(),
       experiment_id: this.elements.experimentId?.value.trim() || this.nextExperimentId,
       title: this.elements.title?.value.trim() || "",
       conditions: this.elements.conditions?.value.trim() || "",
