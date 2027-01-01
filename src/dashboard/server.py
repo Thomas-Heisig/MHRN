@@ -40,6 +40,7 @@ import signal
 import socket
 import subprocess
 import threading
+import time
 from collections.abc import Mapping
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -6082,9 +6083,20 @@ class DashboardRequestHandler(BaseHTTPRequestHandler):
         if not 0 < length <= _MAX_BODY_SIZE:
             return
         previous = self.connection.gettimeout()
+        budget = 0.5 if previous is None else min(previous, 0.5)
+        deadline = time.monotonic() + budget
+        remaining = length
         try:
-            self.connection.settimeout(0.5 if previous is None else min(previous, 0.5))
-            self.rfile.read(length)
+            while remaining:
+                left = deadline - time.monotonic()
+                if left <= 0:
+                    break
+                self.connection.settimeout(left)
+                # read1 performs at most one underlying read, unlike read(n).
+                chunk = self.rfile.read1(remaining)
+                if not chunk:
+                    break
+                remaining -= len(chunk)
         except OSError:
             # Never grant authorization if a rejecting client stalls or disconnects.
             pass

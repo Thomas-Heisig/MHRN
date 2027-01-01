@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import json
+import socket
 import threading
+import time
 from collections.abc import Iterator
 from http.client import HTTPConnection
 from pathlib import Path
@@ -179,3 +181,19 @@ def test_routes_local_origin_and_fail_closed(server: DashboardServer) -> None:
     assert status == 200 and payload["scientific_evidence"] is False
     assert not api.CHECKPOINTS.exists()
     assert request(server, "POST", "practice/close", {"id": payload["id"]})[0] == 200
+
+
+def test_rejected_post_with_missing_body_has_absolute_deadline(
+    server: DashboardServer,
+) -> None:
+    host, port = cast(tuple[str, int], server.server_address)
+    with socket.create_connection((host, port), timeout=2) as client:
+        start = time.monotonic()
+        client.sendall(
+            (
+                f"POST /api/model-lab/practice/new HTTP/1.1\r\nHost: {host}:{port}\r\nOrigin: http://evil.example\r\nContent-Length: 8192\r\nContent-Type: application/json\r\n\r\n"
+            ).encode("ascii")
+        )
+        reply = client.recv(256)
+        assert b"403" in reply.split(b"\r\n", 1)[0]
+        assert time.monotonic() - start < 2.0
