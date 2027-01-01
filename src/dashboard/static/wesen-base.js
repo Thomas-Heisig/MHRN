@@ -1,3 +1,4 @@
+import { isPollVisible } from "./frontend/core/polling-governor.js";
 /* Brain-5D Wesen workspace — stabilisierte Fassung
  * Read-only, machine-native body visualization.
  * Observed state only: no learning, language output or actuator writes.
@@ -668,6 +669,7 @@ function renderAll() {
 }
 
 async function poll() {
+  if (!isPollVisible("#tab-wesen")) { clearTimeout(state.timer); state.timer=setTimeout(poll,WESEN_POLL_MS); return; }
   state.controller?.abort(); state.controller = new AbortController();
   try {
     const results = await Promise.allSettled([

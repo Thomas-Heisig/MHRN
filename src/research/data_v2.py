@@ -104,6 +104,7 @@ def _write_gzip_json(path: Path, value: object) -> tuple[str, int, int]:
 
 def _statistics_projection(statistics: Mapping[str, Any]) -> dict[str, Any]:
     allowed = (
+        "generated_by",
         "schema_version",
         "run_count",
         "conditions",
@@ -113,6 +114,75 @@ def _statistics_projection(statistics: Mapping[str, Any]) -> dict[str, Any]:
         "formulas",
     )
     return {key: statistics[key] for key in allowed if key in statistics}
+
+
+def _packet_bytes(packet: Mapping[str, Any]) -> bytes:
+    # The receiver checks the actual file size, including its trailing newline.
+    return (
+        json.dumps(packet, indent=2, ensure_ascii=False, sort_keys=True, default=list)
+        + "\n"
+    ).encode("utf-8")
+
+
+def _bounded_ai_packet(
+    base: dict[str, Any],
+    summaries: list[dict[str, Any]],
+    statistics: Mapping[str, Any],
+) -> bytes:
+    """Reduce only the optional AI projection, never authoritative DATA/statistics.
+
+    Long nested observation arrays can defeat a single sequence preview. Try
+    progressively shorter previews, then omit run details, then use an explicit
+    index-only packet if even statistics alone exceed the receiver's byte limit.
+    No omitted measurement is replaced with a computed or invented statistic.
+    """
+    projected_statistics = _statistics_projection(statistics)
+    for preview_items in (8, 4, 2, 1):
+        packet = {
+            **base,
+            "statistics": projected_statistics,
+            "run_preview": compact_for_storage(summaries, preview_items=preview_items),
+            "projection": {
+                "mode": "statistics_and_run_preview",
+                "sequence_preview_items": preview_items,
+                "statistics_omitted": False,
+                "run_preview_omitted": False,
+            },
+        }
+        encoded = _packet_bytes(packet)
+        if len(encoded) <= AI_PACKET_MAX_BYTES:
+            return encoded
+
+    packet = {
+        **base,
+        "statistics": projected_statistics,
+        "run_preview": None,
+        "projection": {
+            "mode": "statistics_only",
+            "statistics_omitted": False,
+            "run_preview_omitted": True,
+            "reason": "AI packet byte budget; use the raw index for complete runs.",
+        },
+    }
+    encoded = _packet_bytes(packet)
+    if len(encoded) <= AI_PACKET_MAX_BYTES:
+        return encoded
+
+    packet = {
+        **base,
+        "statistics": None,
+        "run_preview": None,
+        "projection": {
+            "mode": "raw_index_only",
+            "statistics_omitted": True,
+            "run_preview_omitted": True,
+            "reason": "AI packet byte budget; consult authoritative statistics and indexed raw DATA.",
+        },
+    }
+    encoded = _packet_bytes(packet)
+    if len(encoded) > AI_PACKET_MAX_BYTES:
+        raise ValueError("Even the raw-index-only AI packet exceeds its hard limit.")
+    return encoded
 
 
 def prepare_research_data_v2(
@@ -199,8 +269,6 @@ def prepare_research_data_v2(
         "generated_by": "deterministic_research_data_v2",
         "ai_input_policy": "compact_only_raw_on_explicit_deterministic_extract",
         "run_count": len(summaries),
-        "statistics": _statistics_projection(statistics),
-        "run_preview": compact_for_storage(summaries, preview_items=8),
         "raw_index": {
             "path": index_path.relative_to(experiment_dir).as_posix(),
             "sha256": _sha256_file(index_path),
@@ -212,16 +280,15 @@ def prepare_research_data_v2(
             "sequence_preview_items": SEQUENCE_PREVIEW_ITEMS,
         },
     }
-    packet_bytes = json.dumps(
-        ai_packet, indent=2, ensure_ascii=False, sort_keys=True, default=list
-    ).encode("utf-8")
-    if len(packet_bytes) > AI_PACKET_MAX_BYTES:
-        raise ValueError(
-            f"AI packet exceeds hard limit of {AI_PACKET_MAX_BYTES} bytes; "
-            "the deterministic projection must be tightened."
-        )
+    statistics_path = analysis_dir / "statistics.json"
+    if statistics_path.is_file():
+        ai_packet["statistics_source"] = {
+            "path": statistics_path.relative_to(experiment_dir).as_posix(),
+            "sha256": _sha256_file(statistics_path),
+        }
+    packet_bytes = _bounded_ai_packet(ai_packet, summaries, statistics)
     ai_packet_path.parent.mkdir(parents=True, exist_ok=True)
-    ai_packet_path.write_bytes(packet_bytes + b"\n")
+    ai_packet_path.write_bytes(packet_bytes)
     _write_json(
         ai_digest_path,
         {

@@ -1,3 +1,4 @@
+import { visiblePoll } from "../core/polling-governor.js";
 "use strict";
 import { apiGet } from "../core/api.js";
 
@@ -106,9 +107,10 @@ function escapeAttr(s) {
   return String(s).replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 }
 
+const visibleRefresh = visiblePoll(refresh, "#mhrn-structural-inspector");
 export function initStructuralInspector() {
   ensurePanel();
-  refresh();
+  visibleRefresh();
   if (refreshTimer) clearInterval(refreshTimer);
-  refreshTimer = setInterval(refresh, 5000);
+  refreshTimer = setInterval(visibleRefresh, 5000);
 }

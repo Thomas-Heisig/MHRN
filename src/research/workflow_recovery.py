@@ -150,6 +150,8 @@ def execute_failed_protocol_retry(
     workflow_id: str,
     *,
     batch_id: str | None = None,
+    confirm_registered_batch: bool = False,
+    source_commit: str = "",
 ) -> dict[str, object]:
     """Execute a recovery batch for failed operational protocols.
 
@@ -175,7 +177,13 @@ def execute_failed_protocol_retry(
     from src.dashboard.experiment_workflow import ExperimentWorkflowService
 
     service = ExperimentWorkflowService(research_root)
-    return service.run_batch(request)
+    return service.run_batch(
+        {
+            **request,
+            "confirm_registered_batch": confirm_registered_batch,
+            "source_commit": source_commit,
+        }
+    )
 
 
 def _parser() -> argparse.ArgumentParser:
@@ -201,6 +209,16 @@ def _parser() -> argparse.ArgumentParser:
         action="store_true",
         help="Print the recovery request without executing experiments",
     )
+    parser.add_argument(
+        "--confirm-registered-batch",
+        action="store_true",
+        help="Explicitly authorize a bounded registered batch in a verified isolated workspace.",
+    )
+    parser.add_argument(
+        "--source-commit",
+        default="",
+        help="Exact independently verified source freeze commit.",
+    )
     return parser
 
 
@@ -215,7 +233,11 @@ def main(argv: Sequence[str] | None = None) -> int:
         result = build_retry_request(research_root, workflow_id, batch_id=batch_id)
     else:
         result = execute_failed_protocol_retry(
-            research_root, workflow_id, batch_id=batch_id
+            research_root,
+            workflow_id,
+            batch_id=batch_id,
+            confirm_registered_batch=args.confirm_registered_batch,
+            source_commit=args.source_commit,
         )
     print(json.dumps(result, indent=2, ensure_ascii=False, default=str))
     return 0

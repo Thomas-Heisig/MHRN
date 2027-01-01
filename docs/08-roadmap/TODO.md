@@ -1,9 +1,12 @@
 # MHRN Current TODO
 
 **Canonical active TODO for `develop`; `main` is release-only**
-**Baseline:** `mhrn-core 0.6.0a9`
-**Status review:** 2026-12-29
+**Baseline:** `mhrn-core 0.6.0a10` (development candidate, not released)
+**Published baseline:** `mhrn-core 0.6.0a9`
+**Status review:** 2027-01-01
 **Alpha.8 release-blocking backlog:** **0** (historical release baseline)
+**Alpha.9 scoped release-blocking backlog:** **0** (published scoped pre-release; unrestricted global distribution remains blocked)
+**Alpha.10 candidate:** exact cumulative CI/source verification and maintainer release gating pending; not unrestricted distribution.
 
 Status markers distinguish implementation work from scientific conclusions:
 
@@ -52,6 +55,19 @@ The next work is bounded by separate freeze, authorization and review gates:
   - [ ] Add the remaining recurrent/plastic/sparse workloads, an appropriate
     restricted adapter and separately measured build, initialization,
     simulation and memory phases before calling the full suite complete.
+    - [x] Add a fixed four-cell recurrent Brian 2 `Synapses` engineering adapter,
+      with explicit integer-delay mapping and bounded state/spike/delivery parity.
+      It does not activate a research protocol or change the prior fixed-delay
+      fixture; see the [candidate scope](../../research/verification/simulator_benchmarks/README.md).
+    - [x] Add an explicit single-tier sparse executor against the existing locked
+      suite, host-memory preflight and non-overwriting report; formal/large-tier
+      execution and review remain separate.
+    - [x] Add distinct build, initialization and simulation/capture timers in
+      the existing native plastic benchmark, retaining historical metric names
+      and declaring that the Python memory peak covers setup only.
+    - [ ] Execute the locked sparse tiers on the authorized local host, expand
+      reference/plastic parity beyond the fixed fixture, measure runtime/OS
+      memory comparably and review any formal study separately.
 
 ## Remaining gates from completed preparation groups
 
@@ -469,3 +485,66 @@ broader closed-loop workload or establish scientific DATA/EVID:
 - [x] Add a direct `review_request.json` for each new audit and verify all 18 newly generated requests appear in the Human Review Inbox; earlier audit records remain reviewable through their AIRR artifacts.
 - [ ] Complete the resulting human reviews; execution and review requests do not substitute for reviewer decisions.
 - [ ] Keep gateway Plastic and confirmatory executions blocked until their own frozen, registered preregistration and execution authorization exist.
+
+
+## Open Science and research visibility — issue #168 migration (2026-12-30)
+
+Administrative migration of the complete up-to-date [issue #168](https://github.com/Thomas-Heisig/MHRN/issues/168) checklist into this canonical active TODO. External actions are marked exactly as verified in issue #168; checked evaluations are not deposits or submissions, and unchecked items remain open. No task is closed scientifically by moving it into this document.
+
+Repository-side visibility metadata is prepared in PR #167. This issue tracks external account actions that cannot truthfully be completed from Git alone.
+
+### Identity and DOI infrastructure
+- [x] Verify Zenodo account is linked to GitHub
+- [x] Verify Zenodo account is linked to the correct ORCID (successful existing ORCID authentication for the owner, 0009-0002-9589-1872).
+- [x] Correct the creator given/family name and maintain the exact ORCID on the three existing public Zenodo software versions: [alpha.6](https://doi.org/10.5281/zenodo.22860683), [alpha.7](https://doi.org/10.5281/zenodo.23138847), [alpha.8](https://doi.org/10.5281/zenodo.23437187). Existing DOIs, author count and software archive files/checksums are unchanged.
+- [x] Verify propagation of corrected creator metadata to DataCite: [concept](https://api.datacite.org/dois/10.5281/zenodo.22860682), [alpha.6](https://api.datacite.org/dois/10.5281/zenodo.22860683), [alpha.7](https://api.datacite.org/dois/10.5281/zenodo.23138847), [alpha.8](https://api.datacite.org/dois/10.5281/zenodo.23437187) are findable and report name Heisig, Thomas; givenName Thomas, familyName Heisig, correct personal ORCID, no invented affiliation.
+- [x] Verify `Thomas-Heisig/MHRN` is already enabled in the owner's Zenodo GitHub integration; the archive history independently lists alpha.6, .7 and .8 and exact GitHub release links. No new permission granted.
+- [x] Verify published software release archives and record their version DOIs: [v0.6.0-alpha.7](https://doi.org/10.5281/zenodo.23138847), [v0.6.0-alpha.8](https://doi.org/10.5281/zenodo.23437187)
+- [ ] Create separate DOI deposits for release-quality experiment datasets rather than misusing software tags
+- [x] Verify and complete existing OSF author identity ([p34uq](https://osf.io/user/p34uq)) and exact ORCID; add verified GitHub and research portal links. This is a person profile, not a project or preregistration; no false affiliations.
+- [ ] Finalize appropriate OSF registrations/preregistrations after actual protocol freeze.
+- [x] Verify and complete the public ORCID profile ([0009-0002-9589-1872](https://orcid.org/0009-0002-9589-1872)); MHRN concept software DOI [10.5281/zenodo.22860682](https://doi.org/10.5281/zenodo.22860682) is listed as a distinct software work, with profile research biography, keywords and verified project links.
+- [ ] Verify DOI auto-update permissions (public profile completion does not prove permissions).
+
+### Harvesting / discovery
+- [x] Verify the two software version DOIs in DataCite ([alpha.7](https://api.datacite.org/dois/10.5281/zenodo.23138847), [alpha.8](https://api.datacite.org/dois/10.5281/zenodo.23437187)): both active and findable. This does not verify account permissions, dataset deposits or review.
+- [x] Verify OpenAIRE Research Graph ingestion of Alpha.8: [exact DOI result](https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.23437187) displays MHRN title, canonical repository, software DOI and correct author ORCID 0009-0002-9589-1872. Other versions are not yet independently verified; indexing is not review.
+- [x] Identify the MHRN concept DOI in OpenAlex ([W7213773565](https://openalex.org/W7213773565)); ingestion confirmed but an unrelated namesake is currently assigned.
+- [ ] Verify correction of the OpenAlex authorship assignment to the correct ORCID; a correction request has been submitted. No claim to unrelated author records.
+- [ ] Claim/merge only correct Semantic Scholar author/paper records after MHRN is indexed. Exact concept/version DOI lookups did not return an eligible work; no namesake claim.
+- [ ] Verify Google Scholar indexing / author profile. Exact MHRN title search has not yet returned an eligible owned paper; registration requires selecting a work. Never select unrelated namesakes.
+- [x] Verify Software Heritage archival of the Alpha.6 DOI-origin source snapshot ([SWH directory 7b61435](https://archive.softwareheritage.org/browse/directory/7b614351f5d4b29bcb990d563328881d27ac0385/)); direct archival browse confirmed the original source folders.
+- [ ] Verify archival of the latest release/current GitHub origin separately.
+
+### Preprint / reproducibility routes
+- [ ] Prepare a focused English arXiv-ready manuscript (cs.NE likely for SNN model/methods; q-bio.NC only for genuine neuroscience contribution), verify new-category endorsement and provenance ([categories](https://arxiv.org/category_taxonomy), [endorsement](https://info.arxiv.org/help/endorsement.html)). Current WIP Edition 1.8 is not a finished submission.
+- [x] Evaluate bioRxiv fit: current broad synthetic architecture/epistemics WIP is not primarily life-science research; defer a deposit until a genuinely biologically grounded original model paper ([scope](https://www.biorxiv.org/about-biorxiv)).
+- [ ] Prepare NeuroLibre-compatible focused public Git repository, pinned input data, MyST/notebooks, Binder runtime, paper.md/paper.bib; verify scope and uncached local build ([structure](https://docs.neurolibre.org/en/latest/STRUCTURE.html), [submission scope](https://docs.neurolibre.org/en/latest/SUBMIT.html)).
+- [ ] Run actual [NeuroLibre/RoboNeuro preview](https://docs.neurolibre.org/en/latest/TEST_SUBMISSION.html) after scope, reproducibility package, verified release.
+- [ ] Submit suitable focused preprint to matching PCI for external recommendation/review after actual release and approval. PCI Neuroscience for a quantitative neural contribution; PCI Network Science only for an actual topology-method contribution ([submission rules](https://peercommunityin.org/submit-a-preprint-to-pci/)).
+- [x] Evaluate HAL deposit requirements: metadata requires institutional affiliation and an account; clarify legitimate independent-researcher eligibility before any suitable deposit ([official deposit guidance](https://doc.hal.science/en/deposit_new/)). No fabricated affiliation.
+
+### Community visibility
+- [x] Update the verified [GitHub author profile](https://github.com/Thomas-Heisig) with research biography, canonical personal website, ORCID and Hugging Face links.
+- [x] Update and verify the author's [Hugging Face profile](https://huggingface.co/ThomasHeisig) with research biography, website, GitHub and ORCID. Release mirror synchronization follows the actual Main release.
+- [x] Complete and verify the author's [INCF Neurostars profile](https://neurostars.org/u/thomasheisig/summary); independent research biography and MHRN/ORCID reference labels saved, no posts, review or external replication claims.
+- [ ] Complete WorkflowHub profile after the announced holiday downtime (Jan 4). Consider JOSS later for genuine research software peer review, not a substitute for evidence.
+- [ ] Claim/update ResearchGate profile with legally shareable DOI/preprint links. Registration currently requires an institution and department; independent researcher entry has no matching institution. Obtain legitimate eligibility; do not invent an affiliation.
+- [x] Identify five technical-fit leads (not contacted; independence/conflicts and willingness are unverified): [Dan Goodman](https://profiles.imperial.ac.uk/d.goodman), [Abigail Morrison](https://www.fz-juelich.de/en/ias/ias-6/forschung/computation-in-neural-circuits), [Anna Levina](https://uni-tuebingen.de/en/179685), [Claudia Clopath](https://profiles.imperial.ac.uk/c.clopath), [Sacha van Albada](https://www.fz-juelich.de/profile/albada_s.van).
+- [ ] Prepare narrow reproducibility invitation and verify conflict/affiliation before approved targeted outreach. No external contact or independent replication yet.
+- [x] Identify current 2027 calls: [NICE Brighton](https://niceworkshop.org/nice-2027/) April 6–8, late-breaking abstract Feb 1; [IJCNN Cape Town](https://ijcnn.org/2027/authors/call-for-papers) June 14–18, paper deadline Jan 31; [OCNS CNS* Gran Canaria](https://www.cnsorg.org/cns-2027-dates) July 10–14, tentative abstract deadline March 11; [Bernstein conference](https://bernstein-network.de/en/bernstein-conference/past-future-bernstein-conferences/) Sept 15–18, deadline TBD. Verify deadlines before any submission. NICE is an appropriate near-term target only if a narrow reproducible result is ready.
+- [ ] Prepare a focused reproducibility package and candidate abstract; internal checkpoints Jan 6 (focus), Jan 13 (results), Jan 20 (draft), Jan 26 go/no-go; these are scheduled for the author. The [official NICE call](https://easychair.org/cfp/nice2027) accepts 1–2 page work-in-progress abstracts by Feb 1 AoE, for a poster or 10-minute lightning talk, not IEEE proceedings; decision Feb 16. Lead with newly reviewed learned-function results if ready, or genuinely new reviewed resource-matched topology/temporal-order reproducibility analysis against EVID-2026-19 (64 neurons/246 edges, 20 paired seeds, mixed metrics, no established 5D advantage), not the old result marketed as new. Skip deadline if no qualifying new result. [Regular registration](https://niceworkshop.org/nice-2027/registration/) is £450 through Jan 17, then £550; acceptance follows discount expiry. No travel or payment without separate decision, confirmed terms and owner approval.
+- [ ] Publish the independent-replication call as its own DOI-bearing research object
+
+### Governance
+Every external record must link back to the exact canonical source/data freeze. Indexing, DOI minting, views, citations, technical screening and social sharing do **not** automatically satisfy Human Review, EVID or independent-replication gates.
+
+### Alpha.9 release-specific follow-up (2026-12-30)
+
+- [x] Verify published scoped source/native-installer release [v0.6.0-alpha.9](https://github.com/Thomas-Heisig/MHRN/releases/tag/v0.6.0-alpha.9) at exact tag commit `cd2f242636b85256c2de35467c7a684fa70f7309`; actual Main CI run [52749540271](https://github.com/Thomas-Heisig/MHRN/actions/runs/52749540271) passed all required jobs, with optional large-storage skipped. Global unrestricted distribution remains blocked.
+- [x] Verify corresponding public [Zenodo software DOI](https://doi.org/10.5281/zenodo.25792552) and [DataCite record](https://api.datacite.org/dois/10.5281/zenodo.25792552) registered with Heisig, Thomas, correct ORCID and preserved concept DOI. Provider reports archive MD5 `8102eaa8d235e11bf2a7a6944fec966b`; archive bytes were not independently compared. No experiment or manuscript DOI implied.
+- [x] Verify [Hugging Face publication workflow](https://github.com/Thomas-Heisig/MHRN/actions/runs/52749540273) returned successful uploads for source, Space and dataset; independently verify [dataset manifest](https://huggingface.co/datasets/ThomasHeisig/MHRN-Research-Data/blob/main/MIRROR_MANIFEST.json), [signed dataset head](https://huggingface.co/datasets/ThomasHeisig/MHRN-Research-Data/commit/2361a65a213735f8efb7e65f5b73aebef7928572) and [signed Space head](https://huggingface.co/spaces/ThomasHeisig/MHRN-Space/commit/b6dc6fc2a0120cacd913c212f94f624805b2e44b) against exact canonical source. The public model card matches, model source files stay gated and Space remains paused; no raw DATA were included in the rolling mirror manifest.
+- [ ] Review the six stale Space files absent from the current canonical source (`.lla-embeddings.json`, `.lla-index.json`, `.lla-profile.json`, `.publication-integration-result.json`, `huggin.ps1`, `noop`) and establish an explicit reviewed allowlist/cleanup procedure. No remote deletions until provenance, visibility, backups and owner approval are settled; incremental upload does not prune old paths.
+  - [x] Review exact public path metadata and document the fail-closed allowlist, backup, drift and owner-approval procedure ([candidate review](../07-changelog/2027-01-01_HF_SPACE_CLEANUP_REVIEW.md)); actual cleanup remains open.
+- [x] Correct the shell summary line in `.github/workflows/sync-huggingface.yml` (backtick substitution around `${GITHUB_SHA}` executed the SHA as a command after successful upload); use literal single-quoted `printf` formats and test output independently without re-uploading.
+- [ ] Verify Alpha.9 indexing in OpenAIRE and Software Heritage separately; previous verified records remain historical. Verify the GitHub/Zenodo/ORCID linkage and DOI auto-update permissions through actual account inspection if authorized.

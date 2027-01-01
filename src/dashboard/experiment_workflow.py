@@ -5,12 +5,17 @@ from __future__ import annotations
 import hashlib
 import inspect
 import json
+import os
+import re
+import subprocess
 from dataclasses import asdict, dataclass, replace
 from datetime import datetime, timezone
 from pathlib import Path
+from threading import Lock
 from time import perf_counter
 from types import CodeType, ModuleType
 from typing import Any, Callable, Protocol, Sequence, cast
+from uuid import uuid4
 
 from src.experiments.msba_lab import (
     MSBA_RUNNERS,
@@ -51,7 +56,7 @@ from src.research.protocol_registry import (
     protocol_catalog,
     validate_operational_protocol,
 )
-from src.research.registry import ResearchRegistry
+from src.research.registry import REPO_ROOT, ResearchRegistry
 from src.research_assistant.airr import AIRRPipeline
 from src.research_assistant.assistant import AnalysisBackend
 
@@ -68,6 +73,18 @@ EPISTEMIC_LAYERS: dict[str, JSONValue] = {
     "evid": "not_created; requires semantic validation, clean freeze and human review",
     "interpretation": "post-hoc AI or human interpretation; never execution input",
 }
+
+
+BATCH_MAX_PROTOCOLS = 8
+BATCH_MAX_DECLARED_WORK = 2_500_000
+BATCH_MAX_SECONDS_BETWEEN_CHILDREN = 900
+_BATCH_LOCK = Lock()
+
+
+def _validate_experiment_identifier(value: str) -> str:
+    if not re.fullmatch(r"EXP-[A-Za-z0-9][A-Za-z0-9_-]{0,59}", value):
+        raise WorkflowValidationError("Experiment ID must use a safe EXP-* identifier.")
+    return value
 
 
 class _ScientificRunLike(Protocol):
@@ -122,6 +139,48 @@ class ExperimentWorkflowService:
         """Return registry entries suitable for workflow selection."""
         registry = ResearchRegistry(self._research_root / "registry").load_all()
         questions = question_facets(self._research_root, registry)
+        operational = protocol_catalog(self._research_root)
+        for protocol in operational:
+            try:
+                guard_cognition_launch(
+                    self._research_root,
+                    str(protocol["research_question"]),
+                    str(protocol["id"]),
+                )
+                guard_connectome_launch(
+                    self._research_root,
+                    str(protocol["research_question"]),
+                    str(protocol["hypothesis"]),
+                    str(protocol["id"]),
+                )
+                protocol["batch_governance_eligible"] = True
+            except (CognitionGovernanceError, ConnectomeGovernanceError) as exc:
+                protocol["batch_governance_eligible"] = False
+                protocol["batch_governance_reason"] = str(exc)
+        bindings = {str(item["research_question"]) for item in operational}
+        batch_coverage = {
+            "registered_protocols": len(operational),
+            "governance_blocked_registered_protocols": [
+                {
+                    "id": p["id"],
+                    "research_question": p["research_question"],
+                    "reason": p.get("batch_governance_reason"),
+                }
+                for p in operational
+                if p.get("batch_governance_eligible") is False
+            ],
+            "research_questions_with_registered_binding": len(bindings),
+            "research_questions_without_registered_binding": [
+                {
+                    "id": q["id"],
+                    "label": q.get("label", ""),
+                    "reason": "No registered native protocol; no runtime substitution.",
+                }
+                for q in questions
+                if str(q["id"]) not in bindings
+            ],
+            "scientific_evidence": False,
+        }
         return {
             "questions": cast(JSONValue, questions),
             "facets": cast(JSONValue, question_facet_options(questions)),
@@ -165,7 +224,7 @@ class ExperimentWorkflowService:
                         "id": "stdp_pair_timing_v1",
                         "label": "STDP Pair-Timing v1 (registriert)",
                     },
-                    *protocol_catalog(self._research_root),
+                    *operational,
                 ],
             ),
             "connectome_protocols": cast(
@@ -175,232 +234,366 @@ class ExperimentWorkflowService:
                 JSONValue, cognition_catalog(self._research_root)
             ),
             "next_experiment_id": self._next_experiment_id(),
+            "batch_execution": cast(JSONValue, self._batch_authorization()),
+            "batch_coverage": cast(JSONValue, batch_coverage),
         }
 
-    def run_batch(
-        self,
-        body: dict[str, object],
-        *,
-        run_ticks: Callable[[int], object] | None = None,
-        before: Callable[[], dict[str, int]] | None = None,
-        after: Callable[[], dict[str, int]] | None = None,
-    ) -> dict[str, object]:
-        """Run selected registered protocols and publish one aggregate report."""
-        protocol_ids_value = body.get("protocols")
-        if not isinstance(protocol_ids_value, list) or not protocol_ids_value:
-            raise WorkflowValidationError(
-                "protocols must contain at least one protocol id"
-            )
-        selections = cast(list[object], protocol_ids_value)
-        if not all(isinstance(item, str) and item for item in selections):
-            raise WorkflowValidationError(
-                "protocols must contain only non-empty strings"
-            )
-        protocol_ids = cast(list[str], selections)
-        if not protocol_ids:
-            raise WorkflowValidationError(
-                "protocols must contain valid protocol selections"
-            )
-        catalog = {
-            str(item["id"]): item
-            for item in protocol_catalog(self._research_root)
-            if isinstance(item.get("id"), str)
+    def _batch_authorization(self) -> dict[str, Any]:
+        """Only an explicitly provisioned, globally verified isolated research workspace."""
+        from .gate_status import GateStatusBuilder
+
+        source = os.environ.get("MHRN_SOURCE_FREEZE_COMMIT", "")
+        result: dict[str, Any] = {
+            "allowed": False,
+            "source_commit": source,
+            "max_protocols": BATCH_MAX_PROTOCOLS,
+            "max_declared_work": BATCH_MAX_DECLARED_WORK,
         }
-        exploratory: dict[str, tuple[str, str]] = {}
-        known_protocols: list[str] = []
-        for protocol_id in protocol_ids:
-            if protocol_id.startswith("exploratory:"):
-                parts = protocol_id.split(":", 2)
-                if len(parts) != 3 or not parts[1] or not parts[2]:
-                    raise WorkflowValidationError(
-                        f"Invalid exploratory selection: {protocol_id}"
-                    )
-                exploratory[protocol_id] = (parts[1], parts[2])
-            else:
-                known_protocols.append(protocol_id)
-        unknown = [
-            protocol_id for protocol_id in known_protocols if protocol_id not in catalog
-        ]
-        if unknown:
-            raise WorkflowValidationError(
-                f"Unknown operational protocols: {', '.join(unknown)}"
-            )
-        batch_id_value = body.get("batch_id")
-        batch_id = (
-            str(batch_id_value).strip() if isinstance(batch_id_value, str) else ""
-        )
-        if not batch_id:
-            stamp = datetime.now(timezone.utc).strftime("%Y%m%d%H%M%S")
-            batch_id = f"EXP-BATCH-{stamp}"
-        if not batch_id.startswith("EXP-"):
-            raise WorkflowValidationError("batch_id must use the EXP-* convention")
-        ticks = body.get("ticks", 1000)
-        if not isinstance(ticks, int) or isinstance(ticks, bool) or ticks < 1:
-            raise WorkflowValidationError("ticks must be a positive integer")
-        seeds = body.get("seeds", "42-44")
-        options_value = body.get("protocol_options", {})
-        protocol_options = (
-            cast(dict[str, object], options_value)
-            if isinstance(options_value, dict)
-            else {}
-        )
-        title_prefix = str(body.get("title_prefix") or "Experiment workflow").strip()
-        conditions = str(
-            body.get("conditions") or "Registered protocol conditions"
-        ).strip()
-        notes = str(body.get("notes") or "").strip()
-        results: list[dict[str, object]] = []
-        for index, protocol_id in enumerate(protocol_ids, start=1):
-            option_value = protocol_options.get(protocol_id)
-            option = (
-                cast(dict[str, object], option_value)
-                if isinstance(option_value, dict)
-                else {}
-            )
-            child_ticks = option.get("ticks", ticks)
-            child_seeds = option.get("seeds", seeds)
-            if (
-                not isinstance(child_ticks, int)
-                or isinstance(child_ticks, bool)
-                or child_ticks < 1
-            ):
-                raise WorkflowValidationError(f"Invalid ticks for {protocol_id}")
-            if protocol_id in exploratory:
-                question_id, hypothesis_id = exploratory[protocol_id]
-                protocol = "runtime_ticks_v1"
-                title = f"{title_prefix}: exploratory {question_id}"
-            else:
-                contract = catalog[protocol_id]
-                question_id = str(contract["research_question"])
-                hypothesis_id = str(contract["hypothesis"])
-                protocol = protocol_id
-                title = f"{title_prefix}: {protocol_id}"
-            experiment_id = f"{batch_id}-{index:02d}"
-            child: dict[str, object] = {
-                "experiment_id": experiment_id,
-                "question_id": question_id,
-                "hypothesis_id": hypothesis_id,
-                "title": title,
-                "conditions": conditions,
-                "ticks": child_ticks,
-                "seeds": child_seeds,
-                "notes": notes,
-                "protocol": protocol,
-                "exploratory": protocol_id in exploratory,
+        if os.environ.get("MHRN_ISOLATED_EXPERIMENT") != "1":
+            return {
+                **result,
+                "reason": "Dedicated isolated experiment workspace required.",
             }
-            try:
-                if protocol_id in exploratory:
-                    if run_ticks is None or before is None or after is None:
-                        raise WorkflowValidationError(
-                            "Exploratory batch runs require an attached runtime controller."
-                        )
-                    result = self.run(child, run_ticks, before(), after)
-                    summary = write_experiment_summary(
-                        self._research_root,
-                        experiment_id,
-                        {
-                            "status": "unavailable",
-                            "reason": "Exploratory runtime run; AI post-hoc analysis not required.",
-                            "scientific_evidence": False,
-                        },
-                    )
-                    result["summary"] = summary
-                    result["research_run_mode"] = "EXPLORATORY"
-                    result["test_run"] = True
-                else:
-                    result = self.run_science(child)
-                results.append(
-                    {
-                        "protocol": protocol_id,
-                        "ticks": child_ticks,
-                        "seeds": child_seeds,
-                        "status": "completed",
-                        **result,
-                    }
-                )
-            except WorkflowValidationError as exc:
-                message = str(exc)
-                intentionally_blocked = message.startswith(
-                    (
-                        "COGNITION_ADAPTER_NOT_VALIDATED:",
-                        "CONNECTOME_ADAPTER_NOT_VALIDATED:",
-                    )
-                )
-                results.append(
-                    {
-                        "protocol": protocol_id,
-                        "ticks": child_ticks,
-                        "seeds": child_seeds,
-                        "experiment_id": experiment_id,
-                        "status": "blocked" if intentionally_blocked else "failed",
-                        "error": f"{type(exc).__name__}: {exc}",
-                    }
-                )
-            except Exception as exc:
-                results.append(
-                    {
-                        "protocol": protocol_id,
-                        "ticks": child_ticks,
-                        "seeds": child_seeds,
-                        "experiment_id": experiment_id,
-                        "status": "failed",
-                        "error": f"{type(exc).__name__}: {exc}",
-                    }
-                )
-        workflow_root = self._research_root / "workflows"
-        workflow_root.mkdir(parents=True, exist_ok=True)
-        report_path = workflow_root / f"{batch_id}.json"
-        completed = sum(item["status"] == "completed" for item in results)
-        blocked = sum(item["status"] == "blocked" for item in results)
-        failed = sum(item["status"] == "failed" for item in results)
-        report = {
-            "workflow_id": batch_id,
-            "created_at": datetime.now(timezone.utc).isoformat(),
-            "protocols": protocol_ids,
-            "requested_ticks": ticks,
-            "seeds": seeds,
-            "completed": completed,
-            "blocked": blocked,
-            "failed": failed,
-            "results": results,
-        }
-        report_path.write_text(
-            json.dumps(report, indent=2, ensure_ascii=True, default=str) + "\n",
-            encoding="utf-8",
-        )
-        markdown_path = report_path.with_suffix(".md")
-        markdown_path.write_text(
-            "\n".join(
-                [
-                    f"# {batch_id}: Experiment workflow",
-                    "",
-                    f"- Requested ticks: `{ticks}`",
-                    f"- Seeds: `{seeds}`",
-                    f"- Completed: `{completed}`",
-                    f"- Blocked by design: `{blocked}`",
-                    f"- Failed: `{failed}`",
-                    "",
-                    "## Protocol results",
-                    *[
-                        f"- `{item['protocol']}`: **{item['status']}**"
-                        + (f" — {item['error']}" if item.get("error") else "")
-                        for item in results
-                    ],
-                    "",
-                    "The workflow report is an aggregate index; each completed protocol keeps its own manifest, raw data, statistics and report.",
-                ]
+        authorized_root = os.environ.get("MHRN_ISOLATED_RESEARCH_ROOT", "")
+        if (
+            not authorized_root
+            or self._research_root.resolve() != Path(authorized_root).resolve()
+        ):
+            return {
+                **result,
+                "reason": "The exact isolated output workspace is not configured by the operator.",
+            }
+        if self._research_root.resolve().is_relative_to(REPO_ROOT.resolve()):
+            return {
+                **result,
+                "reason": "Canonical or source-tree research directories are read-only for a batch.",
+            }
+        try:
+            head = subprocess.check_output(
+                ["git", "rev-parse", "HEAD"], cwd=REPO_ROOT, text=True
+            ).strip()
+            dirty = subprocess.check_output(
+                ["git", "status", "--porcelain"], cwd=REPO_ROOT, text=True
             )
-            + "\n",
-            encoding="utf-8",
+            if source != head or dirty.strip():
+                return {**result, "reason": "Exact clean source freeze required."}
+            gate = GateStatusBuilder(repo_root=REPO_ROOT).build()
+            readiness = cast(dict[str, Any], gate["release_readiness"])
+            ci = cast(dict[str, Any], gate["ci_status"])
+            if (
+                readiness.get("ready") is not True
+                or ci.get("global_release_authorized") is not True
+            ):
+                return {
+                    **result,
+                    "reason": "Global gate/CI release authority not verified.",
+                }
+            # Input registry, preregistration and ethics must match the clean source.
+            for relative in (
+                "registry",
+                "preregistrations",
+                "ethics",
+                "protocols",
+                "archive",
+            ):
+                original = REPO_ROOT / "research" / relative
+                copied = self._research_root / relative
+                if not original.is_dir():
+                    continue
+                original_files = {
+                    f.relative_to(original): _sha256_file(f)
+                    for f in original.rglob("*")
+                    if f.is_file()
+                }
+                copied_files = {
+                    f.relative_to(copied): _sha256_file(f)
+                    for f in copied.rglob("*")
+                    if f.is_file() and not f.is_symlink()
+                }
+                if original_files != copied_files:
+                    return {
+                        **result,
+                        "reason": f"Isolated {relative} does not match frozen source.",
+                    }
+            external_config = (
+                self._research_root.parent / "configs" / "learning_experiment.yaml"
+            )
+            frozen_config = REPO_ROOT / "configs" / "learning_experiment.yaml"
+            if (
+                not external_config.is_file()
+                or external_config.is_symlink()
+                or _sha256_file(external_config) != _sha256_file(frozen_config)
+            ):
+                return {
+                    **result,
+                    "reason": "Isolated configuration must match frozen source.",
+                }
+            for location in ("workflows", "experiments"):
+                output = self._research_root / location
+                if output.is_symlink() or not output.resolve().is_relative_to(
+                    self._research_root.resolve()
+                ):
+                    return {**result, "reason": "Unsafe output directory."}
+            return {
+                **result,
+                "allowed": True,
+                "reason": "Exact global freeze and isolated workspace verified.",
+            }
+        except Exception as exc:
+            return {
+                **result,
+                "reason": f"Freeze verification unavailable: {type(exc).__name__}",
+            }
+
+    def run_batch(self, body: dict[str, object]) -> dict[str, object]:
+        """Run registered protocols by ID; never launch a live controller fallback."""
+        authorization = self._batch_authorization()
+        if authorization.get("allowed") is not True:
+            raise WorkflowValidationError(str(authorization["reason"]))
+        if (
+            body.get("confirm_registered_batch") is not True
+            or body.get("source_commit") != authorization["source_commit"]
+        ):
+            raise WorkflowValidationError(
+                "Explicit confirmation of the frozen registered batch required."
+            )
+        if not _BATCH_LOCK.acquire(blocking=False):
+            raise WorkflowValidationError("Another registered batch is running.")
+        try:
+            return self._run_registered_batch(body, authorization)
+        finally:
+            _BATCH_LOCK.release()
+
+    def _run_registered_batch(
+        self, body: dict[str, object], authorization: dict[str, Any]
+    ) -> dict[str, object]:
+        selections = body.get("protocols")
+        if not isinstance(selections, list):
+            raise WorkflowValidationError("Protocols must be a list.")
+        selection_items = cast(list[object], selections)
+        if not 1 <= len(selection_items) <= BATCH_MAX_PROTOCOLS:
+            raise WorkflowValidationError(
+                f"Select 1..{BATCH_MAX_PROTOCOLS} registered protocols per batch."
+            )
+        if not all(isinstance(item, str) and item for item in selection_items):
+            raise WorkflowValidationError("Protocols must be non-empty IDs.")
+        protocol_ids = cast(list[str], selection_items)
+        if len(set(protocol_ids)) != len(protocol_ids):
+            raise WorkflowValidationError("Duplicate protocol IDs are not allowed.")
+        catalog = {
+            str(item["id"]): item for item in protocol_catalog(self._research_root)
+        }
+        if any(protocol not in catalog for protocol in protocol_ids):
+            raise WorkflowValidationError(
+                "Only validated registered protocols may run; no generic runtime fallback."
+            )
+        batch_id = _validate_experiment_identifier(
+            str(body.get("batch_id") or f"EXP-BATCH-{uuid4().hex[:20]}")
         )
+        if len(batch_id) > 61:
+            raise WorkflowValidationError("Batch ID too long for unique child IDs.")
+        options_raw = body.get("protocol_options", {})
+        if not isinstance(options_raw, dict):
+            raise WorkflowValidationError("Invalid protocol options.")
+        options = cast(dict[str, object], options_raw)
+        if set(options) - set(protocol_ids):
+            raise WorkflowValidationError("Invalid protocol options.")
+        workflow_root = self._research_root / "workflows"
+        report_path = workflow_root / f"{batch_id}.json"
+        markdown_path = report_path.with_suffix(".md")
+        frozen_research = REPO_ROOT / "research"
+        historical_index = json.loads(
+            (frozen_research / "archive" / "experiment_index.json").read_text(
+                encoding="utf-8"
+            )
+        )
+        archived_ids = set(historical_index.get("experiments", {}))
+        # Historical embedded IDs are not necessarily unique or present in top-level paths.
+        historical_ids = set(archived_ids)
+        for manifest_path in (frozen_research / "experiments").rglob("manifest.json"):
+            historical_manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+            if isinstance(historical_manifest.get("experiment_id"), str):
+                historical_ids.add(historical_manifest["experiment_id"])
+        archived_ids = historical_ids
+        if (
+            batch_id in archived_ids
+            or report_path.exists()
+            or markdown_path.exists()
+            or (REPO_ROOT / "research" / "workflows" / f"{batch_id}.json").exists()
+        ):
+            raise WorkflowValidationError("This workflow already exists; use a new ID.")
+        lineage: dict[str, dict[str, Any]] = {}
+        if body.get("recovery_of"):
+            old_id = _validate_experiment_identifier(str(body["recovery_of"]))
+            old_path = workflow_root / f"{old_id}.json"
+            if old_path.is_symlink() or not old_path.is_file():
+                raise WorkflowValidationError(
+                    "Historical workflow must exist in the isolated workspace."
+                )
+            old_report = json.loads(old_path.read_text(encoding="utf-8"))
+            historical = old_report.get("results", [])
+            for protocol in protocol_ids:
+                matches = [
+                    row
+                    for row in historical
+                    if row.get("protocol") == protocol
+                    and row.get("status") in {"failed", "invalid"}
+                ]
+                if len(matches) != 1:
+                    raise WorkflowValidationError(
+                        "Historical retry must identify exactly one failed child."
+                    )
+                lineage[protocol] = {
+                    "historical_workflow": f"workflows/{old_id}.json",
+                    "sha256": _sha256_file(old_path),
+                    "previous_experiment_id": matches[0].get("experiment_id"),
+                    "relationship": "new_registered_run_not_replacement",
+                }
+        plan: list[dict[str, Any]] = []
+        declared_work = 0
+        for index, protocol in enumerate(protocol_ids, 1):
+            contract = catalog[protocol]
+            safe_seeds = self._parse_seeds(contract.get("default_seed_expression"))
+            safe_ticks = contract.get("default_ticks") or 1000
+            option_raw = options.get(protocol, {})
+            if not isinstance(option_raw, dict):
+                raise WorkflowValidationError("Invalid protocol options.")
+            option = cast(dict[str, object], option_raw)
+            if (
+                self._parse_seeds(option.get("seeds", safe_seeds)) != safe_seeds
+                or option.get("ticks", safe_ticks) != safe_ticks
+            ):
+                raise WorkflowValidationError(
+                    f"{protocol}: registered seed and tick defaults must be retained."
+                )
+            declared_work += int(safe_ticks) * len(safe_seeds)
+            experiment_id = f"{batch_id}-{index:02d}"
+            if (
+                experiment_id in archived_ids
+                or (self._research_root / "experiments" / experiment_id).exists()
+                or (REPO_ROOT / "research" / "experiments" / experiment_id).exists()
+            ):
+                raise WorkflowValidationError(
+                    f"Experiment '{experiment_id}' already exists."
+                )
+            plan.append(
+                {
+                    "experiment_id": experiment_id,
+                    "question_id": contract["research_question"],
+                    "hypothesis_id": contract["hypothesis"],
+                    "title": f"Registered batch: {protocol}",
+                    "conditions": "Registered protocol conditions",
+                    "ticks": safe_ticks,
+                    "seeds": list(safe_seeds),
+                    "protocol": protocol,
+                    "notes": str(body.get("notes") or ""),
+                    "lineage": lineage.get(protocol),
+                    "source_commit": authorization["source_commit"],
+                }
+            )
+        if declared_work > BATCH_MAX_DECLARED_WORK:
+            raise WorkflowValidationError(
+                "Declared work exceeds the batch limit; split the selection."
+            )
+        workflow_root.mkdir(parents=True, exist_ok=True)
+        results: list[dict[str, object]] = []
+
+        def report() -> dict[str, object]:
+            return {
+                "workflow_id": batch_id,
+                "created_at": started_at,
+                "protocols": protocol_ids,
+                "source_commit": authorization["source_commit"],
+                "declared_work": declared_work,
+                "scientific_evidence": False,
+                "automatic_evidence_promotion": False,
+                "lineage": lineage,
+                "completed": sum(r["status"] == "completed" for r in results),
+                "blocked": sum(r["status"] == "blocked" for r in results),
+                "failed": sum(r["status"] in {"failed", "invalid"} for r in results),
+                "not_started": sum(r["status"] == "not_started" for r in results),
+                "results": results,
+            }
+
+        started_at = datetime.now(timezone.utc).isoformat()
+        started = perf_counter()
+        # Exclusive reservation prevents accidental overwriting of historical aggregate files.
+        with report_path.open("x", encoding="utf-8") as out:
+            json.dump(report(), out)
+        for child in plan:
+            protocol = child["protocol"]
+            experiment_id = child["experiment_id"]
+            row: dict[str, object] = {
+                "protocol": protocol,
+                "experiment_id": experiment_id,
+                "ticks": child["ticks"],
+                "seeds": child["seeds"],
+            }
+            if perf_counter() - started > BATCH_MAX_SECONDS_BETWEEN_CHILDREN:
+                row.update(
+                    status="not_started",
+                    error="Batch between-child wall-time budget exceeded.",
+                )
+            elif self._batch_authorization().get("allowed") is not True:
+                row.update(
+                    status="not_started",
+                    error="Frozen source or release authority changed.",
+                )
+            else:
+                try:
+                    row.update(self.run_science(cast(dict[str, object], child)))
+                except Exception as exc:
+                    row["error"] = f"{type(exc).__name__}: {exc}"
+                manifest_path = (
+                    self._research_root
+                    / "experiments"
+                    / experiment_id
+                    / "manifest.json"
+                )
+                try:
+                    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+                    status = manifest.get("experiment_status")
+                    validity = manifest.get("validity", {}).get("valid")
+                    if (
+                        status == "completed"
+                        and validity is True
+                        and "error" not in row
+                    ):
+                        row["status"] = "completed"
+                    elif status in {"invalid", "failed"} and validity is False:
+                        row["status"] = status
+                        if str(row.get("error", "")).startswith(
+                            (
+                                "WorkflowValidationError: COGNITION_ADAPTER_NOT_VALIDATED:",
+                                "WorkflowValidationError: CONNECTOME_ADAPTER_NOT_VALIDATED:",
+                            )
+                        ):
+                            row["status"] = "blocked"
+                    else:
+                        row["status"] = "failed"
+                    row["manifest"] = f"experiments/{experiment_id}/manifest.json"
+                except (OSError, ValueError, TypeError):
+                    row.update(
+                        status="failed",
+                        error="Fresh readable run manifest not available.",
+                    )
+            results.append(row)
+            # Update only our newly reserved report, never a historical workflow.
+            temporary = report_path.with_suffix(".json.tmp")
+            temporary.write_text(
+                json.dumps(report(), indent=2, default=str) + "\n", encoding="utf-8"
+            )
+            temporary.replace(report_path)
+        with markdown_path.open("x", encoding="utf-8") as out:
+            out.write(
+                f"# {batch_id}\n\n"
+                + "\n".join(f"- {row['protocol']}: {row['status']}" for row in results)
+                + "\n"
+            )
         return {
-            "workflow_id": batch_id,
+            **report(),
             "report": f"workflows/{batch_id}.json",
             "report_markdown": f"workflows/{batch_id}.md",
-            "completed": completed,
-            "blocked": blocked,
-            "failed": failed,
-            "results": results,
         }
 
     def run_science(
@@ -409,6 +602,57 @@ class ExperimentWorkflowService:
         """Execute the RQ-compatible science runner and persist complete artifacts."""
         science_body = dict(body)
         science_body.setdefault("protocol", "science_suite_v1")
+        experiment_id = _validate_experiment_identifier(
+            str(science_body.get("experiment_id") or self._next_experiment_id())
+        )
+        science_body["experiment_id"] = experiment_id
+        output_dir = self._research_root / "experiments" / experiment_id
+        try:
+            output_dir.mkdir(parents=True, exist_ok=False)
+        except FileExistsError as exc:
+            raise WorkflowValidationError(
+                f"Experiment '{experiment_id}' already exists."
+            ) from exc
+        recorder = ExperimentRecorder(experiment_id, output_dir=output_dir)
+        recorder.manifest["experiment_status"] = "running"
+        recorder.record_research_links(
+            [str(body.get("question_id", ""))], [str(body.get("hypothesis_id", ""))]
+        )
+        recorder.manifest["workflow_submission"] = {
+            "protocol": science_body["protocol"],
+            "requested_ticks": body.get("ticks"),
+            "requested_seeds": body.get("seeds"),
+            "source_freeze_commit": body.get("source_commit"),
+            "lineage": body.get("lineage"),
+            "scientific_evidence": False,
+        }
+        recorder.save()
+        try:
+            return self._execute_science(science_body, recorder, seeds=seeds)
+        except Exception as exc:
+            # Merge the last durable manifest so that failed post-processing cannot
+            # erase recorded DATA metadata, while invalidating the entire attempt.
+            disk_manifest = json.loads(
+                (output_dir / "manifest.json").read_text(encoding="utf-8")
+            )
+            recorder.manifest.update(disk_manifest)
+            recorder.record_runtime_error(
+                0,
+                "workflow.preflight_or_science_execution",
+                type(exc).__name__,
+                str(exc),
+                fatal=True,
+            )
+            recorder.mark_failed().save()
+            raise
+
+    def _execute_science(
+        self,
+        science_body: dict[str, object],
+        recorder: ExperimentRecorder,
+        *,
+        seeds: tuple[int, ...] | None = None,
+    ) -> dict[str, object]:
         workflow = self._validate(science_body)
         profile_subject: dict[str, Any] | None = None
         profile_service = ProfileService(self._research_root.parent / "profiles")
@@ -430,11 +674,6 @@ class ExperimentWorkflowService:
         effective_seeds = seeds if seeds is not None else workflow.seeds
         workflow = replace(workflow, seeds=effective_seeds)
         output_dir = self._research_root / "experiments" / workflow.experiment_id
-        if (output_dir / "manifest.json").exists():
-            raise WorkflowValidationError(
-                f"Experiment '{workflow.experiment_id}' already exists."
-            )
-
         from src.research import experiment_suite
 
         config_path = (
@@ -513,7 +752,40 @@ class ExperimentWorkflowService:
             # Legacy science-suite protocols are not operational registry entries.
             # Their runner signature is the only authoritative call contract.
             tick_aware = runner_accepts_ticks
-        if tick_aware:
+        brian2_paths: list[Path] = []
+        brian2_receipt: dict[str, Any] | None = None
+        if runner_name == "run_eval_brian2":
+            # Brian2 registers a SIGINT handler during import. It must not be
+            # imported in this dashboard background thread; preserve the exact
+            # existing scientific runner in a dedicated main-thread process.
+            from src.research.brian2_worker import (
+                RECEIPT_NAME,
+                REQUEST_NAME,
+                RESPONSE_NAME,
+                run_brian2_child,
+            )
+
+            try:
+                runs, brian2_receipt = run_brian2_child(
+                    output_dir, config_path, config_digest, effective_seeds
+                )
+            finally:
+                # Record diagnostic transport artifacts even when the child
+                # fails before the normal DATA preparation step. The outer
+                # run_science failure path retains this durable manifest.
+                for artifact, filename in (
+                    ("brian2_worker_request", REQUEST_NAME),
+                    ("brian2_worker_response", RESPONSE_NAME),
+                    ("brian2_worker_receipt", RECEIPT_NAME),
+                ):
+                    worker_path = output_dir / "execution" / filename
+                    if worker_path.is_file():
+                        brian2_paths.append(worker_path)
+                        recorder.record_artifact(
+                            artifact, worker_path.relative_to(output_dir).as_posix()
+                        )
+                recorder.save()
+        elif tick_aware:
             runs = runner(config, seeds=effective_seeds, ticks=workflow.ticks)
         else:
             runs = runner(config, seeds=effective_seeds)
@@ -547,7 +819,6 @@ class ExperimentWorkflowService:
                 "reason": str(exc),
                 "retained_failed_observations": True,
             }
-        recorder = ExperimentRecorder(workflow.experiment_id, output_dir=output_dir)
         if profile_subject is not None:
             recorder.manifest["subject"] = profile_subject
         data_path = output_dir / "DATA" / "runs.json"
@@ -693,7 +964,11 @@ class ExperimentWorkflowService:
             encoding="utf-8",
         )
         recorder.record_provenance_digests(
-            code_digest=_sha256_file(Path(experiment_suite.__file__)),
+            code_digest=(
+                str(brian2_receipt["source_sha256"])
+                if brian2_receipt is not None
+                else _sha256_file(Path(experiment_suite.__file__))
+            ),
             config_digest=config_digest,
             prompt_digest=hashlib.sha256(b"NO_PROMPT").hexdigest(),
             data_digest=_sha256_files(
@@ -703,17 +978,25 @@ class ExperimentWorkflowService:
                     data_v2.ai_packet_path,
                     data_v2.ai_packet_digest_path,
                     *trace_paths,
+                    *brian2_paths,
                     *([gateway_state_path] if gateway_state_path is not None else []),
                 ],
                 output_dir,
             ),
         )
         recorder.record_runtime(duration)
-        failed_native = runner_name in CONNECTOME_RUNNERS.values() and (
-            tick_validation.get("status") != "SATISFIED"
-            or any(run.runtime_error for run in runs)
+        failed_native = any(getattr(run, "runtime_error", None) for run in runs) or (
+            runner_name in CONNECTOME_RUNNERS.values()
+            and tick_validation.get("status") != "SATISFIED"
         )
         if failed_native:
+            recorder.record_runtime_error(
+                0,
+                "workflow.native_validation",
+                "ExecutionContractViolation",
+                "Native execution failed tick contract or reported runtime errors.",
+                fatal=True,
+            )
             recorder.mark_failed().save()
         else:
             recorder.mark_completed().save()
@@ -723,8 +1006,14 @@ class ExperimentWorkflowService:
             if operational_protocol is not None
             else None
         )
-        if execution_kind == "conceptual_audit":
+        if failed_native:
             ai_report: dict[str, object] = {
+                "status": "unavailable",
+                "reason": "Failed native execution; preserved solely for engineering diagnosis.",
+                "scientific_evidence": False,
+            }
+        elif execution_kind == "conceptual_audit":
+            ai_report = {
                 "status": "unavailable",
                 "reason": "Conceptual audits use direct human review; AI interpretation is intentionally skipped.",
                 "scientific_evidence": False,
@@ -750,6 +1039,8 @@ class ExperimentWorkflowService:
             "source_summary_bytecode_sha256": summary_source_digest,
             "source_runtime_consistency": "MATCH",
         }
+        if brian2_receipt is not None:
+            manifest["execution_contract"]["brian2_worker"] = brian2_receipt
         if connectome_sources:
             manifest["execution_contract"]["connectome_sources"] = {
                 Path(path)

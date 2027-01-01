@@ -260,8 +260,16 @@ def test_existing_studies_keep_their_permission() -> None:
     )
 
 
-def test_workflow_cannot_fallback_or_override_draft_status() -> None:
-    service = ExperimentWorkflowService(RESEARCH)
+def test_workflow_cannot_fallback_or_override_draft_status(tmp_path: Path) -> None:
+    source_research = RESEARCH
+    canonical = source_research / "experiments" / "EXP-TEST-NO-FALLBACK"
+    canonical_manifest = canonical / "manifest.json"
+    existed = canonical.exists()
+    previous = canonical_manifest.read_bytes() if canonical_manifest.exists() else None
+    research_root = tmp_path / "research"
+    for folder in ("registry", "protocols", "preregistrations", "literature", "ethics"):
+        shutil.copytree(source_research / folder, research_root / folder)
+    service = ExperimentWorkflowService(research_root)
     with pytest.raises(WorkflowValidationError, match="CONNECTOME_ADAPTER"):
         service.run_science(
             {
@@ -274,6 +282,24 @@ def test_workflow_cannot_fallback_or_override_draft_status() -> None:
                 "ticks": 120,
             }
         )
+
+    # Rejected submissions are recorded durably, but only in the isolated root.
+    manifest = json.loads(
+        (
+            research_root / "experiments" / "EXP-TEST-NO-FALLBACK" / "manifest.json"
+        ).read_text(encoding="utf-8")
+    )
+    assert manifest["experiment_status"] == "failed"
+    assert manifest["validity"]["valid"] is False
+    assert manifest["workflow_submission"]["scientific_evidence"] is False
+    error = manifest["runtime_errors"][0]
+    assert error["phase"] == "workflow.preflight_or_science_execution"
+    assert error["fatal"] is True
+    assert "CONNECTOME_ADAPTER" in error["message"]
+    assert canonical.exists() == existed
+    assert (
+        canonical_manifest.read_bytes() if canonical_manifest.exists() else None
+    ) == previous
 
 
 def test_protocol_fragments_reject_duplicate_ids(tmp_path: Path) -> None:
@@ -293,21 +319,31 @@ def test_wesen_missing_values_are_not_zero() -> None:
     for name, function in (("wesen-base.js", "num"), ("wesen-anatomy-v3.js", "finite")):
         source = ROOT / "src/dashboard/static" / name
         script = (
-            """const fs = require('fs'), vm = require('vm');
-const src = fs.readFileSync(process.argv[1], 'utf8');
-const cutoff = src.lastIndexOf('window.Brain5D');
+            """const fs = require('fs'), vm = require('vm'), path = require('path');
+const entry = path.resolve(process.argv[1]);
 const sandbox = {window: {}, document: {readyState: 'loading', addEventListener: () => {}}, setTimeout: () => 0};
-vm.runInNewContext(src.slice(0, cutoff) + '\\n globalThis.readMetric = """
+const context = vm.createContext(sandbox);
+(async () => {
+ const source = fs.readFileSync(entry, 'utf8');
+ const module = new vm.SourceTextModule(source + '\\n globalThis.readMetric = """
             + function
-            + """;', sandbox);
-for (const missing of [null, undefined, '', '   ', false, true, [], {}, NaN, Infinity]) {
- if (sandbox.readMetric(missing) !== null) throw Error('Missing telemetry was converted to a number');
-}
-if (sandbox.readMetric(0) !== 0 || sandbox.readMetric('1.5') !== 1.5) throw Error('Observed values lost');
+            + """;', {context, identifier: entry});
+ const modules = new Map([[entry, module]]);
+ await module.link((specifier, referencingModule) => {
+  const dependency = path.resolve(path.dirname(referencingModule.identifier), specifier);
+  if (!modules.has(dependency)) modules.set(dependency, new vm.SourceTextModule(fs.readFileSync(dependency, 'utf8'), {context, identifier: dependency}));
+  return modules.get(dependency);
+ });
+ await module.evaluate();
+ for (const missing of [null, undefined, '', '   ', false, true, [], {}, NaN, Infinity]) {
+  if (sandbox.readMetric(missing) !== null) throw Error('Missing telemetry was converted to a number');
+ }
+ if (sandbox.readMetric(0) !== 0 || sandbox.readMetric('1.5') !== 1.5) throw Error('Observed values lost');
+})().catch(error => { console.error(error); process.exitCode = 1; });
 """
         )
         subprocess.run(
-            [node, "-e", script, str(source)],
+            [node, "--experimental-vm-modules", "-e", script, str(source)],
             check=True,
             capture_output=True,
             text=True,

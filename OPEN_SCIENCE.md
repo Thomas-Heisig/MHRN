@@ -15,24 +15,27 @@ This file is the public routing map for MHRN research visibility. GitHub is the 
 | Service | Role | MHRN status | Required next action |
 | --- | --- | --- | --- |
 | GitHub | canonical code, protocols, experiment artefacts and version history | **ACTIVE** | integrate on `develop`; publish only green release freezes to `main` |
-| Hugging Face MHRN | rolling public source/model-card mirror | **CONFIGURED** | add `HF_USERNAME` and `HF_TOKEN`; workflow creates and synchronizes `MHRN` automatically |
-| Hugging Face MHRN-Space | rolling Docker dashboard/research UI mirror | **CONFIGURED** | same credentials; workflow creates and synchronizes `MHRN-Space` automatically |
-| Hugging Face MHRN-Research-Data | rolling research-tree discovery mirror | **CONFIGURED** | same credentials; workflow creates and synchronizes `MHRN-Research-Data`; immutable experiment DOIs remain separate |
-| ORCID | author identity and cross-service identity anchor | **ACTIVE in repository** — `0009-0002-9589-1872` | verify public ORCID record and authorize trusted auto-updates where desired |
+| Hugging Face MHRN | rolling source/model-card mirror | **ACTIVE** — workflow 52749540273 uploaded; public card verified | source files gated; do not treat gated file head as independently checked |
+| Hugging Face MHRN-Space | rolling Docker dashboard/research UI mirror | **ACTIVE mirror, PAUSED runtime** — signed source head [b6dc6fc](https://huggingface.co/spaces/ThomasHeisig/MHRN-Space/commit/b6dc6fc2a0120cacd913c212f94f624805b2e44b) | no running demo or runtime verification; review stale retained files separately |
+| Hugging Face MHRN-Research-Data | rolling research-tree discovery mirror | **ACTIVE** — signed head [2361a65](https://huggingface.co/datasets/ThomasHeisig/MHRN-Research-Data/commit/2361a65a213735f8efb7e65f5b73aebef7928572) | manifest matches published source commit; raw experiment DATA and immutable DOI deposits remain separate |
+| ORCID | author identity and cross-service identity anchor | **ACTIVE author profile** — [0009-0002-9589-1872](https://orcid.org/0009-0002-9589-1872), verified concept DOI work | verify DOI auto-update permissions separately |
 | OSF | author profile; potential future registrations/preregistrations | **ACTIVE author profile** — `https://osf.io/user/p34uq`; no public MHRN project verified | a separate project or registration must be established and verified before citing it as a protocol freeze |
-| Zenodo | immutable software/data/preprint deposits and DOI minting | **ACTIVE** — latest verified Alpha.8 software archive [10.5281/zenodo.23437187](https://doi.org/10.5281/zenodo.23437187) | create separate DOI deposits for release-quality experiment datasets and suitable preprints; keep each record linked to its exact source/data freeze |
-| DataCite | DOI metadata network | **HARVEST TARGET** | reached through Zenodo and other DOI repositories; ensure ORCID and relations are present in DOI metadata |
-| OpenAIRE Research Graph | research-object aggregation and linking | **HARVEST TARGET** | verify records after DOI publication; link funding/project metadata only when factual |
-| OpenAlex | scholarly graph / DOI and author discovery | **HARVEST TARGET** | verify DOI/ORCID records after indexing |
-| Semantic Scholar | paper and author discovery | **OPTIONAL DISCOVERY** | claim/merge the author profile and paper records after preprints/DOIs exist |
-| Google Scholar | scholarly search and citation discovery | **OPTIONAL DISCOVERY** | maintain an author profile and verify indexing; do not treat indexing as review |
-| Software Heritage | source-code preservation | **ARCHIVAL TARGET** | verify Zenodo-triggered software archival and/or request Save Code Now for the GitHub origin |
+| Zenodo | immutable software/data/preprint deposits and DOI minting | **ACTIVE** — latest verified Alpha.9 software archive [10.5281/zenodo.25792552](https://doi.org/10.5281/zenodo.25792552) | create separate DOI deposits for release-quality experiment datasets and suitable preprints; keep each record linked to its exact source/data freeze |
+| DataCite | DOI metadata network | **ACTIVE** — verified [Alpha.9 record](https://api.datacite.org/dois/10.5281/zenodo.25792552), concept and previous versions | correct author and ORCID; verify future DOI metadata separately |
+| OpenAIRE Research Graph | research-object aggregation and linking | **ACTIVE (Alpha.8 only)** — [verified exact DOI result](https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.23437187) | Alpha.9 and other records pending independent verification; no invented funding |
+| OpenAlex | scholarly graph / DOI and author discovery | **HARVEST TARGET** — [concept work located](https://openalex.org/W7213773565), unrelated namesake assigned | correction request submitted; verify correct ORCID assignment before claiming author |
+| Semantic Scholar | paper and author discovery | **OPTIONAL DISCOVERY** — no eligible owned MHRN record found | claim/merge only exact owned results when indexed |
+| Google Scholar | scholarly search and citation discovery | **OPTIONAL DISCOVERY** — no eligible owned paper identified | verify indexing and profile eligibility; no unrelated namesake claim |
+| Software Heritage | source-code preservation | **ARCHIVAL TARGET** — [Alpha.6 snapshot verified](https://archive.softwareheritage.org/browse/directory/7b614351f5d4b29bcb990d563328881d27ac0385/) | latest release/current GitHub origin pending verification |
 | arXiv | disciplinary preprints | **SUBMISSION TARGET** | submit mature papers when category/scope and endorsement requirements are satisfied |
-| bioRxiv | life-science preprints | **SUBMISSION TARGET if scope fits** | use only for manuscripts genuinely within bioRxiv scope; not as a generic software mirror |
+| bioRxiv | life-science preprints | **SUBMISSION TARGET if scope fits** — broad current WIP is not primarily life-science research | defer until genuinely biologically grounded original model paper |
 | NeuroLibre | executable reproducible neuroscience preprints | **HIGH-PRIORITY SUBMISSION TARGET** | prepare a dedicated NRP-compatible repository/package, public data archive and reproducible runtime |
 | PCI / Peer Community In | open recommendation/peer-review layer for preprints | **SUBMISSION TARGET where a matching PCI exists** | submit an appropriate preprint to the relevant PCI and keep recommendation status separate from MHRN EVID |
-| HAL | open scholarly repository / long-term dissemination | **OPTIONAL DEPOSIT TARGET** | deposit suitable preprints/software records where permitted and cross-link DOI/ORCID |
-| ResearchGate | researcher-facing discovery/social dissemination | **OPTIONAL DISCOVERY** | claim profile and link legally shareable versions/DOIs; do not upload publisher-restricted files |
+| HAL | open scholarly repository / long-term dissemination | **OPTIONAL DEPOSIT TARGET** — independent-researcher eligibility unresolved | clarify actual affiliation/account requirements before appropriate deposit |
+| ResearchGate | researcher-facing discovery/social dissemination | **OPTIONAL DISCOVERY** — eligibility unresolved | institution/department required; no invented affiliation or namesake claim |
+| INCF Neurostars | researcher community/profile | **ACTIVE** — [verified author profile](https://neurostars.org/u/thomasheisig/summary) | no posts, review or replication claim |
+| WorkflowHub | FAIR reproducible-workflow discovery | **CONFIGURED** — profile completion pending holiday downtime | check 4 January 2027, use pinned workflow package only |
+| JOSS | research software review | **SUBMISSION TARGET** — future suitability only | separate formal software review from scientific evidence; no submission yet |
 | institutional/conference proceedings | formal scientific dissemination | **SUBMISSION TARGET** | submit papers/posters where scope fits; list affiliation truthfully as independent researcher when applicable |
 | specialist workshops/posters | direct community discovery | **OUTREACH TARGET** | prioritize SNN, neuromorphic, computational-neuroscience and reproducibility venues |
 | direct researcher contact | targeted scientific communication | **OUTREACH TARGET** | contact authors whose work is directly used, linking one concrete result/protocol rather than a generic project pitch |
@@ -141,3 +144,8 @@ For every new DOI/preprint/external review:
 6. merge duplicate author-paper records when possible;
 7. record review/recommendation/replication status as its own provenance object;
 8. never infer Human Review, EVID or independent replication from indexing, downloads or citations alone.
+
+
+## Active external work tracking
+
+The complete checked and unchecked operational checklist from [issue #168](https://github.com/Thomas-Heisig/MHRN/issues/168), including profiles, archive/discovery statuses, replication leads and 2027 workshop deadlines, is maintained in [the canonical TODO](docs/08-roadmap/TODO.md#open-science-and-research-visibility--issue-168-migration-2026-12-30). A checked profile or evaluation is not any form of scientific completion. Alpha.9 is a scoped software release; no manuscript or dataset DOI, peer review or independent replication is implied.

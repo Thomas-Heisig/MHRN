@@ -106,11 +106,21 @@ def audit_research_catalog(
             continue
         if any(part in _SKIP_DIRS for part in path.parts):
             continue
+        relative = path.relative_to(root).as_posix()
+        # Derived inventories record file paths and classifications, not
+        # citations. The document governance audit validates their source
+        # inventory, and each underlying document is scanned independently.
+        # Preserve the exact gate receipt exception for pytest node IDs too.
+        if relative in {
+            "docs/DOCUMENT_CATALOG.json",
+            "research/RESEARCH_CATALOG.json",
+            "tests/test_baseline.json",
+        }:
+            continue
         try:
             text = path.read_text(encoding="utf-8")
         except (OSError, UnicodeDecodeError):
             continue
-        relative = path.relative_to(root).as_posix()
         for identifier in sorted(set(RQ_PATTERN.findall(text))):
             found_questions.add(identifier)
             question_refs.append(ResearchReference(identifier, "question", relative))

@@ -31,7 +31,7 @@ def test_current_release_matches_canonical_published_version() -> None:
         assert current["parent"] == "v0.6.0-alpha.7"
         assert current["as_of"] == "2026-10-17"
         assert current["release_blockers"] == 0
-    else:
+    elif current["version"] == "0.6.0-alpha.9":
         assert project["version"] == "0.6.0a9"
         assert current["version"] == "0.6.0-alpha.9"
         assert current["target_tag"] == "v0.6.0-alpha.9"
@@ -39,6 +39,28 @@ def test_current_release_matches_canonical_published_version() -> None:
         assert current["as_of"] == "2026-12-30"
         assert current["milestone_status"].startswith("alpha9_scoped_source_release_")
         assert current["release_blockers"] in {0, 1}
+        from scripts.security.pillow_backport.check_release_profile import check
+
+        check(ROOT, True)
+    else:
+        assert current["version"] == "0.6.0-alpha.10"
+        assert project["version"] == "0.6.0a10"
+        assert current["target_tag"] == "v0.6.0-alpha.10"
+        assert current["parent"] == "v0.6.0-alpha.9"
+        assert current["as_of"] == "2027-01-01"
+        assert current["status"] == "release_candidate"
+        assert current["release_blockers"] == len(current["release_blocker_details"])
+        assert current["release_blockers"] > 0
+        assert current["source_freeze_commit"] is None
+        assert current["tag"] is None and current["commit"] is None
+        assert current["publication_state"]["github_release"] == "not_published"
+        assert current["publication_state"]["zenodo"] == "not_deposited"
+        assert current["publication_state"]["doi"] is None
+        assert (
+            current["publication_state"]["previous_verified_release"]["doi"]
+            == "10.5281/zenodo.25792552"
+        )
+        assert current["development_state"]["global_release_readiness"] == "not_ready"
         from scripts.security.pillow_backport.check_release_profile import check
 
         check(ROOT, True)
@@ -72,21 +94,22 @@ def test_publication_update_authorization_is_fail_closed() -> None:
     assert institutional["automatic_write"] is False
 
 
-def test_zenodo_archive_is_bound_to_published_alpha8() -> None:
+def test_zenodo_archive_is_bound_to_published_alpha9() -> None:
     identity = json.loads((ROOT / "project_identity.json").read_text(encoding="utf-8"))
     alpha6 = _release("v0.6.0-alpha.6.json")
     alpha7 = _release("v0.6.0-alpha.7.json")
     alpha8 = _release("v0.6.0-alpha.8.json")
+    alpha9 = _release("v0.6.0-alpha.9.json")
     current = _release("current.json")
 
     assert identity["platforms"]["zenodo"] == {
         "integration": "github_release_archive",
         "metadata_file": ".zenodo.json",
         "source_repository": "https://github.com/Thomas-Heisig/MHRN",
-        "record_url": "https://zenodo.org/records/23437187",
-        "doi": "10.5281/zenodo.23437187",
+        "record_url": "https://zenodo.org/records/25792552",
+        "doi": "10.5281/zenodo.25792552",
         "concept_doi": "10.5281/zenodo.22860682",
-        "record_version": "0.6.0-alpha.8",
+        "record_version": "0.6.0-alpha.9",
         "status": "published_verified",
         "creator_orcid": "0009-0002-9589-1872",
     }
@@ -115,6 +138,54 @@ def test_zenodo_archive_is_bound_to_published_alpha8() -> None:
     previous = alpha8["publication_state"]["previous_verified_release"]
     assert previous["tag"] == "v0.6.0-alpha.7"
     assert previous["doi"] == "10.5281/zenodo.23138847"
+    if current["version"] == alpha9["version"]:
+        assert current == alpha9
+    assert alpha9["status"] == "released"
+    assert alpha9["tag"] == "v0.6.0-alpha.9"
+    assert alpha9["publication_state"]["github_tag"] == alpha9["tag"]
+    assert alpha9["publication_state"]["github_release"] == "published"
+    assert alpha9["publication_state"]["zenodo"] == "published_verified"
+    assert alpha9["publication_state"]["doi"] == "10.5281/zenodo.25792552"
+    assert alpha9["publication_state"]["concept_doi"] == ("10.5281/zenodo.22860682")
+    assert alpha9["publication_state"]["previous_verified_release"]["doi"] == (
+        alpha8["publication_state"]["doi"]
+    )
+
+
+def test_alpha9_release_keeps_scoped_source_and_global_readiness_distinct() -> None:
+    release = _release("v0.6.0-alpha.9.json")
+    development = release["development_state"]
+    publication = release["publication_state"]
+    assert release["source_freeze_commit"] == (
+        "cfa75d5150309a6ddc82463ab3d9275d1241f11e"
+    )
+    assert release["commit"] == "cd2f242636b85256c2de35467c7a684fa70f7309"
+    assert development["source_freeze_commit"] == release["source_freeze_commit"]
+    assert development["tag_commit"] == publication["tag_commit"] == release["commit"]
+    assert development["tested_tree_digest"] == (
+        "b675c18d706e3c19efaa1b75ac9bf8df746dc35d6d0443acae873b2c366f3262"
+    )
+    assert development["verified_develop_ci_run"] == 52743454679
+    assert development["verification_refresh_run"] == 52745612768
+    assert development["post_merge_ci_run"] == 52749540271
+    assert publication["github_published_at"] == "2026-12-30T12:36:06Z"
+    assert publication["datacite_url"] == (
+        "https://api.datacite.org/dois/10.5281/zenodo.25792552"
+    )
+    assert publication["orcid"] == "0009-0002-9589-1872"
+    assert publication["creator_name"] == "Heisig, Thomas"
+    assert publication["zenodo_archive"]["provider_reported_md5"] == (
+        "8102eaa8d235e11bf2a7a6944fec966b"
+    )
+    assert publication["zenodo_archive"]["independent_archive_byte_comparison"] is False
+    assert development["global_release_readiness"] == "not_ready"
+    assert release["release_distribution"]["global_release_authorized"] is False
+    assert release["release_distribution"]["public_package_upload"] is False
+    assert release["scientific_state"]["automatic_evidence_promotion"] is False
+    assert (
+        release["scientific_state"]["independent_replication"]
+        == "requested_not_complete"
+    )
 
 
 def test_alpha8_source_freeze_release_readiness_record_is_historical_and_green() -> (

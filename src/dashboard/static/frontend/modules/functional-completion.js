@@ -1,3 +1,4 @@
+import { visiblePoll } from "../core/polling-governor.js";
 "use strict";
 
 const VIEWER_PROFILE_KEY = "mhrn.neuron-model-viewer.profile.v1";
@@ -235,25 +236,27 @@ function scanDynamicSurfaces() {
   annotateGuardedDisabledControls();
 }
 
+const visibleRates = visiblePoll(refreshNeuronRates, "#nmv-rate-summary");
+const visibleFeedback = visiblePoll(refreshEmbodimentFeedback, "#embodiment-feedback-state");
 export function initFunctionalCompletion() {
   if (initialized) {
     scanDynamicSurfaces();
-    void refreshNeuronRates();
-    void refreshEmbodimentFeedback();
+    void visibleRates();
+    void visibleFeedback();
     return;
   }
   initialized = true;
   scanDynamicSurfaces();
-  void refreshNeuronRates();
-  void refreshEmbodimentFeedback();
+  void visibleRates();
+  void visibleFeedback();
 
   rootObserver = new MutationObserver(() => {
     if (!byId("neuron-model-viewer")?.dataset.functionalCompletionReady) scanDynamicSurfaces();
   });
   rootObserver.observe(document.querySelector("main") || document.body, { childList: true, subtree: true });
 
-  viewerTimer = window.setInterval(refreshNeuronRates, RATE_REFRESH_MS);
-  embodimentTimer = window.setInterval(refreshEmbodimentFeedback, EMBODIMENT_REFRESH_MS);
+  viewerTimer = window.setInterval(visibleRates, RATE_REFRESH_MS);
+  embodimentTimer = window.setInterval(visibleFeedback, EMBODIMENT_REFRESH_MS);
   window.addEventListener("beforeunload", () => {
     if (viewerTimer) clearInterval(viewerTimer);
     if (embodimentTimer) clearInterval(embodimentTimer);
@@ -263,8 +266,8 @@ export function initFunctionalCompletion() {
   window.MHRNFunctionalCompletion = {
     refresh: () => {
       scanDynamicSurfaces();
-      void refreshNeuronRates();
-      void refreshEmbodimentFeedback();
+      void visibleRates();
+      void visibleFeedback();
     },
     viewerProfileKey: VIEWER_PROFILE_KEY,
   };

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import shutil
 from dataclasses import replace
 from pathlib import Path
 
@@ -300,13 +301,21 @@ def test_registry_program_links_and_sources() -> None:
         assert all(source in registry.sources for source in question.literature)
 
 
-def test_dashboard_boundary_and_visible_catalog() -> None:
+def test_dashboard_boundary_and_visible_catalog(tmp_path: Path) -> None:
     from src.dashboard.experiment_workflow import (
         ExperimentWorkflowService,
         WorkflowValidationError,
     )
 
-    service = ExperimentWorkflowService(ROOT / "research")
+    source_research = ROOT / "research"
+    canonical = source_research / "experiments" / "EXP-CNS-TEST"
+    canonical_manifest = canonical / "manifest.json"
+    existed = canonical.exists()
+    previous = canonical_manifest.read_bytes() if canonical_manifest.exists() else None
+    research_root = tmp_path / "research"
+    for folder in ("registry", "protocols", "preregistrations", "literature", "ethics"):
+        shutil.copytree(source_research / folder, research_root / folder)
+    service = ExperimentWorkflowService(research_root)
     catalogue = service.catalog()
     assert "cognition_protocols" in catalogue
     body: dict[str, object] = {
@@ -322,6 +331,24 @@ def test_dashboard_boundary_and_visible_catalog() -> None:
     }
     with pytest.raises(WorkflowValidationError, match="ADAPTER_NOT_VALIDATED"):
         service.run_science(body)
+
+    # Rejected submissions are recorded durably, but only in the isolated root.
+    manifest = json.loads(
+        (research_root / "experiments" / "EXP-CNS-TEST" / "manifest.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    assert manifest["experiment_status"] == "failed"
+    assert manifest["validity"]["valid"] is False
+    assert manifest["workflow_submission"]["scientific_evidence"] is False
+    error = manifest["runtime_errors"][0]
+    assert error["phase"] == "workflow.preflight_or_science_execution"
+    assert error["fatal"] is True
+    assert "ADAPTER_NOT_VALIDATED" in error["message"]
+    assert canonical.exists() == existed
+    assert (
+        canonical_manifest.read_bytes() if canonical_manifest.exists() else None
+    ) == previous
 
 
 @pytest.mark.parametrize(

@@ -32,7 +32,7 @@ class Playground:
     def run(self, ticks: int | None = None) -> dict[str, object]:
         config = replace(self.config, ticks=ticks) if ticks is not None else self.config
         config.validate()
-        self.result = PlaygroundSession(config).run()
+        self.result = run(config.to_runtime_dict())
         return self.result
 
     def robustness(self) -> dict[str, object]:

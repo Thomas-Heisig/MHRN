@@ -65,6 +65,7 @@ let fmViewerHistory = [];
 let fmUsePopup = localStorage.getItem('mhrn-fm-popup') !== 'false';
 let fmLastSelectedPath = '';
 let fmTreeCache = null; // Full tree cache for recursive lookups
+let fmTreeRequest = 0; // Reject superseded directory requests.
 let fmViewerMode = localStorage.getItem('mhrn-fm-viewer-mode') || 'detail';
 const FM_RECENT_KEY = 'brain5d_fm_recent';
 const FM_RECENT_MAX = 20;
@@ -156,15 +157,25 @@ function initFileManager() {
       publication.addEventListener('click', async () => {
         publication.disabled = true;
         try {
+          const sourceChanged = fmCurrentSource !== 'research';
           fmCurrentSource = 'research';
           fmCurrentPath = '';
+          if (sourceChanged) {
+            // Do not display or reuse the previous source's cached tree.
+            fmTreeCache = null;
+            fmTreeRequest += 1;
+            const tree = document.getElementById('fm-tree');
+            if (tree) tree.textContent = 'Loading directory tree…';
+          }
           document.querySelectorAll('.fm-source-btn').forEach(control => {
             control.classList.toggle('active', control.dataset.source === 'research');
           });
           updateFMExperimentSortControl();
           updateFMBreadcrumb();
-          await refreshFileManager();
+          // The known publication path needs no directory or statistics lookup.
+          // Start its preview first; a slow inventory request must not block reading.
           await openFMFile('publications/README.md');
+          if (sourceChanged && fmCurrentSource === 'research') void refreshFileManager();
         } catch (error) {
           window.alert(`Abhandlung konnte nicht geoeffnet werden: ${error.message}`);
         } finally {
@@ -422,12 +433,15 @@ function findNodeInTree(node, targetPath) {
 async function loadFMTree() {
   const treeEl = document.getElementById('fm-tree');
   if (!treeEl) return;
+  const source = fmCurrentSource;
+  const request = ++fmTreeRequest;
   treeEl.innerHTML = '<span class="fm-loading">Loading directory tree…</span>';
 
   try {
-    const res = await fetch(`/api/files/tree?source=${encodeURIComponent(fmCurrentSource)}`);
+    const res = await fetch(`/api/files/tree?source=${encodeURIComponent(source)}`);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const tree = await res.json();
+    if (request !== fmTreeRequest || source !== fmCurrentSource) return;
 
     if (!tree.available) {
       treeEl.innerHTML = `<span class="fm-error-text">⚠️ ${escapeHtml(tree.error || 'Source not available')}</span>`;
@@ -451,6 +465,7 @@ async function loadFMTree() {
       }
     }
   } catch (e) {
+    if (request !== fmTreeRequest || source !== fmCurrentSource) return;
     treeEl.innerHTML = `<span class="fm-error-text">⚠️ ${escapeHtml(e.message)}</span>`;
   }
 }

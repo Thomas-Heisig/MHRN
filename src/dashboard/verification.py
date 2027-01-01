@@ -421,19 +421,52 @@ EVIDENCE_SCOPES: dict[str, tuple[str, ...]] = {
 
 
 def read_test_baseline(repo_root: Path) -> dict[str, Any] | None:
-    """Read ``tests/test_baseline.json``.
+    """Read an aggregate baseline without treating malformed data as evidence.
 
-    Returns ``None`` if the file is missing or unparseable.
+    Both historical verified_subset and modern full_suite formats are
+    accepted. Invalid containers, counts or source identity types are absent
+    evidence, never zero failures or a dashboard exception.
     """
     baseline_path = repo_root / "tests" / "test_baseline.json"
-    if not baseline_path.exists():
-        return None
     try:
-        return cast(
-            "dict[str, Any]", json.loads(baseline_path.read_text(encoding="utf-8"))
-        )
-    except Exception:
+        raw: object = json.loads(baseline_path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
         return None
+    if not isinstance(raw, dict):
+        return None
+    baseline = cast(dict[str, Any], raw)
+    section_counts = {
+        "full_suite": ("passed", "failed", "skipped", "errors", "xfailed", "xpassed"),
+        "verified_subset": ("passed", "failed", "skipped", "errors"),
+        "full_collection": ("collected", "collection_errors"),
+    }
+    for section_name, keys in section_counts.items():
+        if section_name not in baseline:
+            continue
+        section_raw = baseline[section_name]
+        if not isinstance(section_raw, dict):
+            return None
+        section = cast(dict[str, object], section_raw)
+        for key in keys:
+            if key not in section:
+                continue
+            value = section[key]
+            if type(value) is not int or value < 0:
+                return None
+    for identity_key in ("tested_commit", "tested_tree_digest"):
+        identity = baseline.get(identity_key)
+        if identity is not None and not isinstance(identity, str):
+            return None
+    if not baseline.get("full_suite") and not baseline.get("verified_subset"):
+        return None
+    counts_raw = baseline.get("full_suite") or baseline.get("verified_subset")
+    counts = cast(dict[str, Any], counts_raw)
+    collection = cast(dict[str, Any], baseline.get("full_collection", {}))
+    if not any(
+        counts.get(key, 0) > 0 for key in ("passed", "failed", "errors")
+    ) and not collection.get("collection_errors", 0):
+        return None
+    return baseline
 
 
 def compute_source_tree_digest(

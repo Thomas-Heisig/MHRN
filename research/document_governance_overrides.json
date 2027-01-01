@@ -75,6 +75,15 @@
       "evidence_role": "planning_only",
       "rationale": "Tracks intentionally non-release-blocking roadmap programmes."
     },
+    "research/reports/cloud-import-20270101": {
+      "kind": "imported_research_context",
+      "status": "archive",
+      "authority": "owner_imported_provenance_and_technical_context",
+      "mutability": "immutable_imported_bytes",
+      "citation": "cite_original_commit_path_digest_and_underlying_manifest",
+      "evidence_role": "contextual_review_or_planning_not_accepted_evidence",
+      "rationale": "The dated owner-supplied import contains provenance, technical reviews, diagnostics and prospective planning. Preserve original bytes; classification describes file role only, never human review, scientific validation, accepted EVID, or independent replication. Assess each claim against its underlying source manifest and actual review separately."
+    },
     "research/publication_update_authorization.json": {
       "kind": "authorization_artifact",
       "status": "current",
@@ -704,6 +713,15 @@
       "citation": "cite_original_source_and_unapproved_revision_as_draft_only",
       "evidence_role": "interpretation_and_proposal_not_DATA_or_EVID",
       "rationale": "Separate editorial reading revision; original active Edition 1.8, evidence, registry and publication pointer remain unchanged. No execution authorization, publication acceptance or automatic evidence promotion."
+    },
+    "research/publications/2026-12-30_mhrn-reader-revision": {
+      "kind": "publication_revision_candidate",
+      "status": "current_wip",
+      "authority": "editorial_draft_not_current_publication",
+      "mutability": "editable_with_human_review",
+      "citation": "cite_original_source_and_unapproved_revision_as_draft_only",
+      "evidence_role": "interpretation_and_proposal_not_DATA_or_EVID",
+      "rationale": "Separate dated editorial reader draft and a contextual observation note; official Edition 1.8 pointers, evidence, registry and historical data remain unchanged. No execution authorization, publication acceptance or automatic evidence promotion."
     }
   }
 }
