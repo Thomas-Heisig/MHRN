@@ -10,6 +10,8 @@ import json
 from pathlib import Path
 from typing import Any, cast
 
+from .report_owner_decisions import read_report_owner_decisions
+
 _VALID_REVIEW_STATUSES = {"accepted_as_interpretation", "rejected"}
 _NON_HUMAN_REVIEWERS = {
     "ai",
@@ -45,8 +47,14 @@ def build_review_inbox(research_root: Path) -> dict[str, Any]:
     root = research_root.resolve()
     experiments = root / "experiments"
     items: list[dict[str, Any]] = []
+    report_decisions = read_report_owner_decisions(root)
     if not experiments.is_dir():
-        return {"open": 0, "completed": 0, "items": []}
+        return {
+            "open": 0,
+            "completed": 0,
+            "items": [],
+            "report_owner_decisions": report_decisions,
+        }
 
     completed = 0
     for report_path in sorted(experiments.glob("*/reports/AIRR-*.json")):
@@ -175,4 +183,9 @@ def build_review_inbox(research_root: Path) -> dict[str, Any]:
     items.sort(
         key=lambda item: (str(item.get("experiment_id")), str(item.get("title")))
     )
-    return {"open": len(items), "completed": completed, "items": items}
+    return {
+        "open": len(items),
+        "completed": completed,
+        "items": items,
+        "report_owner_decisions": report_decisions,
+    }
