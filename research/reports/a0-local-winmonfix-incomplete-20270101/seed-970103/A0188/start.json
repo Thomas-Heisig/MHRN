@@ -1,0 +1,1 @@
+{"arm":{"arm_id":"A0188","input_sha256":"7bfe1a1b7a5d3cb85e4e656612c1a6e1fda1b65d1c3012c1751563bd5c967b0a","path":"playground_cpu","profile":"izhikevich_rs","seed":970103,"ticks":512,"waveform":"frequency_train"},"started_at":"2027-01-01T18:42:57.465715+00:00"}

@@ -1,0 +1,1 @@
+{"arm":{"arm_id":"A0159","input_sha256":"0885fc2aeccc8a5dbc986faf27468e0e95dbd5c3119383e7c7151de2b37177b8","path":"native_cpu","profile":"INTRINSICALLY_BURSTING","seed":970102,"ticks":512,"waveform":"brief_pulse_train"},"started_at":"2027-01-01T18:42:46.856185+00:00"}

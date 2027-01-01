@@ -1,0 +1,932 @@
+{
+  "status": "partial_observations_only",
+  "completed": 299,
+  "declared": 552,
+  "invalid": 1,
+  "not_run": 252,
+  "ticks": 153088,
+  "raw_bytes": 69456122,
+  "groups": [
+    {
+      "path": "native_cpu",
+      "profile": "CHATTERING",
+      "waveform": "brief_pulse_train",
+      "completed_seeds": 3,
+      "spike_count_min": 16,
+      "spike_count_max": 16,
+      "spike_count_mean": 16,
+      "silent": 0
+    },
+    {
+      "path": "native_cpu",
+      "profile": "CHATTERING",
+      "waveform": "frequency_train",
+      "completed_seeds": 3,
+      "spike_count_min": 2,
+      "spike_count_max": 4,
+      "spike_count_mean": 2.6666666666666665,
+      "silent": 0
+    },
+    {
+      "path": "native_cpu",
+      "profile": "CHATTERING",
+      "waveform": "silence",
+      "completed_seeds": 3,
+      "spike_count_min": 0,
+      "spike_count_max": 0,
+      "spike_count_mean": 0,
+      "silent": 3
+    },
+    {
+      "path": "native_cpu",
+      "profile": "CHATTERING",
+      "waveform": "step",
+      "completed_seeds": 3,
+      "spike_count_min": 18,
+      "spike_count_max": 30,
+      "spike_count_mean": 24,
+      "silent": 0
+    },
+    {
+      "path": "native_cpu",
+      "profile": "FAST_SPIKING",
+      "waveform": "brief_pulse_train",
+      "completed_seeds": 3,
+      "spike_count_min": 8,
+      "spike_count_max": 16,
+      "spike_count_mean": 13.333333333333334,
+      "silent": 0
+    },
+    {
+      "path": "native_cpu",
+      "profile": "FAST_SPIKING",
+      "waveform": "frequency_train",
+      "completed_seeds": 3,
+      "spike_count_min": 0,
+      "spike_count_max": 8,
+      "spike_count_mean": 3.3333333333333335,
+      "silent": 1
+    },
+    {
+      "path": "native_cpu",
+      "profile": "FAST_SPIKING",
+      "waveform": "silence",
+      "completed_seeds": 3,
+      "spike_count_min": 0,
+      "spike_count_max": 0,
+      "spike_count_mean": 0,
+      "silent": 3
+    },
+    {
+      "path": "native_cpu",
+      "profile": "FAST_SPIKING",
+      "waveform": "step",
+      "completed_seeds": 3,
+      "spike_count_min": 21,
+      "spike_count_max": 32,
+      "spike_count_mean": 26.333333333333332,
+      "silent": 0
+    },
+    {
+      "path": "native_cpu",
+      "profile": "INTRINSICALLY_BURSTING",
+      "waveform": "brief_pulse_train",
+      "completed_seeds": 3,
+      "spike_count_min": 9,
+      "spike_count_max": 16,
+      "spike_count_mean": 13.666666666666666,
+      "silent": 0
+    },
+    {
+      "path": "native_cpu",
+      "profile": "INTRINSICALLY_BURSTING",
+      "waveform": "frequency_train",
+      "completed_seeds": 3,
+      "spike_count_min": 1,
+      "spike_count_max": 4,
+      "spike_count_mean": 2,
+      "silent": 0
+    },
+    {
+      "path": "native_cpu",
+      "profile": "INTRINSICALLY_BURSTING",
+      "waveform": "silence",
+      "completed_seeds": 3,
+      "spike_count_min": 0,
+      "spike_count_max": 0,
+      "spike_count_mean": 0,
+      "silent": 3
+    },
+    {
+      "path": "native_cpu",
+      "profile": "INTRINSICALLY_BURSTING",
+      "waveform": "step",
+      "completed_seeds": 3,
+      "spike_count_min": 10,
+      "spike_count_max": 16,
+      "spike_count_mean": 13.333333333333334,
+      "silent": 0
+    },
+    {
+      "path": "native_cpu",
+      "profile": "LIF",
+      "waveform": "brief_pulse_train",
+      "completed_seeds": 3,
+      "spike_count_min": 0,
+      "spike_count_max": 0,
+      "spike_count_mean": 0,
+      "silent": 3
+    },
+    {
+      "path": "native_cpu",
+      "profile": "LIF",
+      "waveform": "frequency_train",
+      "completed_seeds": 3,
+      "spike_count_min": 0,
+      "spike_count_max": 0,
+      "spike_count_mean": 0,
+      "silent": 3
+    },
+    {
+      "path": "native_cpu",
+      "profile": "LIF",
+      "waveform": "silence",
+      "completed_seeds": 3,
+      "spike_count_min": 0,
+      "spike_count_max": 0,
+      "spike_count_mean": 0,
+      "silent": 3
+    },
+    {
+      "path": "native_cpu",
+      "profile": "LIF",
+      "waveform": "step",
+      "completed_seeds": 3,
+      "spike_count_min": 0,
+      "spike_count_max": 9,
+      "spike_count_mean": 4.333333333333333,
+      "silent": 1
+    },
+    {
+      "path": "native_cpu",
+      "profile": "LOW_THRESHOLD_SPIKING",
+      "waveform": "brief_pulse_train",
+      "completed_seeds": 3,
+      "spike_count_min": 13,
+      "spike_count_max": 16,
+      "spike_count_mean": 15,
+      "silent": 0
+    },
+    {
+      "path": "native_cpu",
+      "profile": "LOW_THRESHOLD_SPIKING",
+      "waveform": "frequency_train",
+      "completed_seeds": 3,
+      "spike_count_min": 5,
+      "spike_count_max": 8,
+      "spike_count_mean": 6.333333333333333,
+      "silent": 0
+    },
+    {
+      "path": "native_cpu",
+      "profile": "LOW_THRESHOLD_SPIKING",
+      "waveform": "silence",
+      "completed_seeds": 3,
+      "spike_count_min": 0,
+      "spike_count_max": 0,
+      "spike_count_mean": 0,
+      "silent": 3
+    },
+    {
+      "path": "native_cpu",
+      "profile": "LOW_THRESHOLD_SPIKING",
+      "waveform": "step",
+      "completed_seeds": 3,
+      "spike_count_min": 16,
+      "spike_count_max": 23,
+      "spike_count_mean": 19.666666666666668,
+      "silent": 0
+    },
+    {
+      "path": "native_cpu",
+      "profile": "MOTOR",
+      "waveform": "brief_pulse_train",
+      "completed_seeds": 3,
+      "spike_count_min": 8,
+      "spike_count_max": 9,
+      "spike_count_mean": 8.666666666666666,
+      "silent": 0
+    },
+    {
+      "path": "native_cpu",
+      "profile": "MOTOR",
+      "waveform": "frequency_train",
+      "completed_seeds": 3,
+      "spike_count_min": 1,
+      "spike_count_max": 3,
+      "spike_count_mean": 1.6666666666666667,
+      "silent": 0
+    },
+    {
+      "path": "native_cpu",
+      "profile": "MOTOR",
+      "waveform": "silence",
+      "completed_seeds": 3,
+      "spike_count_min": 0,
+      "spike_count_max": 0,
+      "spike_count_mean": 0,
+      "silent": 3
+    },
+    {
+      "path": "native_cpu",
+      "profile": "MOTOR",
+      "waveform": "step",
+      "completed_seeds": 3,
+      "spike_count_min": 7,
+      "spike_count_max": 11,
+      "spike_count_mean": 9,
+      "silent": 0
+    },
+    {
+      "path": "native_cpu",
+      "profile": "REGULAR_SPIKING",
+      "waveform": "brief_pulse_train",
+      "completed_seeds": 3,
+      "spike_count_min": 8,
+      "spike_count_max": 9,
+      "spike_count_mean": 8.666666666666666,
+      "silent": 0
+    },
+    {
+      "path": "native_cpu",
+      "profile": "REGULAR_SPIKING",
+      "waveform": "frequency_train",
+      "completed_seeds": 3,
+      "spike_count_min": 1,
+      "spike_count_max": 3,
+      "spike_count_mean": 1.6666666666666667,
+      "silent": 0
+    },
+    {
+      "path": "native_cpu",
+      "profile": "REGULAR_SPIKING",
+      "waveform": "silence",
+      "completed_seeds": 3,
+      "spike_count_min": 0,
+      "spike_count_max": 0,
+      "spike_count_mean": 0,
+      "silent": 3
+    },
+    {
+      "path": "native_cpu",
+      "profile": "REGULAR_SPIKING",
+      "waveform": "step",
+      "completed_seeds": 3,
+      "spike_count_min": 7,
+      "spike_count_max": 11,
+      "spike_count_mean": 9,
+      "silent": 0
+    },
+    {
+      "path": "native_cpu",
+      "profile": "RESONATOR",
+      "waveform": "brief_pulse_train",
+      "completed_seeds": 3,
+      "spike_count_min": 17,
+      "spike_count_max": 17,
+      "spike_count_mean": 17,
+      "silent": 0
+    },
+    {
+      "path": "native_cpu",
+      "profile": "RESONATOR",
+      "waveform": "frequency_train",
+      "completed_seeds": 3,
+      "spike_count_min": 10,
+      "spike_count_max": 15,
+      "spike_count_mean": 12.333333333333334,
+      "silent": 0
+    },
+    {
+      "path": "native_cpu",
+      "profile": "RESONATOR",
+      "waveform": "silence",
+      "completed_seeds": 3,
+      "spike_count_min": 1,
+      "spike_count_max": 1,
+      "spike_count_mean": 1,
+      "silent": 0
+    },
+    {
+      "path": "native_cpu",
+      "profile": "RESONATOR",
+      "waveform": "step",
+      "completed_seeds": 3,
+      "spike_count_min": 27,
+      "spike_count_max": 34,
+      "spike_count_mean": 29.666666666666668,
+      "silent": 0
+    },
+    {
+      "path": "native_cpu",
+      "profile": "SENSORY",
+      "waveform": "brief_pulse_train",
+      "completed_seeds": 3,
+      "spike_count_min": 8,
+      "spike_count_max": 9,
+      "spike_count_mean": 8.666666666666666,
+      "silent": 0
+    },
+    {
+      "path": "native_cpu",
+      "profile": "SENSORY",
+      "waveform": "frequency_train",
+      "completed_seeds": 3,
+      "spike_count_min": 1,
+      "spike_count_max": 3,
+      "spike_count_mean": 1.6666666666666667,
+      "silent": 0
+    },
+    {
+      "path": "native_cpu",
+      "profile": "SENSORY",
+      "waveform": "silence",
+      "completed_seeds": 3,
+      "spike_count_min": 0,
+      "spike_count_max": 0,
+      "spike_count_mean": 0,
+      "silent": 3
+    },
+    {
+      "path": "native_cpu",
+      "profile": "SENSORY",
+      "waveform": "step",
+      "completed_seeds": 3,
+      "spike_count_min": 7,
+      "spike_count_max": 11,
+      "spike_count_mean": 9,
+      "silent": 0
+    },
+    {
+      "path": "playground_cpu",
+      "profile": "adex",
+      "waveform": "brief_pulse_train",
+      "completed_seeds": 3,
+      "spike_count_min": 0,
+      "spike_count_max": 0,
+      "spike_count_mean": 0,
+      "silent": 3
+    },
+    {
+      "path": "playground_cpu",
+      "profile": "adex",
+      "waveform": "frequency_train",
+      "completed_seeds": 3,
+      "spike_count_min": 0,
+      "spike_count_max": 0,
+      "spike_count_mean": 0,
+      "silent": 3
+    },
+    {
+      "path": "playground_cpu",
+      "profile": "adex",
+      "waveform": "silence",
+      "completed_seeds": 3,
+      "spike_count_min": 0,
+      "spike_count_max": 0,
+      "spike_count_mean": 0,
+      "silent": 3
+    },
+    {
+      "path": "playground_cpu",
+      "profile": "adex",
+      "waveform": "step",
+      "completed_seeds": 3,
+      "spike_count_min": 0,
+      "spike_count_max": 7,
+      "spike_count_mean": 3.3333333333333335,
+      "silent": 1
+    },
+    {
+      "path": "playground_cpu",
+      "profile": "hodgkin_huxley_na_k_ca",
+      "waveform": "brief_pulse_train",
+      "completed_seeds": 3,
+      "spike_count_min": 8,
+      "spike_count_max": 8,
+      "spike_count_mean": 8,
+      "silent": 0
+    },
+    {
+      "path": "playground_cpu",
+      "profile": "hodgkin_huxley_na_k_ca",
+      "waveform": "frequency_train",
+      "completed_seeds": 3,
+      "spike_count_min": 11,
+      "spike_count_max": 15,
+      "spike_count_mean": 13.333333333333334,
+      "silent": 0
+    },
+    {
+      "path": "playground_cpu",
+      "profile": "hodgkin_huxley_na_k_ca",
+      "waveform": "silence",
+      "completed_seeds": 3,
+      "spike_count_min": 0,
+      "spike_count_max": 0,
+      "spike_count_mean": 0,
+      "silent": 3
+    },
+    {
+      "path": "playground_cpu",
+      "profile": "hodgkin_huxley_na_k_ca",
+      "waveform": "step",
+      "completed_seeds": 3,
+      "spike_count_min": 19,
+      "spike_count_max": 23,
+      "spike_count_mean": 21,
+      "silent": 0
+    },
+    {
+      "path": "playground_cpu",
+      "profile": "izhikevich_chattering",
+      "waveform": "brief_pulse_train",
+      "completed_seeds": 4,
+      "spike_count_min": 16,
+      "spike_count_max": 16,
+      "spike_count_mean": 16,
+      "silent": 0
+    },
+    {
+      "path": "playground_cpu",
+      "profile": "izhikevich_chattering",
+      "waveform": "frequency_train",
+      "completed_seeds": 4,
+      "spike_count_min": 2,
+      "spike_count_max": 7,
+      "spike_count_mean": 3.75,
+      "silent": 0
+    },
+    {
+      "path": "playground_cpu",
+      "profile": "izhikevich_chattering",
+      "waveform": "silence",
+      "completed_seeds": 4,
+      "spike_count_min": 0,
+      "spike_count_max": 0,
+      "spike_count_mean": 0,
+      "silent": 4
+    },
+    {
+      "path": "playground_cpu",
+      "profile": "izhikevich_chattering",
+      "waveform": "step",
+      "completed_seeds": 4,
+      "spike_count_min": 18,
+      "spike_count_max": 33,
+      "spike_count_mean": 26.25,
+      "silent": 0
+    },
+    {
+      "path": "playground_cpu",
+      "profile": "izhikevich_fs",
+      "waveform": "brief_pulse_train",
+      "completed_seeds": 4,
+      "spike_count_min": 8,
+      "spike_count_max": 16,
+      "spike_count_mean": 14,
+      "silent": 0
+    },
+    {
+      "path": "playground_cpu",
+      "profile": "izhikevich_fs",
+      "waveform": "frequency_train",
+      "completed_seeds": 4,
+      "spike_count_min": 0,
+      "spike_count_max": 10,
+      "spike_count_mean": 5,
+      "silent": 1
+    },
+    {
+      "path": "playground_cpu",
+      "profile": "izhikevich_fs",
+      "waveform": "silence",
+      "completed_seeds": 4,
+      "spike_count_min": 0,
+      "spike_count_max": 0,
+      "spike_count_mean": 0,
+      "silent": 4
+    },
+    {
+      "path": "playground_cpu",
+      "profile": "izhikevich_fs",
+      "waveform": "step",
+      "completed_seeds": 4,
+      "spike_count_min": 21,
+      "spike_count_max": 64,
+      "spike_count_mean": 35.75,
+      "silent": 0
+    },
+    {
+      "path": "playground_cpu",
+      "profile": "izhikevich_ib",
+      "waveform": "brief_pulse_train",
+      "completed_seeds": 4,
+      "spike_count_min": 9,
+      "spike_count_max": 16,
+      "spike_count_mean": 14.25,
+      "silent": 0
+    },
+    {
+      "path": "playground_cpu",
+      "profile": "izhikevich_ib",
+      "waveform": "frequency_train",
+      "completed_seeds": 4,
+      "spike_count_min": 1,
+      "spike_count_max": 6,
+      "spike_count_mean": 3,
+      "silent": 0
+    },
+    {
+      "path": "playground_cpu",
+      "profile": "izhikevich_ib",
+      "waveform": "silence",
+      "completed_seeds": 4,
+      "spike_count_min": 0,
+      "spike_count_max": 0,
+      "spike_count_mean": 0,
+      "silent": 4
+    },
+    {
+      "path": "playground_cpu",
+      "profile": "izhikevich_ib",
+      "waveform": "step",
+      "completed_seeds": 4,
+      "spike_count_min": 10,
+      "spike_count_max": 22,
+      "spike_count_mean": 15.5,
+      "silent": 0
+    },
+    {
+      "path": "playground_cpu",
+      "profile": "izhikevich_lts",
+      "waveform": "brief_pulse_train",
+      "completed_seeds": 4,
+      "spike_count_min": 13,
+      "spike_count_max": 16,
+      "spike_count_mean": 15.25,
+      "silent": 0
+    },
+    {
+      "path": "playground_cpu",
+      "profile": "izhikevich_lts",
+      "waveform": "frequency_train",
+      "completed_seeds": 4,
+      "spike_count_min": 5,
+      "spike_count_max": 9,
+      "spike_count_mean": 7,
+      "silent": 0
+    },
+    {
+      "path": "playground_cpu",
+      "profile": "izhikevich_lts",
+      "waveform": "silence",
+      "completed_seeds": 4,
+      "spike_count_min": 0,
+      "spike_count_max": 0,
+      "spike_count_mean": 0,
+      "silent": 4
+    },
+    {
+      "path": "playground_cpu",
+      "profile": "izhikevich_lts",
+      "waveform": "step",
+      "completed_seeds": 4,
+      "spike_count_min": 16,
+      "spike_count_max": 28,
+      "spike_count_mean": 21.75,
+      "silent": 0
+    },
+    {
+      "path": "playground_cpu",
+      "profile": "izhikevich_motor",
+      "waveform": "brief_pulse_train",
+      "completed_seeds": 3,
+      "spike_count_min": 8,
+      "spike_count_max": 9,
+      "spike_count_mean": 8.666666666666666,
+      "silent": 0
+    },
+    {
+      "path": "playground_cpu",
+      "profile": "izhikevich_motor",
+      "waveform": "frequency_train",
+      "completed_seeds": 3,
+      "spike_count_min": 1,
+      "spike_count_max": 3,
+      "spike_count_mean": 1.6666666666666667,
+      "silent": 0
+    },
+    {
+      "path": "playground_cpu",
+      "profile": "izhikevich_motor",
+      "waveform": "silence",
+      "completed_seeds": 3,
+      "spike_count_min": 0,
+      "spike_count_max": 0,
+      "spike_count_mean": 0,
+      "silent": 3
+    },
+    {
+      "path": "playground_cpu",
+      "profile": "izhikevich_motor",
+      "waveform": "step",
+      "completed_seeds": 3,
+      "spike_count_min": 7,
+      "spike_count_max": 11,
+      "spike_count_mean": 9,
+      "silent": 0
+    },
+    {
+      "path": "playground_cpu",
+      "profile": "izhikevich_resonator",
+      "waveform": "brief_pulse_train",
+      "completed_seeds": 4,
+      "spike_count_min": 17,
+      "spike_count_max": 17,
+      "spike_count_mean": 17,
+      "silent": 0
+    },
+    {
+      "path": "playground_cpu",
+      "profile": "izhikevich_resonator",
+      "waveform": "frequency_train",
+      "completed_seeds": 3,
+      "spike_count_min": 10,
+      "spike_count_max": 15,
+      "spike_count_mean": 12.333333333333334,
+      "silent": 0
+    },
+    {
+      "path": "playground_cpu",
+      "profile": "izhikevich_resonator",
+      "waveform": "silence",
+      "completed_seeds": 4,
+      "spike_count_min": 1,
+      "spike_count_max": 1,
+      "spike_count_mean": 1,
+      "silent": 0
+    },
+    {
+      "path": "playground_cpu",
+      "profile": "izhikevich_resonator",
+      "waveform": "step",
+      "completed_seeds": 4,
+      "spike_count_min": 27,
+      "spike_count_max": 59,
+      "spike_count_mean": 37,
+      "silent": 0
+    },
+    {
+      "path": "playground_cpu",
+      "profile": "izhikevich_rs",
+      "waveform": "brief_pulse_train",
+      "completed_seeds": 4,
+      "spike_count_min": 8,
+      "spike_count_max": 11,
+      "spike_count_mean": 9.25,
+      "silent": 0
+    },
+    {
+      "path": "playground_cpu",
+      "profile": "izhikevich_rs",
+      "waveform": "frequency_train",
+      "completed_seeds": 4,
+      "spike_count_min": 1,
+      "spike_count_max": 4,
+      "spike_count_mean": 2.25,
+      "silent": 0
+    },
+    {
+      "path": "playground_cpu",
+      "profile": "izhikevich_rs",
+      "waveform": "silence",
+      "completed_seeds": 4,
+      "spike_count_min": 0,
+      "spike_count_max": 0,
+      "spike_count_mean": 0,
+      "silent": 4
+    },
+    {
+      "path": "playground_cpu",
+      "profile": "izhikevich_rs",
+      "waveform": "step",
+      "completed_seeds": 4,
+      "spike_count_min": 7,
+      "spike_count_max": 13,
+      "spike_count_mean": 10,
+      "silent": 0
+    },
+    {
+      "path": "playground_cpu",
+      "profile": "izhikevich_sensory",
+      "waveform": "brief_pulse_train",
+      "completed_seeds": 3,
+      "spike_count_min": 8,
+      "spike_count_max": 9,
+      "spike_count_mean": 8.666666666666666,
+      "silent": 0
+    },
+    {
+      "path": "playground_cpu",
+      "profile": "izhikevich_sensory",
+      "waveform": "frequency_train",
+      "completed_seeds": 3,
+      "spike_count_min": 1,
+      "spike_count_max": 3,
+      "spike_count_mean": 1.6666666666666667,
+      "silent": 0
+    },
+    {
+      "path": "playground_cpu",
+      "profile": "izhikevich_sensory",
+      "waveform": "silence",
+      "completed_seeds": 3,
+      "spike_count_min": 0,
+      "spike_count_max": 0,
+      "spike_count_mean": 0,
+      "silent": 3
+    },
+    {
+      "path": "playground_cpu",
+      "profile": "izhikevich_sensory",
+      "waveform": "step",
+      "completed_seeds": 3,
+      "spike_count_min": 7,
+      "spike_count_max": 11,
+      "spike_count_mean": 9,
+      "silent": 0
+    },
+    {
+      "path": "playground_cpu",
+      "profile": "lif",
+      "waveform": "brief_pulse_train",
+      "completed_seeds": 3,
+      "spike_count_min": 0,
+      "spike_count_max": 0,
+      "spike_count_mean": 0,
+      "silent": 3
+    },
+    {
+      "path": "playground_cpu",
+      "profile": "lif",
+      "waveform": "frequency_train",
+      "completed_seeds": 3,
+      "spike_count_min": 0,
+      "spike_count_max": 0,
+      "spike_count_mean": 0,
+      "silent": 3
+    },
+    {
+      "path": "playground_cpu",
+      "profile": "lif",
+      "waveform": "silence",
+      "completed_seeds": 3,
+      "spike_count_min": 0,
+      "spike_count_max": 0,
+      "spike_count_mean": 0,
+      "silent": 3
+    },
+    {
+      "path": "playground_cpu",
+      "profile": "lif",
+      "waveform": "step",
+      "completed_seeds": 3,
+      "spike_count_min": 0,
+      "spike_count_max": 9,
+      "spike_count_mean": 4.333333333333333,
+      "silent": 1
+    },
+    {
+      "path": "playground_cpu",
+      "profile": "multi_compartment_linear",
+      "waveform": "brief_pulse_train",
+      "completed_seeds": 3,
+      "spike_count_min": 0,
+      "spike_count_max": 0,
+      "spike_count_mean": 0,
+      "silent": 3
+    },
+    {
+      "path": "playground_cpu",
+      "profile": "multi_compartment_linear",
+      "waveform": "frequency_train",
+      "completed_seeds": 3,
+      "spike_count_min": 0,
+      "spike_count_max": 0,
+      "spike_count_mean": 0,
+      "silent": 3
+    },
+    {
+      "path": "playground_cpu",
+      "profile": "multi_compartment_linear",
+      "waveform": "silence",
+      "completed_seeds": 3,
+      "spike_count_min": 0,
+      "spike_count_max": 0,
+      "spike_count_mean": 0,
+      "silent": 3
+    },
+    {
+      "path": "playground_cpu",
+      "profile": "multi_compartment_linear",
+      "waveform": "step",
+      "completed_seeds": 3,
+      "spike_count_min": 0,
+      "spike_count_max": 9,
+      "spike_count_mean": 4,
+      "silent": 1
+    },
+    {
+      "path": "playground_cpu",
+      "profile": "multi_compartment_nmda",
+      "waveform": "brief_pulse_train",
+      "completed_seeds": 3,
+      "spike_count_min": 0,
+      "spike_count_max": 0,
+      "spike_count_mean": 0,
+      "silent": 3
+    },
+    {
+      "path": "playground_cpu",
+      "profile": "multi_compartment_nmda",
+      "waveform": "frequency_train",
+      "completed_seeds": 3,
+      "spike_count_min": 0,
+      "spike_count_max": 0,
+      "spike_count_mean": 0,
+      "silent": 3
+    },
+    {
+      "path": "playground_cpu",
+      "profile": "multi_compartment_nmda",
+      "waveform": "silence",
+      "completed_seeds": 3,
+      "spike_count_min": 0,
+      "spike_count_max": 0,
+      "spike_count_mean": 0,
+      "silent": 3
+    },
+    {
+      "path": "playground_cpu",
+      "profile": "multi_compartment_nmda",
+      "waveform": "step",
+      "completed_seeds": 3,
+      "spike_count_min": 0,
+      "spike_count_max": 9,
+      "spike_count_mean": 4,
+      "silent": 1
+    },
+    {
+      "path": "playground_cpu",
+      "profile": "pan_adex_5d",
+      "waveform": "brief_pulse_train",
+      "completed_seeds": 3,
+      "spike_count_min": 0,
+      "spike_count_max": 0,
+      "spike_count_mean": 0,
+      "silent": 3
+    },
+    {
+      "path": "playground_cpu",
+      "profile": "pan_adex_5d",
+      "waveform": "frequency_train",
+      "completed_seeds": 3,
+      "spike_count_min": 0,
+      "spike_count_max": 0,
+      "spike_count_mean": 0,
+      "silent": 3
+    },
+    {
+      "path": "playground_cpu",
+      "profile": "pan_adex_5d",
+      "waveform": "silence",
+      "completed_seeds": 3,
+      "spike_count_min": 0,
+      "spike_count_max": 0,
+      "spike_count_mean": 0,
+      "silent": 3
+    },
+    {
+      "path": "playground_cpu",
+      "profile": "pan_adex_5d",
+      "waveform": "step",
+      "completed_seeds": 3,
+      "spike_count_min": 5,
+      "spike_count_max": 12,
+      "spike_count_mean": 8.666666666666666,
+      "silent": 0
+    }
+  ],
+  "scientific_evidence": false
+}
