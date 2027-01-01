@@ -1,0 +1,20 @@
+Traceback (most recent call last):
+  File "C:\Users\T_hei\MHRN-Alpha7-Git-QA-20270101\a0-frozen-647e\src\research\a0_comparison_local.py", line 673, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "C:\Users\T_hei\MHRN-Alpha7-Git-QA-20270101\a0-frozen-647e\src\research\a0_comparison_local.py", line 665, in main
+    _worker(_ROOT, argv[1], int(argv[2]))
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\T_hei\MHRN-Alpha7-Git-QA-20270101\a0-frozen-647e\src\research\a0_comparison_local.py", line 313, in _worker
+    _active(
+    ~~~~~~~^
+        monitor,
+        ^^^^^^^^
+        {"arm_id": arm.arm_id, "state": "running", "started_monotonic": start},
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\T_hei\MHRN-Alpha7-Git-QA-20270101\a0-frozen-647e\src\research\a0_comparison_local.py", line 214, in _active
+    os.replace(tmp, path)
+    ~~~~~~~~~~^^^^^^^^^^^
+PermissionError: [WinError 5] Zugriff verweigert: 'C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\a0-frozen-647e\\artifacts\\a0-cpu-v1\\runs\\EXP-LOCAL-A0-CPU-20270101\\seed-970101\\active-arm.tmp' -> 'C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\a0-frozen-647e\\artifacts\\a0-cpu-v1\\runs\\EXP-LOCAL-A0-CPU-20270101\\seed-970101\\active-arm.json'
