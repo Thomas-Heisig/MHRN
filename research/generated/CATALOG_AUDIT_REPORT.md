@@ -5,10 +5,10 @@
 The canonical ResearchRegistry remains authoritative. Historical/design references and test-only fixtures are listed with explicit reasons; an unknown missing identifier fails CI.
 
 ## Summary
-- Question references: 6548
-- Hypothesis references: 4992
+- Question references: 6549
+- Hypothesis references: 4995
 - Missing questions: 27
-- Missing hypotheses: 24
+- Missing hypotheses: 25
 - Registry link issues: 0
 - Disallowed missing identifiers: 0
 
@@ -62,6 +62,10 @@ The canonical ResearchRegistry remains authoritative. Historical/design referenc
 
 - `H-EPI-1`: Exact declared governance family selector, not a research entity; allowed only in its defining module. Sources: `src/research/cognition_governance.py`
 - `RQ-EPI-1`: Exact declared governance family selector, not a research entity; allowed only in its defining module. Sources: `src/research/cognition_governance.py`
+
+## Immutable proposal non-claim shorthand
+
+- `H-PAN-SEM`: Non-claim shorthand in the exact reviewed prospective proposal; not a registered hypothesis. Sources: `research/proposals/PROPOSED-A0-PAN-pilot-review.json`
 
 ## Publication proposals - not registered or executed
 

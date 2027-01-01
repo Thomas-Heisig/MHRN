@@ -2,8 +2,8 @@
   "status": "clean",
   "audit": {
     "clean": false,
-    "question_reference_count": 6548,
-    "hypothesis_reference_count": 4992,
+    "question_reference_count": 6549,
+    "hypothesis_reference_count": 4995,
     "missing_questions": [
       "RQ-AI-DESIGN-001",
       "RQ-AI-EFF-001",
@@ -48,6 +48,7 @@
       "H-GW-LLM-01",
       "H-MISSING-001",
       "H-MSBA-E",
+      "H-PAN-SEM",
       "H-SYN-01",
       "H-SYN-02",
       "H-SYN-03",
@@ -718,6 +719,16 @@
       "reason": "Exact declared governance family selector, not a research entity; allowed only in its defining module.",
       "references": [
         "src/research/cognition_governance.py"
+      ]
+    }
+  },
+  "exact_proposal_shorthands": {
+    "H-PAN-SEM": {
+      "reason": "Non-claim shorthand in the exact reviewed prospective proposal; not a registered hypothesis.",
+      "status": "PROPOSED_NOT_REGISTERED",
+      "sha256": "857314b4e676ca5cd302d23d2f8fc69c7bfac4ed39c53a8f22595bcce33551fb",
+      "references": [
+        "research/proposals/PROPOSED-A0-PAN-pilot-review.json"
       ]
     }
   },
