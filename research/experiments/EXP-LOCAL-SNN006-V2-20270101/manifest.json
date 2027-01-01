@@ -1,0 +1,147 @@
+{
+  "ai_exposure": "none",
+  "ai_interactions": [],
+  "ai_protocol": {
+    "bump_reason": "initial registration",
+    "version": 1
+  },
+  "ai_reproducibility": "R0",
+  "artifacts": {
+    "ai_packet": "analysis/ai_packet.json",
+    "ai_packet_digest": "analysis/ai_packet_digest.json",
+    "current_run": "DATA/current_run.json",
+    "data": "DATA/runs_compact.json",
+    "data_index": "DATA/runs_index.json",
+    "preregistration": "preregistrations/PREREG-SNN-006.json",
+    "raw_run_index": "DATA/runs_index.json",
+    "report": "report.md",
+    "statistics": "analysis/statistics.json",
+    "workflow": "workflow.json"
+  },
+  "causal_card": {
+    "classification": "PURE",
+    "interaction_ids": [],
+    "roles": []
+  },
+  "causal_taint": "PURE",
+  "config": {
+    "path": "C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\isolated-emb1000-a83b5343\\configs\\learning_experiment.yaml",
+    "sha256": "6f6cd457caf6216c286fee47ef03b529a0b496ed2dd53ee96b85d3b51e7b3a1c"
+  },
+  "created_at": "2027-01-01T13:57:53.478816+00:00",
+  "data_partitions": [],
+  "epistemic_layers": {
+    "data": "DATA artifacts and deterministic statistics are authoritative run outputs",
+    "evid": "not_created; requires semantic validation, clean freeze and human review",
+    "interpretation": "post-hoc AI or human interpretation; never execution input",
+    "ui_state": "operator/dashboard progress only; not a scientific result"
+  },
+  "execution_contract": {
+    "hypothesis_id": "H-SNN-006-A",
+    "protocol": "sustained_activity_stability_v2",
+    "question_id": "RQ-SNN-006",
+    "resolved_runner": "run_sustained_stability_v2",
+    "runtime_runner_bytecode_sha256": "abad10171fd3f8a24bae002809c408553f26f6420d7af248c2ba2d69efb58bd2",
+    "runtime_summary_bytecode_sha256": "462bf872a28910b7747790c4aae29f288f6aa5361c27799f0ea52a1fdc09f7a6",
+    "source_runner_bytecode_sha256": "abad10171fd3f8a24bae002809c408553f26f6420d7af248c2ba2d69efb58bd2",
+    "source_runtime_consistency": "MATCH",
+    "source_summary_bytecode_sha256": "462bf872a28910b7747790c4aae29f288f6aa5361c27799f0ea52a1fdc09f7a6",
+    "tick_validation": {
+      "mode": "minimum_per_run_with_control_and_treatment",
+      "observed_max": 100000,
+      "observed_min": 100000,
+      "requested_ticks": 100000,
+      "run_count": 20,
+      "status": "SATISFIED"
+    },
+    "ticks_requested": 100000
+  },
+  "experiment_id": "EXP-LOCAL-SNN006-V2-20270101",
+  "experiment_status": "completed",
+  "git": {
+    "branch": "HEAD",
+    "commit": "a83b5343be5d8e0d5f9031b91219eeacc371ab0d",
+    "dirty": false
+  },
+  "hypotheses": [
+    "H-SNN-006-A"
+  ],
+  "network_mode": "OFFLINE",
+  "provenance_digests": {
+    "code": "914e1f9f99a8c9bea0644d7f63dbe18630c74fa070773a08e5809d0d5212cd7d",
+    "config": "6f6cd457caf6216c286fee47ef03b529a0b496ed2dd53ee96b85d3b51e7b3a1c",
+    "data": "e70a75281c9e38a3d457c449ab1337f8ef660fc99e7816bda1fd0fda191b8fde",
+    "prompt": "dd18e473908e7e75b1717c240bac221729ea38753abfd28b701b37b20d5f5e14"
+  },
+  "research_questions": [
+    "RQ-SNN-006"
+  ],
+  "research_run_mode": "CONFIRMATORY",
+  "results": {
+    "protocol": "sustained_activity_stability_v2",
+    "run_count": 20,
+    "runner": "run_sustained_stability_v2",
+    "tick_contract": {
+      "mode": "minimum_per_run_with_control_and_treatment",
+      "observed_max": 100000,
+      "observed_min": 100000,
+      "requested_ticks": 100000,
+      "run_count": 20,
+      "status": "SATISFIED"
+    },
+    "ticks_requested": 100000
+  },
+  "runtime": {
+    "duration_seconds": 20.11315260000083
+  },
+  "runtime_errors": [],
+  "simulation": {
+    "protocol": "sustained_activity_stability_v2",
+    "seed": 101,
+    "seeds": [
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110
+    ],
+    "ticks": 100000
+  },
+  "software": {
+    "brain5d_version": "0.7.0a1",
+    "os": "Windows 11",
+    "python": "3.13.14"
+  },
+  "source_freeze_sha": "66d91aad4b8fc5c1569735afe11d15b612fadf14330e88cc5eac727f9d24d559",
+  "timestamp": "2027-01-01T14:57:53.478803",
+  "validity": {
+    "fatal_error_count": 0,
+    "reason": null,
+    "runtime_error_count": 0,
+    "valid": true
+  },
+  "workflow_submission": {
+    "lineage": null,
+    "protocol": "sustained_activity_stability_v2",
+    "requested_seeds": [
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110
+    ],
+    "requested_ticks": 100000,
+    "scientific_evidence": false,
+    "source_freeze_commit": "a83b5343be5d8e0d5f9031b91219eeacc371ab0d"
+  }
+}

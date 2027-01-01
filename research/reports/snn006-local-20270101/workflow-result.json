@@ -1,0 +1,47 @@
+{
+  "ai_packet": "experiments/EXP-LOCAL-SNN006-V2-20270101/analysis/ai_packet.json",
+  "ai_report": {
+    "reason": "AI backend not configured",
+    "status": "unavailable"
+  },
+  "data_id": "DATA-EXP-LOCAL-SNN006-V2-20270101",
+  "epistemic_layers": {
+    "data": "DATA artifacts and deterministic statistics are authoritative run outputs",
+    "evid": "not_created; requires semantic validation, clean freeze and human review",
+    "interpretation": "post-hoc AI or human interpretation; never execution input",
+    "ui_state": "operator/dashboard progress only; not a scientific result"
+  },
+  "experiment_id": "EXP-LOCAL-SNN006-V2-20270101",
+  "manifest": "experiments/EXP-LOCAL-SNN006-V2-20270101/manifest.json",
+  "raw_run_index": "experiments/EXP-LOCAL-SNN006-V2-20270101/DATA/runs_index.json",
+  "report": "experiments/EXP-LOCAL-SNN006-V2-20270101/report.md",
+  "result": {
+    "duration_seconds": 20.11315260000083,
+    "run_count": 20,
+    "runner": "run_sustained_stability_v2",
+    "seeds_executed": [
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110
+    ],
+    "tick_validation": {
+      "mode": "minimum_per_run_with_control_and_treatment",
+      "observed_max": 100000,
+      "observed_min": 100000,
+      "requested_ticks": 100000,
+      "run_count": 20,
+      "status": "SATISFIED"
+    },
+    "ticks_requested": 100000
+  },
+  "statistics": "experiments/EXP-LOCAL-SNN006-V2-20270101/analysis/statistics.json",
+  "summary": "experiments/EXP-LOCAL-SNN006-V2-20270101/summary.md",
+  "workflow": "experiments/EXP-LOCAL-SNN006-V2-20270101/workflow.json"
+}

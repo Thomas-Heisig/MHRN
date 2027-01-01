@@ -1,0 +1,207 @@
+{
+  "run_count": 20,
+  "runs": [
+    {
+      "condition": "no_input_control",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0000-no_input_control-seed-101.json.gz",
+      "run_index": 0,
+      "seed": 101,
+      "sha256": "f4d28b81ba2347106d10f6d33f669287e8fe53425e622dcd06fb3bada98c6398",
+      "size_bytes": 921,
+      "uncompressed_bytes": 3823
+    },
+    {
+      "condition": "tonic_drive",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0001-tonic_drive-seed-101.json.gz",
+      "run_index": 1,
+      "seed": 101,
+      "sha256": "b7a0310921b9818c01003c00cfc80f6062e5a674958e7138e4429754c3b229eb",
+      "size_bytes": 1967,
+      "uncompressed_bytes": 4084
+    },
+    {
+      "condition": "no_input_control",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0002-no_input_control-seed-102.json.gz",
+      "run_index": 2,
+      "seed": 102,
+      "sha256": "52775cde0de4eaf1623474826cf36aadb70a68d2ee6b4a853595157dc4bc1d5b",
+      "size_bytes": 923,
+      "uncompressed_bytes": 3831
+    },
+    {
+      "condition": "tonic_drive",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0003-tonic_drive-seed-102.json.gz",
+      "run_index": 3,
+      "seed": 102,
+      "sha256": "2b68afdab899e32e42db44dadc798d9e65003dd5d3b51840b6bb963aaebbb2ef",
+      "size_bytes": 1962,
+      "uncompressed_bytes": 4090
+    },
+    {
+      "condition": "no_input_control",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0004-no_input_control-seed-103.json.gz",
+      "run_index": 4,
+      "seed": 103,
+      "sha256": "62cb5cd3eecb0093942d588224dc11ef24a9356fb673c4c70bcef153afb70a5a",
+      "size_bytes": 919,
+      "uncompressed_bytes": 3829
+    },
+    {
+      "condition": "tonic_drive",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0005-tonic_drive-seed-103.json.gz",
+      "run_index": 5,
+      "seed": 103,
+      "sha256": "67bfe5d64460873ca3161b8634439abe631921a8c1bd15b1c62e291266339f75",
+      "size_bytes": 1957,
+      "uncompressed_bytes": 4099
+    },
+    {
+      "condition": "no_input_control",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0006-no_input_control-seed-104.json.gz",
+      "run_index": 6,
+      "seed": 104,
+      "sha256": "3d385f36e096f73407be381c00eef038fa870f3f3d3dc374c774612fe5ff87ca",
+      "size_bytes": 925,
+      "uncompressed_bytes": 3833
+    },
+    {
+      "condition": "tonic_drive",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0007-tonic_drive-seed-104.json.gz",
+      "run_index": 7,
+      "seed": 104,
+      "sha256": "178c4dc72a2a553ccd42f4821eae297bf20acf606aedb896a62546179ae2dcae",
+      "size_bytes": 967,
+      "uncompressed_bytes": 4038
+    },
+    {
+      "condition": "no_input_control",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0008-no_input_control-seed-105.json.gz",
+      "run_index": 8,
+      "seed": 105,
+      "sha256": "163fd2617817fc2fb5ba2b5d0c45188c67558b4fbae5192dcba087877d855316",
+      "size_bytes": 922,
+      "uncompressed_bytes": 3829
+    },
+    {
+      "condition": "tonic_drive",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0009-tonic_drive-seed-105.json.gz",
+      "run_index": 9,
+      "seed": 105,
+      "sha256": "950befe3bbd45662a9389b1dfaea3bb5f290853e75579dfc9c7463eda9c2bd76",
+      "size_bytes": 1965,
+      "uncompressed_bytes": 4096
+    },
+    {
+      "condition": "no_input_control",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0010-no_input_control-seed-106.json.gz",
+      "run_index": 10,
+      "seed": 106,
+      "sha256": "c757f64df8dc737069ed7459c3a0d442b8293c03356697555f93d8437aaf4492",
+      "size_bytes": 915,
+      "uncompressed_bytes": 3831
+    },
+    {
+      "condition": "tonic_drive",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0011-tonic_drive-seed-106.json.gz",
+      "run_index": 11,
+      "seed": 106,
+      "sha256": "4141ff6dcdedb5fcac80e130fb847dc84c02db8df1b153512344f8cdae151419",
+      "size_bytes": 1943,
+      "uncompressed_bytes": 4099
+    },
+    {
+      "condition": "no_input_control",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0012-no_input_control-seed-107.json.gz",
+      "run_index": 12,
+      "seed": 107,
+      "sha256": "b2d6dc095e6fe3b3a2e35e53e96beb20e6e6e584fe4f9fbc58eba204fc8136a6",
+      "size_bytes": 925,
+      "uncompressed_bytes": 3829
+    },
+    {
+      "condition": "tonic_drive",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0013-tonic_drive-seed-107.json.gz",
+      "run_index": 13,
+      "seed": 107,
+      "sha256": "7973ce84d8d926d7799a7bc331ed600b4cc6d7355f42489f71e459447dfb4ee6",
+      "size_bytes": 970,
+      "uncompressed_bytes": 4033
+    },
+    {
+      "condition": "no_input_control",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0014-no_input_control-seed-108.json.gz",
+      "run_index": 14,
+      "seed": 108,
+      "sha256": "706cc6f67482d8a9ce70b5ceeaa6ac669558d53a0847e5caaf72a67c9f14a85c",
+      "size_bytes": 925,
+      "uncompressed_bytes": 3831
+    },
+    {
+      "condition": "tonic_drive",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0015-tonic_drive-seed-108.json.gz",
+      "run_index": 15,
+      "seed": 108,
+      "sha256": "1d3bc945286521ae3a78e0c090069bf4733c43b966f8261a5699550fc731ce0b",
+      "size_bytes": 1963,
+      "uncompressed_bytes": 4091
+    },
+    {
+      "condition": "no_input_control",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0016-no_input_control-seed-109.json.gz",
+      "run_index": 16,
+      "seed": 109,
+      "sha256": "46cd7e678249b429552ff5030f027ef99335a5bf202803a1cde475e734bfe1be",
+      "size_bytes": 924,
+      "uncompressed_bytes": 3833
+    },
+    {
+      "condition": "tonic_drive",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0017-tonic_drive-seed-109.json.gz",
+      "run_index": 17,
+      "seed": 109,
+      "sha256": "3e1041c78c784968e4a78bf73d023e015662cf14c8bbf60c753e5384b0eb581d",
+      "size_bytes": 1952,
+      "uncompressed_bytes": 4091
+    },
+    {
+      "condition": "no_input_control",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0018-no_input_control-seed-110.json.gz",
+      "run_index": 18,
+      "seed": 110,
+      "sha256": "99da1a9a15905c9ef1f4854d087679c34d083c34bd58f5da93190afc210797b3",
+      "size_bytes": 922,
+      "uncompressed_bytes": 3833
+    },
+    {
+      "condition": "tonic_drive",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0019-tonic_drive-seed-110.json.gz",
+      "run_index": 19,
+      "seed": 110,
+      "sha256": "9aae814101c99c020237ff0d5285333e4d304b7532473281ef72fae3027e492c",
+      "size_bytes": 1955,
+      "uncompressed_bytes": 4102
+    }
+  ],
+  "schema_version": "2.0",
+  "storage_policy": "immutable_raw_runs_plus_compact_current_experiment"
+}
