@@ -55,6 +55,7 @@ import { initResearchChat } from './research-chat.js';
 import { initBoxStates } from './box-state-controller.js';
 import { renderGateBoard } from './gate-board.js';
 import { pollInterval, readJson } from './api-client.js';
+import { isPollVisible, visiblePoll } from './frontend/core/polling-governor.js';
 import { initScientificMetrics } from './frontend/modules/scientific-metrics.js';
 
 // ================================================================
@@ -443,7 +444,7 @@ function renderStatus(state) {
   refreshIntegrationStatus();
 
   // Structural live loop status
-  refreshLiveLoopStatus();
+  if (isPollVisible("#live-loop-badge")) void liveLoopPoll();
 }
 
 /**
@@ -955,6 +956,7 @@ async function refreshIOFlow() {
     const r = await fetch('/api/live/io-flow', { cache: 'no-store' });
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
     const data = await readJson(r);
+    window.dispatchEvent(new CustomEvent("mhrn:io-flow", { detail: data }));
 
     // Input layer
     setText('io-input-count', formatNumber(data.input_count));
@@ -996,6 +998,7 @@ async function refreshIOFlow() {
     const ioEl = document.getElementById('footer-io');
     if (ioEl) ioEl.title = `${data.propagation_active ? 'Signalfluss aktiv' : 'kein aktueller Signalfluss'} · IN ${formatFloat(data.input_mean_rate, 3)} OUT ${formatFloat(data.output_mean_rate, 3)}`;
   } catch (e) {
+    window.dispatchEvent(new CustomEvent("mhrn:io-flow", { detail: null }));
     const badge = document.getElementById('io-flow-badge');
     if (badge) {
       badge.textContent = '⚠️ offline';
@@ -1093,6 +1096,15 @@ async function refreshPopulation() {
 /**
  * Initialize dashboard refresh cycles
  */
+const heatmapPoll = visiblePoll(refreshHeatmap, () => isPollVisible('#heatmap') && !liveSource);
+const projectionPoll = visiblePoll(refreshLiveProjection, () => isPollVisible('#heatmap') && liveSource);
+const snapshotPoll = visiblePoll(refreshSnapshotInfo, '#snapshot-status');
+const liveLoopPoll = visiblePoll(refreshLiveLoopStatus, '#live-loop-badge');
+// One shared real IO stream feeds expert view, beginner flow and the visible global footer.
+const ioPoll = visiblePoll(refreshIOFlow, () => isPollVisible('#io-input-count') || isPollVisible('#mhrn-beginner-flow') || isPollVisible('#footer-io'));
+const populationPoll = visiblePoll(refreshPopulation, '#population-grid');
+let snapshotInterval = null, liveLoopInterval = null;
+
 function initDashboard() {
   // Central state store drives the OVERVIEW tab and health drawer.
   dashboardStore.subscribe(renderStatus);
@@ -1102,12 +1114,12 @@ function initDashboard() {
   initHealthDrawer(dashboardStore);
 
   // Visualizations still poll their own endpoints (network tab)
-  refreshHeatmap();
-  refreshLiveProjection();
-  refreshSnapshotInfo();
-  refreshLiveLoopStatus();
-  refreshIOFlow();
-  refreshPopulation();
+  void heatmapPoll();
+  void projectionPoll();
+  void snapshotPoll();
+  void liveLoopPoll();
+  void ioPoll();
+  void populationPoll();
 
   // Set up intervals
   if (refreshInterval) clearInterval(refreshInterval);
@@ -1115,14 +1127,16 @@ function initDashboard() {
   if (liveProjectionInterval) clearInterval(liveProjectionInterval);
   if (ioFlowInterval) clearInterval(ioFlowInterval);
   if (populationInterval) clearInterval(populationInterval);
+  if (snapshotInterval) clearInterval(snapshotInterval);
+  if (liveLoopInterval) clearInterval(liveLoopInterval);
 
-  heatmapInterval = setInterval(refreshHeatmap, pollInterval(5000));
-  liveProjectionInterval = setInterval(refreshLiveProjection, pollInterval(2000));
-  setInterval(refreshSnapshotInfo, pollInterval(5000));
-  setInterval(refreshLiveLoopStatus, pollInterval(5000));
+  heatmapInterval = setInterval(heatmapPoll, pollInterval(5000));
+  liveProjectionInterval = setInterval(projectionPoll, pollInterval(2000));
+  snapshotInterval = setInterval(snapshotPoll, pollInterval(5000));
+  liveLoopInterval = setInterval(liveLoopPoll, pollInterval(5000));
 
-  ioFlowInterval = setInterval(refreshIOFlow, pollInterval(3000));
-  populationInterval = setInterval(refreshPopulation, pollInterval(3000));
+  ioFlowInterval = setInterval(ioPoll, pollInterval(3000));
+  populationInterval = setInterval(populationPoll, pollInterval(3000));
 
   // Heatmap kind buttons
   $$('button[data-kind]').forEach(button => {
@@ -1160,20 +1174,25 @@ function initDashboard() {
 // ================================================================
 
 let dynamicsInterval = null;
+let histogramInterval = null;
 let layerExplorerInterval = null;
+const rasterPoll = visiblePoll(refreshSpikeRaster, "#spike-raster");
+const histogramPoll = visiblePoll(refreshRateHistogram, "#rate-histogram");
+const layerPoll = visiblePoll(refreshLayerExplorer, "#layer-canvas");
 
 function initDynamicsTab() {
   console.log('📈 Dynamics tab initializing...');
-  refreshSpikeRaster();
-  refreshRateHistogram();
-  refreshLayerExplorer();
+  void rasterPoll();
+  void histogramPoll();
+  void layerPoll();
 
   // Set up intervals
   if (dynamicsInterval) clearInterval(dynamicsInterval);
+  if (histogramInterval) clearInterval(histogramInterval);
   if (layerExplorerInterval) clearInterval(layerExplorerInterval);
-  dynamicsInterval = setInterval(refreshSpikeRaster, pollInterval(3000));
-  dynamicsInterval = setInterval(refreshRateHistogram, pollInterval(3000));
-  layerExplorerInterval = setInterval(refreshLayerExplorer, pollInterval(5000));
+  dynamicsInterval = setInterval(rasterPoll, pollInterval(3000));
+  histogramInterval = setInterval(histogramPoll, pollInterval(3000));
+  layerExplorerInterval = setInterval(layerPoll, pollInterval(5000));
 
   // Layer slider controls
   const slider = document.getElementById('layer-slider');
@@ -1473,6 +1492,7 @@ function drawLayerSlice(payload, dim, layerValue) {
 // ================================================================
 
 let inspectInterval = null;
+const inspectPoll = visiblePoll(refreshNetworkSummary, "#network-inspector");
 
 function initInspectTab() {
   console.log('🔍 Inspect tab initializing...');
@@ -1500,7 +1520,7 @@ function initInspectTab() {
 
   // Auto-refresh summary every 2s while inspect tab is active
   if (inspectInterval) clearInterval(inspectInterval);
-  inspectInterval = setInterval(refreshNetworkSummary, pollInterval(5000));
+  inspectInterval = setInterval(inspectPoll, pollInterval(5000));
   console.log('✅ Inspect tab ready');
 }
 
@@ -2259,7 +2279,7 @@ function setupAutoRefreshToggle() {
       statusEl.textContent += ' (paused)';
     } else {
       refreshInterval = setInterval(refreshStatus, pollInterval(3000));
-      heatmapInterval = setInterval(refreshHeatmap, pollInterval(5000));
+      heatmapInterval = setInterval(heatmapPoll, pollInterval(5000));
       statusEl.textContent = statusEl.textContent.replace(' (paused)', '');
     }
   });

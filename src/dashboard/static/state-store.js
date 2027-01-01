@@ -16,6 +16,32 @@ import { pollInterval, readJson } from "./api-client.js";
 
 const POLL_INTERVAL_MS = pollInterval(3000);
 
+// One read-only owner for the source-bound gate receipt shared by both stores.
+// A pending request is shared; failures clear the previous receipt instead of
+// republishing stale green. A visible Beginner panel may request the short age.
+let gateReceipt = null;
+let gateAttemptAt = 0;
+let gatePending = null;
+export function fetchSharedGateStatus(maxAge = 15000) {
+  if (gatePending) return gatePending;
+  if (gateReceipt && Date.now() - gateAttemptAt < maxAge) return Promise.resolve(gateReceipt);
+  gatePending = (async () => {
+    try {
+      const response = await fetch("/api/gate/status", {cache: "no-store"});
+      if (!response.ok) throw new Error(`Gate HTTP ${response.status}`);
+      gateReceipt = {value: await readJson(response), observedAt: Date.now(), error: null};
+    } catch (error) {
+      gateReceipt = {value: null, observedAt: 0, error: String(error)};
+    } finally {
+      gateAttemptAt = Date.now();
+      gatePending = null;
+    }
+    return gateReceipt;
+  })();
+  return gatePending;
+}
+
+
 /**
  * Deep-merge two objects (shallow merge for arrays).
  * @param {object} target
@@ -69,6 +95,10 @@ export class DashboardStateStore {
     this.lastError = null;
     this.fetching = false;
     this.lastSupplementalFetch = 0;
+    this.lastSupplementalRoute = "";
+    this.lastFallbackFetch = 0;
+    this.refreshRequested = false;
+    this.onRoute = () => { this.lastSupplementalFetch = 0; if (this.fetching) this.refreshRequested = true; else void this._fetch(); };
   }
 
   /**
@@ -134,8 +164,8 @@ export class DashboardStateStore {
       embodiment_detail: this.state.embodiment_detail || {},
       embodiment_history: this.state.embodiment_history || {},
       embodiment_connections: this.state.embodiment_connections || {},
-      components: payload.components || {},
-      parameters: payload.parameters || {},
+      components: payload.components || this.state.components || {},
+      parameters: payload.parameters || this.state.parameters || {},
       pending_changes: payload.pending_changes || {},
       change_history: payload.change_history || [],
     };
@@ -154,9 +184,16 @@ export class DashboardStateStore {
       if (!statusRes.ok) throw new Error(`HTTP ${statusRes.status}`);
       const status = await readJson(statusRes);
       this._updateFromStatus(status);
+      this.lastError = null;
+      // Do not wait for slow research/embodiment supplements to show live status.
+      this._notify();
+      const area = document.body?.dataset.currentArea || "dashboard";
+      const route = document.body?.dataset.currentRoute || "overview";
+      const routeKey = `${area}/${route}`;
+      const fallbackDue = Date.now() - this.lastFallbackFetch >= 15000 || routeKey !== this.lastSupplementalRoute;
 
       // Health and components may already be embedded; if not, fetch them.
-      if (!this.state.health || !this.state.health.problems) {
+      if (fallbackDue && (!this.state.health || !this.state.health.problems)) {
         try {
           const healthRes = await fetch("/api/health", { cache: "no-store" });
           if (healthRes.ok) {
@@ -166,7 +203,7 @@ export class DashboardStateStore {
           // ignore — status already has best-effort health
         }
       }
-      if (!this.state.components || Object.keys(this.state.components).length === 0) {
+      if (fallbackDue && (!this.state.components || Object.keys(this.state.components).length === 0)) {
         try {
           const compRes = await fetch("/api/components", { cache: "no-store" });
           if (compRes.ok) {
@@ -177,7 +214,7 @@ export class DashboardStateStore {
           // ignore
         }
       }
-      if (!this.state.parameters || Object.keys(this.state.parameters).length === 0) {
+      if (fallbackDue && (!this.state.parameters || Object.keys(this.state.parameters).length === 0)) {
         try {
           const paramRes = await fetch("/api/parameters", { cache: "no-store" });
           if (paramRes.ok) {
@@ -189,19 +226,25 @@ export class DashboardStateStore {
         }
       }
 
-      if (Date.now() - this.lastSupplementalFetch >= 15000) {
+      if (fallbackDue) this.lastFallbackFetch = Date.now();
+      if (Date.now() - this.lastSupplementalFetch >= 15000 || routeKey !== this.lastSupplementalRoute) {
+        // These detail payloads own their corresponding visible workspaces, not
+        // the globally visible status strip. Keep the last actually fetched
+        // data; refresh immediately when the user enters the relevant route.
+        const researchNeeded = ["dashboard", "science", "review", "files", "publication", "release"].includes(area) || (area === "old" && route.startsWith("science-"));
+        const embodimentNeeded = area === "wesen" || (area === "old" && (route.startsWith("wesen-") || ["dashboard-organs", "dashboard-memory"].includes(route)));
+        const skip = Promise.resolve(null);
         const [gateResult, modeResult, researchResult, embodimentResult, embodimentHistoryResult, connectionResult, pipelineResult] = await Promise.allSettled([
-          fetch("/api/gate/status", { cache: "no-store" }),
+          fetchSharedGateStatus(),
           fetch("/api/experiment/mode", { cache: "no-store" }),
-          fetch("/api/research", { cache: "no-store" }),
-          fetch("/api/embodiment/state", { cache: "no-store" }),
-          fetch("/api/embodiment/history?limit=100", { cache: "no-store" }),
-          fetch("/api/embodiment/connections", { cache: "no-store" }),
-          fetch("/api/embodiment/pipeline", { cache: "no-store" }),
+          researchNeeded ? fetch("/api/research", { cache: "no-store" }) : skip,
+          embodimentNeeded ? fetch("/api/embodiment/state", { cache: "no-store" }) : skip,
+          embodimentNeeded ? fetch("/api/embodiment/history?limit=100", { cache: "no-store" }) : skip,
+          embodimentNeeded ? fetch("/api/embodiment/connections", { cache: "no-store" }) : skip,
+          embodimentNeeded ? fetch("/api/embodiment/pipeline", { cache: "no-store" }) : skip,
         ]);
-        if (gateResult.status === "fulfilled" && gateResult.value.ok) {
-          this.state.gate = await readJson(gateResult.value);
-        }
+        this.state.gate = gateResult.status === "fulfilled" && gateResult.value.value
+          ? gateResult.value.value : {};
         if (modeResult.status === "fulfilled" && modeResult.value.ok) {
           const modeData = await readJson(modeResult.value);
           this.state.experiment_state = {
@@ -209,25 +252,26 @@ export class DashboardStateStore {
             ...modeData,
           };
         }
-        if (researchResult.status === "fulfilled" && researchResult.value.ok) {
+        if (researchResult.status === "fulfilled" && researchResult.value?.ok) {
           this.state.research = await readJson(researchResult.value);
         }
-        if (embodimentResult.status === "fulfilled" && embodimentResult.value.ok) {
+        if (embodimentResult.status === "fulfilled" && embodimentResult.value?.ok) {
           this.state.embodiment_detail = await readJson(embodimentResult.value);
         }
-        if (embodimentHistoryResult.status === "fulfilled" && embodimentHistoryResult.value.ok) {
+        if (embodimentHistoryResult.status === "fulfilled" && embodimentHistoryResult.value?.ok) {
           this.state.embodiment_history = await readJson(embodimentHistoryResult.value);
         }
-        if (connectionResult.status === "fulfilled" && connectionResult.value.ok) {
+        if (connectionResult.status === "fulfilled" && connectionResult.value?.ok) {
           this.state.embodiment_connections = await readJson(connectionResult.value);
         }
-        if (pipelineResult.status === "fulfilled" && pipelineResult.value.ok) {
+        if (pipelineResult.status === "fulfilled" && pipelineResult.value?.ok) {
           this.state.embodiment_detail = {
             ...this.state.embodiment_detail,
             pipeline: await readJson(pipelineResult.value),
           };
         }
         this.lastSupplementalFetch = Date.now();
+        this.lastSupplementalRoute = routeKey;
       }
 
       // Fetch runtime structural errors for health drawer visibility
@@ -248,6 +292,7 @@ export class DashboardStateStore {
       this._notify();
     } finally {
       this.fetching = false;
+      if (this.refreshRequested) { this.refreshRequested = false; void this._fetch(); }
     }
   }
 
@@ -258,6 +303,7 @@ export class DashboardStateStore {
     if (this.pollTimer) return;
     this._fetch();
     this.pollTimer = setInterval(() => this._fetch(), POLL_INTERVAL_MS);
+    window.addEventListener("mhrn:route", this.onRoute);
   }
 
   /**
@@ -267,6 +313,7 @@ export class DashboardStateStore {
     if (this.pollTimer) {
       clearInterval(this.pollTimer);
       this.pollTimer = null;
+      window.removeEventListener("mhrn:route", this.onRoute);
     }
   }
 

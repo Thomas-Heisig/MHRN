@@ -49,7 +49,7 @@ jobs:
               echo
               echo "Status: **NOT CONFIGURED**"
               echo
-              echo "Add repository Actions secret `HF_TOKEN` to activate automatic publication."
+              printf '%s\n' 'Add repository Actions secret `HF_TOKEN` to activate automatic publication.'
             } >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
@@ -207,6 +207,6 @@ jobs:
             echo "- Source: https://huggingface.co/ThomasHeisig/MHRN"
             echo "- Space: https://huggingface.co/spaces/ThomasHeisig/MHRN-Space"
             echo "- Research data: https://huggingface.co/datasets/ThomasHeisig/MHRN-Research-Data"
-            echo "- Canonical GitHub SHA: `${GITHUB_SHA}`"
+            printf -- '- Canonical GitHub SHA: `%s`\n' "$GITHUB_SHA"
             echo "- Rolling mirrors exclude raw experiment DATA blobs; citable raw DATA remains in canonical/DOI archives."
           } >> "$GITHUB_STEP_SUMMARY"

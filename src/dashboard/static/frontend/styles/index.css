@@ -3,7 +3,8 @@
 @import url("./observational-canvas.css");
 @import url("./scientific-metrics.css");
 @import url("./workspace-architecture.css?v=cockpit-20261229");
-@import url("./experiment-lab.css?v=research-popup-20260920a");
+@import url("./experiment-lab.css?v=model-lab-20270101");
+@import url("./model-lab.css?v=20270101");
 @import url("./runtime-neuron.css");
 @import url("./small-snn.css");
 @import url("./publication-reader.css");
@@ -12,3 +13,4 @@
 @import url("./publication-imprint.css");
 @import url("./publication-explainer.css");
 @import url("./learning-prep.css");
+@import url("./beginner-mode.css?v=beginner-20261230");

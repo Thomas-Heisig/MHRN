@@ -1,6 +1,6 @@
 # MHRN Research Catalog
 
-*Generiert am 2026-12-30*
+*Generiert am 2027-01-01*
 
 ## Übersicht
 

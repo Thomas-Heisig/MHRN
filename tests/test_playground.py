@@ -361,7 +361,7 @@ def test_session_size_limit_is_enforced(
         record_session("PG-OVERSIZE", payload, root=tmp_path / "sessions")
 
 
-def test_session_retention_prunes_expired_files(
+def test_session_retention_archives_expired_files(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     root = tmp_path / "sessions"
@@ -373,8 +373,11 @@ def test_session_retention_prunes_expired_files(
     import os
 
     os.utime(old, (expired, expired))
-    session_recorder._prune_sessions(root, now=expired + 2 * 24 * 60 * 60)
+    session_recorder._archive_eligible_sessions(root, now=expired + 2 * 24 * 60 * 60)
     assert not old.exists()
+    assert (root / session_recorder.ARCHIVE_DIR / old.name).read_text(
+        encoding="utf-8"
+    ) == "{}"
 
 
 def test_pan_catalog_is_explicitly_exploratory() -> None:

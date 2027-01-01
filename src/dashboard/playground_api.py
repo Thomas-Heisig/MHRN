@@ -555,8 +555,16 @@ def _start_playground_job(
         try:
             result = operation()
             with _PLAYGROUND_JOBS_LOCK:
-                job.status = "cancelled" if token.is_cancelled else "completed"
-                job.result = result if not token.is_cancelled else None
+                # A late cancellation after a fully completed run must not
+                # contradict the durable result. Earlier observed cancellation
+                # raises before the service publishes a completed ensemble.
+                completed_run = (
+                    route == "/api/playground/run"
+                    and result.get("run_status") == "completed"
+                )
+                cancelled = token.is_cancelled and not completed_run
+                job.status = "cancelled" if cancelled else "completed"
+                job.result = None if cancelled else result
         except RunCancelled:
             with _PLAYGROUND_JOBS_LOCK:
                 job.status = "cancelled"
@@ -961,7 +969,9 @@ def _cuda_recurrent_parity(payload: Mapping[str, object]) -> dict[str, object]:
     }
 
 
-def get_playground(path: str) -> dict[str, object] | None:
+def get_playground(
+    path: str, query: Mapping[str, list[str]] | None = None
+) -> dict[str, object] | None:
     if path.startswith("/api/playground/jobs/"):
         job_id = path.rsplit("/", 1)[-1]
         if job_id:
@@ -972,7 +982,13 @@ def get_playground(path: str) -> dict[str, object] | None:
     if path == "/api/playground/integration":
         return integration_catalog()
     if path == "/api/playground/sessions":
-        return service.sessions()
+        values = query or {}
+        try:
+            page = int(values.get("page", ["1"])[0])
+            limit = int(values.get("limit", ["100"])[0])
+        except (ValueError, IndexError) as exc:
+            raise ValueError("invalid Playground session pagination") from exc
+        return service.sessions(page=page, limit=limit)
     if path.startswith("/api/playground/sessions/"):
         session_id = path[len("/api/playground/sessions/") :]
         return service.replay(session_id)
@@ -1096,6 +1112,8 @@ def post_playground(
             "scientific_evidence": False,
             "session_id": session_id,
             "state": _LIVE_DAEMON.get(session_id).snapshot(),
+            "live_mode": "embodied" if config.sandbox_enabled else "neural",
+            "config": config.to_dict(),
         }
 
     parts = _live_parts(path)
@@ -1148,7 +1166,20 @@ def post_playground(
                     sandbox = PANEmbodiedSandboxSession(session)
                     _LIVE_SANDBOXES[session_id] = sandbox
             ticks = _payload_int(payload, "ticks", 1)
-            return {"session_id": session_id, **sandbox.step(ticks)}
+            include_topology = payload.get("include_topology", True) is not False
+            # One request changes the neural and physical state coherently.
+            # The live session uses an RLock, so its inner step calls can nest.
+            with session.lock:
+                result = sandbox.step(ticks, include_topology=include_topology)
+                # Body state has advanced and its reward may have queued the
+                # next input. Read updated queue depth without another step.
+                pan = cast(dict[str, object], result["pan"])
+                snapshot = session.snapshot()
+                pan["input_queue_depth"] = snapshot["input_queue_depth"]
+                pan["state_digest"] = snapshot["state_digest"]
+                if pan["tick"] != snapshot["tick"]:
+                    raise RuntimeError("incoherent live embodiment tick")
+            return {"session_id": session_id, **result}
         if action == "stop":
             with _LIVE_LOCK:
                 _LIVE_SANDBOXES.pop(session_id, None)

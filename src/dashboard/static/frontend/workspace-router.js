@@ -1,6 +1,7 @@
 "use strict";
 
 import { COCKPIT_LAYOUT, buildCockpitRegistry, routeHash, parseRouteHash } from "./cockpit-navigation.js";
+import { initBeginnerMode } from "./beginner-mode.js";
 import { initCockpitOverview, cockpitQuestionEntries, focusCockpitQuestion } from "./cockpit-overview.js";
 
 const STORAGE_KEY = "mhrn-workspace-router-v1";
@@ -1002,6 +1003,7 @@ export function initWorkspaceRouter() {
   };
   window.addEventListener("popstate", restoreLinkedRoute);
   window.addEventListener("hashchange", restoreLinkedRoute);
+  initBeginnerMode(selectRoute);
   initCockpitOverview(selectRoute);
 
   // MutationObserver: re-apply visibility after DOM changes (e.g. dynamically loaded modules)

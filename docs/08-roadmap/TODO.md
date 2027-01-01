@@ -1,10 +1,12 @@
 # MHRN Current TODO
 
 **Canonical active TODO for `develop`; `main` is release-only**
-**Baseline:** `mhrn-core 0.6.0a9`
-**Status review:** 2026-12-30
+**Baseline:** `mhrn-core 0.6.0a10` (development candidate, not released)
+**Published baseline:** `mhrn-core 0.6.0a9`
+**Status review:** 2027-01-01
 **Alpha.8 release-blocking backlog:** **0** (historical release baseline)
 **Alpha.9 scoped release-blocking backlog:** **0** (published scoped pre-release; unrestricted global distribution remains blocked)
+**Alpha.10 candidate:** exact cumulative CI/source verification and maintainer release gating pending; not unrestricted distribution.
 
 Status markers distinguish implementation work from scientific conclusions:
 
@@ -53,6 +55,19 @@ The next work is bounded by separate freeze, authorization and review gates:
   - [ ] Add the remaining recurrent/plastic/sparse workloads, an appropriate
     restricted adapter and separately measured build, initialization,
     simulation and memory phases before calling the full suite complete.
+    - [x] Add a fixed four-cell recurrent Brian 2 `Synapses` engineering adapter,
+      with explicit integer-delay mapping and bounded state/spike/delivery parity.
+      It does not activate a research protocol or change the prior fixed-delay
+      fixture; see the [candidate scope](../../research/verification/simulator_benchmarks/README.md).
+    - [x] Add an explicit single-tier sparse executor against the existing locked
+      suite, host-memory preflight and non-overwriting report; formal/large-tier
+      execution and review remain separate.
+    - [x] Add distinct build, initialization and simulation/capture timers in
+      the existing native plastic benchmark, retaining historical metric names
+      and declaring that the Python memory peak covers setup only.
+    - [ ] Execute the locked sparse tiers on the authorized local host, expand
+      reference/plastic parity beyond the fixed fixture, measure runtime/OS
+      memory comparably and review any formal study separately.
 
 ## Remaining gates from completed preparation groups
 
@@ -530,5 +545,6 @@ Every external record must link back to the exact canonical source/data freeze. 
 - [x] Verify corresponding public [Zenodo software DOI](https://doi.org/10.5281/zenodo.25792552) and [DataCite record](https://api.datacite.org/dois/10.5281/zenodo.25792552) registered with Heisig, Thomas, correct ORCID and preserved concept DOI. Provider reports archive MD5 `8102eaa8d235e11bf2a7a6944fec966b`; archive bytes were not independently compared. No experiment or manuscript DOI implied.
 - [x] Verify [Hugging Face publication workflow](https://github.com/Thomas-Heisig/MHRN/actions/runs/52749540273) returned successful uploads for source, Space and dataset; independently verify [dataset manifest](https://huggingface.co/datasets/ThomasHeisig/MHRN-Research-Data/blob/main/MIRROR_MANIFEST.json), [signed dataset head](https://huggingface.co/datasets/ThomasHeisig/MHRN-Research-Data/commit/2361a65a213735f8efb7e65f5b73aebef7928572) and [signed Space head](https://huggingface.co/spaces/ThomasHeisig/MHRN-Space/commit/b6dc6fc2a0120cacd913c212f94f624805b2e44b) against exact canonical source. The public model card matches, model source files stay gated and Space remains paused; no raw DATA were included in the rolling mirror manifest.
 - [ ] Review the six stale Space files absent from the current canonical source (`.lla-embeddings.json`, `.lla-index.json`, `.lla-profile.json`, `.publication-integration-result.json`, `huggin.ps1`, `noop`) and establish an explicit reviewed allowlist/cleanup procedure. No remote deletions until provenance, visibility, backups and owner approval are settled; incremental upload does not prune old paths.
-- [ ] Correct the shell summary line in `.github/workflows/sync-huggingface.yml` (backtick substitution around `${GITHUB_SHA}` executes the SHA as a command after successful upload); use a literal single-quoted `printf` format and test summary output independently without re-uploading.
+  - [x] Review exact public path metadata and document the fail-closed allowlist, backup, drift and owner-approval procedure ([candidate review](../07-changelog/2027-01-01_HF_SPACE_CLEANUP_REVIEW.md)); actual cleanup remains open.
+- [x] Correct the shell summary line in `.github/workflows/sync-huggingface.yml` (backtick substitution around `${GITHUB_SHA}` executed the SHA as a command after successful upload); use literal single-quoted `printf` formats and test output independently without re-uploading.
 - [ ] Verify Alpha.9 indexing in OpenAIRE and Software Heritage separately; previous verified records remain historical. Verify the GitHub/Zenodo/ORCID linkage and DOI auto-update permissions through actual account inspection if authorized.
