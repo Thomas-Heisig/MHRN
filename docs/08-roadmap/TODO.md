@@ -53,6 +53,19 @@ The next work is bounded by separate freeze, authorization and review gates:
   - [ ] Add the remaining recurrent/plastic/sparse workloads, an appropriate
     restricted adapter and separately measured build, initialization,
     simulation and memory phases before calling the full suite complete.
+    - [x] Add a fixed four-cell recurrent Brian 2 `Synapses` engineering adapter,
+      with explicit integer-delay mapping and bounded state/spike/delivery parity.
+      It does not activate a research protocol or change the prior fixed-delay
+      fixture; see the [candidate scope](../../research/verification/simulator_benchmarks/README.md).
+    - [x] Add an explicit single-tier sparse executor against the existing locked
+      suite, host-memory preflight and non-overwriting report; formal/large-tier
+      execution and review remain separate.
+    - [x] Add distinct build, initialization and simulation/capture timers in
+      the existing native plastic benchmark, retaining historical metric names
+      and declaring that the Python memory peak covers setup only.
+    - [ ] Execute the locked sparse tiers on the authorized local host, expand
+      reference/plastic parity beyond the fixed fixture, measure runtime/OS
+      memory comparably and review any formal study separately.
 
 ## Remaining gates from completed preparation groups
 
