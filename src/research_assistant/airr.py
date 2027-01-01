@@ -276,6 +276,8 @@ def _role_prompt(
         "analysis and its deterministic result. If the packet contains only descriptive "
         "statistics, describe differences only as descriptive effects or differences and "
         "state that statistical significance was not tested.\n"
+        "A DATA projection marking statistics or run previews as omitted leaves "
+        "them unknown here; never treat omitted values as zero or negative results.\n"
         + design_instruction
         + review_instruction
         + f"Prior role outputs: {json.dumps(context, sort_keys=True)}\n"

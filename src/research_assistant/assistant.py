@@ -36,7 +36,16 @@ class ResearchAssistant:
         statistics_path = (
             self._root / "experiments" / experiment_id / "analysis" / "statistics.json"
         )
-        if data is not None and statistics_path.is_file():
+        # Do not silently restore deliberately omitted statistics in a bounded
+        # DATA v2 projection. Older/legacy packets keep their compatibility path.
+        if (
+            data is not None
+            and not (
+                data.get("generated_by") == "deterministic_research_data_v2"
+                and isinstance(data.get("projection"), dict)
+            )
+            and statistics_path.is_file()
+        ):
             data = dict(data)
             data["statistics"] = self._read_json(
                 str(statistics_path.relative_to(self._root))
@@ -311,6 +320,7 @@ class ResearchAssistant:
             "Do not infer biological meaning from engineering metrics unless their operational definition is supplied. Distinguish deterministic replication from statistically independent samples. "
             "Report exact numerical results whenever available, including n, seeds, ticks, condition-wise values, absolute differences, ratios and timing. Include equations in plain LaTeX strings for every derived metric and define each symbol. "
             "State missing definitions, missing controls, missing variance/statistics, provenance limitations and alternative explanations explicitly. "
+            "A DATA projection marking statistics or run previews as omitted leaves them unknown here; never treat omitted values as zero or negative results. "
             "Do not issue commands, decide evidence, approve claims, or answer a research question with scientific authority."
         )
         writer = (

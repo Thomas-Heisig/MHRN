@@ -1,3 +1,4 @@
+import { visiblePoll } from "../core/polling-governor.js";
 "use strict";
 
 const REFRESH_MS = 5000;
@@ -77,10 +78,11 @@ async function refresh() {
   }
 }
 
+const visibleRefresh = visiblePoll(refresh, "#stage5-integrated-nervous-system");
 export function initIntegratedNervousSystem() {
-  void refresh();
+  void visibleRefresh();
   if (timer) return;
-  timer = window.setInterval(refresh, REFRESH_MS);
+  timer = window.setInterval(visibleRefresh, REFRESH_MS);
   window.addEventListener("beforeunload", () => {
     if (timer) clearInterval(timer);
     timer = null;

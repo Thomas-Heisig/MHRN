@@ -1,8 +1,9 @@
 # MHRN Development Roadmap
 
 **Canonical roadmap for active `develop`; `main` is release-only**  
-**Baseline:** `mhrn-core 0.6.0a9`
-**Updated:** 2026-12-29
+**Baseline:** `mhrn-core 0.6.0a10` (development candidate, not released)
+**Published baseline:** `mhrn-core 0.6.0a9`
+**Updated:** 2027-01-01
 
 **Status correction:** the 2026-12-29 hardware acceptance documents bounded
 RTX 3060 engineering passes. They do not update the 2026-10-17 Alpha.8 release

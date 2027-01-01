@@ -113,3 +113,34 @@ def test_build_packet_bounds_large_raw_sequences_for_analysis_prompt(
     assert len(tail) == 8
     assert len(packet.to_json()) < 20_000
     assert json.loads(data_path.read_text(encoding="utf-8")) == raw_runs
+
+
+def test_bounded_data_v2_packet_does_not_restore_omitted_statistics(
+    tmp_path: Path,
+) -> None:
+    _write_research_fixture(tmp_path)
+    experiment = tmp_path / "experiments/EXP-STDP-0001"
+    manifest_path = experiment / "manifest.json"
+    manifest = json.loads(manifest_path.read_text())
+    manifest["artifacts"]["ai_packet"] = "analysis/ai_packet.json"
+    manifest_path.write_text(json.dumps(manifest))
+    analysis = experiment / "analysis"
+    analysis.mkdir()
+    (analysis / "ai_packet.json").write_text(
+        json.dumps(
+            {
+                "generated_by": "deterministic_research_data_v2",
+                "schema_version": "2.0",
+                "statistics": None,
+                "run_preview": None,
+                "projection": {"mode": "raw_index_only", "statistics_omitted": True},
+            }
+        )
+    )
+    (analysis / "statistics.json").write_text(
+        json.dumps({"must_not_rehydrate": "x" * 1024 * 1024})
+    )
+    packet = ResearchAssistant(tmp_path).build_packet("EXP-STDP-0001")
+    assert packet.data is not None
+    assert packet.data["statistics"] is None
+    assert "must_not_rehydrate" not in packet.to_json()

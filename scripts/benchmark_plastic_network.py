@@ -53,11 +53,16 @@ def estimate_peak_bytes(neuron_count: int, synapse_count: int) -> int:
 
 
 def _build_network(
-    neuron_count: int, synapse_count: int, seed: int
+    neuron_count: int,
+    synapse_count: int,
+    seed: int,
+    *,
+    phases: dict[str, float] | None = None,
 ) -> tuple[Any, list[int], list[int]]:
     from src.core.network import Brain5DConfig, NeuralNetwork
     from src.core.spatial_index import linear_to_5d
 
+    build_started = time.perf_counter()
     side = math.ceil(neuron_count ** (1.0 / 5.0))
     while side**5 < neuron_count:
         side += 1
@@ -80,6 +85,9 @@ def _build_network(
         }
     )
     network = NeuralNetwork(config, random.Random(seed))
+    if phases is not None:
+        phases["build_seconds"] = time.perf_counter() - build_started
+    initialization_started = time.perf_counter()
     neuron_ids = [
         network.add_neuron(linear_to_5d(index, dimensions))
         for index in range(neuron_count)
@@ -101,6 +109,10 @@ def _build_network(
         for edge_index in range(degree):
             target_id = target_ids[(first_target + edge_index) % len(target_ids)]
             network.connect(source_id, target_id, weight=INITIAL_WEIGHT, delay=1)
+    if phases is not None:
+        phases["topology_initialization_seconds"] = (
+            time.perf_counter() - initialization_started
+        )
     return network, source_ids, target_ids
 
 
@@ -267,19 +279,25 @@ def run_benchmark(
         },
     }
 
+    phases: dict[str, float] = {}
     tracemalloc.start()
     setup_started = time.perf_counter()
     try:
         network, source_ids, target_ids = _build_network(
-            neuron_count, synapse_count, seed
+            neuron_count, synapse_count, seed, phases=phases
         )
+        learning_started = time.perf_counter()
         learning = LearningEngine(network, learning_config)
         learning.attach()
+        phases["learning_initialization_seconds"] = (
+            time.perf_counter() - learning_started
+        )
         _, peak_bytes = tracemalloc.get_traced_memory()
     finally:
         tracemalloc.stop()
     setup_seconds = time.perf_counter() - setup_started
 
+    diagnostics_started = time.perf_counter()
     initial_weights = {
         (source_id, synapse.target_id): synapse.weight
         for source_id, outgoing in network.synapses.items()
@@ -292,6 +310,9 @@ def run_benchmark(
                 incoming_degree.get(synapse.target_id, 0) + 1
             )
 
+    phases["diagnostic_initialization_seconds"] = (
+        time.perf_counter() - diagnostics_started
+    )
     estimated_synapse_candidate_visits = 0
     source_spikes = 0
     target_spikes = 0
@@ -382,6 +403,17 @@ def run_benchmark(
         "tracemalloc_peak_bytes": int(peak_bytes),
         "memory_budget_bytes": memory_budget_bytes,
         "setup_seconds": setup_seconds,
+        "build_seconds": phases["build_seconds"],
+        "initialization_seconds": phases["topology_initialization_seconds"]
+        + phases["learning_initialization_seconds"]
+        + phases["diagnostic_initialization_seconds"],
+        "initialization_breakdown": {
+            key: value for key, value in phases.items() if key != "build_seconds"
+        },
+        "simulation_and_capture_seconds": elapsed_seconds,
+        "codegen_seconds": None,
+        "python_setup_peak_bytes": int(peak_bytes),
+        "memory_scope": "tracemalloc setup only; excludes diagnostic initialization and simulation; not OS RSS",
         "simulation_seconds": elapsed_seconds,
         "core_step_seconds": core_step_seconds,
         "ticks_per_second": epochs * 2 / elapsed_seconds if elapsed_seconds else None,

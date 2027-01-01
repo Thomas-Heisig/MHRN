@@ -146,6 +146,8 @@ AI assistance materially supports coding, research leads, criticism, test design
 
 **Separate editorial review candidate (not the current edition):** [proposed eleven-part reading edition](research/publications/2026-12-29_recursive-epistemics_revision-candidate/README.md), [complete question roadmap](research/publications/2026-12-29_recursive-epistemics_revision-candidate/RESEARCH_ROADMAP.md) and [additional gate protocol proposal](research/publications/2026-12-29_recursive-epistemics_revision-candidate/GATE_PROTOCOL_PROPOSAL.md). These files are a human-reviewable draft only; the official publication pointer and scientific status are unchanged.
 
+**Reader revision (editorial draft, 30 December; contextual update 1 January):** [overview and three reading paths](research/publications/2026-12-30_mhrn-reader-revision/README.md), [complete topic index](research/publications/2026-12-30_mhrn-reader-revision/THEMENREGISTER.md) and [separate dated result update](research/publications/2026-12-30_mhrn-reader-revision/NACHTRAG_2027-01-01.md). Original editions, registered evidence and live publication selection remain unchanged. The V38 archive count is historical, not the current campaign counter.
+
 <!-- publication-current-1.8 -->
 The scientific work is documented in *Recursive Epistemics / Rekursive Epistemik*, **Edition 1.8 WIP**. Its eleven-part structure integrates the research genealogy, technical concept, empirical programme, infrastructure, epistemology, authorship, ethics, synthesis and open research. This is a scientific working manuscript, not software version 2.0, a peer-review certificate or an evidence decision.
 
@@ -162,8 +164,8 @@ Publication lineage: 1.8 current WIP → 1.7 predecessor → 1.5 frozen empirica
 | Research object | Resource and scope |
 | --- | --- |
 | Source code | [GitHub — Thomas-Heisig/MHRN](https://github.com/Thomas-Heisig/MHRN) — canonical source/history |
-| Published software | [v0.6.0-alpha.8](https://github.com/Thomas-Heisig/MHRN/releases/tag/v0.6.0-alpha.8), published pre-release source `466ae6e87de276549cff5a7ef52c55419843ace7`; authoritative [historical release record](releases/v0.6.0-alpha.8.json); [Alpha.9 candidate](releases/current.json) |
-| Software archive | [Zenodo v0.6.0-alpha.8](https://zenodo.org/records/23437187), [version DOI 10.5281/zenodo.23437187](https://doi.org/10.5281/zenodo.23437187), [concept DOI 10.5281/zenodo.22860682](https://doi.org/10.5281/zenodo.22860682); [Alpha.7](https://doi.org/10.5281/zenodo.23138847) |
+| Published software | [v0.6.0-alpha.9](https://github.com/Thomas-Heisig/MHRN/releases/tag/v0.6.0-alpha.9), published scoped source/native-installer pre-release tag `cd2f242636b85256c2de35467c7a684fa70f7309`; [release record](releases/v0.6.0-alpha.9.json); [historical Alpha.8](releases/v0.6.0-alpha.8.json). Global unrestricted distribution remains blocked. |
+| Software archive | [Zenodo v0.6.0-alpha.9](https://zenodo.org/records/25792552), [version DOI 10.5281/zenodo.25792552](https://doi.org/10.5281/zenodo.25792552), [concept DOI 10.5281/zenodo.22860682](https://doi.org/10.5281/zenodo.22860682); previous [Alpha.8](https://doi.org/10.5281/zenodo.23437187), [Alpha.7](https://doi.org/10.5281/zenodo.23138847) |
 | Scientific manuscript | [Publication citation metadata](research/publications/2026-09-17_recursive-epistemics_v1.8/CITATION.cff); separate publication DOI pending |
 | Research data | [Rolling research-data mirror](https://huggingface.co/datasets/ThomasHeisig/MHRN-Research-Data), not an immutable experiment DOI deposit |
 | Researcher identity | [Thomas Heisig, ORCID 0009-0002-9589-1872](https://orcid.org/0009-0002-9589-1872) |

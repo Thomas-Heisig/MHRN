@@ -12,14 +12,31 @@ function escapeHtml(value) {
   }[character]));
 }
 
+function hasScore(value) {
+  return typeof value === "number" && Number.isFinite(value);
+}
+
+function averageScientificScore(stages) {
+  return stages.length && stages.every((stage) => hasScore(stage.score))
+    ? stages.reduce((sum, stage) => sum + stage.score, 0) / stages.length
+    : null;
+}
+
+function scientificStageBar(score) {
+  return hasScore(score)
+    ? '<span class="scientific-stage-bar"><span class="scientific-stage-fill" style="width:' + percent(score) + '"></span></span>'
+    : '<span class="scientific-stage-bar" aria-label="Nicht bewertet"></span>';
+}
+
 function percent(value) {
+  if (!hasScore(value)) return "nicht bewertet";
   const pct = Math.round(Math.max(0, Math.min(1, Number(value) || 0)) * 1000) / 10;
   return `${Number.isInteger(pct) ? pct.toFixed(0) : pct.toFixed(1)}%`;
 }
 
 function statusMarkup(status) {
-  const label = String(status ?? "open");
-  const key = label.toLowerCase();
+  const key = String(status ?? "open").toLowerCase();
+  const label = key === "unassessed" ? "nicht bewertet" : String(status ?? "open");
   const marker = SCIENTIFIC_STATUS_MARKERS[key] || "·";
   const classKey = Object.prototype.hasOwnProperty.call(SCIENTIFIC_STATUS_MARKERS, key) ? key : "unknown";
   return `<span class="scientific-status-mark scientific-status-${classKey}">${marker}</span><span>${escapeHtml(label)}</span>`;
@@ -220,7 +237,7 @@ function renderScientificProgress(data) {
   if (!host) return;
   injectStyles();
   const stages = Array.isArray(data.stages) ? data.stages : [];
-  const overall = stages.length ? stages.reduce((sum, stage) => sum + (Number(stage.score) || 0), 0) / stages.length : 0;
+  const overall = averageScientificScore(stages);
 
   host.innerHTML = `<section id="scientific-progress-timeline" class="scientific-progress-panel" aria-labelledby="scientific-progress-title">
     <header class="scientific-progress-head">
@@ -234,7 +251,7 @@ function renderScientificProgress(data) {
     <div class="scientific-progress-track" role="list" aria-label="Wissenschaftliche Reife je Entwicklungsstufe">
       ${stages.map((stage) => `<button type="button" class="scientific-stage-node ${stage.stage === 6 ? "is-selected" : ""}" data-scientific-stage="${stage.stage}" role="listitem" title="Stufe ${stage.stage}: ${escapeHtml(stage.name)}">
         <span class="scientific-stage-number">STUFE ${stage.stage}</span><span class="scientific-stage-name">${escapeHtml(stage.name)}</span>
-        <span class="scientific-stage-bar"><span class="scientific-stage-fill" style="width:${percent(stage.score)}"></span></span>
+        ${scientificStageBar(stage.score)}
         <span class="scientific-stage-meta"><b>${percent(stage.score)}</b><em>${statusMarkup(stage.status)}</em></span>
       </button>`).join("")}
     </div>

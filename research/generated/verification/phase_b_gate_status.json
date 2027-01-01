@@ -3,143 +3,144 @@
     "artifact": "tests/test_baseline.json",
     "collection_errors": 0,
     "failed": 0,
-    "passed": 2459,
+    "gate_a_node_receipt_sha256": "e1a0bc33d2892e98872970030d69edb54936e5099925e8d034425b65be1763b8",
+    "passed": 2637,
     "python": "3.13.18",
-    "skipped": 69
+    "skipped": 70
   },
   "continuous_integration": {
     "conclusion": "success",
     "event": "push",
     "head_branch": "develop",
-    "head_sha": "cfa75d5150309a6ddc82463ab3d9275d1241f11e",
+    "head_sha": "17c3dea2ee28c5c620a272dcb45f2d4e8eddd3ab",
     "jobs": {
       "browser": {
         "conclusion": "success",
-        "head_sha": "cfa75d5150309a6ddc82463ab3d9275d1241f11e",
-        "id": 163242193742,
+        "head_sha": "17c3dea2ee28c5c620a272dcb45f2d4e8eddd3ab",
+        "id": 164527868176,
         "run_attempt": 1,
-        "run_id": 52743454679,
+        "run_id": 53131142138,
         "status": "completed"
       },
       "build": {
         "conclusion": "success",
-        "head_sha": "cfa75d5150309a6ddc82463ab3d9275d1241f11e",
-        "id": 163246329030,
+        "head_sha": "17c3dea2ee28c5c620a272dcb45f2d4e8eddd3ab",
+        "id": 164531252251,
         "run_attempt": 1,
-        "run_id": 52743454679,
+        "run_id": 53131142138,
         "status": "completed"
       },
       "catalog-audit": {
         "conclusion": "success",
-        "head_sha": "cfa75d5150309a6ddc82463ab3d9275d1241f11e",
-        "id": 163242194026,
+        "head_sha": "17c3dea2ee28c5c620a272dcb45f2d4e8eddd3ab",
+        "id": 164527868334,
         "run_attempt": 1,
-        "run_id": 52743454679,
+        "run_id": 53131142138,
         "status": "completed"
       },
       "ci-status": {
         "conclusion": "success",
-        "head_sha": "cfa75d5150309a6ddc82463ab3d9275d1241f11e",
-        "id": 163247728120,
+        "head_sha": "17c3dea2ee28c5c620a272dcb45f2d4e8eddd3ab",
+        "id": 164532036292,
         "run_attempt": 1,
-        "run_id": 52743454679,
+        "run_id": 53131142138,
         "status": "completed"
       },
       "cuda-ptxas": {
         "conclusion": "success",
-        "head_sha": "cfa75d5150309a6ddc82463ab3d9275d1241f11e",
-        "id": 163242193771,
+        "head_sha": "17c3dea2ee28c5c620a272dcb45f2d4e8eddd3ab",
+        "id": 164527868253,
         "run_attempt": 1,
-        "run_id": 52743454679,
+        "run_id": 53131142138,
         "status": "completed"
       },
       "docker": {
         "conclusion": "success",
-        "head_sha": "cfa75d5150309a6ddc82463ab3d9275d1241f11e",
-        "id": 163246872438,
+        "head_sha": "17c3dea2ee28c5c620a272dcb45f2d4e8eddd3ab",
+        "id": 164531517798,
         "run_attempt": 1,
-        "run_id": 52743454679,
+        "run_id": 53131142138,
         "status": "completed"
       },
       "docs": {
         "conclusion": "success",
-        "head_sha": "cfa75d5150309a6ddc82463ab3d9275d1241f11e",
-        "id": 163242193743,
+        "head_sha": "17c3dea2ee28c5c620a272dcb45f2d4e8eddd3ab",
+        "id": 164527868151,
         "run_attempt": 1,
-        "run_id": 52743454679,
+        "run_id": 53131142138,
         "status": "completed"
       },
       "fe-contracts": {
         "conclusion": "success",
-        "head_sha": "cfa75d5150309a6ddc82463ab3d9275d1241f11e",
-        "id": 163242193379,
+        "head_sha": "17c3dea2ee28c5c620a272dcb45f2d4e8eddd3ab",
+        "id": 164527868380,
         "run_attempt": 1,
-        "run_id": 52743454679,
+        "run_id": 53131142138,
         "status": "completed"
       },
       "large-storage": {
         "conclusion": "skipped",
-        "head_sha": "cfa75d5150309a6ddc82463ab3d9275d1241f11e",
-        "id": 163242196095,
+        "head_sha": "17c3dea2ee28c5c620a272dcb45f2d4e8eddd3ab",
+        "id": 164527869670,
         "run_attempt": 1,
-        "run_id": 52743454679,
+        "run_id": 53131142138,
         "status": "completed"
       },
       "lint-format": {
         "conclusion": "success",
-        "head_sha": "cfa75d5150309a6ddc82463ab3d9275d1241f11e",
-        "id": 163242193782,
+        "head_sha": "17c3dea2ee28c5c620a272dcb45f2d4e8eddd3ab",
+        "id": 164527868165,
         "run_attempt": 1,
-        "run_id": 52743454679,
+        "run_id": 53131142138,
         "status": "completed"
       },
       "scientific-integrity": {
         "conclusion": "success",
-        "head_sha": "cfa75d5150309a6ddc82463ab3d9275d1241f11e",
-        "id": 163242193865,
+        "head_sha": "17c3dea2ee28c5c620a272dcb45f2d4e8eddd3ab",
+        "id": 164527868327,
         "run_attempt": 1,
-        "run_id": 52743454679,
+        "run_id": 53131142138,
         "status": "completed"
       },
       "security": {
         "conclusion": "success",
-        "head_sha": "cfa75d5150309a6ddc82463ab3d9275d1241f11e",
-        "id": 163242193891,
+        "head_sha": "17c3dea2ee28c5c620a272dcb45f2d4e8eddd3ab",
+        "id": 164527868242,
         "run_attempt": 1,
-        "run_id": 52743454679,
+        "run_id": 53131142138,
         "status": "completed"
       },
       "tests (3.13)": {
         "conclusion": "success",
-        "head_sha": "cfa75d5150309a6ddc82463ab3d9275d1241f11e",
-        "id": 163242193760,
+        "head_sha": "17c3dea2ee28c5c620a272dcb45f2d4e8eddd3ab",
+        "id": 164527868162,
         "run_attempt": 1,
-        "run_id": 52743454679,
+        "run_id": 53131142138,
         "status": "completed"
       },
       "type-check": {
         "conclusion": "success",
-        "head_sha": "cfa75d5150309a6ddc82463ab3d9275d1241f11e",
-        "id": 163242193874,
+        "head_sha": "17c3dea2ee28c5c620a272dcb45f2d4e8eddd3ab",
+        "id": 164527868457,
         "run_attempt": 1,
-        "run_id": 52743454679,
+        "run_id": 53131142138,
         "status": "completed"
       },
       "wave4-contracts": {
         "conclusion": "success",
-        "head_sha": "cfa75d5150309a6ddc82463ab3d9275d1241f11e",
-        "id": 163242194032,
+        "head_sha": "17c3dea2ee28c5c620a272dcb45f2d4e8eddd3ab",
+        "id": 164527867873,
         "run_attempt": 1,
-        "run_id": 52743454679,
+        "run_id": 53131142138,
         "status": "completed"
       }
     },
     "repository": "Thomas-Heisig/MHRN",
     "run_attempt": 1,
-    "run_id": 52743454679,
-    "run_number": 2875,
+    "run_id": 53131142138,
+    "run_number": 2927,
     "status": "completed",
-    "workflow": "Continuous Integration #2875",
+    "workflow": "Continuous Integration #2927",
     "workflow_id": 335739565,
     "workflow_name": "Continuous Integration",
     "workflow_path": ".github/workflows/ci.yml"
@@ -147,10 +148,10 @@
   "final_validation": {
     "command": "python scripts/generate_baseline.py",
     "failed": 0,
-    "passed": 2459,
-    "skipped": 69
+    "passed": 2637,
+    "skipped": 70
   },
-  "generated": "2026-12-30T12:05:29.379735+00:00",
+  "generated": "2027-01-01T11:47:10.814792+00:00",
   "limitations": [
     "Scientific evidence status remains independent from release engineering readiness.",
     "External Hugging Face proxy smoke remains non-blocking operational follow-up."
@@ -173,8 +174,8 @@
     "overall": "passed"
   },
   "source_freeze": {
-    "commit": "cfa75d5150309a6ddc82463ab3d9275d1241f11e",
-    "tested_tree_digest": "b675c18d706e3c19efaa1b75ac9bf8df746dc35d6d0443acae873b2c366f3262"
+    "commit": "17c3dea2ee28c5c620a272dcb45f2d4e8eddd3ab",
+    "tested_tree_digest": "2dca9308ca5f38e15a43e4ae160fbe05cb702706f63aa8fb04548c23a7c5aeb3"
   },
   "status": "verified",
   "verification_artifacts": [
@@ -221,9 +222,9 @@
     },
     "environment_receipt_sha256": "d73928a264a2938bf2cf3b2966ba1367dd2d2280f424524eb35381ee20004c13",
     "proof_status": "generated",
-    "run_id": 52745612768,
-    "run_number": 201,
-    "source_commit": "cfa75d5150309a6ddc82463ab3d9275d1241f11e",
-    "workflow_sha": "cfa75d5150309a6ddc82463ab3d9275d1241f11e"
+    "run_id": 53133531393,
+    "run_number": 213,
+    "source_commit": "17c3dea2ee28c5c620a272dcb45f2d4e8eddd3ab",
+    "workflow_sha": "17c3dea2ee28c5c620a272dcb45f2d4e8eddd3ab"
   }
 }

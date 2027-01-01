@@ -1,3 +1,4 @@
+import { visiblePoll } from "../core/polling-governor.js";
 "use strict";
 import { apiGet } from "../core/api.js";
 
@@ -126,9 +127,10 @@ async function refresh() {
   }
 }
 
+const visibleRefresh = visiblePoll(refresh, "#mhrn-snapshot-history");
 export function initSnapshotHistory() {
   ensurePanel();
-  refresh();
+  visibleRefresh();
   if (refreshTimer) clearInterval(refreshTimer);
-  refreshTimer = setInterval(refresh, 10000);
+  refreshTimer = setInterval(visibleRefresh, 10000);
 }

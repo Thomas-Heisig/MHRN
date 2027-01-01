@@ -1,3 +1,4 @@
+import { visiblePoll } from "./frontend/core/polling-governor.js";
 /* Technical Wesen identity profile view. Configuration identity is not consciousness. */
 import { openFMFile } from "./file-viewer.js";
 
@@ -292,12 +293,12 @@ function bindProfileActions(panel) {
   panel.querySelector("#wesen-memory-write")?.addEventListener("change", (event) => setMemoryControl("write_enabled", event.currentTarget.checked));
 }
 
+const visibleProfilePoll = visiblePoll(() => Promise.allSettled([refreshProfiles(), refreshCognition()]), "#wesen-profile-identity");
 function startProfiles() {
   profilePanel();
-  refreshProfiles();
-  refreshCognition();
+  void visibleProfilePoll();
   if (profileTimer) clearInterval(profileTimer);
-  profileTimer = setInterval(() => { refreshProfiles(); refreshCognition(); }, PROFILE_POLL_MS);
+  profileTimer = setInterval(visibleProfilePoll, PROFILE_POLL_MS);
 }
 
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => requestAnimationFrame(startProfiles), { once: true });

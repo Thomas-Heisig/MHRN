@@ -36,3 +36,38 @@ def test_repo_audit_recognizes_canonical_msba_entries() -> None:
 
     assert "RQ-MSBA-E01" not in audit.missing_questions
     assert "H-MSBA-E01-A" not in audit.missing_hypotheses
+
+
+def test_materialized_document_inventories_are_not_citation_sources(
+    tmp_path: Path,
+) -> None:
+    registry_dir = tmp_path / "research" / "registry"
+    _write(registry_dir / "questions.yaml", "[]\n")
+    _write(registry_dir / "hypotheses.yaml", "[]\n")
+    # A generated inventory path can include a research-looking filename;
+    # it is not a citation by that file or by its underlying source.
+    _write(
+        tmp_path / "docs" / "DOCUMENT_CATALOG.json",
+        '{"files": [{"path": "docs/RQ-MISSING-001.md"}]}',
+    )
+    _write(
+        tmp_path / "research" / "RESEARCH_CATALOG.json",
+        '{"files": [{"path": "research/H-MISSING-001.json"}]}',
+    )
+    registry = ResearchRegistry(registry_dir).load_all()
+    assert audit_research_catalog(tmp_path, registry).clean
+
+    # Real unregistered references in ordinary source remain blocking,
+    # including a similarly named but non-generated catalog file.
+    source = tmp_path / "docs" / "notes.md"
+    other = tmp_path / "research" / "notes" / "RESEARCH_CATALOG.json"
+    _write(source, "RQ-MISSING-001")
+    _write(other, "H-MISSING-001")
+    audit = audit_research_catalog(tmp_path, registry)
+    assert not audit.clean
+    assert audit.missing_questions == ("RQ-MISSING-001",)
+    assert audit.missing_hypotheses == ("H-MISSING-001",)
+    assert [r.path for r in audit.question_references] == ["docs/notes.md"]
+    assert [r.path for r in audit.hypothesis_references] == [
+        "research/notes/RESEARCH_CATALOG.json"
+    ]

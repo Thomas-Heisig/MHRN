@@ -53,6 +53,7 @@ from pathlib import Path
 from typing import Any, cast
 
 from src.ci_provenance import valid_ci_receipt, valid_linux_verification_environment
+from src.dashboard.gate_a_receipt import REQUIRED_TEST_NODES_BY_FILE, load_node_receipt
 from src.dashboard.models import JSONValue
 from src.dashboard.verification import (
     artifact_digest_matches,
@@ -614,9 +615,8 @@ class GateStatusBuilder:
         """
         items: list[dict[str, JSONValue]] = []
 
-        # --- Verified technical integration (evidence = test files) ---
-        # Each criterion references the test files that verify it. The
-        # builder checks whether those test files exist in the repo.
+        # --- Source-bound verification of actual required test nodes ---
+        receipt = load_node_receipt(self.repo_root)
         verified_a: list[tuple[str, str, list[str]]] = [
             (
                 "A-PROCESS",
@@ -692,23 +692,29 @@ class GateStatusBuilder:
             ),
         ]
         for cid, label, test_ids in verified_a:
-            evidence_files = self._verify_test_files_exist(test_ids)
-            all_exist = all(evidence_files.values())
+            required_nodes = tuple(
+                node for path in test_ids for node in REQUIRED_TEST_NODES_BY_FILE[path]
+            )
+            gate_status, message = receipt.evaluate(required_nodes)
             items.append(
                 _criterion(
                     gate=GATE_A,
                     id=cid,
                     category="technical_integration",
                     label=label,
-                    status=G_PASSED if all_exist else G_PENDING,
-                    maturity=VERIFIED if all_exist else INTEGRATED,
+                    status=gate_status,
+                    maturity=VERIFIED if gate_status == G_PASSED else INTEGRATED,
                     source="verified_baseline",
-                    message=(
-                        "Verified by test baseline"
-                        if all_exist
-                        else "Test files missing"
-                    ),
-                    evidence={"test_ids": cast(JSONValue, test_ids)},
+                    message=message,
+                    evidence={
+                        "test_ids": cast(JSONValue, test_ids),
+                        "required_node_ids": list(required_nodes),
+                        "node_outcomes": {
+                            node: receipt.nodes.get(node, "missing")
+                            for node in required_nodes
+                        },
+                        "receipt_state": receipt.state,
+                    },
                 )
             )
 
@@ -1604,17 +1610,6 @@ class GateStatusBuilder:
         for entry in experiments_root.iterdir():
             if entry.is_dir() and (entry / "manifest.json").exists():
                 result.add(entry.name)
-        return result
-
-    def _verify_test_files_exist(self, test_ids: list[str]) -> dict[str, bool]:
-        """Check whether the given test files exist in the repo.
-
-        Returns a mapping of test file path to existence boolean.
-        """
-        result: dict[str, bool] = {}
-        for tid in test_ids:
-            path = self.repo_root / tid
-            result[tid] = path.exists()
         return result
 
     def _read_live_loop_artifact(self) -> dict[str, Any] | None:
