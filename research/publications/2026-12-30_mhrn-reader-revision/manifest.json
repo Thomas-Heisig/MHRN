@@ -1,0 +1,178 @@
+{
+  "schema_version": "1.0",
+  "status": "editorial_revision_candidate",
+  "date": "2026-12-30",
+  "base_develop_commit": "a72c38c984a7e1309599dddaa81b0df82d048b3b",
+  "official_current_publication": "1.8 WIP",
+  "changes_official_publication_pointer": false,
+  "accepted_evidence": false,
+  "automatic_evidence_promotion": false,
+  "execution_authorization": false,
+  "release_authorization": false,
+  "human_review_required": true,
+  "registry_original_counts": {
+    "ordinary_rq": 127,
+    "philosophical_rq": 9,
+    "hypotheses": 155,
+    "claims_including_philosophical": 19,
+    "distinct_ordinary_domains": 93,
+    "unique_ids": 310,
+    "historical_synthesis_claims": 7
+  },
+  "preserved_original_sections": 340,
+  "original_chapters": 11,
+  "additional_unregistered_prospective_questions": 14,
+  "canonical_direction_assignment": "awaiting_canonical_source",
+  "prior_revision_manifest_sha256": "d02d24b85735059d5f3c84a395b41679eb281f604c7df8c49b4242b60f1f7636",
+  "original_edition_manifest_sha256": "a8e7da15cfcd4445e195f052e45a1db2487c1ec26ec64743ca1e3aabf1ca6193",
+  "pinned_provenance_counts": {
+    "registry_inputs": 25,
+    "original_edition_files": 45,
+    "prior_revision_output_files": 24
+  },
+  "entry_point_sha256": {
+    "README.md": "d7265c2a006fe038636c19cf8eb8f18a9490fa7af7eddf23946e3fb7ada30743",
+    "docs/README.md": "7a4f340085ad84975e989089a3dcd8404ac9b4bdf86123f434906b376d05238a",
+    "research/README.md": "4e8eed03ad836d3dcdc1d31e50acb9073c5e146ba10ac628e54bc199a3173353",
+    "research/publications/README.md": "3296138474adc8135f884f03e026f6c5e8af9e07ee96449b9dd2c3c2cd9715d9"
+  },
+  "revision_output_sha256": {
+    "ARCHIVKAMPAGNE_V38.md": "1a7943eaa659305ffd59276733d20e12661d0141360e5e266f31613d9cc6487c",
+    "BEFUNDE.md": "c8852b347e30336d9b47a9147c7bfda787f89d25973a77b5dc9642d299b12cb8",
+    "ENTWICKLUNG_UND_VALIDIERUNG.md": "853593e4ad082d6c0c2d96c03e5e3c4ff5cd0acee501de3a5cfbac62ac49058e",
+    "EXPERIMENT_FIRST_SPIKE_DEVELOPMENT.md": "54201ad0d21d0ed514e27133e0290dcc38254c3dd3ee9b9c115bc4312203b489",
+    "GLOSSAR.md": "e98406d0cc08b81573ac57b9bf7e263144d317e919dd4f8785a3f93a48f61ad2",
+    "KAMPAGNENNOTIZ_2026-12-30.md": "8c3a7722ade51005a00793eac4b2e4cf25a008f7407102cb27236d62b4c2722a",
+    "KAPITELNACHWEIS.md": "ef04517c8cd0ef30489505b9d9235b8c34e0c6f1aacc32aead9fdc91c2cd1420",
+    "MANUSCRIPT.md": "d200fcb35e896a25197dec14a62c818b35737521bb216bbf8364ab3b4816e4c9",
+    "NACHTRAG_2027-01-01.md": "bf0cda1d5c80bf8ac7d6596ff4a6c9747f41ddc0a0bee105216c78321fce6c4a",
+    "PROSPEKTIVE_AKTIVITAET.md": "99e8259b021bccbaa4e17724d877ca62ec4df7ed82040700ec9fdbf7a6754e27",
+    "README.md": "91d378a4eadcc701c6eb2769692fb9a0821fe08683a4e2f7883fcf7ff29e910a",
+    "REVIEW.md": "d6c5ec716d938d3b2422b46c1ebb2a0ac2aa594a145f1e77f965e3c828db2eba",
+    "THEMENREGISTER.md": "10c02012471c40397e9b95fb192c32a1cc8037a6dc0d5992acf94d6dc37111e0",
+    "build_reader_index.py": "a281a025010ea4a6e0447c2755b840c68b48107675f4f858ecc49205fbce5e45",
+    "figures/lesewege.svg": "8230a0ca74037d882e1429493b4e2935b2f669fc3d8a395ced501d473b5b3b0e"
+  },
+  "review_scope": "Literary and navigation revision with actual local integrity and existing regression checks; no new scientific results, no external peer review and no full source line-by-line replacement.",
+  "prospective_protocols": [
+    "PROPOSAL-FIRST-SPIKE-DEVELOPMENT",
+    "PROPOSAL-NATIVE-REWARD-AND-OR",
+    "PROPOSAL-NATIVE-REWARD-XOR",
+    "PROPOSAL-NATIVE-FROZEN-INFERENCE-PARITY",
+    "PROPOSAL-NATIVE-CUDA-LEARNING-ALIGNMENT",
+    "PROPOSAL-MATCHED-SCALING-R3",
+    "PROPOSAL-SNN-CROSS-FRAMEWORK-MATCHED"
+  ],
+  "dated_noncanonical_campaign_summary": {
+    "release_source": "cd2f242636b85256c2de35467c7a684fa70f7309",
+    "observation_cutoff": "2026-12-30T15:06:00+01:00",
+    "series": 14,
+    "raw_observations": 497,
+    "scientific_evidence": false,
+    "not_live_counter": true,
+    "subsequent_snapshots": [
+      {
+        "date": "2026-12-30",
+        "series": 22,
+        "raw_observations": 896
+      },
+      {
+        "date": "2026-12-30",
+        "series": 23,
+        "raw_observations": 936
+      },
+      {
+        "date": "2026-12-30",
+        "series": 24,
+        "raw_observations": 1056,
+        "unique_canonical_rq_touched": 23
+      }
+    ],
+    "not_final_campaign_count": true,
+    "new_evidence": 0
+  },
+  "archive_campaign_v38": {
+    "date": "2026-12-30",
+    "status": "QUALIFIED_SCOPE_COMPLETED_OR_CONTROLLED_STOP_NOT_ALL_EXPERIMENTS",
+    "source_files_sha256": {
+      "MHRN-Alpha9-Engineering-Zwischenbericht-v38-combined-20261230.md": "f47c400cd300a512093762d3e8a16cf6fe5ee2705cfeacc88f1a08fba936fb29",
+      "MHRN-Alpha9-Final-Exclusive-419-Archive-Disposition-20261230.json": "3b762dc91d5b9d914331d558d9f16346b8fa67abc9876a9dcb0f8deeb1dc452c",
+      "MHRN-Alpha9-Engineering-Ledger-v38-combined-20261230.jsonl": "58d84fd567ecb90f756fe695834dff8fa779573458133c1f2b76dd03ca6e40f7"
+    },
+    "published_release_commit": "cd2f242636b85256c2de35467c7a684fa70f7309",
+    "separate_dashboard_source_commit": "b29020a7bbb47a0debb3812cd59c00a281464194",
+    "distinct_archive_ids": 419,
+    "manifest_paths": 421,
+    "fully_measured_internally_technical_reviewed": 115,
+    "raw_rows_assigned_complete_cases": 5808,
+    "ordinary_rq_touched": 43,
+    "ordinary_rq_total": 127,
+    "release_measured_cases": 114,
+    "separate_develop_dashboard_measured_cases": 1,
+    "additional_distinct_technical_cases": 73,
+    "distinct_touched": 188,
+    "other_distinct_ids": 231,
+    "other_breakdown": {
+      "read_only_match_duplicate_links": 44,
+      "metadata_smoke_without_measurement_raw": 105,
+      "partial_parents": 2,
+      "controlled_reference_stop": 1,
+      "other_holds": 79
+    },
+    "partial_executed_rows": 170,
+    "partial_native_neural_steps": 108212,
+    "partial_synthetic_normalizations": 30,
+    "partial_parent_count_added_to_measured": 0,
+    "technical_proofs_scoped_passed": 9,
+    "technical_proofs_scoped_total": 9,
+    "formal_pan_rq_bound": 0,
+    "formal_pan_rq_total": 2,
+    "external_or_human_scientific_reviews": 0,
+    "new_evidence": 0,
+    "historical_raw_or_review_changed": false,
+    "execution_authorization": false,
+    "installation_authorization": false,
+    "release_authorization": false,
+    "notes": "Prior daytime snapshots remain intact; this V38 only closes currently qualified scope; further cases and evidence remain open. No private Library IDs or raw data are published."
+  },
+  "source_draft_entry_point_sha256": {
+    "README.md": "94898f716e1f047d390f141b1921f3f954ccd465eaf4f3ff4fbd5d24178a29f2",
+    "docs/README.md": "a1571793da333e41ab788398524df009368b8d783bb46e57c833ca7ec272678e",
+    "research/README.md": "b85b7fc31200515b4c6d04203ae92d8d8353ef49c9ef7361a23802e814c95c3f"
+  },
+  "source_draft_revision_output_sha256": {
+    "ARCHIVKAMPAGNE_V38.md": "1a7943eaa659305ffd59276733d20e12661d0141360e5e266f31613d9cc6487c",
+    "BEFUNDE.md": "7d46616040ea8fd9ba901d1f94743c2153d1540a830f57032f157cb3937b22c1",
+    "ENTWICKLUNG_UND_VALIDIERUNG.md": "b6268f56acce66087dacf7d7a8d0d272a001db7863366c10096d45eb8c79c2a0",
+    "EXPERIMENT_FIRST_SPIKE_DEVELOPMENT.md": "54201ad0d21d0ed514e27133e0290dcc38254c3dd3ee9b9c115bc4312203b489",
+    "GLOSSAR.md": "e98406d0cc08b81573ac57b9bf7e263144d317e919dd4f8785a3f93a48f61ad2",
+    "KAMPAGNENNOTIZ_2026-12-30.md": "8c3a7722ade51005a00793eac4b2e4cf25a008f7407102cb27236d62b4c2722a",
+    "KAPITELNACHWEIS.md": "ef04517c8cd0ef30489505b9d9235b8c34e0c6f1aacc32aead9fdc91c2cd1420",
+    "MANUSCRIPT.md": "47036c5a8eaa8361f53d5ea67ab17e4b8fce234e51c6256a8085dac1cdabdf33",
+    "PROSPEKTIVE_AKTIVITAET.md": "99e8259b021bccbaa4e17724d877ca62ec4df7ed82040700ec9fdbf7a6754e27",
+    "README.md": "79b55218b77359564e1621de9ae88a6c416fbec12f203d2ce360149a23d4a5d2",
+    "REVIEW.md": "683e3d9ba085ed9dd056f31c2e9c5f15a9ecded6a8252cba63ee838bf43f22bb",
+    "THEMENREGISTER.md": "10c02012471c40397e9b95fb192c32a1cc8037a6dc0d5992acf94d6dc37111e0",
+    "build_reader_index.py": "c698eec524c40c7b41ac5fc3e10c4f101de029b9e74ec9a81f3c354e1512b09b",
+    "figures/lesewege.svg": "8230a0ca74037d882e1429493b4e2935b2f669fc3d8a395ced501d473b5b3b0e"
+  },
+  "editorial_integration": {
+    "date": "2027-01-01",
+    "source_draft_commit": "e085b42d7da162abb1a37ae9f399dd4a0e7d9237",
+    "base_release_candidate_commit": "53f2e9d754058144cf8a9da398e081248853957f",
+    "new_context_note": "NACHTRAG_2027-01-01.md",
+    "entry_point_hash_scope": "dated navigation snapshot only, not a freeze of evolving entry points",
+    "historic_v38_sha256_verified": 3,
+    "historic_pin_sha256_verified": 94,
+    "historic_registry_unique_ids": 310,
+    "historic_crosswalk_sections": 340,
+    "navigation_local_links": 1154,
+    "navigation_local_markdown_anchors": 444,
+    "official_pointer_changed": false,
+    "accepted_evidence": false,
+    "execution_authorization": false,
+    "release_authorization": false,
+    "publication_regression_passed": 27,
+    "historical_git_creation_events_verified": 1965
+  }
+}

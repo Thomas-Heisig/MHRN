@@ -59,7 +59,8 @@
         "EXP-BATCH-20260906200118-15",
         "EXP-BATCH-20260908200906-15",
         "EXP-BATCH-20260909223705-15",
-        "EXP-BATCH-20260914074039-15"
+        "EXP-BATCH-20260914074039-15",
+        "EXP-LOCAL-5D001-20270101"
       ],
       "hypotheses": [
         "H-5D-001-A"
@@ -90,7 +91,8 @@
         "EXP-BATCH-20260906200118-16",
         "EXP-BATCH-20260908200906-16",
         "EXP-BATCH-20260909223705-16",
-        "EXP-BATCH-20260914074039-16"
+        "EXP-BATCH-20260914074039-16",
+        "EXP-LOCAL-5D002-20270101"
       ],
       "hypotheses": [
         "H-5D-002-A"
@@ -119,7 +121,8 @@
         "EXP-BATCH-20260906200118-17",
         "EXP-BATCH-20260908200906-17",
         "EXP-BATCH-20260909223705-17",
-        "EXP-BATCH-20260914074039-17"
+        "EXP-BATCH-20260914074039-17",
+        "EXP-LOCAL-AUDIT-5D003-20270101"
       ],
       "hypotheses": [
         "H-5D-003-A"
@@ -152,7 +155,8 @@
         "EXP-BATCH-20260906200118-18",
         "EXP-BATCH-20260908200906-18",
         "EXP-BATCH-20260909223705-18",
-        "EXP-BATCH-20260914074039-18"
+        "EXP-BATCH-20260914074039-18",
+        "EXP-LOCAL-AUDIT-5D004-20270101"
       ],
       "hypotheses": [
         "H-5D-004-A"
@@ -181,7 +185,8 @@
         "EXP-BATCH-20260906200118-38",
         "EXP-BATCH-20260909223705-38",
         "EXP-BATCH-20260914074039-38",
-        "EXP-EMP-20260910"
+        "EXP-EMP-20260910",
+        "EXP-LOCAL-5D005-20270101"
       ],
       "hypotheses": [
         "H-5D-005-A"
@@ -218,7 +223,8 @@
       "experiments": [
         "EXP-BATCH-20260906200118-33",
         "EXP-BATCH-20260909223705-33",
-        "EXP-BATCH-20260914074039-33"
+        "EXP-BATCH-20260914074039-33",
+        "EXP-LOCAL-AUDIT-AIR001-20270101"
       ],
       "hypotheses": [
         "H-AIR-001-A"
@@ -246,7 +252,8 @@
       "domain": "Consciousness methodology",
       "evidence_records": [],
       "experiments": [
-        "EXP-BATCH-CONCEPTUAL-AUDITS-20261001-PILOT2-01"
+        "EXP-BATCH-CONCEPTUAL-AUDITS-20261001-PILOT2-01",
+        "EXP-LOCAL-CONCEPT-CNS101-20270101"
       ],
       "hypotheses": [
         "H-CNS-101-A"
@@ -279,7 +286,8 @@
       "domain": "Prediction and adaptation",
       "evidence_records": [],
       "experiments": [
-        "EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REMAINDER-01"
+        "EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REMAINDER-01",
+        "EXP-LOCAL-CONCEPT-CNS102-20270101"
       ],
       "hypotheses": [
         "H-CNS-102-A"
@@ -307,7 +315,8 @@
       "domain": "Attention and discrimination",
       "evidence_records": [],
       "experiments": [
-        "EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REMAINDER-02"
+        "EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REMAINDER-02",
+        "EXP-LOCAL-CONCEPT-CNS103-20270101"
       ],
       "hypotheses": [
         "H-CNS-103-A"
@@ -335,7 +344,8 @@
       "domain": "Hierarchical regularity",
       "evidence_records": [],
       "experiments": [
-        "EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REMAINDER-03"
+        "EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REMAINDER-03",
+        "EXP-LOCAL-CONCEPT-CNS104-20270101"
       ],
       "hypotheses": [
         "H-CNS-104-A"
@@ -364,7 +374,8 @@
       "evidence_records": [],
       "experiments": [
         "EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REMAINDER-04",
-        "EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-01"
+        "EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-01",
+        "EXP-LOCAL-CONCEPT-CNS105-20270101"
       ],
       "hypotheses": [
         "H-CNS-105-A"
@@ -392,7 +403,8 @@
       "domain": "Metacognition",
       "evidence_records": [],
       "experiments": [
-        "EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-02"
+        "EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-02",
+        "EXP-LOCAL-CONCEPT-CNS106-20270101"
       ],
       "hypotheses": [
         "H-CNS-106-A"
@@ -421,7 +433,8 @@
       "domain": "Observation models",
       "evidence_records": [],
       "experiments": [
-        "EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-03"
+        "EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-03",
+        "EXP-LOCAL-CONCEPT-CNS107-20270101"
       ],
       "hypotheses": [
         "H-CNS-107-A"
@@ -450,7 +463,8 @@
       "domain": "Causal complexity",
       "evidence_records": [],
       "experiments": [
-        "EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-04"
+        "EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-04",
+        "EXP-LOCAL-CONCEPT-CNS108-20270101"
       ],
       "hypotheses": [
         "H-CNS-108-A"
@@ -478,7 +492,8 @@
       "domain": "Access and report",
       "evidence_records": [],
       "experiments": [
-        "EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-05"
+        "EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-05",
+        "EXP-LOCAL-CONCEPT-CNS109-20270101"
       ],
       "hypotheses": [
         "H-CNS-109-A"
@@ -506,7 +521,8 @@
       "domain": "Temporal attention",
       "evidence_records": [],
       "experiments": [
-        "EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-06"
+        "EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-06",
+        "EXP-LOCAL-CONCEPT-CNS110-20270101"
       ],
       "hypotheses": [
         "H-CNS-110-A"
@@ -534,7 +550,8 @@
       "domain": "Executive control",
       "evidence_records": [],
       "experiments": [
-        "EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-07"
+        "EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-07",
+        "EXP-LOCAL-CONCEPT-CNS111-20270101"
       ],
       "hypotheses": [
         "H-CNS-111-A"
@@ -563,7 +580,8 @@
       "domain": "Multisensory integration",
       "evidence_records": [],
       "experiments": [
-        "EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-08"
+        "EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-08",
+        "EXP-LOCAL-CONCEPT-CNS112-20270101"
       ],
       "hypotheses": [
         "H-CNS-112-A"
@@ -592,7 +610,8 @@
       "domain": "Embodied causality",
       "evidence_records": [],
       "experiments": [
-        "EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-09"
+        "EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-09",
+        "EXP-LOCAL-CONCEPT-CNS113-20270101"
       ],
       "hypotheses": [
         "H-CNS-113-A"
@@ -621,7 +640,8 @@
       "domain": "Timescales and recurrence",
       "evidence_records": [],
       "experiments": [
-        "EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-10"
+        "EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-10",
+        "EXP-LOCAL-CONCEPT-CNS114-20270101"
       ],
       "hypotheses": [
         "H-CNS-114-A"
@@ -649,7 +669,8 @@
       "domain": "Behavioral evaluation",
       "evidence_records": [],
       "experiments": [
-        "EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-11"
+        "EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-11",
+        "EXP-LOCAL-CONCEPT-CNS115-20270101"
       ],
       "hypotheses": [
         "H-CNS-115-A"
@@ -677,7 +698,8 @@
       "domain": "Generalization",
       "evidence_records": [],
       "experiments": [
-        "EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-12"
+        "EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-12",
+        "EXP-LOCAL-CONCEPT-CNS116-20270101"
       ],
       "hypotheses": [
         "H-CNS-116-A"
@@ -705,7 +727,8 @@
       "domain": "Geometry and scaling",
       "evidence_records": [],
       "experiments": [
-        "EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-13"
+        "EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-13",
+        "EXP-LOCAL-CONCEPT-CNS117-20270101"
       ],
       "hypotheses": [
         "H-CNS-117-A"
@@ -767,7 +790,8 @@
       "experiments": [
         "EXP-BATCH-20260909223705-75",
         "EXP-BATCH-20260914074039-75",
-        "EXP-EMP-20260910"
+        "EXP-EMP-20260910",
+        "EXP-LOCAL-CONN002-20270101"
       ],
       "hypotheses": [
         "H-CONN-002-A"
@@ -1019,7 +1043,8 @@
         "EXP-BATCH-20260914074039-03",
         "EXP-DET-0001",
         "EXP-GEN-0023",
-        "EXP-GEN-0046"
+        "EXP-GEN-0046",
+        "EXP-LOCAL-DET001-20270101"
       ],
       "hypotheses": [
         "H-SNN-003-A"
@@ -1059,7 +1084,8 @@
         "EXP-EMB001B-MATCHED-V2-20260920",
         "EXP-EMB001B-TEMPORAL-V3-20260920",
         "EXP-EMB001B-UNSEEN-V4-20261024",
-        "EXP-EMP-20260910"
+        "EXP-EMP-20260910",
+        "EXP-LOCAL-EMB001-20270101"
       ],
       "hypotheses": [
         "H-EMB-001-A",
@@ -1094,7 +1120,8 @@
         "EXP-EMB002A-DELAY-SWEEP-V4-20260924",
         "EXP-EMB002A-PROPRIOCEPTION-V3-20260920",
         "EXP-EMB002B-TRANSITION-V5-20260924",
-        "EXP-EMP-20260910"
+        "EXP-EMP-20260910",
+        "EXP-LOCAL-EMB002-20270101"
       ],
       "hypotheses": [
         "H-EMB-002-A",
@@ -1156,7 +1183,8 @@
       "experiments": [
         "EXP-BATCH-20260909223705-71",
         "EXP-BATCH-20260914074039-71",
-        "EXP-EMP-20260910"
+        "EXP-EMP-20260910",
+        "EXP-LOCAL-EMB004-20270101"
       ],
       "hypotheses": [
         "H-EMB-004-A"
@@ -1244,7 +1272,8 @@
       "experiments": [
         "EXP-BATCH-20260909223705-76",
         "EXP-BATCH-20260914074039-76",
-        "EXP-EMP-20260910"
+        "EXP-EMP-20260910",
+        "EXP-LOCAL-EMB009-20270101"
       ],
       "hypotheses": [
         "H-EMB-009-A"
@@ -1274,7 +1303,8 @@
       "domain": "Evidence governance",
       "evidence_records": [],
       "experiments": [
-        "EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-14"
+        "EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-14",
+        "EXP-LOCAL-CONCEPT-EPI101-20270101"
       ],
       "hypotheses": [
         "H-EPI-101-A"
@@ -1304,7 +1334,8 @@
       "domain": "Critical methodology",
       "evidence_records": [],
       "experiments": [
-        "EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-15"
+        "EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-15",
+        "EXP-LOCAL-CONCEPT-EPI102-20270101"
       ],
       "hypotheses": [
         "H-EPI-102-A"
@@ -1337,7 +1368,8 @@
       "experiments": [
         "EXP-BATCH-20260906200118-32",
         "EXP-BATCH-20260909223705-32",
-        "EXP-BATCH-20260914074039-32"
+        "EXP-BATCH-20260914074039-32",
+        "EXP-LOCAL-AUDIT-EPIST001-20270101"
       ],
       "hypotheses": [
         "H-EPIST-001-A"
@@ -1408,7 +1440,8 @@
       "experiments": [
         "EXP-BATCH-20260906200118-30",
         "EXP-BATCH-20260909223705-30",
-        "EXP-BATCH-20260914074039-30"
+        "EXP-BATCH-20260914074039-30",
+        "EXP-LOCAL-AUDIT-ETH001-20270101"
       ],
       "hypotheses": [
         "H-ETH-001-A",
@@ -1452,7 +1485,8 @@
       "experiments": [
         "EXP-BATCH-20260906200118-31",
         "EXP-BATCH-20260909223705-31",
-        "EXP-BATCH-20260914074039-31"
+        "EXP-BATCH-20260914074039-31",
+        "EXP-LOCAL-AUDIT-ETH002-20270101"
       ],
       "hypotheses": [
         "H-ETH-002-A"
@@ -1482,7 +1516,8 @@
       "evidence_records": [],
       "experiments": [
         "EXP-BATCH-20260914074039-78",
-        "EXP-EMP-20260910"
+        "EXP-EMP-20260910",
+        "EXP-LOCAL-EVAL001-20270101"
       ],
       "hypotheses": [
         "H-EVAL-001-A"
@@ -1508,7 +1543,8 @@
       "domain": "Empirical Evaluation",
       "evidence_records": [],
       "experiments": [
-        "EXP-EMP-20260910"
+        "EXP-EMP-20260910",
+        "EXP-LOCAL-EVAL002-20270101"
       ],
       "hypotheses": [
         "H-EVAL-002-A"
@@ -1534,7 +1570,8 @@
       "domain": "Empirical Evaluation",
       "evidence_records": [],
       "experiments": [
-        "EXP-EMP-20260910"
+        "EXP-EMP-20260910",
+        "EXP-LOCAL-EVAL003-20270101"
       ],
       "hypotheses": [
         "H-EVAL-003-A"
@@ -1561,7 +1598,8 @@
       "evidence_records": [],
       "experiments": [
         "EXP-BATCH-20260914074039-81",
-        "EXP-EMP-20260910"
+        "EXP-EMP-20260910",
+        "EXP-LOCAL-EVAL004-20270101"
       ],
       "hypotheses": [
         "H-EVAL-004-A"
@@ -1588,7 +1626,8 @@
       "evidence_records": [],
       "experiments": [
         "EXP-BATCH-20260914074039-82",
-        "EXP-EMP-20260910-SCALE-V2"
+        "EXP-EMP-20260910-SCALE-V2",
+        "EXP-LOCAL-EVAL005-20270101"
       ],
       "hypotheses": [
         "H-EVAL-005-A"
@@ -1742,7 +1781,8 @@
       "evidence_records": [],
       "experiments": [
         "EXP-BATCH-20260909223705-78",
-        "EXP-BATCH-20260914074039-83"
+        "EXP-BATCH-20260914074039-83",
+        "EXP-LOCAL-AUDIT-GW001-20270101"
       ],
       "hypotheses": [
         "H-GW-001-A"
@@ -1769,7 +1809,8 @@
       "evidence_records": [],
       "experiments": [
         "EXP-BATCH-20260909223705-79",
-        "EXP-BATCH-20260914074039-84"
+        "EXP-BATCH-20260914074039-84",
+        "EXP-LOCAL-AUDIT-GW002-20270101"
       ],
       "hypotheses": [
         "H-GW-002-A"
@@ -1799,7 +1840,8 @@
       "evidence_records": [],
       "experiments": [
         "EXP-BATCH-20260909223705-80",
-        "EXP-BATCH-20260914074039-85"
+        "EXP-BATCH-20260914074039-85",
+        "EXP-LOCAL-AUDIT-GW003-20270101"
       ],
       "hypotheses": [
         "H-GW-003-A"
@@ -1826,7 +1868,8 @@
       "evidence_records": [],
       "experiments": [
         "EXP-BATCH-20260909223705-81",
-        "EXP-BATCH-20260914074039-86"
+        "EXP-BATCH-20260914074039-86",
+        "EXP-LOCAL-AUDIT-GW004-20270101"
       ],
       "hypotheses": [
         "H-GW-004-A"
@@ -1856,7 +1899,8 @@
       "evidence_records": [],
       "experiments": [
         "EXP-BATCH-20260909223705-82",
-        "EXP-BATCH-20260914074039-87"
+        "EXP-BATCH-20260914074039-87",
+        "EXP-LOCAL-AUDIT-GW005-20270101"
       ],
       "hypotheses": [
         "H-GW-005-A"
@@ -1883,7 +1927,8 @@
       "evidence_records": [],
       "experiments": [
         "EXP-BATCH-20260909223705-83",
-        "EXP-BATCH-20260914074039-88"
+        "EXP-BATCH-20260914074039-88",
+        "EXP-LOCAL-AUDIT-GW006-20270101"
       ],
       "hypotheses": [
         "H-GW-006-A"
@@ -1913,7 +1958,8 @@
       "evidence_records": [],
       "experiments": [
         "EXP-BATCH-20260909223705-84",
-        "EXP-BATCH-20260914074039-89"
+        "EXP-BATCH-20260914074039-89",
+        "EXP-LOCAL-AUDIT-GW007-20270101"
       ],
       "hypotheses": [
         "H-GW-007-A"
@@ -1966,7 +2012,8 @@
         "EXP-BATCH-20260906200118-13",
         "EXP-BATCH-20260908200906-13",
         "EXP-BATCH-20260909223705-13",
-        "EXP-BATCH-20260914074039-13"
+        "EXP-BATCH-20260914074039-13",
+        "EXP-LOCAL-AUDIT-HOM001-20270101"
       ],
       "hypotheses": [
         "H-HOM-001-A"
@@ -1997,7 +2044,8 @@
         "EXP-BATCH-20260906200118-14",
         "EXP-BATCH-20260908200906-14",
         "EXP-BATCH-20260909223705-14",
-        "EXP-BATCH-20260914074039-14"
+        "EXP-BATCH-20260914074039-14",
+        "EXP-LOCAL-AUDIT-HOM002-20270101"
       ],
       "hypotheses": [
         "H-HOM-002-A"
@@ -2059,6 +2107,7 @@
         "EXP-BATCH-20260914074039-43",
         "EXP-EMP-20260910",
         "EXP-LIFE-0001-R1",
+        "EXP-LOCAL-LIFE001-20270101",
         "EXP-RETRY-AIRR-2026-0001-02"
       ],
       "hypotheses": [
@@ -2087,7 +2136,8 @@
       "experiments": [
         "EXP-BATCH-20260906200118-29",
         "EXP-BATCH-20260909223705-29",
-        "EXP-BATCH-20260914074039-29"
+        "EXP-BATCH-20260914074039-29",
+        "EXP-LOCAL-AUDIT-LLM001-20270101"
       ],
       "hypotheses": [
         "H-LLM-001-A"
@@ -2115,7 +2165,8 @@
       "experiments": [
         "EXP-BATCH-20260906200118-27",
         "EXP-BATCH-20260909223705-27",
-        "EXP-BATCH-20260914074039-27"
+        "EXP-BATCH-20260914074039-27",
+        "EXP-LOCAL-AUDIT-MEM001-20270101"
       ],
       "hypotheses": [
         "H-MEM-001-A"
@@ -2144,7 +2195,8 @@
       "evidence_records": [],
       "experiments": [
         "EXP-BATCH-20260909223705-44",
-        "EXP-EMP-20260910"
+        "EXP-EMP-20260910",
+        "EXP-LOCAL-MEM002-20270101"
       ],
       "hypotheses": [
         "H-MEM-002-A"
@@ -2479,7 +2531,8 @@
         "EXP-BATCH-20260906200118-41",
         "EXP-BATCH-20260909223705-41",
         "EXP-BATCH-20260914074039-41",
-        "EXP-EMP-20260910"
+        "EXP-EMP-20260910",
+        "EXP-LOCAL-PERF001-20270101"
       ],
       "hypotheses": [
         "H-PERF-001-A"
@@ -2512,6 +2565,7 @@
         "EXP-GEN-0006",
         "EXP-GEN-0007",
         "EXP-GEN-0009",
+        "EXP-LOCAL-PING001-20270101",
         "EXP-PING-0001",
         "EXP-PING-0001-v2",
         "EXP-PING-0001-v3"
@@ -2541,7 +2595,8 @@
       "evidence_records": [],
       "experiments": [
         "EXP-BATCH-20260909223705-46",
-        "EXP-EMP-20260910"
+        "EXP-EMP-20260910",
+        "EXP-LOCAL-PROFILE001-20270101"
       ],
       "hypotheses": [
         "H-PROFILE-001-A"
@@ -2571,6 +2626,7 @@
         "EXP-BATCH-20260909223705-35",
         "EXP-BATCH-20260914074039-35",
         "EXP-EMP-20260910",
+        "EXP-LOCAL-REC001-20270101",
         "EXP-REC-0001-R1",
         "EXP-S1-REC-CLEAN-R2-20260919"
       ],
@@ -2602,6 +2658,7 @@
         "EXP-BATCH-20260909223705-42",
         "EXP-BATCH-20260914074039-42",
         "EXP-EMP-20260910",
+        "EXP-LOCAL-REC002-20270101",
         "EXP-REC-002-CLEAN-R2-20260919"
       ],
       "hypotheses": [
@@ -2634,6 +2691,7 @@
         "EXP-BATCH-20260908200906-10",
         "EXP-BATCH-20260909223705-10",
         "EXP-BATCH-20260914074039-10",
+        "EXP-LOCAL-REG001-20270101",
         "EXP-REG-0001"
       ],
       "hypotheses": [
@@ -2664,6 +2722,7 @@
         "EXP-BATCH-20260909223705-39",
         "EXP-BATCH-20260914074039-39",
         "EXP-EMP-20260910",
+        "EXP-LOCAL-REG002-20270101",
         "EXP-REG-0002-R1"
       ],
       "hypotheses": [
@@ -3024,7 +3083,8 @@
         "EXP-BATCH-20260906200118-23",
         "EXP-BATCH-20260908200906-23",
         "EXP-BATCH-20260909223705-23",
-        "EXP-BATCH-20260914074039-23"
+        "EXP-BATCH-20260914074039-23",
+        "EXP-LOCAL-AUDIT-SCALE001-20270101"
       ],
       "hypotheses": [
         "H-SCALE-001-A"
@@ -3057,7 +3117,8 @@
         "EXP-BATCH-20260906200118-24",
         "EXP-BATCH-20260908200906-24",
         "EXP-BATCH-20260909223705-24",
-        "EXP-BATCH-20260914074039-24"
+        "EXP-BATCH-20260914074039-24",
+        "EXP-LOCAL-AUDIT-SELF001-20270101"
       ],
       "hypotheses": [
         "H-SELF-001-A"
@@ -3088,7 +3149,8 @@
         "EXP-BATCH-20260906200118-25",
         "EXP-BATCH-20260908200906-25",
         "EXP-BATCH-20260909223705-25",
-        "EXP-BATCH-20260914074039-25"
+        "EXP-BATCH-20260914074039-25",
+        "EXP-LOCAL-AUDIT-SELF002-20270101"
       ],
       "hypotheses": [
         "H-SELF-002-A"
@@ -3174,6 +3236,7 @@
         "EXP-GEN-0042",
         "EXP-GEN-0043",
         "EXP-GEN-0044",
+        "EXP-LOCAL-SNN001-20270101",
         "EXP-SNN-001",
         "EXP-SNN-001-R1",
         "EXP-SNN-001-R2",
@@ -3220,6 +3283,7 @@
         "EXP-GEN-0034",
         "EXP-GEN-0035",
         "EXP-GEN-0045",
+        "EXP-LOCAL-SNN002-20270101",
         "EXP-SNN-002-R1",
         "EXP-SNN-002-R2"
       ],
@@ -3266,6 +3330,7 @@
         "EXP-BATCH-20260909223705-04",
         "EXP-BATCH-20260914074039-04",
         "EXP-GEN-0047",
+        "EXP-LOCAL-SNN003-20270101",
         "EXP-S1-TOPO-PROMO-R1-20260927",
         "EXP-S1-TOPO-REFERENCE-R2-20261024",
         "EXP-S1-TOPO-V2-20260918",
@@ -3315,6 +3380,7 @@
         "EXP-BATCH-20260908200906-05",
         "EXP-BATCH-20260909223705-05",
         "EXP-BATCH-20260914074039-05",
+        "EXP-LOCAL-SNN004-20270101",
         "EXP-SNN004-STDP-ASYM-R2-20260919"
       ],
       "hypotheses": [
@@ -3352,6 +3418,7 @@
         "EXP-BATCH-20260914074039-06",
         "EXP-LEARN-20260903-2300",
         "EXP-LEARN-20260903-2330",
+        "EXP-LOCAL-SNN005-20270101",
         "EXP-SNN005-HOLDOUT-R2-20260919"
       ],
       "hypotheses": [
@@ -3421,6 +3488,7 @@
         "EXP-BATCH-20260909223705-11",
         "EXP-BATCH-20260914074039-11",
         "EXP-GEN-0005",
+        "EXP-LOCAL-STDP001-20270101",
         "EXP-STDP-0001",
         "EXP-STDP-0002"
       ],
@@ -3454,7 +3522,8 @@
         "EXP-BATCH-20260906200118-12",
         "EXP-BATCH-20260908200906-12",
         "EXP-BATCH-20260909223705-12",
-        "EXP-BATCH-20260914074039-12"
+        "EXP-BATCH-20260914074039-12",
+        "EXP-LOCAL-AUDIT-STDP002-20270101"
       ],
       "hypotheses": [
         "H-STDP-002-A"
@@ -3499,6 +3568,7 @@
         "EXP-BATCH-20260908200906-19",
         "EXP-BATCH-20260909223705-19",
         "EXP-BATCH-20260914074039-19",
+        "EXP-LOCAL-AUDIT-STORAGE001-20270101",
         "EXP-STOR-0001"
       ],
       "hypotheses": [
@@ -3528,7 +3598,8 @@
         "EXP-BATCH-20260906200118-20",
         "EXP-BATCH-20260908200906-20",
         "EXP-BATCH-20260909223705-20",
-        "EXP-BATCH-20260914074039-20"
+        "EXP-BATCH-20260914074039-20",
+        "EXP-LOCAL-AUDIT-STORAGE002-20270101"
       ],
       "hypotheses": [
         "H-STOR-002-A"
@@ -3557,7 +3628,8 @@
         "EXP-BATCH-20260906200118-21",
         "EXP-BATCH-20260908200906-21",
         "EXP-BATCH-20260909223705-21",
-        "EXP-BATCH-20260914074039-21"
+        "EXP-BATCH-20260914074039-21",
+        "EXP-LOCAL-AUDIT-STORAGE003-20270101"
       ],
       "hypotheses": [
         "H-STOR-003-A"
@@ -3586,7 +3658,8 @@
         "EXP-BATCH-20260906200118-22",
         "EXP-BATCH-20260908200906-22",
         "EXP-BATCH-20260909223705-22",
-        "EXP-BATCH-20260914074039-22"
+        "EXP-BATCH-20260914074039-22",
+        "EXP-LOCAL-AUDIT-STORAGE004-20270101"
       ],
       "hypotheses": [
         "H-STOR-004-A"
@@ -3615,7 +3688,8 @@
         "EXP-BATCH-20260906200118-26",
         "EXP-BATCH-20260908200906-26",
         "EXP-BATCH-20260909223705-26",
-        "EXP-BATCH-20260914074039-26"
+        "EXP-BATCH-20260914074039-26",
+        "EXP-LOCAL-AUDIT-STRUCT001-20270101"
       ],
       "hypotheses": [
         "H-STRUCT-001-A"
@@ -3670,11 +3744,15 @@
         "EXP-BATCH-20260906200118-34",
         "EXP-BATCH-20260909223705-34",
         "EXP-BATCH-20260914074039-34",
+        "EXP-ENG-BROWSER-SUITE-20261230",
         "EXP-GEN-0024",
         "EXP-GEN-0025",
         "EXP-GEN-0033",
         "EXP-GEN-0033-R1",
-        "EXP-GEN-0036"
+        "EXP-GEN-0036",
+        "EXP-LOCAL-LEGACY-SUITE1000-20270101",
+        "EXP-LOCAL-LEGACY-SUITE100000-20270101",
+        "EXP-LOCAL-SUITE001-20270101"
       ],
       "hypotheses": [
         "H-SUITE-001-A"
@@ -3709,6 +3787,7 @@
         "EXP-GEN-0015",
         "EXP-GEN-0016",
         "EXP-GEN-0018",
+        "EXP-LOCAL-TEMP001-20270101",
         "EXP-TEMP-0001"
       ],
       "hypotheses": [
@@ -3745,6 +3824,7 @@
         "EXP-BATCH-20260909223705-40",
         "EXP-BATCH-20260914074039-40",
         "EXP-EMP-20260910",
+        "EXP-LOCAL-TEMP002-20270101",
         "EXP-S1-TEMP-ORDER-V2-20260919",
         "EXP-S1-TEMP-PROMO-R1-20260927"
       ],
@@ -3779,6 +3859,7 @@
         "EXP-BATCH-20260908200906-09",
         "EXP-BATCH-20260909223705-09",
         "EXP-BATCH-20260914074039-09",
+        "EXP-LOCAL-TIME001-20270101",
         "EXP-TIME-0001"
       ],
       "hypotheses": [
@@ -3807,7 +3888,8 @@
       "experiments": [
         "EXP-BATCH-20260909223705-77",
         "EXP-BATCH-20260914074039-77",
-        "EXP-EMP-20260910"
+        "EXP-EMP-20260910",
+        "EXP-LOCAL-TIME002-20270101"
       ],
       "hypotheses": [
         "H-TIME-002-A"
@@ -3837,7 +3919,8 @@
       "domain": "Safety and welfare governance",
       "evidence_records": [],
       "experiments": [
-        "EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-16"
+        "EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-16",
+        "EXP-LOCAL-CONCEPT-WEL101-20270101"
       ],
       "hypotheses": [
         "H-WEL-101-A"
@@ -3867,7 +3950,8 @@
       "domain": "AI welfare under uncertainty",
       "evidence_records": [],
       "experiments": [
-        "EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-17"
+        "EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-17",
+        "EXP-LOCAL-CONCEPT-WEL102-20270101"
       ],
       "hypotheses": [
         "H-WEL-102-A"
@@ -3898,7 +3982,8 @@
       "domain": "Identity law and moral status",
       "evidence_records": [],
       "experiments": [
-        "EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-18"
+        "EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-18",
+        "EXP-LOCAL-CONCEPT-WEL103-20270101"
       ],
       "hypotheses": [
         "H-WEL-103-A"
@@ -3932,7 +4017,8 @@
       "evidence_records": [],
       "experiments": [
         "EXP-BATCH-20260909223705-45",
-        "EXP-EMP-20260910"
+        "EXP-EMP-20260910",
+        "EXP-LOCAL-WM001-20270101"
       ],
       "hypotheses": [
         "H-WM-001-A"
@@ -5670,6 +5756,13 @@
     },
     {
       "authority": "review_record_only_not_EVID_or_replication",
+      "experiment_id": "EXP-ENG-BROWSER-SUITE-20261230",
+      "manifest_review_status": "unknown",
+      "reconciliation_state": "review_not_found_in_experiment_root",
+      "review_artifacts": []
+    },
+    {
+      "authority": "review_record_only_not_EVID_or_replication",
       "experiment_id": "EXP-GEN-0001",
       "manifest_review_status": "unknown",
       "reconciliation_state": "review_not_found_in_experiment_root",
@@ -6021,6 +6114,665 @@
     {
       "authority": "review_record_only_not_EVID_or_replication",
       "experiment_id": "EXP-LIFE-0001-R1",
+      "manifest_review_status": "unknown",
+      "reconciliation_state": "review_not_found_in_experiment_root",
+      "review_artifacts": []
+    },
+    {
+      "authority": "review_record_only_not_EVID_or_replication",
+      "experiment_id": "EXP-LOCAL-5D001-20270101",
+      "manifest_review_status": "unknown",
+      "reconciliation_state": "review_not_found_in_experiment_root",
+      "review_artifacts": []
+    },
+    {
+      "authority": "review_record_only_not_EVID_or_replication",
+      "experiment_id": "EXP-LOCAL-5D002-20270101",
+      "manifest_review_status": "unknown",
+      "reconciliation_state": "review_not_found_in_experiment_root",
+      "review_artifacts": []
+    },
+    {
+      "authority": "review_record_only_not_EVID_or_replication",
+      "experiment_id": "EXP-LOCAL-5D005-20270101",
+      "manifest_review_status": "unknown",
+      "reconciliation_state": "review_not_found_in_experiment_root",
+      "review_artifacts": []
+    },
+    {
+      "authority": "review_record_only_not_EVID_or_replication",
+      "experiment_id": "EXP-LOCAL-AUDIT-5D003-20270101",
+      "manifest_review_status": "unknown",
+      "reconciliation_state": "review_not_found_in_experiment_root",
+      "review_artifacts": []
+    },
+    {
+      "authority": "review_record_only_not_EVID_or_replication",
+      "experiment_id": "EXP-LOCAL-AUDIT-5D004-20270101",
+      "manifest_review_status": "unknown",
+      "reconciliation_state": "review_not_found_in_experiment_root",
+      "review_artifacts": []
+    },
+    {
+      "authority": "review_record_only_not_EVID_or_replication",
+      "experiment_id": "EXP-LOCAL-AUDIT-AIR001-20270101",
+      "manifest_review_status": "unknown",
+      "reconciliation_state": "review_not_found_in_experiment_root",
+      "review_artifacts": []
+    },
+    {
+      "authority": "review_record_only_not_EVID_or_replication",
+      "experiment_id": "EXP-LOCAL-AUDIT-EPIST001-20270101",
+      "manifest_review_status": "unknown",
+      "reconciliation_state": "recorded_review_present_check_status_binding",
+      "review_artifacts": [
+        "research/experiments/EXP-LOCAL-AUDIT-EPIST001-20270101/review_request.json"
+      ]
+    },
+    {
+      "authority": "review_record_only_not_EVID_or_replication",
+      "experiment_id": "EXP-LOCAL-AUDIT-ETH001-20270101",
+      "manifest_review_status": "unknown",
+      "reconciliation_state": "recorded_review_present_check_status_binding",
+      "review_artifacts": [
+        "research/experiments/EXP-LOCAL-AUDIT-ETH001-20270101/review_request.json"
+      ]
+    },
+    {
+      "authority": "review_record_only_not_EVID_or_replication",
+      "experiment_id": "EXP-LOCAL-AUDIT-ETH002-20270101",
+      "manifest_review_status": "unknown",
+      "reconciliation_state": "recorded_review_present_check_status_binding",
+      "review_artifacts": [
+        "research/experiments/EXP-LOCAL-AUDIT-ETH002-20270101/review_request.json"
+      ]
+    },
+    {
+      "authority": "review_record_only_not_EVID_or_replication",
+      "experiment_id": "EXP-LOCAL-AUDIT-GW001-20270101",
+      "manifest_review_status": "unknown",
+      "reconciliation_state": "review_not_found_in_experiment_root",
+      "review_artifacts": []
+    },
+    {
+      "authority": "review_record_only_not_EVID_or_replication",
+      "experiment_id": "EXP-LOCAL-AUDIT-GW002-20270101",
+      "manifest_review_status": "unknown",
+      "reconciliation_state": "review_not_found_in_experiment_root",
+      "review_artifacts": []
+    },
+    {
+      "authority": "review_record_only_not_EVID_or_replication",
+      "experiment_id": "EXP-LOCAL-AUDIT-GW003-20270101",
+      "manifest_review_status": "unknown",
+      "reconciliation_state": "review_not_found_in_experiment_root",
+      "review_artifacts": []
+    },
+    {
+      "authority": "review_record_only_not_EVID_or_replication",
+      "experiment_id": "EXP-LOCAL-AUDIT-GW004-20270101",
+      "manifest_review_status": "unknown",
+      "reconciliation_state": "review_not_found_in_experiment_root",
+      "review_artifacts": []
+    },
+    {
+      "authority": "review_record_only_not_EVID_or_replication",
+      "experiment_id": "EXP-LOCAL-AUDIT-GW005-20270101",
+      "manifest_review_status": "unknown",
+      "reconciliation_state": "review_not_found_in_experiment_root",
+      "review_artifacts": []
+    },
+    {
+      "authority": "review_record_only_not_EVID_or_replication",
+      "experiment_id": "EXP-LOCAL-AUDIT-GW006-20270101",
+      "manifest_review_status": "unknown",
+      "reconciliation_state": "review_not_found_in_experiment_root",
+      "review_artifacts": []
+    },
+    {
+      "authority": "review_record_only_not_EVID_or_replication",
+      "experiment_id": "EXP-LOCAL-AUDIT-GW007-20270101",
+      "manifest_review_status": "unknown",
+      "reconciliation_state": "review_not_found_in_experiment_root",
+      "review_artifacts": []
+    },
+    {
+      "authority": "review_record_only_not_EVID_or_replication",
+      "experiment_id": "EXP-LOCAL-AUDIT-HOM001-20270101",
+      "manifest_review_status": "unknown",
+      "reconciliation_state": "review_not_found_in_experiment_root",
+      "review_artifacts": []
+    },
+    {
+      "authority": "review_record_only_not_EVID_or_replication",
+      "experiment_id": "EXP-LOCAL-AUDIT-HOM002-20270101",
+      "manifest_review_status": "unknown",
+      "reconciliation_state": "review_not_found_in_experiment_root",
+      "review_artifacts": []
+    },
+    {
+      "authority": "review_record_only_not_EVID_or_replication",
+      "experiment_id": "EXP-LOCAL-AUDIT-LLM001-20270101",
+      "manifest_review_status": "unknown",
+      "reconciliation_state": "review_not_found_in_experiment_root",
+      "review_artifacts": []
+    },
+    {
+      "authority": "review_record_only_not_EVID_or_replication",
+      "experiment_id": "EXP-LOCAL-AUDIT-MEM001-20270101",
+      "manifest_review_status": "unknown",
+      "reconciliation_state": "review_not_found_in_experiment_root",
+      "review_artifacts": []
+    },
+    {
+      "authority": "review_record_only_not_EVID_or_replication",
+      "experiment_id": "EXP-LOCAL-AUDIT-SCALE001-20270101",
+      "manifest_review_status": "unknown",
+      "reconciliation_state": "review_not_found_in_experiment_root",
+      "review_artifacts": []
+    },
+    {
+      "authority": "review_record_only_not_EVID_or_replication",
+      "experiment_id": "EXP-LOCAL-AUDIT-SELF001-20270101",
+      "manifest_review_status": "unknown",
+      "reconciliation_state": "review_not_found_in_experiment_root",
+      "review_artifacts": []
+    },
+    {
+      "authority": "review_record_only_not_EVID_or_replication",
+      "experiment_id": "EXP-LOCAL-AUDIT-SELF002-20270101",
+      "manifest_review_status": "unknown",
+      "reconciliation_state": "review_not_found_in_experiment_root",
+      "review_artifacts": []
+    },
+    {
+      "authority": "review_record_only_not_EVID_or_replication",
+      "experiment_id": "EXP-LOCAL-AUDIT-STDP002-20270101",
+      "manifest_review_status": "unknown",
+      "reconciliation_state": "review_not_found_in_experiment_root",
+      "review_artifacts": []
+    },
+    {
+      "authority": "review_record_only_not_EVID_or_replication",
+      "experiment_id": "EXP-LOCAL-AUDIT-STORAGE001-20270101",
+      "manifest_review_status": "unknown",
+      "reconciliation_state": "review_not_found_in_experiment_root",
+      "review_artifacts": []
+    },
+    {
+      "authority": "review_record_only_not_EVID_or_replication",
+      "experiment_id": "EXP-LOCAL-AUDIT-STORAGE002-20270101",
+      "manifest_review_status": "unknown",
+      "reconciliation_state": "review_not_found_in_experiment_root",
+      "review_artifacts": []
+    },
+    {
+      "authority": "review_record_only_not_EVID_or_replication",
+      "experiment_id": "EXP-LOCAL-AUDIT-STORAGE003-20270101",
+      "manifest_review_status": "unknown",
+      "reconciliation_state": "review_not_found_in_experiment_root",
+      "review_artifacts": []
+    },
+    {
+      "authority": "review_record_only_not_EVID_or_replication",
+      "experiment_id": "EXP-LOCAL-AUDIT-STORAGE004-20270101",
+      "manifest_review_status": "unknown",
+      "reconciliation_state": "review_not_found_in_experiment_root",
+      "review_artifacts": []
+    },
+    {
+      "authority": "review_record_only_not_EVID_or_replication",
+      "experiment_id": "EXP-LOCAL-AUDIT-STRUCT001-20270101",
+      "manifest_review_status": "unknown",
+      "reconciliation_state": "review_not_found_in_experiment_root",
+      "review_artifacts": []
+    },
+    {
+      "authority": "review_record_only_not_EVID_or_replication",
+      "experiment_id": "EXP-LOCAL-CONCEPT-CNS101-20270101",
+      "manifest_review_status": "unknown",
+      "reconciliation_state": "recorded_review_present_check_status_binding",
+      "review_artifacts": [
+        "research/experiments/EXP-LOCAL-CONCEPT-CNS101-20270101/review_request.json"
+      ]
+    },
+    {
+      "authority": "review_record_only_not_EVID_or_replication",
+      "experiment_id": "EXP-LOCAL-CONCEPT-CNS102-20270101",
+      "manifest_review_status": "unknown",
+      "reconciliation_state": "recorded_review_present_check_status_binding",
+      "review_artifacts": [
+        "research/experiments/EXP-LOCAL-CONCEPT-CNS102-20270101/review_request.json"
+      ]
+    },
+    {
+      "authority": "review_record_only_not_EVID_or_replication",
+      "experiment_id": "EXP-LOCAL-CONCEPT-CNS103-20270101",
+      "manifest_review_status": "unknown",
+      "reconciliation_state": "recorded_review_present_check_status_binding",
+      "review_artifacts": [
+        "research/experiments/EXP-LOCAL-CONCEPT-CNS103-20270101/review_request.json"
+      ]
+    },
+    {
+      "authority": "review_record_only_not_EVID_or_replication",
+      "experiment_id": "EXP-LOCAL-CONCEPT-CNS104-20270101",
+      "manifest_review_status": "unknown",
+      "reconciliation_state": "recorded_review_present_check_status_binding",
+      "review_artifacts": [
+        "research/experiments/EXP-LOCAL-CONCEPT-CNS104-20270101/review_request.json"
+      ]
+    },
+    {
+      "authority": "review_record_only_not_EVID_or_replication",
+      "experiment_id": "EXP-LOCAL-CONCEPT-CNS105-20270101",
+      "manifest_review_status": "unknown",
+      "reconciliation_state": "recorded_review_present_check_status_binding",
+      "review_artifacts": [
+        "research/experiments/EXP-LOCAL-CONCEPT-CNS105-20270101/review_request.json"
+      ]
+    },
+    {
+      "authority": "review_record_only_not_EVID_or_replication",
+      "experiment_id": "EXP-LOCAL-CONCEPT-CNS106-20270101",
+      "manifest_review_status": "unknown",
+      "reconciliation_state": "recorded_review_present_check_status_binding",
+      "review_artifacts": [
+        "research/experiments/EXP-LOCAL-CONCEPT-CNS106-20270101/review_request.json"
+      ]
+    },
+    {
+      "authority": "review_record_only_not_EVID_or_replication",
+      "experiment_id": "EXP-LOCAL-CONCEPT-CNS107-20270101",
+      "manifest_review_status": "unknown",
+      "reconciliation_state": "recorded_review_present_check_status_binding",
+      "review_artifacts": [
+        "research/experiments/EXP-LOCAL-CONCEPT-CNS107-20270101/review_request.json"
+      ]
+    },
+    {
+      "authority": "review_record_only_not_EVID_or_replication",
+      "experiment_id": "EXP-LOCAL-CONCEPT-CNS108-20270101",
+      "manifest_review_status": "unknown",
+      "reconciliation_state": "recorded_review_present_check_status_binding",
+      "review_artifacts": [
+        "research/experiments/EXP-LOCAL-CONCEPT-CNS108-20270101/review_request.json"
+      ]
+    },
+    {
+      "authority": "review_record_only_not_EVID_or_replication",
+      "experiment_id": "EXP-LOCAL-CONCEPT-CNS109-20270101",
+      "manifest_review_status": "unknown",
+      "reconciliation_state": "recorded_review_present_check_status_binding",
+      "review_artifacts": [
+        "research/experiments/EXP-LOCAL-CONCEPT-CNS109-20270101/review_request.json"
+      ]
+    },
+    {
+      "authority": "review_record_only_not_EVID_or_replication",
+      "experiment_id": "EXP-LOCAL-CONCEPT-CNS110-20270101",
+      "manifest_review_status": "unknown",
+      "reconciliation_state": "recorded_review_present_check_status_binding",
+      "review_artifacts": [
+        "research/experiments/EXP-LOCAL-CONCEPT-CNS110-20270101/review_request.json"
+      ]
+    },
+    {
+      "authority": "review_record_only_not_EVID_or_replication",
+      "experiment_id": "EXP-LOCAL-CONCEPT-CNS111-20270101",
+      "manifest_review_status": "unknown",
+      "reconciliation_state": "recorded_review_present_check_status_binding",
+      "review_artifacts": [
+        "research/experiments/EXP-LOCAL-CONCEPT-CNS111-20270101/review_request.json"
+      ]
+    },
+    {
+      "authority": "review_record_only_not_EVID_or_replication",
+      "experiment_id": "EXP-LOCAL-CONCEPT-CNS112-20270101",
+      "manifest_review_status": "unknown",
+      "reconciliation_state": "recorded_review_present_check_status_binding",
+      "review_artifacts": [
+        "research/experiments/EXP-LOCAL-CONCEPT-CNS112-20270101/review_request.json"
+      ]
+    },
+    {
+      "authority": "review_record_only_not_EVID_or_replication",
+      "experiment_id": "EXP-LOCAL-CONCEPT-CNS113-20270101",
+      "manifest_review_status": "unknown",
+      "reconciliation_state": "recorded_review_present_check_status_binding",
+      "review_artifacts": [
+        "research/experiments/EXP-LOCAL-CONCEPT-CNS113-20270101/review_request.json"
+      ]
+    },
+    {
+      "authority": "review_record_only_not_EVID_or_replication",
+      "experiment_id": "EXP-LOCAL-CONCEPT-CNS114-20270101",
+      "manifest_review_status": "unknown",
+      "reconciliation_state": "recorded_review_present_check_status_binding",
+      "review_artifacts": [
+        "research/experiments/EXP-LOCAL-CONCEPT-CNS114-20270101/review_request.json"
+      ]
+    },
+    {
+      "authority": "review_record_only_not_EVID_or_replication",
+      "experiment_id": "EXP-LOCAL-CONCEPT-CNS115-20270101",
+      "manifest_review_status": "unknown",
+      "reconciliation_state": "recorded_review_present_check_status_binding",
+      "review_artifacts": [
+        "research/experiments/EXP-LOCAL-CONCEPT-CNS115-20270101/review_request.json"
+      ]
+    },
+    {
+      "authority": "review_record_only_not_EVID_or_replication",
+      "experiment_id": "EXP-LOCAL-CONCEPT-CNS116-20270101",
+      "manifest_review_status": "unknown",
+      "reconciliation_state": "recorded_review_present_check_status_binding",
+      "review_artifacts": [
+        "research/experiments/EXP-LOCAL-CONCEPT-CNS116-20270101/review_request.json"
+      ]
+    },
+    {
+      "authority": "review_record_only_not_EVID_or_replication",
+      "experiment_id": "EXP-LOCAL-CONCEPT-CNS117-20270101",
+      "manifest_review_status": "unknown",
+      "reconciliation_state": "recorded_review_present_check_status_binding",
+      "review_artifacts": [
+        "research/experiments/EXP-LOCAL-CONCEPT-CNS117-20270101/review_request.json"
+      ]
+    },
+    {
+      "authority": "review_record_only_not_EVID_or_replication",
+      "experiment_id": "EXP-LOCAL-CONCEPT-EPI101-20270101",
+      "manifest_review_status": "unknown",
+      "reconciliation_state": "recorded_review_present_check_status_binding",
+      "review_artifacts": [
+        "research/experiments/EXP-LOCAL-CONCEPT-EPI101-20270101/review_request.json"
+      ]
+    },
+    {
+      "authority": "review_record_only_not_EVID_or_replication",
+      "experiment_id": "EXP-LOCAL-CONCEPT-EPI102-20270101",
+      "manifest_review_status": "unknown",
+      "reconciliation_state": "recorded_review_present_check_status_binding",
+      "review_artifacts": [
+        "research/experiments/EXP-LOCAL-CONCEPT-EPI102-20270101/review_request.json"
+      ]
+    },
+    {
+      "authority": "review_record_only_not_EVID_or_replication",
+      "experiment_id": "EXP-LOCAL-CONCEPT-WEL101-20270101",
+      "manifest_review_status": "unknown",
+      "reconciliation_state": "recorded_review_present_check_status_binding",
+      "review_artifacts": [
+        "research/experiments/EXP-LOCAL-CONCEPT-WEL101-20270101/review_request.json"
+      ]
+    },
+    {
+      "authority": "review_record_only_not_EVID_or_replication",
+      "experiment_id": "EXP-LOCAL-CONCEPT-WEL102-20270101",
+      "manifest_review_status": "unknown",
+      "reconciliation_state": "recorded_review_present_check_status_binding",
+      "review_artifacts": [
+        "research/experiments/EXP-LOCAL-CONCEPT-WEL102-20270101/review_request.json"
+      ]
+    },
+    {
+      "authority": "review_record_only_not_EVID_or_replication",
+      "experiment_id": "EXP-LOCAL-CONCEPT-WEL103-20270101",
+      "manifest_review_status": "unknown",
+      "reconciliation_state": "recorded_review_present_check_status_binding",
+      "review_artifacts": [
+        "research/experiments/EXP-LOCAL-CONCEPT-WEL103-20270101/review_request.json"
+      ]
+    },
+    {
+      "authority": "review_record_only_not_EVID_or_replication",
+      "experiment_id": "EXP-LOCAL-CONN002-20270101",
+      "manifest_review_status": "unknown",
+      "reconciliation_state": "review_not_found_in_experiment_root",
+      "review_artifacts": []
+    },
+    {
+      "authority": "review_record_only_not_EVID_or_replication",
+      "experiment_id": "EXP-LOCAL-DET001-20270101",
+      "manifest_review_status": "unknown",
+      "reconciliation_state": "review_not_found_in_experiment_root",
+      "review_artifacts": []
+    },
+    {
+      "authority": "review_record_only_not_EVID_or_replication",
+      "experiment_id": "EXP-LOCAL-EMB001-20270101",
+      "manifest_review_status": "unknown",
+      "reconciliation_state": "review_not_found_in_experiment_root",
+      "review_artifacts": []
+    },
+    {
+      "authority": "review_record_only_not_EVID_or_replication",
+      "experiment_id": "EXP-LOCAL-EMB002-20270101",
+      "manifest_review_status": "unknown",
+      "reconciliation_state": "review_not_found_in_experiment_root",
+      "review_artifacts": []
+    },
+    {
+      "authority": "review_record_only_not_EVID_or_replication",
+      "experiment_id": "EXP-LOCAL-EMB004-20270101",
+      "manifest_review_status": "unknown",
+      "reconciliation_state": "review_not_found_in_experiment_root",
+      "review_artifacts": []
+    },
+    {
+      "authority": "review_record_only_not_EVID_or_replication",
+      "experiment_id": "EXP-LOCAL-EMB009-20270101",
+      "manifest_review_status": "unknown",
+      "reconciliation_state": "review_not_found_in_experiment_root",
+      "review_artifacts": []
+    },
+    {
+      "authority": "review_record_only_not_EVID_or_replication",
+      "experiment_id": "EXP-LOCAL-EVAL001-20270101",
+      "manifest_review_status": "unknown",
+      "reconciliation_state": "review_not_found_in_experiment_root",
+      "review_artifacts": []
+    },
+    {
+      "authority": "review_record_only_not_EVID_or_replication",
+      "experiment_id": "EXP-LOCAL-EVAL002-20270101",
+      "manifest_review_status": "unknown",
+      "reconciliation_state": "review_not_found_in_experiment_root",
+      "review_artifacts": []
+    },
+    {
+      "authority": "review_record_only_not_EVID_or_replication",
+      "experiment_id": "EXP-LOCAL-EVAL003-20270101",
+      "manifest_review_status": "unknown",
+      "reconciliation_state": "review_not_found_in_experiment_root",
+      "review_artifacts": []
+    },
+    {
+      "authority": "review_record_only_not_EVID_or_replication",
+      "experiment_id": "EXP-LOCAL-EVAL004-20270101",
+      "manifest_review_status": "unknown",
+      "reconciliation_state": "review_not_found_in_experiment_root",
+      "review_artifacts": []
+    },
+    {
+      "authority": "review_record_only_not_EVID_or_replication",
+      "experiment_id": "EXP-LOCAL-EVAL005-20270101",
+      "manifest_review_status": "unknown",
+      "reconciliation_state": "review_not_found_in_experiment_root",
+      "review_artifacts": []
+    },
+    {
+      "authority": "review_record_only_not_EVID_or_replication",
+      "experiment_id": "EXP-LOCAL-LEGACY-SUITE1000-20270101",
+      "manifest_review_status": "unknown",
+      "reconciliation_state": "review_not_found_in_experiment_root",
+      "review_artifacts": []
+    },
+    {
+      "authority": "review_record_only_not_EVID_or_replication",
+      "experiment_id": "EXP-LOCAL-LEGACY-SUITE100000-20270101",
+      "manifest_review_status": "unknown",
+      "reconciliation_state": "review_not_found_in_experiment_root",
+      "review_artifacts": []
+    },
+    {
+      "authority": "review_record_only_not_EVID_or_replication",
+      "experiment_id": "EXP-LOCAL-LIFE001-20270101",
+      "manifest_review_status": "unknown",
+      "reconciliation_state": "review_not_found_in_experiment_root",
+      "review_artifacts": []
+    },
+    {
+      "authority": "review_record_only_not_EVID_or_replication",
+      "experiment_id": "EXP-LOCAL-MEM002-20270101",
+      "manifest_review_status": "unknown",
+      "reconciliation_state": "review_not_found_in_experiment_root",
+      "review_artifacts": []
+    },
+    {
+      "authority": "review_record_only_not_EVID_or_replication",
+      "experiment_id": "EXP-LOCAL-MSBAE03-20270101",
+      "manifest_review_status": "unknown",
+      "reconciliation_state": "review_not_found_in_experiment_root",
+      "review_artifacts": []
+    },
+    {
+      "authority": "review_record_only_not_EVID_or_replication",
+      "experiment_id": "EXP-LOCAL-MSBAE04-20270101",
+      "manifest_review_status": "unknown",
+      "reconciliation_state": "review_not_found_in_experiment_root",
+      "review_artifacts": []
+    },
+    {
+      "authority": "review_record_only_not_EVID_or_replication",
+      "experiment_id": "EXP-LOCAL-PERF001-20270101",
+      "manifest_review_status": "unknown",
+      "reconciliation_state": "review_not_found_in_experiment_root",
+      "review_artifacts": []
+    },
+    {
+      "authority": "review_record_only_not_EVID_or_replication",
+      "experiment_id": "EXP-LOCAL-PING001-20270101",
+      "manifest_review_status": "unknown",
+      "reconciliation_state": "review_not_found_in_experiment_root",
+      "review_artifacts": []
+    },
+    {
+      "authority": "review_record_only_not_EVID_or_replication",
+      "experiment_id": "EXP-LOCAL-PROFILE001-20270101",
+      "manifest_review_status": "unknown",
+      "reconciliation_state": "review_not_found_in_experiment_root",
+      "review_artifacts": []
+    },
+    {
+      "authority": "review_record_only_not_EVID_or_replication",
+      "experiment_id": "EXP-LOCAL-REC001-20270101",
+      "manifest_review_status": "unknown",
+      "reconciliation_state": "review_not_found_in_experiment_root",
+      "review_artifacts": []
+    },
+    {
+      "authority": "review_record_only_not_EVID_or_replication",
+      "experiment_id": "EXP-LOCAL-REC002-20270101",
+      "manifest_review_status": "unknown",
+      "reconciliation_state": "review_not_found_in_experiment_root",
+      "review_artifacts": []
+    },
+    {
+      "authority": "review_record_only_not_EVID_or_replication",
+      "experiment_id": "EXP-LOCAL-REG001-20270101",
+      "manifest_review_status": "unknown",
+      "reconciliation_state": "review_not_found_in_experiment_root",
+      "review_artifacts": []
+    },
+    {
+      "authority": "review_record_only_not_EVID_or_replication",
+      "experiment_id": "EXP-LOCAL-REG002-20270101",
+      "manifest_review_status": "unknown",
+      "reconciliation_state": "review_not_found_in_experiment_root",
+      "review_artifacts": []
+    },
+    {
+      "authority": "review_record_only_not_EVID_or_replication",
+      "experiment_id": "EXP-LOCAL-SNN001-20270101",
+      "manifest_review_status": "unknown",
+      "reconciliation_state": "review_not_found_in_experiment_root",
+      "review_artifacts": []
+    },
+    {
+      "authority": "review_record_only_not_EVID_or_replication",
+      "experiment_id": "EXP-LOCAL-SNN002-20270101",
+      "manifest_review_status": "unknown",
+      "reconciliation_state": "review_not_found_in_experiment_root",
+      "review_artifacts": []
+    },
+    {
+      "authority": "review_record_only_not_EVID_or_replication",
+      "experiment_id": "EXP-LOCAL-SNN003-20270101",
+      "manifest_review_status": "unknown",
+      "reconciliation_state": "review_not_found_in_experiment_root",
+      "review_artifacts": []
+    },
+    {
+      "authority": "review_record_only_not_EVID_or_replication",
+      "experiment_id": "EXP-LOCAL-SNN004-20270101",
+      "manifest_review_status": "unknown",
+      "reconciliation_state": "review_not_found_in_experiment_root",
+      "review_artifacts": []
+    },
+    {
+      "authority": "review_record_only_not_EVID_or_replication",
+      "experiment_id": "EXP-LOCAL-SNN005-20270101",
+      "manifest_review_status": "unknown",
+      "reconciliation_state": "review_not_found_in_experiment_root",
+      "review_artifacts": []
+    },
+    {
+      "authority": "review_record_only_not_EVID_or_replication",
+      "experiment_id": "EXP-LOCAL-STDP001-20270101",
+      "manifest_review_status": "unknown",
+      "reconciliation_state": "review_not_found_in_experiment_root",
+      "review_artifacts": []
+    },
+    {
+      "authority": "review_record_only_not_EVID_or_replication",
+      "experiment_id": "EXP-LOCAL-SUITE001-20270101",
+      "manifest_review_status": "unknown",
+      "reconciliation_state": "review_not_found_in_experiment_root",
+      "review_artifacts": []
+    },
+    {
+      "authority": "review_record_only_not_EVID_or_replication",
+      "experiment_id": "EXP-LOCAL-TEMP001-20270101",
+      "manifest_review_status": "unknown",
+      "reconciliation_state": "review_not_found_in_experiment_root",
+      "review_artifacts": []
+    },
+    {
+      "authority": "review_record_only_not_EVID_or_replication",
+      "experiment_id": "EXP-LOCAL-TEMP002-20270101",
+      "manifest_review_status": "unknown",
+      "reconciliation_state": "review_not_found_in_experiment_root",
+      "review_artifacts": []
+    },
+    {
+      "authority": "review_record_only_not_EVID_or_replication",
+      "experiment_id": "EXP-LOCAL-TIME001-20270101",
+      "manifest_review_status": "unknown",
+      "reconciliation_state": "review_not_found_in_experiment_root",
+      "review_artifacts": []
+    },
+    {
+      "authority": "review_record_only_not_EVID_or_replication",
+      "experiment_id": "EXP-LOCAL-TIME002-20270101",
+      "manifest_review_status": "unknown",
+      "reconciliation_state": "review_not_found_in_experiment_root",
+      "review_artifacts": []
+    },
+    {
+      "authority": "review_record_only_not_EVID_or_replication",
+      "experiment_id": "EXP-LOCAL-WM001-20270101",
       "manifest_review_status": "unknown",
       "reconciliation_state": "review_not_found_in_experiment_root",
       "review_artifacts": []

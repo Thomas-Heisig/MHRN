@@ -9,7 +9,7 @@ Source: `research/publications/2026-09-17_recursive-epistemics_v1.8/parts/01_ori
 | RQ | RQ status | Direction | Axis | Experiments | EVID records |
 | --- | --- | --- | --- | --- | --- |
 | RQ-EPIST-002 | open | unresolved | epistemological_methodological | unresolved | unresolved |
-| RQ-ETH-001 | open | unresolved | epistemological_methodological | EXP-BATCH-20260906200118-30, EXP-BATCH-20260909223705-30, EXP-BATCH-20260914074039-30 | unresolved |
+| RQ-ETH-001 | open | unresolved | epistemological_methodological | EXP-BATCH-20260906200118-30, EXP-BATCH-20260909223705-30, EXP-BATCH-20260914074039-30, EXP-LOCAL-AUDIT-ETH001-20270101 | unresolved |
 
 ## Teil II - Schaffensgeschichte und Architekturgenese
 
@@ -24,11 +24,11 @@ Source: `research/publications/2026-09-17_recursive-epistemics_v1.8/parts/03_res
 
 | RQ | RQ status | Direction | Axis | Experiments | EVID records |
 | --- | --- | --- | --- | --- | --- |
-| RQ-5D-005 | open | unresolved | unclassified | EXP-BATCH-20260906200118-38, EXP-BATCH-20260909223705-38, EXP-BATCH-20260914074039-38, EXP-EMP-20260910 | unresolved |
-| RQ-DET-001 | open | unresolved | unclassified | EXP-2026-0001, EXP-BATCH-20260906200118-03, EXP-BATCH-20260908200906-03, EXP-BATCH-20260914074039-03, EXP-DET-0001, EXP-GEN-0023, EXP-GEN-0046 | EVID-2026-01, EVID-2026-03, EVID-2026-05, EVID-2026-07, EVID-2026-09, EVID-2026-11, EVID-2026-13, EVID-2026-15 |
-| RQ-REC-002 | open | unresolved | unclassified | EXP-BATCH-20260906200118-42, EXP-BATCH-20260909223705-42, EXP-BATCH-20260914074039-42, EXP-EMP-20260910, EXP-REC-002-CLEAN-R2-20260919 | unresolved |
-| RQ-SNN-002 | open | unresolved | unclassified | EXP-BATCH-20260906200118-02, EXP-BATCH-20260908200906-02, EXP-BATCH-20260914074039-02, EXP-GEN-0003, EXP-GEN-0011, EXP-GEN-0012, EXP-GEN-0022, EXP-GEN-0026, EXP-GEN-0029, EXP-GEN-0034, EXP-GEN-0035, EXP-GEN-0045, EXP-SNN-002-R1, EXP-SNN-002-R2 | unresolved |
-| RQ-TEMP-002 | inconclusive | unresolved | unclassified | EXP-BATCH-20260906200118-40, EXP-BATCH-20260909223705-40, EXP-BATCH-20260914074039-40, EXP-EMP-20260910, EXP-S1-TEMP-ORDER-V2-20260919, EXP-S1-TEMP-PROMO-R1-20260927 | EVID-2026-20 |
+| RQ-5D-005 | open | unresolved | unclassified | EXP-BATCH-20260906200118-38, EXP-BATCH-20260909223705-38, EXP-BATCH-20260914074039-38, EXP-EMP-20260910, EXP-LOCAL-5D005-20270101 | unresolved |
+| RQ-DET-001 | open | unresolved | unclassified | EXP-2026-0001, EXP-BATCH-20260906200118-03, EXP-BATCH-20260908200906-03, EXP-BATCH-20260914074039-03, EXP-DET-0001, EXP-GEN-0023, EXP-GEN-0046, EXP-LOCAL-DET001-20270101 | EVID-2026-01, EVID-2026-03, EVID-2026-05, EVID-2026-07, EVID-2026-09, EVID-2026-11, EVID-2026-13, EVID-2026-15 |
+| RQ-REC-002 | open | unresolved | unclassified | EXP-BATCH-20260906200118-42, EXP-BATCH-20260909223705-42, EXP-BATCH-20260914074039-42, EXP-EMP-20260910, EXP-LOCAL-REC002-20270101, EXP-REC-002-CLEAN-R2-20260919 | unresolved |
+| RQ-SNN-002 | open | unresolved | unclassified | EXP-BATCH-20260906200118-02, EXP-BATCH-20260908200906-02, EXP-BATCH-20260914074039-02, EXP-GEN-0003, EXP-GEN-0011, EXP-GEN-0012, EXP-GEN-0022, EXP-GEN-0026, EXP-GEN-0029, EXP-GEN-0034, EXP-GEN-0035, EXP-GEN-0045, EXP-LOCAL-SNN002-20270101, EXP-SNN-002-R1, EXP-SNN-002-R2 | unresolved |
+| RQ-TEMP-002 | inconclusive | unresolved | unclassified | EXP-BATCH-20260906200118-40, EXP-BATCH-20260909223705-40, EXP-BATCH-20260914074039-40, EXP-EMP-20260910, EXP-LOCAL-TEMP002-20270101, EXP-S1-TEMP-ORDER-V2-20260919, EXP-S1-TEMP-PROMO-R1-20260927 | EVID-2026-20 |
 
 ## Teil IV - Empirisches Forschungsprogramm
 
@@ -36,18 +36,18 @@ Source: `research/publications/2026-09-17_recursive-epistemics_v1.8/parts/04_emp
 
 | RQ | RQ status | Direction | Axis | Experiments | EVID records |
 | --- | --- | --- | --- | --- | --- |
-| RQ-5D-005 | open | unresolved | unclassified | EXP-BATCH-20260906200118-38, EXP-BATCH-20260909223705-38, EXP-BATCH-20260914074039-38, EXP-EMP-20260910 | unresolved |
-| RQ-DET-001 | open | unresolved | unclassified | EXP-2026-0001, EXP-BATCH-20260906200118-03, EXP-BATCH-20260908200906-03, EXP-BATCH-20260914074039-03, EXP-DET-0001, EXP-GEN-0023, EXP-GEN-0046 | EVID-2026-01, EVID-2026-03, EVID-2026-05, EVID-2026-07, EVID-2026-09, EVID-2026-11, EVID-2026-13, EVID-2026-15 |
-| RQ-EMB-001 | open | unresolved | unclassified | EXP-BATCH-20260906200118-28, EXP-BATCH-20260909223705-28, EXP-BATCH-20260914074039-28, EXP-EMB-0001, EXP-EMB001B-MATCHED-V2-20260920, EXP-EMB001B-TEMPORAL-V3-20260920, EXP-EMB001B-UNSEEN-V4-20261024, EXP-EMP-20260910 | unresolved |
-| RQ-GW-002 | open | unresolved | unclassified | EXP-BATCH-20260909223705-79, EXP-BATCH-20260914074039-84 | unresolved |
-| RQ-GW-004 | open | unresolved | unclassified | EXP-BATCH-20260909223705-81, EXP-BATCH-20260914074039-86 | unresolved |
-| RQ-GW-006 | open | unresolved | unclassified | EXP-BATCH-20260909223705-83, EXP-BATCH-20260914074039-88 | unresolved |
-| RQ-MEM-001 | open | unresolved | unclassified | EXP-BATCH-20260906200118-27, EXP-BATCH-20260909223705-27, EXP-BATCH-20260914074039-27 | unresolved |
-| RQ-SNN-002 | open | unresolved | unclassified | EXP-BATCH-20260906200118-02, EXP-BATCH-20260908200906-02, EXP-BATCH-20260914074039-02, EXP-GEN-0003, EXP-GEN-0011, EXP-GEN-0012, EXP-GEN-0022, EXP-GEN-0026, EXP-GEN-0029, EXP-GEN-0034, EXP-GEN-0035, EXP-GEN-0045, EXP-SNN-002-R1, EXP-SNN-002-R2 | unresolved |
-| RQ-SNN-003 | inconclusive | unresolved | unclassified | EXP-BATCH-20260906200118-04, EXP-BATCH-20260908200906-04, EXP-BATCH-20260909223705-04, EXP-BATCH-20260914074039-04, EXP-GEN-0047, EXP-S1-TOPO-PROMO-R1-20260927, EXP-S1-TOPO-REFERENCE-R2-20261024, EXP-S1-TOPO-V2-20260918, EXP-S1-TOPO-V3-20260918, EXP-S1-TOPO-V3-R1-20260918 | EVID-2026-19 |
-| RQ-SNN-004 | open | unresolved | unclassified | EXP-BATCH-20260906200118-05, EXP-BATCH-20260908200906-05, EXP-BATCH-20260909223705-05, EXP-BATCH-20260914074039-05, EXP-SNN004-STDP-ASYM-R2-20260919 | unresolved |
-| RQ-SNN-005 | open | unresolved | unclassified | EXP-BATCH-20260906200118-06, EXP-BATCH-20260908200906-06, EXP-BATCH-20260909223705-06, EXP-BATCH-20260914074039-06, EXP-LEARN-20260903-2300, EXP-LEARN-20260903-2330, EXP-SNN005-HOLDOUT-R2-20260919 | unresolved |
-| RQ-TEMP-002 | inconclusive | unresolved | unclassified | EXP-BATCH-20260906200118-40, EXP-BATCH-20260909223705-40, EXP-BATCH-20260914074039-40, EXP-EMP-20260910, EXP-S1-TEMP-ORDER-V2-20260919, EXP-S1-TEMP-PROMO-R1-20260927 | EVID-2026-20 |
+| RQ-5D-005 | open | unresolved | unclassified | EXP-BATCH-20260906200118-38, EXP-BATCH-20260909223705-38, EXP-BATCH-20260914074039-38, EXP-EMP-20260910, EXP-LOCAL-5D005-20270101 | unresolved |
+| RQ-DET-001 | open | unresolved | unclassified | EXP-2026-0001, EXP-BATCH-20260906200118-03, EXP-BATCH-20260908200906-03, EXP-BATCH-20260914074039-03, EXP-DET-0001, EXP-GEN-0023, EXP-GEN-0046, EXP-LOCAL-DET001-20270101 | EVID-2026-01, EVID-2026-03, EVID-2026-05, EVID-2026-07, EVID-2026-09, EVID-2026-11, EVID-2026-13, EVID-2026-15 |
+| RQ-EMB-001 | open | unresolved | unclassified | EXP-BATCH-20260906200118-28, EXP-BATCH-20260909223705-28, EXP-BATCH-20260914074039-28, EXP-EMB-0001, EXP-EMB001B-MATCHED-V2-20260920, EXP-EMB001B-TEMPORAL-V3-20260920, EXP-EMB001B-UNSEEN-V4-20261024, EXP-EMP-20260910, EXP-LOCAL-EMB001-20270101 | unresolved |
+| RQ-GW-002 | open | unresolved | unclassified | EXP-BATCH-20260909223705-79, EXP-BATCH-20260914074039-84, EXP-LOCAL-AUDIT-GW002-20270101 | unresolved |
+| RQ-GW-004 | open | unresolved | unclassified | EXP-BATCH-20260909223705-81, EXP-BATCH-20260914074039-86, EXP-LOCAL-AUDIT-GW004-20270101 | unresolved |
+| RQ-GW-006 | open | unresolved | unclassified | EXP-BATCH-20260909223705-83, EXP-BATCH-20260914074039-88, EXP-LOCAL-AUDIT-GW006-20270101 | unresolved |
+| RQ-MEM-001 | open | unresolved | unclassified | EXP-BATCH-20260906200118-27, EXP-BATCH-20260909223705-27, EXP-BATCH-20260914074039-27, EXP-LOCAL-AUDIT-MEM001-20270101 | unresolved |
+| RQ-SNN-002 | open | unresolved | unclassified | EXP-BATCH-20260906200118-02, EXP-BATCH-20260908200906-02, EXP-BATCH-20260914074039-02, EXP-GEN-0003, EXP-GEN-0011, EXP-GEN-0012, EXP-GEN-0022, EXP-GEN-0026, EXP-GEN-0029, EXP-GEN-0034, EXP-GEN-0035, EXP-GEN-0045, EXP-LOCAL-SNN002-20270101, EXP-SNN-002-R1, EXP-SNN-002-R2 | unresolved |
+| RQ-SNN-003 | inconclusive | unresolved | unclassified | EXP-BATCH-20260906200118-04, EXP-BATCH-20260908200906-04, EXP-BATCH-20260909223705-04, EXP-BATCH-20260914074039-04, EXP-GEN-0047, EXP-LOCAL-SNN003-20270101, EXP-S1-TOPO-PROMO-R1-20260927, EXP-S1-TOPO-REFERENCE-R2-20261024, EXP-S1-TOPO-V2-20260918, EXP-S1-TOPO-V3-20260918, EXP-S1-TOPO-V3-R1-20260918 | EVID-2026-19 |
+| RQ-SNN-004 | open | unresolved | unclassified | EXP-BATCH-20260906200118-05, EXP-BATCH-20260908200906-05, EXP-BATCH-20260909223705-05, EXP-BATCH-20260914074039-05, EXP-LOCAL-SNN004-20270101, EXP-SNN004-STDP-ASYM-R2-20260919 | unresolved |
+| RQ-SNN-005 | open | unresolved | unclassified | EXP-BATCH-20260906200118-06, EXP-BATCH-20260908200906-06, EXP-BATCH-20260909223705-06, EXP-BATCH-20260914074039-06, EXP-LEARN-20260903-2300, EXP-LEARN-20260903-2330, EXP-LOCAL-SNN005-20270101, EXP-SNN005-HOLDOUT-R2-20260919 | unresolved |
+| RQ-TEMP-002 | inconclusive | unresolved | unclassified | EXP-BATCH-20260906200118-40, EXP-BATCH-20260909223705-40, EXP-BATCH-20260914074039-40, EXP-EMP-20260910, EXP-LOCAL-TEMP002-20270101, EXP-S1-TEMP-ORDER-V2-20260919, EXP-S1-TEMP-PROMO-R1-20260927 | EVID-2026-20 |
 
 ## Teil V - Wissenschaftliche Infrastruktur und Engineering
 
@@ -63,9 +63,9 @@ Source: `research/publications/2026-09-17_recursive-epistemics_v1.8/parts/06_epi
 
 | RQ | RQ status | Direction | Axis | Experiments | EVID records |
 | --- | --- | --- | --- | --- | --- |
-| RQ-EPIST-001 | open | unresolved | unclassified | EXP-BATCH-20260906200118-32, EXP-BATCH-20260909223705-32, EXP-BATCH-20260914074039-32 | unresolved |
+| RQ-EPIST-001 | open | unresolved | unclassified | EXP-BATCH-20260906200118-32, EXP-BATCH-20260909223705-32, EXP-BATCH-20260914074039-32, EXP-LOCAL-AUDIT-EPIST001-20270101 | unresolved |
 | RQ-EPIST-002 | open | unresolved | epistemological_methodological | unresolved | unresolved |
-| RQ-ETH-001 | open | unresolved | epistemological_methodological | EXP-BATCH-20260906200118-30, EXP-BATCH-20260909223705-30, EXP-BATCH-20260914074039-30 | unresolved |
+| RQ-ETH-001 | open | unresolved | epistemological_methodological | EXP-BATCH-20260906200118-30, EXP-BATCH-20260909223705-30, EXP-BATCH-20260914074039-30, EXP-LOCAL-AUDIT-ETH001-20270101 | unresolved |
 | RQ-META-003 | open | unresolved | epistemological_methodological | unresolved | unresolved |
 | RQ-META-004 | open | unresolved | epistemological_methodological | unresolved | unresolved |
 | RQ-META-005 | open | unresolved | epistemological_methodological | unresolved | unresolved |
@@ -76,11 +76,11 @@ Source: `research/publications/2026-09-17_recursive-epistemics_v1.8/parts/07_int
 
 | RQ | RQ status | Direction | Axis | Experiments | EVID records |
 | --- | --- | --- | --- | --- | --- |
-| RQ-AIR-001 | open | unresolved | unclassified | EXP-BATCH-20260906200118-33, EXP-BATCH-20260909223705-33, EXP-BATCH-20260914074039-33 | unresolved |
-| RQ-EPIST-001 | open | unresolved | unclassified | EXP-BATCH-20260906200118-32, EXP-BATCH-20260909223705-32, EXP-BATCH-20260914074039-32 | unresolved |
+| RQ-AIR-001 | open | unresolved | unclassified | EXP-BATCH-20260906200118-33, EXP-BATCH-20260909223705-33, EXP-BATCH-20260914074039-33, EXP-LOCAL-AUDIT-AIR001-20270101 | unresolved |
+| RQ-EPIST-001 | open | unresolved | unclassified | EXP-BATCH-20260906200118-32, EXP-BATCH-20260909223705-32, EXP-BATCH-20260914074039-32, EXP-LOCAL-AUDIT-EPIST001-20270101 | unresolved |
 | RQ-EPIST-002 | open | unresolved | epistemological_methodological | unresolved | unresolved |
-| RQ-ETH-001 | open | unresolved | epistemological_methodological | EXP-BATCH-20260906200118-30, EXP-BATCH-20260909223705-30, EXP-BATCH-20260914074039-30 | unresolved |
-| RQ-ETH-002 | open | unresolved | unclassified | EXP-BATCH-20260906200118-31, EXP-BATCH-20260909223705-31, EXP-BATCH-20260914074039-31 | unresolved |
+| RQ-ETH-001 | open | unresolved | epistemological_methodological | EXP-BATCH-20260906200118-30, EXP-BATCH-20260909223705-30, EXP-BATCH-20260914074039-30, EXP-LOCAL-AUDIT-ETH001-20270101 | unresolved |
+| RQ-ETH-002 | open | unresolved | unclassified | EXP-BATCH-20260906200118-31, EXP-BATCH-20260909223705-31, EXP-BATCH-20260914074039-31, EXP-LOCAL-AUDIT-ETH002-20270101 | unresolved |
 | RQ-META-004 | open | unresolved | epistemological_methodological | unresolved | unresolved |
 
 ## Teil VIII - Philosophie, Ethik und Sicherheit
@@ -89,12 +89,12 @@ Source: `research/publications/2026-09-17_recursive-epistemics_v1.8/parts/08_eth
 
 | RQ | RQ status | Direction | Axis | Experiments | EVID records |
 | --- | --- | --- | --- | --- | --- |
-| RQ-CNS-101 | open | unresolved | unclassified | EXP-BATCH-CONCEPTUAL-AUDITS-20261001-PILOT2-01 | unresolved |
-| RQ-EPI-101 | open | unresolved | unclassified | EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-14 | unresolved |
-| RQ-EPI-102 | open | unresolved | unclassified | EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-15 | unresolved |
-| RQ-EPIST-001 | open | unresolved | unclassified | EXP-BATCH-20260906200118-32, EXP-BATCH-20260909223705-32, EXP-BATCH-20260914074039-32 | unresolved |
-| RQ-ETH-001 | open | unresolved | epistemological_methodological | EXP-BATCH-20260906200118-30, EXP-BATCH-20260909223705-30, EXP-BATCH-20260914074039-30 | unresolved |
-| RQ-ETH-002 | open | unresolved | unclassified | EXP-BATCH-20260906200118-31, EXP-BATCH-20260909223705-31, EXP-BATCH-20260914074039-31 | unresolved |
+| RQ-CNS-101 | open | unresolved | unclassified | EXP-BATCH-CONCEPTUAL-AUDITS-20261001-PILOT2-01, EXP-LOCAL-CONCEPT-CNS101-20270101 | unresolved |
+| RQ-EPI-101 | open | unresolved | unclassified | EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-14, EXP-LOCAL-CONCEPT-EPI101-20270101 | unresolved |
+| RQ-EPI-102 | open | unresolved | unclassified | EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-15, EXP-LOCAL-CONCEPT-EPI102-20270101 | unresolved |
+| RQ-EPIST-001 | open | unresolved | unclassified | EXP-BATCH-20260906200118-32, EXP-BATCH-20260909223705-32, EXP-BATCH-20260914074039-32, EXP-LOCAL-AUDIT-EPIST001-20270101 | unresolved |
+| RQ-ETH-001 | open | unresolved | epistemological_methodological | EXP-BATCH-20260906200118-30, EXP-BATCH-20260909223705-30, EXP-BATCH-20260914074039-30, EXP-LOCAL-AUDIT-ETH001-20270101 | unresolved |
+| RQ-ETH-002 | open | unresolved | unclassified | EXP-BATCH-20260906200118-31, EXP-BATCH-20260909223705-31, EXP-BATCH-20260914074039-31, EXP-LOCAL-AUDIT-ETH002-20270101 | unresolved |
 | RQ-SAFE-001 | open | unresolved | unclassified | unresolved | unresolved |
 | RQ-SAFE-002 | open | unresolved | unclassified | unresolved | unresolved |
 | RQ-SAFE-003 | open | unresolved | unclassified | unresolved | unresolved |
@@ -104,9 +104,9 @@ Source: `research/publications/2026-09-17_recursive-epistemics_v1.8/parts/08_eth
 | RQ-SAFE-007 | open | unresolved | unclassified | unresolved | unresolved |
 | RQ-SAFE-008 | open | unresolved | unclassified | unresolved | unresolved |
 | RQ-SAFE-009 | open | unresolved | unclassified | unresolved | unresolved |
-| RQ-WEL-101 | open | unresolved | unclassified | EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-16 | unresolved |
-| RQ-WEL-102 | open | unresolved | unclassified | EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-17 | unresolved |
-| RQ-WEL-103 | open | unresolved | unclassified | EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-18 | unresolved |
+| RQ-WEL-101 | open | unresolved | unclassified | EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-16, EXP-LOCAL-CONCEPT-WEL101-20270101 | unresolved |
+| RQ-WEL-102 | open | unresolved | unclassified | EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-17, EXP-LOCAL-CONCEPT-WEL102-20270101 | unresolved |
+| RQ-WEL-103 | open | unresolved | unclassified | EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-18, EXP-LOCAL-CONCEPT-WEL103-20270101 | unresolved |
 
 ## Teil IX - Rekursive Epistemik
 
@@ -115,7 +115,7 @@ Source: `research/publications/2026-09-17_recursive-epistemics_v1.8/parts/09_rec
 | RQ | RQ status | Direction | Axis | Experiments | EVID records |
 | --- | --- | --- | --- | --- | --- |
 | RQ-EPIST-002 | open | unresolved | epistemological_methodological | unresolved | unresolved |
-| RQ-ETH-001 | open | unresolved | epistemological_methodological | EXP-BATCH-20260906200118-30, EXP-BATCH-20260909223705-30, EXP-BATCH-20260914074039-30 | unresolved |
+| RQ-ETH-001 | open | unresolved | epistemological_methodological | EXP-BATCH-20260906200118-30, EXP-BATCH-20260909223705-30, EXP-BATCH-20260914074039-30, EXP-LOCAL-AUDIT-ETH001-20270101 | unresolved |
 | RQ-META-003 | open | unresolved | epistemological_methodological | unresolved | unresolved |
 | RQ-META-004 | open | unresolved | epistemological_methodological | unresolved | unresolved |
 | RQ-META-005 | open | unresolved | epistemological_methodological | unresolved | unresolved |
@@ -126,8 +126,8 @@ Source: `research/publications/2026-09-17_recursive-epistemics_v1.8/parts/10_syn
 
 | RQ | RQ status | Direction | Axis | Experiments | EVID records |
 | --- | --- | --- | --- | --- | --- |
-| RQ-5D-005 | open | unresolved | unclassified | EXP-BATCH-20260906200118-38, EXP-BATCH-20260909223705-38, EXP-BATCH-20260914074039-38, EXP-EMP-20260910 | unresolved |
-| RQ-DET-001 | open | unresolved | unclassified | EXP-2026-0001, EXP-BATCH-20260906200118-03, EXP-BATCH-20260908200906-03, EXP-BATCH-20260914074039-03, EXP-DET-0001, EXP-GEN-0023, EXP-GEN-0046 | EVID-2026-01, EVID-2026-03, EVID-2026-05, EVID-2026-07, EVID-2026-09, EVID-2026-11, EVID-2026-13, EVID-2026-15 |
+| RQ-5D-005 | open | unresolved | unclassified | EXP-BATCH-20260906200118-38, EXP-BATCH-20260909223705-38, EXP-BATCH-20260914074039-38, EXP-EMP-20260910, EXP-LOCAL-5D005-20270101 | unresolved |
+| RQ-DET-001 | open | unresolved | unclassified | EXP-2026-0001, EXP-BATCH-20260906200118-03, EXP-BATCH-20260908200906-03, EXP-BATCH-20260914074039-03, EXP-DET-0001, EXP-GEN-0023, EXP-GEN-0046, EXP-LOCAL-DET001-20270101 | EVID-2026-01, EVID-2026-03, EVID-2026-05, EVID-2026-07, EVID-2026-09, EVID-2026-11, EVID-2026-13, EVID-2026-15 |
 
 ## Teil XI - Offene Forschungslandschaft
 
@@ -135,14 +135,14 @@ Source: `research/publications/2026-09-17_recursive-epistemics_v1.8/parts/11_ope
 
 | RQ | RQ status | Direction | Axis | Experiments | EVID records |
 | --- | --- | --- | --- | --- | --- |
-| RQ-5D-005 | open | unresolved | unclassified | EXP-BATCH-20260906200118-38, EXP-BATCH-20260909223705-38, EXP-BATCH-20260914074039-38, EXP-EMP-20260910 | unresolved |
-| RQ-DET-001 | open | unresolved | unclassified | EXP-2026-0001, EXP-BATCH-20260906200118-03, EXP-BATCH-20260908200906-03, EXP-BATCH-20260914074039-03, EXP-DET-0001, EXP-GEN-0023, EXP-GEN-0046 | EVID-2026-01, EVID-2026-03, EVID-2026-05, EVID-2026-07, EVID-2026-09, EVID-2026-11, EVID-2026-13, EVID-2026-15 |
-| RQ-GW-002 | open | unresolved | unclassified | EXP-BATCH-20260909223705-79, EXP-BATCH-20260914074039-84 | unresolved |
-| RQ-GW-004 | open | unresolved | unclassified | EXP-BATCH-20260909223705-81, EXP-BATCH-20260914074039-86 | unresolved |
-| RQ-GW-006 | open | unresolved | unclassified | EXP-BATCH-20260909223705-83, EXP-BATCH-20260914074039-88 | unresolved |
+| RQ-5D-005 | open | unresolved | unclassified | EXP-BATCH-20260906200118-38, EXP-BATCH-20260909223705-38, EXP-BATCH-20260914074039-38, EXP-EMP-20260910, EXP-LOCAL-5D005-20270101 | unresolved |
+| RQ-DET-001 | open | unresolved | unclassified | EXP-2026-0001, EXP-BATCH-20260906200118-03, EXP-BATCH-20260908200906-03, EXP-BATCH-20260914074039-03, EXP-DET-0001, EXP-GEN-0023, EXP-GEN-0046, EXP-LOCAL-DET001-20270101 | EVID-2026-01, EVID-2026-03, EVID-2026-05, EVID-2026-07, EVID-2026-09, EVID-2026-11, EVID-2026-13, EVID-2026-15 |
+| RQ-GW-002 | open | unresolved | unclassified | EXP-BATCH-20260909223705-79, EXP-BATCH-20260914074039-84, EXP-LOCAL-AUDIT-GW002-20270101 | unresolved |
+| RQ-GW-004 | open | unresolved | unclassified | EXP-BATCH-20260909223705-81, EXP-BATCH-20260914074039-86, EXP-LOCAL-AUDIT-GW004-20270101 | unresolved |
+| RQ-GW-006 | open | unresolved | unclassified | EXP-BATCH-20260909223705-83, EXP-BATCH-20260914074039-88, EXP-LOCAL-AUDIT-GW006-20270101 | unresolved |
 | RQ-META-003 | open | unresolved | epistemological_methodological | unresolved | unresolved |
 | RQ-META-005 | open | unresolved | epistemological_methodological | unresolved | unresolved |
-| RQ-SNN-003 | inconclusive | unresolved | unclassified | EXP-BATCH-20260906200118-04, EXP-BATCH-20260908200906-04, EXP-BATCH-20260909223705-04, EXP-BATCH-20260914074039-04, EXP-GEN-0047, EXP-S1-TOPO-PROMO-R1-20260927, EXP-S1-TOPO-REFERENCE-R2-20261024, EXP-S1-TOPO-V2-20260918, EXP-S1-TOPO-V3-20260918, EXP-S1-TOPO-V3-R1-20260918 | EVID-2026-19 |
+| RQ-SNN-003 | inconclusive | unresolved | unclassified | EXP-BATCH-20260906200118-04, EXP-BATCH-20260908200906-04, EXP-BATCH-20260909223705-04, EXP-BATCH-20260914074039-04, EXP-GEN-0047, EXP-LOCAL-SNN003-20270101, EXP-S1-TOPO-PROMO-R1-20260927, EXP-S1-TOPO-REFERENCE-R2-20261024, EXP-S1-TOPO-V2-20260918, EXP-S1-TOPO-V3-20260918, EXP-S1-TOPO-V3-R1-20260918 | EVID-2026-19 |
 
 ## Unmapped registered RQs
 

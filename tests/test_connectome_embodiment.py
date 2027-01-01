@@ -319,21 +319,31 @@ def test_wesen_missing_values_are_not_zero() -> None:
     for name, function in (("wesen-base.js", "num"), ("wesen-anatomy-v3.js", "finite")):
         source = ROOT / "src/dashboard/static" / name
         script = (
-            """const fs = require('fs'), vm = require('vm');
-const src = fs.readFileSync(process.argv[1], 'utf8');
-const cutoff = src.lastIndexOf('window.Brain5D');
+            """const fs = require('fs'), vm = require('vm'), path = require('path');
+const entry = path.resolve(process.argv[1]);
 const sandbox = {window: {}, document: {readyState: 'loading', addEventListener: () => {}}, setTimeout: () => 0};
-vm.runInNewContext(src.slice(0, cutoff) + '\\n globalThis.readMetric = """
+const context = vm.createContext(sandbox);
+(async () => {
+ const source = fs.readFileSync(entry, 'utf8');
+ const module = new vm.SourceTextModule(source + '\\n globalThis.readMetric = """
             + function
-            + """;', sandbox);
-for (const missing of [null, undefined, '', '   ', false, true, [], {}, NaN, Infinity]) {
- if (sandbox.readMetric(missing) !== null) throw Error('Missing telemetry was converted to a number');
-}
-if (sandbox.readMetric(0) !== 0 || sandbox.readMetric('1.5') !== 1.5) throw Error('Observed values lost');
+            + """;', {context, identifier: entry});
+ const modules = new Map([[entry, module]]);
+ await module.link((specifier, referencingModule) => {
+  const dependency = path.resolve(path.dirname(referencingModule.identifier), specifier);
+  if (!modules.has(dependency)) modules.set(dependency, new vm.SourceTextModule(fs.readFileSync(dependency, 'utf8'), {context, identifier: dependency}));
+  return modules.get(dependency);
+ });
+ await module.evaluate();
+ for (const missing of [null, undefined, '', '   ', false, true, [], {}, NaN, Infinity]) {
+  if (sandbox.readMetric(missing) !== null) throw Error('Missing telemetry was converted to a number');
+ }
+ if (sandbox.readMetric(0) !== 0 || sandbox.readMetric('1.5') !== 1.5) throw Error('Observed values lost');
+})().catch(error => { console.error(error); process.exitCode = 1; });
 """
         )
         subprocess.run(
-            [node, "-e", script, str(source)],
+            [node, "--experimental-vm-modules", "-e", script, str(source)],
             check=True,
             capture_output=True,
             text=True,

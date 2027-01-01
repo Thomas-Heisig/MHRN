@@ -146,6 +146,8 @@ AI assistance materially supports coding, research leads, criticism, test design
 
 **Separate editorial review candidate (not the current edition):** [proposed eleven-part reading edition](research/publications/2026-12-29_recursive-epistemics_revision-candidate/README.md), [complete question roadmap](research/publications/2026-12-29_recursive-epistemics_revision-candidate/RESEARCH_ROADMAP.md) and [additional gate protocol proposal](research/publications/2026-12-29_recursive-epistemics_revision-candidate/GATE_PROTOCOL_PROPOSAL.md). These files are a human-reviewable draft only; the official publication pointer and scientific status are unchanged.
 
+**Reader revision (editorial draft, 30 December; contextual update 1 January):** [overview and three reading paths](research/publications/2026-12-30_mhrn-reader-revision/README.md), [complete topic index](research/publications/2026-12-30_mhrn-reader-revision/THEMENREGISTER.md) and [separate dated result update](research/publications/2026-12-30_mhrn-reader-revision/NACHTRAG_2027-01-01.md). Original editions, registered evidence and live publication selection remain unchanged. The V38 archive count is historical, not the current campaign counter.
+
 <!-- publication-current-1.8 -->
 The scientific work is documented in *Recursive Epistemics / Rekursive Epistemik*, **Edition 1.8 WIP**. Its eleven-part structure integrates the research genealogy, technical concept, empirical programme, infrastructure, epistemology, authorship, ethics, synthesis and open research. This is a scientific working manuscript, not software version 2.0, a peer-review certificate or an evidence decision.
 

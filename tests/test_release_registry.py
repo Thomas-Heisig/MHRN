@@ -31,7 +31,7 @@ def test_current_release_matches_canonical_published_version() -> None:
         assert current["parent"] == "v0.6.0-alpha.7"
         assert current["as_of"] == "2026-10-17"
         assert current["release_blockers"] == 0
-    else:
+    elif current["version"] == "0.6.0-alpha.9":
         assert project["version"] == "0.6.0a9"
         assert current["version"] == "0.6.0-alpha.9"
         assert current["target_tag"] == "v0.6.0-alpha.9"
@@ -39,6 +39,28 @@ def test_current_release_matches_canonical_published_version() -> None:
         assert current["as_of"] == "2026-12-30"
         assert current["milestone_status"].startswith("alpha9_scoped_source_release_")
         assert current["release_blockers"] in {0, 1}
+        from scripts.security.pillow_backport.check_release_profile import check
+
+        check(ROOT, True)
+    else:
+        assert current["version"] == "0.6.0-alpha.10"
+        assert project["version"] == "0.6.0a10"
+        assert current["target_tag"] == "v0.6.0-alpha.10"
+        assert current["parent"] == "v0.6.0-alpha.9"
+        assert current["as_of"] == "2027-01-01"
+        assert current["status"] == "release_candidate"
+        assert current["release_blockers"] == len(current["release_blocker_details"])
+        assert current["release_blockers"] > 0
+        assert current["source_freeze_commit"] is None
+        assert current["tag"] is None and current["commit"] is None
+        assert current["publication_state"]["github_release"] == "not_published"
+        assert current["publication_state"]["zenodo"] == "not_deposited"
+        assert current["publication_state"]["doi"] is None
+        assert (
+            current["publication_state"]["previous_verified_release"]["doi"]
+            == "10.5281/zenodo.25792552"
+        )
+        assert current["development_state"]["global_release_readiness"] == "not_ready"
         from scripts.security.pillow_backport.check_release_profile import check
 
         check(ROOT, True)
