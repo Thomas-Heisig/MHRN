@@ -1,0 +1,32 @@
+would reformat C:\Users\T_hei\MHRN-Alpha7-Git-QA-20270101\dashboard-signal-integration-0ed7\scripts\export_benchmark_exchange.py
+would reformat C:\Users\T_hei\MHRN-Alpha7-Git-QA-20270101\dashboard-signal-integration-0ed7\scripts\network_configurator_preview.py
+would reformat C:\Users\T_hei\MHRN-Alpha7-Git-QA-20270101\dashboard-signal-integration-0ed7\scripts\export_network_configuration_inventory.py
+would reformat C:\Users\T_hei\MHRN-Alpha7-Git-QA-20270101\dashboard-signal-integration-0ed7\scripts\verify_c03_n2_slice.py
+would reformat C:\Users\T_hei\MHRN-Alpha7-Git-QA-20270101\dashboard-signal-integration-0ed7\scripts\verify_c03_focused_cluster.py
+would reformat C:\Users\T_hei\MHRN-Alpha7-Git-QA-20270101\dashboard-signal-integration-0ed7\scripts\verify_c03_scalar_add.py
+would reformat C:\Users\T_hei\MHRN-Alpha7-Git-QA-20270101\dashboard-signal-integration-0ed7\scripts\verify_c03_scalar_graphs.py
+would reformat C:\Users\T_hei\MHRN-Alpha7-Git-QA-20270101\dashboard-signal-integration-0ed7\src\dashboard\network_design_api.py
+would reformat C:\Users\T_hei\MHRN-Alpha7-Git-QA-20270101\dashboard-signal-integration-0ed7\src\playground\lut_comparison.py
+would reformat C:\Users\T_hei\MHRN-Alpha7-Git-QA-20270101\dashboard-signal-integration-0ed7\src\playground\network_configurator.py
+would reformat C:\Users\T_hei\MHRN-Alpha7-Git-QA-20270101\dashboard-signal-integration-0ed7\src\playground\fuzzy_lut_hierarchy.py
+would reformat C:\Users\T_hei\MHRN-Alpha7-Git-QA-20270101\dashboard-signal-integration-0ed7\src\playground\extended_biophysics.py
+would reformat C:\Users\T_hei\MHRN-Alpha7-Git-QA-20270101\dashboard-signal-integration-0ed7\src\playground\recurrent_preview.py
+would reformat C:\Users\T_hei\MHRN-Alpha7-Git-QA-20270101\dashboard-signal-integration-0ed7\src\playground\fuzzy_lut_config.py
+would reformat C:\Users\T_hei\MHRN-Alpha7-Git-QA-20270101\dashboard-signal-integration-0ed7\src\playground\signal_gate_cuda.py
+would reformat C:\Users\T_hei\MHRN-Alpha7-Git-QA-20270101\dashboard-signal-integration-0ed7\src\research\benchmark_exchange.py
+would reformat C:\Users\T_hei\MHRN-Alpha7-Git-QA-20270101\dashboard-signal-integration-0ed7\src\playground\signal_gate_graph.py
+would reformat C:\Users\T_hei\MHRN-Alpha7-Git-QA-20270101\dashboard-signal-integration-0ed7\tests\test_benchmark_exchange.py
+would reformat C:\Users\T_hei\MHRN-Alpha7-Git-QA-20270101\dashboard-signal-integration-0ed7\tests\test_adaptive_threshold_reference.py
+would reformat C:\Users\T_hei\MHRN-Alpha7-Git-QA-20270101\dashboard-signal-integration-0ed7\tests\test_dashboard_network_design.py
+would reformat C:\Users\T_hei\MHRN-Alpha7-Git-QA-20270101\dashboard-signal-integration-0ed7\tests\test_extended_biophysics.py
+would reformat C:\Users\T_hei\MHRN-Alpha7-Git-QA-20270101\dashboard-signal-integration-0ed7\tests\test_fuzzy_lut_hierarchy.py
+would reformat C:\Users\T_hei\MHRN-Alpha7-Git-QA-20270101\dashboard-signal-integration-0ed7\tests\test_lut_reference.py
+would reformat C:\Users\T_hei\MHRN-Alpha7-Git-QA-20270101\dashboard-signal-integration-0ed7\tests\test_network_configurator.py
+would reformat C:\Users\T_hei\MHRN-Alpha7-Git-QA-20270101\dashboard-signal-integration-0ed7\tests\test_fuzzy_lut_config.py
+would reformat C:\Users\T_hei\MHRN-Alpha7-Git-QA-20270101\dashboard-signal-integration-0ed7\tests\test_recurrent_preview.py
+would reformat C:\Users\T_hei\MHRN-Alpha7-Git-QA-20270101\dashboard-signal-integration-0ed7\tests\test_signal_gate_cuda.py
+would reformat C:\Users\T_hei\MHRN-Alpha7-Git-QA-20270101\dashboard-signal-integration-0ed7\tests\test_signal_gate_graph.py
+would reformat C:\Users\T_hei\MHRN-Alpha7-Git-QA-20270101\dashboard-signal-integration-0ed7\src\dashboard\server.py
+
+Oh no! \U0001f4a5 \U0001f494 \U0001f4a5
+29 files would be reformatted, 938 files would be left unchanged.

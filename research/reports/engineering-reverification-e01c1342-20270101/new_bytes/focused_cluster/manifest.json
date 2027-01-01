@@ -1,0 +1,12 @@
+{
+  "source_commit": "e01c1342c8e4e36416bfceef8d728093ec10379e",
+  "gate_count": 110,
+  "runs": 100,
+  "matching_runs": 100,
+  "mismatches": 0,
+  "status": "PASS",
+  "classification": "Engineering Verification",
+  "DATA": false,
+  "EVID": false,
+  "scope": "New actual 110-gate, five-neuron/nine-synapse focused engineering configuration. S1/S2 train, S5/S6 fixed, analog signal path and explicit diagnostic outputs. Historical 110-gate specification not reconstructed."
+}

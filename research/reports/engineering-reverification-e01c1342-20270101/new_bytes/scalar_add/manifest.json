@@ -1,0 +1,34 @@
+{
+  "classification": "Engineering Verification",
+  "DATA": false,
+  "EVID": false,
+  "claim": "isolated scalar G_ADD binary64, not full signal graph CUDA",
+  "source_commit": "e01c1342c8e4e36416bfceef8d728093ec10379e",
+  "seed": 20270101,
+  "target": "sm_86",
+  "launches": 1000,
+  "matches": 1000,
+  "mismatches": 0,
+  "status": "PASS",
+  "scope": "exact independently launched scalar operations",
+  "files": {
+    "cpu_reference.json": "17a76eb32fe3e438f8ab2ae15a302e7cf74f148d2b39477c27b05bd7ede59286",
+    "gate.ptx": "f9b515fe12997bd8290f351afa2b93387d72705633b49b38870431bf28587073",
+    "gpu_outputs.json": "c9991df09fcbad15b181caea6032010e2bbfc4a755cdf521efbe86840fe04790",
+    "graph.json": "872b4718f974f7761e5a4bd2ca30bb823c0c0e44a173cbb77735e6c3f4224d94",
+    "inputs.json": "27440c6ab4846eff7c26617a7f5cc1426acdcf46a4f38aae1525e7352ffdcdfd",
+    "pan_gate_kernel.cubin": "589fcab6a0ce1d4f8fa046b7b23c86d6f0598f1ba1f677e4fed73842148051ad",
+    "pan_gate_kernel.ptx": "f9b515fe12997bd8290f351afa2b93387d72705633b49b38870431bf28587073"
+  },
+  "ptxas": {
+    "target_sm": "sm_86",
+    "registers": 8,
+    "shared_bytes": null,
+    "constant_bytes": 376,
+    "stack_bytes": 0,
+    "spill_store_bytes": 0,
+    "spill_load_bytes": 0,
+    "cubin_path": "C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\overnight-qa-20270101\\c03-reverification-e01c1342\\scalar_add\\pan_gate_kernel.cubin",
+    "verbose_output": "ptxas info    : 0 bytes gmem\nptxas info    : Compiling entry function 'mhrn_c03_add' for 'sm_86'\nptxas info    : Function properties for mhrn_c03_add\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 8 registers, used 0 barriers, 376 bytes cmem[0]\nptxas info    : Compile time = 0.000 ms\n"
+  }
+}

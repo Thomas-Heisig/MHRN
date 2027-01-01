@@ -1,0 +1,710 @@
+{
+  "classification": "ENGINEERING_VERIFICATION_NOT_DATA_OR_EVID",
+  "source_commit": "e01c1342c8e4e36416bfceef8d728093ec10379e",
+  "physical_scalar_matches": 1000,
+  "graphs": {
+    "base-44": {
+      "runs": 100,
+      "ticks": 1200,
+      "exact_signal_values": 52800,
+      "exact_type_tags": 52800
+    },
+    "learning-149": {
+      "runs": 100,
+      "ticks": 1200,
+      "exact_signal_values": 178800,
+      "exact_type_tags": 178800
+    },
+    "threshold-181": {
+      "runs": 100,
+      "ticks": 1200,
+      "exact_signal_values": 217200,
+      "exact_type_tags": 217200
+    },
+    "n2-active-14": {
+      "runs": 100,
+      "ticks": 1200,
+      "exact_signal_values": 16800,
+      "exact_type_tags": 16800
+    },
+    "focused-cluster-110": {
+      "runs": 100,
+      "ticks": 1200,
+      "exact_signal_values": 132000,
+      "exact_type_tags": 132000
+    }
+  },
+  "scientific_evidence": false,
+  "originals_index": [
+    {
+      "artifact": "focused_cluster/focused-cluster-110/cpu_trace_bits.json",
+      "bytes": 3581805,
+      "sha256": "50cce15f4cdc90e673403b056d6d1571a2a019df63fb6002d71ec13985138bac",
+      "research_path": "research/reports/c03-n2-and-focused-cluster-20270101/c03-focused-110-1ceba4d7/focused-cluster-110/cpu_trace_bits.json",
+      "deduplicated": true
+    },
+    {
+      "artifact": "focused_cluster/focused-cluster-110/cpu_trace_types.json",
+      "bytes": 1337805,
+      "sha256": "37e139e44c84f3b0f6ebd83cad885ba01d437d6e42309ff48042029bcf41cc65",
+      "research_path": "research/reports/c03-n2-and-focused-cluster-20270101/c03-focused-110-1ceba4d7/focused-cluster-110/cpu_trace_types.json",
+      "deduplicated": true
+    },
+    {
+      "artifact": "focused_cluster/focused-cluster-110/gpu_trace_bits.json",
+      "bytes": 3581805,
+      "sha256": "50cce15f4cdc90e673403b056d6d1571a2a019df63fb6002d71ec13985138bac",
+      "research_path": "research/reports/c03-n2-and-focused-cluster-20270101/c03-focused-110-1ceba4d7/focused-cluster-110/cpu_trace_bits.json",
+      "deduplicated": true
+    },
+    {
+      "artifact": "focused_cluster/focused-cluster-110/gpu_trace_types.json",
+      "bytes": 1337805,
+      "sha256": "37e139e44c84f3b0f6ebd83cad885ba01d437d6e42309ff48042029bcf41cc65",
+      "research_path": "research/reports/c03-n2-and-focused-cluster-20270101/c03-focused-110-1ceba4d7/focused-cluster-110/cpu_trace_types.json",
+      "deduplicated": true
+    },
+    {
+      "artifact": "focused_cluster/focused-cluster-110/graph.cu",
+      "bytes": 28888,
+      "sha256": "496016d7eac224b8fdd8de8f9437879f26d42f3f3d7fba1794fc37858883b0a1",
+      "research_path": "research/reports/c03-n2-and-focused-cluster-20270101/c03-focused-110-1ceba4d7/focused-cluster-110/graph.cu",
+      "deduplicated": true
+    },
+    {
+      "artifact": "focused_cluster/focused-cluster-110/graph.json",
+      "bytes": 27117,
+      "sha256": "9b9890dcbe1f284d84f0254fcd6e30a8aef31bd8c74a2238bc657676df901caf",
+      "research_path": "research/reports/c03-n2-and-focused-cluster-20270101/c03-focused-110-1ceba4d7/focused-cluster-110/graph.json",
+      "deduplicated": true
+    },
+    {
+      "artifact": "focused_cluster/focused-cluster-110/inputs.json",
+      "bytes": 645805,
+      "sha256": "fe3fc4745983489b779de9c80336088c290987daec6357603391c002c9877def",
+      "research_path": "research/reports/c03-n2-and-focused-cluster-20270101/c03-focused-110-1ceba4d7/focused-cluster-110/inputs.json",
+      "deduplicated": true
+    },
+    {
+      "artifact": "focused_cluster/focused-cluster-110/manifest.json",
+      "bytes": 4675,
+      "sha256": "072b03e58db9b9969eb11821569d5147db0351da3c0e7339c3516572857781be",
+      "research_path": "research/reports/engineering-reverification-e01c1342-20270101/new_bytes/focused_cluster/focused-cluster-110/manifest.json",
+      "deduplicated": false
+    },
+    {
+      "artifact": "focused_cluster/focused-cluster-110/mismatches.json",
+      "bytes": 4,
+      "sha256": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f",
+      "research_path": "research/reports/c03-scalar-graphs-20270101/c03-graphs-0760de88/base-44/mismatches.json",
+      "deduplicated": true
+    },
+    {
+      "artifact": "focused_cluster/focused-cluster-110/pan_gate_kernel.cubin",
+      "bytes": 35048,
+      "sha256": "a5a03350d1c0d13897e20b7a087b2b39551038c996d459e26e7de13cc5a54f6f",
+      "research_path": "research/reports/c03-n2-and-focused-cluster-20270101/c03-focused-110-1ceba4d7/focused-cluster-110/pan_gate_kernel.cubin",
+      "deduplicated": true
+    },
+    {
+      "artifact": "focused_cluster/focused-cluster-110/pan_gate_kernel.ptx",
+      "bytes": 87589,
+      "sha256": "8331cf7af2279ed0d1eb48fa8b7c597387a5fbb7a8a37f136af7e71d25e9ee57",
+      "research_path": "research/reports/c03-n2-and-focused-cluster-20270101/c03-focused-110-1ceba4d7/focused-cluster-110/pan_gate_kernel.ptx",
+      "deduplicated": true
+    },
+    {
+      "artifact": "focused_cluster/manifest.json",
+      "bytes": 485,
+      "sha256": "edf7778236f3a31b6c08baa89109bc3dea5e83b90a0b19b0042e77a3a5c34696",
+      "research_path": "research/reports/engineering-reverification-e01c1342-20270101/new_bytes/focused_cluster/manifest.json",
+      "deduplicated": false
+    },
+    {
+      "artifact": "focused_cluster.log",
+      "bytes": 86,
+      "sha256": "83fa08c75492f08c4dc5b020c5888cb38d12e943d694b5e92ea4c3a6df0b5399",
+      "research_path": "research/reports/engineering-reverification-e01c1342-20270101/new_bytes/focused_cluster.log",
+      "deduplicated": false
+    },
+    {
+      "artifact": "n2_slice/manifest.json",
+      "bytes": 443,
+      "sha256": "d9b12d084d8f700ea8f76c28e2c6c19df27169b6891376d3e2632e24fa2d05de",
+      "research_path": "research/reports/engineering-reverification-e01c1342-20270101/new_bytes/n2_slice/manifest.json",
+      "deduplicated": false
+    },
+    {
+      "artifact": "n2_slice/n2-active-14/cpu_trace_bits.json",
+      "bytes": 471405,
+      "sha256": "1f4e7b43e72696791bafea20905c6ee839d54e856f71a7e7ef4107fd2f87d4c1",
+      "research_path": "research/reports/c03-n2-and-focused-cluster-20270101/c03-n2-3e0edff8/n2-active-14/cpu_trace_bits.json",
+      "deduplicated": true
+    },
+    {
+      "artifact": "n2_slice/n2-active-14/cpu_trace_types.json",
+      "bytes": 185805,
+      "sha256": "eee0fe3cf66ccabc1e16b20faf2adbd194f0a7daa8a890c499f43948d824e847",
+      "research_path": "research/reports/c03-n2-and-focused-cluster-20270101/c03-n2-3e0edff8/n2-active-14/cpu_trace_types.json",
+      "deduplicated": true
+    },
+    {
+      "artifact": "n2_slice/n2-active-14/gpu_trace_bits.json",
+      "bytes": 471405,
+      "sha256": "1f4e7b43e72696791bafea20905c6ee839d54e856f71a7e7ef4107fd2f87d4c1",
+      "research_path": "research/reports/c03-n2-and-focused-cluster-20270101/c03-n2-3e0edff8/n2-active-14/cpu_trace_bits.json",
+      "deduplicated": true
+    },
+    {
+      "artifact": "n2_slice/n2-active-14/gpu_trace_types.json",
+      "bytes": 185805,
+      "sha256": "eee0fe3cf66ccabc1e16b20faf2adbd194f0a7daa8a890c499f43948d824e847",
+      "research_path": "research/reports/c03-n2-and-focused-cluster-20270101/c03-n2-3e0edff8/n2-active-14/cpu_trace_types.json",
+      "deduplicated": true
+    },
+    {
+      "artifact": "n2_slice/n2-active-14/graph.cu",
+      "bytes": 4318,
+      "sha256": "9e18267feaa2232a377000e6f1a481808156b2520b8a73fd1d84f56eb7f31bda",
+      "research_path": "research/reports/c03-n2-and-focused-cluster-20270101/c03-n2-3e0edff8/n2-active-14/graph.cu",
+      "deduplicated": true
+    },
+    {
+      "artifact": "n2_slice/n2-active-14/graph.json",
+      "bytes": 4325,
+      "sha256": "a90dfb627c9df4f2afdbb8873ca5ce96fb5c440c63aab22a74665c5d4d434dfa",
+      "research_path": "research/reports/c03-n2-and-focused-cluster-20270101/c03-n2-3e0edff8/n2-active-14/graph.json",
+      "deduplicated": true
+    },
+    {
+      "artifact": "n2_slice/n2-active-14/inputs.json",
+      "bytes": 341289,
+      "sha256": "7eb0a8546e0e95788c6d6b13c35054e83096e82a94d2b590baafa73499f4f079",
+      "research_path": "research/reports/c03-n2-and-focused-cluster-20270101/c03-n2-3e0edff8/n2-active-14/inputs.json",
+      "deduplicated": true
+    },
+    {
+      "artifact": "n2_slice/n2-active-14/manifest.json",
+      "bytes": 2562,
+      "sha256": "53453fe8e02d5f038a58c845f215c0012e94f2448c019d34219d293498012037",
+      "research_path": "research/reports/engineering-reverification-e01c1342-20270101/new_bytes/n2_slice/n2-active-14/manifest.json",
+      "deduplicated": false
+    },
+    {
+      "artifact": "n2_slice/n2-active-14/mismatches.json",
+      "bytes": 4,
+      "sha256": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f",
+      "research_path": "research/reports/c03-scalar-graphs-20270101/c03-graphs-0760de88/base-44/mismatches.json",
+      "deduplicated": true
+    },
+    {
+      "artifact": "n2_slice/n2-active-14/pan_gate_kernel.cubin",
+      "bytes": 8296,
+      "sha256": "d02a31fb768d0e516cdb97b9a510cae73d5218ed51c9165f20c465396bb47484",
+      "research_path": "research/reports/c03-n2-and-focused-cluster-20270101/c03-n2-3e0edff8/n2-active-14/pan_gate_kernel.cubin",
+      "deduplicated": true
+    },
+    {
+      "artifact": "n2_slice/n2-active-14/pan_gate_kernel.ptx",
+      "bytes": 12756,
+      "sha256": "9ffcd5dcbb7bc753df740d8a7eb3b8668ba438ba568eb4713df86f7d757e6743",
+      "research_path": "research/reports/c03-n2-and-focused-cluster-20270101/c03-n2-3e0edff8/n2-active-14/pan_gate_kernel.ptx",
+      "deduplicated": true
+    },
+    {
+      "artifact": "n2_slice/projection.json",
+      "bytes": 912991,
+      "sha256": "6b0ff01250ff98f405e5aeba25510f244c281bdc6eed56e6dd1264476fdd8781",
+      "research_path": "research/reports/c03-n2-and-focused-cluster-20270101/c03-n2-3e0edff8/projection.json",
+      "deduplicated": true
+    },
+    {
+      "artifact": "n2_slice.log",
+      "bytes": 85,
+      "sha256": "b0136090c32c89a6e128bd9ee03a424cc8936f639670d83ecf13f3775deacabd",
+      "research_path": "research/reports/engineering-reverification-e01c1342-20270101/new_bytes/n2_slice.log",
+      "deduplicated": false
+    },
+    {
+      "artifact": "scalar_add/cpu_reference.json",
+      "bytes": 76745,
+      "sha256": "17a76eb32fe3e438f8ab2ae15a302e7cf74f148d2b39477c27b05bd7ede59286",
+      "research_path": "research/reports/c03-scalar-gate-20270101/cpu_reference.json",
+      "deduplicated": true
+    },
+    {
+      "artifact": "scalar_add/gate.ptx",
+      "bytes": 413,
+      "sha256": "f9b515fe12997bd8290f351afa2b93387d72705633b49b38870431bf28587073",
+      "research_path": "research/reports/c03-scalar-gate-20270101/gate.ptx",
+      "deduplicated": true
+    },
+    {
+      "artifact": "scalar_add/gpu_outputs.json",
+      "bytes": 153635,
+      "sha256": "c9991df09fcbad15b181caea6032010e2bbfc4a755cdf521efbe86840fe04790",
+      "research_path": "research/reports/c03-scalar-gate-20270101/gpu_outputs.json",
+      "deduplicated": true
+    },
+    {
+      "artifact": "scalar_add/graph.json",
+      "bytes": 283,
+      "sha256": "872b4718f974f7761e5a4bd2ca30bb823c0c0e44a173cbb77735e6c3f4224d94",
+      "research_path": "research/reports/c03-scalar-gate-20270101/graph.json",
+      "deduplicated": true
+    },
+    {
+      "artifact": "scalar_add/inputs.json",
+      "bytes": 139605,
+      "sha256": "27440c6ab4846eff7c26617a7f5cc1426acdcf46a4f38aae1525e7352ffdcdfd",
+      "research_path": "research/reports/c03-scalar-gate-20270101/inputs.json",
+      "deduplicated": true
+    },
+    {
+      "artifact": "scalar_add/manifest.json",
+      "bytes": 1792,
+      "sha256": "429ab7ae9ea578d8f3786dc0ea71f2477b7fca86cd8e7fc7d8257b6cb4e62088",
+      "research_path": "research/reports/engineering-reverification-e01c1342-20270101/new_bytes/scalar_add/manifest.json",
+      "deduplicated": false
+    },
+    {
+      "artifact": "scalar_add/pan_gate_kernel.cubin",
+      "bytes": 3240,
+      "sha256": "589fcab6a0ce1d4f8fa046b7b23c86d6f0598f1ba1f677e4fed73842148051ad",
+      "research_path": "research/reports/c03-scalar-gate-20270101/pan_gate_kernel.cubin",
+      "deduplicated": true
+    },
+    {
+      "artifact": "scalar_add/pan_gate_kernel.ptx",
+      "bytes": 413,
+      "sha256": "f9b515fe12997bd8290f351afa2b93387d72705633b49b38870431bf28587073",
+      "research_path": "research/reports/c03-scalar-gate-20270101/gate.ptx",
+      "deduplicated": true
+    },
+    {
+      "artifact": "scalar_add.log",
+      "bytes": 133,
+      "sha256": "398120d96039027b7b82351fbfca1e080be0a38dd53b78ff85b7779557056d25",
+      "research_path": "research/reports/engineering-reverification-e01c1342-20270101/new_bytes/scalar_add.log",
+      "deduplicated": false
+    },
+    {
+      "artifact": "scalar_graphs/base-44/cpu_trace_bits.json",
+      "bytes": 1443405,
+      "sha256": "4abc9a9120c0b9d3a1293825ed0a813f56dbd9f4ba327f517103cfe3c6a485cc",
+      "research_path": "research/reports/c03-scalar-graphs-20270101/c03-graphs-0760de88/base-44/cpu_trace_bits.json",
+      "deduplicated": true
+    },
+    {
+      "artifact": "scalar_graphs/base-44/cpu_trace_types.json",
+      "bytes": 545805,
+      "sha256": "4e17c165dccbcebbc8e9eaceca9ee062912ea59314b5f1a466de5b63537c90c4",
+      "research_path": "research/reports/c03-scalar-graphs-20270101/c03-graphs-0760de88/base-44/cpu_trace_types.json",
+      "deduplicated": true
+    },
+    {
+      "artifact": "scalar_graphs/base-44/gpu_trace_bits.json",
+      "bytes": 1443405,
+      "sha256": "4abc9a9120c0b9d3a1293825ed0a813f56dbd9f4ba327f517103cfe3c6a485cc",
+      "research_path": "research/reports/c03-scalar-graphs-20270101/c03-graphs-0760de88/base-44/cpu_trace_bits.json",
+      "deduplicated": true
+    },
+    {
+      "artifact": "scalar_graphs/base-44/gpu_trace_types.json",
+      "bytes": 545805,
+      "sha256": "4e17c165dccbcebbc8e9eaceca9ee062912ea59314b5f1a466de5b63537c90c4",
+      "research_path": "research/reports/c03-scalar-graphs-20270101/c03-graphs-0760de88/base-44/cpu_trace_types.json",
+      "deduplicated": true
+    },
+    {
+      "artifact": "scalar_graphs/base-44/graph.cu",
+      "bytes": 13463,
+      "sha256": "2eeb8d5fd3adef7481cc85329d1104d7ddd5296a087a491240354bcd3b07afb6",
+      "research_path": "research/reports/c03-scalar-graphs-20270101/c03-graphs-0760de88/base-44/graph.cu",
+      "deduplicated": true
+    },
+    {
+      "artifact": "scalar_graphs/base-44/graph.json",
+      "bytes": 10907,
+      "sha256": "b265293a9192f610a748bbdec4fa375f8f7445148b578398da29071f1d0a5970",
+      "research_path": "research/reports/c03-scalar-graphs-20270101/c03-graphs-0760de88/base-44/graph.json",
+      "deduplicated": true
+    },
+    {
+      "artifact": "scalar_graphs/base-44/inputs.json",
+      "bytes": 343005,
+      "sha256": "abbc2146c515edea0dfa6e7b97b40312d44b52587dc13dca100feb320de1914f",
+      "research_path": "research/reports/c03-scalar-graphs-20270101/c03-graphs-0760de88/base-44/inputs.json",
+      "deduplicated": true
+    },
+    {
+      "artifact": "scalar_graphs/base-44/manifest.json",
+      "bytes": 2973,
+      "sha256": "b3fcb448fc923c72134f6e6ef3afee8b33643654adf1cecca8bee2cdee9bda8d",
+      "research_path": "research/reports/engineering-reverification-e01c1342-20270101/new_bytes/scalar_graphs/base-44/manifest.json",
+      "deduplicated": false
+    },
+    {
+      "artifact": "scalar_graphs/base-44/mismatches.json",
+      "bytes": 4,
+      "sha256": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f",
+      "research_path": "research/reports/c03-scalar-graphs-20270101/c03-graphs-0760de88/base-44/mismatches.json",
+      "deduplicated": true
+    },
+    {
+      "artifact": "scalar_graphs/base-44/pan_gate_kernel.cubin",
+      "bytes": 19176,
+      "sha256": "89bf91e2c4f6c6fd34beba5d63eff5c2c7cd57b5ac4f45c678a3ac22fc3b5c4f",
+      "research_path": "research/reports/c03-scalar-graphs-20270101/c03-graphs-0760de88/base-44/pan_gate_kernel.cubin",
+      "deduplicated": true
+    },
+    {
+      "artifact": "scalar_graphs/base-44/pan_gate_kernel.ptx",
+      "bytes": 40530,
+      "sha256": "752f185b917d54f688fe57516b894f3e73dd6338afa1983e7e4fba535e99460e",
+      "research_path": "research/reports/c03-scalar-graphs-20270101/c03-graphs-0760de88/base-44/pan_gate_kernel.ptx",
+      "deduplicated": true
+    },
+    {
+      "artifact": "scalar_graphs/learning-149/cpu_trace_bits.json",
+      "bytes": 4845405,
+      "sha256": "a0bdd8036addeaf293c7c4c2435cd0bc384735e0da713c66058536f29e371f6c",
+      "research_path": "research/reports/c03-scalar-graphs-20270101/c03-graphs-0760de88/learning-149/cpu_trace_bits.json",
+      "deduplicated": true
+    },
+    {
+      "artifact": "scalar_graphs/learning-149/cpu_trace_types.json",
+      "bytes": 1805805,
+      "sha256": "f3c2aad8edcb3de2c0eafd47550f8e4992e20bdb37c7fd6b69fed0e685e1a6f3",
+      "research_path": "research/reports/c03-scalar-graphs-20270101/c03-graphs-0760de88/learning-149/cpu_trace_types.json",
+      "deduplicated": true
+    },
+    {
+      "artifact": "scalar_graphs/learning-149/gpu_trace_bits.json",
+      "bytes": 4845405,
+      "sha256": "a0bdd8036addeaf293c7c4c2435cd0bc384735e0da713c66058536f29e371f6c",
+      "research_path": "research/reports/c03-scalar-graphs-20270101/c03-graphs-0760de88/learning-149/cpu_trace_bits.json",
+      "deduplicated": true
+    },
+    {
+      "artifact": "scalar_graphs/learning-149/gpu_trace_types.json",
+      "bytes": 1805805,
+      "sha256": "f3c2aad8edcb3de2c0eafd47550f8e4992e20bdb37c7fd6b69fed0e685e1a6f3",
+      "research_path": "research/reports/c03-scalar-graphs-20270101/c03-graphs-0760de88/learning-149/cpu_trace_types.json",
+      "deduplicated": true
+    },
+    {
+      "artifact": "scalar_graphs/learning-149/graph.cu",
+      "bytes": 37465,
+      "sha256": "e552f8d11a633c100bdcdf77cd9ee0cbe4e886047aff5a853851371388d5bf22",
+      "research_path": "research/reports/c03-scalar-graphs-20270101/c03-graphs-0760de88/learning-149/graph.cu",
+      "deduplicated": true
+    },
+    {
+      "artifact": "scalar_graphs/learning-149/graph.json",
+      "bytes": 35806,
+      "sha256": "21abf9163fe1135aef0693a3c8a56e24bca89ed969d37b359d206efba1933a2f",
+      "research_path": "research/reports/c03-scalar-graphs-20270101/c03-graphs-0760de88/learning-149/graph.json",
+      "deduplicated": true
+    },
+    {
+      "artifact": "scalar_graphs/learning-149/inputs.json",
+      "bytes": 607405,
+      "sha256": "1c946956da29f2f0f2e1e91b8a7e35c8d8c57099dd023ae52b7bb3bdc3add741",
+      "research_path": "research/reports/c03-scalar-graphs-20270101/c03-graphs-0760de88/learning-149/inputs.json",
+      "deduplicated": true
+    },
+    {
+      "artifact": "scalar_graphs/learning-149/manifest.json",
+      "bytes": 5578,
+      "sha256": "d7aae975e61722bd300c93a233241b0c3fb5feff98d6445bfa81a7116ffdedd7",
+      "research_path": "research/reports/engineering-reverification-e01c1342-20270101/new_bytes/scalar_graphs/learning-149/manifest.json",
+      "deduplicated": false
+    },
+    {
+      "artifact": "scalar_graphs/learning-149/mismatches.json",
+      "bytes": 4,
+      "sha256": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f",
+      "research_path": "research/reports/c03-scalar-graphs-20270101/c03-graphs-0760de88/base-44/mismatches.json",
+      "deduplicated": true
+    },
+    {
+      "artifact": "scalar_graphs/learning-149/pan_gate_kernel.cubin",
+      "bytes": 44648,
+      "sha256": "3ceb5a5ea85ca11399a51785bfa2a7db4eb92c0f46961485dd709e3a66dd99d4",
+      "research_path": "research/reports/c03-scalar-graphs-20270101/c03-graphs-0760de88/learning-149/pan_gate_kernel.cubin",
+      "deduplicated": true
+    },
+    {
+      "artifact": "scalar_graphs/learning-149/pan_gate_kernel.ptx",
+      "bytes": 112601,
+      "sha256": "22a20b638b1f259abe98ba435428c2ac5d368f5be1489c5128ae97ec10122600",
+      "research_path": "research/reports/c03-scalar-graphs-20270101/c03-graphs-0760de88/learning-149/pan_gate_kernel.ptx",
+      "deduplicated": true
+    },
+    {
+      "artifact": "scalar_graphs/manifest.json",
+      "bytes": 775,
+      "sha256": "0bd017b25ff2cb45138ad5f047942689e46acdb38ece1f1ac23082e9e4b7ffe6",
+      "research_path": "research/reports/engineering-reverification-e01c1342-20270101/new_bytes/scalar_graphs/manifest.json",
+      "deduplicated": false
+    },
+    {
+      "artifact": "scalar_graphs/threshold-181/cpu_trace_bits.json",
+      "bytes": 5882205,
+      "sha256": "eaa62958c1bfe4ca235896c9391ffe0ed94e68d6ab4ec9e7922934adfad323af",
+      "research_path": "research/reports/c03-scalar-graphs-20270101/c03-graphs-0760de88/threshold-181/cpu_trace_bits.json",
+      "deduplicated": true
+    },
+    {
+      "artifact": "scalar_graphs/threshold-181/cpu_trace_types.json",
+      "bytes": 2189805,
+      "sha256": "b2eb784c7afe1660feaf3ac9d0802f2f7f2c5297ac7926be30e79ae20842bbdc",
+      "research_path": "research/reports/c03-scalar-graphs-20270101/c03-graphs-0760de88/threshold-181/cpu_trace_types.json",
+      "deduplicated": true
+    },
+    {
+      "artifact": "scalar_graphs/threshold-181/gpu_trace_bits.json",
+      "bytes": 5882205,
+      "sha256": "eaa62958c1bfe4ca235896c9391ffe0ed94e68d6ab4ec9e7922934adfad323af",
+      "research_path": "research/reports/c03-scalar-graphs-20270101/c03-graphs-0760de88/threshold-181/cpu_trace_bits.json",
+      "deduplicated": true
+    },
+    {
+      "artifact": "scalar_graphs/threshold-181/gpu_trace_types.json",
+      "bytes": 2189805,
+      "sha256": "b2eb784c7afe1660feaf3ac9d0802f2f7f2c5297ac7926be30e79ae20842bbdc",
+      "research_path": "research/reports/c03-scalar-graphs-20270101/c03-graphs-0760de88/threshold-181/cpu_trace_types.json",
+      "deduplicated": true
+    },
+    {
+      "artifact": "scalar_graphs/threshold-181/graph.cu",
+      "bytes": 44998,
+      "sha256": "d98fb20d6342cd9f26a251c29fa587f7f7f3bd53f6022c16139b64d58ff81d90",
+      "research_path": "research/reports/c03-scalar-graphs-20270101/c03-graphs-0760de88/threshold-181/graph.cu",
+      "deduplicated": true
+    },
+    {
+      "artifact": "scalar_graphs/threshold-181/graph.json",
+      "bytes": 43769,
+      "sha256": "38f62d094dd708a63834c1785bf5d79faa85226806815f58b8405cd5cfaba266",
+      "research_path": "research/reports/c03-scalar-graphs-20270101/c03-graphs-0760de88/threshold-181/graph.json",
+      "deduplicated": true
+    },
+    {
+      "artifact": "scalar_graphs/threshold-181/inputs.json",
+      "bytes": 830605,
+      "sha256": "4017c9fea3afc27e7bbfb1606ec3ae9e0461e775c083c980400dbb5f4584a993",
+      "research_path": "research/reports/c03-scalar-graphs-20270101/c03-graphs-0760de88/threshold-181/inputs.json",
+      "deduplicated": true
+    },
+    {
+      "artifact": "scalar_graphs/threshold-181/manifest.json",
+      "bytes": 6372,
+      "sha256": "509d94bc3cfd504284d00a8625433dfd201f26136043e6518a5db4c4133e8753",
+      "research_path": "research/reports/engineering-reverification-e01c1342-20270101/new_bytes/scalar_graphs/threshold-181/manifest.json",
+      "deduplicated": false
+    },
+    {
+      "artifact": "scalar_graphs/threshold-181/mismatches.json",
+      "bytes": 4,
+      "sha256": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f",
+      "research_path": "research/reports/c03-scalar-graphs-20270101/c03-graphs-0760de88/base-44/mismatches.json",
+      "deduplicated": true
+    },
+    {
+      "artifact": "scalar_graphs/threshold-181/pan_gate_kernel.cubin",
+      "bytes": 52456,
+      "sha256": "ffc5af1df57ac095c1ea6bfde87f95a8e67c023e15c2e687ea28a00d9b9fac60",
+      "research_path": "research/reports/c03-scalar-graphs-20270101/c03-graphs-0760de88/threshold-181/pan_gate_kernel.cubin",
+      "deduplicated": true
+    },
+    {
+      "artifact": "scalar_graphs/threshold-181/pan_gate_kernel.ptx",
+      "bytes": 133613,
+      "sha256": "e5c2026aac2722564bfbeac3ba6f48dfef93cbe91c4b2acb85e3d4881aa5cdff",
+      "research_path": "research/reports/c03-scalar-graphs-20270101/c03-graphs-0760de88/threshold-181/pan_gate_kernel.ptx",
+      "deduplicated": true
+    },
+    {
+      "artifact": "scalar_graphs.log",
+      "bytes": 328,
+      "sha256": "d1c3969911e889eea05735371bf283860ed4e289ca74926b5b8acba3adc92459",
+      "research_path": "research/reports/engineering-reverification-e01c1342-20270101/new_bytes/scalar_graphs.log",
+      "deduplicated": false
+    }
+  ],
+  "browser_source": "4ff27c76",
+  "browser": {
+    "classification": "ENGINEERING_BROWSER_QA_ONLY",
+    "source": "4ff27c76",
+    "two_cell_spikes": 2,
+    "edited_three_cell_spikes": 1,
+    "plastic_preview_reward": 0.5,
+    "trace_sha256": [
+      "4b750d8941e2a1ee7fb1917c3fca978074677649fbab79ce5ba395c7c6c196eb",
+      "99e5ae27df87e28ea8d05ee379082d9d29cf95c0f9b1bd98307363c28b5f4561",
+      "cfde5c43e11ba5567451755f74a9b8fcd2cb37e38ad1de5a44929bcfff0810eb"
+    ],
+    "mobile": {
+      "viewport": 390,
+      "document": 390
+    },
+    "page_errors": [],
+    "passed": true
+  },
+  "browser_artifacts": [
+    {
+      "file": "research/reports/engineering-reverification-e01c1342-20270101/browser/native-browser-4ff27c76.json",
+      "sha256": "1faf2688f5568fe6a67f2f2d69fdadb6dd7d5b41a131b53bdac90ae3a5d0a1fd",
+      "bytes": 523
+    },
+    {
+      "file": "research/reports/engineering-reverification-e01c1342-20270101/browser/native-browser-4ff27c76.py",
+      "sha256": "20929a48807a481caf295d9af9af281bdd767d983cb177becf215223dba9a7a4",
+      "bytes": 4435
+    },
+    {
+      "file": "research/reports/engineering-reverification-e01c1342-20270101/browser/native-preview-desktop-4ff27c76.png",
+      "sha256": "cf2c38b056505e5999f07a5ac05eed7e0fb3dabd9a8b96f8740de44d752d321c",
+      "bytes": 185098
+    },
+    {
+      "file": "research/reports/engineering-reverification-e01c1342-20270101/browser/native-preview-mobile-4ff27c76.png",
+      "sha256": "d335c2d4ea59e30bb85659d0e53b931da1acaf863ea3807ae1496dee350ff4e6",
+      "bytes": 191496
+    }
+  ],
+  "scope": "New physical remeasurement of same fixed graph workloads after candidate lint/type corrections. Matching raw bytes referenced by exact hashes in previous Research archive, new bytes preserved. Browser QA source differs; no learned task, no native full canonical CUDA claim.",
+  "additional_quality": {
+    "regression_source": "4ff27c76",
+    "regression": {
+      "tests": 2977,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 75,
+      "passed": 2902,
+      "elapsed_seconds": 311.67
+    },
+    "latest_source": "17f9444f",
+    "black_files": 969,
+    "ruff": "PASS",
+    "mypy_files": 384,
+    "mypy": "PASS",
+    "pyright": {
+      "filesAnalyzed": 238,
+      "errorCount": 0,
+      "warningCount": 0,
+      "informationCount": 0,
+      "timeInSec": 9.883
+    },
+    "pyright_integration": {
+      "filesAnalyzed": 13,
+      "errorCount": 0,
+      "warningCount": 0,
+      "informationCount": 0,
+      "timeInSec": 2.509
+    },
+    "browser": {
+      "classification": "ENGINEERING_BROWSER_QA_ONLY",
+      "source": "17f9444f",
+      "two_cell_spikes": 2,
+      "edited_three_cell_spikes": 1,
+      "plastic_preview_reward": 0.5,
+      "trace_sha256": [
+        "4b750d8941e2a1ee7fb1917c3fca978074677649fbab79ce5ba395c7c6c196eb",
+        "99e5ae27df87e28ea8d05ee379082d9d29cf95c0f9b1bd98307363c28b5f4561",
+        "cfde5c43e11ba5567451755f74a9b8fcd2cb37e38ad1de5a44929bcfff0810eb"
+      ],
+      "mobile": {
+        "viewport": 390,
+        "document": 390
+      },
+      "page_errors": [],
+      "passed": true
+    },
+    "current_full_regression": "RUNNING",
+    "artifacts": [
+      {
+        "file": "research/reports/engineering-reverification-e01c1342-20270101/quality/pytest-4ff27c76.out.log",
+        "sha256": "94757f85200105cef5d8639c7771f272a3e39ad5dbba18af398308f5dfae8bf6",
+        "bytes": 8272
+      },
+      {
+        "file": "research/reports/engineering-reverification-e01c1342-20270101/quality/pytest-4ff27c76.err.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "file": "research/reports/engineering-reverification-e01c1342-20270101/quality/pytest-4ff27c76.junit.xml",
+        "sha256": "b157169407f1e3af6a2cde1c4aa2f0311b7c73bb1f00dec994be316d0353e7b4",
+        "bytes": 418741
+      },
+      {
+        "file": "research/reports/engineering-reverification-e01c1342-20270101/quality/ruff-pre-native.txt",
+        "sha256": "d111d1c65754519f318f0f5eecefc3d1de77c48636059615804bb58718ead99c",
+        "bytes": 4672
+      },
+      {
+        "file": "research/reports/engineering-reverification-e01c1342-20270101/quality/black-pre-native.txt",
+        "sha256": "d2711f8138a57d25cdb5b1622de324ea4aa2060aae983e752f56513305407b10",
+        "bytes": 3829
+      },
+      {
+        "file": "research/reports/engineering-reverification-e01c1342-20270101/quality/black-native-format.txt",
+        "sha256": "b2505cad7ffc96a043110ec3a4e8564addad647b65007aeb2e7f94f26d22fa66",
+        "bytes": 3718
+      },
+      {
+        "file": "research/reports/engineering-reverification-e01c1342-20270101/quality/mypy-native.txt",
+        "sha256": "566d5823ead2d05d0e81266c3485ec1757a7296803d264383829baba59aeba6c",
+        "bytes": 18970
+      },
+      {
+        "file": "research/reports/engineering-reverification-e01c1342-20270101/quality/mypy-native-third.txt",
+        "sha256": "550b25576bf977a1bf18abe2d4c87e746cd6506cf45449e0c79ae9929136b91f",
+        "bytes": 293
+      },
+      {
+        "file": "research/reports/engineering-reverification-e01c1342-20270101/quality/mypy-17f9444f.txt",
+        "sha256": "e61ca133b89280a91aaaff7de6f8e4f8f5abc84cc6827604b6c43346efe9ed17",
+        "bytes": 46
+      },
+      {
+        "file": "research/reports/engineering-reverification-e01c1342-20270101/quality/pyright-4ff27c76.json",
+        "sha256": "4f6d9867545446cd8b86b531f1f9a930dbf9b2b004a03f7153530e4ea6cb132d",
+        "bytes": 19486
+      },
+      {
+        "file": "research/reports/engineering-reverification-e01c1342-20270101/quality/pyright-17f9444f.json",
+        "sha256": "9a7b6ce447b3a8711c527d55be9e1d695b370989d81650a7cae1f6ef73496e25",
+        "bytes": 253
+      },
+      {
+        "file": "research/reports/engineering-reverification-e01c1342-20270101/quality/pyright-integration-17f9444f.json",
+        "sha256": "8de1bc3aab243a899787745df1fd5ed9041ca27132689291bc838a279cf447af",
+        "bytes": 252
+      },
+      {
+        "file": "research/reports/engineering-reverification-e01c1342-20270101/quality/native-browser-17f9444f.py",
+        "sha256": "95ebd740f88026def8f9540aa924c07e1ac8d8fa66f687fa28ad192adac1f30b",
+        "bytes": 4669
+      },
+      {
+        "file": "research/reports/engineering-reverification-e01c1342-20270101/quality/native-browser-17f9444f.json",
+        "sha256": "98d7352d7a4944ea02e3f37ff13eb3a4451c7bd974694b40cc04be70f7a61d3d",
+        "bytes": 523
+      },
+      {
+        "file": "research/reports/engineering-reverification-e01c1342-20270101/quality/native-preview-desktop-17f9444f.png",
+        "sha256": "f8cb90152af749d265e73d82fd120abec283002206ec48f340ba4e7e7bd4d15c",
+        "bytes": 155277
+      },
+      {
+        "file": "research/reports/engineering-reverification-e01c1342-20270101/quality/native-preview-mobile-17f9444f.png",
+        "sha256": "bdde79e4f505406a3370c958aef5a972f030eba0828b6f9063c396c845c2ec88",
+        "bytes": 166574
+      }
+    ]
+  }
+}

@@ -1127,6 +1127,15 @@
       "citation": "cite_source_commit_exact_artifact_hash",
       "evidence_role": "engineering_verification_not_scientific_evidence",
       "rationale": "Full CPU regression and physical RTX3060 Wave-4, recurrent plasticity, Builder D3c and FE3 bounded acceptance. Original logs and reports preserved; canonical learning not claimed."
+    },
+    "research/reports/engineering-reverification-e01c1342-20270101": {
+      "kind": "engineering_verification_artifact",
+      "status": "archive",
+      "authority": "engineering_verification",
+      "mutability": "immutable_originals_with_append_only_reviews",
+      "citation": "cite_source_commit_exact_artifact_hash",
+      "evidence_role": "engineering_verification_not_scientific_evidence",
+      "rationale": "Repeated physical exact scalar and typed graph checks after refactor plus actual local browser QA; immutable duplicate raw values referenced by SHA-256, new bytes preserved; no DATA/EVID or learned function."
     }
   }
 }

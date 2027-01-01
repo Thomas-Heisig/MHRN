@@ -1,0 +1,18 @@
+{
+  "classification": "ENGINEERING_BROWSER_QA_ONLY",
+  "source": "17f9444f",
+  "two_cell_spikes": 2,
+  "edited_three_cell_spikes": 1,
+  "plastic_preview_reward": 0.5,
+  "trace_sha256": [
+    "4b750d8941e2a1ee7fb1917c3fca978074677649fbab79ce5ba395c7c6c196eb",
+    "99e5ae27df87e28ea8d05ee379082d9d29cf95c0f9b1bd98307363c28b5f4561",
+    "cfde5c43e11ba5567451755f74a9b8fcd2cb37e38ad1de5a44929bcfff0810eb"
+  ],
+  "mobile": {
+    "viewport": 390,
+    "document": 390
+  },
+  "page_errors": [],
+  "passed": true
+}
