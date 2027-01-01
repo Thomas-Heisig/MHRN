@@ -14,6 +14,7 @@ import math
 from dataclasses import asdict, dataclass
 from hashlib import sha256
 from random import Random
+from typing import Literal, cast
 
 from src.core.network import Brain5DConfig, NeuralNetwork, SimulationConfig
 from src.core.neuron import NeuronConfig
@@ -91,14 +92,26 @@ class HiddenPolicyState:
 
     @classmethod
     def restore(cls, snapshot: str) -> HiddenPolicyState:
-        row = json.loads(snapshot)
+        raw: object = json.loads(snapshot)
+        if not isinstance(raw, dict):
+            raise ValueError("invalid episode checkpoint")
+        row = cast(dict[str, object], raw)
         if (
-            not isinstance(row, dict)
-            or set(row) != {"schema", "seed", "episode", "weights"}
+            set(row) != {"schema", "seed", "episode", "weights"}
             or row["schema"] != SCHEMA
         ):
             raise ValueError("invalid episode checkpoint")
-        return cls(row["seed"], row["episode"], tuple(row["weights"]))
+        seed, episode, weights = row["seed"], row["episode"], row["weights"]
+        if (
+            type(seed) is not int
+            or type(episode) is not int
+            or not isinstance(weights, list)
+        ):
+            raise ValueError("invalid episode checkpoint")
+        values = cast(list[object], weights)
+        if any(type(w) not in (int, float) for w in values):
+            raise ValueError("invalid weight state")
+        return cls(seed, episode, tuple(cast(list[float], values)))
 
 
 def initialize(seed: int) -> HiddenPolicyState:
@@ -166,7 +179,7 @@ def build_circuit(state: HiddenPolicyState) -> HiddenCircuit:
     )
     net.set_input_output_cells("x", 0, "x", 2)
     weights = iter(state.weights)
-    edges = []
+    edges: list[tuple[int, int]] = []
 
     def connect(pre: int, post: int) -> None:
         weight = next(weights)
@@ -217,7 +230,12 @@ class HiddenEpisode:
 
 
 def commit(
-    state: HiddenPolicyState, stimulus: NativeStimulus, *, explore: bool, learning: bool
+    state: HiddenPolicyState,
+    stimulus: NativeStimulus,
+    *,
+    explore: bool,
+    learning: bool,
+    plasticity_scope: Literal["all", "output_only"] = "all",
 ) -> HiddenEpisode:
     """The native graph and action are independent of any task or reward."""
     if (
@@ -227,6 +245,8 @@ def commit(
         or stimulus.b not in (0, 1)
     ):
         raise ValueError("invalid binary rails")
+    if plasticity_scope not in ("all", "output_only"):
+        raise ValueError("unsupported native hidden CPU plasticity scope")
     circuit = build_circuit(state)
     net = circuit.network
     engine = None
@@ -244,6 +264,19 @@ def commit(
                     "max_weight": MAX_WEIGHT,
                 },
                 "eligibility": {"enabled": True, "tau_ticks": 200.0},
+                **(
+                    {
+                        "plasticity_scope": {
+                            "mode": "explicit",
+                            "keys": [
+                                [str(a), str(b)]
+                                for a, b in circuit.edges[HIDDEN_EDGES:]
+                            ],
+                        }
+                    }
+                    if plasticity_scope == "output_only"
+                    else {}
+                ),
                 "reward": {
                     "enabled": True,
                     "learning_rate": 3.65,

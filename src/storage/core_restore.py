@@ -354,6 +354,17 @@ def restore_learning_state(
     if missing:
         raise ValueError(f"checkpoint references unknown learning synapse {missing[0]}")
 
+    scope_check = getattr(learning_engine, "is_plastic", None)
+    if callable(scope_check):
+        for record in checkpoint.learning_state:
+            if not scope_check(int(record.pre_id), int(record.target_id)) and (
+                record.last_pre_tick is not None
+                or record.last_post_tick is not None
+                or record.eligibility_value != 0.0
+                or record.eligibility_last_tick is not None
+            ):
+                raise ValueError("checkpoint has learning traces on a frozen edge")
+
     if not hasattr(learning_engine, "_pending_rewards"):
         if checkpoint.pending_rewards:
             raise ValueError("learning engine cannot restore pending rewards")
