@@ -266,17 +266,21 @@ and execution-provenance continuation remain open.
   names `run_sustained_stability_v2` in
   [`stability_followups`](../../src/research/stability_followups.py), but
   [`empirical_campaign.runner`](../../scripts/empirical_campaign.py) searches
-  only `experiment_suite` and `followup_experiments`. The current campaign
-  dispatch therefore cannot resolve this registered runner; do not treat it
-  as measured or failed science. Add one explicit allowlisted protocol-to-runner
-  resolution and an engineering fixture proving exact registration resolves,
+  only `experiment_suite` and `followup_experiments`. At the audited base this
+  campaign dispatch could not resolve the registered runner; this dispatch
+  defect does not negate a separate valid local run. Add one explicit
+  allowlisted protocol-to-runner resolution and an engineering fixture proving exact registration resolves,
   while unknown/arbitrary runners still fail closed. Preserve the existing
   frozen seed-bound paired-control contract and resource preflight; a distinct
   source-bound review and local execution authorization are required before
-  any formal run. No execution or result is claimed by this TODO.
+  any further formal run. The technical note is not a scientific result.
   Candidate dispatcher implementation and exact registered-runner fixture are
-  prepared; only the technical name resolution has been checked. The formal
-  source review, local authorization and study remain open.
+  prepared, preserving the existing foundational composite. This change only
+  verifies technical name resolution. Separately, the owner-authorized local
+  SNN006 V2 run has already completed (20/20 valid, 19/20 old traces exactly
+  reproduced); human review remains pending and raw DATA is not published by
+  this candidate. This dispatch correction is not a scientific result and does
+  not imply a missing SNN006 execution or authorize another run.
 - [x] Add real graph geometry ablations, frozen native association tests, Brian2 conformance and active scaling with explicit amendment.
 - [x] Publish manuscript 1.4 and data-bound uncertainty analysis without automatic EVID promotion.
 - [x] Diagnose Brian2 numerical divergence using separately frozen
