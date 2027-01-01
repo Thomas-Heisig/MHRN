@@ -12,6 +12,11 @@ export function resourceMonitoringEnabled() {
 
 export function resourceRecordText(record) {
   if(!record || typeof record !== "object")return "Nicht erfasst";
+  if (record.status === "supervised_condition_samples" || record.status === "incomplete_condition_samples") {
+    const conditions = Object.entries(record.conditions || {}).filter(([,value])=>value && typeof value === "object");
+    const rows = conditions.map(([name,value])=>`${name}: ${value.status || "unbekannt"} · Wandzeit ${fmt(value.elapsed_seconds," s")} · RSS-Stichprobenmaximum ${bytes(value.peak_sampled_rss > 0 ? value.peak_sampled_rss : null)}`);
+    return [record.status === "supervised_condition_samples" ? "Protokollgebundene CPU-Prozessbaum-Supervision" : "Unvollständige Protokoll-Supervision", ...rows, "Keine zusätzliche allgemeine CPU/GPU- oder Arbeitszählerbeobachtung; keine Evidenz"].join(" · ");
+  }
   return [`${fmt(record.elapsed_seconds," s")} / ${fmt(record.sample_count," Stichproben",0)}`,`CPU-Maximum ${fmt(record.peak?.host_cpu_percent," %")}`,`RAM-Host-Maximum ${bytes(record.peak?.host_ram_used_bytes)}`,`RSS-Maximum ${bytes(record.peak?.dashboard_tree_rss_bytes)}`,`Runner-Ticks ${fmt(record.workload?.observed_ticks,"",0)}`,`Ticks/Wandsekunde ${fmt(record.workload?.observed_ticks_per_wall_second," /s")}`,`Neuron-Updates ${fmt(record.workload?.neuron_tick_updates,"",0)}`,`Synapsenoperationen ${fmt(record.workload?.synapse_operations,"",0)}`,"Host/Prozessbaum-Stichproben; keine exklusive Zuordnung"].join(" · ");
 }
 

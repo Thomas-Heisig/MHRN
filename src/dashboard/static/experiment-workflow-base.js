@@ -959,10 +959,14 @@ export class ExperimentWorkflowPanel {
     const seeds = parseSeedExpression(this.elements.seeds?.value);
     const minimum = Number(contract.minimum_independent_seeds || 1);
     const ticks = Number(this.elements.ticks?.value || contract.default_ticks || 0);
-    const seedOk = seeds.length >= minimum;
+    const localAuthorization = contract.local_authorization_required === true;
+    const expectedSeeds = localAuthorization ? parseSeedExpression(contract.default_seed_expression) : [];
+    const seedOk = localAuthorization
+      ? seeds.length === expectedSeeds.length && seeds.every((seed, index) => seed === expectedSeeds[index])
+      : seeds.length >= minimum;
     const tickChanged = contract.default_ticks != null && ticks !== Number(contract.default_ticks);
-    const eligible = seedOk && !tickChanged;
-    badge.textContent = eligible ? "CONFIRMATORY ELIGIBLE" : "EXPLORATORY ONLY";
+    const eligible = seedOk && !tickChanged && !localAuthorization;
+    badge.textContent = localAuthorization ? "LOKALE EINMALFREIGABE AUSSTEHEND" : eligible ? "CONFIRMATORY ELIGIBLE" : "EXPLORATORY ONLY";
     badge.className = `gate-badge ${eligible ? "pass" : "warning"}`;
 
     const conditions = (contract.conditions || []).map((item) => `<li>${escapeHtml(item.id || item)}${item.role ? ` — <strong>${escapeHtml(item.role)}</strong>` : ""}</li>`).join("");
@@ -984,7 +988,8 @@ export class ExperimentWorkflowPanel {
       <details><summary>Inclusion Criteria</summary><ul>${list(contract.inclusion_criteria)}</ul></details>
       <details><summary>Exclusion Criteria</summary><ul>${list(contract.exclusion_criteria)}</ul></details>
       <p class="research-inference-policy"><strong>Wissenschaftliche Aussagegrenze:</strong> ${escapeHtml(contract.inference_policy || "Keine zusätzliche Inferenzregel angegeben.")}</p>
-      ${!seedOk ? `<p class="workflow-warning">⚠ Seedzahl zu niedrig: ${seeds.length} statt mindestens ${minimum}.</p>` : ""}
+      ${localAuthorization ? `<p class="workflow-warning">Einzelstart nur auf dem freigegebenen lokalen PC mit exakt gebundener einmaliger Ausführungsfreigabe. Seeds und Ticks sind fest vorgegeben. Der Protokoll-Supervisor erfasst eigene CPU-Prozessbaum-Stichproben; die optionale allgemeine Ressourcenmessung wird für diesen Lauf nicht zusätzlich gestartet.</p>` : ""}
+      ${!seedOk ? `<p class="workflow-warning">⚠ ${localAuthorization ? "Die eingefrorene Seedreihenfolge stimmt nicht." : `Seedzahl zu niedrig: ${seeds.length} statt mindestens ${minimum}.`}</p>` : ""}
       ${tickChanged ? `<p class="workflow-warning">⚠ Tickzahl weicht vom registrierten Default ab. Der Lauf ist damit nicht unverändert confirmatory.</p>` : ""}`;
   }
 
@@ -992,7 +997,7 @@ export class ExperimentWorkflowPanel {
     const payload = {
       question_id: this.elements.question?.value || "",
       hypothesis_id: this.elements.hypothesis?.value || "",
-      resource_monitoring: resourceMonitoringEnabled(),
+      resource_monitoring: this._protocolContract()?.local_authorization_required !== true && resourceMonitoringEnabled(),
       experiment_id: this.elements.experimentId?.value.trim() || this.nextExperimentId,
       title: this.elements.title?.value.trim() || "",
       conditions: this.elements.conditions?.value.trim() || "",
@@ -1277,10 +1282,13 @@ export class ExperimentWorkflowPanel {
         title: operational.label || operational.id,
         conditions: (operational.conditions || []).map((item) => `${item.id || item}${item.role ? ` (${item.role})` : ""}`).join("; "),
         ticks: String(operational.default_ticks ?? this.elements.ticks?.value ?? "100"),
-        seeds: seedSuggestion(operational.minimum_independent_seeds),
+        seeds: operational.local_authorization_required === true ? operational.default_seed_expression : seedSuggestion(operational.minimum_independent_seeds),
         profiles: { standard: (operational.conditions || []).map((item) => `${item.id || item}${item.role ? ` (${item.role})` : ""}`).join("; ") },
       };
       this._applyPreset(this.activePreset, false);
+      if (operational.local_authorization_required === true) {
+        [this.elements.hypothesis, this.elements.seeds, this.elements.ticks, this.elements.conditions, this.elements.conditionProfile].forEach(element => {if(element) element.disabled = true;});
+      }
       this._renderContract();
       return;
     }
