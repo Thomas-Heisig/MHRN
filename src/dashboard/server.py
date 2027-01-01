@@ -101,6 +101,7 @@ from .experiment_evaluation import (
     write_experiment_evaluation,
 )
 from .experiment_organizer import ExperimentOrganizerService
+from .experiment_resources import ExperimentResourceMonitor
 from .experiment_workflow import (
     ExperimentWorkflowService,
     write_experiment_summary,
@@ -239,6 +240,7 @@ class DashboardServer(ThreadingHTTPServer):
 
         self.dashboard_state = state
         self.model_lab = ModelLabService()
+        self.experiment_resources = ExperimentResourceMonitor()
         self.heatmap_source = heatmaps
         self.structural_bridge = structural_bridge
         self.docs_source = docs_source
@@ -508,6 +510,12 @@ class DashboardRequestHandler(BaseHTTPRequestHandler):
 
             if path == "/api/experiment/sessions":
                 self._send_experiment_sessions()
+                return
+
+            if path == "/api/experiment/resources":
+                self._send_json(
+                    cast(dict[str, JSONValue], server.experiment_resources.status())
+                )
                 return
 
             if path == "/api/experiment/workflow/catalog":
@@ -5215,7 +5223,9 @@ class DashboardRequestHandler(BaseHTTPRequestHandler):
     def _run_experiment_batch(self, body: dict[str, object]) -> None:
         source = self._require_research_source()
         result = ExperimentWorkflowService(
-            source.root(), self.dashboard_server.research_ai_backend
+            source.root(),
+            self.dashboard_server.research_ai_backend,
+            self.dashboard_server.experiment_resources,
         ).run_batch(body)
         self._send_json(cast(dict[str, JSONValue], {"ok": True, **result}))
 
@@ -5335,7 +5345,9 @@ class DashboardRequestHandler(BaseHTTPRequestHandler):
             or protocol in OPERATIONAL_RUNNERS
         ):
             runtime_result = ExperimentWorkflowService(
-                source.root(), self.dashboard_server.research_ai_backend
+                source.root(),
+                self.dashboard_server.research_ai_backend,
+                self.dashboard_server.experiment_resources,
             ).run_science(body)
             self._send_json(cast(dict[str, JSONValue], {"ok": True, **runtime_result}))
             return
@@ -5383,7 +5395,9 @@ class DashboardRequestHandler(BaseHTTPRequestHandler):
                 "synapses": snapshot.synapses,
             }
 
-        runtime_result = ExperimentWorkflowService(source.root()).run(
+        runtime_result = ExperimentWorkflowService(
+            source.root(), resource_monitor=self.dashboard_server.experiment_resources
+        ).run(
             body,
             step,
             metrics(),
