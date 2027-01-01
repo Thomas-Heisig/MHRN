@@ -11,6 +11,8 @@ Edition 1.8 setzt die fuer 2.0 geplante elfteilige Struktur bereits als Arbeitsf
 
 ## Wissenschaftliche Bilanz und Provenienz
 
+- [Separater wissenschaftlicher Review-Nachtrag 01.01.2027](2026-12-30_mhrn-reader-revision/REVIEW_UND_FORSCHUNGSSYNTHESE_2027-01-01.md) — Arbeitsrevision mit menschlichen Interpretationsentscheidungen, keine neue Edition oder EVID-Promotion.
+
 - [Wissenschaftliche Bilanz der Edition 1.8](2026-09-17_recursive-epistemics_v1.8/SCIENTIFIC_BALANCE.md) — sieben Syntheseclaims, offene Grenzen und manifestbasierte Vollständigkeitsgrenze.
 - [Paper Offshoots](../paper_offshoots/README.md) — sechs abgeleitete Fachbeiträge; Planung, keine DATA/EVID.
 - [Edition- und Working-Branch-Genealogie](2026-09-17_recursive-epistemics_v1.8/EDITION_GENEALOGY.md) — historischer Branch-Kontext vor Repository-Bereinigung.

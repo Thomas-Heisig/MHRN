@@ -1,0 +1,155 @@
+{
+  "schema_version": 2,
+  "version": "0.6.0-alpha.10",
+  "pep440": "0.6.0a10",
+  "status": "released",
+  "title": "MHRN v0.6.0-alpha.10 – Model Lab and Governed Research Workflow",
+  "parent": "v0.6.0-alpha.9",
+  "gate": "passed_scoped_source_native_installer",
+  "as_of": "2027-01-01",
+  "milestone_status": "alpha10_scoped_source_release_published_zenodo_verified",
+  "release_blockers": 0,
+  "release_blocker_details": [],
+  "scope": [
+    "release-only main with develop as canonical integration branch",
+    "repository-health clean-tree and generated-drift gate",
+    "Scoped source/native-installer pre-release only; exact Pillow backport and existing distribution restriction unchanged",
+    "Native associative-model practice, protected candidate adapters, experiment transport and restricted engineering reference",
+    "Labor, dashboard, publication reading and preserved existing functional routes",
+    "Historical source, DATA, EVID and scientific authorization boundaries unchanged"
+  ],
+  "completed": [
+    "Exact Develop push CI 53131142138 succeeded on the corrected source and trusted Verification Refresh 53133531393 published all seven verified receipts, bound to the exact source digest.",
+    "Scoped technical gates A 22/22, B 24/24 and C 17/17 passed. The owner Research result import is preserved separately; no scientific EVID, human review decision or independent replication is inferred from this technical verification.",
+    "Existing published Alpha.9 release, DOI and publication records remain historical and unchanged.",
+    "Release PR #359 merged exact Main/tag 9411537c; post-merge Main CI 53136502448 passed. GitHub prerelease published 2027-01-01T12:29:23Z. Public DataCite software version DOI 10.5281/zenodo.25866616 verified with author ORCID and concept DOI preserved."
+  ],
+  "open": [
+    "complete remaining Human Reviews including EXP-GEN-0041 and EXP-S6-SEM-CL-003 without automatic EVID promotion",
+    "complete and explicitly authorize the Stage-1 Brian2 R2 reference replication only after all frozen pre-execution gates are source-bound",
+    "obtain genuinely external independent replication of central claims; positive, negative and null results are all admissible",
+    "continue Stage-6 semanticization, prediction-error and world-model work under preregistered controls",
+    "advance CUDA beyond generated/assembled/loaded preflight only through separately verified execution and CPU/CUDA equivalence stages",
+    "complete remaining Human Reviews and independent replication without automatic EVID promotion",
+    "record all subsequent external review and replication outcomes without inferring positive results",
+    "execute the 17 October 2026 manuscript-review follow-up items before any further maturity claim",
+    "recursive causal loopback programme (legacy alpha.8 TODO label) remains unimplemented and is not part of this release",
+    "Verify the official corrected Pillow package across supported public targets before lifting the temporary pin and global distribution block",
+    "Complete genuinely independent scientific replication and review, separate immutable experiment DOI deposits, and scoped software publication follow-up tracked in docs/08-roadmap/TODO.md",
+    "Complete remaining local catalog prerequisites, protected adapter scientific approval and external connectivity references.",
+    "Assess native supervised association generalization, interference and autonomous Boolean learning prospectively.",
+    "Expand restricted reference and native plastic/sparse comparisons on authorized host; retain negative conformance."
+  ],
+  "scientific_maturity": {
+    "separate_from_engineering": true,
+    "manifest": "src/dashboard/static/scientific-progress.json",
+    "roadmap": "docs/08-roadmap/SCIENTIFIC_MATURITY_ROADMAP.md",
+    "integrity_gate": "docs/05-quality/RESEARCH_INTEGRITY_GATE.md",
+    "document_governance": "docs/00-governance/DOCUMENT_GOVERNANCE.md",
+    "document_governance_audit": "scripts/audit_document_governance.py",
+    "publication": "research/publications/2026-09-17_recursive-epistemics_v1.8/MANUSCRIPT.md",
+    "publication_status": "current_wip",
+    "predecessor_publication": "research/publications/2026-09-15_recursive-epistemics_v1.7/MANUSCRIPT.md",
+    "frozen_empirical_baseline": "research/publications/FROZEN_V1.5.md",
+    "automatic_evidence_promotion": false,
+    "consciousness_metric": false,
+    "novelty_claim": "requires_prior_art_review"
+  },
+  "research_boundary": "Engineering implementation, technical verification, UI/API availability and DATA collection are not equivalent to scientific EVID. Scientific maturity is tracked independently through registered questions, frozen protocols, source-bound DATA, human-reviewed EVID, independent replication and attribution. No stage score establishes AGI, consciousness, sentience or biological equivalence.",
+  "note": "Alpha.10 is the published scoped source/native-installer software prerelease. Exact Main CI and public DataCite software version DOI were verified; Zenodo provider archive filename, size and MD5 were verified from its metadata; archive bytes were not independently compared. Unrestricted distribution remains blocked. Scientific maturity, DATA/EVID, human review and external replication boundaries remain unchanged.",
+  "target_tag": "v0.6.0-alpha.10",
+  "publish_requested": true,
+  "release_type": "pre-release",
+  "development_state": {
+    "status": "released",
+    "engineering": "released_from_exact_green_scoped_source_freeze",
+    "integration_branch": "develop",
+    "release_branch": "release/v0.6.0-alpha.10",
+    "summary": "Exact source-bound Develop verification and post-merge Main CI passed for scoped source/native-installer prerelease; global distribution remains unauthorized.",
+    "source_freeze_commit": "17c3dea2ee28c5c620a272dcb45f2d4e8eddd3ab",
+    "tested_tree_digest": "2dca9308ca5f38e15a43e4ae160fbe05cb702706f63aa8fb04548c23a7c5aeb3",
+    "verified_develop_ci_run": 53131142138,
+    "verification_refresh_run": 53133531393,
+    "verified_scoped_gate": "passed",
+    "global_release_readiness": "not_ready",
+    "release_pr": 359,
+    "post_merge_ci_run": 53136502448,
+    "tag_commit": "9411537cb83c67419003620b800a8afca039dc2c"
+  },
+  "scientific_state": {
+    "status": "active_research_not_scientifically_complete",
+    "publication": "Recursive Epistemics / Rekursive Epistemik 1.8 — current WIP",
+    "stage0_scientific_maturity": 0.925,
+    "stage1_scientific_maturity": 0.85,
+    "evidence": [
+      "EVID-2026-18",
+      "EVID-2026-19",
+      "EVID-2026-20"
+    ],
+    "independent_replication": "requested_not_complete",
+    "brian2_reference_path": "PREREG-S1-TOPO-REFERENCE-R2",
+    "automatic_evidence_promotion": false,
+    "summary": "Stage 0 and Stage 1 have scoped reviewed EVID, while independent replication remains incomplete. Playground/CUDA engineering does not contribute scientific evidence."
+  },
+  "publication_state": {
+    "github_release": "published",
+    "github_tag": "v0.6.0-alpha.10",
+    "zenodo": "published_verified",
+    "doi": "10.5281/zenodo.25866616",
+    "concept_doi": "10.5281/zenodo.22860682",
+    "orcid": "0009-0002-9589-1872",
+    "release_type": "pre-release",
+    "previous_verified_release": {
+      "tag": "v0.6.0-alpha.9",
+      "doi": "10.5281/zenodo.25792552",
+      "source_freeze_commit": "cfa75d5150309a6ddc82463ab3d9275d1241f11e",
+      "tag_commit": "cd2f242636b85256c2de35467c7a684fa70f7309"
+    },
+    "github_release_url": "https://github.com/Thomas-Heisig/MHRN/releases/tag/v0.6.0-alpha.10",
+    "github_published_at": "2027-01-01T12:29:23Z",
+    "zenodo_record_url": "https://zenodo.org/records/25866616",
+    "datacite_url": "https://api.datacite.org/dois/10.5281/zenodo.25866616",
+    "datacite_registered_at": "2027-01-01T12:29:33Z",
+    "creator_name": "Heisig, Thomas",
+    "source_freeze_commit": "17c3dea2ee28c5c620a272dcb45f2d4e8eddd3ab",
+    "tag_commit": "9411537cb83c67419003620b800a8afca039dc2c",
+    "zenodo_archive": {
+      "file": "Thomas-Heisig/MHRN-v0.6.0-alpha.10.zip",
+      "provider_reported_md5": "af5a390b0b35c7001ae976437405b361",
+      "bytes": 71112035,
+      "independent_archive_byte_comparison": false,
+      "verification_scope": "Verified public Zenodo provider metadata and public DataCite metadata; archive not downloaded or independently byte-compared."
+    },
+    "github_release_assets": [
+      {
+        "file": "MHRN-0.6.0-alpha.10-Clean-9411537c-rebind.json",
+        "provider_reported_sha256": "6657118c0c2bd140e00349ea916bc7e53865b682a7ed07d99113d13b556ca775",
+        "bytes": 698
+      },
+      {
+        "file": "MHRN-0.6.0-alpha.10-Clean-9411537c-reviewed-manifest.json",
+        "provider_reported_sha256": "936ea42b28305e1f1792b157605aaddf0da24b734394a9af7ea9e3407a75e46f",
+        "bytes": 337654
+      },
+      {
+        "file": "MHRN-0.6.0-alpha.10-Clean-9411537c.zip",
+        "provider_reported_sha256": "58092027c7eed9d9c8100729abfc990631f743e26cb21f1f2ec878bf09ac20d3",
+        "bytes": 3233669
+      }
+    ]
+  },
+  "date": "2027-01-01",
+  "release_distribution": {
+    "profile": "scoped_source_native_installer",
+    "supported_platforms": [
+      "linux-x86_64-cpython313-native",
+      "windows-amd64-cpython313-native"
+    ],
+    "global_release_authorized": false,
+    "public_package_upload": false,
+    "pillow_lock": "Pillow==13.0.0+mhrn.cve2026137940.1"
+  },
+  "tag": "v0.6.0-alpha.10",
+  "commit": "9411537cb83c67419003620b800a8afca039dc2c",
+  "source_freeze_commit": "17c3dea2ee28c5c620a272dcb45f2d4e8eddd3ab"
+}

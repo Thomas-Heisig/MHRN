@@ -89,13 +89,76 @@ def supervise_cpu_child(
     min_free_disk_bytes: int,
     cancelled: Callable[[], bool] = lambda: False,
 ) -> dict[str, object]:
+    """Existing engineering worker limits remain unchanged."""
+    return _supervise_cpu_child(
+        command,
+        cwd=cwd,
+        log_path=log_path,
+        environment=environment,
+        timeout_seconds=timeout_seconds,
+        max_rss_bytes=max_rss_bytes,
+        min_free_ram_bytes=min_free_ram_bytes,
+        min_free_disk_bytes=min_free_disk_bytes,
+        cancelled=cancelled,
+        maximum_timeout_seconds=900,
+    )
+
+
+def supervise_eval003_condition(
+    command: list[str], *, cwd: Path, log_path: Path, environment: Mapping[str, str]
+) -> dict[str, object]:
+    """The approved v2 condition cap is 1800 s; no other caller gets that cap."""
+    expected = (cwd / "src/research/eval003_precision_worker.py").resolve()
+    if (
+        len(command) != 5
+        or command[:3] != [sys.executable, "-I", "-B"]
+        or Path(command[3]).resolve() != expected
+    ):
+        raise ValueError("Only the fixed EVAL003-V2 worker command is permitted")
+    request = Path(command[4]).resolve()
+    if (
+        not request.is_relative_to((cwd / "research" / "experiments").resolve())
+        or request.name != "request.json"
+        or request.parent.parent.name != "execution"
+    ):
+        raise ValueError("EVAL003-V2 worker requires a reserved condition request")
+    return _supervise_cpu_child(
+        command,
+        cwd=cwd,
+        log_path=log_path,
+        environment=environment,
+        timeout_seconds=1800,
+        max_rss_bytes=8 * 1024**3,
+        min_free_ram_bytes=4 * 1024**3,
+        min_free_disk_bytes=4 * 1024**3,
+        maximum_timeout_seconds=1800,
+    )
+
+
+def _supervise_cpu_child(
+    command: list[str],
+    *,
+    cwd: Path,
+    log_path: Path,
+    environment: Mapping[str, str],
+    timeout_seconds: float,
+    max_rss_bytes: int,
+    min_free_ram_bytes: int,
+    min_free_disk_bytes: int,
+    cancelled: Callable[[], bool] = lambda: False,
+    maximum_timeout_seconds: int = 900,
+) -> dict[str, object]:
     """Supervise a disposable CPU-only child, not a general-purpose shell.
 
     Windows Job Object assigns a suspended child before any user code runs,
     preventing an early spawned child from escaping tree ownership. Linux uses
     an independent session and follows descendant identities via psutil.
     """
-    if timeout_seconds <= 0 or timeout_seconds > 900 or max_rss_bytes <= 0:
+    if (
+        timeout_seconds <= 0
+        or timeout_seconds > maximum_timeout_seconds
+        or max_rss_bytes <= 0
+    ):
         raise ValueError("Invalid bounded engineering resource configuration")
     if log_path.exists():
         raise ValueError("A new exclusive child log is required")

@@ -42,7 +42,7 @@ def test_current_release_matches_canonical_published_version() -> None:
         from scripts.security.pillow_backport.check_release_profile import check
 
         check(ROOT, True)
-    else:
+    elif current["version"] == "0.6.0-alpha.10":
         assert current["version"] == "0.6.0-alpha.10"
         assert project["version"] == "0.6.0a10"
         assert current["target_tag"] == "v0.6.0-alpha.10"
@@ -61,6 +61,45 @@ def test_current_release_matches_canonical_published_version() -> None:
             == "10.5281/zenodo.25792552"
         )
         assert current["development_state"]["global_release_readiness"] == "not_ready"
+        from scripts.security.pillow_backport.check_release_profile import check
+
+        check(ROOT, True)
+    else:
+        assert current["version"] == "0.7.0-alpha.1"
+        assert project["version"] == "0.7.0a1"
+        assert current["target_tag"] == "v0.7.0-alpha.1"
+        assert current["parent"] == "v0.6.0-alpha.10"
+        assert current["status"] == "release_candidate"
+        assert current["release_blockers"] == len(current["release_blocker_details"])
+        assert current["release_blockers"] > 0
+        assert current["gate"] == "pending"
+        assert current["publish_requested"] is False
+        assert current["source_freeze_commit"] is None
+        assert current["tag"] is None and current["commit"] is None
+        publication = current["publication_state"]
+        assert publication["github_release"] == "not_published"
+        assert publication["zenodo"] == "not_deposited"
+        assert publication["doi"] is None
+        development = current["development_state"]
+        assert development["global_release_readiness"] == "not_ready"
+        assert development["verified_scoped_gate"] == "pending"
+        for key in (
+            "source_freeze_commit",
+            "tested_tree_digest",
+            "verified_develop_ci_run",
+            "verification_refresh_run",
+            "post_merge_ci_run",
+            "tag_commit",
+        ):
+            assert development[key] is None
+        predecessor = development["predecessor_candidate"]
+        assert predecessor["commit"] == "14fca5de113b6f1ffdb17ea8017f1d061910b5fe"
+        assert predecessor["publication"] == "published_verified"
+        assert predecessor["tag_commit"] == "9411537cb83c67419003620b800a8afca039dc2c"
+        assert predecessor["doi"] == "10.5281/zenodo.25866616"
+        assert predecessor["post_merge_ci_run"] == 53136502448
+        assert publication["previous_verified_release"]["tag"] == "v0.6.0-alpha.10"
+        assert publication["previous_verified_release"]["doi"] == predecessor["doi"]
         from scripts.security.pillow_backport.check_release_profile import check
 
         check(ROOT, True)
@@ -94,22 +133,23 @@ def test_publication_update_authorization_is_fail_closed() -> None:
     assert institutional["automatic_write"] is False
 
 
-def test_zenodo_archive_is_bound_to_published_alpha9() -> None:
+def test_zenodo_archive_is_bound_to_latest_published_alpha10() -> None:
     identity = json.loads((ROOT / "project_identity.json").read_text(encoding="utf-8"))
     alpha6 = _release("v0.6.0-alpha.6.json")
     alpha7 = _release("v0.6.0-alpha.7.json")
     alpha8 = _release("v0.6.0-alpha.8.json")
     alpha9 = _release("v0.6.0-alpha.9.json")
+    alpha10 = _release("v0.6.0-alpha.10.json")
     current = _release("current.json")
 
     assert identity["platforms"]["zenodo"] == {
         "integration": "github_release_archive",
         "metadata_file": ".zenodo.json",
         "source_repository": "https://github.com/Thomas-Heisig/MHRN",
-        "record_url": "https://zenodo.org/records/25792552",
-        "doi": "10.5281/zenodo.25792552",
+        "record_url": "https://zenodo.org/records/25866616",
+        "doi": "10.5281/zenodo.25866616",
         "concept_doi": "10.5281/zenodo.22860682",
-        "record_version": "0.6.0-alpha.9",
+        "record_version": "0.6.0-alpha.10",
         "status": "published_verified",
         "creator_orcid": "0009-0002-9589-1872",
     }
@@ -150,6 +190,32 @@ def test_zenodo_archive_is_bound_to_published_alpha9() -> None:
     assert alpha9["publication_state"]["previous_verified_release"]["doi"] == (
         alpha8["publication_state"]["doi"]
     )
+    assert alpha10["status"] == "released"
+    assert alpha10["tag"] == "v0.6.0-alpha.10"
+    assert alpha10["commit"] == "9411537cb83c67419003620b800a8afca039dc2c"
+    assert alpha10["source_freeze_commit"] == "17c3dea2ee28c5c620a272dcb45f2d4e8eddd3ab"
+    assert alpha10["development_state"]["verified_develop_ci_run"] == 53131142138
+    assert alpha10["development_state"]["verification_refresh_run"] == 53133531393
+    assert alpha10["development_state"]["post_merge_ci_run"] == 53136502448
+    assert alpha10["development_state"]["global_release_readiness"] == "not_ready"
+    assert alpha10["release_distribution"]["global_release_authorized"] is False
+    assert alpha10["publication_state"]["doi"] == "10.5281/zenodo.25866616"
+    assert alpha10["publication_state"]["github_published_at"] == "2027-01-01T12:29:23Z"
+    assert (
+        alpha10["publication_state"]["previous_verified_release"]["doi"]
+        == alpha9["publication_state"]["doi"]
+    )
+    assert (
+        alpha10["publication_state"]["zenodo_archive"][
+            "independent_archive_byte_comparison"
+        ]
+        is False
+    )
+    assert (
+        alpha10["publication_state"]["zenodo_archive"]["provider_reported_md5"]
+        == "af5a390b0b35c7001ae976437405b361"
+    )
+    assert alpha10["publication_state"]["zenodo_archive"]["bytes"] == 71112035
 
 
 def test_alpha9_release_keeps_scoped_source_and_global_readiness_distinct() -> None:

@@ -3,7 +3,7 @@
 // Only known JSON telemetry GETs share this bounded lane. Explicit operations,
 // job status/cancel, research runs, files, downloads and other requests bypass it.
 const TELEMETRY = new Set([
-  "/api/status", "/api/health", "/api/components", "/api/parameters", "/api/experiment/mode",
+  "/api/experiment/resources", "/api/status", "/api/health", "/api/components", "/api/parameters", "/api/experiment/mode",
   "/api/gate/status", "/api/integration/status", "/api/structural/errors", "/api/errors",
   "/api/research", "/api/embodiment/state", "/api/embodiment/history", "/api/embodiment/connections",
   "/api/embodiment/pipeline", "/api/embodiment/metrics", "/api/embodiment/gateways", "/api/embodiment/gateway-experiments",

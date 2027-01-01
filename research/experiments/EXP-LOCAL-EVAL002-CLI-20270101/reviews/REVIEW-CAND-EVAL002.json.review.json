@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "artifact_path": "experiments/EXP-LOCAL-EVAL002-CLI-20270101/reviews/REVIEW-CAND-EVAL002.json",
+  "review_status": "accepted_as_interpretation",
+  "reviewer": "Thomas Heisig",
+  "reviewed_at": "2027-01-01T11:13:29+00:00",
+  "comments": "Wortlaut der ausgewählten Entscheidung von Thomas Heisig: „Begrenzte Interpretation akzeptieren“. Die nachfolgende Begrenzung ist die vorgelegte Frage/deren Sachumfang, keine nachträglich erfundene persönliche Begründung: native überwachte Assoziation im explorativen EVAL002-Design; kein autonomes Lernen, keine unabhängig bestätigte EVID. Eine zusätzliche persönliche Begründung wurde nicht abgegeben.",
+  "artifact_content_digest": "8c513a49db55a3f339261c15703987ce851d57b1b05ab6f18cd0f257dc33e1ac",
+  "decision_literal": "Begrenzte Interpretation akzeptieren",
+  "decision_source": {
+    "channel": "private owner confirmation",
+    "timestamp": "2027-01-01T12:13:29+01:00",
+    "source_confirmation_sha256": "6a126ac9ce2ad2a4d34782c9da523cec6e1280787194188dff6afbd7bb166e29",
+    "fingerprint_scope": "SHA-256 of canonical private source record, literal decision and original reviewed packet SHA; private locators are omitted. Not a digital signature."
+  },
+  "recorded_by": "AI assistant on explicit instruction of the owner; transcription, not reviewer authorship",
+  "scope": {
+    "experiment": "EVAL002 / native_association_holdout_v1",
+    "design": "exploratory externally supervised native associative learning; ten paired historical seed groups, 50 arms, 2000 trials",
+    "learning_accuracy": 0.785,
+    "control_accuracy": 0.5,
+    "holm_p": 0.0078125,
+    "accepted_interpretation": "Bounded positive exploratory association result under submitted conditions only",
+    "not_accepted": [
+      "autonomous learning",
+      "autonomous Boolean gate learning",
+      "independent replication",
+      "confirmed EVID",
+      "general learning performance"
+    ]
+  },
+  "human_review_completed_for_this_interpretation": true,
+  "independent_external_review": false,
+  "scientific_evidence": false,
+  "automatic_evid_promotion": false,
+  "signature": null,
+  "public_projection": {
+    "private_original_record_sha256": "89b6c7209c1e513db52b0231a886ed330d137f5660f810f9142a3c5405ee5a06",
+    "private_original_packet_sha256": "8c513a49db55a3f339261c15703987ce851d57b1b05ab6f18cd0f257dc33e1ac",
+    "redaction_scope": "Private conversation locators omitted; literal, date, stated scope, reviewer and scientific boundaries retained. Fingerprint binds the private source confirmation; no new signature or owner decision."
+  }
+}

@@ -1,0 +1,260 @@
+{
+  "report_kind": "retrospective_archived_DATA_integrity_and_numerical_diagnosis",
+  "scientific_run_performed": false,
+  "evidence_promotion": false,
+  "original_experiment_id": "EXP-EMP-20260910-027",
+  "compressed_sha256": "059a003186bafc271be0a40b803a46b5a816b5d9d39be33f72a7a4c6425194b0",
+  "uncompressed_sha256": "e37f96578a52ba28856960429248326c6c6e650546055ebf0abcfce49f9ed1ea",
+  "original_disposition": "NEGATIVE_RETAINED",
+  "passes": 0,
+  "seeds": [
+    20001,
+    20002,
+    20003
+  ],
+  "constant_current_cells_0_to_3_exactly_repeat_across_seeds": true,
+  "limitations": [
+    "Archived observations are post-reset states; no directly recorded pre-reset voltage.",
+    "Own-predecessor arithmetic check is not independent replication or new simulated trajectory.",
+    "Binary64 expression ordering is a plausible source of tiny drift; actual historical generated NumPy code was not captured."
+  ],
+  "rows": [
+    {
+      "seed": 20001,
+      "max_v": 99.58106769895082,
+      "max_u": 13.995956927875636,
+      "spike_events_equal": false,
+      "conformance_within_1e_8": false,
+      "native_spike_count": 131,
+      "brian2_spike_count": 130,
+      "symmetric_spike_event_difference_count": 53,
+      "cells": [
+        {
+          "cell": 0,
+          "first_nonzero_tick": 1,
+          "first_error_gt_1e_8_tick": null,
+          "first_spike_difference_tick": null,
+          "maximum_voltage_error": 9.947598300641403e-14,
+          "maximum_recovery_error": 3.552713678800501e-15,
+          "native_spikes": 0,
+          "brian2_spikes": 0,
+          "symmetric_spike_event_difference_count": 0
+        },
+        {
+          "cell": 1,
+          "first_nonzero_tick": 4,
+          "first_error_gt_1e_8_tick": 514,
+          "first_spike_difference_tick": null,
+          "maximum_voltage_error": 0.09760504432257733,
+          "maximum_recovery_error": 0.006098993317985801,
+          "native_spikes": 10,
+          "brian2_spikes": 10,
+          "symmetric_spike_event_difference_count": 0
+        },
+        {
+          "cell": 2,
+          "first_nonzero_tick": 7,
+          "first_error_gt_1e_8_tick": 241,
+          "first_spike_difference_tick": 672,
+          "maximum_voltage_error": 91.55433152764745,
+          "maximum_recovery_error": 13.995956927875636,
+          "native_spikes": 20,
+          "brian2_spikes": 20,
+          "symmetric_spike_event_difference_count": 14
+        },
+        {
+          "cell": 3,
+          "first_nonzero_tick": 4,
+          "first_error_gt_1e_8_tick": 137,
+          "first_spike_difference_tick": 415,
+          "maximum_voltage_error": 99.58106769895082,
+          "maximum_recovery_error": 11.883082884249715,
+          "native_spikes": 38,
+          "brian2_spikes": 37,
+          "symmetric_spike_event_difference_count": 39
+        },
+        {
+          "cell": 4,
+          "first_nonzero_tick": 8,
+          "first_error_gt_1e_8_tick": null,
+          "first_spike_difference_tick": null,
+          "maximum_voltage_error": 1.255529014088097e-11,
+          "maximum_recovery_error": 1.0764722446765518e-12,
+          "native_spikes": 63,
+          "brian2_spikes": 63,
+          "symmetric_spike_event_difference_count": 0
+        }
+      ],
+      "native_local_residual": {
+        "recorded_transition_pairs": 5000,
+        "maximum_post_reset_voltage_residual": 0.0,
+        "maximum_post_reset_recovery_residual": 0.0,
+        "threshold_decision_mismatches": []
+      },
+      "brian2_local_residual": {
+        "recorded_transition_pairs": 5000,
+        "maximum_post_reset_voltage_residual": 5.684341886080802e-14,
+        "maximum_post_reset_recovery_residual": 3.552713678800501e-15,
+        "threshold_decision_mismatches": []
+      }
+    },
+    {
+      "seed": 20002,
+      "max_v": 99.58106769895082,
+      "max_u": 13.995956927875636,
+      "spike_events_equal": false,
+      "conformance_within_1e_8": false,
+      "native_spike_count": 130,
+      "brian2_spike_count": 129,
+      "symmetric_spike_event_difference_count": 53,
+      "cells": [
+        {
+          "cell": 0,
+          "first_nonzero_tick": 1,
+          "first_error_gt_1e_8_tick": null,
+          "first_spike_difference_tick": null,
+          "maximum_voltage_error": 9.947598300641403e-14,
+          "maximum_recovery_error": 3.552713678800501e-15,
+          "native_spikes": 0,
+          "brian2_spikes": 0,
+          "symmetric_spike_event_difference_count": 0
+        },
+        {
+          "cell": 1,
+          "first_nonzero_tick": 4,
+          "first_error_gt_1e_8_tick": 514,
+          "first_spike_difference_tick": null,
+          "maximum_voltage_error": 0.09760504432257733,
+          "maximum_recovery_error": 0.006098993317985801,
+          "native_spikes": 10,
+          "brian2_spikes": 10,
+          "symmetric_spike_event_difference_count": 0
+        },
+        {
+          "cell": 2,
+          "first_nonzero_tick": 7,
+          "first_error_gt_1e_8_tick": 241,
+          "first_spike_difference_tick": 672,
+          "maximum_voltage_error": 91.55433152764745,
+          "maximum_recovery_error": 13.995956927875636,
+          "native_spikes": 20,
+          "brian2_spikes": 20,
+          "symmetric_spike_event_difference_count": 14
+        },
+        {
+          "cell": 3,
+          "first_nonzero_tick": 4,
+          "first_error_gt_1e_8_tick": 137,
+          "first_spike_difference_tick": 415,
+          "maximum_voltage_error": 99.58106769895082,
+          "maximum_recovery_error": 11.883082884249715,
+          "native_spikes": 38,
+          "brian2_spikes": 37,
+          "symmetric_spike_event_difference_count": 39
+        },
+        {
+          "cell": 4,
+          "first_nonzero_tick": 3,
+          "first_error_gt_1e_8_tick": 124,
+          "first_spike_difference_tick": null,
+          "maximum_voltage_error": 1.0470232325587858e-07,
+          "maximum_recovery_error": 8.927175443318447e-09,
+          "native_spikes": 62,
+          "brian2_spikes": 62,
+          "symmetric_spike_event_difference_count": 0
+        }
+      ],
+      "native_local_residual": {
+        "recorded_transition_pairs": 5000,
+        "maximum_post_reset_voltage_residual": 0.0,
+        "maximum_post_reset_recovery_residual": 0.0,
+        "threshold_decision_mismatches": []
+      },
+      "brian2_local_residual": {
+        "recorded_transition_pairs": 5000,
+        "maximum_post_reset_voltage_residual": 5.684341886080802e-14,
+        "maximum_post_reset_recovery_residual": 3.552713678800501e-15,
+        "threshold_decision_mismatches": []
+      }
+    },
+    {
+      "seed": 20003,
+      "max_v": 99.58106769895082,
+      "max_u": 13.995956927875636,
+      "spike_events_equal": false,
+      "conformance_within_1e_8": false,
+      "native_spike_count": 134,
+      "brian2_spike_count": 133,
+      "symmetric_spike_event_difference_count": 53,
+      "cells": [
+        {
+          "cell": 0,
+          "first_nonzero_tick": 1,
+          "first_error_gt_1e_8_tick": null,
+          "first_spike_difference_tick": null,
+          "maximum_voltage_error": 9.947598300641403e-14,
+          "maximum_recovery_error": 3.552713678800501e-15,
+          "native_spikes": 0,
+          "brian2_spikes": 0,
+          "symmetric_spike_event_difference_count": 0
+        },
+        {
+          "cell": 1,
+          "first_nonzero_tick": 4,
+          "first_error_gt_1e_8_tick": 514,
+          "first_spike_difference_tick": null,
+          "maximum_voltage_error": 0.09760504432257733,
+          "maximum_recovery_error": 0.006098993317985801,
+          "native_spikes": 10,
+          "brian2_spikes": 10,
+          "symmetric_spike_event_difference_count": 0
+        },
+        {
+          "cell": 2,
+          "first_nonzero_tick": 7,
+          "first_error_gt_1e_8_tick": 241,
+          "first_spike_difference_tick": 672,
+          "maximum_voltage_error": 91.55433152764745,
+          "maximum_recovery_error": 13.995956927875636,
+          "native_spikes": 20,
+          "brian2_spikes": 20,
+          "symmetric_spike_event_difference_count": 14
+        },
+        {
+          "cell": 3,
+          "first_nonzero_tick": 4,
+          "first_error_gt_1e_8_tick": 137,
+          "first_spike_difference_tick": 415,
+          "maximum_voltage_error": 99.58106769895082,
+          "maximum_recovery_error": 11.883082884249715,
+          "native_spikes": 38,
+          "brian2_spikes": 37,
+          "symmetric_spike_event_difference_count": 39
+        },
+        {
+          "cell": 4,
+          "first_nonzero_tick": 1,
+          "first_error_gt_1e_8_tick": null,
+          "first_spike_difference_tick": null,
+          "maximum_voltage_error": 6.830447318861843e-11,
+          "maximum_recovery_error": 5.7625015870144125e-12,
+          "native_spikes": 66,
+          "brian2_spikes": 66,
+          "symmetric_spike_event_difference_count": 0
+        }
+      ],
+      "native_local_residual": {
+        "recorded_transition_pairs": 5000,
+        "maximum_post_reset_voltage_residual": 0.0,
+        "maximum_post_reset_recovery_residual": 0.0,
+        "threshold_decision_mismatches": []
+      },
+      "brian2_local_residual": {
+        "recorded_transition_pairs": 5000,
+        "maximum_post_reset_voltage_residual": 5.684341886080802e-14,
+        "maximum_post_reset_recovery_residual": 3.552713678800501e-15,
+        "threshold_decision_mismatches": []
+      }
+    }
+  ]
+}

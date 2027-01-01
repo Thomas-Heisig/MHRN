@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "record_type": "owner_interpretation_decision_for_imported_report",
+  "artifact_path": "reports/human-review-20270101/REVIEW-CAND-V82B-V84.json",
+  "artifact_content_digest": "6d964fbe6cf068d774f35211fd1fc8b30a8455b9659f948f7227517526998d81",
+  "review_status": "accepted_as_interpretation",
+  "reviewer": "Thomas Heisig",
+  "reviewed_at": "2027-01-01T11:21:41+00:00",
+  "comments": "Wortlaut der ausgewählten Entscheidung von Thomas Heisig: „Begrenzte Interpretation nun akzeptieren“. Vorgelegter Sachumfang nach zusätzlicher technischer Prüfung der 55 Originalarchivdateien: überwachte Assoziation für die entworfenen Klassen 240/240 maskierte Proben bei bis 25% Überlappung, 0/240 bei 50% Überlappung mit Mehrfachantworten. Keine autonome Lernfunktion oder externe unabhängige Bestätigung. Eine zusätzliche persönliche Begründung wurde nicht abgegeben.",
+  "decision_literal": "Begrenzte Interpretation nun akzeptieren",
+  "decision_source": {
+    "channel": "private owner confirmation",
+    "timestamp": "2027-01-01T12:21:41+01:00",
+    "source_confirmation_sha256": "1986656b2b91ef485b70a40af6453fb876a35bc172fb382ccdb3713bd30ee932",
+    "fingerprint_scope": "SHA-256 of canonical private source record, literal decision and original reviewed packet SHA; private locators are omitted. Not a digital signature."
+  },
+  "recorded_by": "AI assistant on explicit instruction of the owner; transcription, not reviewer authorship",
+  "scope": "Bounded supervised association result and overlap limitation; original archive member checks, local comparison hashes reported but direct local byte read not performed in this review",
+  "previous_sighting_path": "reports/human-review-20270101/REVIEW-CAND-V82B-V84.json.owner-sighting.json",
+  "previous_sighting_sha256": "81b656eb0c8068c3ad23cfa33c58f9612c90fa0591b336f6fa1e6d9c7b04f1bb",
+  "previous_sighting_unchanged": true,
+  "technical_reconciliation_path": "reports/human-review-20270101/V82B-V84-ORIGINAL-ARCHIVE-TECHNICAL-RECONCILIATION-20270101.json",
+  "technical_reconciliation_sha256": "14c20418c681751ce21719062a1b1110813fd2277212958537ffbf2d38ffb1ea",
+  "canonical_experiment_review": false,
+  "canonical_experiment_id": null,
+  "human_review_completed_for_this_interpretation": true,
+  "independent_external_review": false,
+  "scientific_evidence": false,
+  "automatic_evid_promotion": false,
+  "signature": null,
+  "public_projection": {
+    "private_original_record_sha256": "0a8a4432f83cbfb7eadd7a052886973dd1c14fc7510e8121fc84d0b5faf88428",
+    "private_original_packet_sha256": "6d964fbe6cf068d774f35211fd1fc8b30a8455b9659f948f7227517526998d81",
+    "redaction_scope": "Private conversation locators omitted; literal, date, stated scope, reviewer and scientific boundaries retained. Fingerprint binds the private source confirmation; no new signature or owner decision."
+  },
+  "private_original_previous_sighting_sha256": "76d348b61024adf6a9aba0bf1269f9f1549c38c852e84453714e2d5a64fecd82",
+  "private_original_technical_reconciliation_sha256": "f437acf9e4fac02e21c85fdc322872bc4f05747cd3b0d1801bdde35eed2bad93"
+}

@@ -1564,6 +1564,24 @@ Die folgenden Forschungsfragen sind noch offen und warten auf experimentelle Evi
 
 ---
 
+## RQ-EVAL-007
+
+**Domäne:** Single-neuron numerical precision diagnosis
+
+**Frage:** Unter welchen kontrollierten Bedingungen stimmen native Izhikevich-Einzelschritte mit Brian2 überein, und lassen sich Abweichungen freier Trajektorien durch numerische Verstärkung und Schwellwertsensitivität erklären?
+
+**Relevanz:** Prospektive, getrennte Folgefrage nach Ablehnung/erneuter Prüfung von RQ-EVAL-003. Der 1000-Tick-V1-Negativbefund und seine Grenzwerte bleiben unverändert; RQ-EVAL-006 betrifft den getrennten lokalen Modellvertrag.
+
+**Literatur:**
+- `SRC-IZHIKEVICH-2003`: Eugene M. Izhikevich et al. (2003)
+- `SRC-GERSTNER-2014`: Wulfram Gerstner et al. (2014)
+
+**Hypothesen:**
+- `H-EVAL-007-A`: Bei identischem bereitgestelltem numerischem Ausgangszustand stimmen die lokale native isolierte Izhikevich-Transition (tatsächlicher Neuron.step sowie Membranhelfer) und der gematchte Brian2-Split-Euler-Einzelschritt vor/nach Reset innerhalb 1e-8 überein; alle Spike-Entscheidungen sind exakt gleich.
+- `H-EVAL-007-B`: Wenn lokale Transitionen übereinstimmen, aber freie Trajektorien divergieren, ist die Abweichung mit numerischer Akkumulation und Schwellwertsensitivität vereinbar; gemeinsamer Vorgänger, exakte native Selbstwiederholung, geordnete skalare Kontrolle und Phasenkontrolle prüfen diese begrenzte Diagnose.
+
+---
+
 ## RQ-GW-001
 
 **Domäne:** Gateway Learning
@@ -1936,6 +1954,6 @@ Die folgenden Forschungsfragen sind noch offen und warten auf experimentelle Evi
 
 ---
 
-*Insgesamt 126 offene Fragen.*
+*Insgesamt 127 offene Fragen.*
 
 > Pruefstatus: RQ/H- und EVID-Statuswerte geben den Registry-Inhalt wieder. Insbesondere historische supports/supported-Eintraege sind keine Bestaetigung einer Freigabe nach den heutigen Clean-Freeze- und Human-Review-Gates. Ein abgeschlossener Lauf ist DATA, nicht automatisch akzeptierte Evidenz.

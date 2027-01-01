@@ -4,6 +4,8 @@
 
 Dieses Dokument ist der kurze Einstieg in den aktuellen wissenschaftlichen Zustand. Historische DATA, EVID-Entscheidungen und eingefrorene Publikationen bleiben unverändert in ihren datierten Verzeichnissen.
 
+**Spätere getrennte Arbeitsbilanz (01.01.2027):** [Forschungssynthese und menschliche Entscheidungen zu acht Prüfpaketen](publications/2026-12-30_mhrn-reader-revision/REVIEW_UND_FORSCHUNGSSYNTHESE_2027-01-01.md). Sie ergänzt diesen historischen Stand, ohne EVID-Register, frühere Befunde oder Publikationszeiger zu überschreiben.
+
 ## Methodischer Status der KI-Nutzung
 
 MHRN wird als **assistierte Einzelautorschaft mit verteilter KI-Unterstützung** entwickelt. KI-Systeme werden für Recherchehinweise, Gegenargumente, Strukturierung, Codeentwürfe, Tests, Fehlersuche und Review-Vorschläge eingesetzt. Diese Nutzung wird nicht nur offengelegt, sondern ist selbst Teil des methodischen Forschungsprogramms: Die Trennung von Vorschlag, Prüfung, Freigabe, Ausführung, Human Review, EVID und Veröffentlichung wird als prüfbarer Prozess behandelt.

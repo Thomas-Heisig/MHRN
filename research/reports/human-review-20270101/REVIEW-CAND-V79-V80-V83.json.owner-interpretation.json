@@ -1,0 +1,31 @@
+{
+  "record_type": "owner_interpretation_decision_for_imported_report",
+  "review_status": "accepted_as_interpretation",
+  "reviewer": "Thomas Heisig",
+  "reviewed_at": "2027-01-01T11:18:33+00:00",
+  "comments": "Wortlaut der ausgewählten Entscheidung von Thomas Heisig: „Begrenzte Interpretation akzeptieren“. Vorgelegter Sachumfang: 9 CPU-Skalierungsläufe bis 100.000 Neuronen/400.000 Synapsen; 12/12 Restore-Paare und 20/20 CPU-Paare exakt. Nur technische Betriebsfähigkeit und Reproduzierbarkeit, keine Intelligenz, autonomes Lernen, CUDA-Parität oder unabhängige Replikation. Eine zusätzliche persönliche Begründung wurde nicht abgegeben.",
+  "decision_literal": "Begrenzte Interpretation akzeptieren",
+  "decision_source": {
+    "channel": "private owner confirmation",
+    "timestamp": "2027-01-01T12:18:33+01:00",
+    "source_confirmation_sha256": "633ab6b1d8421332eb5d39e2ee39cf4b0f75bc4acc1eb43fc951535909c0605d",
+    "fingerprint_scope": "SHA-256 of canonical private source record, literal decision and original reviewed packet SHA; private locators are omitted. Not a digital signature."
+  },
+  "scope": "Reported technical CPU operation and self-reproducibility only; no scientific inference beyond submitted scope",
+  "canonical_experiment_review": false,
+  "canonical_experiment_id": null,
+  "human_review_completed_for_this_interpretation": true,
+  "schema_version": 1,
+  "artifact_path": "reports/human-review-20270101/REVIEW-CAND-V79-V80-V83.json",
+  "artifact_content_digest": "095dc4db3ce2cfab0c4c1468607c6d92cd27eb7c742699a359be232a491a9cff",
+  "recorded_by": "AI assistant on explicit instruction of the owner; transcription, not reviewer authorship",
+  "independent_external_review": false,
+  "scientific_evidence": false,
+  "automatic_evid_promotion": false,
+  "signature": null,
+  "public_projection": {
+    "private_original_record_sha256": "96e2fbf3e262aafaae37db55d946ccae556239ac826573541f0614605e48090b",
+    "private_original_packet_sha256": "095dc4db3ce2cfab0c4c1468607c6d92cd27eb7c742699a359be232a491a9cff",
+    "redaction_scope": "Private conversation locators omitted; literal, date, stated scope, reviewer and scientific boundaries retained. Fingerprint binds the private source confirmation; no new signature or owner decision."
+  }
+}

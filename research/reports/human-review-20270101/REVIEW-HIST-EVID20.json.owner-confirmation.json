@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "record_type": "owner_confirmation_of_existing_bounded_interpretation",
+  "artifact_path": "reports/human-review-20270101/REVIEW-HIST-EVID20.json",
+  "artifact_content_digest": "63e92870550f387cada185175aca00782b47017c7dbf89f08e15662860065e4a",
+  "decision_literal": "Bestehende begrenzte Interpretation bestätigen",
+  "decision_source": {
+    "channel": "private owner confirmation",
+    "timestamp": "2027-01-01T12:21:00+01:00",
+    "source_confirmation_sha256": "0086c384e0ae649c8cda6030576684acbb31ab15648c7f811548edf162d45f1f",
+    "fingerprint_scope": "SHA-256 of canonical private source record, literal decision and original reviewed packet SHA; private locators are omitted. Not a digital signature."
+  },
+  "acknowledged_by": "Thomas Heisig",
+  "acknowledged_at": "2027-01-01T11:21:00+00:00",
+  "scope": "Confirmation of earlier bounded human interpretation only: 20 seeds, 120 arms, 6 neurons, 4 edges; intact forward/reverse 40/40 correct; identity destroyed 0/40; separate intact simultaneous control 20/20; matched charge/weight/current. Limited designed time-order distinction; no memory, learning or cognition. No new or broader claim.",
+  "prior_review_path": "research/experiments/EXP-S1-TEMP-PROMO-R1-20260927/human_review.json",
+  "prior_review_sha256": "22ee0879023c173a78509564978d888994f5c17ef780334c9143eb993ce3f317",
+  "prior_review_unchanged": true,
+  "prior_evidence_id": "EVID-2026-20",
+  "new_scientific_interpretation_decision": false,
+  "canonical_experiment_review": false,
+  "recorded_by": "AI assistant on explicit instruction of the owner; transcription, not reviewer authorship",
+  "independent_external_review": false,
+  "scientific_evidence_promotion": false,
+  "new_evidence": false,
+  "automatic_evid_promotion": false,
+  "signature": null,
+  "public_projection": {
+    "private_original_record_sha256": "a69a19e9134c3ed8974e994baf5222e5997c024e776bda1e79e6f3fb72755260",
+    "private_original_packet_sha256": "63e92870550f387cada185175aca00782b47017c7dbf89f08e15662860065e4a",
+    "redaction_scope": "Private conversation locators omitted; literal, date, stated scope, reviewer and scientific boundaries retained. Fingerprint binds the private source confirmation; no new signature or owner decision."
+  }
+}

@@ -42,7 +42,7 @@
       {
         "brian2_refractory_ms": 0,
         "brian2_spike_count": 74,
-        "max_abs_v_error": 0,
+        "max_abs_v_error": 0.0,
         "native_refractory_ticks": 0,
         "native_spike_count": 74,
         "seed": 22001,
@@ -60,7 +60,7 @@
       {
         "brian2_refractory_ms": 0,
         "brian2_spike_count": 72,
-        "max_abs_v_error": 0,
+        "max_abs_v_error": 0.0,
         "native_refractory_ticks": 0,
         "native_spike_count": 72,
         "seed": 22003,
@@ -80,7 +80,7 @@
       {
         "brian2_refractory_ms": 2,
         "brian2_spike_count": 72,
-        "max_abs_v_error": 0,
+        "max_abs_v_error": 0.0,
         "native_refractory_ticks": 1,
         "native_spike_count": 72,
         "seed": 22001,
@@ -89,7 +89,7 @@
       {
         "brian2_refractory_ms": 3,
         "brian2_spike_count": 69,
-        "max_abs_v_error": 0,
+        "max_abs_v_error": 0.0,
         "native_refractory_ticks": 2,
         "native_spike_count": 69,
         "seed": 22001,
@@ -98,7 +98,7 @@
       {
         "brian2_refractory_ms": 4,
         "brian2_spike_count": 67,
-        "max_abs_v_error": 0,
+        "max_abs_v_error": 0.0,
         "native_refractory_ticks": 3,
         "native_spike_count": 67,
         "seed": 22001,
@@ -107,7 +107,7 @@
       {
         "brian2_refractory_ms": 2,
         "brian2_spike_count": 69,
-        "max_abs_v_error": 0,
+        "max_abs_v_error": 0.0,
         "native_refractory_ticks": 1,
         "native_spike_count": 69,
         "seed": 22002,
@@ -116,7 +116,7 @@
       {
         "brian2_refractory_ms": 3,
         "brian2_spike_count": 68,
-        "max_abs_v_error": 0,
+        "max_abs_v_error": 0.0,
         "native_refractory_ticks": 2,
         "native_spike_count": 68,
         "seed": 22002,
@@ -125,7 +125,7 @@
       {
         "brian2_refractory_ms": 4,
         "brian2_spike_count": 65,
-        "max_abs_v_error": 0,
+        "max_abs_v_error": 0.0,
         "native_refractory_ticks": 3,
         "native_spike_count": 65,
         "seed": 22002,
@@ -134,7 +134,7 @@
       {
         "brian2_refractory_ms": 2,
         "brian2_spike_count": 70,
-        "max_abs_v_error": 0,
+        "max_abs_v_error": 0.0,
         "native_refractory_ticks": 1,
         "native_spike_count": 70,
         "seed": 22003,
@@ -143,7 +143,7 @@
       {
         "brian2_refractory_ms": 3,
         "brian2_spike_count": 67,
-        "max_abs_v_error": 0,
+        "max_abs_v_error": 0.0,
         "native_refractory_ticks": 2,
         "native_spike_count": 67,
         "seed": 22003,
@@ -152,7 +152,7 @@
       {
         "brian2_refractory_ms": 4,
         "brian2_spike_count": 65,
-        "max_abs_v_error": 0,
+        "max_abs_v_error": 0.0,
         "native_refractory_ticks": 3,
         "native_spike_count": 65,
         "seed": 22003,

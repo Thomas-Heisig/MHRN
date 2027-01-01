@@ -11,6 +11,8 @@ Edition 1.8 implementiert die für 2.0 vorgesehene elfteilige Gesamtstruktur ber
 - [Leseführung und Gesamtüberblick, 30.12.2026](2026-12-30_mhrn-reader-revision/README.md) – drei Lesewege, Themenregister, elfteilige Lesefassung und Originalabschnittsnachweis; zur fachlichen Prüfung.
 - [Getrennter Beobachtungsnachtrag, 01.01.2027](2026-12-30_mhrn-reader-revision/NACHTRAG_2027-01-01.md) – historische V38-Zahlen werden nicht als aktueller Projektstatus ausgegeben.
 
+- [Wissenschaftlicher Review-Nachtrag 01.01.2027: Befunde, menschliche Entscheidungen und Forschungsrichtung](2026-12-30_mhrn-reader-revision/REVIEW_UND_FORSCHUNGSSYNTHESE_2027-01-01.md) — Research-only Arbeitsfassung, keine neue EVID.
+
 Diese Entwürfe ändern nicht den CURRENT-Pointer, die historische Baseline oder den Evidenzstatus.
 
 ## Eigenständige Papers

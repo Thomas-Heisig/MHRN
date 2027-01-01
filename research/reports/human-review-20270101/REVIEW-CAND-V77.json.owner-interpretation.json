@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "record_type": "owner_interpretation_decision_for_imported_report",
+  "artifact_path": "reports/human-review-20270101/REVIEW-CAND-V77.json",
+  "review_status": "accepted_as_interpretation",
+  "reviewer": "Thomas Heisig",
+  "reviewed_at": "2027-01-01T11:17:10+00:00",
+  "comments": "Wortlaut der ausgewählten Entscheidung von Thomas Heisig: „Begrenzte Interpretation akzeptieren“. Die vorgelegte Begrenzung ist der geprüfte Sachumfang, keine nachträglich erfundene persönliche Begründung: 192 Messarme; bei gleicher Verdrahtung alle 48 Vergleichspaare trotz anderer Adressierung exakt gleich; untersuchte geometrische Konstruktion in 5D weniger Modularität als 2D–4D. Kein allgemeiner Gegenbeweis gegen 5D. Geometrische Konstruktion und Verdrahtungsbudget künftig gezielt vergleichen. Eine zusätzliche persönliche Begründung wurde nicht abgegeben.",
+  "artifact_content_digest": "d6c594261893ed57b84e3d682583f450621344306c9648c03fa4df196a5cafb6",
+  "decision_literal": "Begrenzte Interpretation akzeptieren",
+  "decision_source": {
+    "channel": "private owner confirmation",
+    "timestamp": "2027-01-01T12:17:10+01:00",
+    "source_confirmation_sha256": "81573b350b042695465d0026b84a22f131b5889843f3d9c91763365c0b315cb4",
+    "fingerprint_scope": "SHA-256 of canonical private source record, literal decision and original reviewed packet SHA; private locators are omitted. Not a digital signature."
+  },
+  "recorded_by": "AI assistant on explicit instruction of the owner; transcription, not reviewer authorship",
+  "scope": "Reported V77 result for matched wiring and chosen geometrical construction only: no general advantage shown by this test",
+  "followup_investigation": "Compare matched geometric constructions and wiring budgets; no general 5D refutation",
+  "canonical_experiment_review": false,
+  "canonical_experiment_id": null,
+  "human_review_completed_for_this_interpretation": true,
+  "independent_external_review": false,
+  "scientific_evidence": false,
+  "automatic_evid_promotion": false,
+  "signature": null,
+  "public_projection": {
+    "private_original_record_sha256": "9c439fee5a09103c73630130bad28fc2d00bfb05386e6fff274851abc25038b0",
+    "private_original_packet_sha256": "d6c594261893ed57b84e3d682583f450621344306c9648c03fa4df196a5cafb6",
+    "redaction_scope": "Private conversation locators omitted; literal, date, stated scope, reviewer and scientific boundaries retained. Fingerprint binds the private source confirmation; no new signature or owner decision."
+  }
+}

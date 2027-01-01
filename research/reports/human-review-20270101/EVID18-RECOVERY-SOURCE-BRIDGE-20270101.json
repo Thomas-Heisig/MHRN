@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "record_type": "historical_review_packet_source_bridge",
+  "historical_packet_path": "research/reports/human-review-20270101/REVIEW-HIST-EVID18.json",
+  "historical_packet_sha256": "e49a2646260605ef3cb27be4c9ef9e10685de21721b1afc4f446fdae2650adb0",
+  "original_owner_provenance_confirmation_path": "research/reports/human-review-20270101/REVIEW-HIST-EVID18.json.owner-provenance.json",
+  "owner_confirmation_sha256": "caa674f2c525455485898de9b93315ed52ead70a464f35140df148205d299064",
+  "historical_source_entry": {
+    "path": "research/experiments/EXP-STAGE0-20260918-MODEL-CONFORMANCE-V2-PROMO-R1/DATA/confirmatory_result.json",
+    "sha256": "f6b5aff5e029955e3bb73412492d400c8f0c6ddb675f3f639719d0d4004e7732"
+  },
+  "historical_source_git_commit": "363ad5f84b8d416fae1014675cca60bf319a2bb6",
+  "historical_source_git_blob": "85d844d0cc54960b4ee1f8a2ddda2b7160875b93",
+  "historical_source_bytes_preserved_in_git": true,
+  "restored_path": "research/experiments/EXP-STAGE0-20260918-MODEL-CONFORMANCE-V2-PROMO-R1/DATA/confirmatory_result.json",
+  "restored_sha256": "06f5e550685c2c4dba351f9d79f29df13883dceae492a8ad3c1f3df55ddbf241",
+  "restored_bytes": 5135,
+  "restored_expected_manifest_sha256": "06f5e550685c2c4dba351f9d79f29df13883dceae492a8ad3c1f3df55ddbf241",
+  "semantic_json_equivalence": true,
+  "recovery_receipt_path": "research/reports/EVID18-ORIGINAL-DATA-BYTE-RECOVERY-20270101.json",
+  "recovery_receipt_sha256": "2108f9e9e16663a51bd7cf1d111ba12a24e48a9d41a1b7d3e899086ed72e51b6",
+  "historical_review_packet_unchanged": true,
+  "prior_human_review_unchanged": true,
+  "scientific_evidence": false,
+  "automatic_evid_promotion": false,
+  "new_scientific_evidence": 0,
+  "independent_external_review": false,
+  "scientific_experiment_executed": false,
+  "scope": "Historical review packet binds the prior 5113-byte representation; exact owner-authorized recovery restores 5135 bytes matching original manifest while old bytes remain preserved in parent Git and both decode to equal JSON. This is a provenance reconciliation, not a retroactive packet rewrite or new EVID.",
+  "private_original_historical_packet_sha256": "f4cadb1b3e933339eb67c3d237600add766a4c12e5943cfedb1566483fd2203c",
+  "public_packet_is_privacy_projection": true,
+  "private_original_owner_confirmation_sha256": "178c11d6911d374f5eefd0fb296fb6131d63ee0d1f76fc99cec3033623296e42",
+  "private_original_recovery_receipt_sha256": "19effb81cda5c0ee0e52d56357c56550e2ac74e4e597a502cd86c35e1d6333d2",
+  "public_projection": {
+    "private_original_record_sha256": "bafe3431d8fe7e5ff6082779fc3573ff35d53a71ce7ea0bb3079233a7de59a65",
+    "scope": "Same approved restoration and original private packet identity. Public packet/review/recovery receipt digests refer to privacy projections. Original private packet remains unchanged; no new review."
+  }
+}

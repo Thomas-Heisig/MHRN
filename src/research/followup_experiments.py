@@ -837,6 +837,16 @@ def run_eval_brian2(
     return run_brian2_conformance(config, seeds)
 
 
+def run_eval_brian2_precision_v2(
+    config: Config, seeds: tuple[int, ...] = tuple(range(930301, 930313))
+) -> list[ScientificRun]:
+    """Dedicated locally authorized workflow only; never generic suite fallback."""
+    del config, seeds
+    raise RuntimeError(
+        "EVAL003 V2 requires the separately source-bound one-use local workflow"
+    )
+
+
 def run_eval_scaling(
     config: Config, seeds: tuple[int, ...] = (20001, 20002, 20003)
 ) -> list[ScientificRun]:

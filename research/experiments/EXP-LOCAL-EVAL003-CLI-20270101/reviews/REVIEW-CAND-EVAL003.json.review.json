@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "artifact_path": "experiments/EXP-LOCAL-EVAL003-CLI-20270101/reviews/REVIEW-CAND-EVAL003.json",
+  "review_status": "rejected",
+  "reviewer": "Thomas Heisig",
+  "reviewed_at": "2027-01-01T11:16:21+00:00",
+  "comments": "Wortlaut der ausgewählten Entscheidung von Thomas Heisig: „Ablehnen / erneut prüfen“. Gegenstand ist die vorgelegte EVAL003-Interpretation; eine zusätzliche persönliche Begründung wurde nicht abgegeben. Die vorhandenen negativen Rohmessungen bleiben vollständig erhalten; weitere Prüfung bleibt offen. Diese Entscheidung erklärt keinen gültigen Messlauf für ungültig und zieht keine gegenteilige wissenschaftliche Schlussfolgerung.",
+  "artifact_content_digest": "29c477a93fed56c60516962e372c84439d4b7d4ad8d322ad917d743f7ca12680",
+  "decision_literal": "Ablehnen / erneut prüfen",
+  "decision_source": {
+    "channel": "private owner confirmation",
+    "timestamp": "2027-01-01T12:16:21+01:00",
+    "source_confirmation_sha256": "53095af2200e5194f91d430c35b4839cfc5fa3d80ddbc96c0af6bf256c851547",
+    "fingerprint_scope": "SHA-256 of canonical private source record, literal decision and original reviewed packet SHA; private locators are omitted. Not a digital signature."
+  },
+  "recorded_by": "AI assistant on explicit instruction of the owner; transcription, not reviewer authorship",
+  "scope": "Submitted EVAL003 matched Brian2 split-Euler comparison interpretation only",
+  "followup_investigation": "PENDING",
+  "human_review_completed_for_this_interpretation": true,
+  "independent_external_review": false,
+  "scientific_evidence": false,
+  "automatic_evid_promotion": false,
+  "signature": null,
+  "public_projection": {
+    "private_original_record_sha256": "6a60a490ea7dc09ece41b3b64812c4ef4d842bdcb6666c19bec8f3e1136fe372",
+    "private_original_packet_sha256": "29c477a93fed56c60516962e372c84439d4b7d4ad8d322ad917d743f7ca12680",
+    "redaction_scope": "Private conversation locators omitted; literal, date, stated scope, reviewer and scientific boundaries retained. Fingerprint binds the private source confirmation; no new signature or owner decision."
+  }
+}

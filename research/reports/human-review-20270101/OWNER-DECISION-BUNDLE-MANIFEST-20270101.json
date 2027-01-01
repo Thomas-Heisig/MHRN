@@ -1,0 +1,246 @@
+{
+  "schema_version": 1,
+  "bundle_record_type": "append_only_owner_review_and_technical_reconciliation",
+  "packet_count": 8,
+  "owner_event_count": 9,
+  "technical_receipt_count": 3,
+  "original_packet_source_commit": "3533c5271d30d62b0a3a676b12a6b52f45dc7714",
+  "decision_status_summary": {
+    "new_bounded_interpretations_accepted": 4,
+    "rejected_interpretation_followup_pending": 1,
+    "historical_provenance_recovery_confirmed": 1,
+    "existing_bounded_historical_interpretations_confirmed": 2,
+    "prior_sighting_superseded_by_new_explicit_interpretation_but_preserved": 1
+  },
+  "scientific_evidence": false,
+  "automatic_evid_promotion": false,
+  "new_evidence_count": 0,
+  "independent_external_review": false,
+  "scientific_experiments_run": 0,
+  "signature_claimed": false,
+  "scope": "Research-only append-only additions after Alpha10; not Main or release. Only EVAL002 and EVAL003 have genuine canonical experiment review targets; other report-level owner decisions remain separate without invented experiment IDs. Existing historical reviews unchanged. No promotion.",
+  "owner_events": [
+    {
+      "path": "research/experiments/EXP-LOCAL-EVAL002-CLI-20270101/reviews/REVIEW-CAND-EVAL002.json.review.json",
+      "literal": "Begrenzte Interpretation akzeptieren",
+      "source": {
+        "channel": "private owner confirmation",
+        "timestamp": "2027-01-01T12:13:29+01:00",
+        "source_confirmation_sha256": "6a126ac9ce2ad2a4d34782c9da523cec6e1280787194188dff6afbd7bb166e29",
+        "fingerprint_scope": "SHA-256 of canonical private source record, literal decision and original reviewed packet SHA; private locators are omitted. Not a digital signature."
+      },
+      "packet_sha256": "8c513a49db55a3f339261c15703987ce851d57b1b05ab6f18cd0f257dc33e1ac"
+    },
+    {
+      "path": "research/reports/human-review-20270101/REVIEW-CAND-V82B-V84.json.owner-sighting.json",
+      "literal": "Nur menschlich gesichtet",
+      "source": {
+        "channel": "private owner confirmation",
+        "timestamp": "2027-01-01T12:15:32+01:00",
+        "source_confirmation_sha256": "c2edb02501b1852e78b2d16ac2a5d5a2901967838429e997757a2559878edef5",
+        "fingerprint_scope": "SHA-256 of canonical private source record, literal decision and original reviewed packet SHA; private locators are omitted. Not a digital signature."
+      },
+      "packet_sha256": "6d964fbe6cf068d774f35211fd1fc8b30a8455b9659f948f7227517526998d81"
+    },
+    {
+      "path": "research/experiments/EXP-LOCAL-EVAL003-CLI-20270101/reviews/REVIEW-CAND-EVAL003.json.review.json",
+      "literal": "Ablehnen / erneut prüfen",
+      "source": {
+        "channel": "private owner confirmation",
+        "timestamp": "2027-01-01T12:16:21+01:00",
+        "source_confirmation_sha256": "53095af2200e5194f91d430c35b4839cfc5fa3d80ddbc96c0af6bf256c851547",
+        "fingerprint_scope": "SHA-256 of canonical private source record, literal decision and original reviewed packet SHA; private locators are omitted. Not a digital signature."
+      },
+      "packet_sha256": "29c477a93fed56c60516962e372c84439d4b7d4ad8d322ad917d743f7ca12680"
+    },
+    {
+      "path": "research/reports/human-review-20270101/REVIEW-CAND-V77.json.owner-interpretation.json",
+      "literal": "Begrenzte Interpretation akzeptieren",
+      "source": {
+        "channel": "private owner confirmation",
+        "timestamp": "2027-01-01T12:17:10+01:00",
+        "source_confirmation_sha256": "81573b350b042695465d0026b84a22f131b5889843f3d9c91763365c0b315cb4",
+        "fingerprint_scope": "SHA-256 of canonical private source record, literal decision and original reviewed packet SHA; private locators are omitted. Not a digital signature."
+      },
+      "packet_sha256": "d6c594261893ed57b84e3d682583f450621344306c9648c03fa4df196a5cafb6"
+    },
+    {
+      "path": "research/reports/human-review-20270101/REVIEW-CAND-V79-V80-V83.json.owner-interpretation.json",
+      "literal": "Begrenzte Interpretation akzeptieren",
+      "source": {
+        "channel": "private owner confirmation",
+        "timestamp": "2027-01-01T12:18:33+01:00",
+        "source_confirmation_sha256": "633ab6b1d8421332eb5d39e2ee39cf4b0f75bc4acc1eb43fc951535909c0605d",
+        "fingerprint_scope": "SHA-256 of canonical private source record, literal decision and original reviewed packet SHA; private locators are omitted. Not a digital signature."
+      },
+      "packet_sha256": "095dc4db3ce2cfab0c4c1468607c6d92cd27eb7c742699a359be232a491a9cff"
+    },
+    {
+      "path": "research/reports/human-review-20270101/REVIEW-HIST-EVID18.json.owner-provenance.json",
+      "literal": "Originaldaten-Wiederherstellung bestätigen",
+      "source": {
+        "channel": "private owner confirmation",
+        "timestamp": "2027-01-01T12:19:24+01:00",
+        "source_confirmation_sha256": "19a2e31f095e6af0820622106bc310bb081fb9beead699ba3e7586a1d8f57354",
+        "fingerprint_scope": "SHA-256 of canonical private source record, literal decision and original reviewed packet SHA; private locators are omitted. Not a digital signature."
+      },
+      "packet_sha256": "e49a2646260605ef3cb27be4c9ef9e10685de21721b1afc4f446fdae2650adb0",
+      "private_original_packet_sha256": "f4cadb1b3e933339eb67c3d237600add766a4c12e5943cfedb1566483fd2203c"
+    },
+    {
+      "path": "research/reports/human-review-20270101/REVIEW-HIST-EVID19.json.owner-confirmation.json",
+      "literal": "Bestehende begrenzte Interpretation bestätigen",
+      "source": {
+        "channel": "private owner confirmation",
+        "timestamp": "2027-01-01T12:20:18+01:00",
+        "source_confirmation_sha256": "6eaf6f0bc298027db0ca62e576af91db7cdfb0a68d89152c2c28105d773167ea",
+        "fingerprint_scope": "SHA-256 of canonical private source record, literal decision and original reviewed packet SHA; private locators are omitted. Not a digital signature."
+      },
+      "packet_sha256": "e7bd755a5d212880b2ca50c3638549d9b701dbf1b32842209cf3abf83fd2bba8"
+    },
+    {
+      "path": "research/reports/human-review-20270101/REVIEW-HIST-EVID20.json.owner-confirmation.json",
+      "literal": "Bestehende begrenzte Interpretation bestätigen",
+      "source": {
+        "channel": "private owner confirmation",
+        "timestamp": "2027-01-01T12:21:00+01:00",
+        "source_confirmation_sha256": "0086c384e0ae649c8cda6030576684acbb31ab15648c7f811548edf162d45f1f",
+        "fingerprint_scope": "SHA-256 of canonical private source record, literal decision and original reviewed packet SHA; private locators are omitted. Not a digital signature."
+      },
+      "packet_sha256": "63e92870550f387cada185175aca00782b47017c7dbf89f08e15662860065e4a"
+    },
+    {
+      "path": "research/reports/human-review-20270101/REVIEW-CAND-V82B-V84.json.owner-interpretation.json",
+      "literal": "Begrenzte Interpretation nun akzeptieren",
+      "source": {
+        "channel": "private owner confirmation",
+        "timestamp": "2027-01-01T12:21:41+01:00",
+        "source_confirmation_sha256": "1986656b2b91ef485b70a40af6453fb876a35bc172fb382ccdb3713bd30ee932",
+        "fingerprint_scope": "SHA-256 of canonical private source record, literal decision and original reviewed packet SHA; private locators are omitted. Not a digital signature."
+      },
+      "packet_sha256": "6d964fbe6cf068d774f35211fd1fc8b30a8455b9659f948f7227517526998d81"
+    }
+  ],
+  "files": [
+    {
+      "path": "research/experiments/EXP-LOCAL-EVAL002-CLI-20270101/reviews/REVIEW-CAND-EVAL002.json",
+      "sha256": "8c513a49db55a3f339261c15703987ce851d57b1b05ab6f18cd0f257dc33e1ac",
+      "bytes": 3832
+    },
+    {
+      "path": "research/experiments/EXP-LOCAL-EVAL002-CLI-20270101/reviews/REVIEW-CAND-EVAL002.json.review.json",
+      "sha256": "d8bfceb224f1c45e9e0f39273fa9fed61c93c3f83e3c9280e7f0e67fced14d0b",
+      "bytes": 2615,
+      "private_original_sha256": "89b6c7209c1e513db52b0231a886ed330d137f5660f810f9142a3c5405ee5a06"
+    },
+    {
+      "path": "research/experiments/EXP-LOCAL-EVAL003-CLI-20270101/reviews/REVIEW-CAND-EVAL003.json",
+      "sha256": "29c477a93fed56c60516962e372c84439d4b7d4ad8d322ad917d743f7ca12680",
+      "bytes": 2275
+    },
+    {
+      "path": "research/experiments/EXP-LOCAL-EVAL003-CLI-20270101/reviews/REVIEW-CAND-EVAL003.json.review.json",
+      "sha256": "609ce0019376aec30cd156bc528a9859c3c541f335bc3f99a1512ab4b07fc79e",
+      "bytes": 2136,
+      "private_original_sha256": "6a60a490ea7dc09ece41b3b64812c4ef4d842bdcb6666c19bec8f3e1136fe372"
+    },
+    {
+      "path": "research/reports/human-review-20270101/REVIEW-CAND-V77.json",
+      "sha256": "d6c594261893ed57b84e3d682583f450621344306c9648c03fa4df196a5cafb6",
+      "bytes": 1489
+    },
+    {
+      "path": "research/reports/human-review-20270101/REVIEW-CAND-V77.json.owner-interpretation.json",
+      "sha256": "c8281fe266a8173881acb0fb9fa6e7ffc11745de82a8ecb9d47e5d1d96a6b845",
+      "bytes": 2541,
+      "private_original_sha256": "9c439fee5a09103c73630130bad28fc2d00bfb05386e6fff274851abc25038b0"
+    },
+    {
+      "path": "research/reports/human-review-20270101/REVIEW-CAND-V79-V80-V83.json",
+      "sha256": "095dc4db3ce2cfab0c4c1468607c6d92cd27eb7c742699a359be232a491a9cff",
+      "bytes": 1527
+    },
+    {
+      "path": "research/reports/human-review-20270101/REVIEW-CAND-V79-V80-V83.json.owner-interpretation.json",
+      "sha256": "7e383428e8e0402a92e21ceb33238ad0b61d3978e67b8b3672df6295d17ced1e",
+      "bytes": 2285,
+      "private_original_sha256": "96e2fbf3e262aafaae37db55d946ccae556239ac826573541f0614605e48090b"
+    },
+    {
+      "path": "research/reports/human-review-20270101/REVIEW-CAND-V82B-V84.json",
+      "sha256": "6d964fbe6cf068d774f35211fd1fc8b30a8455b9659f948f7227517526998d81",
+      "bytes": 2380
+    },
+    {
+      "path": "research/reports/human-review-20270101/REVIEW-CAND-V82B-V84.json.owner-interpretation.json",
+      "sha256": "7fa1d67f742ddaac8cb50436995bcb8252cf7aad2d9979531e0acfb7d9d75606",
+      "bytes": 3122,
+      "private_original_sha256": "0a8a4432f83cbfb7eadd7a052886973dd1c14fc7510e8121fc84d0b5faf88428"
+    },
+    {
+      "path": "research/reports/human-review-20270101/REVIEW-CAND-V82B-V84.json.owner-sighting.json",
+      "sha256": "81b656eb0c8068c3ad23cfa33c58f9612c90fa0591b336f6fa1e6d9c7b04f1bb",
+      "bytes": 1674,
+      "private_original_sha256": "76d348b61024adf6a9aba0bf1269f9f1549c38c852e84453714e2d5a64fecd82"
+    },
+    {
+      "path": "research/reports/human-review-20270101/REVIEW-HIST-EVID18.json",
+      "sha256": "e49a2646260605ef3cb27be4c9ef9e10685de21721b1afc4f446fdae2650adb0",
+      "bytes": 2796,
+      "private_original_sha256": "f4cadb1b3e933339eb67c3d237600add766a4c12e5943cfedb1566483fd2203c"
+    },
+    {
+      "path": "research/reports/human-review-20270101/REVIEW-HIST-EVID18.json.owner-provenance.json",
+      "sha256": "caa674f2c525455485898de9b93315ed52ead70a464f35140df148205d299064",
+      "bytes": 2588,
+      "private_original_sha256": "178c11d6911d374f5eefd0fb296fb6131d63ee0d1f76fc99cec3033623296e42"
+    },
+    {
+      "path": "research/reports/human-review-20270101/REVIEW-HIST-EVID19.json",
+      "sha256": "e7bd755a5d212880b2ca50c3638549d9b701dbf1b32842209cf3abf83fd2bba8",
+      "bytes": 2091
+    },
+    {
+      "path": "research/reports/human-review-20270101/REVIEW-HIST-EVID19.json.owner-confirmation.json",
+      "sha256": "70188a7cd9ba385a38230d13851bbf095bc2d597f9e9c2b564ad9d0bec091763",
+      "bytes": 2169,
+      "private_original_sha256": "8e71d0b23194f3c461d06ae1ddc0ed359fd890440c30ef93e15435ed7d2515a9"
+    },
+    {
+      "path": "research/reports/human-review-20270101/REVIEW-HIST-EVID20.json",
+      "sha256": "63e92870550f387cada185175aca00782b47017c7dbf89f08e15662860065e4a",
+      "bytes": 2194
+    },
+    {
+      "path": "research/reports/human-review-20270101/REVIEW-HIST-EVID20.json.owner-confirmation.json",
+      "sha256": "d7c86ae517e2dd43e16e9fde8a9843a4b2ab37c4fae37f277085a12ec9e7cf12",
+      "bytes": 2277,
+      "private_original_sha256": "a69a19e9134c3ed8974e994baf5222e5997c024e776bda1e79e6f3fb72755260"
+    },
+    {
+      "path": "research/reports/human-review-20270101/V77-ORIGINAL-ARCHIVE-TECHNICAL-RECONCILIATION-20270101.json",
+      "sha256": "6b44afca28b7ebac2fe2b59260549dffe0985ae6ff5f07cf0999c04b6f867832",
+      "bytes": 3486,
+      "private_original_sha256": "792e91a75605845636d140a707f10e0c99d50ef84b6588c514e02351099ba583"
+    },
+    {
+      "path": "research/reports/human-review-20270101/V79-V80B-V83-ORIGINAL-ARCHIVE-TECHNICAL-RECONCILIATION-20270101.json",
+      "sha256": "8bbca91aafb52f947972eff8906c0a36c707a481499aac361677a4a0ad3dc3ab",
+      "bytes": 1747,
+      "private_original_sha256": "b01fb4fdf8afe1c6812bcf6b176054cc6511cb64477abee070641a8b4185b9fc"
+    },
+    {
+      "path": "research/reports/human-review-20270101/V82B-V84-ORIGINAL-ARCHIVE-TECHNICAL-RECONCILIATION-20270101.json",
+      "sha256": "14c20418c681751ce21719062a1b1110813fd2277212958537ffbf2d38ffb1ea",
+      "bytes": 33986,
+      "private_original_sha256": "f437acf9e4fac02e21c85fdc322872bc4f05747cd3b0d1801bdde35eed2bad93"
+    }
+  ],
+  "public_projection": {
+    "private_original_bundle_manifest_sha256": "791c9218c937ee3ac72149e089d321239e5514e9cbd394513c6c4ac9e108c708",
+    "private_original_bundle_zip_sha256": "a426bf81a2d228e278a03075968a761d85aaf6b0648393426184177e1589116e",
+    "redaction_scope": "Private conversation/Library locators omitted from derived public records. Seven review packets remain byte-identical; EVID18 packet is a rendering with an explicit original digest. Private exact reviewed packet, event records and original manifest are preserved outside this public tree. Scientific values, decisions, dates, source DATA and scopes are unchanged. Fingerprints are not digital signatures or external review.",
+    "new_owner_decision": false,
+    "new_scientific_evidence": 0
+  }
+}

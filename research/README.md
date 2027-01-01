@@ -11,6 +11,8 @@ Dieses README ist ein Navigations- und Autoritätsindex. Historische DATA, EVID-
 
 [Lesefassung, Themenregister, Kapitel-/Abschnittsnachweis und prospektive Fragen](publications/2026-12-30_mhrn-reader-revision/README.md) sowie [neuere begrenzte Beobachtungen vom 01.01.2027](publications/2026-12-30_mhrn-reader-revision/NACHTRAG_2027-01-01.md). Die V38-Bilanz ist historisch; die kanonischen Register und Publikationszeiger bleiben unverändert.
 
+- [Wissenschaftlicher Review-Nachtrag 01.01.2027: Befunde, menschliche Entscheidungen und Forschungsrichtung](publications/2026-12-30_mhrn-reader-revision/REVIEW_UND_FORSCHUNGSSYNTHESE_2027-01-01.md) — Research-only Arbeitsfassung, keine neue EVID.
+
 ## Aktuelle Publikation
 
 - [CURRENT](publications/CURRENT.md)

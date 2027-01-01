@@ -31,10 +31,10 @@
     "prior_revision_output_files": 24
   },
   "entry_point_sha256": {
-    "README.md": "d7265c2a006fe038636c19cf8eb8f18a9490fa7af7eddf23946e3fb7ada30743",
+    "README.md": "10e8d46406df2ff1e790ee458b49bf9964b528048cd006a3fff1dba0a5329182",
     "docs/README.md": "7a4f340085ad84975e989089a3dcd8404ac9b4bdf86123f434906b376d05238a",
-    "research/README.md": "4e8eed03ad836d3dcdc1d31e50acb9073c5e146ba10ac628e54bc199a3173353",
-    "research/publications/README.md": "3296138474adc8135f884f03e026f6c5e8af9e07ee96449b9dd2c3c2cd9715d9"
+    "research/README.md": "00fe787b48446fb0bd885e400275a28a7576cad0c4927c3cc22720a338afd786",
+    "research/publications/README.md": "2c06a86e34e585d41d88e342c28b0d9a6a95645031f6fbf6f68000ec59533f0a"
   },
   "revision_output_sha256": {
     "ARCHIVKAMPAGNE_V38.md": "1a7943eaa659305ffd59276733d20e12661d0141360e5e266f31613d9cc6487c",
@@ -44,14 +44,15 @@
     "GLOSSAR.md": "e98406d0cc08b81573ac57b9bf7e263144d317e919dd4f8785a3f93a48f61ad2",
     "KAMPAGNENNOTIZ_2026-12-30.md": "8c3a7722ade51005a00793eac4b2e4cf25a008f7407102cb27236d62b4c2722a",
     "KAPITELNACHWEIS.md": "ef04517c8cd0ef30489505b9d9235b8c34e0c6f1aacc32aead9fdc91c2cd1420",
-    "MANUSCRIPT.md": "d200fcb35e896a25197dec14a62c818b35737521bb216bbf8364ab3b4816e4c9",
+    "MANUSCRIPT.md": "d2c20aabebe3546b3cd174b63f3db563cc70d871ea91bdc1ec4f3cb7f90e1070",
     "NACHTRAG_2027-01-01.md": "bf0cda1d5c80bf8ac7d6596ff4a6c9747f41ddc0a0bee105216c78321fce6c4a",
     "PROSPEKTIVE_AKTIVITAET.md": "99e8259b021bccbaa4e17724d877ca62ec4df7ed82040700ec9fdbf7a6754e27",
-    "README.md": "91d378a4eadcc701c6eb2769692fb9a0821fe08683a4e2f7883fcf7ff29e910a",
+    "README.md": "d35e340c9e7eb95428079750d843a787c575f80cb0695fff37a70a264c152752",
     "REVIEW.md": "d6c5ec716d938d3b2422b46c1ebb2a0ac2aa594a145f1e77f965e3c828db2eba",
     "THEMENREGISTER.md": "10c02012471c40397e9b95fb192c32a1cc8037a6dc0d5992acf94d6dc37111e0",
     "build_reader_index.py": "a281a025010ea4a6e0447c2755b840c68b48107675f4f858ecc49205fbce5e45",
-    "figures/lesewege.svg": "8230a0ca74037d882e1429493b4e2935b2f669fc3d8a395ced501d473b5b3b0e"
+    "figures/lesewege.svg": "8230a0ca74037d882e1429493b4e2935b2f669fc3d8a395ced501d473b5b3b0e",
+    "REVIEW_UND_FORSCHUNGSSYNTHESE_2027-01-01.md": "5763cbfbaf50eaeac052fb1cda04c1a0986ef27068d9e8edbc7e2b13c9a42f4f"
   },
   "review_scope": "Literary and navigation revision with actual local integrity and existing regression checks; no new scientific results, no external peer review and no full source line-by-line replacement.",
   "prospective_protocols": [
@@ -174,5 +175,59 @@
     "release_authorization": false,
     "publication_regression_passed": 27,
     "historical_git_creation_events_verified": 1965
+  },
+  "review_synthesis_addendum": {
+    "date": "2027-01-01",
+    "status": "research_only_editorial_draft_not_published",
+    "parent_reader_manifest_sha256": "aabc035b582995aef57a7b72d85c82fbcd8676eeeebece3e6b7c7460b6011aea",
+    "prior_revision_output_sha256": {
+      "README.md": "91d378a4eadcc701c6eb2769692fb9a0821fe08683a4e2f7883fcf7ff29e910a",
+      "MANUSCRIPT.md": "d200fcb35e896a25197dec14a62c818b35737521bb216bbf8364ab3b4816e4c9"
+    },
+    "prior_entry_point_sha256": {
+      "research/README.md": "4e8eed03ad836d3dcdc1d31e50acb9073c5e146ba10ac628e54bc199a3173353",
+      "research/publications/README.md": "3296138474adc8135f884f03e026f6c5e8af9e07ee96449b9dd2c3c2cd9715d9"
+    },
+    "source_owner_bundle_manifest_sha256": "29294142197cd737311268de17d621e4fb1f5baa97e5f0bd6c25e0e01e82334d",
+    "summary_path": "REVIEW_UND_FORSCHUNGSSYNTHESE_2027-01-01.md",
+    "summary_sha256": "5763cbfbaf50eaeac052fb1cda04c1a0986ef27068d9e8edbc7e2b13c9a42f4f",
+    "historical_published_editions_changed": false,
+    "new_evidence": 0,
+    "scientific_experiment_executed": false,
+    "execution_authorization": false,
+    "release_authorization": false,
+    "independent_external_review": false,
+    "note": "Versioned navigation change with prior hashes retained; eight reviewed packets/nine recorded events do not confer scientific manuscript acceptance. EVAL003-V2 prospective plan approval is not execution approval.",
+    "approved_plan_source_files": {
+      "research/notes/2027-01-01_eval003_precision_diagnosis/EVAL003_DIAGNOSIS_AND_PROPOSED_LOCAL_REPLICATION.md": "709fe3a596945548b5652c601262a0e7e1cff99ab13a298739da5e3f682c118a",
+      "research/notes/2027-01-01_eval003_precision_diagnosis/retrospective_audit.json": "e24b56b729c5395060a797555f44085b9f46f9d00bd3e76e5ad2d26428b3f669",
+      "research/notes/2027-01-01_eval003_precision_diagnosis/audit_archived_eval003.py": "2049f7f45700c1dd843fbd8c88a4b065d67f7a6dd3675b70452ea3b9ad2047df"
+    },
+    "research_candidate_integration": {
+      "previous_synthesis_sha256": "3a9209c2b57519748a674727e572fdd10865d23285b4cbde31e813b747ada5f6",
+      "source_code_candidate": "d99b9afc59dbbc2d5264b842fa1eb8587b18c952",
+      "historical_recovery_bridge_path": "research/reports/human-review-20270101/EVID18-RECOVERY-SOURCE-BRIDGE-20270101.json",
+      "historical_recovery_bridge_sha256": "432801e51101346dd7ef6cb505fd94430b34c4cb8ec19ae32f02b38a59fc4798",
+      "new_scientific_evidence": 0,
+      "scientific_run_performed": false,
+      "previous_public_projection_source_synthesis_sha256": "22821d564fcc69e5bff80b8ed345a69dfcab8776daa547e4f2fdd4bb6a995221"
+    },
+    "source_owner_private_original_bundle_manifest_sha256": "791c9218c937ee3ac72149e089d321239e5514e9cbd394513c6c4ac9e108c708",
+    "source_owner_bundle_commit_description": "Private exact owner bundle retained separately; public Research projection preserves source digests and explicitly redacts private locators.",
+    "public_projection": {
+      "private_original_manifest_sha256": "791c9218c937ee3ac72149e089d321239e5514e9cbd394513c6c4ac9e108c708",
+      "public_bundle_manifest_sha256": "29294142197cd737311268de17d621e4fb1f5baa97e5f0bd6c25e0e01e82334d",
+      "private_original_EVID18_review_packet_sha256": "f4cadb1b3e933339eb67c3d237600add766a4c12e5943cfedb1566483fd2203c",
+      "public_EVID18_packet_sha256": "e49a2646260605ef3cb27be4c9ef9e10685de21721b1afc4f446fdae2650adb0",
+      "private_original_packet_preserved": true,
+      "new_evidence": 0
+    },
+    "release_predecessor_navigation_update": {
+      "previous_reader_manifest_sha256": "a8c504608178f3538ce05cb85258c7375652f13269f7c55c15ee96267771cefc",
+      "previous_root_readme_sha256": "d7265c2a006fe038636c19cf8eb8f18a9490fa7af7eddf23946e3fb7ada30743",
+      "source_code_candidate": "7469fca6afe29304d0223685a272dd9eb82bffa4",
+      "source_code_tree": "e7721cd3a4964e9b491710606d9ecead3a22cbfe",
+      "scope": "Refresh current navigation receipt for exact Alpha10 published predecessor record; no change to scientific DATA, reviewed packets, EVID, or manuscript."
+    }
   }
 }
