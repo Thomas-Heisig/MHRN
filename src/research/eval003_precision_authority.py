@@ -148,13 +148,15 @@ def check_seed_collisions(root: Path) -> None:
         found: set[int] = set()
         if isinstance(value, dict):
             for key, sub in cast(dict[str, object], value).items():
+                # Scan while sub is still typed as object; the list narrowing
+                # below is only for collecting explicit integer seed values.
+                found.update(scan(sub))
                 if key.lower() in (
                     "seeds",
                     "explicit_seeds",
                     "seed_list",
                 ) and isinstance(sub, list):
                     found.update(x for x in cast(list[object], sub) if type(x) is int)
-                found.update(scan(sub))
         elif isinstance(value, list):
             for sub in cast(list[object], value):
                 found.update(scan(sub))
