@@ -1,0 +1,51 @@
+{
+  "scope": "Technical integrity audit of published SHD training set only, no scientific run or evaluation, no individual speaker demographic metadata read, reserved test file unopened",
+  "timestamp": "2027-01-01",
+  "source": "https://zenkelab.org/resources/spiking-heidelberg-datasets-shd/",
+  "paper": "https://doi.org/10.1109/TNNLS.2020.3044364",
+  "tutorial": "https://github.com/fzenke/spytorch/blob/main/notebooks/SpyTorchTutorial4.ipynb",
+  "license": "CC BY 4.0",
+  "train_sha256": "2bddb4bd46732f09982b7d1631b7c29c19853c73d3d240e3eb32bba909bdd6c1",
+  "train_bytes": 268826085,
+  "samples": 8156,
+  "class_count": 20,
+  "label_range": [
+    0,
+    19
+  ],
+  "distinct_training_speakers": 10,
+  "aggregate_event_count": 63993588,
+  "empty_records": 0,
+  "invalid_records": 0,
+  "nonmonotonic_record_count": 0,
+  "duplicate_channel_timestamp_pairs": 0,
+  "stored_time_min_max": [
+    0,
+    1.369140625
+  ],
+  "channel_min_max": [
+    0,
+    699
+  ],
+  "time_storage_type": "float16",
+  "time_unit_note": "Provider tutorial uses max_time=1.4 and time_step=1e-3; paper describes original recording durations. Seconds probable; no conversion performed. Independent explicit unit and conversion fixture required before adapter launch. Do not equate 100 bins to 100 ms.",
+  "reader": {
+    "python": "3.13.14",
+    "h5py": "3.16.0",
+    "numpy": "2.5.5",
+    "hdf5": "2.0.0",
+    "pip_check": "passed",
+    "isolated": true,
+    "wheels": {
+      "h5py-3.16.0-cp313-cp313-win_amd64.whl": "18f2bbcd545e6991412253b98727374c356d67caa920e68dc79eab36bf5fedad",
+      "numpy-2.5.5-cp313-cp313-win_amd64.whl": "e0608d1585557b68dcb6a70a41654f7536567960afad79d91752d2863b242b68"
+    }
+  },
+  "test_data": {
+    "compressed_integrity_verified_previously": true,
+    "hdf5_opened": false,
+    "labels_read": false,
+    "used_for_promotion": false
+  },
+  "next": "Freeze speaker-disjoint development split and deterministic conversion with independent synthetic fixture before any prospective real-data training."
+}
