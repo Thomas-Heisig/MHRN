@@ -145,7 +145,13 @@ def question_facets(root: Path, registry: ResearchRegistry) -> list[dict[str, An
     This projection does not invoke promotion, modify the registry or claim
     that a completed run supports its hypothesis.
     """
-    operational = {str(item["research_question"]) for item in protocol_catalog(root)}
+    protocols = protocol_catalog(root)
+    operational = {str(item["research_question"]) for item in protocols}
+    local_authorization = {
+        str(item["research_question"])
+        for item in protocols
+        if item.get("local_authorization_required") is True
+    }
     counts: dict[str, Counter[str]] = {key: Counter() for key in registry.questions}
     completed_validity: dict[str, Counter[str]] = {
         key: Counter() for key in registry.questions
@@ -247,7 +253,11 @@ def question_facets(root: Path, registry: ResearchRegistry) -> list[dict[str, An
                 "execution_status": (
                     "BLOCKED_ADAPTER_AND_REVIEW_REQUIRED"
                     if blocked_design
-                    else "existing_workflow_contract"
+                    else (
+                        "REVIEW_READY_LOCAL_SOURCE_ENVIRONMENT_AUTHORIZATION_REQUIRED"
+                        if question.id in local_authorization
+                        else "existing_workflow_contract"
+                    )
                 ),
                 "consciousness_inference": "not_established",
                 "evidence_status": (

@@ -194,8 +194,8 @@ def test_operational_registry_maps_registered_questions_without_forcing_all_rqs_
 
     assert protocols
     assert operational_questions <= question_ids
-    assert len(protocol_questions) == 97
-    assert len(operational_questions) == 95
+    assert len(protocol_questions) == 98
+    assert len(operational_questions) == 96
     assert question_ids - operational_questions
     assert "RQ-S6-SEM-003" in question_ids - operational_questions
     assert all(item["id"] in OPERATIONAL_RUNNERS for item in protocols)

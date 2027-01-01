@@ -45,6 +45,11 @@ from src.research.connectome_governance import (
     guard_connectome_launch,
 )
 from src.research.data_v2 import prepare_research_data_v2
+from src.research.eval003_precision_contract import PROTOCOL as EVAL003_V2_PROTOCOL
+from src.research.eval003_precision_contract import QUESTION as EVAL003_V2_QUESTION
+from src.research.eval003_precision_contract import (
+    validate_budget as validate_eval003_v2_budget,
+)
 from src.research.experiment_recorder import ExperimentRecorder
 from src.research.experiment_summary import (
     write_detailed_experiment_summary,
@@ -145,6 +150,12 @@ class ExperimentWorkflowService:
         questions = question_facets(self._research_root, registry)
         operational = protocol_catalog(self._research_root)
         for protocol in operational:
+            if protocol.get("local_authorization_required") is True:
+                protocol["batch_governance_eligible"] = False
+                protocol["batch_governance_reason"] = (
+                    "Einmalige lokale Quellen-/Umgebungsfreigabe und Einzelstart erforderlich; kein Gruppenlauf."
+                )
+                continue
             try:
                 guard_cognition_launch(
                     self._research_root,
@@ -382,6 +393,10 @@ class ExperimentWorkflowService:
         if not all(isinstance(item, str) and item for item in selection_items):
             raise WorkflowValidationError("Protocols must be non-empty IDs.")
         protocol_ids = cast(list[str], selection_items)
+        if EVAL003_V2_PROTOCOL in protocol_ids:
+            raise WorkflowValidationError(
+                "EVAL003 V2 requires independently authorized local single-run execution; no batch."
+            )
         if len(set(protocol_ids)) != len(protocol_ids):
             raise WorkflowValidationError("Duplicate protocol IDs are not allowed.")
         catalog = {
@@ -607,6 +622,23 @@ class ExperimentWorkflowService:
         """Execute the RQ-compatible science runner and persist complete artifacts."""
         science_body = dict(body)
         science_body.setdefault("protocol", "science_suite_v1")
+        if science_body["protocol"] == EVAL003_V2_PROTOCOL:
+            from src.research.eval003_precision_workflow import run_registered_precision
+
+            workflow = self._validate(science_body)
+            if seeds is not None and seeds != workflow.seeds:
+                raise WorkflowValidationError("EVAL003 V2 forbids seed overrides")
+            try:
+                return run_registered_precision(
+                    self._research_root,
+                    workflow.experiment_id,
+                    workflow.seeds,
+                    workflow.ticks,
+                    workflow.question_id,
+                    workflow.hypothesis_id,
+                )
+            except ValueError as exc:
+                raise WorkflowValidationError(str(exc)) from exc
         experiment_id = _validate_experiment_identifier(
             str(science_body.get("experiment_id") or self._next_experiment_id())
         )
@@ -1582,6 +1614,15 @@ class ExperimentWorkflowService:
         seeds = self._parse_seeds(body.get("seeds"))
         question_id = required("question_id")
         hypothesis_id = required("hypothesis_id")
+        if question_id == EVAL003_V2_QUESTION and protocol != EVAL003_V2_PROTOCOL:
+            raise WorkflowValidationError(
+                "RQ-EVAL-007 requires the registered local EVAL003 V2 protocol, not a generic runtime substitute"
+            )
+        if protocol == EVAL003_V2_PROTOCOL:
+            try:
+                validate_eval003_v2_budget(seeds, ticks)
+            except ValueError as exc:
+                raise WorkflowValidationError(str(exc)) from exc
         try:
             guard_cognition_launch(self._research_root, question_id, protocol)
             guard_connectome_launch(

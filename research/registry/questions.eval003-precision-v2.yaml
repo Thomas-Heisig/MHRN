@@ -1,0 +1,18 @@
+- id: RQ-EVAL-007
+  domain: Single-neuron numerical precision diagnosis
+  question: Unter welchen kontrollierten Bedingungen stimmen native Izhikevich-Einzelschritte mit Brian2 überein, und lassen sich Abweichungen freier Trajektorien durch numerische Verstärkung und Schwellwertsensitivität erklären?
+  relevance: Prospektive, getrennte Folgefrage nach Ablehnung/erneuter Prüfung von RQ-EVAL-003. Der 1000-Tick-V1-Negativbefund und seine Grenzwerte bleiben unverändert; RQ-EVAL-006 betrifft den getrennten lokalen Modellvertrag.
+  literature:
+  - SRC-IZHIKEVICH-2003
+  - SRC-GERSTNER-2014
+  hypotheses:
+  - H-EVAL-007-A
+  - H-EVAL-007-B
+  evidence: []
+  status: open
+  answer:
+    current: null
+    confidence: none
+    limitations: Plan fachlich freigegeben; tatsächlicher Lauf verlangt separate einmalige lokale Quellen-/Umgebungsfreigabe. Keine automatische EVID und keine unabhängige Replikation.
+  created: '2027-01-01'
+  updated: '2027-01-01'
