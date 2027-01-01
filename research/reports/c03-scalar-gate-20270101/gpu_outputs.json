@@ -1,0 +1,7002 @@
+[
+  {
+    "case": 0,
+    "gpu": 0.0,
+    "gpu_bits": "0000000000000000",
+    "cpu_bits": "0000000000000000",
+    "equal": true
+  },
+  {
+    "case": 1,
+    "gpu": -0.0,
+    "gpu_bits": "8000000000000000",
+    "cpu_bits": "8000000000000000",
+    "equal": true
+  },
+  {
+    "case": 2,
+    "gpu": 0.0,
+    "gpu_bits": "0000000000000000",
+    "cpu_bits": "0000000000000000",
+    "equal": true
+  },
+  {
+    "case": 3,
+    "gpu": 1.0,
+    "gpu_bits": "3ff0000000000000",
+    "cpu_bits": "3ff0000000000000",
+    "equal": true
+  },
+  {
+    "case": 4,
+    "gpu": 1.0000000000000002,
+    "gpu_bits": "3ff0000000000001",
+    "cpu_bits": "3ff0000000000001",
+    "equal": true
+  },
+  {
+    "case": 5,
+    "gpu": 0.0,
+    "gpu_bits": "0000000000000000",
+    "cpu_bits": "0000000000000000",
+    "equal": true
+  },
+  {
+    "case": 6,
+    "gpu": 1e-323,
+    "gpu_bits": "0000000000000002",
+    "cpu_bits": "0000000000000002",
+    "equal": true
+  },
+  {
+    "case": 7,
+    "gpu": 10000000000.125,
+    "gpu_bits": "4202a05f20010000",
+    "cpu_bits": "4202a05f20010000",
+    "equal": true
+  },
+  {
+    "case": 8,
+    "gpu": -10000000000.125,
+    "gpu_bits": "c202a05f20010000",
+    "cpu_bits": "c202a05f20010000",
+    "equal": true
+  },
+  {
+    "case": 9,
+    "gpu": 1.5274681817498023e-151,
+    "gpu_bits": "20a0000000000000",
+    "cpu_bits": "20a0000000000000",
+    "equal": true
+  },
+  {
+    "case": 10,
+    "gpu": 61920326799.83498,
+    "gpu_bits": "422cd57a691fab82",
+    "cpu_bits": "422cd57a691fab82",
+    "equal": true
+  },
+  {
+    "case": 11,
+    "gpu": 4852514112.372589,
+    "gpu_bits": "41f213b7d405f620",
+    "cpu_bits": "41f213b7d405f620",
+    "equal": true
+  },
+  {
+    "case": 12,
+    "gpu": 24119842557.3173,
+    "gpu_bits": "4216769e5bf544ea",
+    "cpu_bits": "4216769e5bf544ea",
+    "equal": true
+  },
+  {
+    "case": 13,
+    "gpu": 16858150862.000282,
+    "gpu_bits": "420f6697be700094",
+    "cpu_bits": "420f6697be700094",
+    "equal": true
+  },
+  {
+    "case": 14,
+    "gpu": -12281139491.836708,
+    "gpu_bits": "c206e01a891eb194",
+    "cpu_bits": "c206e01a891eb194",
+    "equal": true
+  },
+  {
+    "case": 15,
+    "gpu": -28750189858.123917,
+    "gpu_bits": "c21ac69454887ee4",
+    "cpu_bits": "c21ac69454887ee4",
+    "equal": true
+  },
+  {
+    "case": 16,
+    "gpu": 35666127091.48363,
+    "gpu_bits": "42209bbbd1e6f79e",
+    "cpu_bits": "42209bbbd1e6f79e",
+    "equal": true
+  },
+  {
+    "case": 17,
+    "gpu": -59614544140.84619,
+    "gpu_bits": "c22bc29b8219b140",
+    "cpu_bits": "c22bc29b8219b140",
+    "equal": true
+  },
+  {
+    "case": 18,
+    "gpu": 73985300838.00095,
+    "gpu_bits": "423139de1966003e",
+    "cpu_bits": "423139de1966003e",
+    "equal": true
+  },
+  {
+    "case": 19,
+    "gpu": 80022277604.99895,
+    "gpu_bits": "4232a1b30de4ffbb",
+    "cpu_bits": "4232a1b30de4ffbb",
+    "equal": true
+  },
+  {
+    "case": 20,
+    "gpu": -34042283805.28736,
+    "gpu_bits": "c21fb4501c752642",
+    "cpu_bits": "c21fb4501c752642",
+    "equal": true
+  },
+  {
+    "case": 21,
+    "gpu": 33386498563.414497,
+    "gpu_bits": "421f17f6280da872",
+    "cpu_bits": "421f17f6280da872",
+    "equal": true
+  },
+  {
+    "case": 22,
+    "gpu": -35019429361.588684,
+    "gpu_bits": "c2204ea42be32d68",
+    "cpu_bits": "c2204ea42be32d68",
+    "equal": true
+  },
+  {
+    "case": 23,
+    "gpu": -47246065880.60928,
+    "gpu_bits": "c226002b81b137f4",
+    "cpu_bits": "c226002b81b137f4",
+    "equal": true
+  },
+  {
+    "case": 24,
+    "gpu": 59787780185.55377,
+    "gpu_bits": "422bd74240b31b88",
+    "cpu_bits": "422bd74240b31b88",
+    "equal": true
+  },
+  {
+    "case": 25,
+    "gpu": 62266392135.43152,
+    "gpu_bits": "422cfebb7c8edcf0",
+    "cpu_bits": "422cfebb7c8edcf0",
+    "equal": true
+  },
+  {
+    "case": 26,
+    "gpu": 45384765693.494385,
+    "gpu_bits": "4225224921fafd20",
+    "cpu_bits": "4225224921fafd20",
+    "equal": true
+  },
+  {
+    "case": 27,
+    "gpu": -6250748355.136265,
+    "gpu_bits": "c1f7492d9c322e24",
+    "cpu_bits": "c1f7492d9c322e24",
+    "equal": true
+  },
+  {
+    "case": 28,
+    "gpu": -16943573045.173859,
+    "gpu_bits": "c20f8f5341a96410",
+    "cpu_bits": "c20f8f5341a96410",
+    "equal": true
+  },
+  {
+    "case": 29,
+    "gpu": -51897339859.57881,
+    "gpu_bits": "c2282aa51fa7285a",
+    "cpu_bits": "c2282aa51fa7285a",
+    "equal": true
+  },
+  {
+    "case": 30,
+    "gpu": -20481649484.85692,
+    "gpu_bits": "c2131334ad336d7c",
+    "cpu_bits": "c2131334ad336d7c",
+    "equal": true
+  },
+  {
+    "case": 31,
+    "gpu": 9103050145.495796,
+    "gpu_bits": "4200f4ac2d0bf764",
+    "cpu_bits": "4200f4ac2d0bf764",
+    "equal": true
+  },
+  {
+    "case": 32,
+    "gpu": 28298360105.150177,
+    "gpu_bits": "421a5adad4a499c8",
+    "cpu_bits": "421a5adad4a499c8",
+    "equal": true
+  },
+  {
+    "case": 33,
+    "gpu": 19592791324.28279,
+    "gpu_bits": "42123f4914712194",
+    "cpu_bits": "42123f4914712194",
+    "equal": true
+  },
+  {
+    "case": 34,
+    "gpu": -14699538561.577599,
+    "gpu_bits": "c20b6149440c9eec",
+    "cpu_bits": "c20b6149440c9eec",
+    "equal": true
+  },
+  {
+    "case": 35,
+    "gpu": 12949814882.539711,
+    "gpu_bits": "42081ef3f3145154",
+    "cpu_bits": "42081ef3f3145154",
+    "equal": true
+  },
+  {
+    "case": 36,
+    "gpu": -52011380649.04295,
+    "gpu_bits": "c228383d5f5215fe",
+    "cpu_bits": "c228383d5f5215fe",
+    "equal": true
+  },
+  {
+    "case": 37,
+    "gpu": 16847918482.561646,
+    "gpu_bits": "420f61b6ac947e40",
+    "cpu_bits": "420f61b6ac947e40",
+    "equal": true
+  },
+  {
+    "case": 38,
+    "gpu": -14544900915.455967,
+    "gpu_bits": "c20b178c999ba5d2",
+    "cpu_bits": "c20b178c999ba5d2",
+    "equal": true
+  },
+  {
+    "case": 39,
+    "gpu": -42845492476.728745,
+    "gpu_bits": "c223f394a9f9751e",
+    "cpu_bits": "c223f394a9f9751e",
+    "equal": true
+  },
+  {
+    "case": 40,
+    "gpu": 48127824646.12802,
+    "gpu_bits": "42266948a60c418c",
+    "cpu_bits": "42266948a60c418c",
+    "equal": true
+  },
+  {
+    "case": 41,
+    "gpu": 8407281486.374138,
+    "gpu_bits": "41ff51cef4e5fc78",
+    "cpu_bits": "41ff51cef4e5fc78",
+    "equal": true
+  },
+  {
+    "case": 42,
+    "gpu": -48217046425.75434,
+    "gpu_bits": "c22673eb7b338239",
+    "cpu_bits": "c22673eb7b338239",
+    "equal": true
+  },
+  {
+    "case": 43,
+    "gpu": 11259548936.987785,
+    "gpu_bits": "4204f8f8a847e6fc",
+    "cpu_bits": "4204f8f8a847e6fc",
+    "equal": true
+  },
+  {
+    "case": 44,
+    "gpu": -26478087565.407547,
+    "gpu_bits": "c218a8de3635a154",
+    "cpu_bits": "c218a8de3635a154",
+    "equal": true
+  },
+  {
+    "case": 45,
+    "gpu": -7227328283.465614,
+    "gpu_bits": "c1faec8471b77328",
+    "cpu_bits": "c1faec8471b77328",
+    "equal": true
+  },
+  {
+    "case": 46,
+    "gpu": -4937493730.483704,
+    "gpu_bits": "c1f264c2ce27bd40",
+    "cpu_bits": "c1f264c2ce27bd40",
+    "equal": true
+  },
+  {
+    "case": 47,
+    "gpu": -1927931106.2533112,
+    "gpu_bits": "c1dcba7938903640",
+    "cpu_bits": "c1dcba7938903640",
+    "equal": true
+  },
+  {
+    "case": 48,
+    "gpu": -69202972535.2012,
+    "gpu_bits": "c2301cd18f773382",
+    "cpu_bits": "c2301cd18f773382",
+    "equal": true
+  },
+  {
+    "case": 49,
+    "gpu": -9137919292.703949,
+    "gpu_bits": "c201054ca9e5a1b0",
+    "cpu_bits": "c201054ca9e5a1b0",
+    "equal": true
+  },
+  {
+    "case": 50,
+    "gpu": -22313444045.006706,
+    "gpu_bits": "c214c7f08b3406de",
+    "cpu_bits": "c214c7f08b3406de",
+    "equal": true
+  },
+  {
+    "case": 51,
+    "gpu": -7665472477.235764,
+    "gpu_bits": "c1fc8e5d3dd3c5b0",
+    "cpu_bits": "c1fc8e5d3dd3c5b0",
+    "equal": true
+  },
+  {
+    "case": 52,
+    "gpu": -81213811924.33783,
+    "gpu_bits": "c232e8b86cd4567c",
+    "cpu_bits": "c232e8b86cd4567c",
+    "equal": true
+  },
+  {
+    "case": 53,
+    "gpu": -75069584425.75415,
+    "gpu_bits": "c2317a7ef429c110",
+    "cpu_bits": "c2317a7ef429c110",
+    "equal": true
+  },
+  {
+    "case": 54,
+    "gpu": 55333219996.926476,
+    "gpu_bits": "4229c43bdd39da5b",
+    "cpu_bits": "4229c43bdd39da5b",
+    "equal": true
+  },
+  {
+    "case": 55,
+    "gpu": 11201375740.989029,
+    "gpu_bits": "4204dd3b6fe7e988",
+    "cpu_bits": "4204dd3b6fe7e988",
+    "equal": true
+  },
+  {
+    "case": 56,
+    "gpu": 14758974745.15873,
+    "gpu_bits": "420b7da0a8c94514",
+    "cpu_bits": "420b7da0a8c94514",
+    "equal": true
+  },
+  {
+    "case": 57,
+    "gpu": 39251498104.8062,
+    "gpu_bits": "42224724a8f19cc6",
+    "cpu_bits": "42224724a8f19cc6",
+    "equal": true
+  },
+  {
+    "case": 58,
+    "gpu": -16649107132.66507,
+    "gpu_bits": "c20f02e9b5e55210",
+    "cpu_bits": "c20f02e9b5e55210",
+    "equal": true
+  },
+  {
+    "case": 59,
+    "gpu": 46571269997.58083,
+    "gpu_bits": "4225afba5edb2963",
+    "cpu_bits": "4225afba5edb2963",
+    "equal": true
+  },
+  {
+    "case": 60,
+    "gpu": 84998889163.08334,
+    "gpu_bits": "4233ca541ecb1556",
+    "cpu_bits": "4233ca541ecb1556",
+    "equal": true
+  },
+  {
+    "case": 61,
+    "gpu": 11279413087.00404,
+    "gpu_bits": "420502717af80846",
+    "cpu_bits": "420502717af80846",
+    "equal": true
+  },
+  {
+    "case": 62,
+    "gpu": -41996174237.723885,
+    "gpu_bits": "c2238e55873b72a1",
+    "cpu_bits": "c2238e55873b72a1",
+    "equal": true
+  },
+  {
+    "case": 63,
+    "gpu": 2838873975.1877975,
+    "gpu_bits": "41e526b8eee60270",
+    "cpu_bits": "41e526b8eee60270",
+    "equal": true
+  },
+  {
+    "case": 64,
+    "gpu": -5585514125.778595,
+    "gpu_bits": "c1f4cec2e8dc7520",
+    "cpu_bits": "c1f4cec2e8dc7520",
+    "equal": true
+  },
+  {
+    "case": 65,
+    "gpu": 33783835327.718735,
+    "gpu_bits": "421f76b1aafedffc",
+    "cpu_bits": "421f76b1aafedffc",
+    "equal": true
+  },
+  {
+    "case": 66,
+    "gpu": 2182147088.133377,
+    "gpu_bits": "41e0421d820444a0",
+    "cpu_bits": "41e0421d820444a0",
+    "equal": true
+  },
+  {
+    "case": 67,
+    "gpu": -3909292590.392395,
+    "gpu_bits": "c1ed206245cc8e80",
+    "cpu_bits": "c1ed206245cc8e80",
+    "equal": true
+  },
+  {
+    "case": 68,
+    "gpu": -5204131075.4587555,
+    "gpu_bits": "c1f3630bd0375710",
+    "cpu_bits": "c1f3630bd0375710",
+    "equal": true
+  },
+  {
+    "case": 69,
+    "gpu": -73030154020.77501,
+    "gpu_bits": "c23100efb724c667",
+    "cpu_bits": "c23100efb724c667",
+    "equal": true
+  },
+  {
+    "case": 70,
+    "gpu": 19130216196.555992,
+    "gpu_bits": "4211d0ffbc123956",
+    "cpu_bits": "4211d0ffbc123956",
+    "equal": true
+  },
+  {
+    "case": 71,
+    "gpu": -18345725369.389053,
+    "gpu_bits": "c21115f636e58e64",
+    "cpu_bits": "c21115f636e58e64",
+    "equal": true
+  },
+  {
+    "case": 72,
+    "gpu": -4531063341.488022,
+    "gpu_bits": "c1f0e128a2d7cef0",
+    "cpu_bits": "c1f0e128a2d7cef0",
+    "equal": true
+  },
+  {
+    "case": 73,
+    "gpu": 55854615549.47711,
+    "gpu_bits": "422a026397faf448",
+    "cpu_bits": "422a026397faf448",
+    "equal": true
+  },
+  {
+    "case": 74,
+    "gpu": 7406818552.223785,
+    "gpu_bits": "41fb97b14f8394a0",
+    "cpu_bits": "41fb97b14f8394a0",
+    "equal": true
+  },
+  {
+    "case": 75,
+    "gpu": 16840619081.196777,
+    "gpu_bits": "420f5e3ba2499300",
+    "cpu_bits": "420f5e3ba2499300",
+    "equal": true
+  },
+  {
+    "case": 76,
+    "gpu": 6879111751.584095,
+    "gpu_bits": "41f9a06ea4795874",
+    "cpu_bits": "41f9a06ea4795874",
+    "equal": true
+  },
+  {
+    "case": 77,
+    "gpu": -71301605884.1889,
+    "gpu_bits": "c23099e829fc305c",
+    "cpu_bits": "c23099e829fc305c",
+    "equal": true
+  },
+  {
+    "case": 78,
+    "gpu": -91200380575.9636,
+    "gpu_bits": "c2353bf75e9ff6ae",
+    "cpu_bits": "c2353bf75e9ff6ae",
+    "equal": true
+  },
+  {
+    "case": 79,
+    "gpu": 24393618239.22934,
+    "gpu_bits": "4216b7e44cfcead8",
+    "cpu_bits": "4216b7e44cfcead8",
+    "equal": true
+  },
+  {
+    "case": 80,
+    "gpu": -43897917239.88798,
+    "gpu_bits": "c224710a1e6fc6a5",
+    "cpu_bits": "c224710a1e6fc6a5",
+    "equal": true
+  },
+  {
+    "case": 81,
+    "gpu": 36063868075.41842,
+    "gpu_bits": "4220cb25e956d63b",
+    "cpu_bits": "4220cb25e956d63b",
+    "equal": true
+  },
+  {
+    "case": 82,
+    "gpu": -39646218176.89279,
+    "gpu_bits": "c22276328f81c91c",
+    "cpu_bits": "c22276328f81c91c",
+    "equal": true
+  },
+  {
+    "case": 83,
+    "gpu": -6929791640.149513,
+    "gpu_bits": "c1f9d0c3a9826468",
+    "cpu_bits": "c1f9d0c3a9826468",
+    "equal": true
+  },
+  {
+    "case": 84,
+    "gpu": -2735377087.785736,
+    "gpu_bits": "c1e4615157f924c0",
+    "cpu_bits": "c1e4615157f924c0",
+    "equal": true
+  },
+  {
+    "case": 85,
+    "gpu": -15658542189.278244,
+    "gpu_bits": "c20d2a93236a39d8",
+    "cpu_bits": "c20d2a93236a39d8",
+    "equal": true
+  },
+  {
+    "case": 86,
+    "gpu": 79547706239.33641,
+    "gpu_bits": "42328569ab7f561f",
+    "cpu_bits": "42328569ab7f561f",
+    "equal": true
+  },
+  {
+    "case": 87,
+    "gpu": 44451861512.92106,
+    "gpu_bits": "4224b3132811d795",
+    "cpu_bits": "4224b3132811d795",
+    "equal": true
+  },
+  {
+    "case": 88,
+    "gpu": -19980864395.698143,
+    "gpu_bits": "c2129bcf2e2ecae6",
+    "cpu_bits": "c2129bcf2e2ecae6",
+    "equal": true
+  },
+  {
+    "case": 89,
+    "gpu": -84981394576.85864,
+    "gpu_bits": "c233c9492c90dbd0",
+    "cpu_bits": "c233c9492c90dbd0",
+    "equal": true
+  },
+  {
+    "case": 90,
+    "gpu": -2747439698.0096893,
+    "gpu_bits": "c1e478534a404f60",
+    "cpu_bits": "c1e478534a404f60",
+    "equal": true
+  },
+  {
+    "case": 91,
+    "gpu": 6542021665.9628525,
+    "gpu_bits": "41f85ef5421f67d8",
+    "cpu_bits": "41f85ef5421f67d8",
+    "equal": true
+  },
+  {
+    "case": 92,
+    "gpu": -52100107728.15483,
+    "gpu_bits": "c22842d11ba04f46",
+    "cpu_bits": "c22842d11ba04f46",
+    "equal": true
+  },
+  {
+    "case": 93,
+    "gpu": 96908542102.9069,
+    "gpu_bits": "423690330096e82b",
+    "cpu_bits": "423690330096e82b",
+    "equal": true
+  },
+  {
+    "case": 94,
+    "gpu": 54863139635.06364,
+    "gpu_bits": "42298c3226662095",
+    "cpu_bits": "42298c3226662095",
+    "equal": true
+  },
+  {
+    "case": 95,
+    "gpu": -39919614556.92998,
+    "gpu_bits": "c22296c9f4b9dc26",
+    "cpu_bits": "c22296c9f4b9dc26",
+    "equal": true
+  },
+  {
+    "case": 96,
+    "gpu": 48106805687.36861,
+    "gpu_bits": "422666c7336ebcba",
+    "cpu_bits": "422666c7336ebcba",
+    "equal": true
+  },
+  {
+    "case": 97,
+    "gpu": 16171046612.908577,
+    "gpu_bits": "420e1ef4b6a744c4",
+    "cpu_bits": "420e1ef4b6a744c4",
+    "equal": true
+  },
+  {
+    "case": 98,
+    "gpu": -6496270236.044373,
+    "gpu_bits": "c1f8335379c0b5c0",
+    "cpu_bits": "c1f8335379c0b5c0",
+    "equal": true
+  },
+  {
+    "case": 99,
+    "gpu": 51738080733.684265,
+    "gpu_bits": "422817a8ebbb5e58",
+    "cpu_bits": "422817a8ebbb5e58",
+    "equal": true
+  },
+  {
+    "case": 100,
+    "gpu": 70485624125.02081,
+    "gpu_bits": "42306945453d0554",
+    "cpu_bits": "42306945453d0554",
+    "equal": true
+  },
+  {
+    "case": 101,
+    "gpu": 56098967336.843544,
+    "gpu_bits": "422a1f849e51afe5",
+    "cpu_bits": "422a1f849e51afe5",
+    "equal": true
+  },
+  {
+    "case": 102,
+    "gpu": -12039208914.321823,
+    "gpu_bits": "c2066cbdfe929318",
+    "cpu_bits": "c2066cbdfe929318",
+    "equal": true
+  },
+  {
+    "case": 103,
+    "gpu": 37124375978.28094,
+    "gpu_bits": "422149920b548fd7",
+    "cpu_bits": "422149920b548fd7",
+    "equal": true
+  },
+  {
+    "case": 104,
+    "gpu": -821772104.4895248,
+    "gpu_bits": "c1c87d9fa43ea8c0",
+    "cpu_bits": "c1c87d9fa43ea8c0",
+    "equal": true
+  },
+  {
+    "case": 105,
+    "gpu": -30210317165.482967,
+    "gpu_bits": "c21c22b36db5ee8f",
+    "cpu_bits": "c21c22b36db5ee8f",
+    "equal": true
+  },
+  {
+    "case": 106,
+    "gpu": -35693410312.08188,
+    "gpu_bits": "c2209efc701029ec",
+    "cpu_bits": "c2209efc701029ec",
+    "equal": true
+  },
+  {
+    "case": 107,
+    "gpu": 56710748477.7977,
+    "gpu_bits": "422a6872b27b986c",
+    "cpu_bits": "422a6872b27b986c",
+    "equal": true
+  },
+  {
+    "case": 108,
+    "gpu": -22601695034.84189,
+    "gpu_bits": "c2150ca9fceb5e18",
+    "cpu_bits": "c2150ca9fceb5e18",
+    "equal": true
+  },
+  {
+    "case": 109,
+    "gpu": 48280528769.79276,
+    "gpu_bits": "42267b7ccf0395e5",
+    "cpu_bits": "42267b7ccf0395e5",
+    "equal": true
+  },
+  {
+    "case": 110,
+    "gpu": 48119341269.7097,
+    "gpu_bits": "42266845c1ab6b5e",
+    "cpu_bits": "42266845c1ab6b5e",
+    "equal": true
+  },
+  {
+    "case": 111,
+    "gpu": 43589832329.229126,
+    "gpu_bits": "42244c501d127550",
+    "cpu_bits": "42244c501d127550",
+    "equal": true
+  },
+  {
+    "case": 112,
+    "gpu": 16146483792.318993,
+    "gpu_bits": "420e133e52828d4c",
+    "cpu_bits": "420e133e52828d4c",
+    "equal": true
+  },
+  {
+    "case": 113,
+    "gpu": -74228025441.59541,
+    "gpu_bits": "c2314855c861986d",
+    "cpu_bits": "c2314855c861986d",
+    "equal": true
+  },
+  {
+    "case": 114,
+    "gpu": -53051894578.50054,
+    "gpu_bits": "c228b44756650047",
+    "cpu_bits": "c228b44756650047",
+    "equal": true
+  },
+  {
+    "case": 115,
+    "gpu": -15587732777.920067,
+    "gpu_bits": "c20d08cf694f5c4c",
+    "cpu_bits": "c20d08cf694f5c4c",
+    "equal": true
+  },
+  {
+    "case": 116,
+    "gpu": -19718894432.447475,
+    "gpu_bits": "c2125d59cd81ca37",
+    "cpu_bits": "c2125d59cd81ca37",
+    "equal": true
+  },
+  {
+    "case": 117,
+    "gpu": 17885285118.213074,
+    "gpu_bits": "4210a82f2bf8da30",
+    "cpu_bits": "4210a82f2bf8da30",
+    "equal": true
+  },
+  {
+    "case": 118,
+    "gpu": 45638144088.13213,
+    "gpu_bits": "4225407da0b043a7",
+    "cpu_bits": "4225407da0b043a7",
+    "equal": true
+  },
+  {
+    "case": 119,
+    "gpu": 4887970323.696518,
+    "gpu_bits": "41f23588213b24f0",
+    "cpu_bits": "41f23588213b24f0",
+    "equal": true
+  },
+  {
+    "case": 120,
+    "gpu": 43745915506.543045,
+    "gpu_bits": "42245eeb64e5160a",
+    "cpu_bits": "42245eeb64e5160a",
+    "equal": true
+  },
+  {
+    "case": 121,
+    "gpu": -22423234263.156975,
+    "gpu_bits": "c214e21d9b5ca0be",
+    "cpu_bits": "c214e21d9b5ca0be",
+    "equal": true
+  },
+  {
+    "case": 122,
+    "gpu": 13031874096.430267,
+    "gpu_bits": "42084614f1837130",
+    "cpu_bits": "42084614f1837130",
+    "equal": true
+  },
+  {
+    "case": 123,
+    "gpu": -94160523107.91815,
+    "gpu_bits": "c235ec678f63eb0c",
+    "cpu_bits": "c235ec678f63eb0c",
+    "equal": true
+  },
+  {
+    "case": 124,
+    "gpu": -72755058168.74326,
+    "gpu_bits": "c230f08a15f8be46",
+    "cpu_bits": "c230f08a15f8be46",
+    "equal": true
+  },
+  {
+    "case": 125,
+    "gpu": -48817012179.19492,
+    "gpu_bits": "c226bb70fba663cd",
+    "cpu_bits": "c226bb70fba663cd",
+    "equal": true
+  },
+  {
+    "case": 126,
+    "gpu": 59952081622.34268,
+    "gpu_bits": "422bead855acaf74",
+    "cpu_bits": "422bead855acaf74",
+    "equal": true
+  },
+  {
+    "case": 127,
+    "gpu": -63457580470.6747,
+    "gpu_bits": "c22d8cbbab6d5972",
+    "cpu_bits": "c22d8cbbab6d5972",
+    "equal": true
+  },
+  {
+    "case": 128,
+    "gpu": 18262228106.49089,
+    "gpu_bits": "4211020df229f6ac",
+    "cpu_bits": "4211020df229f6ac",
+    "equal": true
+  },
+  {
+    "case": 129,
+    "gpu": 5427664415.41711,
+    "gpu_bits": "41f4383961f6ac7c",
+    "cpu_bits": "41f4383961f6ac7c",
+    "equal": true
+  },
+  {
+    "case": 130,
+    "gpu": 20935165219.17002,
+    "gpu_bits": "42137f55148cae1a",
+    "cpu_bits": "42137f55148cae1a",
+    "equal": true
+  },
+  {
+    "case": 131,
+    "gpu": -31732100230.371788,
+    "gpu_bits": "c21d8d85b2197cb6",
+    "cpu_bits": "c21d8d85b2197cb6",
+    "equal": true
+  },
+  {
+    "case": 132,
+    "gpu": 18733762106.980865,
+    "gpu_bits": "4211727a18ebec68",
+    "cpu_bits": "4211727a18ebec68",
+    "equal": true
+  },
+  {
+    "case": 133,
+    "gpu": 42880945665.96718,
+    "gpu_bits": "4223f7ce9c03ef32",
+    "cpu_bits": "4223f7ce9c03ef32",
+    "equal": true
+  },
+  {
+    "case": 134,
+    "gpu": -73292085224.89928,
+    "gpu_bits": "c231108c77e8e637",
+    "cpu_bits": "c231108c77e8e637",
+    "equal": true
+  },
+  {
+    "case": 135,
+    "gpu": 6197791084.823795,
+    "gpu_bits": "41f716ac96cd2e44",
+    "cpu_bits": "41f716ac96cd2e44",
+    "equal": true
+  },
+  {
+    "case": 136,
+    "gpu": -4400556964.852432,
+    "gpu_bits": "c1f064b2ba4da390",
+    "cpu_bits": "c1f064b2ba4da390",
+    "equal": true
+  },
+  {
+    "case": 137,
+    "gpu": 13850337163.974731,
+    "gpu_bits": "4209cc5afc5fcc40",
+    "cpu_bits": "4209cc5afc5fcc40",
+    "equal": true
+  },
+  {
+    "case": 138,
+    "gpu": -19455426209.562927,
+    "gpu_bits": "c2121e88fa864070",
+    "cpu_bits": "c2121e88fa864070",
+    "equal": true
+  },
+  {
+    "case": 139,
+    "gpu": -10062704713.342697,
+    "gpu_bits": "c202be45824abdd8",
+    "cpu_bits": "c202be45824abdd8",
+    "equal": true
+  },
+  {
+    "case": 140,
+    "gpu": -78889315216.2611,
+    "gpu_bits": "c2325e2b6b9042d7",
+    "cpu_bits": "c2325e2b6b9042d7",
+    "equal": true
+  },
+  {
+    "case": 141,
+    "gpu": -7050171936.828712,
+    "gpu_bits": "c1fa4391620d4268",
+    "cpu_bits": "c1fa4391620d4268",
+    "equal": true
+  },
+  {
+    "case": 142,
+    "gpu": 26025696297.003677,
+    "gpu_bits": "42183d0270a403c4",
+    "cpu_bits": "42183d0270a403c4",
+    "equal": true
+  },
+  {
+    "case": 143,
+    "gpu": 35698840113.05184,
+    "gpu_bits": "42209fa224621a8b",
+    "cpu_bits": "42209fa224621a8b",
+    "equal": true
+  },
+  {
+    "case": 144,
+    "gpu": -57750389414.79935,
+    "gpu_bits": "c22ae462054d9944",
+    "cpu_bits": "c22ae462054d9944",
+    "equal": true
+  },
+  {
+    "case": 145,
+    "gpu": -24530725575.622612,
+    "gpu_bits": "c216d894ab1e7d8e",
+    "cpu_bits": "c216d894ab1e7d8e",
+    "equal": true
+  },
+  {
+    "case": 146,
+    "gpu": 35544048661.35093,
+    "gpu_bits": "42208d2e482ab3ad",
+    "cpu_bits": "42208d2e482ab3ad",
+    "equal": true
+  },
+  {
+    "case": 147,
+    "gpu": 3073994226.709915,
+    "gpu_bits": "41e6e72dbe56b7a0",
+    "cpu_bits": "41e6e72dbe56b7a0",
+    "equal": true
+  },
+  {
+    "case": 148,
+    "gpu": 10826479776.324387,
+    "gpu_bits": "42042a77c5029858",
+    "cpu_bits": "42042a77c5029858",
+    "equal": true
+  },
+  {
+    "case": 149,
+    "gpu": 25998838416.064384,
+    "gpu_bits": "4218369b2a4041ee",
+    "cpu_bits": "4218369b2a4041ee",
+    "equal": true
+  },
+  {
+    "case": 150,
+    "gpu": 23983186054.875046,
+    "gpu_bits": "42165609821b800c",
+    "cpu_bits": "42165609821b800c",
+    "equal": true
+  },
+  {
+    "case": 151,
+    "gpu": 71766390325.33298,
+    "gpu_bits": "4230b59c3635553e",
+    "cpu_bits": "4230b59c3635553e",
+    "equal": true
+  },
+  {
+    "case": 152,
+    "gpu": 2371640318.376194,
+    "gpu_bits": "41e1ab8b7fcc09c8",
+    "cpu_bits": "41e1ab8b7fcc09c8",
+    "equal": true
+  },
+  {
+    "case": 153,
+    "gpu": 9701535647.448105,
+    "gpu_bits": "4202120d7cfb95b8",
+    "cpu_bits": "4202120d7cfb95b8",
+    "equal": true
+  },
+  {
+    "case": 154,
+    "gpu": 59629057340.265175,
+    "gpu_bits": "422bc4566a7887c5",
+    "cpu_bits": "422bc4566a7887c5",
+    "equal": true
+  },
+  {
+    "case": 155,
+    "gpu": -19815205623.320175,
+    "gpu_bits": "c21274502bdd47dc",
+    "cpu_bits": "c21274502bdd47dc",
+    "equal": true
+  },
+  {
+    "case": 156,
+    "gpu": 58426339333.34737,
+    "gpu_bits": "422b34f6600ab1da",
+    "cpu_bits": "422b34f6600ab1da",
+    "equal": true
+  },
+  {
+    "case": 157,
+    "gpu": 59656365400.382416,
+    "gpu_bits": "422bc797cab0c3cc",
+    "cpu_bits": "422bc797cab0c3cc",
+    "equal": true
+  },
+  {
+    "case": 158,
+    "gpu": 20888101719.40252,
+    "gpu_bits": "4213741c8d5d9c2e",
+    "cpu_bits": "4213741c8d5d9c2e",
+    "equal": true
+  },
+  {
+    "case": 159,
+    "gpu": 12987030176.476036,
+    "gpu_bits": "420830b2d503ceec",
+    "cpu_bits": "420830b2d503ceec",
+    "equal": true
+  },
+  {
+    "case": 160,
+    "gpu": -43170270691.36339,
+    "gpu_bits": "c2241a4c1bc6ba0e",
+    "cpu_bits": "c2241a4c1bc6ba0e",
+    "equal": true
+  },
+  {
+    "case": 161,
+    "gpu": -14119470143.600811,
+    "gpu_bits": "c20a4cb021fcce76",
+    "cpu_bits": "c20a4cb021fcce76",
+    "equal": true
+  },
+  {
+    "case": 162,
+    "gpu": -37563868191.66079,
+    "gpu_bits": "c2217df6483f5253",
+    "cpu_bits": "c2217df6483f5253",
+    "equal": true
+  },
+  {
+    "case": 163,
+    "gpu": -11033559067.717514,
+    "gpu_bits": "c2048d3600ddbd78",
+    "cpu_bits": "c2048d3600ddbd78",
+    "equal": true
+  },
+  {
+    "case": 164,
+    "gpu": -11394276461.003326,
+    "gpu_bits": "c2053936e36806d0",
+    "cpu_bits": "c2053936e36806d0",
+    "equal": true
+  },
+  {
+    "case": 165,
+    "gpu": -36131729342.84044,
+    "gpu_bits": "c220d33cdf7dae4e",
+    "cpu_bits": "c220d33cdf7dae4e",
+    "equal": true
+  },
+  {
+    "case": 166,
+    "gpu": -8808448335.318623,
+    "gpu_bits": "c20068320a7a8c8a",
+    "cpu_bits": "c20068320a7a8c8a",
+    "equal": true
+  },
+  {
+    "case": 167,
+    "gpu": 3279314417.513523,
+    "gpu_bits": "41e86ecbbe306ec8",
+    "cpu_bits": "41e86ecbbe306ec8",
+    "equal": true
+  },
+  {
+    "case": 168,
+    "gpu": -58699354469.11136,
+    "gpu_bits": "c22b558222ca3904",
+    "cpu_bits": "c22b558222ca3904",
+    "equal": true
+  },
+  {
+    "case": 169,
+    "gpu": 8519999237.2721405,
+    "gpu_bits": "41ffbd4df0545ab0",
+    "cpu_bits": "41ffbd4df0545ab0",
+    "equal": true
+  },
+  {
+    "case": 170,
+    "gpu": 7602948263.115395,
+    "gpu_bits": "41fc52bc8a71d8a8",
+    "cpu_bits": "41fc52bc8a71d8a8",
+    "equal": true
+  },
+  {
+    "case": 171,
+    "gpu": -13207667234.928429,
+    "gpu_bits": "c20899e811176d6c",
+    "cpu_bits": "c20899e811176d6c",
+    "equal": true
+  },
+  {
+    "case": 172,
+    "gpu": 61285911065.666565,
+    "gpu_bits": "422c89d994335548",
+    "cpu_bits": "422c89d994335548",
+    "equal": true
+  },
+  {
+    "case": 173,
+    "gpu": -5789577439.353806,
+    "gpu_bits": "c1f5915f0df5a930",
+    "cpu_bits": "c1f5915f0df5a930",
+    "equal": true
+  },
+  {
+    "case": 174,
+    "gpu": 36248724545.53089,
+    "gpu_bits": "4220e12f48830fd1",
+    "cpu_bits": "4220e12f48830fd1",
+    "equal": true
+  },
+  {
+    "case": 175,
+    "gpu": -12771684979.226463,
+    "gpu_bits": "c207ca039399cfcc",
+    "cpu_bits": "c207ca039399cfcc",
+    "equal": true
+  },
+  {
+    "case": 176,
+    "gpu": -83743099767.15631,
+    "gpu_bits": "c2337f7a4b772804",
+    "cpu_bits": "c2337f7a4b772804",
+    "equal": true
+  },
+  {
+    "case": 177,
+    "gpu": 20136248302.72663,
+    "gpu_bits": "4212c0db0fbae812",
+    "cpu_bits": "4212c0db0fbae812",
+    "equal": true
+  },
+  {
+    "case": 178,
+    "gpu": 48773007315.78099,
+    "gpu_bits": "4226b6320fa78fde",
+    "cpu_bits": "4226b6320fa78fde",
+    "equal": true
+  },
+  {
+    "case": 179,
+    "gpu": 5700378277.354172,
+    "gpu_bits": "41f53c4dea55aab0",
+    "cpu_bits": "41f53c4dea55aab0",
+    "equal": true
+  },
+  {
+    "case": 180,
+    "gpu": -5191020962.216373,
+    "gpu_bits": "c1f3568b1a237644",
+    "cpu_bits": "c1f3568b1a237644",
+    "equal": true
+  },
+  {
+    "case": 181,
+    "gpu": -55532917063.59238,
+    "gpu_bits": "c229dc0a228f2f4c",
+    "cpu_bits": "c229dc0a228f2f4c",
+    "equal": true
+  },
+  {
+    "case": 182,
+    "gpu": 21135645983.243385,
+    "gpu_bits": "4213af21747cf93a",
+    "cpu_bits": "4213af21747cf93a",
+    "equal": true
+  },
+  {
+    "case": 183,
+    "gpu": -7071501805.066284,
+    "gpu_bits": "c1fa57e8ded10f80",
+    "cpu_bits": "c1fa57e8ded10f80",
+    "equal": true
+  },
+  {
+    "case": 184,
+    "gpu": -33684951133.171616,
+    "gpu_bits": "c21f5f1e4174afbc",
+    "cpu_bits": "c21f5f1e4174afbc",
+    "equal": true
+  },
+  {
+    "case": 185,
+    "gpu": 16605945866.740646,
+    "gpu_bits": "420eee550055ecd8",
+    "cpu_bits": "420eee550055ecd8",
+    "equal": true
+  },
+  {
+    "case": 186,
+    "gpu": -34190220987.133183,
+    "gpu_bits": "c21fd7957aec8861",
+    "cpu_bits": "c21fd7957aec8861",
+    "equal": true
+  },
+  {
+    "case": 187,
+    "gpu": 26349849162.6577,
+    "gpu_bits": "42188a4b292aa17c",
+    "cpu_bits": "42188a4b292aa17c",
+    "equal": true
+  },
+  {
+    "case": 188,
+    "gpu": -77748509017.79425,
+    "gpu_bits": "c2321a2c1959cb54",
+    "cpu_bits": "c2321a2c1959cb54",
+    "equal": true
+  },
+  {
+    "case": 189,
+    "gpu": 45930074713.64635,
+    "gpu_bits": "4225634aa4b34aee",
+    "cpu_bits": "4225634aa4b34aee",
+    "equal": true
+  },
+  {
+    "case": 190,
+    "gpu": 4373848606.668404,
+    "gpu_bits": "41f04b3a21eab1c8",
+    "cpu_bits": "41f04b3a21eab1c8",
+    "equal": true
+  },
+  {
+    "case": 191,
+    "gpu": -72953420238.12363,
+    "gpu_bits": "c230fc5cd9ce1fa6",
+    "cpu_bits": "c230fc5cd9ce1fa6",
+    "equal": true
+  },
+  {
+    "case": 192,
+    "gpu": 14323893888.814194,
+    "gpu_bits": "420aae2a34068378",
+    "cpu_bits": "420aae2a34068378",
+    "equal": true
+  },
+  {
+    "case": 193,
+    "gpu": 8984528820.564236,
+    "gpu_bits": "4200bc283da4838e",
+    "cpu_bits": "4200bc283da4838e",
+    "equal": true
+  },
+  {
+    "case": 194,
+    "gpu": -14973316136.264389,
+    "gpu_bits": "c20be3d561421d78",
+    "cpu_bits": "c20be3d561421d78",
+    "equal": true
+  },
+  {
+    "case": 195,
+    "gpu": 87618286816.78969,
+    "gpu_bits": "42346674f4e0ca29",
+    "cpu_bits": "42346674f4e0ca29",
+    "equal": true
+  },
+  {
+    "case": 196,
+    "gpu": -6484962732.633133,
+    "gpu_bits": "c1f8288adaca2150",
+    "cpu_bits": "c1f8288adaca2150",
+    "equal": true
+  },
+  {
+    "case": 197,
+    "gpu": -11859579382.705986,
+    "gpu_bits": "c20617168fb5a5dc",
+    "cpu_bits": "c20617168fb5a5dc",
+    "equal": true
+  },
+  {
+    "case": 198,
+    "gpu": 54218212597.19967,
+    "gpu_bits": "42293f5089ea663b",
+    "cpu_bits": "42293f5089ea663b",
+    "equal": true
+  },
+  {
+    "case": 199,
+    "gpu": -44918499235.39676,
+    "gpu_bits": "c224eab3cf46cb24",
+    "cpu_bits": "c224eab3cf46cb24",
+    "equal": true
+  },
+  {
+    "case": 200,
+    "gpu": -16791307801.46244,
+    "gpu_bits": "c20f46b830cbb314",
+    "cpu_bits": "c20f46b830cbb314",
+    "equal": true
+  },
+  {
+    "case": 201,
+    "gpu": -7132754986.151642,
+    "gpu_bits": "c1fa925342a26d20",
+    "cpu_bits": "c1fa925342a26d20",
+    "equal": true
+  },
+  {
+    "case": 202,
+    "gpu": 78573163127.17213,
+    "gpu_bits": "42324b5352772c11",
+    "cpu_bits": "42324b5352772c11",
+    "equal": true
+  },
+  {
+    "case": 203,
+    "gpu": 53062303208.65378,
+    "gpu_bits": "4228b584fbd14ebc",
+    "cpu_bits": "4228b584fbd14ebc",
+    "equal": true
+  },
+  {
+    "case": 204,
+    "gpu": -47683794786.27656,
+    "gpu_bits": "c2263459eec48d99",
+    "cpu_bits": "c2263459eec48d99",
+    "equal": true
+  },
+  {
+    "case": 205,
+    "gpu": 30279114879.414757,
+    "gpu_bits": "421c331a81fda8b6",
+    "cpu_bits": "421c331a81fda8b6",
+    "equal": true
+  },
+  {
+    "case": 206,
+    "gpu": 7378803981.460167,
+    "gpu_bits": "41fb7cf9d0d75cd8",
+    "cpu_bits": "41fb7cf9d0d75cd8",
+    "equal": true
+  },
+  {
+    "case": 207,
+    "gpu": -24734334251.84633,
+    "gpu_bits": "c217091ff4af62a4",
+    "cpu_bits": "c217091ff4af62a4",
+    "equal": true
+  },
+  {
+    "case": 208,
+    "gpu": -36646381205.46432,
+    "gpu_bits": "c2211096cd2aedbb",
+    "cpu_bits": "c2211096cd2aedbb",
+    "equal": true
+  },
+  {
+    "case": 209,
+    "gpu": -47340999719.89943,
+    "gpu_bits": "c2260b7ca84fcc82",
+    "cpu_bits": "c2260b7ca84fcc82",
+    "equal": true
+  },
+  {
+    "case": 210,
+    "gpu": 41716988410.36613,
+    "gpu_bits": "42236d0d73f4bb75",
+    "cpu_bits": "42236d0d73f4bb75",
+    "equal": true
+  },
+  {
+    "case": 211,
+    "gpu": -44530249224.90157,
+    "gpu_bits": "c224bc6b5c11cd9b",
+    "cpu_bits": "c224bc6b5c11cd9b",
+    "equal": true
+  },
+  {
+    "case": 212,
+    "gpu": -6771682917.04446,
+    "gpu_bits": "c1f939fae650b61c",
+    "cpu_bits": "c1f939fae650b61c",
+    "equal": true
+  },
+  {
+    "case": 213,
+    "gpu": -2630742851.2229385,
+    "gpu_bits": "c1e399be68672250",
+    "cpu_bits": "c1e399be68672250",
+    "equal": true
+  },
+  {
+    "case": 214,
+    "gpu": -42244341628.54329,
+    "gpu_bits": "c223abeafef9162a",
+    "cpu_bits": "c223abeafef9162a",
+    "equal": true
+  },
+  {
+    "case": 215,
+    "gpu": -53724361084.14177,
+    "gpu_bits": "c229047162f84896",
+    "cpu_bits": "c229047162f84896",
+    "equal": true
+  },
+  {
+    "case": 216,
+    "gpu": -35899509756.95294,
+    "gpu_bits": "c220b78e17f9e7e8",
+    "cpu_bits": "c220b78e17f9e7e8",
+    "equal": true
+  },
+  {
+    "case": 217,
+    "gpu": -68559895495.061646,
+    "gpu_bits": "c22fecf9f78e1f90",
+    "cpu_bits": "c22fecf9f78e1f90",
+    "equal": true
+  },
+  {
+    "case": 218,
+    "gpu": 32396812221.2489,
+    "gpu_bits": "421e2c007ef4fee0",
+    "cpu_bits": "421e2c007ef4fee0",
+    "equal": true
+  },
+  {
+    "case": 219,
+    "gpu": -12148196779.72535,
+    "gpu_bits": "c206a0b62d5dcd84",
+    "cpu_bits": "c206a0b62d5dcd84",
+    "equal": true
+  },
+  {
+    "case": 220,
+    "gpu": -1042608437.8086586,
+    "gpu_bits": "c1cf12789ae78220",
+    "cpu_bits": "c1cf12789ae78220",
+    "equal": true
+  },
+  {
+    "case": 221,
+    "gpu": -11975375212.856766,
+    "gpu_bits": "c2064e4dcb66daa8",
+    "cpu_bits": "c2064e4dcb66daa8",
+    "equal": true
+  },
+  {
+    "case": 222,
+    "gpu": -24338801806.982647,
+    "gpu_bits": "c216aad2923bee3b",
+    "cpu_bits": "c216aad2923bee3b",
+    "equal": true
+  },
+  {
+    "case": 223,
+    "gpu": -11215735836.460487,
+    "gpu_bits": "c204e41460e3af14",
+    "cpu_bits": "c204e41460e3af14",
+    "equal": true
+  },
+  {
+    "case": 224,
+    "gpu": 85474326274.96472,
+    "gpu_bits": "4233e6aab702f6f8",
+    "cpu_bits": "4233e6aab702f6f8",
+    "equal": true
+  },
+  {
+    "case": 225,
+    "gpu": -44504826859.107025,
+    "gpu_bits": "c224b96387d636cc",
+    "cpu_bits": "c224b96387d636cc",
+    "equal": true
+  },
+  {
+    "case": 226,
+    "gpu": -18987436427.964214,
+    "gpu_bits": "c211aef5262fdb5b",
+    "cpu_bits": "c211aef5262fdb5b",
+    "equal": true
+  },
+  {
+    "case": 227,
+    "gpu": 10634429129.219223,
+    "gpu_bits": "4203cee41649c0f8",
+    "cpu_bits": "4203cee41649c0f8",
+    "equal": true
+  },
+  {
+    "case": 228,
+    "gpu": -23391376976.765846,
+    "gpu_bits": "c215c8f05943103a",
+    "cpu_bits": "c215c8f05943103a",
+    "equal": true
+  },
+  {
+    "case": 229,
+    "gpu": 37275262914.301605,
+    "gpu_bits": "42215b8ebf849a6c",
+    "cpu_bits": "42215b8ebf849a6c",
+    "equal": true
+  },
+  {
+    "case": 230,
+    "gpu": 15048950052.537724,
+    "gpu_bits": "420c07e609244d42",
+    "cpu_bits": "420c07e609244d42",
+    "equal": true
+  },
+  {
+    "case": 231,
+    "gpu": 19220996605.28441,
+    "gpu_bits": "4211e6a487f5233c",
+    "cpu_bits": "4211e6a487f5233c",
+    "equal": true
+  },
+  {
+    "case": 232,
+    "gpu": 28537477198.402626,
+    "gpu_bits": "421a93dd61399c4a",
+    "cpu_bits": "421a93dd61399c4a",
+    "equal": true
+  },
+  {
+    "case": 233,
+    "gpu": -14816535128.106583,
+    "gpu_bits": "c20b991312c0da48",
+    "cpu_bits": "c20b991312c0da48",
+    "equal": true
+  },
+  {
+    "case": 234,
+    "gpu": 47750178258.86796,
+    "gpu_bits": "42263c43cba5bc65",
+    "cpu_bits": "42263c43cba5bc65",
+    "equal": true
+  },
+  {
+    "case": 235,
+    "gpu": -12682823866.70221,
+    "gpu_bits": "c2079fa445d59e20",
+    "cpu_bits": "c2079fa445d59e20",
+    "equal": true
+  },
+  {
+    "case": 236,
+    "gpu": 22278492738.58086,
+    "gpu_bits": "4214bf9b490a52cd",
+    "cpu_bits": "4214bf9b490a52cd",
+    "equal": true
+  },
+  {
+    "case": 237,
+    "gpu": -62109888037.32421,
+    "gpu_bits": "c22cec135c4aa5ff",
+    "cpu_bits": "c22cec135c4aa5ff",
+    "equal": true
+  },
+  {
+    "case": 238,
+    "gpu": 54505398091.907265,
+    "gpu_bits": "4229618cbe97d085",
+    "cpu_bits": "4229618cbe97d085",
+    "equal": true
+  },
+  {
+    "case": 239,
+    "gpu": -36079818642.520676,
+    "gpu_bits": "c220cd0caf250a96",
+    "cpu_bits": "c220cd0caf250a96",
+    "equal": true
+  },
+  {
+    "case": 240,
+    "gpu": -79534789228.25977,
+    "gpu_bits": "c23284a4926c4280",
+    "cpu_bits": "c23284a4926c4280",
+    "equal": true
+  },
+  {
+    "case": 241,
+    "gpu": -50058124784.990204,
+    "gpu_bits": "c2274f64bbe1fafc",
+    "cpu_bits": "c2274f64bbe1fafc",
+    "equal": true
+  },
+  {
+    "case": 242,
+    "gpu": -78849717520.15065,
+    "gpu_bits": "c2325bcf35102691",
+    "cpu_bits": "c2325bcf35102691",
+    "equal": true
+  },
+  {
+    "case": 243,
+    "gpu": 78243458472.86873,
+    "gpu_bits": "423237ac6da8de65",
+    "cpu_bits": "423237ac6da8de65",
+    "equal": true
+  },
+  {
+    "case": 244,
+    "gpu": 48685200711.97398,
+    "gpu_bits": "4226abba6a8ff2ae",
+    "cpu_bits": "4226abba6a8ff2ae",
+    "equal": true
+  },
+  {
+    "case": 245,
+    "gpu": -43352095429.84035,
+    "gpu_bits": "c2242ff8f58bae42",
+    "cpu_bits": "c2242ff8f58bae42",
+    "equal": true
+  },
+  {
+    "case": 246,
+    "gpu": 6091035016.483608,
+    "gpu_bits": "41f6b0dd1887bcdc",
+    "cpu_bits": "41f6b0dd1887bcdc",
+    "equal": true
+  },
+  {
+    "case": 247,
+    "gpu": 27140228668.01066,
+    "gpu_bits": "421946bc18f00aea",
+    "cpu_bits": "421946bc18f00aea",
+    "equal": true
+  },
+  {
+    "case": 248,
+    "gpu": -25748043717.59057,
+    "gpu_bits": "c217facfdf165cbe",
+    "cpu_bits": "c217facfdf165cbe",
+    "equal": true
+  },
+  {
+    "case": 249,
+    "gpu": -61224062809.742065,
+    "gpu_bits": "c22c827a1eb37bf0",
+    "cpu_bits": "c22c827a1eb37bf0",
+    "equal": true
+  },
+  {
+    "case": 250,
+    "gpu": -25613291781.90193,
+    "gpu_bits": "c217daaf44179b94",
+    "cpu_bits": "c217daaf44179b94",
+    "equal": true
+  },
+  {
+    "case": 251,
+    "gpu": 2088197961.5390472,
+    "gpu_bits": "41df1dd7d2627fc0",
+    "cpu_bits": "41df1dd7d2627fc0",
+    "equal": true
+  },
+  {
+    "case": 252,
+    "gpu": -1169049253.3341599,
+    "gpu_bits": "c1d16b91a95562e0",
+    "cpu_bits": "c1d16b91a95562e0",
+    "equal": true
+  },
+  {
+    "case": 253,
+    "gpu": 38772923771.324005,
+    "gpu_bits": "42220e17baf6a5e4",
+    "cpu_bits": "42220e17baf6a5e4",
+    "equal": true
+  },
+  {
+    "case": 254,
+    "gpu": 47890454478.85999,
+    "gpu_bits": "42264cfcaf9db851",
+    "cpu_bits": "42264cfcaf9db851",
+    "equal": true
+  },
+  {
+    "case": 255,
+    "gpu": 62609858310.286835,
+    "gpu_bits": "422d27ad3e0c92dc",
+    "cpu_bits": "422d27ad3e0c92dc",
+    "equal": true
+  },
+  {
+    "case": 256,
+    "gpu": -406119063.6241722,
+    "gpu_bits": "c1b834e2979fc9c0",
+    "cpu_bits": "c1b834e2979fc9c0",
+    "equal": true
+  },
+  {
+    "case": 257,
+    "gpu": -14856585886.359467,
+    "gpu_bits": "c20bac2c14f2e030",
+    "cpu_bits": "c20bac2c14f2e030",
+    "equal": true
+  },
+  {
+    "case": 258,
+    "gpu": -37941416054.159775,
+    "gpu_bits": "c221aaf820ec51ce",
+    "cpu_bits": "c221aaf820ec51ce",
+    "equal": true
+  },
+  {
+    "case": 259,
+    "gpu": -37779556749.8701,
+    "gpu_bits": "c22197ac931bbd7e",
+    "cpu_bits": "c22197ac931bbd7e",
+    "equal": true
+  },
+  {
+    "case": 260,
+    "gpu": -5851307937.050911,
+    "gpu_bits": "c1f5cc3dfa10d088",
+    "cpu_bits": "c1f5cc3dfa10d088",
+    "equal": true
+  },
+  {
+    "case": 261,
+    "gpu": 11703694259.368263,
+    "gpu_bits": "4205ccc19d9af234",
+    "cpu_bits": "4205ccc19d9af234",
+    "equal": true
+  },
+  {
+    "case": 262,
+    "gpu": 37184821338.271736,
+    "gpu_bits": "422150c6b0b48b21",
+    "cpu_bits": "422150c6b0b48b21",
+    "equal": true
+  },
+  {
+    "case": 263,
+    "gpu": -13984857382.152802,
+    "gpu_bits": "c20a0c7fe93138f0",
+    "cpu_bits": "c20a0c7fe93138f0",
+    "equal": true
+  },
+  {
+    "case": 264,
+    "gpu": -15446905909.972076,
+    "gpu_bits": "c20cc5a8a1afc6d0",
+    "cpu_bits": "c20cc5a8a1afc6d0",
+    "equal": true
+  },
+  {
+    "case": 265,
+    "gpu": -29264972324.37406,
+    "gpu_bits": "c21b415028917f0a",
+    "cpu_bits": "c21b415028917f0a",
+    "equal": true
+  },
+  {
+    "case": 266,
+    "gpu": -61124320314.01912,
+    "gpu_bits": "c22c7696387409ca",
+    "cpu_bits": "c22c7696387409ca",
+    "equal": true
+  },
+  {
+    "case": 267,
+    "gpu": 11220630116.465157,
+    "gpu_bits": "4204e669d323b8a4",
+    "cpu_bits": "4204e669d323b8a4",
+    "equal": true
+  },
+  {
+    "case": 268,
+    "gpu": -4380295173.976944,
+    "gpu_bits": "c1f05160005fa190",
+    "cpu_bits": "c1f05160005fa190",
+    "equal": true
+  },
+  {
+    "case": 269,
+    "gpu": 26077910858.67948,
+    "gpu_bits": "421849755d2ab7ca",
+    "cpu_bits": "421849755d2ab7ca",
+    "equal": true
+  },
+  {
+    "case": 270,
+    "gpu": -7637352299.86306,
+    "gpu_bits": "c1fc738bf6bdcf18",
+    "cpu_bits": "c1fc738bf6bdcf18",
+    "equal": true
+  },
+  {
+    "case": 271,
+    "gpu": 29594315884.25671,
+    "gpu_bits": "421b8fd5b1b106df",
+    "cpu_bits": "421b8fd5b1b106df",
+    "equal": true
+  },
+  {
+    "case": 272,
+    "gpu": -59002461572.979614,
+    "gpu_bits": "c22b79a43b09f590",
+    "cpu_bits": "c22b79a43b09f590",
+    "equal": true
+  },
+  {
+    "case": 273,
+    "gpu": 64757032408.85448,
+    "gpu_bits": "422e27a3cbb1b57e",
+    "cpu_bits": "422e27a3cbb1b57e",
+    "equal": true
+  },
+  {
+    "case": 274,
+    "gpu": 57815022963.44723,
+    "gpu_bits": "422aec167ae6e4fb",
+    "cpu_bits": "422aec167ae6e4fb",
+    "equal": true
+  },
+  {
+    "case": 275,
+    "gpu": 10233250764.496204,
+    "gpu_bits": "42030f981e63f83a",
+    "cpu_bits": "42030f981e63f83a",
+    "equal": true
+  },
+  {
+    "case": 276,
+    "gpu": 39673618559.75962,
+    "gpu_bits": "42227976c0ff84ed",
+    "cpu_bits": "42227976c0ff84ed",
+    "equal": true
+  },
+  {
+    "case": 277,
+    "gpu": -16276275849.025227,
+    "gpu_bits": "c20e5122144833aa",
+    "cpu_bits": "c20e5122144833aa",
+    "equal": true
+  },
+  {
+    "case": 278,
+    "gpu": 29858153196.773857,
+    "gpu_bits": "421bcebd0bb3186e",
+    "cpu_bits": "421bcebd0bb3186e",
+    "equal": true
+  },
+  {
+    "case": 279,
+    "gpu": 23514837226.93576,
+    "gpu_bits": "4215e65fc3abbe38",
+    "cpu_bits": "4215e65fc3abbe38",
+    "equal": true
+  },
+  {
+    "case": 280,
+    "gpu": 54530607663.1317,
+    "gpu_bits": "4229648e145e436e",
+    "cpu_bits": "4229648e145e436e",
+    "equal": true
+  },
+  {
+    "case": 281,
+    "gpu": -54775039762.121475,
+    "gpu_bits": "c22981b18e243e32",
+    "cpu_bits": "c22981b18e243e32",
+    "equal": true
+  },
+  {
+    "case": 282,
+    "gpu": -21440572907.00106,
+    "gpu_bits": "c213f7d4b7ac0116",
+    "cpu_bits": "c213f7d4b7ac0116",
+    "equal": true
+  },
+  {
+    "case": 283,
+    "gpu": -2527382964.482258,
+    "gpu_bits": "c1e2d499b68f6ea8",
+    "cpu_bits": "c1e2d499b68f6ea8",
+    "equal": true
+  },
+  {
+    "case": 284,
+    "gpu": -28167168157.310574,
+    "gpu_bits": "c21a3b9382753e07",
+    "cpu_bits": "c21a3b9382753e07",
+    "equal": true
+  },
+  {
+    "case": 285,
+    "gpu": -26996350111.65272,
+    "gpu_bits": "c219246e727e9c63",
+    "cpu_bits": "c219246e727e9c63",
+    "equal": true
+  },
+  {
+    "case": 286,
+    "gpu": -10474119374.332367,
+    "gpu_bits": "c20382730672a8b0",
+    "cpu_bits": "c20382730672a8b0",
+    "equal": true
+  },
+  {
+    "case": 287,
+    "gpu": -7596521103.664864,
+    "gpu_bits": "c1fc4c9b68faa348",
+    "cpu_bits": "c1fc4c9b68faa348",
+    "equal": true
+  },
+  {
+    "case": 288,
+    "gpu": -90251329165.60547,
+    "gpu_bits": "c2350365fe8d9b00",
+    "cpu_bits": "c2350365fe8d9b00",
+    "equal": true
+  },
+  {
+    "case": 289,
+    "gpu": -28414977101.321632,
+    "gpu_bits": "c21a76a89135495a",
+    "cpu_bits": "c21a76a89135495a",
+    "equal": true
+  },
+  {
+    "case": 290,
+    "gpu": -13074635708.301086,
+    "gpu_bits": "c2085a78dde268a0",
+    "cpu_bits": "c2085a78dde268a0",
+    "equal": true
+  },
+  {
+    "case": 291,
+    "gpu": 6731679554.651276,
+    "gpu_bits": "41f913d4742a6ba0",
+    "cpu_bits": "41f913d4742a6ba0",
+    "equal": true
+  },
+  {
+    "case": 292,
+    "gpu": -33564748948.438248,
+    "gpu_bits": "c21f4275b251c0c4",
+    "cpu_bits": "c21f4275b251c0c4",
+    "equal": true
+  },
+  {
+    "case": 293,
+    "gpu": -18198984149.801544,
+    "gpu_bits": "c210f2f9d75734c8",
+    "cpu_bits": "c210f2f9d75734c8",
+    "equal": true
+  },
+  {
+    "case": 294,
+    "gpu": -41483298490.46585,
+    "gpu_bits": "c2235131cd74ee84",
+    "cpu_bits": "c2235131cd74ee84",
+    "equal": true
+  },
+  {
+    "case": 295,
+    "gpu": -46857545614.16997,
+    "gpu_bits": "c225d1dacf1c5706",
+    "cpu_bits": "c225d1dacf1c5706",
+    "equal": true
+  },
+  {
+    "case": 296,
+    "gpu": 55126827377.617386,
+    "gpu_bits": "4229aba142e33c1a",
+    "cpu_bits": "4229aba142e33c1a",
+    "equal": true
+  },
+  {
+    "case": 297,
+    "gpu": -77330427494.55066,
+    "gpu_bits": "c2320140ae668cf8",
+    "cpu_bits": "c2320140ae668cf8",
+    "equal": true
+  },
+  {
+    "case": 298,
+    "gpu": -84517649304.09799,
+    "gpu_bits": "c233ada4fb981916",
+    "cpu_bits": "c233ada4fb981916",
+    "equal": true
+  },
+  {
+    "case": 299,
+    "gpu": 37600342169.09661,
+    "gpu_bits": "4221824f61323177",
+    "cpu_bits": "4221824f61323177",
+    "equal": true
+  },
+  {
+    "case": 300,
+    "gpu": 66927526385.594666,
+    "gpu_bits": "422f2a6203e33078",
+    "cpu_bits": "422f2a6203e33078",
+    "equal": true
+  },
+  {
+    "case": 301,
+    "gpu": 2265279177.692726,
+    "gpu_bits": "41e0e0ad59362ad0",
+    "cpu_bits": "41e0e0ad59362ad0",
+    "equal": true
+  },
+  {
+    "case": 302,
+    "gpu": -26345385139.43411,
+    "gpu_bits": "c218893ab2cdbc87",
+    "cpu_bits": "c218893ab2cdbc87",
+    "equal": true
+  },
+  {
+    "case": 303,
+    "gpu": -25357275017.58105,
+    "gpu_bits": "c2179da53e2652ff",
+    "cpu_bits": "c2179da53e2652ff",
+    "equal": true
+  },
+  {
+    "case": 304,
+    "gpu": -29067471569.5042,
+    "gpu_bits": "c21b1239ab46044d",
+    "cpu_bits": "c21b1239ab46044d",
+    "equal": true
+  },
+  {
+    "case": 305,
+    "gpu": -8846727195.051369,
+    "gpu_bits": "c2007a72c0d86934",
+    "cpu_bits": "c2007a72c0d86934",
+    "equal": true
+  },
+  {
+    "case": 306,
+    "gpu": -34940183099.59587,
+    "gpu_bits": "c2204531c4773116",
+    "cpu_bits": "c2204531c4773116",
+    "equal": true
+  },
+  {
+    "case": 307,
+    "gpu": -57820400263.11443,
+    "gpu_bits": "c22aecba950e3a97",
+    "cpu_bits": "c22aecba950e3a97",
+    "equal": true
+  },
+  {
+    "case": 308,
+    "gpu": -28105363979.65091,
+    "gpu_bits": "c21a2cd7482e9a88",
+    "cpu_bits": "c21a2cd7482e9a88",
+    "equal": true
+  },
+  {
+    "case": 309,
+    "gpu": 16357980571.763885,
+    "gpu_bits": "420e7817ccde1c70",
+    "cpu_bits": "420e7817ccde1c70",
+    "equal": true
+  },
+  {
+    "case": 310,
+    "gpu": 61609021244.42137,
+    "gpu_bits": "422cb05e1e78d7be",
+    "cpu_bits": "422cb05e1e78d7be",
+    "equal": true
+  },
+  {
+    "case": 311,
+    "gpu": 79952444929.63448,
+    "gpu_bits": "42329d897e01a26d",
+    "cpu_bits": "42329d897e01a26d",
+    "equal": true
+  },
+  {
+    "case": 312,
+    "gpu": -26413270107.685837,
+    "gpu_bits": "c218996a116ebe4c",
+    "cpu_bits": "c218996a116ebe4c",
+    "equal": true
+  },
+  {
+    "case": 313,
+    "gpu": -73177959237.09935,
+    "gpu_bits": "c23109bf0b45196f",
+    "cpu_bits": "c23109bf0b45196f",
+    "equal": true
+  },
+  {
+    "case": 314,
+    "gpu": 13485825699.828194,
+    "gpu_bits": "42091e8af51ea024",
+    "cpu_bits": "42091e8af51ea024",
+    "equal": true
+  },
+  {
+    "case": 315,
+    "gpu": -38875385651.07353,
+    "gpu_bits": "c2221a4e9e6625a6",
+    "cpu_bits": "c2221a4e9e6625a6",
+    "equal": true
+  },
+  {
+    "case": 316,
+    "gpu": 8178322836.567085,
+    "gpu_bits": "41fe7774d94912c8",
+    "cpu_bits": "41fe7774d94912c8",
+    "equal": true
+  },
+  {
+    "case": 317,
+    "gpu": -15127064064.382542,
+    "gpu_bits": "c20c2d2570030f72",
+    "cpu_bits": "c20c2d2570030f72",
+    "equal": true
+  },
+  {
+    "case": 318,
+    "gpu": -4211902163.1938705,
+    "gpu_bits": "c1ef6190da663430",
+    "cpu_bits": "c1ef6190da663430",
+    "equal": true
+  },
+  {
+    "case": 319,
+    "gpu": -8523517422.931351,
+    "gpu_bits": "c1ffc0a8deeee6d0",
+    "cpu_bits": "c1ffc0a8deeee6d0",
+    "equal": true
+  },
+  {
+    "case": 320,
+    "gpu": 49994165612.65315,
+    "gpu_bits": "422747c4dad94e6a",
+    "cpu_bits": "422747c4dad94e6a",
+    "equal": true
+  },
+  {
+    "case": 321,
+    "gpu": -83412812638.87738,
+    "gpu_bits": "c2336bca835ee09c",
+    "cpu_bits": "c2336bca835ee09c",
+    "equal": true
+  },
+  {
+    "case": 322,
+    "gpu": -13552029239.54457,
+    "gpu_bits": "c2093e1c71bc5b48",
+    "cpu_bits": "c2093e1c71bc5b48",
+    "equal": true
+  },
+  {
+    "case": 323,
+    "gpu": -56537052516.21386,
+    "gpu_bits": "c22a53bdeac86d7f",
+    "cpu_bits": "c22a53bdeac86d7f",
+    "equal": true
+  },
+  {
+    "case": 324,
+    "gpu": 7003482543.196671,
+    "gpu_bits": "41fa170a9af32590",
+    "cpu_bits": "41fa170a9af32590",
+    "equal": true
+  },
+  {
+    "case": 325,
+    "gpu": -22831348519.89791,
+    "gpu_bits": "c215436aec9f9776",
+    "cpu_bits": "c215436aec9f9776",
+    "equal": true
+  },
+  {
+    "case": 326,
+    "gpu": -5348241519.523758,
+    "gpu_bits": "c1f3ec7b06f86150",
+    "cpu_bits": "c1f3ec7b06f86150",
+    "equal": true
+  },
+  {
+    "case": 327,
+    "gpu": 42025900536.12502,
+    "gpu_bits": "422391e0b3f04003",
+    "cpu_bits": "422391e0b3f04003",
+    "equal": true
+  },
+  {
+    "case": 328,
+    "gpu": -9182711935.848282,
+    "gpu_bits": "c2011aa883fec948",
+    "cpu_bits": "c2011aa883fec948",
+    "equal": true
+  },
+  {
+    "case": 329,
+    "gpu": -36127404545.85736,
+    "gpu_bits": "c220d2b8e403b6f8",
+    "cpu_bits": "c220d2b8e403b6f8",
+    "equal": true
+  },
+  {
+    "case": 330,
+    "gpu": -51934052138.588005,
+    "gpu_bits": "c2282f057e552d0f",
+    "cpu_bits": "c2282f057e552d0f",
+    "equal": true
+  },
+  {
+    "case": 331,
+    "gpu": -17516892879.684074,
+    "gpu_bits": "c210505a4b3ebc7e",
+    "cpu_bits": "c210505a4b3ebc7e",
+    "equal": true
+  },
+  {
+    "case": 332,
+    "gpu": 65461858355.248825,
+    "gpu_bits": "422e7ba960667f66",
+    "cpu_bits": "422e7ba960667f66",
+    "equal": true
+  },
+  {
+    "case": 333,
+    "gpu": -83068162439.01152,
+    "gpu_bits": "c233573f918702f3",
+    "cpu_bits": "c233573f918702f3",
+    "equal": true
+  },
+  {
+    "case": 334,
+    "gpu": 39889234027.20455,
+    "gpu_bits": "4222932ad0d668bb",
+    "cpu_bits": "4222932ad0d668bb",
+    "equal": true
+  },
+  {
+    "case": 335,
+    "gpu": 18275794044.49759,
+    "gpu_bits": "42110549f1f1fd88",
+    "cpu_bits": "42110549f1f1fd88",
+    "equal": true
+  },
+  {
+    "case": 336,
+    "gpu": 62740259522.173355,
+    "gpu_bits": "422d3738c58458c2",
+    "cpu_bits": "422d3738c58458c2",
+    "equal": true
+  },
+  {
+    "case": 337,
+    "gpu": -39255539662.25788,
+    "gpu_bits": "c222479fff9c8409",
+    "cpu_bits": "c222479fff9c8409",
+    "equal": true
+  },
+  {
+    "case": 338,
+    "gpu": 19017453607.254803,
+    "gpu_bits": "4211b61d409d04eb",
+    "cpu_bits": "4211b61d409d04eb",
+    "equal": true
+  },
+  {
+    "case": 339,
+    "gpu": -23587280916.598843,
+    "gpu_bits": "c215f7a560526537",
+    "cpu_bits": "c215f7a560526537",
+    "equal": true
+  },
+  {
+    "case": 340,
+    "gpu": -63164209525.85596,
+    "gpu_bits": "c22d69c2b2ebb640",
+    "cpu_bits": "c22d69c2b2ebb640",
+    "equal": true
+  },
+  {
+    "case": 341,
+    "gpu": 50654941957.200195,
+    "gpu_bits": "4227968a260a6680",
+    "cpu_bits": "4227968a260a6680",
+    "equal": true
+  },
+  {
+    "case": 342,
+    "gpu": -45473980114.316826,
+    "gpu_bits": "c2252cebbda4a237",
+    "cpu_bits": "c2252cebbda4a237",
+    "equal": true
+  },
+  {
+    "case": 343,
+    "gpu": 15058056453.738144,
+    "gpu_bits": "420c0c3da82de7b8",
+    "cpu_bits": "420c0c3da82de7b8",
+    "equal": true
+  },
+  {
+    "case": 344,
+    "gpu": 8414436704.063232,
+    "gpu_bits": "41ff58a1d6010300",
+    "cpu_bits": "41ff58a1d6010300",
+    "equal": true
+  },
+  {
+    "case": 345,
+    "gpu": 23283933361.242348,
+    "gpu_bits": "4215af5282c4f82a",
+    "cpu_bits": "4215af5282c4f82a",
+    "equal": true
+  },
+  {
+    "case": 346,
+    "gpu": 75916610796.12456,
+    "gpu_bits": "4231acfb8cec1fe3",
+    "cpu_bits": "4231acfb8cec1fe3",
+    "equal": true
+  },
+  {
+    "case": 347,
+    "gpu": 49819875058.34053,
+    "gpu_bits": "422732fdede4ae5a",
+    "cpu_bits": "422732fdede4ae5a",
+    "equal": true
+  },
+  {
+    "case": 348,
+    "gpu": -20815660537.38118,
+    "gpu_bits": "c21362d717e58654",
+    "cpu_bits": "c21362d717e58654",
+    "equal": true
+  },
+  {
+    "case": 349,
+    "gpu": 51394474308.76429,
+    "gpu_bits": "4227eeb2e2898751",
+    "cpu_bits": "4227eeb2e2898751",
+    "equal": true
+  },
+  {
+    "case": 350,
+    "gpu": -29774096922.72867,
+    "gpu_bits": "c21bbab2a86aea28",
+    "cpu_bits": "c21bbab2a86aea28",
+    "equal": true
+  },
+  {
+    "case": 351,
+    "gpu": 24306781689.6544,
+    "gpu_bits": "4216a33037e69e1b",
+    "cpu_bits": "4216a33037e69e1b",
+    "equal": true
+  },
+  {
+    "case": 352,
+    "gpu": 1905076658.6497269,
+    "gpu_bits": "41dc634a6ca99520",
+    "cpu_bits": "41dc634a6ca99520",
+    "equal": true
+  },
+  {
+    "case": 353,
+    "gpu": -15048791608.552177,
+    "gpu_bits": "c20c07d2b1c46adc",
+    "cpu_bits": "c20c07d2b1c46adc",
+    "equal": true
+  },
+  {
+    "case": 354,
+    "gpu": 92987834440.11702,
+    "gpu_bits": "4235a681c0481df5",
+    "cpu_bits": "4235a681c0481df5",
+    "equal": true
+  },
+  {
+    "case": 355,
+    "gpu": 82447991448.3687,
+    "gpu_bits": "4233324882985e63",
+    "cpu_bits": "4233324882985e63",
+    "equal": true
+  },
+  {
+    "case": 356,
+    "gpu": -50188064027.87381,
+    "gpu_bits": "c2275ee22a37bf64",
+    "cpu_bits": "c2275ee22a37bf64",
+    "equal": true
+  },
+  {
+    "case": 357,
+    "gpu": 15599393745.562592,
+    "gpu_bits": "420d0e5ede8c8030",
+    "cpu_bits": "420d0e5ede8c8030",
+    "equal": true
+  },
+  {
+    "case": 358,
+    "gpu": 62523190160.011406,
+    "gpu_bits": "422d1d58572005d7",
+    "cpu_bits": "422d1d58572005d7",
+    "equal": true
+  },
+  {
+    "case": 359,
+    "gpu": 89163010625.29146,
+    "gpu_bits": "4234c28792414a9d",
+    "cpu_bits": "4234c28792414a9d",
+    "equal": true
+  },
+  {
+    "case": 360,
+    "gpu": 19911086522.191692,
+    "gpu_bits": "42128b2c46e8c44b",
+    "cpu_bits": "42128b2c46e8c44b",
+    "equal": true
+  },
+  {
+    "case": 361,
+    "gpu": -5477976321.736435,
+    "gpu_bits": "c1f46834901bc870",
+    "cpu_bits": "c1f46834901bc870",
+    "equal": true
+  },
+  {
+    "case": 362,
+    "gpu": -37192352946.8456,
+    "gpu_bits": "c22151ac8965b0f2",
+    "cpu_bits": "c22151ac8965b0f2",
+    "equal": true
+  },
+  {
+    "case": 363,
+    "gpu": -22886489475.871567,
+    "gpu_bits": "c2155090760f7c7c",
+    "cpu_bits": "c2155090760f7c7c",
+    "equal": true
+  },
+  {
+    "case": 364,
+    "gpu": -64655524009.13548,
+    "gpu_bits": "c22e1b8a0152455e",
+    "cpu_bits": "c22e1b8a0152455e",
+    "equal": true
+  },
+  {
+    "case": 365,
+    "gpu": -10584646840.079224,
+    "gpu_bits": "c203b72725c0a240",
+    "cpu_bits": "c203b72725c0a240",
+    "equal": true
+  },
+  {
+    "case": 366,
+    "gpu": -41921988216.94905,
+    "gpu_bits": "c223857d8cf1e5ea",
+    "cpu_bits": "c223857d8cf1e5ea",
+    "equal": true
+  },
+  {
+    "case": 367,
+    "gpu": 48135644579.92204,
+    "gpu_bits": "42266a374b47d816",
+    "cpu_bits": "42266a374b47d816",
+    "equal": true
+  },
+  {
+    "case": 368,
+    "gpu": 23031748016.26068,
+    "gpu_bits": "4215733256c10af0",
+    "cpu_bits": "4215733256c10af0",
+    "equal": true
+  },
+  {
+    "case": 369,
+    "gpu": -63140808979.853,
+    "gpu_bits": "c22d66f89227b4bc",
+    "cpu_bits": "c22d66f89227b4bc",
+    "equal": true
+  },
+  {
+    "case": 370,
+    "gpu": 10684398487.77047,
+    "gpu_bits": "4203e6b7dcbe29ec",
+    "cpu_bits": "4203e6b7dcbe29ec",
+    "equal": true
+  },
+  {
+    "case": 371,
+    "gpu": -73961259240.26033,
+    "gpu_bits": "c231386f40e842a5",
+    "cpu_bits": "c231386f40e842a5",
+    "equal": true
+  },
+  {
+    "case": 372,
+    "gpu": 42479823065.99289,
+    "gpu_bits": "4223c7fd51b3fc5c",
+    "cpu_bits": "4223c7fd51b3fc5c",
+    "equal": true
+  },
+  {
+    "case": 373,
+    "gpu": 26956718166.94464,
+    "gpu_bits": "42191afb815bc750",
+    "cpu_bits": "42191afb815bc750",
+    "equal": true
+  },
+  {
+    "case": 374,
+    "gpu": -22050658930.59038,
+    "gpu_bits": "c214894969ca5c8d",
+    "cpu_bits": "c214894969ca5c8d",
+    "equal": true
+  },
+  {
+    "case": 375,
+    "gpu": -24311451148.649193,
+    "gpu_bits": "c216a44d383298c6",
+    "cpu_bits": "c216a44d383298c6",
+    "equal": true
+  },
+  {
+    "case": 376,
+    "gpu": 32690101903.21663,
+    "gpu_bits": "421e71ed7a3cddd4",
+    "cpu_bits": "421e71ed7a3cddd4",
+    "equal": true
+  },
+  {
+    "case": 377,
+    "gpu": -7384755798.3871155,
+    "gpu_bits": "c1fb82a6e56631a0",
+    "cpu_bits": "c1fb82a6e56631a0",
+    "equal": true
+  },
+  {
+    "case": 378,
+    "gpu": -35372508510.47179,
+    "gpu_bits": "c22078bb4abcf18e",
+    "cpu_bits": "c22078bb4abcf18e",
+    "equal": true
+  },
+  {
+    "case": 379,
+    "gpu": 47678146590.05182,
+    "gpu_bits": "422633ad903c1a88",
+    "cpu_bits": "422633ad903c1a88",
+    "equal": true
+  },
+  {
+    "case": 380,
+    "gpu": -6977262162.614067,
+    "gpu_bits": "c1f9fe092529d338",
+    "cpu_bits": "c1f9fe092529d338",
+    "equal": true
+  },
+  {
+    "case": 381,
+    "gpu": -69830862467.42581,
+    "gpu_bits": "c230423e66836d02",
+    "cpu_bits": "c230423e66836d02",
+    "equal": true
+  },
+  {
+    "case": 382,
+    "gpu": 18142126080.42938,
+    "gpu_bits": "4210e56b8001b7af",
+    "cpu_bits": "4210e56b8001b7af",
+    "equal": true
+  },
+  {
+    "case": 383,
+    "gpu": 49333692833.26728,
+    "gpu_bits": "4226f908d34288d9",
+    "cpu_bits": "4226f908d34288d9",
+    "equal": true
+  },
+  {
+    "case": 384,
+    "gpu": -28840406173.037567,
+    "gpu_bits": "c21adc16b2742678",
+    "cpu_bits": "c21adc16b2742678",
+    "equal": true
+  },
+  {
+    "case": 385,
+    "gpu": -63035419708.504364,
+    "gpu_bits": "c22d5a685879023c",
+    "cpu_bits": "c22d5a685879023c",
+    "equal": true
+  },
+  {
+    "case": 386,
+    "gpu": 1662742510.7192001,
+    "gpu_bits": "41d8c6dbfbae0760",
+    "cpu_bits": "41d8c6dbfbae0760",
+    "equal": true
+  },
+  {
+    "case": 387,
+    "gpu": -11388134135.292381,
+    "gpu_bits": "c205364917ba56cc",
+    "cpu_bits": "c205364917ba56cc",
+    "equal": true
+  },
+  {
+    "case": 388,
+    "gpu": 45019365026.59237,
+    "gpu_bits": "4224f6b9fd452f4b",
+    "cpu_bits": "4224f6b9fd452f4b",
+    "equal": true
+  },
+  {
+    "case": 389,
+    "gpu": -48751216090.37283,
+    "gpu_bits": "c226b3990bb4bee4",
+    "cpu_bits": "c226b3990bb4bee4",
+    "equal": true
+  },
+  {
+    "case": 390,
+    "gpu": 21576021275.283783,
+    "gpu_bits": "4214181fd46d2298",
+    "cpu_bits": "4214181fd46d2298",
+    "equal": true
+  },
+  {
+    "case": 391,
+    "gpu": -32957038147.934605,
+    "gpu_bits": "c21eb191f90fbd09",
+    "cpu_bits": "c21eb191f90fbd09",
+    "equal": true
+  },
+  {
+    "case": 392,
+    "gpu": 41016449367.95949,
+    "gpu_bits": "4223198ab2afeb42",
+    "cpu_bits": "4223198ab2afeb42",
+    "equal": true
+  },
+  {
+    "case": 393,
+    "gpu": 53780012010.357285,
+    "gpu_bits": "42290b13b7d4b6ee",
+    "cpu_bits": "42290b13b7d4b6ee",
+    "equal": true
+  },
+  {
+    "case": 394,
+    "gpu": -7402988614.084816,
+    "gpu_bits": "c1fb940a44615b68",
+    "cpu_bits": "c1fb940a44615b68",
+    "equal": true
+  },
+  {
+    "case": 395,
+    "gpu": 38015962334.77101,
+    "gpu_bits": "4221b3db19bd8ac2",
+    "cpu_bits": "4221b3db19bd8ac2",
+    "equal": true
+  },
+  {
+    "case": 396,
+    "gpu": -8604109751.726067,
+    "gpu_bits": "c20006c25dbdcefc",
+    "cpu_bits": "c20006c25dbdcefc",
+    "equal": true
+  },
+  {
+    "case": 397,
+    "gpu": -24270075396.96457,
+    "gpu_bits": "c2169a6fd813dbb8",
+    "cpu_bits": "c2169a6fd813dbb8",
+    "equal": true
+  },
+  {
+    "case": 398,
+    "gpu": -33855845182.888863,
+    "gpu_bits": "c21f87dcccfb8e32",
+    "cpu_bits": "c21f87dcccfb8e32",
+    "equal": true
+  },
+  {
+    "case": 399,
+    "gpu": -47326096669.28682,
+    "gpu_bits": "c22609b5da3a92da",
+    "cpu_bits": "c22609b5da3a92da",
+    "equal": true
+  },
+  {
+    "case": 400,
+    "gpu": -44009622747.648994,
+    "gpu_bits": "c2247e5b19b74c49",
+    "cpu_bits": "c2247e5b19b74c49",
+    "equal": true
+  },
+  {
+    "case": 401,
+    "gpu": -30355281440.390034,
+    "gpu_bits": "c21c454358818f65",
+    "cpu_bits": "c21c454358818f65",
+    "equal": true
+  },
+  {
+    "case": 402,
+    "gpu": -47788586031.18734,
+    "gpu_bits": "c22640d7e85e5feb",
+    "cpu_bits": "c22640d7e85e5feb",
+    "equal": true
+  },
+  {
+    "case": 403,
+    "gpu": -34228346443.737434,
+    "gpu_bits": "c21fe0ac792ef322",
+    "cpu_bits": "c21fe0ac792ef322",
+    "equal": true
+  },
+  {
+    "case": 404,
+    "gpu": 54835427620.51378,
+    "gpu_bits": "422988e47249070e",
+    "cpu_bits": "422988e47249070e",
+    "equal": true
+  },
+  {
+    "case": 405,
+    "gpu": 17758119742.193317,
+    "gpu_bits": "421089dd9cf8c5f5",
+    "cpu_bits": "421089dd9cf8c5f5",
+    "equal": true
+  },
+  {
+    "case": 406,
+    "gpu": 908861356.2327957,
+    "gpu_bits": "41cb160fd61dcc40",
+    "cpu_bits": "41cb160fd61dcc40",
+    "equal": true
+  },
+  {
+    "case": 407,
+    "gpu": -29608725061.437443,
+    "gpu_bits": "c21b93452915bff1",
+    "cpu_bits": "c21b93452915bff1",
+    "equal": true
+  },
+  {
+    "case": 408,
+    "gpu": 19114311607.378113,
+    "gpu_bits": "4211cd34fedd8330",
+    "cpu_bits": "4211cd34fedd8330",
+    "equal": true
+  },
+  {
+    "case": 409,
+    "gpu": -20943121124.644817,
+    "gpu_bits": "c213813aab92944b",
+    "cpu_bits": "c213813aab92944b",
+    "equal": true
+  },
+  {
+    "case": 410,
+    "gpu": 737923260.8559723,
+    "gpu_bits": "41c5fde85e6d9080",
+    "cpu_bits": "41c5fde85e6d9080",
+    "equal": true
+  },
+  {
+    "case": 411,
+    "gpu": -2776682571.9802513,
+    "gpu_bits": "c1e4b01a097f5e38",
+    "cpu_bits": "c1e4b01a097f5e38",
+    "equal": true
+  },
+  {
+    "case": 412,
+    "gpu": -64242463789.040436,
+    "gpu_bits": "c22dea4c685a14b4",
+    "cpu_bits": "c22dea4c685a14b4",
+    "equal": true
+  },
+  {
+    "case": 413,
+    "gpu": -31190117601.91424,
+    "gpu_bits": "c21d0c4db387a82f",
+    "cpu_bits": "c21d0c4db387a82f",
+    "equal": true
+  },
+  {
+    "case": 414,
+    "gpu": 7711573849.523159,
+    "gpu_bits": "41fcba5475985edc",
+    "cpu_bits": "41fcba5475985edc",
+    "equal": true
+  },
+  {
+    "case": 415,
+    "gpu": 25948661680.26734,
+    "gpu_bits": "42182aa49ec111c2",
+    "cpu_bits": "42182aa49ec111c2",
+    "equal": true
+  },
+  {
+    "case": 416,
+    "gpu": 9803607077.408173,
+    "gpu_bits": "420242b9612b43f0",
+    "cpu_bits": "420242b9612b43f0",
+    "equal": true
+  },
+  {
+    "case": 417,
+    "gpu": 3996157711.818203,
+    "gpu_bits": "41edc610e1fa2eb8",
+    "cpu_bits": "41edc610e1fa2eb8",
+    "equal": true
+  },
+  {
+    "case": 418,
+    "gpu": -24934460213.324947,
+    "gpu_bits": "c21738d6acd54cbf",
+    "cpu_bits": "c21738d6acd54cbf",
+    "equal": true
+  },
+  {
+    "case": 419,
+    "gpu": 19837967792.226646,
+    "gpu_bits": "421279bd76c0e816",
+    "cpu_bits": "421279bd76c0e816",
+    "equal": true
+  },
+  {
+    "case": 420,
+    "gpu": -29302537972.393353,
+    "gpu_bits": "c21b4a44fbd192cb",
+    "cpu_bits": "c21b4a44fbd192cb",
+    "equal": true
+  },
+  {
+    "case": 421,
+    "gpu": -82750640853.72583,
+    "gpu_bits": "c233445292d5b9d0",
+    "cpu_bits": "c233445292d5b9d0",
+    "equal": true
+  },
+  {
+    "case": 422,
+    "gpu": -17266735129.230812,
+    "gpu_bits": "c21014b5e064ec5a",
+    "cpu_bits": "c21014b5e064ec5a",
+    "equal": true
+  },
+  {
+    "case": 423,
+    "gpu": -29097257335.26233,
+    "gpu_bits": "c21b1953a5dd0ca0",
+    "cpu_bits": "c21b1953a5dd0ca0",
+    "equal": true
+  },
+  {
+    "case": 424,
+    "gpu": -30499273075.0148,
+    "gpu_bits": "c21c6797e5cc0f28",
+    "cpu_bits": "c21c6797e5cc0f28",
+    "equal": true
+  },
+  {
+    "case": 425,
+    "gpu": -20966400341.387466,
+    "gpu_bits": "c21386c785558cc4",
+    "cpu_bits": "c21386c785558cc4",
+    "equal": true
+  },
+  {
+    "case": 426,
+    "gpu": -24023182449.670242,
+    "gpu_bits": "c2165f92b1c6ae54",
+    "cpu_bits": "c2165f92b1c6ae54",
+    "equal": true
+  },
+  {
+    "case": 427,
+    "gpu": 45285717625.75275,
+    "gpu_bits": "4225167a6cf38168",
+    "cpu_bits": "4225167a6cf38168",
+    "equal": true
+  },
+  {
+    "case": 428,
+    "gpu": -47989313097.40644,
+    "gpu_bits": "c22658c59c92d019",
+    "cpu_bits": "c22658c59c92d019",
+    "equal": true
+  },
+  {
+    "case": 429,
+    "gpu": 5497639417.827965,
+    "gpu_bits": "41f47af51f9d3f58",
+    "cpu_bits": "41f47af51f9d3f58",
+    "equal": true
+  },
+  {
+    "case": 430,
+    "gpu": 93262218577.98764,
+    "gpu_bits": "4235b6dc8551fcd6",
+    "cpu_bits": "4235b6dc8551fcd6",
+    "equal": true
+  },
+  {
+    "case": 431,
+    "gpu": 45743138918.6143,
+    "gpu_bits": "42254d01d0cd3a86",
+    "cpu_bits": "42254d01d0cd3a86",
+    "equal": true
+  },
+  {
+    "case": 432,
+    "gpu": -61659652853.82128,
+    "gpu_bits": "c22cb66745eba47f",
+    "cpu_bits": "c22cb66745eba47f",
+    "equal": true
+  },
+  {
+    "case": 433,
+    "gpu": -23943318062.537056,
+    "gpu_bits": "c2164c8828ba25f2",
+    "cpu_bits": "c2164c8828ba25f2",
+    "equal": true
+  },
+  {
+    "case": 434,
+    "gpu": 75681202070.88095,
+    "gpu_bits": "42319ef37f96e186",
+    "cpu_bits": "42319ef37f96e186",
+    "equal": true
+  },
+  {
+    "case": 435,
+    "gpu": 80247541740.12263,
+    "gpu_bits": "4232af204fec1f65",
+    "cpu_bits": "4232af204fec1f65",
+    "equal": true
+  },
+  {
+    "case": 436,
+    "gpu": -23968518435.197487,
+    "gpu_bits": "c216528a448cca3a",
+    "cpu_bits": "c216528a448cca3a",
+    "equal": true
+  },
+  {
+    "case": 437,
+    "gpu": 57691472712.86186,
+    "gpu_bits": "422add5c0691b946",
+    "cpu_bits": "422add5c0691b946",
+    "equal": true
+  },
+  {
+    "case": 438,
+    "gpu": 42846032273.00708,
+    "gpu_bits": "4223f3a5232203a0",
+    "cpu_bits": "4223f3a5232203a0",
+    "equal": true
+  },
+  {
+    "case": 439,
+    "gpu": -78127449138.67201,
+    "gpu_bits": "c23230c24432ac09",
+    "cpu_bits": "c23230c24432ac09",
+    "equal": true
+  },
+  {
+    "case": 440,
+    "gpu": -77219998180.31833,
+    "gpu_bits": "c231faaba9e4517e",
+    "cpu_bits": "c231faaba9e4517e",
+    "equal": true
+  },
+  {
+    "case": 441,
+    "gpu": -96888915487.71196,
+    "gpu_bits": "c2368f07861fb643",
+    "cpu_bits": "c2368f07861fb643",
+    "equal": true
+  },
+  {
+    "case": 442,
+    "gpu": 66015631342.29385,
+    "gpu_bits": "422ebdad2fdc9674",
+    "cpu_bits": "422ebdad2fdc9674",
+    "equal": true
+  },
+  {
+    "case": 443,
+    "gpu": 70589391158.33482,
+    "gpu_bits": "42306f74a13655b7",
+    "cpu_bits": "42306f74a13655b7",
+    "equal": true
+  },
+  {
+    "case": 444,
+    "gpu": -67654946387.765976,
+    "gpu_bits": "c22f81191ca7882e",
+    "cpu_bits": "c22f81191ca7882e",
+    "equal": true
+  },
+  {
+    "case": 445,
+    "gpu": 31547449934.42486,
+    "gpu_bits": "421d617f8939b30e",
+    "cpu_bits": "421d617f8939b30e",
+    "equal": true
+  },
+  {
+    "case": 446,
+    "gpu": 56783602257.49346,
+    "gpu_bits": "422a712204a2fca7",
+    "cpu_bits": "422a712204a2fca7",
+    "equal": true
+  },
+  {
+    "case": 447,
+    "gpu": -34895227942.92545,
+    "gpu_bits": "c2203fd5d84dd9d5",
+    "cpu_bits": "c2203fd5d84dd9d5",
+    "equal": true
+  },
+  {
+    "case": 448,
+    "gpu": 8847038093.675446,
+    "gpu_bits": "42007a98b46d6750",
+    "cpu_bits": "42007a98b46d6750",
+    "equal": true
+  },
+  {
+    "case": 449,
+    "gpu": 2110933756.2643967,
+    "gpu_bits": "41df7492bf10ebe0",
+    "cpu_bits": "41df7492bf10ebe0",
+    "equal": true
+  },
+  {
+    "case": 450,
+    "gpu": 74732692244.53206,
+    "gpu_bits": "4231666a63148835",
+    "cpu_bits": "4231666a63148835",
+    "equal": true
+  },
+  {
+    "case": 451,
+    "gpu": -12226271916.00534,
+    "gpu_bits": "c206c5f0d5600af0",
+    "cpu_bits": "c206c5f0d5600af0",
+    "equal": true
+  },
+  {
+    "case": 452,
+    "gpu": 50579386210.123825,
+    "gpu_bits": "42278d885ec43f66",
+    "cpu_bits": "42278d885ec43f66",
+    "equal": true
+  },
+  {
+    "case": 453,
+    "gpu": 45098948324.93807,
+    "gpu_bits": "42250036adc9e04b",
+    "cpu_bits": "42250036adc9e04b",
+    "equal": true
+  },
+  {
+    "case": 454,
+    "gpu": 6860564250.38765,
+    "gpu_bits": "41f98ebe71a633d0",
+    "cpu_bits": "41f98ebe71a633d0",
+    "equal": true
+  },
+  {
+    "case": 455,
+    "gpu": -11359917126.671974,
+    "gpu_bits": "c20528d4a2356034",
+    "cpu_bits": "c20528d4a2356034",
+    "equal": true
+  },
+  {
+    "case": 456,
+    "gpu": 30870365464.904495,
+    "gpu_bits": "421cc01194639e34",
+    "cpu_bits": "421cc01194639e34",
+    "equal": true
+  },
+  {
+    "case": 457,
+    "gpu": -37179707592.060745,
+    "gpu_bits": "c221502aa1901f1a",
+    "cpu_bits": "c221502aa1901f1a",
+    "equal": true
+  },
+  {
+    "case": 458,
+    "gpu": 8898172005.097954,
+    "gpu_bits": "420092faa328c89c",
+    "cpu_bits": "420092faa328c89c",
+    "equal": true
+  },
+  {
+    "case": 459,
+    "gpu": 7433850763.690865,
+    "gpu_bits": "41fbb178f8bb0dc8",
+    "cpu_bits": "41fbb178f8bb0dc8",
+    "equal": true
+  },
+  {
+    "case": 460,
+    "gpu": -41607195674.841385,
+    "gpu_bits": "c2235ff6d835aeca",
+    "cpu_bits": "c2235ff6d835aeca",
+    "equal": true
+  },
+  {
+    "case": 461,
+    "gpu": 5857200673.253075,
+    "gpu_bits": "41f5d1dca2140c98",
+    "cpu_bits": "41f5d1dca2140c98",
+    "equal": true
+  },
+  {
+    "case": 462,
+    "gpu": 86606487403.17416,
+    "gpu_bits": "42342a261f6b2c96",
+    "cpu_bits": "42342a261f6b2c96",
+    "equal": true
+  },
+  {
+    "case": 463,
+    "gpu": 30540818825.237083,
+    "gpu_bits": "421c717fa624f2c6",
+    "cpu_bits": "421c717fa624f2c6",
+    "equal": true
+  },
+  {
+    "case": 464,
+    "gpu": -20801692847.107597,
+    "gpu_bits": "c2135f8292bc6e2e",
+    "cpu_bits": "c2135f8292bc6e2e",
+    "equal": true
+  },
+  {
+    "case": 465,
+    "gpu": -27570654011.258633,
+    "gpu_bits": "c219ad5b2ced08d7",
+    "cpu_bits": "c219ad5b2ced08d7",
+    "equal": true
+  },
+  {
+    "case": 466,
+    "gpu": -51187293114.62761,
+    "gpu_bits": "c227d60037754156",
+    "cpu_bits": "c227d60037754156",
+    "equal": true
+  },
+  {
+    "case": 467,
+    "gpu": -14735299464.007858,
+    "gpu_bits": "c20b72569c401018",
+    "cpu_bits": "c20b72569c401018",
+    "equal": true
+  },
+  {
+    "case": 468,
+    "gpu": 17168209483.81623,
+    "gpu_bits": "420ffa70b25e87a4",
+    "cpu_bits": "420ffa70b25e87a4",
+    "equal": true
+  },
+  {
+    "case": 469,
+    "gpu": 88096940041.51706,
+    "gpu_bits": "423482fca009845e",
+    "cpu_bits": "423482fca009845e",
+    "equal": true
+  },
+  {
+    "case": 470,
+    "gpu": -18358127967.907837,
+    "gpu_bits": "c21118eb357fa1a0",
+    "cpu_bits": "c21118eb357fa1a0",
+    "equal": true
+  },
+  {
+    "case": 471,
+    "gpu": 10950843721.657463,
+    "gpu_bits": "420465c4ea4d427c",
+    "cpu_bits": "420465c4ea4d427c",
+    "equal": true
+  },
+  {
+    "case": 472,
+    "gpu": 99435227245.58113,
+    "gpu_bits": "423726cd286d94c5",
+    "cpu_bits": "423726cd286d94c5",
+    "equal": true
+  },
+  {
+    "case": 473,
+    "gpu": 46201425629.65972,
+    "gpu_bits": "422583a39dbb51c7",
+    "cpu_bits": "422583a39dbb51c7",
+    "equal": true
+  },
+  {
+    "case": 474,
+    "gpu": -11958862262.304337,
+    "gpu_bits": "c206466e0db26f48",
+    "cpu_bits": "c206466e0db26f48",
+    "equal": true
+  },
+  {
+    "case": 475,
+    "gpu": 19065958131.71872,
+    "gpu_bits": "4211c1adbbcedff8",
+    "cpu_bits": "4211c1adbbcedff8",
+    "equal": true
+  },
+  {
+    "case": 476,
+    "gpu": -8665489473.459358,
+    "gpu_bits": "c2002407020bacc4",
+    "cpu_bits": "c2002407020bacc4",
+    "equal": true
+  },
+  {
+    "case": 477,
+    "gpu": -50472474125.902405,
+    "gpu_bits": "c22780c9ac1bce08",
+    "cpu_bits": "c22780c9ac1bce08",
+    "equal": true
+  },
+  {
+    "case": 478,
+    "gpu": 21966016769.79334,
+    "gpu_bits": "4214751b44072c61",
+    "cpu_bits": "4214751b44072c61",
+    "equal": true
+  },
+  {
+    "case": 479,
+    "gpu": -13114675332.772629,
+    "gpu_bits": "c2086d9084262e58",
+    "cpu_bits": "c2086d9084262e58",
+    "equal": true
+  },
+  {
+    "case": 480,
+    "gpu": 78883664319.53757,
+    "gpu_bits": "42325dd531bf899e",
+    "cpu_bits": "42325dd531bf899e",
+    "equal": true
+  },
+  {
+    "case": 481,
+    "gpu": 40090558331.40832,
+    "gpu_bits": "4222ab2abef6d10f",
+    "cpu_bits": "4222ab2abef6d10f",
+    "equal": true
+  },
+  {
+    "case": 482,
+    "gpu": -23194768097.82076,
+    "gpu_bits": "c2159a104b874875",
+    "cpu_bits": "c2159a104b874875",
+    "equal": true
+  },
+  {
+    "case": 483,
+    "gpu": -11159802516.677643,
+    "gpu_bits": "c204c96894a56bd0",
+    "cpu_bits": "c204c96894a56bd0",
+    "equal": true
+  },
+  {
+    "case": 484,
+    "gpu": -18720933650.693462,
+    "gpu_bits": "c2116f6b1c4ac61b",
+    "cpu_bits": "c2116f6b1c4ac61b",
+    "equal": true
+  },
+  {
+    "case": 485,
+    "gpu": -75338800060.23889,
+    "gpu_bits": "c2318a8adbbc3d28",
+    "cpu_bits": "c2318a8adbbc3d28",
+    "equal": true
+  },
+  {
+    "case": 486,
+    "gpu": 48984238594.72257,
+    "gpu_bits": "4226cf60540571f5",
+    "cpu_bits": "4226cf60540571f5",
+    "equal": true
+  },
+  {
+    "case": 487,
+    "gpu": -39653439480.43879,
+    "gpu_bits": "c222770eeff0e0a9",
+    "cpu_bits": "c222770eeff0e0a9",
+    "equal": true
+  },
+  {
+    "case": 488,
+    "gpu": -13578876644.512527,
+    "gpu_bits": "c2094ae9b72419a8",
+    "cpu_bits": "c2094ae9b72419a8",
+    "equal": true
+  },
+  {
+    "case": 489,
+    "gpu": -54619248574.3188,
+    "gpu_bits": "c2296f1f2f7ca33a",
+    "cpu_bits": "c2296f1f2f7ca33a",
+    "equal": true
+  },
+  {
+    "case": 490,
+    "gpu": -43200893058.28829,
+    "gpu_bits": "c2241df2a104939b",
+    "cpu_bits": "c2241df2a104939b",
+    "equal": true
+  },
+  {
+    "case": 491,
+    "gpu": -45372425691.54954,
+    "gpu_bits": "c22520d08bb7195d",
+    "cpu_bits": "c22520d08bb7195d",
+    "equal": true
+  },
+  {
+    "case": 492,
+    "gpu": 61986881208.01618,
+    "gpu_bits": "422cdd697d700849",
+    "cpu_bits": "422cdd697d700849",
+    "equal": true
+  },
+  {
+    "case": 493,
+    "gpu": 13996486925.089008,
+    "gpu_bits": "420a120b8868b64a",
+    "cpu_bits": "420a120b8868b64a",
+    "equal": true
+  },
+  {
+    "case": 494,
+    "gpu": 55194378044.789795,
+    "gpu_bits": "4229b3aebe799460",
+    "cpu_bits": "4229b3aebe799460",
+    "equal": true
+  },
+  {
+    "case": 495,
+    "gpu": -68075943872.39328,
+    "gpu_bits": "c22fb348ef80c95c",
+    "cpu_bits": "c22fb348ef80c95c",
+    "equal": true
+  },
+  {
+    "case": 496,
+    "gpu": 35853571560.79133,
+    "gpu_bits": "4220b2142bd19529",
+    "cpu_bits": "4220b2142bd19529",
+    "equal": true
+  },
+  {
+    "case": 497,
+    "gpu": 62656508748.74788,
+    "gpu_bits": "422d2d3ce6997eea",
+    "cpu_bits": "422d2d3ce6997eea",
+    "equal": true
+  },
+  {
+    "case": 498,
+    "gpu": 43494624825.803925,
+    "gpu_bits": "422440f69c739b9c",
+    "cpu_bits": "422440f69c739b9c",
+    "equal": true
+  },
+  {
+    "case": 499,
+    "gpu": -22556904020.39084,
+    "gpu_bits": "c21501fc29519038",
+    "cpu_bits": "c21501fc29519038",
+    "equal": true
+  },
+  {
+    "case": 500,
+    "gpu": -3081130369.954712,
+    "gpu_bits": "c1e6f4ca303e8d00",
+    "cpu_bits": "c1e6f4ca303e8d00",
+    "equal": true
+  },
+  {
+    "case": 501,
+    "gpu": 13528893175.905464,
+    "gpu_bits": "4209331437bf3e64",
+    "cpu_bits": "4209331437bf3e64",
+    "equal": true
+  },
+  {
+    "case": 502,
+    "gpu": 20882263397.82273,
+    "gpu_bits": "421372b835974a7a",
+    "cpu_bits": "421372b835974a7a",
+    "equal": true
+  },
+  {
+    "case": 503,
+    "gpu": 22279659477.40049,
+    "gpu_bits": "4214bfe27f559a1a",
+    "cpu_bits": "4214bfe27f559a1a",
+    "equal": true
+  },
+  {
+    "case": 504,
+    "gpu": 52278009207.55633,
+    "gpu_bits": "422858063aef1cd7",
+    "cpu_bits": "422858063aef1cd7",
+    "equal": true
+  },
+  {
+    "case": 505,
+    "gpu": -65024018241.01661,
+    "gpu_bits": "c22e47778e820881",
+    "cpu_bits": "c22e47778e820881",
+    "equal": true
+  },
+  {
+    "case": 506,
+    "gpu": -51654474427.392044,
+    "gpu_bits": "c2280db17576c8ba",
+    "cpu_bits": "c2280db17576c8ba",
+    "equal": true
+  },
+  {
+    "case": 507,
+    "gpu": -42637842606.94784,
+    "gpu_bits": "c223dad3b15de54b",
+    "cpu_bits": "c223dad3b15de54b",
+    "equal": true
+  },
+  {
+    "case": 508,
+    "gpu": -53973720720.828156,
+    "gpu_bits": "c229222b3d21a804",
+    "cpu_bits": "c229222b3d21a804",
+    "equal": true
+  },
+  {
+    "case": 509,
+    "gpu": -79120270247.04129,
+    "gpu_bits": "c2326bef83a70a92",
+    "cpu_bits": "c2326bef83a70a92",
+    "equal": true
+  },
+  {
+    "case": 510,
+    "gpu": 12665433287.063484,
+    "gpu_bits": "4207975966388204",
+    "cpu_bits": "4207975966388204",
+    "equal": true
+  },
+  {
+    "case": 511,
+    "gpu": -17569947919.209854,
+    "gpu_bits": "c2105d00843cd6e4",
+    "cpu_bits": "c2105d00843cd6e4",
+    "equal": true
+  },
+  {
+    "case": 512,
+    "gpu": 68838717768.3228,
+    "gpu_bits": "4230071b794852a3",
+    "cpu_bits": "4230071b794852a3",
+    "equal": true
+  },
+  {
+    "case": 513,
+    "gpu": -94049941516.05748,
+    "gpu_bits": "c235e5d0380c0eb7",
+    "cpu_bits": "c235e5d0380c0eb7",
+    "equal": true
+  },
+  {
+    "case": 514,
+    "gpu": -9812905522.9501,
+    "gpu_bits": "c2024728719799ce",
+    "cpu_bits": "c2024728719799ce",
+    "equal": true
+  },
+  {
+    "case": 515,
+    "gpu": 46404568999.82491,
+    "gpu_bits": "42259bdb0f4fa65b",
+    "cpu_bits": "42259bdb0f4fa65b",
+    "equal": true
+  },
+  {
+    "case": 516,
+    "gpu": -25879260125.357628,
+    "gpu_bits": "c2181a18af756e36",
+    "cpu_bits": "c2181a18af756e36",
+    "equal": true
+  },
+  {
+    "case": 517,
+    "gpu": 47523002906.71822,
+    "gpu_bits": "4226212ef4356fbb",
+    "cpu_bits": "4226212ef4356fbb",
+    "equal": true
+  },
+  {
+    "case": 518,
+    "gpu": 3619201737.8458977,
+    "gpu_bits": "41eaf714593b1198",
+    "cpu_bits": "41eaf714593b1198",
+    "equal": true
+  },
+  {
+    "case": 519,
+    "gpu": 10155630905.395226,
+    "gpu_bits": "4202ea9509cb296c",
+    "cpu_bits": "4202ea9509cb296c",
+    "equal": true
+  },
+  {
+    "case": 520,
+    "gpu": -41661035107.751976,
+    "gpu_bits": "c2236661e4c78103",
+    "cpu_bits": "c2236661e4c78103",
+    "equal": true
+  },
+  {
+    "case": 521,
+    "gpu": -24338157899.696438,
+    "gpu_bits": "c216aaab452ec927",
+    "cpu_bits": "c216aaab452ec927",
+    "equal": true
+  },
+  {
+    "case": 522,
+    "gpu": -75336109394.05093,
+    "gpu_bits": "c2318a61cd520d0a",
+    "cpu_bits": "c2318a61cd520d0a",
+    "equal": true
+  },
+  {
+    "case": 523,
+    "gpu": 41624241646.76097,
+    "gpu_bits": "422361ff0bdd859e",
+    "cpu_bits": "422361ff0bdd859e",
+    "equal": true
+  },
+  {
+    "case": 524,
+    "gpu": 7750706965.998047,
+    "gpu_bits": "41fcdfa6715ff800",
+    "cpu_bits": "41fcdfa6715ff800",
+    "equal": true
+  },
+  {
+    "case": 525,
+    "gpu": 80896518105.80365,
+    "gpu_bits": "4232d5cee7d9cdbc",
+    "cpu_bits": "4232d5cee7d9cdbc",
+    "equal": true
+  },
+  {
+    "case": 526,
+    "gpu": 29191229131.46997,
+    "gpu_bits": "421b2fbb3b2de140",
+    "cpu_bits": "421b2fbb3b2de140",
+    "equal": true
+  },
+  {
+    "case": 527,
+    "gpu": 15791832168.56739,
+    "gpu_bits": "420d6a21e3448a04",
+    "cpu_bits": "420d6a21e3448a04",
+    "equal": true
+  },
+  {
+    "case": 528,
+    "gpu": 157081417.2060318,
+    "gpu_bits": "41a2b9be92697d00",
+    "cpu_bits": "41a2b9be92697d00",
+    "equal": true
+  },
+  {
+    "case": 529,
+    "gpu": 63611215946.19403,
+    "gpu_bits": "422d9f0c40946358",
+    "cpu_bits": "422d9f0c40946358",
+    "equal": true
+  },
+  {
+    "case": 530,
+    "gpu": 9020045897.860641,
+    "gpu_bits": "4200cd17d24ee298",
+    "cpu_bits": "4200cd17d24ee298",
+    "equal": true
+  },
+  {
+    "case": 531,
+    "gpu": 52859469653.41953,
+    "gpu_bits": "42289d56feaad6cd",
+    "cpu_bits": "42289d56feaad6cd",
+    "equal": true
+  },
+  {
+    "case": 532,
+    "gpu": 23970153079.21975,
+    "gpu_bits": "421652ee09dce106",
+    "cpu_bits": "421652ee09dce106",
+    "equal": true
+  },
+  {
+    "case": 533,
+    "gpu": 2758885844.9838486,
+    "gpu_bits": "41e48e283a9f7bb0",
+    "cpu_bits": "41e48e283a9f7bb0",
+    "equal": true
+  },
+  {
+    "case": 534,
+    "gpu": -15630314025.483322,
+    "gpu_bits": "c20d1d1d514bddd8",
+    "cpu_bits": "c20d1d1d514bddd8",
+    "equal": true
+  },
+  {
+    "case": 535,
+    "gpu": -26415372477.75567,
+    "gpu_bits": "c21899ea62f705ce",
+    "cpu_bits": "c21899ea62f705ce",
+    "equal": true
+  },
+  {
+    "case": 536,
+    "gpu": -4572366881.246521,
+    "gpu_bits": "c1f1088c8213f1c0",
+    "cpu_bits": "c1f1088c8213f1c0",
+    "equal": true
+  },
+  {
+    "case": 537,
+    "gpu": -7840059197.26667,
+    "gpu_bits": "c1fd34dcf3d44448",
+    "cpu_bits": "c1fd34dcf3d44448",
+    "equal": true
+  },
+  {
+    "case": 538,
+    "gpu": -16196249355.177673,
+    "gpu_bits": "c20e2af938596be0",
+    "cpu_bits": "c20e2af938596be0",
+    "equal": true
+  },
+  {
+    "case": 539,
+    "gpu": 15866649511.756927,
+    "gpu_bits": "420d8dcedd3e0e30",
+    "cpu_bits": "420d8dcedd3e0e30",
+    "equal": true
+  },
+  {
+    "case": 540,
+    "gpu": -25417916555.914673,
+    "gpu_bits": "c217ac1a822fa8a0",
+    "cpu_bits": "c217ac1a822fa8a0",
+    "equal": true
+  },
+  {
+    "case": 541,
+    "gpu": -26169946323.314175,
+    "gpu_bits": "c2185f66c34d41b7",
+    "cpu_bits": "c2185f66c34d41b7",
+    "equal": true
+  },
+  {
+    "case": 542,
+    "gpu": 30230715450.887787,
+    "gpu_bits": "421c279070eb8d18",
+    "cpu_bits": "421c279070eb8d18",
+    "equal": true
+  },
+  {
+    "case": 543,
+    "gpu": 29185024010.60235,
+    "gpu_bits": "421b2e40802a68ce",
+    "cpu_bits": "421b2e40802a68ce",
+    "equal": true
+  },
+  {
+    "case": 544,
+    "gpu": -13770229086.256767,
+    "gpu_bits": "c209a6282af20ddc",
+    "cpu_bits": "c209a6282af20ddc",
+    "equal": true
+  },
+  {
+    "case": 545,
+    "gpu": -78910816101.22421,
+    "gpu_bits": "c2325f737f653966",
+    "cpu_bits": "c2325f737f653966",
+    "equal": true
+  },
+  {
+    "case": 546,
+    "gpu": 32159220483.456657,
+    "gpu_bits": "421df35b0c0dd39e",
+    "cpu_bits": "421df35b0c0dd39e",
+    "equal": true
+  },
+  {
+    "case": 547,
+    "gpu": -31300582406.955612,
+    "gpu_bits": "c21d26a3f01bd28c",
+    "cpu_bits": "c21d26a3f01bd28c",
+    "equal": true
+  },
+  {
+    "case": 548,
+    "gpu": 53733456448.87053,
+    "gpu_bits": "42290586f481bdb6",
+    "cpu_bits": "42290586f481bdb6",
+    "equal": true
+  },
+  {
+    "case": 549,
+    "gpu": -29031368660.615532,
+    "gpu_bits": "c21b099e1f52764e",
+    "cpu_bits": "c21b099e1f52764e",
+    "equal": true
+  },
+  {
+    "case": 550,
+    "gpu": 64466959204.07832,
+    "gpu_bits": "422e050f76c8281a",
+    "cpu_bits": "422e050f76c8281a",
+    "equal": true
+  },
+  {
+    "case": 551,
+    "gpu": -30302936721.32197,
+    "gpu_bits": "c21c38c87a4549b3",
+    "cpu_bits": "c21c38c87a4549b3",
+    "equal": true
+  },
+  {
+    "case": 552,
+    "gpu": -58978933293.7757,
+    "gpu_bits": "c22b76d6345b8d29",
+    "cpu_bits": "c22b76d6345b8d29",
+    "equal": true
+  },
+  {
+    "case": 553,
+    "gpu": -24421170176.588326,
+    "gpu_bits": "c216be75f0025a72",
+    "cpu_bits": "c216be75f0025a72",
+    "equal": true
+  },
+  {
+    "case": 554,
+    "gpu": 25917165963.7351,
+    "gpu_bits": "42182322462ef0be",
+    "cpu_bits": "42182322462ef0be",
+    "equal": true
+  },
+  {
+    "case": 555,
+    "gpu": -67962138306.87161,
+    "gpu_bits": "c22fa5b7dd85be44",
+    "cpu_bits": "c22fa5b7dd85be44",
+    "equal": true
+  },
+  {
+    "case": 556,
+    "gpu": 22866086053.78736,
+    "gpu_bits": "42154bb322972642",
+    "cpu_bits": "42154bb322972642",
+    "equal": true
+  },
+  {
+    "case": 557,
+    "gpu": 46752279359.311745,
+    "gpu_bits": "4225c54e567e9f9d",
+    "cpu_bits": "4225c54e567e9f9d",
+    "equal": true
+  },
+  {
+    "case": 558,
+    "gpu": -95112366164.4236,
+    "gpu_bits": "c236252388546c71",
+    "cpu_bits": "c236252388546c71",
+    "equal": true
+  },
+  {
+    "case": 559,
+    "gpu": 17202804121.997345,
+    "gpu_bits": "42100577d667fd48",
+    "cpu_bits": "42100577d667fd48",
+    "equal": true
+  },
+  {
+    "case": 560,
+    "gpu": 32598086630.71138,
+    "gpu_bits": "421e5bfd4f9ad874",
+    "cpu_bits": "421e5bfd4f9ad874",
+    "equal": true
+  },
+  {
+    "case": 561,
+    "gpu": -3320691807.6365433,
+    "gpu_bits": "c1e8bdb78bf45e90",
+    "cpu_bits": "c1e8bdb78bf45e90",
+    "equal": true
+  },
+  {
+    "case": 562,
+    "gpu": -14047724371.837196,
+    "gpu_bits": "c20a2a7a1a9eb294",
+    "cpu_bits": "c20a2a7a1a9eb294",
+    "equal": true
+  },
+  {
+    "case": 563,
+    "gpu": -14199990742.850098,
+    "gpu_bits": "c20a73154eb6cd00",
+    "cpu_bits": "c20a73154eb6cd00",
+    "equal": true
+  },
+  {
+    "case": 564,
+    "gpu": 6227269558.809494,
+    "gpu_bits": "41f732c97b6cf3b0",
+    "cpu_bits": "41f732c97b6cf3b0",
+    "equal": true
+  },
+  {
+    "case": 565,
+    "gpu": -55068719493.41948,
+    "gpu_bits": "c229a4b3f30ad6c6",
+    "cpu_bits": "c229a4b3f30ad6c6",
+    "equal": true
+  },
+  {
+    "case": 566,
+    "gpu": -7598995441.189289,
+    "gpu_bits": "c1fc4ef77f130754",
+    "cpu_bits": "c1fc4ef77f130754",
+    "equal": true
+  },
+  {
+    "case": 567,
+    "gpu": -33766199544.498608,
+    "gpu_bits": "c21f727d43e1fe93",
+    "cpu_bits": "c21f727d43e1fe93",
+    "equal": true
+  },
+  {
+    "case": 568,
+    "gpu": -34166737633.193466,
+    "gpu_bits": "c21fd1fc2b84c61c",
+    "cpu_bits": "c21fd1fc2b84c61c",
+    "equal": true
+  },
+  {
+    "case": 569,
+    "gpu": -1755478265.2081451,
+    "gpu_bits": "c1da289e3e4d5240",
+    "cpu_bits": "c1da289e3e4d5240",
+    "equal": true
+  },
+  {
+    "case": 570,
+    "gpu": 59313632064.162254,
+    "gpu_bits": "422b9ebc66805313",
+    "cpu_bits": "422b9ebc66805313",
+    "equal": true
+  },
+  {
+    "case": 571,
+    "gpu": -56191261042.43785,
+    "gpu_bits": "c22a2a8532e4e02e",
+    "cpu_bits": "c22a2a8532e4e02e",
+    "equal": true
+  },
+  {
+    "case": 572,
+    "gpu": -68456588764.387726,
+    "gpu_bits": "c22fe0a94bb8c684",
+    "cpu_bits": "c22fe0a94bb8c684",
+    "equal": true
+  },
+  {
+    "case": 573,
+    "gpu": -57609665108.11423,
+    "gpu_bits": "c22ad39b74a83a7c",
+    "cpu_bits": "c22ad39b74a83a7c",
+    "equal": true
+  },
+  {
+    "case": 574,
+    "gpu": 91019118753.26997,
+    "gpu_bits": "4235312988a1451d",
+    "cpu_bits": "4235312988a1451d",
+    "equal": true
+  },
+  {
+    "case": 575,
+    "gpu": -22504009223.333252,
+    "gpu_bits": "c214f55fb81d5540",
+    "cpu_bits": "c214f55fb81d5540",
+    "equal": true
+  },
+  {
+    "case": 576,
+    "gpu": 6371957199.829182,
+    "gpu_bits": "41f7bcc59cfd4454",
+    "cpu_bits": "41f7bcc59cfd4454",
+    "equal": true
+  },
+  {
+    "case": 577,
+    "gpu": 2682524530.023529,
+    "gpu_bits": "41e3fc826e40c0c0",
+    "cpu_bits": "41e3fc826e40c0c0",
+    "equal": true
+  },
+  {
+    "case": 578,
+    "gpu": -55213807361.444305,
+    "gpu_bits": "c229b5ffae02e37c",
+    "cpu_bits": "c229b5ffae02e37c",
+    "equal": true
+  },
+  {
+    "case": 579,
+    "gpu": 41676273870.30063,
+    "gpu_bits": "42236832f19c99ec",
+    "cpu_bits": "42236832f19c99ec",
+    "equal": true
+  },
+  {
+    "case": 580,
+    "gpu": 2273757359.247036,
+    "gpu_bits": "41e0f0d915e7e7b8",
+    "cpu_bits": "41e0f0d915e7e7b8",
+    "equal": true
+  },
+  {
+    "case": 581,
+    "gpu": -762560406.5225296,
+    "gpu_bits": "c1c6b9dfcb42e240",
+    "cpu_bits": "c1c6b9dfcb42e240",
+    "equal": true
+  },
+  {
+    "case": 582,
+    "gpu": -18896951253.831875,
+    "gpu_bits": "c21199625f5753d7",
+    "cpu_bits": "c21199625f5753d7",
+    "equal": true
+  },
+  {
+    "case": 583,
+    "gpu": -22637732682.218437,
+    "gpu_bits": "c21515418d28dfae",
+    "cpu_bits": "c21515418d28dfae",
+    "equal": true
+  },
+  {
+    "case": 584,
+    "gpu": 24712602683.4226,
+    "gpu_bits": "421703f190edb0be",
+    "cpu_bits": "421703f190edb0be",
+    "equal": true
+  },
+  {
+    "case": 585,
+    "gpu": -31374029669.99485,
+    "gpu_bits": "c21d3826cd97faba",
+    "cpu_bits": "c21d3826cd97faba",
+    "equal": true
+  },
+  {
+    "case": 586,
+    "gpu": -10581065880.4031,
+    "gpu_bits": "c203b57204c3398c",
+    "cpu_bits": "c203b57204c3398c",
+    "equal": true
+  },
+  {
+    "case": 587,
+    "gpu": 64415999934.45915,
+    "gpu_bits": "422dfefc4f7ceb16",
+    "cpu_bits": "422dfefc4f7ceb16",
+    "equal": true
+  },
+  {
+    "case": 588,
+    "gpu": 67999277652.658936,
+    "gpu_bits": "422faa2544a95160",
+    "cpu_bits": "422faa2544a95160",
+    "equal": true
+  },
+  {
+    "case": 589,
+    "gpu": -22283156680.242073,
+    "gpu_bits": "c214c0b7f320f7e2",
+    "cpu_bits": "c214c0b7f320f7e2",
+    "equal": true
+  },
+  {
+    "case": 590,
+    "gpu": 1672791960.1490555,
+    "gpu_bits": "41d8ed31e6098a20",
+    "cpu_bits": "41d8ed31e6098a20",
+    "equal": true
+  },
+  {
+    "case": 591,
+    "gpu": 44065888751.93777,
+    "gpu_bits": "4224851033dfe023",
+    "cpu_bits": "4224851033dfe023",
+    "equal": true
+  },
+  {
+    "case": 592,
+    "gpu": -14785507942.715607,
+    "gpu_bits": "c20b8a479335b990",
+    "cpu_bits": "c20b8a479335b990",
+    "equal": true
+  },
+  {
+    "case": 593,
+    "gpu": -43454399293.578606,
+    "gpu_bits": "c2243c2b067b283f",
+    "cpu_bits": "c2243c2b067b283f",
+    "equal": true
+  },
+  {
+    "case": 594,
+    "gpu": -52796788181.10396,
+    "gpu_bits": "c22895de1baa353a",
+    "cpu_bits": "c22895de1baa353a",
+    "equal": true
+  },
+  {
+    "case": 595,
+    "gpu": 72287017309.39684,
+    "gpu_bits": "4230d4a4595d6597",
+    "cpu_bits": "4230d4a4595d6597",
+    "equal": true
+  },
+  {
+    "case": 596,
+    "gpu": 13948284245.864357,
+    "gpu_bits": "4209fb0f6aaeea34",
+    "cpu_bits": "4209fb0f6aaeea34",
+    "equal": true
+  },
+  {
+    "case": 597,
+    "gpu": 33471668736.97296,
+    "gpu_bits": "421f2c448803e450",
+    "cpu_bits": "421f2c448803e450",
+    "equal": true
+  },
+  {
+    "case": 598,
+    "gpu": -10672913060.745018,
+    "gpu_bits": "c203e13dd525f5cc",
+    "cpu_bits": "c203e13dd525f5cc",
+    "equal": true
+  },
+  {
+    "case": 599,
+    "gpu": 56115209761.88419,
+    "gpu_bits": "422a21744c43c4b5",
+    "cpu_bits": "422a21744c43c4b5",
+    "equal": true
+  },
+  {
+    "case": 600,
+    "gpu": 54766003122.943825,
+    "gpu_bits": "4229809dc765e33d",
+    "cpu_bits": "4229809dc765e33d",
+    "equal": true
+  },
+  {
+    "case": 601,
+    "gpu": 32217337068.62446,
+    "gpu_bits": "421e013633b27f72",
+    "cpu_bits": "421e013633b27f72",
+    "equal": true
+  },
+  {
+    "case": 602,
+    "gpu": -11874461895.504997,
+    "gpu_bits": "c2061e2f463c0a3c",
+    "cpu_bits": "c2061e2f463c0a3c",
+    "equal": true
+  },
+  {
+    "case": 603,
+    "gpu": 3207311410.073227,
+    "gpu_bits": "41e7e576064257e0",
+    "cpu_bits": "41e7e576064257e0",
+    "equal": true
+  },
+  {
+    "case": 604,
+    "gpu": 63839838865.517426,
+    "gpu_bits": "422dba4d452308ec",
+    "cpu_bits": "422dba4d452308ec",
+    "equal": true
+  },
+  {
+    "case": 605,
+    "gpu": -66991842696.259094,
+    "gpu_bits": "c22f320ccb1084a8",
+    "cpu_bits": "c22f320ccb1084a8",
+    "equal": true
+  },
+  {
+    "case": 606,
+    "gpu": -31749898771.644844,
+    "gpu_bits": "c21d91c4084e9452",
+    "cpu_bits": "c21d91c4084e9452",
+    "equal": true
+  },
+  {
+    "case": 607,
+    "gpu": 45114297303.151825,
+    "gpu_bits": "4225020b17ae4dbc",
+    "cpu_bits": "4225020b17ae4dbc",
+    "equal": true
+  },
+  {
+    "case": 608,
+    "gpu": -61456523695.70296,
+    "gpu_bits": "c22c9e30435f67ea",
+    "cpu_bits": "c22c9e30435f67ea",
+    "equal": true
+  },
+  {
+    "case": 609,
+    "gpu": -7603279498.936691,
+    "gpu_bits": "c1fc530d68aefcb0",
+    "cpu_bits": "c1fc530d68aefcb0",
+    "equal": true
+  },
+  {
+    "case": 610,
+    "gpu": 15575121517.386723,
+    "gpu_bits": "420d02cbf36b1802",
+    "cpu_bits": "420d02cbf36b1802",
+    "equal": true
+  },
+  {
+    "case": 611,
+    "gpu": 12511254970.603481,
+    "gpu_bits": "42074dd4cdd4d3ee",
+    "cpu_bits": "42074dd4cdd4d3ee",
+    "equal": true
+  },
+  {
+    "case": 612,
+    "gpu": -37286776991.72143,
+    "gpu_bits": "c2215cee213f715f",
+    "cpu_bits": "c2215cee213f715f",
+    "equal": true
+  },
+  {
+    "case": 613,
+    "gpu": -56017603608.400444,
+    "gpu_bits": "c22a15d19830cd07",
+    "cpu_bits": "c22a15d19830cd07",
+    "equal": true
+  },
+  {
+    "case": 614,
+    "gpu": 68657916902.14574,
+    "gpu_bits": "422ff8a957cc4a9e",
+    "cpu_bits": "422ff8a957cc4a9e",
+    "equal": true
+  },
+  {
+    "case": 615,
+    "gpu": -13024052368.070824,
+    "gpu_bits": "c208425a2480910c",
+    "cpu_bits": "c208425a2480910c",
+    "equal": true
+  },
+  {
+    "case": 616,
+    "gpu": 70363492768.71916,
+    "gpu_bits": "423061fdb1a0b81b",
+    "cpu_bits": "423061fdb1a0b81b",
+    "equal": true
+  },
+  {
+    "case": 617,
+    "gpu": 57884921412.439316,
+    "gpu_bits": "422af46b9c88e0ee",
+    "cpu_bits": "422af46b9c88e0ee",
+    "equal": true
+  },
+  {
+    "case": 618,
+    "gpu": -80556633640.72363,
+    "gpu_bits": "c232c18cae28b940",
+    "cpu_bits": "c232c18cae28b940",
+    "equal": true
+  },
+  {
+    "case": 619,
+    "gpu": 15008874195.470596,
+    "gpu_bits": "420bf4c9f69bc3c8",
+    "cpu_bits": "420bf4c9f69bc3c8",
+    "equal": true
+  },
+  {
+    "case": 620,
+    "gpu": 27599963925.63468,
+    "gpu_bits": "4219b4581c5689ea",
+    "cpu_bits": "4219b4581c5689ea",
+    "equal": true
+  },
+  {
+    "case": 621,
+    "gpu": -43388728629.74371,
+    "gpu_bits": "c2243456ea6b7cc8",
+    "cpu_bits": "c2243456ea6b7cc8",
+    "equal": true
+  },
+  {
+    "case": 622,
+    "gpu": -44373200297.92297,
+    "gpu_bits": "c224a9b29b53d890",
+    "cpu_bits": "c224a9b29b53d890",
+    "equal": true
+  },
+  {
+    "case": 623,
+    "gpu": -18941517563.400288,
+    "gpu_bits": "c211a4027bed99e5",
+    "cpu_bits": "c211a4027bed99e5",
+    "equal": true
+  },
+  {
+    "case": 624,
+    "gpu": 4439332445.133476,
+    "gpu_bits": "41f089ad65d222b8",
+    "cpu_bits": "41f089ad65d222b8",
+    "equal": true
+  },
+  {
+    "case": 625,
+    "gpu": 12383286048.49393,
+    "gpu_bits": "420710cf9903f392",
+    "cpu_bits": "420710cf9903f392",
+    "equal": true
+  },
+  {
+    "case": 626,
+    "gpu": 4404259606.560871,
+    "gpu_bits": "41f0683ab168f954",
+    "cpu_bits": "41f0683ab168f954",
+    "equal": true
+  },
+  {
+    "case": 627,
+    "gpu": 52745447216.17949,
+    "gpu_bits": "42288fbf4e605be6",
+    "cpu_bits": "42288fbf4e605be6",
+    "equal": true
+  },
+  {
+    "case": 628,
+    "gpu": -9788649784.04522,
+    "gpu_bits": "c2023b9789c05c9c",
+    "cpu_bits": "c2023b9789c05c9c",
+    "equal": true
+  },
+  {
+    "case": 629,
+    "gpu": 27795765868.85682,
+    "gpu_bits": "4219e306e9b36d62",
+    "cpu_bits": "4219e306e9b36d62",
+    "equal": true
+  },
+  {
+    "case": 630,
+    "gpu": 13629660066.00415,
+    "gpu_bits": "42096320dd100880",
+    "cpu_bits": "42096320dd100880",
+    "equal": true
+  },
+  {
+    "case": 631,
+    "gpu": -69082211617.53232,
+    "gpu_bits": "c230159ee5218846",
+    "cpu_bits": "c230159ee5218846",
+    "equal": true
+  },
+  {
+    "case": 632,
+    "gpu": 71466437136.06093,
+    "gpu_bits": "4230a3bb4a100f99",
+    "cpu_bits": "4230a3bb4a100f99",
+    "equal": true
+  },
+  {
+    "case": 633,
+    "gpu": 2893541120.230377,
+    "gpu_bits": "41e58efde0075f40",
+    "cpu_bits": "41e58efde0075f40",
+    "equal": true
+  },
+  {
+    "case": 634,
+    "gpu": 62570261357.41205,
+    "gpu_bits": "422d22f4d6dad2f8",
+    "cpu_bits": "422d22f4d6dad2f8",
+    "equal": true
+  },
+  {
+    "case": 635,
+    "gpu": -8722428186.430885,
+    "gpu_bits": "c2003f2d88d37274",
+    "cpu_bits": "c2003f2d88d37274",
+    "equal": true
+  },
+  {
+    "case": 636,
+    "gpu": 43877155930.57186,
+    "gpu_bits": "42246e9088b524cb",
+    "cpu_bits": "42246e9088b524cb",
+    "equal": true
+  },
+  {
+    "case": 637,
+    "gpu": 783421451.3743973,
+    "gpu_bits": "41c7590805afec40",
+    "cpu_bits": "41c7590805afec40",
+    "equal": true
+  },
+  {
+    "case": 638,
+    "gpu": -80545315574.34686,
+    "gpu_bits": "c232c0dffaf658cc",
+    "cpu_bits": "c232c0dffaf658cc",
+    "equal": true
+  },
+  {
+    "case": 639,
+    "gpu": 5228018303.314083,
+    "gpu_bits": "41f379d3a7f5067c",
+    "cpu_bits": "41f379d3a7f5067c",
+    "equal": true
+  },
+  {
+    "case": 640,
+    "gpu": -62180159676.221176,
+    "gpu_bits": "c22cf473e178713e",
+    "cpu_bits": "c22cf473e178713e",
+    "equal": true
+  },
+  {
+    "case": 641,
+    "gpu": -10928776924.055656,
+    "gpu_bits": "c2045b3f36e071fc",
+    "cpu_bits": "c2045b3f36e071fc",
+    "equal": true
+  },
+  {
+    "case": 642,
+    "gpu": -1762967808.3284836,
+    "gpu_bits": "c1da4530401505e0",
+    "cpu_bits": "c1da4530401505e0",
+    "equal": true
+  },
+  {
+    "case": 643,
+    "gpu": 37304545596.34573,
+    "gpu_bits": "42215f0c6278b104",
+    "cpu_bits": "42215f0c6278b104",
+    "equal": true
+  },
+  {
+    "case": 644,
+    "gpu": 26415673181.676258,
+    "gpu_bits": "421899fcbd76b47d",
+    "cpu_bits": "421899fcbd76b47d",
+    "equal": true
+  },
+  {
+    "case": 645,
+    "gpu": -40745146660.413284,
+    "gpu_bits": "c222f9333248d39a",
+    "cpu_bits": "c222f9333248d39a",
+    "equal": true
+  },
+  {
+    "case": 646,
+    "gpu": 49040377453.28128,
+    "gpu_bits": "4226d6118cda9004",
+    "cpu_bits": "4226d6118cda9004",
+    "equal": true
+  },
+  {
+    "case": 647,
+    "gpu": 16176173384.79229,
+    "gpu_bits": "420e21668a46569c",
+    "cpu_bits": "420e21668a46569c",
+    "equal": true
+  },
+  {
+    "case": 648,
+    "gpu": -18584236874.54415,
+    "gpu_bits": "c2114ed3cd2a2d36",
+    "cpu_bits": "c2114ed3cd2a2d36",
+    "equal": true
+  },
+  {
+    "case": 649,
+    "gpu": -65172147866.23779,
+    "gpu_bits": "c22e59201d3479c0",
+    "cpu_bits": "c22e59201d3479c0",
+    "equal": true
+  },
+  {
+    "case": 650,
+    "gpu": 56333973301.03093,
+    "gpu_bits": "422a3b886e6a0fd6",
+    "cpu_bits": "422a3b886e6a0fd6",
+    "equal": true
+  },
+  {
+    "case": 651,
+    "gpu": 17079524202.248196,
+    "gpu_bits": "420fd026db51fc4e",
+    "cpu_bits": "420fd026db51fc4e",
+    "equal": true
+  },
+  {
+    "case": 652,
+    "gpu": -17272670064.817345,
+    "gpu_bits": "c21016201dc344f6",
+    "cpu_bits": "c21016201dc344f6",
+    "equal": true
+  },
+  {
+    "case": 653,
+    "gpu": 52628179888.4039,
+    "gpu_bits": "422881c49760cecc",
+    "cpu_bits": "422881c49760cecc",
+    "equal": true
+  },
+  {
+    "case": 654,
+    "gpu": -41124951607.27644,
+    "gpu_bits": "c2232679ec6e8d8a",
+    "cpu_bits": "c2232679ec6e8d8a",
+    "equal": true
+  },
+  {
+    "case": 655,
+    "gpu": -11439224449.147743,
+    "gpu_bits": "c2054ea5b4092e94",
+    "cpu_bits": "c2054ea5b4092e94",
+    "equal": true
+  },
+  {
+    "case": 656,
+    "gpu": -2299953002.2808456,
+    "gpu_bits": "c1e122cfed48fcb0",
+    "cpu_bits": "c1e122cfed48fcb0",
+    "equal": true
+  },
+  {
+    "case": 657,
+    "gpu": 43763278336.19342,
+    "gpu_bits": "422460fd44006308",
+    "cpu_bits": "422460fd44006308",
+    "equal": true
+  },
+  {
+    "case": 658,
+    "gpu": 37158330329.29084,
+    "gpu_bits": "42214d9e3fb294e9",
+    "cpu_bits": "42214d9e3fb294e9",
+    "equal": true
+  },
+  {
+    "case": 659,
+    "gpu": 10313213319.203896,
+    "gpu_bits": "420335b92c39a194",
+    "cpu_bits": "420335b92c39a194",
+    "equal": true
+  },
+  {
+    "case": 660,
+    "gpu": -18532064204.919388,
+    "gpu_bits": "c21142636f33ad74",
+    "cpu_bits": "c21142636f33ad74",
+    "equal": true
+  },
+  {
+    "case": 661,
+    "gpu": -6391889596.908329,
+    "gpu_bits": "c1f7cfc7ebce8884",
+    "cpu_bits": "c1f7cfc7ebce8884",
+    "equal": true
+  },
+  {
+    "case": 662,
+    "gpu": 34981431047.35215,
+    "gpu_bits": "42204a1c8e0eb44d",
+    "cpu_bits": "42204a1c8e0eb44d",
+    "equal": true
+  },
+  {
+    "case": 663,
+    "gpu": 24650013215.57628,
+    "gpu_bits": "4216f505687e4e1c",
+    "cpu_bits": "4216f505687e4e1c",
+    "equal": true
+  },
+  {
+    "case": 664,
+    "gpu": 25789149284.45964,
+    "gpu_bits": "4218049cc191d6ac",
+    "cpu_bits": "4218049cc191d6ac",
+    "equal": true
+  },
+  {
+    "case": 665,
+    "gpu": 137244788.25849152,
+    "gpu_bits": "41a05c60e8845900",
+    "cpu_bits": "41a05c60e8845900",
+    "equal": true
+  },
+  {
+    "case": 666,
+    "gpu": 9229455186.311195,
+    "gpu_bits": "420130f27a927d54",
+    "cpu_bits": "420130f27a927d54",
+    "equal": true
+  },
+  {
+    "case": 667,
+    "gpu": 6486766735.841839,
+    "gpu_bits": "41f82a4348fd782c",
+    "cpu_bits": "41f82a4348fd782c",
+    "equal": true
+  },
+  {
+    "case": 668,
+    "gpu": -18389413348.044926,
+    "gpu_bits": "c2112060b7902e01",
+    "cpu_bits": "c2112060b7902e01",
+    "equal": true
+  },
+  {
+    "case": 669,
+    "gpu": -8464478844.41177,
+    "gpu_bits": "c1ff885b27c6969c",
+    "cpu_bits": "c1ff885b27c6969c",
+    "equal": true
+  },
+  {
+    "case": 670,
+    "gpu": 22369419441.733284,
+    "gpu_bits": "4214d54902c6eee2",
+    "cpu_bits": "4214d54902c6eee2",
+    "equal": true
+  },
+  {
+    "case": 671,
+    "gpu": -13929956731.396355,
+    "gpu_bits": "c209f2522bdb2bbc",
+    "cpu_bits": "c209f2522bdb2bbc",
+    "equal": true
+  },
+  {
+    "case": 672,
+    "gpu": 95354687072.34021,
+    "gpu_bits": "423633950e605718",
+    "cpu_bits": "423633950e605718",
+    "equal": true
+  },
+  {
+    "case": 673,
+    "gpu": 56290702661.80916,
+    "gpu_bits": "422a365fea8b9e4a",
+    "cpu_bits": "422a365fea8b9e4a",
+    "equal": true
+  },
+  {
+    "case": 674,
+    "gpu": 5432236675.128357,
+    "gpu_bits": "41f43c95a8320dc0",
+    "cpu_bits": "41f43c95a8320dc0",
+    "equal": true
+  },
+  {
+    "case": 675,
+    "gpu": -30455384412.991726,
+    "gpu_bits": "c21c5d212573f787",
+    "cpu_bits": "c21c5d212573f787",
+    "equal": true
+  },
+  {
+    "case": 676,
+    "gpu": -6323840697.175552,
+    "gpu_bits": "c1f78ee26b92cf10",
+    "cpu_bits": "c1f78ee26b92cf10",
+    "equal": true
+  },
+  {
+    "case": 677,
+    "gpu": 6483811472.771793,
+    "gpu_bits": "41f82771c90c5944",
+    "cpu_bits": "41f82771c90c5944",
+    "equal": true
+  },
+  {
+    "case": 678,
+    "gpu": -6195077832.453655,
+    "gpu_bits": "c1f714162c87422c",
+    "cpu_bits": "c1f714162c87422c",
+    "equal": true
+  },
+  {
+    "case": 679,
+    "gpu": 35075464119.65051,
+    "gpu_bits": "42205552376f4d10",
+    "cpu_bits": "42205552376f4d10",
+    "equal": true
+  },
+  {
+    "case": 680,
+    "gpu": 21340524580.49034,
+    "gpu_bits": "4213dffa4091f61c",
+    "cpu_bits": "4213dffa4091f61c",
+    "equal": true
+  },
+  {
+    "case": 681,
+    "gpu": -15880864656.902298,
+    "gpu_bits": "c20d94961c8737e8",
+    "cpu_bits": "c20d94961c8737e8",
+    "equal": true
+  },
+  {
+    "case": 682,
+    "gpu": 92960422108.17395,
+    "gpu_bits": "4235a4df78dc2c88",
+    "cpu_bits": "4235a4df78dc2c88",
+    "equal": true
+  },
+  {
+    "case": 683,
+    "gpu": -72098405826.84596,
+    "gpu_bits": "c230c9665dc2d891",
+    "cpu_bits": "c230c9665dc2d891",
+    "equal": true
+  },
+  {
+    "case": 684,
+    "gpu": 30641183144.307526,
+    "gpu_bits": "421c896d66a13ae8",
+    "cpu_bits": "421c896d66a13ae8",
+    "equal": true
+  },
+  {
+    "case": 685,
+    "gpu": 76827337797.57558,
+    "gpu_bits": "4231e34424459359",
+    "cpu_bits": "4231e34424459359",
+    "equal": true
+  },
+  {
+    "case": 686,
+    "gpu": -43572535597.387314,
+    "gpu_bits": "c2244a40425ac64e",
+    "cpu_bits": "c2244a40425ac64e",
+    "equal": true
+  },
+  {
+    "case": 687,
+    "gpu": -13495056081.74236,
+    "gpu_bits": "c20922f1b68df05a",
+    "cpu_bits": "c20922f1b68df05a",
+    "equal": true
+  },
+  {
+    "case": 688,
+    "gpu": 53846578697.939224,
+    "gpu_bits": "422913032c13e0e2",
+    "cpu_bits": "422913032c13e0e2",
+    "equal": true
+  },
+  {
+    "case": 689,
+    "gpu": 54233329916.504715,
+    "gpu_bits": "4229411de1f9026a",
+    "cpu_bits": "4229411de1f9026a",
+    "equal": true
+  },
+  {
+    "case": 690,
+    "gpu": 34434343834.54334,
+    "gpu_bits": "422008e4c7351631",
+    "cpu_bits": "422008e4c7351631",
+    "equal": true
+  },
+  {
+    "case": 691,
+    "gpu": 5356720799.423767,
+    "gpu_bits": "41f3f49129f6c7c0",
+    "cpu_bits": "41f3f49129f6c7c0",
+    "equal": true
+  },
+  {
+    "case": 692,
+    "gpu": -41885956198.28528,
+    "gpu_bits": "c2238131f0cc9210",
+    "cpu_bits": "c2238131f0cc9210",
+    "equal": true
+  },
+  {
+    "case": 693,
+    "gpu": -17305554682.189438,
+    "gpu_bits": "c2101df73be8c1fc",
+    "cpu_bits": "c2101df73be8c1fc",
+    "equal": true
+  },
+  {
+    "case": 694,
+    "gpu": -37789503677.54851,
+    "gpu_bits": "c22198dc217b18d6",
+    "cpu_bits": "c22198dc217b18d6",
+    "equal": true
+  },
+  {
+    "case": 695,
+    "gpu": 4550074362.61232,
+    "gpu_bits": "41f0f349ffa9cc10",
+    "cpu_bits": "41f0f349ffa9cc10",
+    "equal": true
+  },
+  {
+    "case": 696,
+    "gpu": -20794896910.158924,
+    "gpu_bits": "c2135de3c838a2bd",
+    "cpu_bits": "c2135de3c838a2bd",
+    "equal": true
+  },
+  {
+    "case": 697,
+    "gpu": 14774996251.852371,
+    "gpu_bits": "420b854468ded1a8",
+    "cpu_bits": "420b854468ded1a8",
+    "equal": true
+  },
+  {
+    "case": 698,
+    "gpu": 18518872329.519787,
+    "gpu_bits": "42113f3e44261443",
+    "cpu_bits": "42113f3e44261443",
+    "equal": true
+  },
+  {
+    "case": 699,
+    "gpu": -42143792946.12561,
+    "gpu_bits": "c2239fee7e644050",
+    "cpu_bits": "c2239fee7e644050",
+    "equal": true
+  },
+  {
+    "case": 700,
+    "gpu": 38227293615.02085,
+    "gpu_bits": "4221cd0c6b5e0aad",
+    "cpu_bits": "4221cd0c6b5e0aad",
+    "equal": true
+  },
+  {
+    "case": 701,
+    "gpu": -60272417957.1071,
+    "gpu_bits": "c22c1108394a36d6",
+    "cpu_bits": "c22c1108394a36d6",
+    "equal": true
+  },
+  {
+    "case": 702,
+    "gpu": 65679455103.14166,
+    "gpu_bits": "422e9599e6fe4888",
+    "cpu_bits": "422e9599e6fe4888",
+    "equal": true
+  },
+  {
+    "case": 703,
+    "gpu": 13697105879.545387,
+    "gpu_bits": "42098349febc5cf4",
+    "cpu_bits": "42098349febc5cf4",
+    "equal": true
+  },
+  {
+    "case": 704,
+    "gpu": -77566284182.50583,
+    "gpu_bits": "c2320f4f9196817e",
+    "cpu_bits": "c2320f4f9196817e",
+    "equal": true
+  },
+  {
+    "case": 705,
+    "gpu": 34651797694.359825,
+    "gpu_bits": "422022d0f17cb83b",
+    "cpu_bits": "422022d0f17cb83b",
+    "equal": true
+  },
+  {
+    "case": 706,
+    "gpu": 21582586716.12639,
+    "gpu_bits": "421419b08d70816c",
+    "cpu_bits": "421419b08d70816c",
+    "equal": true
+  },
+  {
+    "case": 707,
+    "gpu": -9363097981.682014,
+    "gpu_bits": "c20170ac4bed74c4",
+    "cpu_bits": "c20170ac4bed74c4",
+    "equal": true
+  },
+  {
+    "case": 708,
+    "gpu": 54554584865.60617,
+    "gpu_bits": "42296769ce43365c",
+    "cpu_bits": "42296769ce43365c",
+    "equal": true
+  },
+  {
+    "case": 709,
+    "gpu": 47984583859.49838,
+    "gpu_bits": "422658354966ff2c",
+    "cpu_bits": "422658354966ff2c",
+    "equal": true
+  },
+  {
+    "case": 710,
+    "gpu": 72692678469.55902,
+    "gpu_bits": "4230ecd23f458f1c",
+    "cpu_bits": "4230ecd23f458f1c",
+    "equal": true
+  },
+  {
+    "case": 711,
+    "gpu": 56029351005.87546,
+    "gpu_bits": "422a173818bbc03c",
+    "cpu_bits": "422a173818bbc03c",
+    "equal": true
+  },
+  {
+    "case": 712,
+    "gpu": 8799852378.05584,
+    "gpu_bits": "42006418bad0725c",
+    "cpu_bits": "42006418bad0725c",
+    "equal": true
+  },
+  {
+    "case": 713,
+    "gpu": -14756435712.971031,
+    "gpu_bits": "c20b7c6ab807c4ac",
+    "cpu_bits": "c20b7c6ab807c4ac",
+    "equal": true
+  },
+  {
+    "case": 714,
+    "gpu": -8284550073.590694,
+    "gpu_bits": "c1fedcc33b99737c",
+    "cpu_bits": "c1fedcc33b99737c",
+    "equal": true
+  },
+  {
+    "case": 715,
+    "gpu": -44778240292.28489,
+    "gpu_bits": "c224d9fb724891dd",
+    "cpu_bits": "c224d9fb724891dd",
+    "equal": true
+  },
+  {
+    "case": 716,
+    "gpu": 10832896975.769806,
+    "gpu_bits": "42042d871e7e2890",
+    "cpu_bits": "42042d871e7e2890",
+    "equal": true
+  },
+  {
+    "case": 717,
+    "gpu": -55554374352.320496,
+    "gpu_bits": "c229de98f5a0a418",
+    "cpu_bits": "c229de98f5a0a418",
+    "equal": true
+  },
+  {
+    "case": 718,
+    "gpu": 20312881098.684517,
+    "gpu_bits": "4212eaf7df2abcf2",
+    "cpu_bits": "4212eaf7df2abcf2",
+    "equal": true
+  },
+  {
+    "case": 719,
+    "gpu": 12868307039.004234,
+    "gpu_bits": "4207f81642f808ac",
+    "cpu_bits": "4207f81642f808ac",
+    "equal": true
+  },
+  {
+    "case": 720,
+    "gpu": 2054507100.9783592,
+    "gpu_bits": "41de9d52973e9d70",
+    "cpu_bits": "41de9d52973e9d70",
+    "equal": true
+  },
+  {
+    "case": 721,
+    "gpu": -43142881570.67279,
+    "gpu_bits": "c224170842455878",
+    "cpu_bits": "c224170842455878",
+    "equal": true
+  },
+  {
+    "case": 722,
+    "gpu": -52602568891.519775,
+    "gpu_bits": "c2287eb701770a20",
+    "cpu_bits": "c2287eb701770a20",
+    "equal": true
+  },
+  {
+    "case": 723,
+    "gpu": 47453559402.38616,
+    "gpu_bits": "422618e7b4d4c5b7",
+    "cpu_bits": "422618e7b4d4c5b7",
+    "equal": true
+  },
+  {
+    "case": 724,
+    "gpu": 4637334649.474304,
+    "gpu_bits": "41f14681c79796c0",
+    "cpu_bits": "41f14681c79796c0",
+    "equal": true
+  },
+  {
+    "case": 725,
+    "gpu": -31095136658.81281,
+    "gpu_bits": "c21cf5a8864b4051",
+    "cpu_bits": "c21cf5a8864b4051",
+    "equal": true
+  },
+  {
+    "case": 726,
+    "gpu": 1322999181.1955414,
+    "gpu_bits": "41d3b6d7634c83c0",
+    "cpu_bits": "41d3b6d7634c83c0",
+    "equal": true
+  },
+  {
+    "case": 727,
+    "gpu": -41078416707.49329,
+    "gpu_bits": "c22320edca86fc91",
+    "cpu_bits": "c22320edca86fc91",
+    "equal": true
+  },
+  {
+    "case": 728,
+    "gpu": -38748682960.91474,
+    "gpu_bits": "c2220b33f5a1d459",
+    "cpu_bits": "c2220b33f5a1d459",
+    "equal": true
+  },
+  {
+    "case": 729,
+    "gpu": -51210365968.2685,
+    "gpu_bits": "c227d8c058208979",
+    "cpu_bits": "c227d8c058208979",
+    "equal": true
+  },
+  {
+    "case": 730,
+    "gpu": -30070133951.969337,
+    "gpu_bits": "c21c014752ffe09a",
+    "cpu_bits": "c21c014752ffe09a",
+    "equal": true
+  },
+  {
+    "case": 731,
+    "gpu": -4003623330.953331,
+    "gpu_bits": "c1edd44e345e81b0",
+    "cpu_bits": "c1edd44e345e81b0",
+    "equal": true
+  },
+  {
+    "case": 732,
+    "gpu": 56528538524.34296,
+    "gpu_bits": "422a52ba1738af98",
+    "cpu_bits": "422a52ba1738af98",
+    "equal": true
+  },
+  {
+    "case": 733,
+    "gpu": -5596458954.160843,
+    "gpu_bits": "c1f4d932fca292d0",
+    "cpu_bits": "c1f4d932fca292d0",
+    "equal": true
+  },
+  {
+    "case": 734,
+    "gpu": -11774601824.586418,
+    "gpu_bits": "c205ee915304b0fc",
+    "cpu_bits": "c205ee915304b0fc",
+    "equal": true
+  },
+  {
+    "case": 735,
+    "gpu": 61549666483.22867,
+    "gpu_bits": "422ca94ac1667514",
+    "cpu_bits": "422ca94ac1667514",
+    "equal": true
+  },
+  {
+    "case": 736,
+    "gpu": -27226941041.301636,
+    "gpu_bits": "c2195b6899c534e0",
+    "cpu_bits": "c2195b6899c534e0",
+    "equal": true
+  },
+  {
+    "case": 737,
+    "gpu": -61317770077.099304,
+    "gpu_bits": "c22c8da5d6ba32d8",
+    "cpu_bits": "c22c8da5d6ba32d8",
+    "equal": true
+  },
+  {
+    "case": 738,
+    "gpu": 30269576853.4981,
+    "gpu_bits": "421c30d45a55fe0e",
+    "cpu_bits": "421c30d45a55fe0e",
+    "equal": true
+  },
+  {
+    "case": 739,
+    "gpu": -77458717418.42052,
+    "gpu_bits": "c23208e63aea6ba7",
+    "cpu_bits": "c23208e63aea6ba7",
+    "equal": true
+  },
+  {
+    "case": 740,
+    "gpu": -40482219272.0256,
+    "gpu_bits": "c222d9db4a100d1b",
+    "cpu_bits": "c222d9db4a100d1b",
+    "equal": true
+  },
+  {
+    "case": 741,
+    "gpu": 33670552821.197296,
+    "gpu_bits": "421f5baf73d4ca08",
+    "cpu_bits": "421f5baf73d4ca08",
+    "equal": true
+  },
+  {
+    "case": 742,
+    "gpu": -15781990184.37616,
+    "gpu_bits": "c20d657079430260",
+    "cpu_bits": "c20d657079430260",
+    "equal": true
+  },
+  {
+    "case": 743,
+    "gpu": -11451517925.070549,
+    "gpu_bits": "c20554825f28907c",
+    "cpu_bits": "c20554825f28907c",
+    "equal": true
+  },
+  {
+    "case": 744,
+    "gpu": 16214628197.893929,
+    "gpu_bits": "420e33bcbb2f26c4",
+    "cpu_bits": "420e33bcbb2f26c4",
+    "equal": true
+  },
+  {
+    "case": 745,
+    "gpu": -10671106642.293762,
+    "gpu_bits": "c203e061529259a0",
+    "cpu_bits": "c203e061529259a0",
+    "equal": true
+  },
+  {
+    "case": 746,
+    "gpu": 28505819483.181488,
+    "gpu_bits": "421a8c51256cb9d8",
+    "cpu_bits": "421a8c51256cb9d8",
+    "equal": true
+  },
+  {
+    "case": 747,
+    "gpu": 47386168525.04182,
+    "gpu_bits": "422610df199a1569",
+    "cpu_bits": "422610df199a1569",
+    "equal": true
+  },
+  {
+    "case": 748,
+    "gpu": -34517614010.25987,
+    "gpu_bits": "c22012d1fb74850e",
+    "cpu_bits": "c22012d1fb74850e",
+    "equal": true
+  },
+  {
+    "case": 749,
+    "gpu": 19015647765.678192,
+    "gpu_bits": "4211b5af0856b678",
+    "cpu_bits": "4211b5af0856b678",
+    "equal": true
+  },
+  {
+    "case": 750,
+    "gpu": 8783008156.892937,
+    "gpu_bits": "42005c108ce724bc",
+    "cpu_bits": "42005c108ce724bc",
+    "equal": true
+  },
+  {
+    "case": 751,
+    "gpu": 11069664766.733345,
+    "gpu_bits": "42049e6d6ff5dde4",
+    "cpu_bits": "42049e6d6ff5dde4",
+    "equal": true
+  },
+  {
+    "case": 752,
+    "gpu": -17972399000.666283,
+    "gpu_bits": "c210bcf42e62aa46",
+    "cpu_bits": "c210bcf42e62aa46",
+    "equal": true
+  },
+  {
+    "case": 753,
+    "gpu": 41069296662.707275,
+    "gpu_bits": "42231fd7782d6a20",
+    "cpu_bits": "42231fd7782d6a20",
+    "equal": true
+  },
+  {
+    "case": 754,
+    "gpu": -8051514042.354622,
+    "gpu_bits": "c1fdfe85aba5ac88",
+    "cpu_bits": "c1fdfe85aba5ac88",
+    "equal": true
+  },
+  {
+    "case": 755,
+    "gpu": 23925106193.418625,
+    "gpu_bits": "421648309845acac",
+    "cpu_bits": "421648309845acac",
+    "equal": true
+  },
+  {
+    "case": 756,
+    "gpu": 33798862432.011475,
+    "gpu_bits": "421f7a46d9800bc0",
+    "cpu_bits": "421f7a46d9800bc0",
+    "equal": true
+  },
+  {
+    "case": 757,
+    "gpu": -51762829653.151695,
+    "gpu_bits": "c2281a9c32aa4dab",
+    "cpu_bits": "c2281a9c32aa4dab",
+    "equal": true
+  },
+  {
+    "case": 758,
+    "gpu": 13393890551.040901,
+    "gpu_bits": "4208f2b467b853c4",
+    "cpu_bits": "4208f2b467b853c4",
+    "equal": true
+  },
+  {
+    "case": 759,
+    "gpu": -24312136863.749763,
+    "gpu_bits": "c216a477127effc2",
+    "cpu_bits": "c216a477127effc2",
+    "equal": true
+  },
+  {
+    "case": 760,
+    "gpu": -64332180047.47984,
+    "gpu_bits": "c22df4fe549ef5ae",
+    "cpu_bits": "c22df4fe549ef5ae",
+    "equal": true
+  },
+  {
+    "case": 761,
+    "gpu": 16777392921.756012,
+    "gpu_bits": "420f401598ce0c50",
+    "cpu_bits": "420f401598ce0c50",
+    "equal": true
+  },
+  {
+    "case": 762,
+    "gpu": -58160374903.62229,
+    "gpu_bits": "c22b1541c8ef3e9d",
+    "cpu_bits": "c22b1541c8ef3e9d",
+    "equal": true
+  },
+  {
+    "case": 763,
+    "gpu": 65388132461.88159,
+    "gpu_bits": "422e72df70dbc360",
+    "cpu_bits": "422e72df70dbc360",
+    "equal": true
+  },
+  {
+    "case": 764,
+    "gpu": -59926275770.81337,
+    "gpu_bits": "c22be7c4cd75a072",
+    "cpu_bits": "c22be7c4cd75a072",
+    "equal": true
+  },
+  {
+    "case": 765,
+    "gpu": 20909763551.571953,
+    "gpu_bits": "42137946af7e49ae",
+    "cpu_bits": "42137946af7e49ae",
+    "equal": true
+  },
+  {
+    "case": 766,
+    "gpu": 48390835412.03981,
+    "gpu_bits": "422688a319a81462",
+    "cpu_bits": "422688a319a81462",
+    "equal": true
+  },
+  {
+    "case": 767,
+    "gpu": -5850185272.786953,
+    "gpu_bits": "c1f5cb2be38c975c",
+    "cpu_bits": "c1f5cb2be38c975c",
+    "equal": true
+  },
+  {
+    "case": 768,
+    "gpu": 54980331195.7104,
+    "gpu_bits": "42299a2a8d776bba",
+    "cpu_bits": "42299a2a8d776bba",
+    "equal": true
+  },
+  {
+    "case": 769,
+    "gpu": 46347841964.807144,
+    "gpu_bits": "42259517e3599d42",
+    "cpu_bits": "42259517e3599d42",
+    "equal": true
+  },
+  {
+    "case": 770,
+    "gpu": -25959553751.499207,
+    "gpu_bits": "c2182d3d6b5dff30",
+    "cpu_bits": "c2182d3d6b5dff30",
+    "equal": true
+  },
+  {
+    "case": 771,
+    "gpu": 1664226784.360878,
+    "gpu_bits": "41d8cc85781718a0",
+    "cpu_bits": "41d8cc85781718a0",
+    "equal": true
+  },
+  {
+    "case": 772,
+    "gpu": 2630896678.378029,
+    "gpu_bits": "41e39a0984cc18d0",
+    "cpu_bits": "41e39a0984cc18d0",
+    "equal": true
+  },
+  {
+    "case": 773,
+    "gpu": 6127622837.783363,
+    "gpu_bits": "41f6d3c1ab5c88a8",
+    "cpu_bits": "41f6d3c1ab5c88a8",
+    "equal": true
+  },
+  {
+    "case": 774,
+    "gpu": 44045710470.31003,
+    "gpu_bits": "422482a8690c9ebc",
+    "cpu_bits": "422482a8690c9ebc",
+    "equal": true
+  },
+  {
+    "case": 775,
+    "gpu": 37969915471.02189,
+    "gpu_bits": "4221ae5ddc9e0b35",
+    "cpu_bits": "4221ae5ddc9e0b35",
+    "equal": true
+  },
+  {
+    "case": 776,
+    "gpu": -43535392520.448006,
+    "gpu_bits": "c22445d2be10e561",
+    "cpu_bits": "c22445d2be10e561",
+    "equal": true
+  },
+  {
+    "case": 777,
+    "gpu": -33339626216.845577,
+    "gpu_bits": "c21f0cc94ba361df",
+    "cpu_bits": "c21f0cc94ba361df",
+    "equal": true
+  },
+  {
+    "case": 778,
+    "gpu": -76001733370.02252,
+    "gpu_bits": "c231b20e6afa05c4",
+    "cpu_bits": "c231b20e6afa05c4",
+    "equal": true
+  },
+  {
+    "case": 779,
+    "gpu": -42040291255.955826,
+    "gpu_bits": "c2239397df6fe962",
+    "cpu_bits": "c2239397df6fe962",
+    "equal": true
+  },
+  {
+    "case": 780,
+    "gpu": 48069772747.01172,
+    "gpu_bits": "4226625d0b960600",
+    "cpu_bits": "4226625d0b960600",
+    "equal": true
+  },
+  {
+    "case": 781,
+    "gpu": 10365503926.30661,
+    "gpu_bits": "42034ea84db273f0",
+    "cpu_bits": "42034ea84db273f0",
+    "equal": true
+  },
+  {
+    "case": 782,
+    "gpu": -30921284200.106613,
+    "gpu_bits": "c21ccc3569a06d2c",
+    "cpu_bits": "c21ccc3569a06d2c",
+    "equal": true
+  },
+  {
+    "case": 783,
+    "gpu": 37379194154.543304,
+    "gpu_bits": "422167f27a55162c",
+    "cpu_bits": "422167f27a55162c",
+    "equal": true
+  },
+  {
+    "case": 784,
+    "gpu": -58584346204.8359,
+    "gpu_bits": "c22b47cc5cb9abfb",
+    "cpu_bits": "c22b47cc5cb9abfb",
+    "equal": true
+  },
+  {
+    "case": 785,
+    "gpu": -8845798588.530693,
+    "gpu_bits": "c2007a0165e43edc",
+    "cpu_bits": "c2007a0165e43edc",
+    "equal": true
+  },
+  {
+    "case": 786,
+    "gpu": 12368188919.096169,
+    "gpu_bits": "4207099cafb8c4f4",
+    "cpu_bits": "4207099cafb8c4f4",
+    "equal": true
+  },
+  {
+    "case": 787,
+    "gpu": 11250772685.499863,
+    "gpu_bits": "4204f4c9566bffb8",
+    "cpu_bits": "4204f4c9566bffb8",
+    "equal": true
+  },
+  {
+    "case": 788,
+    "gpu": 14359416422.899117,
+    "gpu_bits": "420abf1a73373164",
+    "cpu_bits": "420abf1a73373164",
+    "equal": true
+  },
+  {
+    "case": 789,
+    "gpu": -4470096646.338264,
+    "gpu_bits": "c1f0a70430656988",
+    "cpu_bits": "c1f0a70430656988",
+    "equal": true
+  },
+  {
+    "case": 790,
+    "gpu": 49170564458.8555,
+    "gpu_bits": "4226e5968ad5b604",
+    "cpu_bits": "4226e5968ad5b604",
+    "equal": true
+  },
+  {
+    "case": 791,
+    "gpu": 38104263716.250755,
+    "gpu_bits": "4221be61d8488063",
+    "cpu_bits": "4221be61d8488063",
+    "equal": true
+  },
+  {
+    "case": 792,
+    "gpu": 34389153641.37701,
+    "gpu_bits": "42200381aed2c107",
+    "cpu_bits": "42200381aed2c107",
+    "equal": true
+  },
+  {
+    "case": 793,
+    "gpu": -70766636455.76907,
+    "gpu_bits": "c2307a052da7c4e2",
+    "cpu_bits": "c2307a052da7c4e2",
+    "equal": true
+  },
+  {
+    "case": 794,
+    "gpu": -9829458959.184544,
+    "gpu_bits": "c2024f0d207979f2",
+    "cpu_bits": "c2024f0d207979f2",
+    "equal": true
+  },
+  {
+    "case": 795,
+    "gpu": -23461855582.74621,
+    "gpu_bits": "c215d9be057afc1e",
+    "cpu_bits": "c215d9be057afc1e",
+    "equal": true
+  },
+  {
+    "case": 796,
+    "gpu": 24149581556.69789,
+    "gpu_bits": "42167db57bd2caa4",
+    "cpu_bits": "42167db57bd2caa4",
+    "equal": true
+  },
+  {
+    "case": 797,
+    "gpu": 41367839223.39776,
+    "gpu_bits": "4223436e43eecba7",
+    "cpu_bits": "4223436e43eecba7",
+    "equal": true
+  },
+  {
+    "case": 798,
+    "gpu": -23506997961.06044,
+    "gpu_bits": "c215e4814b243de4",
+    "cpu_bits": "c215e4814b243de4",
+    "equal": true
+  },
+  {
+    "case": 799,
+    "gpu": 28953374063.291954,
+    "gpu_bits": "421af705b5bd2af6",
+    "cpu_bits": "421af705b5bd2af6",
+    "equal": true
+  },
+  {
+    "case": 800,
+    "gpu": 51269505821.91215,
+    "gpu_bits": "4227dfcd263bd305",
+    "cpu_bits": "4227dfcd263bd305",
+    "equal": true
+  },
+  {
+    "case": 801,
+    "gpu": -64615947325.69502,
+    "gpu_bits": "c22e16d2387b63da",
+    "cpu_bits": "c22e16d2387b63da",
+    "equal": true
+  },
+  {
+    "case": 802,
+    "gpu": -27567037132.393585,
+    "gpu_bits": "c219ac7e6b319308",
+    "cpu_bits": "c219ac7e6b319308",
+    "equal": true
+  },
+  {
+    "case": 803,
+    "gpu": -13970872765.593575,
+    "gpu_bits": "c20a05d4cdecbfa4",
+    "cpu_bits": "c20a05d4cdecbfa4",
+    "equal": true
+  },
+  {
+    "case": 804,
+    "gpu": 70416887049.79405,
+    "gpu_bits": "4230652c6d09cb47",
+    "cpu_bits": "4230652c6d09cb47",
+    "equal": true
+  },
+  {
+    "case": 805,
+    "gpu": -61426705324.83403,
+    "gpu_bits": "c22c9aa24759ab06",
+    "cpu_bits": "c22c9aa24759ab06",
+    "equal": true
+  },
+  {
+    "case": 806,
+    "gpu": 44024175177.09883,
+    "gpu_bits": "422480173492329a",
+    "cpu_bits": "422480173492329a",
+    "equal": true
+  },
+  {
+    "case": 807,
+    "gpu": -87640178896.67545,
+    "gpu_bits": "c23467c300d0acea",
+    "cpu_bits": "c23467c300d0acea",
+    "equal": true
+  },
+  {
+    "case": 808,
+    "gpu": 38489944370.649086,
+    "gpu_bits": "4221ec5be2654c55",
+    "cpu_bits": "4221ec5be2654c55",
+    "equal": true
+  },
+  {
+    "case": 809,
+    "gpu": -19552382804.824852,
+    "gpu_bits": "c21235a6bd534ca6",
+    "cpu_bits": "c21235a6bd534ca6",
+    "equal": true
+  },
+  {
+    "case": 810,
+    "gpu": -54455852685.107285,
+    "gpu_bits": "c2295ba4bd1a36ee",
+    "cpu_bits": "c2295ba4bd1a36ee",
+    "equal": true
+  },
+  {
+    "case": 811,
+    "gpu": 908843614.5311317,
+    "gpu_bits": "41cb15ed2f43fc20",
+    "cpu_bits": "41cb15ed2f43fc20",
+    "equal": true
+  },
+  {
+    "case": 812,
+    "gpu": -47735323847.64042,
+    "gpu_bits": "c2263a7e798f47e5",
+    "cpu_bits": "c2263a7e798f47e5",
+    "equal": true
+  },
+  {
+    "case": 813,
+    "gpu": -13214323447.27539,
+    "gpu_bits": "c2089d1497ba3400",
+    "cpu_bits": "c2089d1497ba3400",
+    "equal": true
+  },
+  {
+    "case": 814,
+    "gpu": -59494428119.9877,
+    "gpu_bits": "c22bb449dbaff9b4",
+    "cpu_bits": "c22bb449dbaff9b4",
+    "equal": true
+  },
+  {
+    "case": 815,
+    "gpu": -21599308393.90607,
+    "gpu_bits": "c2141dad29a79fd1",
+    "cpu_bits": "c2141dad29a79fd1",
+    "equal": true
+  },
+  {
+    "case": 816,
+    "gpu": -39140120342.76238,
+    "gpu_bits": "c22239ddae2d8657",
+    "cpu_bits": "c22239ddae2d8657",
+    "equal": true
+  },
+  {
+    "case": 817,
+    "gpu": 42561497726.27998,
+    "gpu_bits": "4223d1b9d4fc8f5a",
+    "cpu_bits": "4223d1b9d4fc8f5a",
+    "equal": true
+  },
+  {
+    "case": 818,
+    "gpu": -6313723896.143494,
+    "gpu_bits": "c1f7853c7f824bc0",
+    "cpu_bits": "c1f7853c7f824bc0",
+    "equal": true
+  },
+  {
+    "case": 819,
+    "gpu": -36903025040.449905,
+    "gpu_bits": "c2212f2ef320e65a",
+    "cpu_bits": "c2212f2ef320e65a",
+    "equal": true
+  },
+  {
+    "case": 820,
+    "gpu": -65452612812.13471,
+    "gpu_bits": "c22e7a8f399844f9",
+    "cpu_bits": "c22e7a8f399844f9",
+    "equal": true
+  },
+  {
+    "case": 821,
+    "gpu": 22413812680.581596,
+    "gpu_bits": "4214dfde8f22538e",
+    "cpu_bits": "4214dfde8f22538e",
+    "equal": true
+  },
+  {
+    "case": 822,
+    "gpu": -50604189189.94389,
+    "gpu_bits": "c227907d4c0be346",
+    "cpu_bits": "c227907d4c0be346",
+    "equal": true
+  },
+  {
+    "case": 823,
+    "gpu": 19376416304.878624,
+    "gpu_bits": "42120bb298c383b6",
+    "cpu_bits": "42120bb298c383b6",
+    "equal": true
+  },
+  {
+    "case": 824,
+    "gpu": 45433840568.12248,
+    "gpu_bits": "42252822c7703eb6",
+    "cpu_bits": "42252822c7703eb6",
+    "equal": true
+  },
+  {
+    "case": 825,
+    "gpu": -72374543598.36787,
+    "gpu_bits": "c230d9dbe4ee5e2d",
+    "cpu_bits": "c230d9dbe4ee5e2d",
+    "equal": true
+  },
+  {
+    "case": 826,
+    "gpu": -77942495834.65002,
+    "gpu_bits": "c23225bc1a5aa668",
+    "cpu_bits": "c23225bc1a5aa668",
+    "equal": true
+  },
+  {
+    "case": 827,
+    "gpu": 43980050754.28804,
+    "gpu_bits": "42247ad4a284937a",
+    "cpu_bits": "42247ad4a284937a",
+    "equal": true
+  },
+  {
+    "case": 828,
+    "gpu": -30645255828.73867,
+    "gpu_bits": "c21c8a65fa52f466",
+    "cpu_bits": "c21c8a65fa52f466",
+    "equal": true
+  },
+  {
+    "case": 829,
+    "gpu": 27544171129.64425,
+    "gpu_bits": "4219a70ac9e693b6",
+    "cpu_bits": "4219a70ac9e693b6",
+    "equal": true
+  },
+  {
+    "case": 830,
+    "gpu": -5522996837.225914,
+    "gpu_bits": "c1f49323e6539d58",
+    "cpu_bits": "c1f49323e6539d58",
+    "equal": true
+  },
+  {
+    "case": 831,
+    "gpu": 14545616758.646702,
+    "gpu_bits": "420b17e3fbb52c72",
+    "cpu_bits": "420b17e3fbb52c72",
+    "equal": true
+  },
+  {
+    "case": 832,
+    "gpu": 46729035243.09299,
+    "gpu_bits": "4225c288fbd62f9c",
+    "cpu_bits": "4225c288fbd62f9c",
+    "equal": true
+  },
+  {
+    "case": 833,
+    "gpu": -36100694295.47475,
+    "gpu_bits": "c220cf89c22ef312",
+    "cpu_bits": "c220cf89c22ef312",
+    "equal": true
+  },
+  {
+    "case": 834,
+    "gpu": 12301667078.236122,
+    "gpu_bits": "4206e9e45831e394",
+    "cpu_bits": "4206e9e45831e394",
+    "equal": true
+  },
+  {
+    "case": 835,
+    "gpu": -19146760565.97825,
+    "gpu_bits": "c211d4f185d7e9ba",
+    "cpu_bits": "c211d4f185d7e9ba",
+    "equal": true
+  },
+  {
+    "case": 836,
+    "gpu": 38078145903.36033,
+    "gpu_bits": "4221bb44cadeb87d",
+    "cpu_bits": "4221bb44cadeb87d",
+    "equal": true
+  },
+  {
+    "case": 837,
+    "gpu": 11074691859.207512,
+    "gpu_bits": "4204a0d31899a8fc",
+    "cpu_bits": "4204a0d31899a8fc",
+    "equal": true
+  },
+  {
+    "case": 838,
+    "gpu": 39934378286.42375,
+    "gpu_bits": "4222988c825cd8f6",
+    "cpu_bits": "4222988c825cd8f6",
+    "equal": true
+  },
+  {
+    "case": 839,
+    "gpu": 18211487129.66181,
+    "gpu_bits": "4210f5f4f666a5b2",
+    "cpu_bits": "4210f5f4f666a5b2",
+    "equal": true
+  },
+  {
+    "case": 840,
+    "gpu": -82137586686.62991,
+    "gpu_bits": "c2331fc81bfea142",
+    "cpu_bits": "c2331fc81bfea142",
+    "equal": true
+  },
+  {
+    "case": 841,
+    "gpu": -27601559276.99474,
+    "gpu_bits": "c219b4b97bb3fa9d",
+    "cpu_bits": "c219b4b97bb3fa9d",
+    "equal": true
+  },
+  {
+    "case": 842,
+    "gpu": -8819761715.71582,
+    "gpu_bits": "c2006d97119dba00",
+    "cpu_bits": "c2006d97119dba00",
+    "equal": true
+  },
+  {
+    "case": 843,
+    "gpu": -80517534253.91321,
+    "gpu_bits": "c232bf38122de9c8",
+    "cpu_bits": "c232bf38122de9c8",
+    "equal": true
+  },
+  {
+    "case": 844,
+    "gpu": 19067423040.644524,
+    "gpu_bits": "4211c207250293fe",
+    "cpu_bits": "4211c207250293fe",
+    "equal": true
+  },
+  {
+    "case": 845,
+    "gpu": -43052572176.21774,
+    "gpu_bits": "c2240c443c206f7c",
+    "cpu_bits": "c2240c443c206f7c",
+    "equal": true
+  },
+  {
+    "case": 846,
+    "gpu": -38194166275.4146,
+    "gpu_bits": "c221c9197406d446",
+    "cpu_bits": "c221c9197406d446",
+    "equal": true
+  },
+  {
+    "case": 847,
+    "gpu": 12419379707.411171,
+    "gpu_bits": "420722058fdb4a14",
+    "cpu_bits": "420722058fdb4a14",
+    "equal": true
+  },
+  {
+    "case": 848,
+    "gpu": -49605963171.54112,
+    "gpu_bits": "c227197ddb47150e",
+    "cpu_bits": "c227197ddb47150e",
+    "equal": true
+  },
+  {
+    "case": 849,
+    "gpu": -46481636985.557884,
+    "gpu_bits": "c225a50afcf31da3",
+    "cpu_bits": "c225a50afcf31da3",
+    "equal": true
+  },
+  {
+    "case": 850,
+    "gpu": -29840202788.271935,
+    "gpu_bits": "c21bca7570911676",
+    "cpu_bits": "c21bca7570911676",
+    "equal": true
+  },
+  {
+    "case": 851,
+    "gpu": -14317113972.554031,
+    "gpu_bits": "c20aaaee93a46ea8",
+    "cpu_bits": "c20aaaee93a46ea8",
+    "equal": true
+  },
+  {
+    "case": 852,
+    "gpu": -13385889387.96856,
+    "gpu_bits": "c208eee3b35fbf9c",
+    "cpu_bits": "c208eee3b35fbf9c",
+    "equal": true
+  },
+  {
+    "case": 853,
+    "gpu": -22168273130.73591,
+    "gpu_bits": "c214a55403aaf192",
+    "cpu_bits": "c214a55403aaf192",
+    "equal": true
+  },
+  {
+    "case": 854,
+    "gpu": -3089342249.8731346,
+    "gpu_bits": "c1e70473e53bf0b8",
+    "cpu_bits": "c1e70473e53bf0b8",
+    "equal": true
+  },
+  {
+    "case": 855,
+    "gpu": -6155320641.780731,
+    "gpu_bits": "c1f6ee2bd41c7de0",
+    "cpu_bits": "c1f6ee2bd41c7de0",
+    "equal": true
+  },
+  {
+    "case": 856,
+    "gpu": 21755943368.919083,
+    "gpu_bits": "421443056723ad24",
+    "cpu_bits": "421443056723ad24",
+    "equal": true
+  },
+  {
+    "case": 857,
+    "gpu": -24593478369.338974,
+    "gpu_bits": "c216e78acb855b1c",
+    "cpu_bits": "c216e78acb855b1c",
+    "equal": true
+  },
+  {
+    "case": 858,
+    "gpu": -11859223738.026321,
+    "gpu_bits": "c20616eb25d035e8",
+    "cpu_bits": "c20616eb25d035e8",
+    "equal": true
+  },
+  {
+    "case": 859,
+    "gpu": -12565728430.398804,
+    "gpu_bits": "c20767ce657330c0",
+    "cpu_bits": "c20767ce657330c0",
+    "equal": true
+  },
+  {
+    "case": 860,
+    "gpu": -917831624.7487068,
+    "gpu_bits": "c1cb5a7fe45fd5a0",
+    "cpu_bits": "c1cb5a7fe45fd5a0",
+    "equal": true
+  },
+  {
+    "case": 861,
+    "gpu": 70014191946.22005,
+    "gpu_bits": "42304d2bc94a3855",
+    "cpu_bits": "42304d2bc94a3855",
+    "equal": true
+  },
+  {
+    "case": 862,
+    "gpu": -13095091195.477478,
+    "gpu_bits": "c2086439dfdbd1e0",
+    "cpu_bits": "c2086439dfdbd1e0",
+    "equal": true
+  },
+  {
+    "case": 863,
+    "gpu": -16187341800.502018,
+    "gpu_bits": "c20e26b9df440422",
+    "cpu_bits": "c20e26b9df440422",
+    "equal": true
+  },
+  {
+    "case": 864,
+    "gpu": 16242607167.037296,
+    "gpu_bits": "420e411421f84c62",
+    "cpu_bits": "420e411421f84c62",
+    "equal": true
+  },
+  {
+    "case": 865,
+    "gpu": 14587524560.477638,
+    "gpu_bits": "420b2bdfae83d234",
+    "cpu_bits": "420b2bdfae83d234",
+    "equal": true
+  },
+  {
+    "case": 866,
+    "gpu": -47394272786.9115,
+    "gpu_bits": "c22611d66c25d2b0",
+    "cpu_bits": "c22611d66c25d2b0",
+    "equal": true
+  },
+  {
+    "case": 867,
+    "gpu": -9542311485.432121,
+    "gpu_bits": "c201c620f1eb74fc",
+    "cpu_bits": "c201c620f1eb74fc",
+    "equal": true
+  },
+  {
+    "case": 868,
+    "gpu": 58256043708.282845,
+    "gpu_bits": "422b20a95d7890d1",
+    "cpu_bits": "422b20a95d7890d1",
+    "equal": true
+  },
+  {
+    "case": 869,
+    "gpu": 57467573658.619705,
+    "gpu_bits": "422ac2ab2b353d4a",
+    "cpu_bits": "422ac2ab2b353d4a",
+    "equal": true
+  },
+  {
+    "case": 870,
+    "gpu": 79993054471.89192,
+    "gpu_bits": "42329ff52507e455",
+    "cpu_bits": "42329ff52507e455",
+    "equal": true
+  },
+  {
+    "case": 871,
+    "gpu": 2213309628.113701,
+    "gpu_bits": "41e07d8d9783a370",
+    "cpu_bits": "41e07d8d9783a370",
+    "equal": true
+  },
+  {
+    "case": 872,
+    "gpu": 4217338974.828781,
+    "gpu_bits": "41ef6bef8bda8560",
+    "cpu_bits": "41ef6bef8bda8560",
+    "equal": true
+  },
+  {
+    "case": 873,
+    "gpu": -18620759140.486637,
+    "gpu_bits": "c2115788f191f251",
+    "cpu_bits": "c2115788f191f251",
+    "equal": true
+  },
+  {
+    "case": 874,
+    "gpu": 36175734474.63813,
+    "gpu_bits": "4220d87bcd9546b9",
+    "cpu_bits": "4220d87bcd9546b9",
+    "equal": true
+  },
+  {
+    "case": 875,
+    "gpu": -7631569702.494587,
+    "gpu_bits": "c1fc6e083267e9d4",
+    "cpu_bits": "c1fc6e083267e9d4",
+    "equal": true
+  },
+  {
+    "case": 876,
+    "gpu": -39993149367.8468,
+    "gpu_bits": "c2229f8e0f6fb190",
+    "cpu_bits": "c2229f8e0f6fb190",
+    "equal": true
+  },
+  {
+    "case": 877,
+    "gpu": 3938689284.0106277,
+    "gpu_bits": "41ed587420805710",
+    "cpu_bits": "41ed587420805710",
+    "equal": true
+  },
+  {
+    "case": 878,
+    "gpu": -53349198292.61046,
+    "gpu_bits": "c228d7b853a9388e",
+    "cpu_bits": "c228d7b853a9388e",
+    "equal": true
+  },
+  {
+    "case": 879,
+    "gpu": -33293414835.58293,
+    "gpu_bits": "c21f01c4c6ce54ec",
+    "cpu_bits": "c21f01c4c6ce54ec",
+    "equal": true
+  },
+  {
+    "case": 880,
+    "gpu": -75174804257.52615,
+    "gpu_bits": "c23180c47b2186b2",
+    "cpu_bits": "c23180c47b2186b2",
+    "equal": true
+  },
+  {
+    "case": 881,
+    "gpu": 5979370366.063145,
+    "gpu_bits": "41f6465f37e102a4",
+    "cpu_bits": "41f6465f37e102a4",
+    "equal": true
+  },
+  {
+    "case": 882,
+    "gpu": 4739749734.548012,
+    "gpu_bits": "41f1a82d7668c4a8",
+    "cpu_bits": "41f1a82d7668c4a8",
+    "equal": true
+  },
+  {
+    "case": 883,
+    "gpu": -36056670524.04436,
+    "gpu_bits": "c220ca4a427816b6",
+    "cpu_bits": "c220ca4a427816b6",
+    "equal": true
+  },
+  {
+    "case": 884,
+    "gpu": 20145477643.19512,
+    "gpu_bits": "4212c30e602cc7ce",
+    "cpu_bits": "4212c30e602cc7ce",
+    "equal": true
+  },
+  {
+    "case": 885,
+    "gpu": 38418887875.589745,
+    "gpu_bits": "4221e3e369872df3",
+    "cpu_bits": "4221e3e369872df3",
+    "equal": true
+  },
+  {
+    "case": 886,
+    "gpu": -33965194678.295033,
+    "gpu_bits": "c21fa1eef6d92e1d",
+    "cpu_bits": "c21fa1eef6d92e1d",
+    "equal": true
+  },
+  {
+    "case": 887,
+    "gpu": -65629371463.41981,
+    "gpu_bits": "c22e8fa1788ed6f1",
+    "cpu_bits": "c22e8fa1788ed6f1",
+    "equal": true
+  },
+  {
+    "case": 888,
+    "gpu": 38594957370.01319,
+    "gpu_bits": "4221f8e0a07406c1",
+    "cpu_bits": "4221f8e0a07406c1",
+    "equal": true
+  },
+  {
+    "case": 889,
+    "gpu": -32139561130.117615,
+    "gpu_bits": "c21deeab22a87870",
+    "cpu_bits": "c21deeab22a87870",
+    "equal": true
+  },
+  {
+    "case": 890,
+    "gpu": 80384249733.8118,
+    "gpu_bits": "4232b7464f85cfd2",
+    "cpu_bits": "4232b7464f85cfd2",
+    "equal": true
+  },
+  {
+    "case": 891,
+    "gpu": 42504069245.44901,
+    "gpu_bits": "4223cae140fae5e5",
+    "cpu_bits": "4223cae140fae5e5",
+    "equal": true
+  },
+  {
+    "case": 892,
+    "gpu": -47632485094.801575,
+    "gpu_bits": "c2262e3c15cd9a68",
+    "cpu_bits": "c2262e3c15cd9a68",
+    "equal": true
+  },
+  {
+    "case": 893,
+    "gpu": -65900338317.07492,
+    "gpu_bits": "c22eafeeb91a265c",
+    "cpu_bits": "c22eafeeb91a265c",
+    "equal": true
+  },
+  {
+    "case": 894,
+    "gpu": 34446603458.9651,
+    "gpu_bits": "42200a5ae985ee22",
+    "cpu_bits": "42200a5ae985ee22",
+    "equal": true
+  },
+  {
+    "case": 895,
+    "gpu": -41073819127.486496,
+    "gpu_bits": "c22320617beef916",
+    "cpu_bits": "c22320617beef916",
+    "equal": true
+  },
+  {
+    "case": 896,
+    "gpu": 35866628936.33355,
+    "gpu_bits": "4220b3a2a690aac7",
+    "cpu_bits": "4220b3a2a690aac7",
+    "equal": true
+  },
+  {
+    "case": 897,
+    "gpu": -9200668653.757698,
+    "gpu_bits": "c20123387f6e0fc4",
+    "cpu_bits": "c20123387f6e0fc4",
+    "equal": true
+  },
+  {
+    "case": 898,
+    "gpu": -34118492760.412678,
+    "gpu_bits": "c21fc67b8961a695",
+    "cpu_bits": "c21fc67b8961a695",
+    "equal": true
+  },
+  {
+    "case": 899,
+    "gpu": -4078482496.1857147,
+    "gpu_bits": "c1ee63168805f160",
+    "cpu_bits": "c1ee63168805f160",
+    "equal": true
+  },
+  {
+    "case": 900,
+    "gpu": -4971339779.488792,
+    "gpu_bits": "c1f2850a0037d218",
+    "cpu_bits": "c1f2850a0037d218",
+    "equal": true
+  },
+  {
+    "case": 901,
+    "gpu": 56198089447.17026,
+    "gpu_bits": "422a2b5595ce572c",
+    "cpu_bits": "422a2b5595ce572c",
+    "equal": true
+  },
+  {
+    "case": 902,
+    "gpu": 25806490029.450813,
+    "gpu_bits": "421808bf26b5cda2",
+    "cpu_bits": "421808bf26b5cda2",
+    "equal": true
+  },
+  {
+    "case": 903,
+    "gpu": -63358072574.80789,
+    "gpu_bits": "c22d80deedfd9da4",
+    "cpu_bits": "c22d80deedfd9da4",
+    "equal": true
+  },
+  {
+    "case": 904,
+    "gpu": -60062153913.51472,
+    "gpu_bits": "c22bf7f779730789",
+    "cpu_bits": "c22bf7f779730789",
+    "equal": true
+  },
+  {
+    "case": 905,
+    "gpu": 37427556900.4425,
+    "gpu_bits": "42216db66448e28f",
+    "cpu_bits": "42216db66448e28f",
+    "equal": true
+  },
+  {
+    "case": 906,
+    "gpu": -84876289602.15057,
+    "gpu_bits": "c233c3056642268c",
+    "cpu_bits": "c233c3056642268c",
+    "equal": true
+  },
+  {
+    "case": 907,
+    "gpu": -50013183947.09377,
+    "gpu_bits": "c2274a093f963003",
+    "cpu_bits": "c2274a093f963003",
+    "equal": true
+  },
+  {
+    "case": 908,
+    "gpu": 9186907950.286362,
+    "gpu_bits": "42011ca8b9724a78",
+    "cpu_bits": "42011ca8b9724a78",
+    "equal": true
+  },
+  {
+    "case": 909,
+    "gpu": -12418299648.875828,
+    "gpu_bits": "c2072181b80701b2",
+    "cpu_bits": "c2072181b80701b2",
+    "equal": true
+  },
+  {
+    "case": 910,
+    "gpu": 50392702286.60303,
+    "gpu_bits": "422777473a9d34c0",
+    "cpu_bits": "422777473a9d34c0",
+    "equal": true
+  },
+  {
+    "case": 911,
+    "gpu": 81931602698.16719,
+    "gpu_bits": "423313810b0a2acd",
+    "cpu_bits": "423313810b0a2acd",
+    "equal": true
+  },
+  {
+    "case": 912,
+    "gpu": -29550510187.66814,
+    "gpu_bits": "c21b856401aeac2d",
+    "cpu_bits": "c21b856401aeac2d",
+    "equal": true
+  },
+  {
+    "case": 913,
+    "gpu": 13924612879.673508,
+    "gpu_bits": "4209efc5d87d6358",
+    "cpu_bits": "4209efc5d87d6358",
+    "equal": true
+  },
+  {
+    "case": 914,
+    "gpu": 77997101443.2638,
+    "gpu_bits": "423228fd51834388",
+    "cpu_bits": "423228fd51834388",
+    "equal": true
+  },
+  {
+    "case": 915,
+    "gpu": -34242955620.52478,
+    "gpu_bits": "c21fe42825921960",
+    "cpu_bits": "c21fe42825921960",
+    "equal": true
+  },
+  {
+    "case": 916,
+    "gpu": 11865263485.719902,
+    "gpu_bits": "420619cc6bedc25c",
+    "cpu_bits": "420619cc6bedc25c",
+    "equal": true
+  },
+  {
+    "case": 917,
+    "gpu": 66686167717.41902,
+    "gpu_bits": "422f0d9c554ad68a",
+    "cpu_bits": "422f0d9c554ad68a",
+    "equal": true
+  },
+  {
+    "case": 918,
+    "gpu": 5294234734.911934,
+    "gpu_bits": "41f3b8f9c6ee9748",
+    "cpu_bits": "41f3b8f9c6ee9748",
+    "equal": true
+  },
+  {
+    "case": 919,
+    "gpu": 36380581531.90246,
+    "gpu_bits": "4220f0e73d37ce0f",
+    "cpu_bits": "4220f0e73d37ce0f",
+    "equal": true
+  },
+  {
+    "case": 920,
+    "gpu": -2235722522.374359,
+    "gpu_bits": "c1e0a84d634bfac0",
+    "cpu_bits": "c1e0a84d634bfac0",
+    "equal": true
+  },
+  {
+    "case": 921,
+    "gpu": 92913241673.4879,
+    "gpu_bits": "4235a20f8e497ce7",
+    "cpu_bits": "4235a20f8e497ce7",
+    "equal": true
+  },
+  {
+    "case": 922,
+    "gpu": -4947690907.209915,
+    "gpu_bits": "c1f26e7c59b35bd0",
+    "cpu_bits": "c1f26e7c59b35bd0",
+    "equal": true
+  },
+  {
+    "case": 923,
+    "gpu": 23936631487.37007,
+    "gpu_bits": "42164af00afd7af4",
+    "cpu_bits": "42164af00afd7af4",
+    "equal": true
+  },
+  {
+    "case": 924,
+    "gpu": 6512537561.262352,
+    "gpu_bits": "41f842d6fd943298",
+    "cpu_bits": "41f842d6fd943298",
+    "equal": true
+  },
+  {
+    "case": 925,
+    "gpu": -23864737839.13108,
+    "gpu_bits": "c21639cc00bc863a",
+    "cpu_bits": "c21639cc00bc863a",
+    "equal": true
+  },
+  {
+    "case": 926,
+    "gpu": -102038494.09758759,
+    "gpu_bits": "c19853ef7863ee00",
+    "cpu_bits": "c19853ef7863ee00",
+    "equal": true
+  },
+  {
+    "case": 927,
+    "gpu": -15846385402.810677,
+    "gpu_bits": "c20d842537d67c44",
+    "cpu_bits": "c20d842537d67c44",
+    "equal": true
+  },
+  {
+    "case": 928,
+    "gpu": -33391622776.235294,
+    "gpu_bits": "c21f192ee9e0f0f1",
+    "cpu_bits": "c21f192ee9e0f0f1",
+    "equal": true
+  },
+  {
+    "case": 929,
+    "gpu": 27521913485.011147,
+    "gpu_bits": "4219a1bc4a340b6a",
+    "cpu_bits": "4219a1bc4a340b6a",
+    "equal": true
+  },
+  {
+    "case": 930,
+    "gpu": 15576755196.996956,
+    "gpu_bits": "420d03935fe7f9c4",
+    "cpu_bits": "420d03935fe7f9c4",
+    "equal": true
+  },
+  {
+    "case": 931,
+    "gpu": 61468916974.06378,
+    "gpu_bits": "422c9faa79dc20a8",
+    "cpu_bits": "422c9faa79dc20a8",
+    "equal": true
+  },
+  {
+    "case": 932,
+    "gpu": 14819456125.332481,
+    "gpu_bits": "420b9a77a3eaa8ec",
+    "cpu_bits": "420b9a77a3eaa8ec",
+    "equal": true
+  },
+  {
+    "case": 933,
+    "gpu": 28684624594.033592,
+    "gpu_bits": "421ab6f28b482266",
+    "cpu_bits": "421ab6f28b482266",
+    "equal": true
+  },
+  {
+    "case": 934,
+    "gpu": 956888746.0752106,
+    "gpu_bits": "41cc847b5509a080",
+    "cpu_bits": "41cc847b5509a080",
+    "equal": true
+  },
+  {
+    "case": 935,
+    "gpu": -27299019522.371952,
+    "gpu_bits": "c2196c97ec097ce1",
+    "cpu_bits": "c2196c97ec097ce1",
+    "equal": true
+  },
+  {
+    "case": 936,
+    "gpu": -7055676425.235146,
+    "gpu_bits": "c1fa48d14093c328",
+    "cpu_bits": "c1fa48d14093c328",
+    "equal": true
+  },
+  {
+    "case": 937,
+    "gpu": 24549249827.60472,
+    "gpu_bits": "4216dcff4c8e6b3c",
+    "cpu_bits": "4216dcff4c8e6b3c",
+    "equal": true
+  },
+  {
+    "case": 938,
+    "gpu": 45423850891.51036,
+    "gpu_bits": "422526f1eb17054e",
+    "cpu_bits": "422526f1eb17054e",
+    "equal": true
+  },
+  {
+    "case": 939,
+    "gpu": -52779103369.6988,
+    "gpu_bits": "c22893c2691365c9",
+    "cpu_bits": "c22893c2691365c9",
+    "equal": true
+  },
+  {
+    "case": 940,
+    "gpu": 29580089915.56185,
+    "gpu_bits": "421b8c7168ee3f56",
+    "cpu_bits": "421b8c7168ee3f56",
+    "equal": true
+  },
+  {
+    "case": 941,
+    "gpu": 19895541214.308723,
+    "gpu_bits": "4212877777793c22",
+    "cpu_bits": "4212877777793c22",
+    "equal": true
+  },
+  {
+    "case": 942,
+    "gpu": -27152080900.3047,
+    "gpu_bits": "c219498f80113803",
+    "cpu_bits": "c219498f80113803",
+    "equal": true
+  },
+  {
+    "case": 943,
+    "gpu": 51236205131.20972,
+    "gpu_bits": "4227dbd4e4966b60",
+    "cpu_bits": "4227dbd4e4966b60",
+    "equal": true
+  },
+  {
+    "case": 944,
+    "gpu": 53169120174.80257,
+    "gpu_bits": "4228c240c75d9aea",
+    "cpu_bits": "4228c240c75d9aea",
+    "equal": true
+  },
+  {
+    "case": 945,
+    "gpu": -6301259377.420998,
+    "gpu_bits": "c1f779596716bc68",
+    "cpu_bits": "c1f779596716bc68",
+    "equal": true
+  },
+  {
+    "case": 946,
+    "gpu": -11219975867.68496,
+    "gpu_bits": "c204e619f5dd7acc",
+    "cpu_bits": "c204e619f5dd7acc",
+    "equal": true
+  },
+  {
+    "case": 947,
+    "gpu": 32546415434.064278,
+    "gpu_bits": "421e4fab8d2841d2",
+    "cpu_bits": "421e4fab8d2841d2",
+    "equal": true
+  },
+  {
+    "case": 948,
+    "gpu": 85248489169.45001,
+    "gpu_bits": "4233d934b6d17334",
+    "cpu_bits": "4233d934b6d17334",
+    "equal": true
+  },
+  {
+    "case": 949,
+    "gpu": -13286713121.206314,
+    "gpu_bits": "c208bf993909a688",
+    "cpu_bits": "c208bf993909a688",
+    "equal": true
+  },
+  {
+    "case": 950,
+    "gpu": -9164131275.838417,
+    "gpu_bits": "c20111cc5e5eb514",
+    "cpu_bits": "c20111cc5e5eb514",
+    "equal": true
+  },
+  {
+    "case": 951,
+    "gpu": -26328534156.27253,
+    "gpu_bits": "c218853632311712",
+    "cpu_bits": "c218853632311712",
+    "equal": true
+  },
+  {
+    "case": 952,
+    "gpu": -16516520621.491108,
+    "gpu_bits": "c20ec3b0d56bedca",
+    "cpu_bits": "c20ec3b0d56bedca",
+    "equal": true
+  },
+  {
+    "case": 953,
+    "gpu": 42905425412.34886,
+    "gpu_bits": "4223fab9ac08b29e",
+    "cpu_bits": "4223fab9ac08b29e",
+    "equal": true
+  },
+  {
+    "case": 954,
+    "gpu": 30579589794.41002,
+    "gpu_bits": "421c7abe0a89a3dc",
+    "cpu_bits": "421c7abe0a89a3dc",
+    "equal": true
+  },
+  {
+    "case": 955,
+    "gpu": 68234656117.06804,
+    "gpu_bits": "422fc63472ea22d6",
+    "cpu_bits": "422fc63472ea22d6",
+    "equal": true
+  },
+  {
+    "case": 956,
+    "gpu": -34908967185.10189,
+    "gpu_bits": "c22041792222342b",
+    "cpu_bits": "c22041792222342b",
+    "equal": true
+  },
+  {
+    "case": 957,
+    "gpu": 14170242151.519558,
+    "gpu_bits": "420a64e5e33c280e",
+    "cpu_bits": "420a64e5e33c280e",
+    "equal": true
+  },
+  {
+    "case": 958,
+    "gpu": 85483856566.92583,
+    "gpu_bits": "4233e73c22b6ed03",
+    "cpu_bits": "4233e73c22b6ed03",
+    "equal": true
+  },
+  {
+    "case": 959,
+    "gpu": 54164406196.61998,
+    "gpu_bits": "422938e67f693d6e",
+    "cpu_bits": "422938e67f693d6e",
+    "equal": true
+  },
+  {
+    "case": 960,
+    "gpu": -2308289739.5330544,
+    "gpu_bits": "c1e132b699710ec8",
+    "cpu_bits": "c1e132b699710ec8",
+    "equal": true
+  },
+  {
+    "case": 961,
+    "gpu": 70691281701.43506,
+    "gpu_bits": "423075875b256f60",
+    "cpu_bits": "423075875b256f60",
+    "equal": true
+  },
+  {
+    "case": 962,
+    "gpu": -58280695801.84285,
+    "gpu_bits": "c22b2399aff3af8a",
+    "cpu_bits": "c22b2399aff3af8a",
+    "equal": true
+  },
+  {
+    "case": 963,
+    "gpu": 89388743964.77112,
+    "gpu_bits": "4234cffbfd1cc568",
+    "cpu_bits": "4234cffbfd1cc568",
+    "equal": true
+  },
+  {
+    "case": 964,
+    "gpu": -2858150043.156082,
+    "gpu_bits": "c1e54b7d1364fea0",
+    "cpu_bits": "c1e54b7d1364fea0",
+    "equal": true
+  },
+  {
+    "case": 965,
+    "gpu": -40426485832.715546,
+    "gpu_bits": "c222d33670916e5c",
+    "cpu_bits": "c222d33670916e5c",
+    "equal": true
+  },
+  {
+    "case": 966,
+    "gpu": -12851676500.59206,
+    "gpu_bits": "c207f0282aa4bc8a",
+    "cpu_bits": "c207f0282aa4bc8a",
+    "equal": true
+  },
+  {
+    "case": 967,
+    "gpu": -29897628143.803764,
+    "gpu_bits": "c21bd82667bf370e",
+    "cpu_bits": "c21bd82667bf370e",
+    "equal": true
+  },
+  {
+    "case": 968,
+    "gpu": 12459547989.834354,
+    "gpu_bits": "4207352ceaaeacc2",
+    "cpu_bits": "4207352ceaaeacc2",
+    "equal": true
+  },
+  {
+    "case": 969,
+    "gpu": -62915705256.204155,
+    "gpu_bits": "c22d4c22f3506887",
+    "cpu_bits": "c22d4c22f3506887",
+    "equal": true
+  },
+  {
+    "case": 970,
+    "gpu": -21538276953.73845,
+    "gpu_bits": "c2140f201966f42c",
+    "cpu_bits": "c2140f201966f42c",
+    "equal": true
+  },
+  {
+    "case": 971,
+    "gpu": 39783171965.66214,
+    "gpu_bits": "422286860efb5304",
+    "cpu_bits": "422286860efb5304",
+    "equal": true
+  },
+  {
+    "case": 972,
+    "gpu": 17445102856.01094,
+    "gpu_bits": "42103f3c94200b34",
+    "cpu_bits": "42103f3c94200b34",
+    "equal": true
+  },
+  {
+    "case": 973,
+    "gpu": 47088238425.296875,
+    "gpu_bits": "4225ed5afeb29800",
+    "cpu_bits": "4225ed5afeb29800",
+    "equal": true
+  },
+  {
+    "case": 974,
+    "gpu": -28233812019.764126,
+    "gpu_bits": "c21a4b7720cf0e77",
+    "cpu_bits": "c21a4b7720cf0e77",
+    "equal": true
+  },
+  {
+    "case": 975,
+    "gpu": -6294211176.092117,
+    "gpu_bits": "c1f772a0a6817950",
+    "cpu_bits": "c1f772a0a6817950",
+    "equal": true
+  },
+  {
+    "case": 976,
+    "gpu": 22294742486.262062,
+    "gpu_bits": "4214c37b17590c5a",
+    "cpu_bits": "4214c37b17590c5a",
+    "equal": true
+  },
+  {
+    "case": 977,
+    "gpu": 20926208428.3693,
+    "gpu_bits": "42137d3266b17a2a",
+    "cpu_bits": "42137d3266b17a2a",
+    "equal": true
+  },
+  {
+    "case": 978,
+    "gpu": -59801258632.95538,
+    "gpu_bits": "c22bd8dd9511e928",
+    "cpu_bits": "c22bd8dd9511e928",
+    "equal": true
+  },
+  {
+    "case": 979,
+    "gpu": -979362403.5036316,
+    "gpu_bits": "c1cd2ff131c07700",
+    "cpu_bits": "c1cd2ff131c07700",
+    "equal": true
+  },
+  {
+    "case": 980,
+    "gpu": -69062120056.4594,
+    "gpu_bits": "c230146c5278759b",
+    "cpu_bits": "c230146c5278759b",
+    "equal": true
+  },
+  {
+    "case": 981,
+    "gpu": 26373076331.9265,
+    "gpu_bits": "42188fd4d5afb4bc",
+    "cpu_bits": "42188fd4d5afb4bc",
+    "equal": true
+  },
+  {
+    "case": 982,
+    "gpu": 77400918535.82724,
+    "gpu_bits": "423205744a07d3c6",
+    "cpu_bits": "423205744a07d3c6",
+    "equal": true
+  },
+  {
+    "case": 983,
+    "gpu": -22014013122.985382,
+    "gpu_bits": "c214808cbb0bf108",
+    "cpu_bits": "c214808cbb0bf108",
+    "equal": true
+  },
+  {
+    "case": 984,
+    "gpu": 12172012136.796463,
+    "gpu_bits": "4206ac1153465f28",
+    "cpu_bits": "4206ac1153465f28",
+    "equal": true
+  },
+  {
+    "case": 985,
+    "gpu": -11821384476.3872,
+    "gpu_bits": "c20604e018e318fc",
+    "cpu_bits": "c20604e018e318fc",
+    "equal": true
+  },
+  {
+    "case": 986,
+    "gpu": -30124882362.498943,
+    "gpu_bits": "c21c0e54e6e9feeb",
+    "cpu_bits": "c21c0e54e6e9feeb",
+    "equal": true
+  },
+  {
+    "case": 987,
+    "gpu": 77283163833.0962,
+    "gpu_bits": "4231fe6f7eb918a1",
+    "cpu_bits": "4231fe6f7eb918a1",
+    "equal": true
+  },
+  {
+    "case": 988,
+    "gpu": 13765324542.31237,
+    "gpu_bits": "4209a3d177f27fbc",
+    "cpu_bits": "4209a3d177f27fbc",
+    "equal": true
+  },
+  {
+    "case": 989,
+    "gpu": 58011202540.04358,
+    "gpu_bits": "422b037967d81650",
+    "cpu_bits": "422b037967d81650",
+    "equal": true
+  },
+  {
+    "case": 990,
+    "gpu": 4595833963.94986,
+    "gpu_bits": "41f11eedc6bf32a0",
+    "cpu_bits": "41f11eedc6bf32a0",
+    "equal": true
+  },
+  {
+    "case": 991,
+    "gpu": 47960670682.000626,
+    "gpu_bits": "4226555b83b40052",
+    "cpu_bits": "4226555b83b40052",
+    "equal": true
+  },
+  {
+    "case": 992,
+    "gpu": 49002944670.00445,
+    "gpu_bits": "4226d19b313c0247",
+    "cpu_bits": "4226d19b313c0247",
+    "equal": true
+  },
+  {
+    "case": 993,
+    "gpu": 7955042760.159889,
+    "gpu_bits": "41fda2851c828ee8",
+    "cpu_bits": "41fda2851c828ee8",
+    "equal": true
+  },
+  {
+    "case": 994,
+    "gpu": -37694876710.77804,
+    "gpu_bits": "c2218d94584d8e5b",
+    "cpu_bits": "c2218d94584d8e5b",
+    "equal": true
+  },
+  {
+    "case": 995,
+    "gpu": -53653722778.64102,
+    "gpu_bits": "c228fc05ad354834",
+    "cpu_bits": "c228fc05ad354834",
+    "equal": true
+  },
+  {
+    "case": 996,
+    "gpu": 41266601393.63032,
+    "gpu_bits": "4223375cbb6342b9",
+    "cpu_bits": "4223375cbb6342b9",
+    "equal": true
+  },
+  {
+    "case": 997,
+    "gpu": -11764656822.462555,
+    "gpu_bits": "c205e9d355b3b350",
+    "cpu_bits": "c205e9d355b3b350",
+    "equal": true
+  },
+  {
+    "case": 998,
+    "gpu": -29223097794.036324,
+    "gpu_bits": "c21b375457082532",
+    "cpu_bits": "c21b375457082532",
+    "equal": true
+  },
+  {
+    "case": 999,
+    "gpu": 29692263009.679108,
+    "gpu_bits": "421ba72fe986b768",
+    "cpu_bits": "421ba72fe986b768",
+    "equal": true
+  }
+]

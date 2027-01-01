@@ -1,0 +1,18 @@
+// C03 engineering-only exact scalar G_ADD, IEEE binary64 RN.
+.version 7.1
+.target sm_86
+.address_size 64
+.visible .entry mhrn_c03_add(
+    .param .f64 a,
+    .param .f64 b,
+    .param .u64 out
+) {
+    .reg .b64 %ptr;
+    .reg .f64 %f<4>;
+    ld.param.f64 %f1, [a];
+    ld.param.f64 %f2, [b];
+    ld.param.u64 %ptr, [out];
+    add.rn.f64 %f3, %f1, %f2;
+    st.global.f64 [%ptr], %f3;
+    ret;
+}

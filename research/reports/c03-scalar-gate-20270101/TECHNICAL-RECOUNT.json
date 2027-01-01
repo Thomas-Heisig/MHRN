@@ -1,0 +1,11 @@
+{
+  "classification": "Engineering Verification",
+  "source_commit": "516d2a58d9092a7125e52cd35e386fce9a865aaa",
+  "artifact_manifest_sha256": "b2ae8e0a9d2a25616d639e79139e5c6c61d06aaac7cfb99779d4f7f25d2838b9",
+  "independent_programmatic_recount": 1000,
+  "matches": 1000,
+  "mismatches": 0,
+  "DATA": false,
+  "EVID": false,
+  "scope": "physical RTX 3060 scalar binary64 G_ADD only; 14-gate N2 and 110-gate cluster not verified; current examples 44/149/181 differ"
+}

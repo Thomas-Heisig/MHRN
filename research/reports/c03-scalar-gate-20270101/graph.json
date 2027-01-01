@@ -1,0 +1,22 @@
+{
+  "inputs": [
+    "a",
+    "b"
+  ],
+  "gates": [
+    {
+      "id": "out",
+      "op": "G_ADD",
+      "phase": "evaluation",
+      "group": "C03",
+      "inputs": [
+        "a",
+        "b"
+      ],
+      "params": {}
+    }
+  ],
+  "outputs": [
+    "out"
+  ]
+}
