@@ -22,3 +22,5 @@ publication and research-profile indexing are separate gates, not release code
 that can be truthfully marked complete. No protected protocol activation, old
 DATA rewrite, arbitrary equations, model promotion or external publication is
 implied here.
+
+The Research edition preserves the 1 January owner import byte-for-byte. Only the two whitespace-rewriting pre-commit hooks exclude the exact `research/reports/cloud-import-20270101/` receipt directory; other content, merge, size, security and scientific checks remain intact. The Main code candidate does not include that result import.
