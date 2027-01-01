@@ -19,6 +19,12 @@ const FACET_LABELS = Object.freeze({
 const facetLabel = (field, value) => FACET_LABELS[field]?.[value] || value || "Unbekannt";
 const decisionLabel = (decision) => ({supports: "Unterstützt", refutes: "Widerlegt", inconclusive: "Nicht eindeutig"})[decision] || "Nicht dokumentiert";
 const independenceLabel = (value) => value === true ? "Ja (dokumentiert)" : value === false ? "Nein (dokumentiert)" : "Nicht dokumentiert";
+function answerMarkup(question) {
+  const summary = question.answer_summary || "Noch keine belastbare Antwort";
+  const reviewed = question.answer_state === "bounded_reviewed";
+  const provenance = reviewed ? [decisionLabel(question.answer_outcome), "menschlicher Quellreview dokumentiert", question.answer_replication_class === "INTERNAL_PROMOTION_REPLICATION" ? "interne Replikation" : null, question.answer_independent_authorship_replication === false ? "nicht unabhängig repliziert" : question.answer_independent_authorship_replication === true ? "unabhängige Replikation dokumentiert" : "Unabhängigkeit nicht dokumentiert", ...(Array.isArray(question.answer_evidence_ids) ? question.answer_evidence_ids : [])].filter(Boolean).join(" · ") : question.answer_measurement_status;
+  return `<span class="research-rq-answer"><small>${reviewed ? "Begrenzte Antwort" : "Antwortstand"}</small><strong>${escapeHtml(summary)}</strong>${provenance ? `<small>${escapeHtml(provenance)}</small>` : ""}</span>`;
+}
 function completedValidity(question) {
   const counts = question.completed_manifest_validity_counts;
   if (!counts) return "Nicht dokumentiert";
@@ -397,6 +403,7 @@ export class ExperimentWorkflowPanel extends BaseExperimentWorkflowPanel {
             <span class="research-rq-badge ${operational ? "operational" : "exploratory"}">${operational ? "OPERATIONAL" : "EXPLORATORY"}</span>
           </span>
           <span class="research-rq-question">${escapeHtml(question.label)}</span>
+          ${answerMarkup(question)}
           <span class="research-rq-facts">
             <span><small>Domain</small><strong>${escapeHtml(question.domain || "—")}</strong></span>
             <span><small>Evidenz</small><strong>${escapeHtml(facetLabel("evidence_status", question.evidence_status))}</strong></span>
@@ -476,6 +483,7 @@ export class ExperimentWorkflowPanel extends BaseExperimentWorkflowPanel {
       <section class="research-rq-detail-section">
         <span class="workspace-kicker">FORSCHUNGSFRAGE</span>
         <p class="research-rq-detail-question">${escapeHtml(question.label)}</p>
+        ${answerMarkup(question)}
       </section>
       <dl class="research-rq-detail-grid">
         ${detailFields.map(([label, value]) => `<div><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(this._detailValue(value))}</dd></div>`).join("")}
