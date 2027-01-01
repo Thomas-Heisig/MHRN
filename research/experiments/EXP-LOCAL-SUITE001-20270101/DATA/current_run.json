@@ -1,0 +1,11 @@
+{
+  "last_archived_run": 53,
+  "raw_artifact": {
+    "format": "json.gz",
+    "path": "DATA/raw/run-0053-regulation-telemetry_unknown-seed-103.json.gz",
+    "sha256": "ef035be34d33d1e1f601545848ac177f83071ae36e2150b154049cb76b1a0b4c",
+    "size_bytes": 438,
+    "uncompressed_bytes": 984
+  },
+  "status": "idle"
+}

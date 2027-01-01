@@ -1,0 +1,1441 @@
+{
+  "ai_input_policy": "compact_only_raw_on_explicit_deterministic_extract",
+  "generated_by": "deterministic_research_data_v2",
+  "limits": {
+    "ai_packet_max_bytes": 1000000,
+    "run_summary_max_bytes": 5000000,
+    "sequence_preview_items": 16
+  },
+  "raw_index": {
+    "path": "DATA/runs_index.json",
+    "run_count": 15,
+    "sha256": "a4c3160e3aa3822a79068c9b1b08f0c8faa37d7214cfc054fca8ac10fd0d771f"
+  },
+  "run_count": 15,
+  "run_preview": [
+    {
+      "_raw_artifact": {
+        "format": "json.gz",
+        "path": "DATA/raw/run-0000-n128-seed-20001.json.gz",
+        "sha256": "097d376cfa5730def001974bd8ca9aef4685bee6593f59c288363f3f6fa4b64c",
+        "size_bytes": 607,
+        "uncompressed_bytes": 892
+      },
+      "condition": "n128",
+      "experiment_id": "EXP-LOCAL-EVAL004-20270101",
+      "metrics": {
+        "address_encoding": "canonical_5d_base256_v2",
+        "construction_seconds": 0.002293400000780821,
+        "coordinate_repair_not_nd_migration": true,
+        "events_processed": 1219,
+        "finite_state": true,
+        "interpretation_limit": "32-tick sparse active engineering workload, no long-horizon learning/real-time guarantee. RSS is sampled process memory, not an isolated allocation peak. No energy-in-joules claim.",
+        "neuron_updates_per_second": 311665.3896484107,
+        "neurons": 128,
+        "rss_after_build_bytes": 409944064,
+        "rss_after_run_bytes": 409976832,
+        "spikes_per_tick": {
+          "_projection": "bounded_sequence",
+          "head": [
+            8,
+            0,
+            0,
+            7,
+            1,
+            8,
+            9,
+            15
+          ],
+          "item_count": 32,
+          "tail": [
+            7,
+            7,
+            3,
+            9,
+            2,
+            3,
+            3,
+            3
+          ]
+        },
+        "step_seconds": 0.013142299838364124,
+        "synapses": 512,
+        "ticks_executed": 32,
+        "ticks_per_second": 2434.885856628209,
+        "total_spikes": 312
+      },
+      "runtime_error": null,
+      "seed": 20001,
+      "state_digest_after": "",
+      "state_digest_before": ""
+    },
+    {
+      "_raw_artifact": {
+        "format": "json.gz",
+        "path": "DATA/raw/run-0001-n1024-seed-20001.json.gz",
+        "sha256": "994a1a6f30ed5a955f78de3dd6627653cbd470be2efdf319daa10415b28c6667",
+        "size_bytes": 611,
+        "uncompressed_bytes": 904
+      },
+      "condition": "n1024",
+      "experiment_id": "EXP-LOCAL-EVAL004-20270101",
+      "metrics": {
+        "address_encoding": "canonical_5d_base256_v2",
+        "construction_seconds": 0.02492200001142919,
+        "coordinate_repair_not_nd_migration": true,
+        "events_processed": 3750,
+        "finite_state": true,
+        "interpretation_limit": "32-tick sparse active engineering workload, no long-horizon learning/real-time guarantee. RSS is sampled process memory, not an isolated allocation peak. No energy-in-joules claim.",
+        "neuron_updates_per_second": 423495.4139308176,
+        "neurons": 1024,
+        "rss_after_build_bytes": 410066944,
+        "rss_after_run_bytes": 410038272,
+        "spikes_per_tick": {
+          "_projection": "bounded_sequence",
+          "head": [
+            8,
+            0,
+            0,
+            8,
+            1,
+            7,
+            9,
+            22
+          ],
+          "item_count": 32,
+          "tail": [
+            46,
+            49,
+            49,
+            49,
+            49,
+            53,
+            49,
+            52
+          ]
+        },
+        "step_seconds": 0.07737509999424219,
+        "synapses": 4096,
+        "ticks_executed": 32,
+        "ticks_per_second": 413.5697401668141,
+        "total_spikes": 1065
+      },
+      "runtime_error": null,
+      "seed": 20001,
+      "state_digest_after": "",
+      "state_digest_before": ""
+    },
+    {
+      "_raw_artifact": {
+        "format": "json.gz",
+        "path": "DATA/raw/run-0002-n5000-seed-20001.json.gz",
+        "sha256": "08a42819603f00e51846d4f59e54790af5a616832ae5dd5e3138a8382006cd42",
+        "size_bytes": 623,
+        "uncompressed_bytes": 906
+      },
+      "condition": "n5000",
+      "experiment_id": "EXP-LOCAL-EVAL004-20270101",
+      "metrics": {
+        "address_encoding": "canonical_5d_base256_v2",
+        "construction_seconds": 0.09487640019506216,
+        "coordinate_repair_not_nd_migration": true,
+        "events_processed": 4523,
+        "finite_state": true,
+        "interpretation_limit": "32-tick sparse active engineering workload, no long-horizon learning/real-time guarantee. RSS is sampled process memory, not an isolated allocation peak. No energy-in-joules claim.",
+        "neuron_updates_per_second": 199222.93100114158,
+        "neurons": 5000,
+        "rss_after_build_bytes": 414183424,
+        "rss_after_run_bytes": 374951936,
+        "spikes_per_tick": {
+          "_projection": "bounded_sequence",
+          "head": [
+            8,
+            0,
+            0,
+            8,
+            0,
+            10,
+            7,
+            22
+          ],
+          "item_count": 32,
+          "tail": [
+            49,
+            86,
+            64,
+            87,
+            59,
+            92,
+            90,
+            105
+          ]
+        },
+        "step_seconds": 0.8031203998252749,
+        "synapses": 20000,
+        "ticks_executed": 32,
+        "ticks_per_second": 39.84458620022832,
+        "total_spikes": 1364
+      },
+      "runtime_error": null,
+      "seed": 20001,
+      "state_digest_after": "",
+      "state_digest_before": ""
+    },
+    {
+      "_raw_artifact": {
+        "format": "json.gz",
+        "path": "DATA/raw/run-0003-n25000-seed-20001.json.gz",
+        "sha256": "9ce0d7ef3b150bb3ece8007728d3bf670d010e4c5e62b37155b91d9a7ad0fb77",
+        "size_bytes": 624,
+        "uncompressed_bytes": 906
+      },
+      "condition": "n25000",
+      "experiment_id": "EXP-LOCAL-EVAL004-20270101",
+      "metrics": {
+        "address_encoding": "canonical_5d_base256_v2",
+        "construction_seconds": 0.7780512999743223,
+        "coordinate_repair_not_nd_migration": true,
+        "events_processed": 4914,
+        "finite_state": true,
+        "interpretation_limit": "32-tick sparse active engineering workload, no long-horizon learning/real-time guarantee. RSS is sampled process memory, not an isolated allocation peak. No energy-in-joules claim.",
+        "neuron_updates_per_second": 365485.0868888843,
+        "neurons": 25000,
+        "rss_after_build_bytes": 440860672,
+        "rss_after_run_bytes": 456658944,
+        "spikes_per_tick": {
+          "_projection": "bounded_sequence",
+          "head": [
+            8,
+            0,
+            0,
+            8,
+            0,
+            8,
+            8,
+            24
+          ],
+          "item_count": 32,
+          "tail": [
+            56,
+            89,
+            67,
+            95,
+            69,
+            93,
+            85,
+            119
+          ]
+        },
+        "step_seconds": 2.188871799968183,
+        "synapses": 100000,
+        "ticks_executed": 32,
+        "ticks_per_second": 14.619403475555373,
+        "total_spikes": 1475
+      },
+      "runtime_error": null,
+      "seed": 20001,
+      "state_digest_after": "",
+      "state_digest_before": ""
+    },
+    {
+      "_raw_artifact": {
+        "format": "json.gz",
+        "path": "DATA/raw/run-0004-n100000-seed-20001.json.gz",
+        "sha256": "13aec0f16bcfe0c359e00fba141bec01312cf8eeefef3577b998fd7cb0427cfb",
+        "size_bytes": 609,
+        "uncompressed_bytes": 911
+      },
+      "condition": "n100000",
+      "experiment_id": "EXP-LOCAL-EVAL004-20270101",
+      "metrics": {
+        "address_encoding": "canonical_5d_base256_v2",
+        "construction_seconds": 3.9106880999170244,
+        "coordinate_repair_not_nd_migration": true,
+        "events_processed": 5123,
+        "finite_state": true,
+        "interpretation_limit": "32-tick sparse active engineering workload, no long-horizon learning/real-time guarantee. RSS is sampled process memory, not an isolated allocation peak. No energy-in-joules claim.",
+        "neuron_updates_per_second": 274013.9253528055,
+        "neurons": 100000,
+        "rss_after_build_bytes": 718753792,
+        "rss_after_run_bytes": 764588032,
+        "spikes_per_tick": {
+          "_projection": "bounded_sequence",
+          "head": [
+            8,
+            0,
+            0,
+            8,
+            0,
+            8,
+            8,
+            24
+          ],
+          "item_count": 32,
+          "tail": [
+            56,
+            96,
+            73,
+            102,
+            73,
+            103,
+            94,
+            130
+          ]
+        },
+        "step_seconds": 11.678238600026816,
+        "synapses": 400000,
+        "ticks_executed": 32,
+        "ticks_per_second": 2.740139253528055,
+        "total_spikes": 1551
+      },
+      "runtime_error": null,
+      "seed": 20001,
+      "state_digest_after": "",
+      "state_digest_before": ""
+    },
+    {
+      "_raw_artifact": {
+        "format": "json.gz",
+        "path": "DATA/raw/run-0005-n128-seed-20002.json.gz",
+        "sha256": "0184422b094f806b2beda02dfc093674fb7f558eb34c1d03d2b7aefcf6fb16f6",
+        "size_bytes": 610,
+        "uncompressed_bytes": 894
+      },
+      "condition": "n128",
+      "experiment_id": "EXP-LOCAL-EVAL004-20270101",
+      "metrics": {
+        "address_encoding": "canonical_5d_base256_v2",
+        "construction_seconds": 0.002627299865707755,
+        "coordinate_repair_not_nd_migration": true,
+        "events_processed": 1315,
+        "finite_state": true,
+        "interpretation_limit": "32-tick sparse active engineering workload, no long-horizon learning/real-time guarantee. RSS is sampled process memory, not an isolated allocation peak. No energy-in-joules claim.",
+        "neuron_updates_per_second": 442256.19884103053,
+        "neurons": 128,
+        "rss_after_build_bytes": 764604416,
+        "rss_after_run_bytes": 747712512,
+        "spikes_per_tick": {
+          "_projection": "bounded_sequence",
+          "head": [
+            8,
+            0,
+            0,
+            8,
+            1,
+            8,
+            9,
+            18
+          ],
+          "item_count": 32,
+          "tail": [
+            13,
+            3,
+            5,
+            6,
+            1,
+            5,
+            2,
+            1
+          ]
+        },
+        "step_seconds": 0.009261599974706769,
+        "synapses": 512,
+        "ticks_executed": 32,
+        "ticks_per_second": 3455.126553445551,
+        "total_spikes": 334
+      },
+      "runtime_error": null,
+      "seed": 20002,
+      "state_digest_after": "",
+      "state_digest_before": ""
+    },
+    {
+      "_raw_artifact": {
+        "format": "json.gz",
+        "path": "DATA/raw/run-0006-n1024-seed-20002.json.gz",
+        "sha256": "426a06d1a5a7f205be63217614cd8b5cef84a52912cda485da2d2aeb01646713",
+        "size_bytes": 623,
+        "uncompressed_bytes": 906
+      },
+      "condition": "n1024",
+      "experiment_id": "EXP-LOCAL-EVAL004-20270101",
+      "metrics": {
+        "address_encoding": "canonical_5d_base256_v2",
+        "construction_seconds": 0.017361599951982498,
+        "coordinate_repair_not_nd_migration": true,
+        "events_processed": 4028,
+        "finite_state": true,
+        "interpretation_limit": "32-tick sparse active engineering workload, no long-horizon learning/real-time guarantee. RSS is sampled process memory, not an isolated allocation peak. No energy-in-joules claim.",
+        "neuron_updates_per_second": 491146.97486304777,
+        "neurons": 1024,
+        "rss_after_build_bytes": 748183552,
+        "rss_after_run_bytes": 748769280,
+        "spikes_per_tick": {
+          "_projection": "bounded_sequence",
+          "head": [
+            8,
+            0,
+            0,
+            8,
+            1,
+            7,
+            9,
+            22
+          ],
+          "item_count": 32,
+          "tail": [
+            49,
+            60,
+            53,
+            62,
+            62,
+            56,
+            58,
+            72
+          ]
+        },
+        "step_seconds": 0.06671729986555874,
+        "synapses": 4096,
+        "ticks_executed": 32,
+        "ticks_per_second": 479.6357176396951,
+        "total_spikes": 1166
+      },
+      "runtime_error": null,
+      "seed": 20002,
+      "state_digest_after": "",
+      "state_digest_before": ""
+    },
+    {
+      "_raw_artifact": {
+        "format": "json.gz",
+        "path": "DATA/raw/run-0007-n5000-seed-20002.json.gz",
+        "sha256": "b44810fe51709715434318077ebc36d059b0c84371c5d04338d1d1660fae812f",
+        "size_bytes": 623,
+        "uncompressed_bytes": 908
+      },
+      "condition": "n5000",
+      "experiment_id": "EXP-LOCAL-EVAL004-20270101",
+      "metrics": {
+        "address_encoding": "canonical_5d_base256_v2",
+        "construction_seconds": 0.08975189994089305,
+        "coordinate_repair_not_nd_migration": true,
+        "events_processed": 4999,
+        "finite_state": true,
+        "interpretation_limit": "32-tick sparse active engineering workload, no long-horizon learning/real-time guarantee. RSS is sampled process memory, not an isolated allocation peak. No energy-in-joules claim.",
+        "neuron_updates_per_second": 456381.3521066621,
+        "neurons": 5000,
+        "rss_after_build_bytes": 764649472,
+        "rss_after_run_bytes": 767254528,
+        "spikes_per_tick": {
+          "_projection": "bounded_sequence",
+          "head": [
+            8,
+            0,
+            0,
+            8,
+            0,
+            8,
+            8,
+            24
+          ],
+          "item_count": 32,
+          "tail": [
+            54,
+            93,
+            68,
+            100,
+            73,
+            101,
+            90,
+            119
+          ]
+        },
+        "step_seconds": 0.35058400011621416,
+        "synapses": 20000,
+        "ticks_executed": 32,
+        "ticks_per_second": 91.27627042133243,
+        "total_spikes": 1505
+      },
+      "runtime_error": null,
+      "seed": 20002,
+      "state_digest_after": "",
+      "state_digest_before": ""
+    },
+    {
+      "_raw_artifact": {
+        "format": "json.gz",
+        "path": "DATA/raw/run-0008-n25000-seed-20002.json.gz",
+        "sha256": "1be194204d0cc6a908042fafb1352583b271ebabd20503cb22c47d34018fc538",
+        "size_bytes": 614,
+        "uncompressed_bytes": 909
+      },
+      "condition": "n25000",
+      "experiment_id": "EXP-LOCAL-EVAL004-20270101",
+      "metrics": {
+        "address_encoding": "canonical_5d_base256_v2",
+        "construction_seconds": 1.5638874999713153,
+        "coordinate_repair_not_nd_migration": true,
+        "events_processed": 5123,
+        "finite_state": true,
+        "interpretation_limit": "32-tick sparse active engineering workload, no long-horizon learning/real-time guarantee. RSS is sampled process memory, not an isolated allocation peak. No energy-in-joules claim.",
+        "neuron_updates_per_second": 392969.55843499926,
+        "neurons": 25000,
+        "rss_after_build_bytes": 587386880,
+        "rss_after_run_bytes": 569151488,
+        "spikes_per_tick": {
+          "_projection": "bounded_sequence",
+          "head": [
+            8,
+            0,
+            0,
+            8,
+            0,
+            8,
+            8,
+            24
+          ],
+          "item_count": 32,
+          "tail": [
+            56,
+            96,
+            72,
+            104,
+            70,
+            104,
+            97,
+            134
+          ]
+        },
+        "step_seconds": 2.035781100159511,
+        "synapses": 100000,
+        "ticks_executed": 32,
+        "ticks_per_second": 15.71878233739997,
+        "total_spikes": 1557
+      },
+      "runtime_error": null,
+      "seed": 20002,
+      "state_digest_after": "",
+      "state_digest_before": ""
+    },
+    {
+      "_raw_artifact": {
+        "format": "json.gz",
+        "path": "DATA/raw/run-0009-n100000-seed-20002.json.gz",
+        "sha256": "bbafb813ba0d6aca6272c9a3938859d69fb643e791bd44c9f43927d1c81e17df",
+        "size_bytes": 606,
+        "uncompressed_bytes": 910
+      },
+      "condition": "n100000",
+      "experiment_id": "EXP-LOCAL-EVAL004-20270101",
+      "metrics": {
+        "address_encoding": "canonical_5d_base256_v2",
+        "construction_seconds": 3.558321899967268,
+        "coordinate_repair_not_nd_migration": true,
+        "events_processed": 5128,
+        "finite_state": true,
+        "interpretation_limit": "32-tick sparse active engineering workload, no long-horizon learning/real-time guarantee. RSS is sampled process memory, not an isolated allocation peak. No energy-in-joules claim.",
+        "neuron_updates_per_second": 299832.2485461454,
+        "neurons": 100000,
+        "rss_after_build_bytes": 720166912,
+        "rss_after_run_bytes": 765702144,
+        "spikes_per_tick": {
+          "_projection": "bounded_sequence",
+          "head": [
+            8,
+            0,
+            0,
+            8,
+            0,
+            8,
+            8,
+            24
+          ],
+          "item_count": 32,
+          "tail": [
+            56,
+            96,
+            72,
+            104,
+            72,
+            104,
+            96,
+            136
+          ]
+        },
+        "step_seconds": 10.672634499846026,
+        "synapses": 400000,
+        "ticks_executed": 32,
+        "ticks_per_second": 2.998322485461454,
+        "total_spikes": 1560
+      },
+      "runtime_error": null,
+      "seed": 20002,
+      "state_digest_after": "",
+      "state_digest_before": ""
+    },
+    {
+      "_raw_artifact": {
+        "format": "json.gz",
+        "path": "DATA/raw/run-0010-n128-seed-20003.json.gz",
+        "sha256": "7c58e483230b2836d5a8f131ab7c12c57fcbd2d928037fb8a59d3a18730d1ed5",
+        "size_bytes": 608,
+        "uncompressed_bytes": 893
+      },
+      "condition": "n128",
+      "experiment_id": "EXP-LOCAL-EVAL004-20270101",
+      "metrics": {
+        "address_encoding": "canonical_5d_base256_v2",
+        "construction_seconds": 0.002490699989721179,
+        "coordinate_repair_not_nd_migration": true,
+        "events_processed": 1342,
+        "finite_state": true,
+        "interpretation_limit": "32-tick sparse active engineering workload, no long-horizon learning/real-time guarantee. RSS is sampled process memory, not an isolated allocation peak. No energy-in-joules claim.",
+        "neuron_updates_per_second": 509706.3243686099,
+        "neurons": 128,
+        "rss_after_build_bytes": 765747200,
+        "rss_after_run_bytes": 765841408,
+        "spikes_per_tick": {
+          "_projection": "bounded_sequence",
+          "head": [
+            8,
+            0,
+            0,
+            8,
+            2,
+            6,
+            8,
+            18
+          ],
+          "item_count": 32,
+          "tail": [
+            5,
+            10,
+            8,
+            7,
+            1,
+            5,
+            5,
+            1
+          ]
+        },
+        "step_seconds": 0.00803599995560944,
+        "synapses": 512,
+        "ticks_executed": 32,
+        "ticks_per_second": 3982.0806591297646,
+        "total_spikes": 343
+      },
+      "runtime_error": null,
+      "seed": 20003,
+      "state_digest_after": "",
+      "state_digest_before": ""
+    },
+    {
+      "_raw_artifact": {
+        "format": "json.gz",
+        "path": "DATA/raw/run-0011-n1024-seed-20003.json.gz",
+        "sha256": "aa0581886e48ec4cfd37efe6b2b90b7bba881bf7b42fc458e4620aeb8412bfa1",
+        "size_bytes": 614,
+        "uncompressed_bytes": 903
+      },
+      "condition": "n1024",
+      "experiment_id": "EXP-LOCAL-EVAL004-20270101",
+      "metrics": {
+        "address_encoding": "canonical_5d_base256_v2",
+        "construction_seconds": 0.017567100003361702,
+        "coordinate_repair_not_nd_migration": true,
+        "events_processed": 3054,
+        "finite_state": true,
+        "interpretation_limit": "32-tick sparse active engineering workload, no long-horizon learning/real-time guarantee. RSS is sampled process memory, not an isolated allocation peak. No energy-in-joules claim.",
+        "neuron_updates_per_second": 496720.41448288225,
+        "neurons": 1024,
+        "rss_after_build_bytes": 766083072,
+        "rss_after_run_bytes": 766464000,
+        "spikes_per_tick": {
+          "_projection": "bounded_sequence",
+          "head": [
+            8,
+            0,
+            0,
+            7,
+            1,
+            8,
+            9,
+            17
+          ],
+          "item_count": 32,
+          "tail": [
+            37,
+            45,
+            42,
+            44,
+            41,
+            42,
+            47,
+            45
+          ]
+        },
+        "step_seconds": 0.0659686999861151,
+        "synapses": 4096,
+        "ticks_executed": 32,
+        "ticks_per_second": 485.0785297684397,
+        "total_spikes": 875
+      },
+      "runtime_error": null,
+      "seed": 20003,
+      "state_digest_after": "",
+      "state_digest_before": ""
+    },
+    {
+      "_raw_artifact": {
+        "format": "json.gz",
+        "path": "DATA/raw/run-0012-n5000-seed-20003.json.gz",
+        "sha256": "1543307d76a6687966d848ba57e4c590d9fdd32a4fda92a4dd61bec62bfd9112",
+        "size_bytes": 622,
+        "uncompressed_bytes": 903
+      },
+      "condition": "n5000",
+      "experiment_id": "EXP-LOCAL-EVAL004-20270101",
+      "metrics": {
+        "address_encoding": "canonical_5d_base256_v2",
+        "construction_seconds": 0.08896730002015829,
+        "coordinate_repair_not_nd_migration": true,
+        "events_processed": 4219,
+        "finite_state": true,
+        "interpretation_limit": "32-tick sparse active engineering workload, no long-horizon learning/real-time guarantee. RSS is sampled process memory, not an isolated allocation peak. No energy-in-joules claim.",
+        "neuron_updates_per_second": 478974.2285647294,
+        "neurons": 5000,
+        "rss_after_build_bytes": 781463552,
+        "rss_after_run_bytes": 765353984,
+        "spikes_per_tick": {
+          "_projection": "bounded_sequence",
+          "head": [
+            8,
+            0,
+            0,
+            8,
+            1,
+            7,
+            9,
+            21
+          ],
+          "item_count": 32,
+          "tail": [
+            48,
+            75,
+            62,
+            77,
+            66,
+            74,
+            77,
+            93
+          ]
+        },
+        "step_seconds": 0.3340472001582384,
+        "synapses": 20000,
+        "ticks_executed": 32,
+        "ticks_per_second": 95.79484571294589,
+        "total_spikes": 1259
+      },
+      "runtime_error": null,
+      "seed": 20003,
+      "state_digest_after": "",
+      "state_digest_before": ""
+    },
+    {
+      "_raw_artifact": {
+        "format": "json.gz",
+        "path": "DATA/raw/run-0013-n25000-seed-20003.json.gz",
+        "sha256": "360de122e5cb4e0b82712faa07755ce9d8ba93d9a4852f5272ff16da42801a01",
+        "size_bytes": 626,
+        "uncompressed_bytes": 907
+      },
+      "condition": "n25000",
+      "experiment_id": "EXP-LOCAL-EVAL004-20270101",
+      "metrics": {
+        "address_encoding": "canonical_5d_base256_v2",
+        "construction_seconds": 1.639223299920559,
+        "coordinate_repair_not_nd_migration": true,
+        "events_processed": 4882,
+        "finite_state": true,
+        "interpretation_limit": "32-tick sparse active engineering workload, no long-horizon learning/real-time guarantee. RSS is sampled process memory, not an isolated allocation peak. No energy-in-joules claim.",
+        "neuron_updates_per_second": 403430.4497617761,
+        "neurons": 25000,
+        "rss_after_build_bytes": 660856832,
+        "rss_after_run_bytes": 643084288,
+        "spikes_per_tick": {
+          "_projection": "bounded_sequence",
+          "head": [
+            8,
+            0,
+            0,
+            8,
+            0,
+            9,
+            8,
+            22
+          ],
+          "item_count": 32,
+          "tail": [
+            54,
+            93,
+            69,
+            98,
+            65,
+            101,
+            97,
+            122
+          ]
+        },
+        "step_seconds": 1.9829936001915485,
+        "synapses": 100000,
+        "ticks_executed": 32,
+        "ticks_per_second": 16.137217990471044,
+        "total_spikes": 1482
+      },
+      "runtime_error": null,
+      "seed": 20003,
+      "state_digest_after": "",
+      "state_digest_before": ""
+    },
+    {
+      "_raw_artifact": {
+        "format": "json.gz",
+        "path": "DATA/raw/run-0014-n100000-seed-20003.json.gz",
+        "sha256": "2e1f1988014931ddabe0841dcc745c3c7f86cbc4ed763fa05cdc8c94eb4d9d3d",
+        "size_bytes": 606,
+        "uncompressed_bytes": 911
+      },
+      "condition": "n100000",
+      "experiment_id": "EXP-LOCAL-EVAL004-20270101",
+      "metrics": {
+        "address_encoding": "canonical_5d_base256_v2",
+        "construction_seconds": 3.5658652000129223,
+        "coordinate_repair_not_nd_migration": true,
+        "events_processed": 5130,
+        "finite_state": true,
+        "interpretation_limit": "32-tick sparse active engineering workload, no long-horizon learning/real-time guarantee. RSS is sampled process memory, not an isolated allocation peak. No energy-in-joules claim.",
+        "neuron_updates_per_second": 293005.1673018293,
+        "neurons": 100000,
+        "rss_after_build_bytes": 720547840,
+        "rss_after_run_bytes": 764801024,
+        "spikes_per_tick": {
+          "_projection": "bounded_sequence",
+          "head": [
+            8,
+            0,
+            0,
+            8,
+            0,
+            8,
+            8,
+            24
+          ],
+          "item_count": 32,
+          "tail": [
+            56,
+            96,
+            72,
+            104,
+            72,
+            105,
+            96,
+            134
+          ]
+        },
+        "step_seconds": 10.921309099998325,
+        "synapses": 400000,
+        "ticks_executed": 32,
+        "ticks_per_second": 2.930051673018293,
+        "total_spikes": 1559
+      },
+      "runtime_error": null,
+      "seed": 20003,
+      "state_digest_after": "",
+      "state_digest_before": ""
+    }
+  ],
+  "schema_version": "2.0",
+  "statistics": {
+    "conditions": {
+      "n100000": {
+        "boolean_metrics": {
+          "coordinate_repair_not_nd_migration": {
+            "all_true": true,
+            "false_count": 0,
+            "n": 3,
+            "true_count": 3,
+            "true_fraction": 1.0
+          },
+          "finite_state": {
+            "all_true": true,
+            "false_count": 0,
+            "n": 3,
+            "true_count": 3,
+            "true_fraction": 1.0
+          }
+        },
+        "metrics": {
+          "construction_seconds": {
+            "max": 3.9106880999170244,
+            "mean": 3.6782917332990714,
+            "median": 3.5658652000129223,
+            "min": 3.558321899967268,
+            "n": 3,
+            "std": 0.1643578996312907
+          },
+          "events_processed": {
+            "max": 5130.0,
+            "mean": 5127.0,
+            "median": 5128.0,
+            "min": 5123.0,
+            "n": 3,
+            "std": 2.943920288775949
+          },
+          "neuron_updates_per_second": {
+            "max": 299832.2485461454,
+            "mean": 288950.44706692675,
+            "median": 293005.1673018293,
+            "min": 274013.9253528055,
+            "n": 3,
+            "std": 10923.27851475719
+          },
+          "neurons": {
+            "max": 100000.0,
+            "mean": 100000.0,
+            "median": 100000.0,
+            "min": 100000.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "rss_after_build_bytes": {
+            "max": 720547840.0,
+            "mean": 719822848.0,
+            "median": 720166912.0,
+            "min": 718753792.0,
+            "n": 3,
+            "std": 771767.2721954462
+          },
+          "rss_after_run_bytes": {
+            "max": 765702144.0,
+            "mean": 765030400.0,
+            "median": 764801024.0,
+            "min": 764588032.0,
+            "n": 3,
+            "std": 482888.11621188885
+          },
+          "step_seconds": {
+            "max": 11.678238600026816,
+            "mean": 11.090727399957055,
+            "median": 10.921309099998325,
+            "min": 10.672634499846026,
+            "n": 3,
+            "std": 0.42765782415835196
+          },
+          "synapses": {
+            "max": 400000.0,
+            "mean": 400000.0,
+            "median": 400000.0,
+            "min": 400000.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "ticks_executed": {
+            "max": 32.0,
+            "mean": 32.0,
+            "median": 32.0,
+            "min": 32.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "ticks_per_second": {
+            "max": 2.998322485461454,
+            "mean": 2.889504470669267,
+            "median": 2.930051673018293,
+            "min": 2.740139253528055,
+            "n": 3,
+            "std": 0.109232785147572
+          },
+          "total_spikes": {
+            "max": 1560.0,
+            "mean": 1556.6666666666667,
+            "median": 1559.0,
+            "min": 1551.0,
+            "n": 3,
+            "std": 4.0276819911981905
+          }
+        },
+        "run_count": 3,
+        "seeds": [
+          20001,
+          20002,
+          20003
+        ]
+      },
+      "n1024": {
+        "boolean_metrics": {
+          "coordinate_repair_not_nd_migration": {
+            "all_true": true,
+            "false_count": 0,
+            "n": 3,
+            "true_count": 3,
+            "true_fraction": 1.0
+          },
+          "finite_state": {
+            "all_true": true,
+            "false_count": 0,
+            "n": 3,
+            "true_count": 3,
+            "true_fraction": 1.0
+          }
+        },
+        "metrics": {
+          "construction_seconds": {
+            "max": 0.02492200001142919,
+            "mean": 0.019950233322257798,
+            "median": 0.017567100003361702,
+            "min": 0.017361599951982498,
+            "n": 3,
+            "std": 0.0035165708274250097
+          },
+          "events_processed": {
+            "max": 4028.0,
+            "mean": 3610.6666666666665,
+            "median": 3750.0,
+            "min": 3054.0,
+            "n": 3,
+            "std": 409.6578518172886
+          },
+          "neuron_updates_per_second": {
+            "max": 496720.41448288225,
+            "mean": 470454.2677589159,
+            "median": 491146.97486304777,
+            "min": 423495.4139308176,
+            "n": 3,
+            "std": 33282.7910682133
+          },
+          "neurons": {
+            "max": 1024.0,
+            "mean": 1024.0,
+            "median": 1024.0,
+            "min": 1024.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "rss_after_build_bytes": {
+            "max": 766083072.0,
+            "mean": 641444522.6666666,
+            "median": 748183552.0,
+            "min": 410066944.0,
+            "n": 3,
+            "std": 163771764.22549105
+          },
+          "rss_after_run_bytes": {
+            "max": 766464000.0,
+            "mean": 641757184.0,
+            "median": 748769280.0,
+            "min": 410038272.0,
+            "n": 3,
+            "std": 164009179.44395146
+          },
+          "step_seconds": {
+            "max": 0.07737509999424219,
+            "mean": 0.07002036661530535,
+            "median": 0.06671729986555874,
+            "min": 0.0659686999861151,
+            "n": 3,
+            "std": 0.005209553899731507
+          },
+          "synapses": {
+            "max": 4096.0,
+            "mean": 4096.0,
+            "median": 4096.0,
+            "min": 4096.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "ticks_executed": {
+            "max": 32.0,
+            "mean": 32.0,
+            "median": 32.0,
+            "min": 32.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "ticks_per_second": {
+            "max": 485.0785297684397,
+            "mean": 459.4279958583163,
+            "median": 479.6357176396951,
+            "min": 413.5697401668141,
+            "n": 3,
+            "std": 32.50272565255205
+          },
+          "total_spikes": {
+            "max": 1166.0,
+            "mean": 1035.3333333333333,
+            "median": 1065.0,
+            "min": 875.0,
+            "n": 3,
+            "std": 120.63811816982042
+          }
+        },
+        "run_count": 3,
+        "seeds": [
+          20001,
+          20002,
+          20003
+        ]
+      },
+      "n128": {
+        "boolean_metrics": {
+          "coordinate_repair_not_nd_migration": {
+            "all_true": true,
+            "false_count": 0,
+            "n": 3,
+            "true_count": 3,
+            "true_fraction": 1.0
+          },
+          "finite_state": {
+            "all_true": true,
+            "false_count": 0,
+            "n": 3,
+            "true_count": 3,
+            "true_fraction": 1.0
+          }
+        },
+        "metrics": {
+          "construction_seconds": {
+            "max": 0.002627299865707755,
+            "mean": 0.002470466618736585,
+            "median": 0.002490699989721179,
+            "min": 0.002293400000780821,
+            "n": 3,
+            "std": 0.00013706281267021673
+          },
+          "events_processed": {
+            "max": 1342.0,
+            "mean": 1292.0,
+            "median": 1315.0,
+            "min": 1219.0,
+            "n": 3,
+            "std": 52.78257288158659
+          },
+          "neuron_updates_per_second": {
+            "max": 509706.3243686099,
+            "mean": 421209.3042860171,
+            "median": 442256.19884103053,
+            "min": 311665.3896484107,
+            "n": 3,
+            "std": 82208.19822872468
+          },
+          "neurons": {
+            "max": 128.0,
+            "mean": 128.0,
+            "median": 128.0,
+            "min": 128.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "rss_after_build_bytes": {
+            "max": 765747200.0,
+            "mean": 646765226.6666666,
+            "median": 764604416.0,
+            "min": 409944064.0,
+            "n": 3,
+            "std": 167458499.94135165
+          },
+          "rss_after_run_bytes": {
+            "max": 765841408.0,
+            "mean": 641176917.3333334,
+            "median": 747712512.0,
+            "min": 409976832.0,
+            "n": 3,
+            "std": 163650590.81500474
+          },
+          "step_seconds": {
+            "max": 0.013142299838364124,
+            "mean": 0.010146633256226778,
+            "median": 0.009261599974706769,
+            "min": 0.00803599995560944,
+            "n": 3,
+            "std": 0.002176547350768135
+          },
+          "synapses": {
+            "max": 512.0,
+            "mean": 512.0,
+            "median": 512.0,
+            "min": 512.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "ticks_executed": {
+            "max": 32.0,
+            "mean": 32.0,
+            "median": 32.0,
+            "min": 32.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "ticks_per_second": {
+            "max": 3982.0806591297646,
+            "mean": 3290.6976897345085,
+            "median": 3455.126553445551,
+            "min": 2434.885856628209,
+            "n": 3,
+            "std": 642.2515486619116
+          },
+          "total_spikes": {
+            "max": 343.0,
+            "mean": 329.6666666666667,
+            "median": 334.0,
+            "min": 312.0,
+            "n": 3,
+            "std": 13.02134998974974
+          }
+        },
+        "run_count": 3,
+        "seeds": [
+          20001,
+          20002,
+          20003
+        ]
+      },
+      "n25000": {
+        "boolean_metrics": {
+          "coordinate_repair_not_nd_migration": {
+            "all_true": true,
+            "false_count": 0,
+            "n": 3,
+            "true_count": 3,
+            "true_fraction": 1.0
+          },
+          "finite_state": {
+            "all_true": true,
+            "false_count": 0,
+            "n": 3,
+            "true_count": 3,
+            "true_fraction": 1.0
+          }
+        },
+        "metrics": {
+          "construction_seconds": {
+            "max": 1.639223299920559,
+            "mean": 1.3270540332887322,
+            "median": 1.5638874999713153,
+            "min": 0.7780512999743223,
+            "n": 3,
+            "std": 0.38941997173447407
+          },
+          "events_processed": {
+            "max": 5123.0,
+            "mean": 4973.0,
+            "median": 4914.0,
+            "min": 4882.0,
+            "n": 3,
+            "std": 106.86751923136734
+          },
+          "neuron_updates_per_second": {
+            "max": 403430.4497617761,
+            "mean": 387295.03169521986,
+            "median": 392969.55843499926,
+            "min": 365485.0868888843,
+            "n": 3,
+            "std": 16002.35047691873
+          },
+          "neurons": {
+            "max": 25000.0,
+            "mean": 25000.0,
+            "median": 25000.0,
+            "min": 25000.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "rss_after_build_bytes": {
+            "max": 660856832.0,
+            "mean": 563034794.6666666,
+            "median": 587386880.0,
+            "min": 440860672.0,
+            "n": 3,
+            "std": 91448876.97049779
+          },
+          "rss_after_run_bytes": {
+            "max": 643084288.0,
+            "mean": 556298240.0,
+            "median": 569151488.0,
+            "min": 456658944.0,
+            "n": 3,
+            "std": 76648577.76237257
+          },
+          "step_seconds": {
+            "max": 2.188871799968183,
+            "mean": 2.0692155001064143,
+            "median": 2.035781100159511,
+            "min": 1.9829936001915485,
+            "n": 3,
+            "std": 0.08731113945988059
+          },
+          "synapses": {
+            "max": 100000.0,
+            "mean": 100000.0,
+            "median": 100000.0,
+            "min": 100000.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "ticks_executed": {
+            "max": 32.0,
+            "mean": 32.0,
+            "median": 32.0,
+            "min": 32.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "ticks_per_second": {
+            "max": 16.137217990471044,
+            "mean": 15.491801267808796,
+            "median": 15.71878233739997,
+            "min": 14.619403475555373,
+            "n": 3,
+            "std": 0.640094019076749
+          },
+          "total_spikes": {
+            "max": 1557.0,
+            "mean": 1504.6666666666667,
+            "median": 1482.0,
+            "min": 1475.0,
+            "n": 3,
+            "std": 37.11543554312081
+          }
+        },
+        "run_count": 3,
+        "seeds": [
+          20001,
+          20002,
+          20003
+        ]
+      },
+      "n5000": {
+        "boolean_metrics": {
+          "coordinate_repair_not_nd_migration": {
+            "all_true": true,
+            "false_count": 0,
+            "n": 3,
+            "true_count": 3,
+            "true_fraction": 1.0
+          },
+          "finite_state": {
+            "all_true": true,
+            "false_count": 0,
+            "n": 3,
+            "true_count": 3,
+            "true_fraction": 1.0
+          }
+        },
+        "metrics": {
+          "construction_seconds": {
+            "max": 0.09487640019506216,
+            "mean": 0.09119853338537116,
+            "median": 0.08975189994089305,
+            "min": 0.08896730002015829,
+            "n": 3,
+            "std": 0.0026202960979342512
+          },
+          "events_processed": {
+            "max": 4999.0,
+            "mean": 4580.333333333333,
+            "median": 4523.0,
+            "min": 4219.0,
+            "n": 3,
+            "std": 321.0039805914493
+          },
+          "neuron_updates_per_second": {
+            "max": 478974.2285647294,
+            "mean": 378192.8372241777,
+            "median": 456381.3521066621,
+            "min": 199222.93100114158,
+            "n": 3,
+            "std": 126886.51101614158
+          },
+          "neurons": {
+            "max": 5000.0,
+            "mean": 5000.0,
+            "median": 5000.0,
+            "min": 5000.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "rss_after_build_bytes": {
+            "max": 781463552.0,
+            "mean": 653432149.3333334,
+            "median": 764649472.0,
+            "min": 414183424.0,
+            "n": 3,
+            "std": 169313600.06760666
+          },
+          "rss_after_run_bytes": {
+            "max": 767254528.0,
+            "mean": 635853482.6666666,
+            "median": 765353984.0,
+            "min": 374951936.0,
+            "n": 3,
+            "std": 184486884.46005788
+          },
+          "step_seconds": {
+            "max": 0.8031203998252749,
+            "mean": 0.4959172000332425,
+            "median": 0.35058400011621416,
+            "min": 0.3340472001582384,
+            "n": 3,
+            "std": 0.21733034902356993
+          },
+          "synapses": {
+            "max": 20000.0,
+            "mean": 20000.0,
+            "median": 20000.0,
+            "min": 20000.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "ticks_executed": {
+            "max": 32.0,
+            "mean": 32.0,
+            "median": 32.0,
+            "min": 32.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "ticks_per_second": {
+            "max": 95.79484571294589,
+            "mean": 75.63856744483554,
+            "median": 91.27627042133243,
+            "min": 39.84458620022832,
+            "n": 3,
+            "std": 25.377302203228318
+          },
+          "total_spikes": {
+            "max": 1505.0,
+            "mean": 1376.0,
+            "median": 1364.0,
+            "min": 1259.0,
+            "n": 3,
+            "std": 100.7869039111729
+          }
+        },
+        "run_count": 3,
+        "seeds": [
+          20001,
+          20002,
+          20003
+        ]
+      }
+    },
+    "formulas": {
+      "difference": "Delta_x = mean(x_B) - mean(x_A)",
+      "inter_spike_interval": "ISI_i = t_(i+1) - t_i",
+      "mean": "mean(x) = (1/n) * sum_i x_i",
+      "population_std": "sigma = sqrt((1/n) * sum_i (x_i - mean(x))^2)",
+      "ratio": "R_x = mean(x_B) / mean(x_A), defined only when mean(x_A) != 0"
+    },
+    "run_count": 15,
+    "schema_version": "2.2"
+  }
+}

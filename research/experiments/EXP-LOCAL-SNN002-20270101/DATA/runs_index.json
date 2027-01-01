@@ -1,0 +1,37 @@
+{
+  "run_count": 3,
+  "runs": [
+    {
+      "condition": "same_seed_tonic_replica_pair",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0000-same_seed_tonic_replica_pair-seed-101.json.gz",
+      "run_index": 0,
+      "seed": 101,
+      "sha256": "ede9b19261e62a69f96a5a6eb9634bee6db95303a1f608978fbfe107eef264a0",
+      "size_bytes": 465,
+      "uncompressed_bytes": 843
+    },
+    {
+      "condition": "same_seed_tonic_replica_pair",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0001-same_seed_tonic_replica_pair-seed-102.json.gz",
+      "run_index": 1,
+      "seed": 102,
+      "sha256": "f89edab5ead2ea718db3c1118293d5fbd827c7959e52d4f27185325c8127bfa7",
+      "size_bytes": 464,
+      "uncompressed_bytes": 843
+    },
+    {
+      "condition": "same_seed_tonic_replica_pair",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0002-same_seed_tonic_replica_pair-seed-103.json.gz",
+      "run_index": 2,
+      "seed": 103,
+      "sha256": "b7c75f0a61d19b754e6d6d7c7c01feb6e84c65b5a82c3437fbb350d075d44b2a",
+      "size_bytes": 466,
+      "uncompressed_bytes": 843
+    }
+  ],
+  "schema_version": "2.0",
+  "storage_policy": "immutable_raw_runs_plus_compact_current_experiment"
+}

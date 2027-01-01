@@ -1,0 +1,11 @@
+{
+  "last_archived_run": 8,
+  "raw_artifact": {
+    "format": "json.gz",
+    "path": "DATA/raw/run-0008-telemetry_unknown-seed-103.json.gz",
+    "sha256": "91a9dee197eae18e99a9ba410e71d4584c987ac47bc3959a7244f12676a44262",
+    "size_bytes": 419,
+    "uncompressed_bytes": 971
+  },
+  "status": "idle"
+}

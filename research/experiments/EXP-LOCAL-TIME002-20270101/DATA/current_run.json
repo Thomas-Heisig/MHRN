@@ -1,0 +1,11 @@
+{
+  "last_archived_run": 20,
+  "raw_artifact": {
+    "format": "json.gz",
+    "path": "DATA/raw/run-0020-sensor_15ms-seed-103.json.gz",
+    "sha256": "86d5fca8020366ba66269a0e83e64e4a43aa719129a27ba7b39c5452ceb62914",
+    "size_bytes": 27079,
+    "uncompressed_bytes": 179381
+  },
+  "status": "idle"
+}

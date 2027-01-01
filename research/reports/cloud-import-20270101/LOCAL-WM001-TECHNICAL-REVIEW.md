@@ -1,0 +1,3 @@
+# Local WM-001 technical reproduction
+
+Completed valid: local raw SHA 12/12, historic compressed/uncompressed SHA both match receipt. Full raw metrics exact 6/12, initial/terminal digests exact0/12. Adaptive/frozen both zero error on 72 predictions each vs historic0.5; persistence errors unchanged (0.75,0.7916667,0.7291667), no_model null. Source diff confirms TransitionWorldModel v1 to v2 typed categorical serialization/decoding and numeric state tracking; not same model semantics or exact historical reproduction. Adaptive online prequential evaluation does not outperform frozen; no native SNN/learned action selection. Historical ticks null, UI48 metadata only. No new EVID/human review.

@@ -1,0 +1,11 @@
+{
+  "last_archived_run": 8,
+  "raw_artifact": {
+    "format": "json.gz",
+    "path": "DATA/raw/run-0008-no_throttling-seed-103.json.gz",
+    "sha256": "e38c70868ad30fe7a3d2511e1c7d6d1d6c58bfb703deecdac004a41a627eba49",
+    "size_bytes": 4025,
+    "uncompressed_bytes": 17398
+  },
+  "status": "idle"
+}

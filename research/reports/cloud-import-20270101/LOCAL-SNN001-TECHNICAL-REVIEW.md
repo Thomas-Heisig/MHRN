@@ -1,0 +1,5 @@
+# Lokale technische Nachprüfung RQ-SNN-001
+
+20/20 lokale und 20/20 historische Rohdaten-Hashes verifiziert; 20/20 vollständige Metriksätze identisch; abweichende Felder: {}. Endzustandsdigest historisch vs lokal 20/20 identisch. 2.000.000 gespeicherte Zeitschritte, alle 1000-Tick-Fenster und 90 Nach-Burn-In-Fenster je Arm unabhängig nachgerechnet, auch Spannungsfenstermittelwerte. Source/Runtime MATCH, Manifest completed/valid, Arbeitsbaum dirty: kein clean source freeze.
+
+Alle 10 tonisch angeregten Läufe erreichen 300 Spikes pro 1000-Tick-Fenster nach Burn-in bei CV 0 und Drift 0; alle 10 Kontrollen ohne externen Eingang liefern 0. Die gespeicherten Zustände sind endlich und Topologie unverändert. Technische Stabilitätskriterien erfüllt. Die Aktivität benötigt hier konstante externe Anregung; keine autonome Aktivität oder biologische Verallgemeinerung. Historische und lokale Endzustände sind nicht identisch, wenn Digests differieren. Keine EVID-Aufwertung oder menschliche unabhängige Begutachtung.

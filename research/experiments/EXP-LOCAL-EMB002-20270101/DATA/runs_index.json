@@ -1,0 +1,127 @@
+{
+  "run_count": 12,
+  "runs": [
+    {
+      "condition": "closed_loop",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0000-closed_loop-seed-101.json.gz",
+      "run_index": 0,
+      "seed": 101,
+      "sha256": "291d5f34a456ef3bff501a95beb334ff3ba64b7846e75dbab969ace96c78e09a",
+      "size_bytes": 31659,
+      "uncompressed_bytes": 179720
+    },
+    {
+      "condition": "feedback_absent",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0001-feedback_absent-seed-101.json.gz",
+      "run_index": 1,
+      "seed": 101,
+      "sha256": "5657383064ac126ae6d7fb2b480ac1ae572f5cade06fb0433569dfa89ee0434e",
+      "size_bytes": 24682,
+      "uncompressed_bytes": 157286
+    },
+    {
+      "condition": "delayed_proprioception",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0002-delayed_proprioception-seed-101.json.gz",
+      "run_index": 2,
+      "seed": 101,
+      "sha256": "bce3f78908ebdcef1b019e71c83cbff0f34af6d77d07468c0c6c37d374dc340c",
+      "size_bytes": 32052,
+      "uncompressed_bytes": 179175
+    },
+    {
+      "condition": "timing_shuffle",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0003-timing_shuffle-seed-101.json.gz",
+      "run_index": 3,
+      "seed": 101,
+      "sha256": "92c7c9375b4dabd42d9361adb76fa48780f3f465197abc25790ab541e5d54ce2",
+      "size_bytes": 37317,
+      "uncompressed_bytes": 174990
+    },
+    {
+      "condition": "closed_loop",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0004-closed_loop-seed-102.json.gz",
+      "run_index": 4,
+      "seed": 102,
+      "sha256": "f39592780452bb6ed5ad7cfad81210a912f4fc2e61d3df5bbcb5e4ca4ff8be20",
+      "size_bytes": 31694,
+      "uncompressed_bytes": 179761
+    },
+    {
+      "condition": "feedback_absent",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0005-feedback_absent-seed-102.json.gz",
+      "run_index": 5,
+      "seed": 102,
+      "sha256": "018596e4cda33dfca490c4f0c0b14dbb07117763c687fb053cdcf1cec55aad08",
+      "size_bytes": 24963,
+      "uncompressed_bytes": 157646
+    },
+    {
+      "condition": "delayed_proprioception",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0006-delayed_proprioception-seed-102.json.gz",
+      "run_index": 6,
+      "seed": 102,
+      "sha256": "e50f8ba2186569e7c8a941b10f48256a4d7fce18e9922afeef4359b77c7d4279",
+      "size_bytes": 31977,
+      "uncompressed_bytes": 179312
+    },
+    {
+      "condition": "timing_shuffle",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0007-timing_shuffle-seed-102.json.gz",
+      "run_index": 7,
+      "seed": 102,
+      "sha256": "254623bafebfe0e9b2c67c6517d126093a270f71fb40d5ca809f108948c17547",
+      "size_bytes": 36834,
+      "uncompressed_bytes": 174411
+    },
+    {
+      "condition": "closed_loop",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0008-closed_loop-seed-103.json.gz",
+      "run_index": 8,
+      "seed": 103,
+      "sha256": "a7fc0617673671415e65e85ef245fa8a33cf299b04634aff6c4f69ef634e431d",
+      "size_bytes": 31675,
+      "uncompressed_bytes": 179725
+    },
+    {
+      "condition": "feedback_absent",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0009-feedback_absent-seed-103.json.gz",
+      "run_index": 9,
+      "seed": 103,
+      "sha256": "5788961ca0bddeb1665e399072acb5b8bf08ea422140f5af598eedc182530ed2",
+      "size_bytes": 24492,
+      "uncompressed_bytes": 157021
+    },
+    {
+      "condition": "delayed_proprioception",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0010-delayed_proprioception-seed-103.json.gz",
+      "run_index": 10,
+      "seed": 103,
+      "sha256": "238d74d3961b8c6cafaaed2144a11a6aaff574ecda7ddb4f9d63b8c1e05792f0",
+      "size_bytes": 32067,
+      "uncompressed_bytes": 179551
+    },
+    {
+      "condition": "timing_shuffle",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0011-timing_shuffle-seed-103.json.gz",
+      "run_index": 11,
+      "seed": 103,
+      "sha256": "969511ca181f659149c4fd2a63b5ac13e4614a994c0e99d11a7f30696a6172fc",
+      "size_bytes": 37379,
+      "uncompressed_bytes": 175422
+    }
+  ],
+  "schema_version": "2.0",
+  "storage_policy": "immutable_raw_runs_plus_compact_current_experiment"
+}

@@ -1,0 +1,11 @@
+{
+  "last_archived_run": 19,
+  "raw_artifact": {
+    "format": "json.gz",
+    "path": "DATA/raw/run-0019-sequential_three_task_screen-seed-120.json.gz",
+    "sha256": "c81a4494a612ef9142392f41da8da53f6e25be9696fee9b9188d910bd99f259a",
+    "size_bytes": 375,
+    "uncompressed_bytes": 476
+  },
+  "status": "idle"
+}

@@ -1,0 +1,30 @@
+{
+  "experiment_id": "EXP-LOCAL-SNN004-20270101",
+  "research_question": "RQ-SNN-004",
+  "hypothesis": "H-SNN-004-A",
+  "title": "stdp_weight_matrix_v1 \u2014 RQ-SNN-004",
+  "conditions": "registered_protocol_conditions",
+  "ticks": 1000,
+  "ticks_contract": "minimum requested observation window",
+  "seeds": [
+    101,
+    102,
+    103
+  ],
+  "protocol": "stdp_weight_matrix_v1",
+  "resolved_runner": "run_stdp",
+  "tick_validation": {
+    "status": "NOT_APPLICABLE",
+    "mode": "protocol_defined_internal_trials",
+    "requested_ticks": 1000
+  },
+  "notes": "Lokale technische Reproduktion von EXP-BATCH-20260914074039-05. Seeds 101\u2013103, historische Anforderung 1000 Ticks, nicht tick-aware; komplette registrierte Gewichtsmatrix. Keine automatische EVID-Freigabe.",
+  "execution": "registered experiment_suite runner",
+  "assistant_policy": "AI is post-hoc interpretation only.",
+  "epistemic_layers": {
+    "ui_state": "operator/dashboard progress only; not a scientific result",
+    "data": "DATA artifacts and deterministic statistics are authoritative run outputs",
+    "evid": "not_created; requires semantic validation, clean freeze and human review",
+    "interpretation": "post-hoc AI or human interpretation; never execution input"
+  }
+}

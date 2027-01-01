@@ -1,0 +1,11 @@
+{
+  "last_archived_run": 11,
+  "raw_artifact": {
+    "format": "json.gz",
+    "path": "DATA/raw/run-0011-claim_boundary-seed-103.json.gz",
+    "sha256": "839b72ed03d1ff0c732e7588176a0d1f10343ffa88da4ef3e6f2a69ad1788d1f",
+    "size_bytes": 499,
+    "uncompressed_bytes": 809
+  },
+  "status": "idle"
+}

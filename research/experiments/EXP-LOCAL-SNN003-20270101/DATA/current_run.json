@@ -1,0 +1,11 @@
+{
+  "last_archived_run": 17,
+  "raw_artifact": {
+    "format": "json.gz",
+    "path": "DATA/raw/run-0017-random_graph-seed-103.json.gz",
+    "sha256": "a38b839c143ff04cb6d57f58c60f13b971b147f8682d8a763e6a3f141e96b889",
+    "size_bytes": 546,
+    "uncompressed_bytes": 1008
+  },
+  "status": "idle"
+}

@@ -1,0 +1,11 @@
+{
+  "last_archived_run": 14,
+  "raw_artifact": {
+    "format": "json.gz",
+    "path": "DATA/raw/run-0014-n100000-seed-21003.json.gz",
+    "sha256": "b3254fa8971e9dd944823434485b38cfb1d762f7bf0e0c3299bdef856d7953e1",
+    "size_bytes": 609,
+    "uncompressed_bytes": 912
+  },
+  "status": "idle"
+}

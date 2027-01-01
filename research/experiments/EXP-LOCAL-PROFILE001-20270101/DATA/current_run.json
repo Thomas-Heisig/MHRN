@@ -1,0 +1,11 @@
+{
+  "last_archived_run": 11,
+  "raw_artifact": {
+    "format": "json.gz",
+    "path": "DATA/raw/run-0011-shuffled_profile-seed-103.json.gz",
+    "sha256": "9effc49658ec784e7e467fb03a79066428f5776c0d30768ba783f9abc674c067",
+    "size_bytes": 672,
+    "uncompressed_bytes": 1238
+  },
+  "status": "idle"
+}

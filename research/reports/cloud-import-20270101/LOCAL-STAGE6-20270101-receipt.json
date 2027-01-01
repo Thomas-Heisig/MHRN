@@ -1,0 +1,32 @@
+{
+  "elapsed_s": 0.6581041999161243,
+  "exit_code": 0,
+  "min_host_available_gib": 4.364658355712891,
+  "mode": "local official CLI, registered exploratory DATA only, not dashboard-native",
+  "output_exists": true,
+  "output_sha256": "6888a5b2d690bb0e583eb06fb9190053b46e0293fcef018ac8a23fc113ce97fe",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:03:48) [MSC v.1944 64 bit (AMD64)]",
+  "sampled_child_rss_mib": 11.15234375,
+  "seeds": [
+    101,
+    102,
+    103
+  ],
+  "source_commit": "b29020a7bbb47a0debb3812cd59c00a281464194",
+  "source_hashes_after": {
+    "research/preregistrations/operational/stage6_bundle_v1.json": "670e8663abb03463b5a783cc178dff55e826cbe0ebcc5980a91c3ac6d7ecd8ff",
+    "research/protocols/STAGE6_OPERATIONAL_PROTOCOLS.json": "45334d943786ae8ad9d2d292e47628b292a367b795decf038ef058cb46df76c8",
+    "scripts/run_stage6_operational.py": "33b5678bd5bac8ba05ea7a998a25bc30f789a21e760c332bd5662a9556afd30f",
+    "src/research/stage6_experiments.py": "8d512e5d580fa0b4a5ddaac46afe4685be3e375440434e594a860f4c7dba4582",
+    "src/research/stage6_neural_world_model_experiment.py": "aa96dbe75632be5d256cdf325edfe11570e07ae17099cb0bc168688a0fab4a01"
+  },
+  "source_hashes_before": {
+    "research/preregistrations/operational/stage6_bundle_v1.json": "670e8663abb03463b5a783cc178dff55e826cbe0ebcc5980a91c3ac6d7ecd8ff",
+    "research/protocols/STAGE6_OPERATIONAL_PROTOCOLS.json": "45334d943786ae8ad9d2d292e47628b292a367b795decf038ef058cb46df76c8",
+    "scripts/run_stage6_operational.py": "33b5678bd5bac8ba05ea7a998a25bc30f789a21e760c332bd5662a9556afd30f",
+    "src/research/stage6_experiments.py": "8d512e5d580fa0b4a5ddaac46afe4685be3e375440434e594a860f4c7dba4582",
+    "src/research/stage6_neural_world_model_experiment.py": "aa96dbe75632be5d256cdf325edfe11570e07ae17099cb0bc168688a0fab4a01"
+  },
+  "stop_reason": null
+}

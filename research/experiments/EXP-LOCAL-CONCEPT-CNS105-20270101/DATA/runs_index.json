@@ -1,0 +1,127 @@
+{
+  "run_count": 12,
+  "runs": [
+    {
+      "condition": "assumption_explicit",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0000-assumption_explicit-seed-101.json.gz",
+      "run_index": 0,
+      "seed": 101,
+      "sha256": "64f0289ac6b44d3e78de4f525fa60bb94c88c0a6773df71f7f0023b7c1f6aa11",
+      "size_bytes": 506,
+      "uncompressed_bytes": 814
+    },
+    {
+      "condition": "alternative_model",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0001-alternative_model-seed-101.json.gz",
+      "run_index": 1,
+      "seed": 101,
+      "sha256": "e4ee4ed2f8a2168744068147bfe7d6c41345f4e09f3a6cca5df75c8f672d73b5",
+      "size_bytes": 503,
+      "uncompressed_bytes": 812
+    },
+    {
+      "condition": "measurement_limit",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0002-measurement_limit-seed-101.json.gz",
+      "run_index": 2,
+      "seed": 101,
+      "sha256": "b8e7f98b81f4b62c848ddc83a5445aee663659e3ececfd19b7e56c66bc66cced",
+      "size_bytes": 503,
+      "uncompressed_bytes": 812
+    },
+    {
+      "condition": "claim_boundary",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0003-claim_boundary-seed-101.json.gz",
+      "run_index": 3,
+      "seed": 101,
+      "sha256": "457be6a9e3aeec080fa4edc49d52fd8176a8e125d2f5243b520a18f0377ceabc",
+      "size_bytes": 498,
+      "uncompressed_bytes": 809
+    },
+    {
+      "condition": "assumption_explicit",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0004-assumption_explicit-seed-102.json.gz",
+      "run_index": 4,
+      "seed": 102,
+      "sha256": "ca0c0664138ba837c9500a5e560ad381a1442bab4a91be9cb05d86f7b2c676b5",
+      "size_bytes": 507,
+      "uncompressed_bytes": 814
+    },
+    {
+      "condition": "alternative_model",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0005-alternative_model-seed-102.json.gz",
+      "run_index": 5,
+      "seed": 102,
+      "sha256": "90471238428675dd0e5a4274813bc01ea346e68c54b4d5f7c8b9b9c2e507dea0",
+      "size_bytes": 502,
+      "uncompressed_bytes": 812
+    },
+    {
+      "condition": "measurement_limit",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0006-measurement_limit-seed-102.json.gz",
+      "run_index": 6,
+      "seed": 102,
+      "sha256": "b163f5dfc0f938ecc0abfb4b88efd24b1cfef947bd67a9119f8765e8a1cc2ddf",
+      "size_bytes": 504,
+      "uncompressed_bytes": 812
+    },
+    {
+      "condition": "claim_boundary",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0007-claim_boundary-seed-102.json.gz",
+      "run_index": 7,
+      "seed": 102,
+      "sha256": "d671bc1ce05979d05fe773c02ed5e114cf9ddc58caedad708c6cef8dcb492027",
+      "size_bytes": 498,
+      "uncompressed_bytes": 809
+    },
+    {
+      "condition": "assumption_explicit",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0008-assumption_explicit-seed-103.json.gz",
+      "run_index": 8,
+      "seed": 103,
+      "sha256": "fa879a915d2393f778c23c068c2c7bc6715a26ecd7d70af1a457c05e66e81493",
+      "size_bytes": 506,
+      "uncompressed_bytes": 814
+    },
+    {
+      "condition": "alternative_model",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0009-alternative_model-seed-103.json.gz",
+      "run_index": 9,
+      "seed": 103,
+      "sha256": "49ddb56c37317b293ac9f5aec8465d2fa48d6da6907929460ca93a9540b30ea9",
+      "size_bytes": 502,
+      "uncompressed_bytes": 812
+    },
+    {
+      "condition": "measurement_limit",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0010-measurement_limit-seed-103.json.gz",
+      "run_index": 10,
+      "seed": 103,
+      "sha256": "c407ed9e6b2800f6b85d81f6f6d4146fe8cd46651e03946d2cbf66a3b55b799c",
+      "size_bytes": 506,
+      "uncompressed_bytes": 812
+    },
+    {
+      "condition": "claim_boundary",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0011-claim_boundary-seed-103.json.gz",
+      "run_index": 11,
+      "seed": 103,
+      "sha256": "b3c6c2a669481dc1f84718dabdfc4eef823758a3cdaaf19da28eba54761ba244",
+      "size_bytes": 498,
+      "uncompressed_bytes": 809
+    }
+  ],
+  "schema_version": "2.0",
+  "storage_policy": "immutable_raw_runs_plus_compact_current_experiment"
+}

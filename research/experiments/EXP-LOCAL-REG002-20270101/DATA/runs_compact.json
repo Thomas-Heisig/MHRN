@@ -1,0 +1,922 @@
+[
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0000-regulation_off-seed-101.json.gz",
+      "sha256": "83d5b47a657414c480f558fbd4391fe86ed704e0b3a381ea6bcc4db46dd82a60",
+      "size_bytes": 379,
+      "uncompressed_bytes": 486
+    },
+    "condition": "regulation_off",
+    "experiment_id": "EXP-LOCAL-REG002-20270101",
+    "metrics": {
+      "feedback_definition": "pressure scales source current only in regulation_on",
+      "pressure_phase_spikes": 15,
+      "recovery_phase_spikes": 21,
+      "recovery_ratio": 1.4,
+      "ticks_executed": 128,
+      "total_spikes": 73
+    },
+    "runtime_error": null,
+    "seed": 101,
+    "state_digest_after": "de009a10795561e4cd44bbb56e1d77662b13ffb33c9dfbe43739f9a69abc06b0",
+    "state_digest_before": "ba402efb16e4d0d13da3fba5c3a01307f575e7643a4330b58f0717254e133d1d"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0001-regulation_on-seed-101.json.gz",
+      "sha256": "d679d2b7b28a93fd85c7addf6a36fd68c1d86d6bcdd7a193d219e3a1b6ce5939",
+      "size_bytes": 372,
+      "uncompressed_bytes": 484
+    },
+    "condition": "regulation_on",
+    "experiment_id": "EXP-LOCAL-REG002-20270101",
+    "metrics": {
+      "feedback_definition": "pressure scales source current only in regulation_on",
+      "pressure_phase_spikes": 5,
+      "recovery_phase_spikes": 25,
+      "recovery_ratio": 5.0,
+      "ticks_executed": 128,
+      "total_spikes": 67
+    },
+    "runtime_error": null,
+    "seed": 101,
+    "state_digest_after": "601e49a3f438776b443a9c3465ea7189d2b845eeaf257e9ca7b1028afb583c57",
+    "state_digest_before": "ba402efb16e4d0d13da3fba5c3a01307f575e7643a4330b58f0717254e133d1d"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0002-regulation_off-seed-102.json.gz",
+      "sha256": "a16b33c6d55ae4d75b4308eb4097d5b5e2714c4bee632711768282386e7b3178",
+      "size_bytes": 380,
+      "uncompressed_bytes": 486
+    },
+    "condition": "regulation_off",
+    "experiment_id": "EXP-LOCAL-REG002-20270101",
+    "metrics": {
+      "feedback_definition": "pressure scales source current only in regulation_on",
+      "pressure_phase_spikes": 15,
+      "recovery_phase_spikes": 21,
+      "recovery_ratio": 1.4,
+      "ticks_executed": 128,
+      "total_spikes": 73
+    },
+    "runtime_error": null,
+    "seed": 102,
+    "state_digest_after": "637b31647fde329edeb60e0c9c8c8f7ed75c9148f5513a1549af6e843f564915",
+    "state_digest_before": "848dc262b2ac17e7da6d0fdd66d416a9c689190bdeefa35c1605c66b0ca13383"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0003-regulation_on-seed-102.json.gz",
+      "sha256": "ddb856c278bfaae8fd97abd6b6a3014fdfcd4ebbbfe5a2b571d65d008b071d20",
+      "size_bytes": 368,
+      "uncompressed_bytes": 484
+    },
+    "condition": "regulation_on",
+    "experiment_id": "EXP-LOCAL-REG002-20270101",
+    "metrics": {
+      "feedback_definition": "pressure scales source current only in regulation_on",
+      "pressure_phase_spikes": 5,
+      "recovery_phase_spikes": 25,
+      "recovery_ratio": 5.0,
+      "ticks_executed": 128,
+      "total_spikes": 67
+    },
+    "runtime_error": null,
+    "seed": 102,
+    "state_digest_after": "9bf35b1cd6b67ef8fe6f5bd5462e55b212b74251c04eafe069b08893acf1468e",
+    "state_digest_before": "848dc262b2ac17e7da6d0fdd66d416a9c689190bdeefa35c1605c66b0ca13383"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0004-regulation_off-seed-103.json.gz",
+      "sha256": "733b164e8ae37c46dce41106d6bc523b0a83336e1a4fae6818d68177ba97abaa",
+      "size_bytes": 379,
+      "uncompressed_bytes": 486
+    },
+    "condition": "regulation_off",
+    "experiment_id": "EXP-LOCAL-REG002-20270101",
+    "metrics": {
+      "feedback_definition": "pressure scales source current only in regulation_on",
+      "pressure_phase_spikes": 15,
+      "recovery_phase_spikes": 21,
+      "recovery_ratio": 1.4,
+      "ticks_executed": 128,
+      "total_spikes": 73
+    },
+    "runtime_error": null,
+    "seed": 103,
+    "state_digest_after": "045a21d34a215374e5a041d6a9f370190767c58de8ade24f616c90f9782e6724",
+    "state_digest_before": "e84ab528e6de83094b60bdcac1570c31f081260c883d1b7e8808d33af7f39a7b"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0005-regulation_on-seed-103.json.gz",
+      "sha256": "0c0a74a50457c2c99bc969f92cdc3e5e717299f1ed2480fc88b4523b52a33e67",
+      "size_bytes": 371,
+      "uncompressed_bytes": 484
+    },
+    "condition": "regulation_on",
+    "experiment_id": "EXP-LOCAL-REG002-20270101",
+    "metrics": {
+      "feedback_definition": "pressure scales source current only in regulation_on",
+      "pressure_phase_spikes": 5,
+      "recovery_phase_spikes": 25,
+      "recovery_ratio": 5.0,
+      "ticks_executed": 128,
+      "total_spikes": 67
+    },
+    "runtime_error": null,
+    "seed": 103,
+    "state_digest_after": "e717bbce0a8b8b5ff63e9e97a4f470d09ea7f79abe9dc5578c19ed33e64a78f0",
+    "state_digest_before": "e84ab528e6de83094b60bdcac1570c31f081260c883d1b7e8808d33af7f39a7b"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0006-regulation_off-seed-104.json.gz",
+      "sha256": "f37656bb858076d40bcc1f1921a067c4a51da35a3556d1dc9b053606feb33eb3",
+      "size_bytes": 378,
+      "uncompressed_bytes": 486
+    },
+    "condition": "regulation_off",
+    "experiment_id": "EXP-LOCAL-REG002-20270101",
+    "metrics": {
+      "feedback_definition": "pressure scales source current only in regulation_on",
+      "pressure_phase_spikes": 15,
+      "recovery_phase_spikes": 21,
+      "recovery_ratio": 1.4,
+      "ticks_executed": 128,
+      "total_spikes": 73
+    },
+    "runtime_error": null,
+    "seed": 104,
+    "state_digest_after": "8db202a05a5a055be373b295d075be6b449b05d3fced3bdab9c76a8947130f75",
+    "state_digest_before": "1d16e8a9c6c11ba0ee93e0413431845c533bff92f80b1571d3dd92175ae6b389"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0007-regulation_on-seed-104.json.gz",
+      "sha256": "8a9a1e2881140122516c35441d30e847d50b32d70a907a88ee7dbdd0065b1a8e",
+      "size_bytes": 369,
+      "uncompressed_bytes": 484
+    },
+    "condition": "regulation_on",
+    "experiment_id": "EXP-LOCAL-REG002-20270101",
+    "metrics": {
+      "feedback_definition": "pressure scales source current only in regulation_on",
+      "pressure_phase_spikes": 5,
+      "recovery_phase_spikes": 25,
+      "recovery_ratio": 5.0,
+      "ticks_executed": 128,
+      "total_spikes": 67
+    },
+    "runtime_error": null,
+    "seed": 104,
+    "state_digest_after": "33ab4aec7a82e359b96f707bec6d6914feb0805c889b081866d7721834c86528",
+    "state_digest_before": "1d16e8a9c6c11ba0ee93e0413431845c533bff92f80b1571d3dd92175ae6b389"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0008-regulation_off-seed-105.json.gz",
+      "sha256": "76180e8312d67d81603f7125d68cd969bbd44dd1f59dad990f52b7e8522a63aa",
+      "size_bytes": 378,
+      "uncompressed_bytes": 486
+    },
+    "condition": "regulation_off",
+    "experiment_id": "EXP-LOCAL-REG002-20270101",
+    "metrics": {
+      "feedback_definition": "pressure scales source current only in regulation_on",
+      "pressure_phase_spikes": 15,
+      "recovery_phase_spikes": 21,
+      "recovery_ratio": 1.4,
+      "ticks_executed": 128,
+      "total_spikes": 73
+    },
+    "runtime_error": null,
+    "seed": 105,
+    "state_digest_after": "4de80cbee92290fffb5fd88fdd223bec466326bbffc1cc9155fcf71c4ebd3fac",
+    "state_digest_before": "7704d1b835769636a32191a9d0c460ae90bb178c87a5c0a68d4516596d8f16c8"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0009-regulation_on-seed-105.json.gz",
+      "sha256": "55a17552e7e986711b3212b36ae5469f9315d34acb4244f33ccc1c81150162b3",
+      "size_bytes": 372,
+      "uncompressed_bytes": 484
+    },
+    "condition": "regulation_on",
+    "experiment_id": "EXP-LOCAL-REG002-20270101",
+    "metrics": {
+      "feedback_definition": "pressure scales source current only in regulation_on",
+      "pressure_phase_spikes": 5,
+      "recovery_phase_spikes": 25,
+      "recovery_ratio": 5.0,
+      "ticks_executed": 128,
+      "total_spikes": 67
+    },
+    "runtime_error": null,
+    "seed": 105,
+    "state_digest_after": "bba32043b53b07114bc9aab4305ddd2812b05dd7b5c53ed39e49343d526e5561",
+    "state_digest_before": "7704d1b835769636a32191a9d0c460ae90bb178c87a5c0a68d4516596d8f16c8"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0010-regulation_off-seed-106.json.gz",
+      "sha256": "4d04fd46de3fcb843e191ce2f174df189d1fd4eb09f848f8e3090bd2c52f276b",
+      "size_bytes": 378,
+      "uncompressed_bytes": 486
+    },
+    "condition": "regulation_off",
+    "experiment_id": "EXP-LOCAL-REG002-20270101",
+    "metrics": {
+      "feedback_definition": "pressure scales source current only in regulation_on",
+      "pressure_phase_spikes": 15,
+      "recovery_phase_spikes": 21,
+      "recovery_ratio": 1.4,
+      "ticks_executed": 128,
+      "total_spikes": 73
+    },
+    "runtime_error": null,
+    "seed": 106,
+    "state_digest_after": "fe3a2babe3cf22e8ff21167c6798117d564a9a46a1fb7e1e5bab0d7801adbbfb",
+    "state_digest_before": "55301b7ef79881a4d625ae4272eccab669b809637c300bcdaf233158138849ea"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0011-regulation_on-seed-106.json.gz",
+      "sha256": "fb040c5d49f5871e94a8175cf229cefb1067f1b953f4819670c3ef20cd9d2e98",
+      "size_bytes": 371,
+      "uncompressed_bytes": 484
+    },
+    "condition": "regulation_on",
+    "experiment_id": "EXP-LOCAL-REG002-20270101",
+    "metrics": {
+      "feedback_definition": "pressure scales source current only in regulation_on",
+      "pressure_phase_spikes": 5,
+      "recovery_phase_spikes": 25,
+      "recovery_ratio": 5.0,
+      "ticks_executed": 128,
+      "total_spikes": 67
+    },
+    "runtime_error": null,
+    "seed": 106,
+    "state_digest_after": "1d1d793af679a28f8a61304a730b5abe2c491943d77107299e11afc0a3e37434",
+    "state_digest_before": "55301b7ef79881a4d625ae4272eccab669b809637c300bcdaf233158138849ea"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0012-regulation_off-seed-107.json.gz",
+      "sha256": "b589995535285a0fc807f453876a6ba50577c86092786a209a0bf2045c6724f3",
+      "size_bytes": 376,
+      "uncompressed_bytes": 486
+    },
+    "condition": "regulation_off",
+    "experiment_id": "EXP-LOCAL-REG002-20270101",
+    "metrics": {
+      "feedback_definition": "pressure scales source current only in regulation_on",
+      "pressure_phase_spikes": 15,
+      "recovery_phase_spikes": 21,
+      "recovery_ratio": 1.4,
+      "ticks_executed": 128,
+      "total_spikes": 73
+    },
+    "runtime_error": null,
+    "seed": 107,
+    "state_digest_after": "589090b9d7bfd3cae53f49182d8b8b5675ee21c4a19ed0a6aef27293c54f2d8d",
+    "state_digest_before": "6933184fc8a47f22d06c7dece37d9b5e712cd72865264f6ef2aa757520d93845"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0013-regulation_on-seed-107.json.gz",
+      "sha256": "789e9819cb28abc08621af27615cc4cb5ac3d83e2ac574bdeb88abef7c925648",
+      "size_bytes": 369,
+      "uncompressed_bytes": 484
+    },
+    "condition": "regulation_on",
+    "experiment_id": "EXP-LOCAL-REG002-20270101",
+    "metrics": {
+      "feedback_definition": "pressure scales source current only in regulation_on",
+      "pressure_phase_spikes": 5,
+      "recovery_phase_spikes": 25,
+      "recovery_ratio": 5.0,
+      "ticks_executed": 128,
+      "total_spikes": 67
+    },
+    "runtime_error": null,
+    "seed": 107,
+    "state_digest_after": "ec5cf65a5a41ece163d3659702bcc1ed7c95c6ba01e1be1a1405fc19fb29f0e3",
+    "state_digest_before": "6933184fc8a47f22d06c7dece37d9b5e712cd72865264f6ef2aa757520d93845"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0014-regulation_off-seed-108.json.gz",
+      "sha256": "8d2209643d321662a5389fabc0660f51ee65d19fe5bf10d652631ed7c7f74813",
+      "size_bytes": 378,
+      "uncompressed_bytes": 486
+    },
+    "condition": "regulation_off",
+    "experiment_id": "EXP-LOCAL-REG002-20270101",
+    "metrics": {
+      "feedback_definition": "pressure scales source current only in regulation_on",
+      "pressure_phase_spikes": 15,
+      "recovery_phase_spikes": 21,
+      "recovery_ratio": 1.4,
+      "ticks_executed": 128,
+      "total_spikes": 73
+    },
+    "runtime_error": null,
+    "seed": 108,
+    "state_digest_after": "ce086d8b791f03bede66509675611fecee78fa2f9c812cd4f78563efed9e97eb",
+    "state_digest_before": "e0455fa9fbacb7bbe072cd74666df158140e9f4d5a1b59301b48d54f5680fe9d"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0015-regulation_on-seed-108.json.gz",
+      "sha256": "cbf8be5f663aaac03c28a6a2479deb56b187272323db137b3dc72002525426cd",
+      "size_bytes": 370,
+      "uncompressed_bytes": 484
+    },
+    "condition": "regulation_on",
+    "experiment_id": "EXP-LOCAL-REG002-20270101",
+    "metrics": {
+      "feedback_definition": "pressure scales source current only in regulation_on",
+      "pressure_phase_spikes": 5,
+      "recovery_phase_spikes": 25,
+      "recovery_ratio": 5.0,
+      "ticks_executed": 128,
+      "total_spikes": 67
+    },
+    "runtime_error": null,
+    "seed": 108,
+    "state_digest_after": "4ba0f4f5d2f505e33a1062ec67e7494e614aa2ec7c89e16b1bd5f388dcf166f5",
+    "state_digest_before": "e0455fa9fbacb7bbe072cd74666df158140e9f4d5a1b59301b48d54f5680fe9d"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0016-regulation_off-seed-109.json.gz",
+      "sha256": "15d02c9976ac4b4cdb357058dea7d6a6ff86776af8fea5a356ad37b94ad27227",
+      "size_bytes": 378,
+      "uncompressed_bytes": 486
+    },
+    "condition": "regulation_off",
+    "experiment_id": "EXP-LOCAL-REG002-20270101",
+    "metrics": {
+      "feedback_definition": "pressure scales source current only in regulation_on",
+      "pressure_phase_spikes": 15,
+      "recovery_phase_spikes": 21,
+      "recovery_ratio": 1.4,
+      "ticks_executed": 128,
+      "total_spikes": 73
+    },
+    "runtime_error": null,
+    "seed": 109,
+    "state_digest_after": "004bf0e90a29e695bf772c5aa98c2bee6bc5f7d75e7a43c39192045a04e9e476",
+    "state_digest_before": "c05e839b8d5191a622481819fccebea4619589a9d2b85428a2277fbdf7ec6812"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0017-regulation_on-seed-109.json.gz",
+      "sha256": "d126a22c0452f8e71ce1deaec372babacbbc6ca70b641646d4f522f2be0fc46b",
+      "size_bytes": 369,
+      "uncompressed_bytes": 484
+    },
+    "condition": "regulation_on",
+    "experiment_id": "EXP-LOCAL-REG002-20270101",
+    "metrics": {
+      "feedback_definition": "pressure scales source current only in regulation_on",
+      "pressure_phase_spikes": 5,
+      "recovery_phase_spikes": 25,
+      "recovery_ratio": 5.0,
+      "ticks_executed": 128,
+      "total_spikes": 67
+    },
+    "runtime_error": null,
+    "seed": 109,
+    "state_digest_after": "04c2e887700c9030076fa923050c215b80731135004acad0160501c6c7b3dd16",
+    "state_digest_before": "c05e839b8d5191a622481819fccebea4619589a9d2b85428a2277fbdf7ec6812"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0018-regulation_off-seed-110.json.gz",
+      "sha256": "4ce7d015983b8226bcd6afd3bdfca2cc6a0b9226d27702bc6a8c283f619ddf64",
+      "size_bytes": 374,
+      "uncompressed_bytes": 486
+    },
+    "condition": "regulation_off",
+    "experiment_id": "EXP-LOCAL-REG002-20270101",
+    "metrics": {
+      "feedback_definition": "pressure scales source current only in regulation_on",
+      "pressure_phase_spikes": 15,
+      "recovery_phase_spikes": 21,
+      "recovery_ratio": 1.4,
+      "ticks_executed": 128,
+      "total_spikes": 73
+    },
+    "runtime_error": null,
+    "seed": 110,
+    "state_digest_after": "50d20b74643f561a939dda0d2ead5b5be0f30585a15f425bbcfb78b0259d4148",
+    "state_digest_before": "12382cefeb8da6b5d25ac19cada6556962cee30d38d52cc4a03aa8bc064bb78e"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0019-regulation_on-seed-110.json.gz",
+      "sha256": "9fa6b3a99e0549b2136acb6ab173760cc7388c729168a186e855979b28e5d11b",
+      "size_bytes": 373,
+      "uncompressed_bytes": 484
+    },
+    "condition": "regulation_on",
+    "experiment_id": "EXP-LOCAL-REG002-20270101",
+    "metrics": {
+      "feedback_definition": "pressure scales source current only in regulation_on",
+      "pressure_phase_spikes": 5,
+      "recovery_phase_spikes": 25,
+      "recovery_ratio": 5.0,
+      "ticks_executed": 128,
+      "total_spikes": 67
+    },
+    "runtime_error": null,
+    "seed": 110,
+    "state_digest_after": "7949f97e540045012a399a898442d1cf6803e093514c9c64dead99b1069e59c6",
+    "state_digest_before": "12382cefeb8da6b5d25ac19cada6556962cee30d38d52cc4a03aa8bc064bb78e"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0020-regulation_off-seed-111.json.gz",
+      "sha256": "e736c8756c52c1cd0f420ed9a0dc2b4b276d1d2bbbc2f9b369fb2060af63e061",
+      "size_bytes": 379,
+      "uncompressed_bytes": 486
+    },
+    "condition": "regulation_off",
+    "experiment_id": "EXP-LOCAL-REG002-20270101",
+    "metrics": {
+      "feedback_definition": "pressure scales source current only in regulation_on",
+      "pressure_phase_spikes": 15,
+      "recovery_phase_spikes": 21,
+      "recovery_ratio": 1.4,
+      "ticks_executed": 128,
+      "total_spikes": 73
+    },
+    "runtime_error": null,
+    "seed": 111,
+    "state_digest_after": "1e57af8520d2ed5961480a72633e5e62b2b1881f69ed76f54b91867d762ca7a6",
+    "state_digest_before": "d9e431b5b3e0a117548cbd29ef16f32870650350402701e0d09dc8ab05b296e9"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0021-regulation_on-seed-111.json.gz",
+      "sha256": "255c597b9484eab7c9a3933265851925e5eb2d21c51a4d4889dfed2ce2a5c4aa",
+      "size_bytes": 372,
+      "uncompressed_bytes": 484
+    },
+    "condition": "regulation_on",
+    "experiment_id": "EXP-LOCAL-REG002-20270101",
+    "metrics": {
+      "feedback_definition": "pressure scales source current only in regulation_on",
+      "pressure_phase_spikes": 5,
+      "recovery_phase_spikes": 25,
+      "recovery_ratio": 5.0,
+      "ticks_executed": 128,
+      "total_spikes": 67
+    },
+    "runtime_error": null,
+    "seed": 111,
+    "state_digest_after": "210150a57d0f87040c157943f0eaa10c9eea3cb533aba9c20f982df09068f68c",
+    "state_digest_before": "d9e431b5b3e0a117548cbd29ef16f32870650350402701e0d09dc8ab05b296e9"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0022-regulation_off-seed-112.json.gz",
+      "sha256": "cbb8f9ab0f8c4db5b857a35de7f338c1e0c240221a9e8204bcc2be9f6c51cdc7",
+      "size_bytes": 378,
+      "uncompressed_bytes": 486
+    },
+    "condition": "regulation_off",
+    "experiment_id": "EXP-LOCAL-REG002-20270101",
+    "metrics": {
+      "feedback_definition": "pressure scales source current only in regulation_on",
+      "pressure_phase_spikes": 15,
+      "recovery_phase_spikes": 21,
+      "recovery_ratio": 1.4,
+      "ticks_executed": 128,
+      "total_spikes": 73
+    },
+    "runtime_error": null,
+    "seed": 112,
+    "state_digest_after": "2c8b650b48d5087e6fa54fe96f8317104a8de71fc4344ab30ef877df033e04f5",
+    "state_digest_before": "8e058dc2871afb769ee86c290fc487edb2ca13fcd62dd9edbbe99f58bbf566c9"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0023-regulation_on-seed-112.json.gz",
+      "sha256": "934fd94fb2b8ce4f3cd3d6611fff0ad2e9cdc599714e7d1a2ce0bcc84ca02d6b",
+      "size_bytes": 372,
+      "uncompressed_bytes": 484
+    },
+    "condition": "regulation_on",
+    "experiment_id": "EXP-LOCAL-REG002-20270101",
+    "metrics": {
+      "feedback_definition": "pressure scales source current only in regulation_on",
+      "pressure_phase_spikes": 5,
+      "recovery_phase_spikes": 25,
+      "recovery_ratio": 5.0,
+      "ticks_executed": 128,
+      "total_spikes": 67
+    },
+    "runtime_error": null,
+    "seed": 112,
+    "state_digest_after": "4c83334e0aeeb2c45412fa8db3549502707abb773f821e0f761f55a6b87554b5",
+    "state_digest_before": "8e058dc2871afb769ee86c290fc487edb2ca13fcd62dd9edbbe99f58bbf566c9"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0024-regulation_off-seed-113.json.gz",
+      "sha256": "97f41eb793277aab201fd293fa6442164a0fd062cf60cc64aba4ddb9d656df90",
+      "size_bytes": 379,
+      "uncompressed_bytes": 486
+    },
+    "condition": "regulation_off",
+    "experiment_id": "EXP-LOCAL-REG002-20270101",
+    "metrics": {
+      "feedback_definition": "pressure scales source current only in regulation_on",
+      "pressure_phase_spikes": 15,
+      "recovery_phase_spikes": 21,
+      "recovery_ratio": 1.4,
+      "ticks_executed": 128,
+      "total_spikes": 73
+    },
+    "runtime_error": null,
+    "seed": 113,
+    "state_digest_after": "086d3962aa0b2e493a29baa1b7ae799ebacd5b525d517f66905ace2e3c9851b8",
+    "state_digest_before": "27e653e52caa20e779a7178fc30d69cd53ff60a045f541ba7c1aa65f00be88d4"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0025-regulation_on-seed-113.json.gz",
+      "sha256": "0c810358d291da390300196ff900b3e7d3fe1573fbe08e92babdc63152f8e58b",
+      "size_bytes": 370,
+      "uncompressed_bytes": 484
+    },
+    "condition": "regulation_on",
+    "experiment_id": "EXP-LOCAL-REG002-20270101",
+    "metrics": {
+      "feedback_definition": "pressure scales source current only in regulation_on",
+      "pressure_phase_spikes": 5,
+      "recovery_phase_spikes": 25,
+      "recovery_ratio": 5.0,
+      "ticks_executed": 128,
+      "total_spikes": 67
+    },
+    "runtime_error": null,
+    "seed": 113,
+    "state_digest_after": "0cda334f9b0d4289142b7f12ef0b97183df358a435c1cd6228c9f9c778b2881a",
+    "state_digest_before": "27e653e52caa20e779a7178fc30d69cd53ff60a045f541ba7c1aa65f00be88d4"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0026-regulation_off-seed-114.json.gz",
+      "sha256": "222e84fe42078100ceb1947d77a4cf52a2218158693cebfcaa789d78451332f8",
+      "size_bytes": 378,
+      "uncompressed_bytes": 486
+    },
+    "condition": "regulation_off",
+    "experiment_id": "EXP-LOCAL-REG002-20270101",
+    "metrics": {
+      "feedback_definition": "pressure scales source current only in regulation_on",
+      "pressure_phase_spikes": 15,
+      "recovery_phase_spikes": 21,
+      "recovery_ratio": 1.4,
+      "ticks_executed": 128,
+      "total_spikes": 73
+    },
+    "runtime_error": null,
+    "seed": 114,
+    "state_digest_after": "d8673392af28e52903c14ef8650c9a98d6461a8b44daae8acfda526148ba7a9f",
+    "state_digest_before": "4e86643b13ed2bef743ca9bd3a8a20a9ffb116e2b5bdf5d822f4c9ff631a2389"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0027-regulation_on-seed-114.json.gz",
+      "sha256": "2c081cc3b424a641501e83f0a350bb4d4c996521cb4dd8993fe66b16cb8b38fb",
+      "size_bytes": 369,
+      "uncompressed_bytes": 484
+    },
+    "condition": "regulation_on",
+    "experiment_id": "EXP-LOCAL-REG002-20270101",
+    "metrics": {
+      "feedback_definition": "pressure scales source current only in regulation_on",
+      "pressure_phase_spikes": 5,
+      "recovery_phase_spikes": 25,
+      "recovery_ratio": 5.0,
+      "ticks_executed": 128,
+      "total_spikes": 67
+    },
+    "runtime_error": null,
+    "seed": 114,
+    "state_digest_after": "66b676d8769bdf8566a525614c4b23bf87f7eb02c8790dc4a82649f59f642e96",
+    "state_digest_before": "4e86643b13ed2bef743ca9bd3a8a20a9ffb116e2b5bdf5d822f4c9ff631a2389"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0028-regulation_off-seed-115.json.gz",
+      "sha256": "b79cb727cdcd1540ee8e1dd22b9886ec48b339c79b1ef994d5e58b222b333b94",
+      "size_bytes": 378,
+      "uncompressed_bytes": 486
+    },
+    "condition": "regulation_off",
+    "experiment_id": "EXP-LOCAL-REG002-20270101",
+    "metrics": {
+      "feedback_definition": "pressure scales source current only in regulation_on",
+      "pressure_phase_spikes": 15,
+      "recovery_phase_spikes": 21,
+      "recovery_ratio": 1.4,
+      "ticks_executed": 128,
+      "total_spikes": 73
+    },
+    "runtime_error": null,
+    "seed": 115,
+    "state_digest_after": "2876c1b016639f9b7f8026a5190aeb4ffc10c902939bc3e9d6d02173bfc390b7",
+    "state_digest_before": "e2775ecadf6b9da18f2a6fe3512bb7c9349cdab437f27295250350b7ea1c6bff"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0029-regulation_on-seed-115.json.gz",
+      "sha256": "8ab277740f5969bd26f7b9a252f581f877c16e24f22dca27e95910160ab3c721",
+      "size_bytes": 371,
+      "uncompressed_bytes": 484
+    },
+    "condition": "regulation_on",
+    "experiment_id": "EXP-LOCAL-REG002-20270101",
+    "metrics": {
+      "feedback_definition": "pressure scales source current only in regulation_on",
+      "pressure_phase_spikes": 5,
+      "recovery_phase_spikes": 25,
+      "recovery_ratio": 5.0,
+      "ticks_executed": 128,
+      "total_spikes": 67
+    },
+    "runtime_error": null,
+    "seed": 115,
+    "state_digest_after": "aafb748593c961236b384faefc330912914da4b1db27b8d4f5f4ceb954ec179f",
+    "state_digest_before": "e2775ecadf6b9da18f2a6fe3512bb7c9349cdab437f27295250350b7ea1c6bff"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0030-regulation_off-seed-116.json.gz",
+      "sha256": "54c4b2995af4673e73b947bb44a17a66747eb543ca963a69bc1533e340ec5df7",
+      "size_bytes": 376,
+      "uncompressed_bytes": 486
+    },
+    "condition": "regulation_off",
+    "experiment_id": "EXP-LOCAL-REG002-20270101",
+    "metrics": {
+      "feedback_definition": "pressure scales source current only in regulation_on",
+      "pressure_phase_spikes": 15,
+      "recovery_phase_spikes": 21,
+      "recovery_ratio": 1.4,
+      "ticks_executed": 128,
+      "total_spikes": 73
+    },
+    "runtime_error": null,
+    "seed": 116,
+    "state_digest_after": "fe96006fd069d18fcb96abc6ee7fc6768856d0ba78f816bb982b7e83ac961824",
+    "state_digest_before": "76dc75fdd377446346cfd8323d98644647dd062fd26ee7f76802df56ab299548"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0031-regulation_on-seed-116.json.gz",
+      "sha256": "f087414a6efe7d76ffc7483345fbea33c9a8164e0f0c156290a249d00ded8c04",
+      "size_bytes": 371,
+      "uncompressed_bytes": 484
+    },
+    "condition": "regulation_on",
+    "experiment_id": "EXP-LOCAL-REG002-20270101",
+    "metrics": {
+      "feedback_definition": "pressure scales source current only in regulation_on",
+      "pressure_phase_spikes": 5,
+      "recovery_phase_spikes": 25,
+      "recovery_ratio": 5.0,
+      "ticks_executed": 128,
+      "total_spikes": 67
+    },
+    "runtime_error": null,
+    "seed": 116,
+    "state_digest_after": "2c4d1906f091eea1966e967e1e35250f6dd05c4e3c36c52e7d69262148652438",
+    "state_digest_before": "76dc75fdd377446346cfd8323d98644647dd062fd26ee7f76802df56ab299548"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0032-regulation_off-seed-117.json.gz",
+      "sha256": "41229fc180360b13aa72de41ee7418096f019d03cd30d54a21a8ed95baaccfa0",
+      "size_bytes": 377,
+      "uncompressed_bytes": 486
+    },
+    "condition": "regulation_off",
+    "experiment_id": "EXP-LOCAL-REG002-20270101",
+    "metrics": {
+      "feedback_definition": "pressure scales source current only in regulation_on",
+      "pressure_phase_spikes": 15,
+      "recovery_phase_spikes": 21,
+      "recovery_ratio": 1.4,
+      "ticks_executed": 128,
+      "total_spikes": 73
+    },
+    "runtime_error": null,
+    "seed": 117,
+    "state_digest_after": "dae5204757e673953997cd07d969c2c450864e7374294ef2e922450e2ce86a57",
+    "state_digest_before": "f22b58787b3765610686a9aa44a80edb28c5a57997a4603b747ba4ae78f65866"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0033-regulation_on-seed-117.json.gz",
+      "sha256": "5693eb253f1a0ca48cf0b1daeb3b7ac2ce68c9db23abc9809bd3f9dc22b97591",
+      "size_bytes": 371,
+      "uncompressed_bytes": 484
+    },
+    "condition": "regulation_on",
+    "experiment_id": "EXP-LOCAL-REG002-20270101",
+    "metrics": {
+      "feedback_definition": "pressure scales source current only in regulation_on",
+      "pressure_phase_spikes": 5,
+      "recovery_phase_spikes": 25,
+      "recovery_ratio": 5.0,
+      "ticks_executed": 128,
+      "total_spikes": 67
+    },
+    "runtime_error": null,
+    "seed": 117,
+    "state_digest_after": "bcbf25ce0847372516ec4837652edb2a3937407b6a3ce4a8174ef51d042b92eb",
+    "state_digest_before": "f22b58787b3765610686a9aa44a80edb28c5a57997a4603b747ba4ae78f65866"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0034-regulation_off-seed-118.json.gz",
+      "sha256": "c9ed0fbfd1f7255df881f6557fd1ba4dbeddfdd8ac62e70ed1d8be6becc4601f",
+      "size_bytes": 380,
+      "uncompressed_bytes": 486
+    },
+    "condition": "regulation_off",
+    "experiment_id": "EXP-LOCAL-REG002-20270101",
+    "metrics": {
+      "feedback_definition": "pressure scales source current only in regulation_on",
+      "pressure_phase_spikes": 15,
+      "recovery_phase_spikes": 21,
+      "recovery_ratio": 1.4,
+      "ticks_executed": 128,
+      "total_spikes": 73
+    },
+    "runtime_error": null,
+    "seed": 118,
+    "state_digest_after": "b789a7265fe72c7e303b292663cfa3205dcd54b508e16b56c4712ba13d92bd8f",
+    "state_digest_before": "939c018f31a1f0f5e011c4921bb304be011d8a0fbe17162257789e940476b071"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0035-regulation_on-seed-118.json.gz",
+      "sha256": "b16d7f28b732918caf071c44d3d8c7bf5a666db3975e4f6f7be9c841a0c8cfc8",
+      "size_bytes": 373,
+      "uncompressed_bytes": 484
+    },
+    "condition": "regulation_on",
+    "experiment_id": "EXP-LOCAL-REG002-20270101",
+    "metrics": {
+      "feedback_definition": "pressure scales source current only in regulation_on",
+      "pressure_phase_spikes": 5,
+      "recovery_phase_spikes": 25,
+      "recovery_ratio": 5.0,
+      "ticks_executed": 128,
+      "total_spikes": 67
+    },
+    "runtime_error": null,
+    "seed": 118,
+    "state_digest_after": "84d8f0abeb02957e02e69179f9647ca1438a1e4df70d5eb8553d7d2f10ba71c2",
+    "state_digest_before": "939c018f31a1f0f5e011c4921bb304be011d8a0fbe17162257789e940476b071"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0036-regulation_off-seed-119.json.gz",
+      "sha256": "63f9d7a8fe94e3bcebefc82647e91671189d8b79395e81c6fb3bb694dd67ab41",
+      "size_bytes": 375,
+      "uncompressed_bytes": 486
+    },
+    "condition": "regulation_off",
+    "experiment_id": "EXP-LOCAL-REG002-20270101",
+    "metrics": {
+      "feedback_definition": "pressure scales source current only in regulation_on",
+      "pressure_phase_spikes": 15,
+      "recovery_phase_spikes": 21,
+      "recovery_ratio": 1.4,
+      "ticks_executed": 128,
+      "total_spikes": 73
+    },
+    "runtime_error": null,
+    "seed": 119,
+    "state_digest_after": "ea930b1eeb17dbd17059e1e91d28dfb3f5040e299c6df52829694abb77ab8894",
+    "state_digest_before": "98b2c0b4bf0b69033a274c8e5b92fe61251d903bbb092c70f9ab24c46c30e7db"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0037-regulation_on-seed-119.json.gz",
+      "sha256": "e20a400bbfe92534dbdca7022b0b09915162a298acd7fc35e5bafdd830fe7825",
+      "size_bytes": 369,
+      "uncompressed_bytes": 484
+    },
+    "condition": "regulation_on",
+    "experiment_id": "EXP-LOCAL-REG002-20270101",
+    "metrics": {
+      "feedback_definition": "pressure scales source current only in regulation_on",
+      "pressure_phase_spikes": 5,
+      "recovery_phase_spikes": 25,
+      "recovery_ratio": 5.0,
+      "ticks_executed": 128,
+      "total_spikes": 67
+    },
+    "runtime_error": null,
+    "seed": 119,
+    "state_digest_after": "047e87d38602bdef339dd2bae2919082385e1b4aea3ae9286424a3aa86e2e679",
+    "state_digest_before": "98b2c0b4bf0b69033a274c8e5b92fe61251d903bbb092c70f9ab24c46c30e7db"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0038-regulation_off-seed-120.json.gz",
+      "sha256": "f2a46a2aaccac06aacf8f769cf6e181179c5ff7201959bfae425c839147630bd",
+      "size_bytes": 378,
+      "uncompressed_bytes": 486
+    },
+    "condition": "regulation_off",
+    "experiment_id": "EXP-LOCAL-REG002-20270101",
+    "metrics": {
+      "feedback_definition": "pressure scales source current only in regulation_on",
+      "pressure_phase_spikes": 15,
+      "recovery_phase_spikes": 21,
+      "recovery_ratio": 1.4,
+      "ticks_executed": 128,
+      "total_spikes": 73
+    },
+    "runtime_error": null,
+    "seed": 120,
+    "state_digest_after": "26f34dfe75cd39fc79030a931dbc934a7c2436af6abb684f2eb0e6270d608deb",
+    "state_digest_before": "f99fd8a88c5b05a6a7519cb80048c6fe1361c957e9b410b2c7f0d8dabd20e847"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0039-regulation_on-seed-120.json.gz",
+      "sha256": "cd4e14efe164fb122ec8199602d8104b3ffcf24a81d6e9cd229386555df0b4e0",
+      "size_bytes": 371,
+      "uncompressed_bytes": 484
+    },
+    "condition": "regulation_on",
+    "experiment_id": "EXP-LOCAL-REG002-20270101",
+    "metrics": {
+      "feedback_definition": "pressure scales source current only in regulation_on",
+      "pressure_phase_spikes": 5,
+      "recovery_phase_spikes": 25,
+      "recovery_ratio": 5.0,
+      "ticks_executed": 128,
+      "total_spikes": 67
+    },
+    "runtime_error": null,
+    "seed": 120,
+    "state_digest_after": "9751b065db2a1e9fd9765b002f3db2ebd4a23a36b3c0324a096c413480e95dcc",
+    "state_digest_before": "f99fd8a88c5b05a6a7519cb80048c6fe1361c957e9b410b2c7f0d8dabd20e847"
+  }
+]

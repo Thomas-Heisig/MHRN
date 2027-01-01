@@ -1,0 +1,11 @@
+{
+  "last_archived_run": 39,
+  "raw_artifact": {
+    "format": "json.gz",
+    "path": "DATA/raw/run-0039-regulation_on-seed-120.json.gz",
+    "sha256": "cd4e14efe164fb122ec8199602d8104b3ffcf24a81d6e9cd229386555df0b4e0",
+    "size_bytes": 371,
+    "uncompressed_bytes": 484
+  },
+  "status": "idle"
+}

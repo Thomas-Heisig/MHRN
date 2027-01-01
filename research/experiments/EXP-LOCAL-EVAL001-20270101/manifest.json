@@ -1,0 +1,144 @@
+{
+  "ai_exposure": "none",
+  "ai_interactions": [],
+  "ai_protocol": {
+    "bump_reason": "initial registration",
+    "version": 1
+  },
+  "ai_reproducibility": "R0",
+  "artifacts": {
+    "ai_packet": "analysis/ai_packet.json",
+    "ai_packet_digest": "analysis/ai_packet_digest.json",
+    "current_run": "DATA/current_run.json",
+    "data": "DATA/runs_compact.json",
+    "data_index": "DATA/runs_index.json",
+    "preregistration": "preregistrations/operational/dimensional_connectivity_v1.json",
+    "raw_run_index": "DATA/runs_index.json",
+    "report": "report.md",
+    "statistics": "analysis/statistics.json",
+    "workflow": "workflow.json"
+  },
+  "causal_card": {
+    "classification": "PURE",
+    "interaction_ids": [],
+    "roles": []
+  },
+  "causal_taint": "PURE",
+  "config": {
+    "path": "F:\\MHRN\\configs\\learning_experiment.yaml",
+    "sha256": "6f6cd457caf6216c286fee47ef03b529a0b496ed2dd53ee96b85d3b51e7b3a1c"
+  },
+  "created_at": "2027-01-01T00:34:28.622778+00:00",
+  "data_partitions": [],
+  "epistemic_layers": {
+    "data": "DATA artifacts and deterministic statistics are authoritative run outputs",
+    "evid": "not_created; requires semantic validation, clean freeze and human review",
+    "interpretation": "post-hoc AI or human interpretation; never execution input",
+    "ui_state": "operator/dashboard progress only; not a scientific result"
+  },
+  "execution_contract": {
+    "hypothesis_id": "H-EVAL-001-A",
+    "protocol": "dimensional_connectivity_v1",
+    "question_id": "RQ-EVAL-001",
+    "resolved_runner": "run_eval_dimensional",
+    "runtime_runner_bytecode_sha256": "1d0e18db6c8a61bf65f8065482c215b4811c56e4236edd5b968e6adb98fb2565",
+    "runtime_summary_bytecode_sha256": "462bf872a28910b7747790c4aae29f288f6aa5361c27799f0ea52a1fdc09f7a6",
+    "source_runner_bytecode_sha256": "1d0e18db6c8a61bf65f8065482c215b4811c56e4236edd5b968e6adb98fb2565",
+    "source_runtime_consistency": "MATCH",
+    "source_summary_bytecode_sha256": "462bf872a28910b7747790c4aae29f288f6aa5361c27799f0ea52a1fdc09f7a6",
+    "tick_validation": {
+      "mode": "minimum_per_run",
+      "observed_max": 256,
+      "observed_min": 256,
+      "requested_ticks": 256,
+      "status": "SATISFIED"
+    },
+    "ticks_requested": 256
+  },
+  "execution_semantics": {
+    "automatic_evidence_promotion": false,
+    "claim_scope": "direct_technical_measurement_not_automatic_evidence",
+    "direct_test_of_hypothesis": true,
+    "external_review": "external_review/INTEGRATION.md",
+    "human_assessment": "not_recorded",
+    "kind": "functional_experiment",
+    "scientific_evidence": false,
+    "snn_involved": true
+  },
+  "experiment_id": "EXP-LOCAL-EVAL001-20270101",
+  "experiment_status": "completed",
+  "git": {
+    "branch": "develop",
+    "commit": "b29020a7bbb47a0debb3812cd59c00a281464194",
+    "dirty": true
+  },
+  "hypotheses": [
+    "H-EVAL-001-A"
+  ],
+  "network_mode": "OFFLINE",
+  "provenance_digests": {
+    "code": "914e1f9f99a8c9bea0644d7f63dbe18630c74fa070773a08e5809d0d5212cd7d",
+    "config": "6f6cd457caf6216c286fee47ef03b529a0b496ed2dd53ee96b85d3b51e7b3a1c",
+    "data": "b0f899ab075627f0ff9b7f287414b2c4f649fc101a15431ce833142b4cbd2f28",
+    "prompt": "dd18e473908e7e75b1717c240bac221729ea38753abfd28b701b37b20d5f5e14"
+  },
+  "research_questions": [
+    "RQ-EVAL-001"
+  ],
+  "research_run_mode": "EXPLORATORY",
+  "results": {
+    "protocol": "dimensional_connectivity_v1",
+    "run_count": 130,
+    "runner": "run_eval_dimensional",
+    "tick_contract": {
+      "mode": "minimum_per_run",
+      "observed_max": 256,
+      "observed_min": 256,
+      "requested_ticks": 256,
+      "status": "SATISFIED"
+    },
+    "ticks_requested": 256
+  },
+  "runtime": {
+    "duration_seconds": 11.97817110014148
+  },
+  "runtime_errors": [],
+  "simulation": {
+    "protocol": "dimensional_connectivity_v1",
+    "seed": 20001,
+    "seeds": [
+      20001,
+      20002,
+      20003,
+      20004,
+      20005,
+      20006,
+      20007,
+      20008,
+      20009,
+      20010
+    ],
+    "ticks": 256
+  },
+  "software": {
+    "brain5d_version": "0.6.0a9",
+    "os": "Windows 11",
+    "python": "3.13.14"
+  },
+  "source_freeze_sha": "117e834866c87ed9a154b6ba4dd5c7e222ecc1c37ab73a3caf3cfecda6a753b3",
+  "timestamp": "2027-01-01T01:34:28.622770",
+  "validity": {
+    "fatal_error_count": 0,
+    "reason": null,
+    "runtime_error_count": 0,
+    "valid": true
+  },
+  "workflow_submission": {
+    "lineage": null,
+    "protocol": "dimensional_connectivity_v1",
+    "requested_seeds": "20001,20002,20003,20004,20005,20006,20007,20008,20009,20010",
+    "requested_ticks": 256,
+    "scientific_evidence": false,
+    "source_freeze_commit": null
+  }
+}

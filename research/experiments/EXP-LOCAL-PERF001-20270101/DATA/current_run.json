@@ -1,0 +1,11 @@
+{
+  "last_archived_run": 9,
+  "raw_artifact": {
+    "format": "json.gz",
+    "path": "DATA/raw/run-0009-subsystem_profile-seed-110.json.gz",
+    "sha256": "faa364976b5e17558cd57428a9d2b127cae900d924f4bfe5103ec872fb6e590d",
+    "size_bytes": 406,
+    "uncompressed_bytes": 548
+  },
+  "status": "idle"
+}

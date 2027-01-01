@@ -1,0 +1,186 @@
+{
+  "conditions": {
+    "100": {
+      "boolean_metrics": {},
+      "metrics": {
+        "duration_seconds": {
+          "max": 0.0008574998937547207,
+          "mean": 0.0007531999920805296,
+          "median": 0.0007120000664144754,
+          "min": 0.0006901000160723925,
+          "n": 3,
+          "std": 7.429111731641004e-05
+        },
+        "ticks": {
+          "max": 100.0,
+          "mean": 100.0,
+          "median": 100.0,
+          "min": 100.0,
+          "n": 3,
+          "std": 0.0
+        },
+        "ticks_per_second": {
+          "max": 144906.5319098759,
+          "mean": 133991.34908734862,
+          "median": 140449.4251012993,
+          "min": 116618.09025087063,
+          "n": 3,
+          "std": 12418.777240539424
+        },
+        "ticks_requested": {
+          "max": 100000.0,
+          "mean": 100000.0,
+          "median": 100000.0,
+          "min": 100000.0,
+          "n": 3,
+          "std": 0.0
+        }
+      },
+      "run_count": 3,
+      "seeds": [
+        101,
+        102,
+        103
+      ]
+    },
+    "1000": {
+      "boolean_metrics": {},
+      "metrics": {
+        "duration_seconds": {
+          "max": 0.006947499932721257,
+          "mean": 0.006749600016822417,
+          "median": 0.0066627999767661095,
+          "min": 0.006638500140979886,
+          "n": 3,
+          "std": 0.0001402875690368067
+        },
+        "ticks": {
+          "max": 1000.0,
+          "mean": 1000.0,
+          "median": 1000.0,
+          "min": 1000.0,
+          "n": 3,
+          "std": 0.0
+        },
+        "ticks_per_second": {
+          "max": 150636.4357555611,
+          "mean": 148220.05200940612,
+          "median": 150087.05101265325,
+          "min": 143936.66926000404,
+          "n": 3,
+          "std": 3037.1018786930786
+        },
+        "ticks_requested": {
+          "max": 100000.0,
+          "mean": 100000.0,
+          "median": 100000.0,
+          "min": 100000.0,
+          "n": 3,
+          "std": 0.0
+        }
+      },
+      "run_count": 3,
+      "seeds": [
+        101,
+        102,
+        103
+      ]
+    },
+    "10000": {
+      "boolean_metrics": {},
+      "metrics": {
+        "duration_seconds": {
+          "max": 0.07560710003599524,
+          "mean": 0.07331740002458294,
+          "median": 0.07500599999912083,
+          "min": 0.06933910003863275,
+          "n": 3,
+          "std": 0.0028237662081271385
+        },
+        "ticks": {
+          "max": 10000.0,
+          "mean": 10000.0,
+          "median": 10000.0,
+          "min": 10000.0,
+          "n": 3,
+          "std": 0.0
+        },
+        "ticks_per_second": {
+          "max": 144218.77403122382,
+          "mean": 136601.38408897092,
+          "median": 133322.66752149444,
+          "min": 132262.71071419446,
+          "n": 3,
+          "std": 5403.6622925313195
+        },
+        "ticks_requested": {
+          "max": 100000.0,
+          "mean": 100000.0,
+          "median": 100000.0,
+          "min": 100000.0,
+          "n": 3,
+          "std": 0.0
+        }
+      },
+      "run_count": 3,
+      "seeds": [
+        101,
+        102,
+        103
+      ]
+    },
+    "100000": {
+      "boolean_metrics": {},
+      "metrics": {
+        "duration_seconds": {
+          "max": 0.7291528000496328,
+          "mean": 0.7158298667054623,
+          "median": 0.7098883001599461,
+          "min": 0.7084484999068081,
+          "n": 3,
+          "std": 0.009439056127323348
+        },
+        "ticks": {
+          "max": 100000.0,
+          "mean": 100000.0,
+          "median": 100000.0,
+          "min": 100000.0,
+          "n": 3,
+          "std": 0.0
+        },
+        "ticks_per_second": {
+          "max": 141153.52070496918,
+          "mean": 139722.0727108988,
+          "median": 140867.23217930036,
+          "min": 137145.4652484268,
+          "n": 3,
+          "std": 1825.6815698494877
+        },
+        "ticks_requested": {
+          "max": 100000.0,
+          "mean": 100000.0,
+          "median": 100000.0,
+          "min": 100000.0,
+          "n": 3,
+          "std": 0.0
+        }
+      },
+      "run_count": 3,
+      "seeds": [
+        101,
+        102,
+        103
+      ]
+    }
+  },
+  "formulas": {
+    "difference": "Delta_x = mean(x_B) - mean(x_A)",
+    "inter_spike_interval": "ISI_i = t_(i+1) - t_i",
+    "mean": "mean(x) = (1/n) * sum_i x_i",
+    "population_std": "sigma = sqrt((1/n) * sum_i (x_i - mean(x))^2)",
+    "ratio": "R_x = mean(x_B) / mean(x_A), defined only when mean(x_A) != 0"
+  },
+  "generated_by": "deterministic_statistics_engine",
+  "run_count": 12,
+  "schema_version": "2.2"
+}

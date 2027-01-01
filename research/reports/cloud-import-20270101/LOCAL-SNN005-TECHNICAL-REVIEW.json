@@ -1,0 +1,47 @@
+{
+  "experiment": "EXP-LOCAL-SNN005-20270101",
+  "historical": "EXP-BATCH-20260914074039-06",
+  "local_raw_hashes_verified": 9,
+  "historical_raw_hashes_verified": 9,
+  "exact_metric_matches": 9,
+  "conditions": {
+    "learning_on": {
+      "seeds": 3,
+      "success_before": 0,
+      "success_after": 3,
+      "mean_weight_delta": 0.46728046984284305,
+      "reward_updates": 1728,
+      "train_trials": 36,
+      "validation_trials": 12,
+      "holdout_trials": 12
+    },
+    "learning_off": {
+      "seeds": 3,
+      "success_before": 0,
+      "success_after": 0,
+      "mean_weight_delta": 0.0,
+      "reward_updates": 0,
+      "train_trials": 36,
+      "validation_trials": 12,
+      "holdout_trials": 12
+    },
+    "sham_replay": {
+      "seeds": 3,
+      "success_before": 0,
+      "success_after": 0,
+      "mean_weight_delta": 0.0,
+      "reward_updates": 0,
+      "train_trials": 36,
+      "validation_trials": 12,
+      "holdout_trials": 12
+    }
+  },
+  "tick_contract": "NOT_APPLICABLE",
+  "source_dirty": true,
+  "historic_source": {
+    "branch": "main",
+    "commit": "8e096931a779b2d2eb4d010eb20154150b07bbf2",
+    "dirty": true
+  },
+  "claim_boundary": "native controlled single-target learning screen, no novel rule, no EVID"
+}

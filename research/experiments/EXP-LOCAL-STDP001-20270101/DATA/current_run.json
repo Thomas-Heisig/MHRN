@@ -1,0 +1,11 @@
+{
+  "last_archived_run": 2,
+  "raw_artifact": {
+    "format": "json.gz",
+    "path": "DATA/raw/run-0002-registered_pair_timing_curve-seed-103.json.gz",
+    "sha256": "d4352029d212f59bef9d09525b73c0609a4a9c3983696a0e35f9ddf80b754f7a",
+    "size_bytes": 862,
+    "uncompressed_bytes": 2940
+  },
+  "status": "idle"
+}

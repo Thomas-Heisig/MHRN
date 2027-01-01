@@ -1,0 +1,18 @@
+{
+  "experiment": "EXP-LOCAL-TIME001-20270101",
+  "historical": "EXP-BATCH-20260914074039-09",
+  "manifest_status": "completed_valid",
+  "local_raw_sha_verified": 12,
+  "historical_raw_sha_verified": 12,
+  "total_ticks": 333300,
+  "initial_digest_exact": 12,
+  "terminal_digest_exact": 12,
+  "non_timing_metrics_exact": 12,
+  "mean_tps_by_rung": {
+    "1000": 148220.05200940615,
+    "100": 133991.3490873486,
+    "100000": 139722.0727108988,
+    "10000": 136601.38408897092
+  },
+  "interpretation": "All state digests exact; no spike or learning output recorded. Timing only; does not establish learning across timescales."
+}

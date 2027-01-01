@@ -1,0 +1,32 @@
+{
+  "experiment": "EXP-LOCAL-TEMP001-20270101",
+  "historical": "EXP-BATCH-20260914074039-08",
+  "manifest_status": "completed_valid",
+  "source_runtime": "MATCH",
+  "local_raw_sha_verified": 3,
+  "historical_raw_sha_verified": 3,
+  "metrics_exact": 3,
+  "before_digest_exact": 3,
+  "after_digest_exact": 3,
+  "total_ticks": 768,
+  "spikes": [
+    0,
+    0,
+    0
+  ],
+  "horizons": {
+    "fast": {
+      "delay": 2,
+      "available": 254
+    },
+    "slow": {
+      "delay": 6,
+      "available": 250
+    },
+    "medium": {
+      "delay": 4,
+      "available": 252
+    }
+  },
+  "interpretation": "Exact state-comparison reproduction, no actual spiking, predictive error not available, novelty not registered. No cognition claim or EVID."
+}

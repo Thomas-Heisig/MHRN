@@ -1,0 +1,68 @@
+[
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0000-instrumentation_gap_audit-seed-101.json.gz",
+      "sha256": "ce5b9925d8a0384ad149cf59593a7cf734252928d1d548d7a1df9edf4e2d2f34",
+      "size_bytes": 383,
+      "uncompressed_bytes": 484
+    },
+    "condition": "instrumentation_gap_audit",
+    "experiment_id": "EXP-LOCAL-AUDIT-GW003-20270101",
+    "metrics": {
+      "audit_complete": true,
+      "automatic_evidence_promotion": false,
+      "claim_boundary": "No direct causal measurement is performed by this runner. Completion means only that the registered gap/boundary contract was executed and preserved for review.",
+      "direct_test_of_hypothesis": false,
+      "scientific_evidence": false
+    },
+    "runtime_error": null,
+    "seed": 101,
+    "state_digest_after": "",
+    "state_digest_before": ""
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0001-instrumentation_gap_audit-seed-102.json.gz",
+      "sha256": "1c266010e8a4d8bfc263d034a9714272ecfa30da512ae4f684012bd26c386271",
+      "size_bytes": 384,
+      "uncompressed_bytes": 484
+    },
+    "condition": "instrumentation_gap_audit",
+    "experiment_id": "EXP-LOCAL-AUDIT-GW003-20270101",
+    "metrics": {
+      "audit_complete": true,
+      "automatic_evidence_promotion": false,
+      "claim_boundary": "No direct causal measurement is performed by this runner. Completion means only that the registered gap/boundary contract was executed and preserved for review.",
+      "direct_test_of_hypothesis": false,
+      "scientific_evidence": false
+    },
+    "runtime_error": null,
+    "seed": 102,
+    "state_digest_after": "",
+    "state_digest_before": ""
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0002-instrumentation_gap_audit-seed-103.json.gz",
+      "sha256": "b11342b6577d6a86876fb60d96695b0927a0d26f7eb5e18771d925e89c6234b4",
+      "size_bytes": 384,
+      "uncompressed_bytes": 484
+    },
+    "condition": "instrumentation_gap_audit",
+    "experiment_id": "EXP-LOCAL-AUDIT-GW003-20270101",
+    "metrics": {
+      "audit_complete": true,
+      "automatic_evidence_promotion": false,
+      "claim_boundary": "No direct causal measurement is performed by this runner. Completion means only that the registered gap/boundary contract was executed and preserved for review.",
+      "direct_test_of_hypothesis": false,
+      "scientific_evidence": false
+    },
+    "runtime_error": null,
+    "seed": 103,
+    "state_digest_after": "",
+    "state_digest_before": ""
+  }
+]

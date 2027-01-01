@@ -1,0 +1,24 @@
+{
+  "experiment": "EXP-LOCAL-REG002-20270101",
+  "historical": "EXP-BATCH-20260914074039-39",
+  "manifest_status": "completed_valid",
+  "source_runtime": "MATCH",
+  "local_raw_sha_verified": 40,
+  "historical_raw_sha_verified": 40,
+  "metrics_exact": 40,
+  "total_ticks": 5120,
+  "seeds": "101-120",
+  "regulation_off": {
+    "recovery": 21,
+    "ratio": 1.4,
+    "pressure": 15,
+    "total": 73
+  },
+  "regulation_on": {
+    "recovery": 25,
+    "ratio": 5,
+    "pressure": 5,
+    "total": 67
+  },
+  "interpretation": "All seeds identical within condition; predefined feedback scales source current. Ratio increase primarily reflects pressure suppression; recovery +4 spikes. Not autonomous homeostasis or new EVID."
+}

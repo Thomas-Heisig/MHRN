@@ -1,0 +1,133 @@
+{
+  "ai_exposure": "none",
+  "ai_interactions": [],
+  "ai_protocol": {
+    "bump_reason": "initial registration",
+    "version": 1
+  },
+  "ai_reproducibility": "R0",
+  "artifacts": {
+    "ai_packet": "analysis/ai_packet.json",
+    "ai_packet_digest": "analysis/ai_packet_digest.json",
+    "current_run": "DATA/current_run.json",
+    "data": "DATA/runs_compact.json",
+    "data_index": "DATA/runs_index.json",
+    "preregistration": "preregistrations/operational/catalog_completion_v1.json",
+    "raw_run_index": "DATA/runs_index.json",
+    "report": "report.md",
+    "statistics": "analysis/statistics.json",
+    "workflow": "workflow.json"
+  },
+  "causal_card": {
+    "classification": "PURE",
+    "interaction_ids": [],
+    "roles": []
+  },
+  "causal_taint": "PURE",
+  "config": {
+    "path": "F:\\MHRN\\configs\\learning_experiment.yaml",
+    "sha256": "6f6cd457caf6216c286fee47ef03b529a0b496ed2dd53ee96b85d3b51e7b3a1c"
+  },
+  "created_at": "2027-01-01T02:46:18.702027+00:00",
+  "data_partitions": [],
+  "epistemic_layers": {
+    "data": "DATA artifacts and deterministic statistics are authoritative run outputs",
+    "evid": "not_created; requires semantic validation, clean freeze and human review",
+    "interpretation": "post-hoc AI or human interpretation; never execution input",
+    "ui_state": "operator/dashboard progress only; not a scientific result"
+  },
+  "execution_contract": {
+    "hypothesis_id": "H-GW-002-A",
+    "protocol": "gateway_modality_rules_boundary_v1",
+    "question_id": "RQ-GW-002",
+    "resolved_runner": "run_boundary_audit",
+    "runtime_runner_bytecode_sha256": "af56b58dd3d9866e38356abc78887855f2b45836f2a7ba8d858f5387e150b735",
+    "runtime_summary_bytecode_sha256": "462bf872a28910b7747790c4aae29f288f6aa5361c27799f0ea52a1fdc09f7a6",
+    "source_runner_bytecode_sha256": "af56b58dd3d9866e38356abc78887855f2b45836f2a7ba8d858f5387e150b735",
+    "source_runtime_consistency": "MATCH",
+    "source_summary_bytecode_sha256": "462bf872a28910b7747790c4aae29f288f6aa5361c27799f0ea52a1fdc09f7a6",
+    "tick_validation": {
+      "mode": "protocol_defined_internal_trials",
+      "requested_ticks": 1000,
+      "status": "NOT_APPLICABLE"
+    },
+    "ticks_requested": 1000
+  },
+  "execution_semantics": {
+    "automatic_evidence_promotion": false,
+    "claim_scope": "instrumentation_gap_contract_only",
+    "direct_test_of_hypothesis": false,
+    "external_review": "external_review/INTEGRATION.md",
+    "human_assessment": "not_recorded",
+    "kind": "boundary_audit",
+    "scientific_evidence": false,
+    "snn_involved": true
+  },
+  "experiment_id": "EXP-LOCAL-AUDIT-GW002-20270101",
+  "experiment_status": "completed",
+  "git": {
+    "branch": "develop",
+    "commit": "b29020a7bbb47a0debb3812cd59c00a281464194",
+    "dirty": true
+  },
+  "hypotheses": [
+    "H-GW-002-A"
+  ],
+  "network_mode": "OFFLINE",
+  "provenance_digests": {
+    "code": "914e1f9f99a8c9bea0644d7f63dbe18630c74fa070773a08e5809d0d5212cd7d",
+    "config": "6f6cd457caf6216c286fee47ef03b529a0b496ed2dd53ee96b85d3b51e7b3a1c",
+    "data": "d732355797a3968eaef99f80c01a5cba67b4e1ed01665a7d3b283a060251023b",
+    "prompt": "dd18e473908e7e75b1717c240bac221729ea38753abfd28b701b37b20d5f5e14"
+  },
+  "research_questions": [
+    "RQ-GW-002"
+  ],
+  "research_run_mode": "EXPLORATORY",
+  "results": {
+    "protocol": "gateway_modality_rules_boundary_v1",
+    "run_count": 3,
+    "runner": "run_boundary_audit",
+    "tick_contract": {
+      "mode": "protocol_defined_internal_trials",
+      "requested_ticks": 1000,
+      "status": "NOT_APPLICABLE"
+    },
+    "ticks_requested": 1000
+  },
+  "runtime": {
+    "duration_seconds": 0.009598299860954285
+  },
+  "runtime_errors": [],
+  "simulation": {
+    "protocol": "gateway_modality_rules_boundary_v1",
+    "seed": 101,
+    "seeds": [
+      101,
+      102,
+      103
+    ],
+    "ticks": 1000
+  },
+  "software": {
+    "brain5d_version": "0.6.0a9",
+    "os": "Windows 11",
+    "python": "3.13.14"
+  },
+  "source_freeze_sha": "8baf02cc193a745fbc5a4924e96dacfdf5609d7a3bff9e269e476f37ba2801b8",
+  "timestamp": "2027-01-01T03:46:18.702018",
+  "validity": {
+    "fatal_error_count": 0,
+    "reason": null,
+    "runtime_error_count": 0,
+    "valid": true
+  },
+  "workflow_submission": {
+    "lineage": null,
+    "protocol": "gateway_modality_rules_boundary_v1",
+    "requested_seeds": "101-103",
+    "requested_ticks": 1000,
+    "scientific_evidence": false,
+    "source_freeze_commit": null
+  }
+}

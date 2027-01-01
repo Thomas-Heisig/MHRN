@@ -1,0 +1,37 @@
+{
+  "run_count": 3,
+  "runs": [
+    {
+      "condition": "instrumentation_gap_audit",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0000-instrumentation_gap_audit-seed-101.json.gz",
+      "run_index": 0,
+      "seed": 101,
+      "sha256": "620e165c90606e735d5b406e17765fac67ffea96e39544a179bfefe56e78a653",
+      "size_bytes": 388,
+      "uncompressed_bytes": 489
+    },
+    {
+      "condition": "instrumentation_gap_audit",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0001-instrumentation_gap_audit-seed-102.json.gz",
+      "run_index": 1,
+      "seed": 102,
+      "sha256": "652a0b8fabfba0462ee6084dfb7b5cee37a57962112a7fec7c44f60806345da7",
+      "size_bytes": 388,
+      "uncompressed_bytes": 489
+    },
+    {
+      "condition": "instrumentation_gap_audit",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0002-instrumentation_gap_audit-seed-103.json.gz",
+      "run_index": 2,
+      "seed": 103,
+      "sha256": "e24d702a94b01dc93c881f43589a0507520b1f195dba6e93f08e8b06e4ed388b",
+      "size_bytes": 389,
+      "uncompressed_bytes": 489
+    }
+  ],
+  "schema_version": "2.0",
+  "storage_policy": "immutable_raw_runs_plus_compact_current_experiment"
+}

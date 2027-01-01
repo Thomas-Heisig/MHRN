@@ -1,0 +1,18 @@
+{
+  "experiment": "EXP-LOCAL-PERF001-20270101",
+  "historical": "EXP-BATCH-20260914074039-41",
+  "manifest_status": "completed_valid",
+  "source_runtime": "MATCH",
+  "local_raw_sha_verified": 10,
+  "historical_raw_sha_verified": 10,
+  "total_ticks": 100000,
+  "before_digest_exact": 10,
+  "after_digest_exact": 0,
+  "spike_counts_exact": 10,
+  "total_spikes_per_arm": 33,
+  "local_mean_tps": 130626.88006358538,
+  "local_min_tps": 104986.54608555928,
+  "local_max_tps": 143134.61985486653,
+  "historical_mean_tps": 130350.7680626335,
+  "interpretation": "Timing descriptive; no optimization claim because end state digests differ and host/runtime conditions are uncontrolled."
+}

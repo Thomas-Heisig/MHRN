@@ -1,0 +1,88 @@
+{
+  "conditions": {
+    "subsystem_profile": {
+      "boolean_metrics": {},
+      "metrics": {
+        "construction_seconds": {
+          "max": 0.00017869984731078148,
+          "mean": 0.00012443996965885162,
+          "median": 0.00011865003034472466,
+          "min": 0.00011129979975521564,
+          "n": 10,
+          "std": 1.8522499262331824e-05
+        },
+        "core_step_seconds": {
+          "max": 0.09525029989890754,
+          "mean": 0.07710289999376982,
+          "median": 0.07489230006467551,
+          "min": 0.06986429984681308,
+          "n": 10,
+          "std": 0.006927715454433563
+        },
+        "digest_seconds": {
+          "max": 0.0010689999908208847,
+          "mean": 0.00029311005491763356,
+          "median": 0.0002128001069650054,
+          "min": 0.0001634000800549984,
+          "n": 10,
+          "std": 0.0002592046559084738
+        },
+        "measured_total_seconds": {
+          "max": 0.09552960004657507,
+          "mean": 0.07752045001834632,
+          "median": 0.07522345019970089,
+          "min": 0.07017839979380369,
+          "n": 10,
+          "std": 0.006934780434799984
+        },
+        "ticks_executed": {
+          "max": 10000.0,
+          "mean": 10000.0,
+          "median": 10000.0,
+          "min": 10000.0,
+          "n": 10,
+          "std": 0.0
+        },
+        "ticks_per_second": {
+          "max": 143134.61985486653,
+          "mean": 130626.8800635854,
+          "median": 133526.19211168785,
+          "min": 104986.54608555928,
+          "n": 10,
+          "std": 10403.113476005483
+        },
+        "total_spikes": {
+          "max": 33.0,
+          "mean": 33.0,
+          "median": 33.0,
+          "min": 33.0,
+          "n": 10,
+          "std": 0.0
+        }
+      },
+      "run_count": 10,
+      "seeds": [
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110
+      ]
+    }
+  },
+  "formulas": {
+    "difference": "Delta_x = mean(x_B) - mean(x_A)",
+    "inter_spike_interval": "ISI_i = t_(i+1) - t_i",
+    "mean": "mean(x) = (1/n) * sum_i x_i",
+    "population_std": "sigma = sqrt((1/n) * sum_i (x_i - mean(x))^2)",
+    "ratio": "R_x = mean(x_B) / mean(x_A), defined only when mean(x_A) != 0"
+  },
+  "generated_by": "deterministic_statistics_engine",
+  "run_count": 10,
+  "schema_version": "2.2"
+}

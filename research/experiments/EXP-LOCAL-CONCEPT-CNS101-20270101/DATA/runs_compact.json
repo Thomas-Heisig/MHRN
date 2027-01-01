@@ -1,0 +1,374 @@
+[
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0000-assumption_explicit-seed-101.json.gz",
+      "sha256": "fdb78ee2d4d7bea97ebc406e9a1263bbd3f4c12469c6463b05b23401455a0e93",
+      "size_bytes": 504,
+      "uncompressed_bytes": 814
+    },
+    "condition": "assumption_explicit",
+    "experiment_id": "EXP-LOCAL-CONCEPT-CNS101-20270101",
+    "metrics": {
+      "audit_complete": false,
+      "audit_item": 1,
+      "audit_template_generated": true,
+      "automatic_evidence_promotion": false,
+      "claim_scope": "component_engineering_screen_not_snn_learning",
+      "conceptual_or_normative": true,
+      "consciousness_inference": "not_established",
+      "external_ethics_approval": "not_claimed",
+      "external_review_instrument": "research/external_review/README.md",
+      "human_assessment": "not_recorded",
+      "native_empirical_experiment": false,
+      "phenomenal_claim_identified": false,
+      "scientific_evidence": false,
+      "snn_involved": false
+    },
+    "runtime_error": null,
+    "seed": 101,
+    "state_digest_after": "1ef14aec911a59d248f0981fca2ec80e39071b41275a60ed0ee16e21ce691728",
+    "state_digest_before": "1ef14aec911a59d248f0981fca2ec80e39071b41275a60ed0ee16e21ce691728"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0001-alternative_model-seed-101.json.gz",
+      "sha256": "36f9a2ad954e21d5aecea33c186d93bf7392a9d52ebabd3ae12b58a748cc8b66",
+      "size_bytes": 500,
+      "uncompressed_bytes": 812
+    },
+    "condition": "alternative_model",
+    "experiment_id": "EXP-LOCAL-CONCEPT-CNS101-20270101",
+    "metrics": {
+      "audit_complete": false,
+      "audit_item": 2,
+      "audit_template_generated": true,
+      "automatic_evidence_promotion": false,
+      "claim_scope": "component_engineering_screen_not_snn_learning",
+      "conceptual_or_normative": true,
+      "consciousness_inference": "not_established",
+      "external_ethics_approval": "not_claimed",
+      "external_review_instrument": "research/external_review/README.md",
+      "human_assessment": "not_recorded",
+      "native_empirical_experiment": false,
+      "phenomenal_claim_identified": false,
+      "scientific_evidence": false,
+      "snn_involved": false
+    },
+    "runtime_error": null,
+    "seed": 101,
+    "state_digest_after": "3ed0d926fc42e2527e649771ae03cbe89afc97c5530aab28160bb0148ebefa0f",
+    "state_digest_before": "3ed0d926fc42e2527e649771ae03cbe89afc97c5530aab28160bb0148ebefa0f"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0002-measurement_limit-seed-101.json.gz",
+      "sha256": "c2af980639c1780b4c78f4ca218f8638bacb42e1fde878e48ce185737ad7cf9f",
+      "size_bytes": 503,
+      "uncompressed_bytes": 812
+    },
+    "condition": "measurement_limit",
+    "experiment_id": "EXP-LOCAL-CONCEPT-CNS101-20270101",
+    "metrics": {
+      "audit_complete": false,
+      "audit_item": 3,
+      "audit_template_generated": true,
+      "automatic_evidence_promotion": false,
+      "claim_scope": "component_engineering_screen_not_snn_learning",
+      "conceptual_or_normative": true,
+      "consciousness_inference": "not_established",
+      "external_ethics_approval": "not_claimed",
+      "external_review_instrument": "research/external_review/README.md",
+      "human_assessment": "not_recorded",
+      "native_empirical_experiment": false,
+      "phenomenal_claim_identified": false,
+      "scientific_evidence": false,
+      "snn_involved": false
+    },
+    "runtime_error": null,
+    "seed": 101,
+    "state_digest_after": "bb45c009deb085e34bd4317fdf646cda28a66b3294d80b284623fbb3ad3eddee",
+    "state_digest_before": "bb45c009deb085e34bd4317fdf646cda28a66b3294d80b284623fbb3ad3eddee"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0003-claim_boundary-seed-101.json.gz",
+      "sha256": "7f5a42792b23ddaad31842417f5c1b00ff3992278b6a564d6e9e23481292f77f",
+      "size_bytes": 495,
+      "uncompressed_bytes": 809
+    },
+    "condition": "claim_boundary",
+    "experiment_id": "EXP-LOCAL-CONCEPT-CNS101-20270101",
+    "metrics": {
+      "audit_complete": false,
+      "audit_item": 4,
+      "audit_template_generated": true,
+      "automatic_evidence_promotion": false,
+      "claim_scope": "component_engineering_screen_not_snn_learning",
+      "conceptual_or_normative": true,
+      "consciousness_inference": "not_established",
+      "external_ethics_approval": "not_claimed",
+      "external_review_instrument": "research/external_review/README.md",
+      "human_assessment": "not_recorded",
+      "native_empirical_experiment": false,
+      "phenomenal_claim_identified": false,
+      "scientific_evidence": false,
+      "snn_involved": false
+    },
+    "runtime_error": null,
+    "seed": 101,
+    "state_digest_after": "c0b6ed6204b2bf69a84b16ebae0aeb0b92504b900100b878d9fbe006abdc78ac",
+    "state_digest_before": "c0b6ed6204b2bf69a84b16ebae0aeb0b92504b900100b878d9fbe006abdc78ac"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0004-assumption_explicit-seed-102.json.gz",
+      "sha256": "6d82d29e281806cc54e1c1e9a2e381dec90f11bd7b3de7a532ec63b30ef5d995",
+      "size_bytes": 505,
+      "uncompressed_bytes": 814
+    },
+    "condition": "assumption_explicit",
+    "experiment_id": "EXP-LOCAL-CONCEPT-CNS101-20270101",
+    "metrics": {
+      "audit_complete": false,
+      "audit_item": 1,
+      "audit_template_generated": true,
+      "automatic_evidence_promotion": false,
+      "claim_scope": "component_engineering_screen_not_snn_learning",
+      "conceptual_or_normative": true,
+      "consciousness_inference": "not_established",
+      "external_ethics_approval": "not_claimed",
+      "external_review_instrument": "research/external_review/README.md",
+      "human_assessment": "not_recorded",
+      "native_empirical_experiment": false,
+      "phenomenal_claim_identified": false,
+      "scientific_evidence": false,
+      "snn_involved": false
+    },
+    "runtime_error": null,
+    "seed": 102,
+    "state_digest_after": "fad51d00949f8dea2f2bba89f1ed19142f9bdf99f193ae0653fcf877dc8d7021",
+    "state_digest_before": "fad51d00949f8dea2f2bba89f1ed19142f9bdf99f193ae0653fcf877dc8d7021"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0005-alternative_model-seed-102.json.gz",
+      "sha256": "32944fde367d3175cfae6abaa852ea9ab780655cfeed4ff76e8e34892873ccae",
+      "size_bytes": 504,
+      "uncompressed_bytes": 812
+    },
+    "condition": "alternative_model",
+    "experiment_id": "EXP-LOCAL-CONCEPT-CNS101-20270101",
+    "metrics": {
+      "audit_complete": false,
+      "audit_item": 2,
+      "audit_template_generated": true,
+      "automatic_evidence_promotion": false,
+      "claim_scope": "component_engineering_screen_not_snn_learning",
+      "conceptual_or_normative": true,
+      "consciousness_inference": "not_established",
+      "external_ethics_approval": "not_claimed",
+      "external_review_instrument": "research/external_review/README.md",
+      "human_assessment": "not_recorded",
+      "native_empirical_experiment": false,
+      "phenomenal_claim_identified": false,
+      "scientific_evidence": false,
+      "snn_involved": false
+    },
+    "runtime_error": null,
+    "seed": 102,
+    "state_digest_after": "d3d7f4002724b04913944be8eef040763b3e97948db5674fadf6efb50379e984",
+    "state_digest_before": "d3d7f4002724b04913944be8eef040763b3e97948db5674fadf6efb50379e984"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0006-measurement_limit-seed-102.json.gz",
+      "sha256": "310f5eef7c44c81bf242df17d7af20b15d1c8bd3acdb8dff77c8948a3b5873da",
+      "size_bytes": 503,
+      "uncompressed_bytes": 812
+    },
+    "condition": "measurement_limit",
+    "experiment_id": "EXP-LOCAL-CONCEPT-CNS101-20270101",
+    "metrics": {
+      "audit_complete": false,
+      "audit_item": 3,
+      "audit_template_generated": true,
+      "automatic_evidence_promotion": false,
+      "claim_scope": "component_engineering_screen_not_snn_learning",
+      "conceptual_or_normative": true,
+      "consciousness_inference": "not_established",
+      "external_ethics_approval": "not_claimed",
+      "external_review_instrument": "research/external_review/README.md",
+      "human_assessment": "not_recorded",
+      "native_empirical_experiment": false,
+      "phenomenal_claim_identified": false,
+      "scientific_evidence": false,
+      "snn_involved": false
+    },
+    "runtime_error": null,
+    "seed": 102,
+    "state_digest_after": "3281377b9eb44f4e8493278fe87515d67c08f9a709cf04c09b7a93b4164dfe0f",
+    "state_digest_before": "3281377b9eb44f4e8493278fe87515d67c08f9a709cf04c09b7a93b4164dfe0f"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0007-claim_boundary-seed-102.json.gz",
+      "sha256": "a0ceb7b45c90c8f8da6ee2a0a008a31c846795e3bab0008108a93616d7a77f33",
+      "size_bytes": 497,
+      "uncompressed_bytes": 809
+    },
+    "condition": "claim_boundary",
+    "experiment_id": "EXP-LOCAL-CONCEPT-CNS101-20270101",
+    "metrics": {
+      "audit_complete": false,
+      "audit_item": 4,
+      "audit_template_generated": true,
+      "automatic_evidence_promotion": false,
+      "claim_scope": "component_engineering_screen_not_snn_learning",
+      "conceptual_or_normative": true,
+      "consciousness_inference": "not_established",
+      "external_ethics_approval": "not_claimed",
+      "external_review_instrument": "research/external_review/README.md",
+      "human_assessment": "not_recorded",
+      "native_empirical_experiment": false,
+      "phenomenal_claim_identified": false,
+      "scientific_evidence": false,
+      "snn_involved": false
+    },
+    "runtime_error": null,
+    "seed": 102,
+    "state_digest_after": "2639bce5fab1134131f33fdf8fa7304ae9c1e420508f068bc5e466923625c150",
+    "state_digest_before": "2639bce5fab1134131f33fdf8fa7304ae9c1e420508f068bc5e466923625c150"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0008-assumption_explicit-seed-103.json.gz",
+      "sha256": "8cf356eb00aa0fab6bc1ed4f2cdbbbc7c9b76587ecd7555532bb3efa75767066",
+      "size_bytes": 504,
+      "uncompressed_bytes": 814
+    },
+    "condition": "assumption_explicit",
+    "experiment_id": "EXP-LOCAL-CONCEPT-CNS101-20270101",
+    "metrics": {
+      "audit_complete": false,
+      "audit_item": 1,
+      "audit_template_generated": true,
+      "automatic_evidence_promotion": false,
+      "claim_scope": "component_engineering_screen_not_snn_learning",
+      "conceptual_or_normative": true,
+      "consciousness_inference": "not_established",
+      "external_ethics_approval": "not_claimed",
+      "external_review_instrument": "research/external_review/README.md",
+      "human_assessment": "not_recorded",
+      "native_empirical_experiment": false,
+      "phenomenal_claim_identified": false,
+      "scientific_evidence": false,
+      "snn_involved": false
+    },
+    "runtime_error": null,
+    "seed": 103,
+    "state_digest_after": "03874a794a7964212ed6625910afba8e8d432a090213039055b9c6e0559d77e9",
+    "state_digest_before": "03874a794a7964212ed6625910afba8e8d432a090213039055b9c6e0559d77e9"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0009-alternative_model-seed-103.json.gz",
+      "sha256": "dd8e44b5cf285c39ae59bdb76a223ff49beac36f3354144ee064e02db959722a",
+      "size_bytes": 502,
+      "uncompressed_bytes": 812
+    },
+    "condition": "alternative_model",
+    "experiment_id": "EXP-LOCAL-CONCEPT-CNS101-20270101",
+    "metrics": {
+      "audit_complete": false,
+      "audit_item": 2,
+      "audit_template_generated": true,
+      "automatic_evidence_promotion": false,
+      "claim_scope": "component_engineering_screen_not_snn_learning",
+      "conceptual_or_normative": true,
+      "consciousness_inference": "not_established",
+      "external_ethics_approval": "not_claimed",
+      "external_review_instrument": "research/external_review/README.md",
+      "human_assessment": "not_recorded",
+      "native_empirical_experiment": false,
+      "phenomenal_claim_identified": false,
+      "scientific_evidence": false,
+      "snn_involved": false
+    },
+    "runtime_error": null,
+    "seed": 103,
+    "state_digest_after": "a4cb4ef1e0d17ffad54183e3cf98295d9ab759d39aa8f1a158710e0e4c67d6d9",
+    "state_digest_before": "a4cb4ef1e0d17ffad54183e3cf98295d9ab759d39aa8f1a158710e0e4c67d6d9"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0010-measurement_limit-seed-103.json.gz",
+      "sha256": "69bd9bf7cbedbd3f27dd856e3a3b054c847382224c7ae35d9dc83450cd7c7931",
+      "size_bytes": 504,
+      "uncompressed_bytes": 812
+    },
+    "condition": "measurement_limit",
+    "experiment_id": "EXP-LOCAL-CONCEPT-CNS101-20270101",
+    "metrics": {
+      "audit_complete": false,
+      "audit_item": 3,
+      "audit_template_generated": true,
+      "automatic_evidence_promotion": false,
+      "claim_scope": "component_engineering_screen_not_snn_learning",
+      "conceptual_or_normative": true,
+      "consciousness_inference": "not_established",
+      "external_ethics_approval": "not_claimed",
+      "external_review_instrument": "research/external_review/README.md",
+      "human_assessment": "not_recorded",
+      "native_empirical_experiment": false,
+      "phenomenal_claim_identified": false,
+      "scientific_evidence": false,
+      "snn_involved": false
+    },
+    "runtime_error": null,
+    "seed": 103,
+    "state_digest_after": "50d47f5746278ad20cd624b146de8a136ac48d2727049f8f9f2df16866a2f780",
+    "state_digest_before": "50d47f5746278ad20cd624b146de8a136ac48d2727049f8f9f2df16866a2f780"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0011-claim_boundary-seed-103.json.gz",
+      "sha256": "6249dae010f382a60d6555f260d990bf61ad1c0b007c710515cfc3142c7ef4ba",
+      "size_bytes": 499,
+      "uncompressed_bytes": 809
+    },
+    "condition": "claim_boundary",
+    "experiment_id": "EXP-LOCAL-CONCEPT-CNS101-20270101",
+    "metrics": {
+      "audit_complete": false,
+      "audit_item": 4,
+      "audit_template_generated": true,
+      "automatic_evidence_promotion": false,
+      "claim_scope": "component_engineering_screen_not_snn_learning",
+      "conceptual_or_normative": true,
+      "consciousness_inference": "not_established",
+      "external_ethics_approval": "not_claimed",
+      "external_review_instrument": "research/external_review/README.md",
+      "human_assessment": "not_recorded",
+      "native_empirical_experiment": false,
+      "phenomenal_claim_identified": false,
+      "scientific_evidence": false,
+      "snn_involved": false
+    },
+    "runtime_error": null,
+    "seed": 103,
+    "state_digest_after": "4887cbbc14a949c72b35cc402b259776f87eb015b3aa9d0351045083527c7ea5",
+    "state_digest_before": "4887cbbc14a949c72b35cc402b259776f87eb015b3aa9d0351045083527c7ea5"
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "last_archived_run": 11,
+  "raw_artifact": {
+    "format": "json.gz",
+    "path": "DATA/raw/run-0011-random_edges-seed-103.json.gz",
+    "sha256": "249ee9504f780203b735192d6b7a03a1212c66bd161044a92585d5e50bb0f00b",
+    "size_bytes": 17376,
+    "uncompressed_bytes": 153862
+  },
+  "status": "idle"
+}

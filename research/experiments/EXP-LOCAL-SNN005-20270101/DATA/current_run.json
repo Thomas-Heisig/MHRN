@@ -1,0 +1,11 @@
+{
+  "last_archived_run": 8,
+  "raw_artifact": {
+    "format": "json.gz",
+    "path": "DATA/raw/run-0008-sham_replay-seed-103.json.gz",
+    "sha256": "89df56e9a1be0d85c5db2785c8cb6c8a21f28b107c5743036ad6c6a0515eb216",
+    "size_bytes": 346,
+    "uncompressed_bytes": 542
+  },
+  "status": "idle"
+}

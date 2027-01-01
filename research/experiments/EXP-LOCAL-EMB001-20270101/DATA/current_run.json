@@ -1,0 +1,11 @@
+{
+  "last_archived_run": 8,
+  "raw_artifact": {
+    "format": "json.gz",
+    "path": "DATA/raw/run-0008-feedback_absent-seed-103.json.gz",
+    "sha256": "f6aa9bef40b7b0c4b3850742c9972a5051e84eef3b48587db70fb17b548a7aab",
+    "size_bytes": 24489,
+    "uncompressed_bytes": 157018
+  },
+  "status": "idle"
+}

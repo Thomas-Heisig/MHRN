@@ -1,0 +1,30 @@
+{
+  "experiment_id": "EXP-LOCAL-MEM002-20270101",
+  "research_question": "RQ-MEM-002",
+  "hypothesis": "H-MEM-002-A",
+  "title": "memory_delayed_information_v1 \u2014 RQ-MEM-002",
+  "conditions": "memory_read_write; memory_read_off; memory_write_off; memory_time_shuffled",
+  "ticks": 48,
+  "ticks_contract": "minimum requested observation window",
+  "seeds": [
+    101,
+    102,
+    103
+  ],
+  "protocol": "memory_delayed_information_v1",
+  "resolved_runner": "run_memory_delayed_information",
+  "tick_validation": {
+    "status": "NOT_APPLICABLE",
+    "mode": "protocol_defined_internal_trials",
+    "requested_ticks": 48
+  },
+  "notes": "Technische Wiederholung von EXP-EMP-20260910-016, Seeds 101\u2013103, 24 Cue-Trials je Bedingung, Delay8. UI-Tickwert 48 nur Metadatum (historisch null, Runner nicht tickgebunden). Keine SNN-Lernaussage.",
+  "execution": "registered experiment_suite runner",
+  "assistant_policy": "AI is post-hoc interpretation only.",
+  "epistemic_layers": {
+    "ui_state": "operator/dashboard progress only; not a scientific result",
+    "data": "DATA artifacts and deterministic statistics are authoritative run outputs",
+    "evid": "not_created; requires semantic validation, clean freeze and human review",
+    "interpretation": "post-hoc AI or human interpretation; never execution input"
+  }
+}

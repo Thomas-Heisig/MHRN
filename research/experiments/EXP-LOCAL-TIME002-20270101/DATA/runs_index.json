@@ -1,0 +1,217 @@
+{
+  "run_count": 21,
+  "runs": [
+    {
+      "condition": "batch_1",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0000-batch_1-seed-101.json.gz",
+      "run_index": 0,
+      "seed": 101,
+      "sha256": "4047bb24a8faca06912dea327da79c08e6cf0bfa24d89cfa016ea66db98c6315",
+      "size_bytes": 31558,
+      "uncompressed_bytes": 179612
+    },
+    {
+      "condition": "batch_16",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0001-batch_16-seed-101.json.gz",
+      "run_index": 1,
+      "seed": 101,
+      "sha256": "422b3c1db0c0485633a9ee7047f18d2d996d53f3dfb10f47dc5d4cae6b729948",
+      "size_bytes": 31563,
+      "uncompressed_bytes": 179614
+    },
+    {
+      "condition": "batch_128",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0002-batch_128-seed-101.json.gz",
+      "run_index": 2,
+      "seed": 101,
+      "sha256": "2be638e5e7d3fbc84a22137cd4977873f4fc8495fb6a5e0ae12bbabc9665b9e3",
+      "size_bytes": 31563,
+      "uncompressed_bytes": 179616
+    },
+    {
+      "condition": "physics_5ms",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0003-physics_5ms-seed-101.json.gz",
+      "run_index": 3,
+      "seed": 101,
+      "sha256": "84f680d78675fc3695d9092840f1837b02d27bcd33a939e2b13c6ed3f5961926",
+      "size_bytes": 16832,
+      "uncompressed_bytes": 171653
+    },
+    {
+      "condition": "physics_15ms",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0004-physics_15ms-seed-101.json.gz",
+      "run_index": 4,
+      "seed": 101,
+      "sha256": "c638cef06e9b36720969e9ea66e8b68bcf9cb66ae197f6591f3582bb478d8b0d",
+      "size_bytes": 13275,
+      "uncompressed_bytes": 170214
+    },
+    {
+      "condition": "sensor_5ms",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0005-sensor_5ms-seed-101.json.gz",
+      "run_index": 5,
+      "seed": 101,
+      "sha256": "9527ae4434017f11c0fe42626b361f69b0984f1b924618e4867db52fababdf8e",
+      "size_bytes": 27856,
+      "uncompressed_bytes": 179539
+    },
+    {
+      "condition": "sensor_15ms",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0006-sensor_15ms-seed-101.json.gz",
+      "run_index": 6,
+      "seed": 101,
+      "sha256": "f0b4957cfaaab488c125cb88a2846312397b8bbf0e26871c805ffdd923038440",
+      "size_bytes": 27087,
+      "uncompressed_bytes": 179488
+    },
+    {
+      "condition": "batch_1",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0007-batch_1-seed-102.json.gz",
+      "run_index": 7,
+      "seed": 102,
+      "sha256": "611d1379031238e32e844580746d6946b7e23cf935fde052038c01dba6e89aa4",
+      "size_bytes": 31592,
+      "uncompressed_bytes": 179653
+    },
+    {
+      "condition": "batch_16",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0008-batch_16-seed-102.json.gz",
+      "run_index": 8,
+      "seed": 102,
+      "sha256": "bc8f54cd864348ede85d40395b95af10d43431dc7be8e532b327dfedea459557",
+      "size_bytes": 31594,
+      "uncompressed_bytes": 179655
+    },
+    {
+      "condition": "batch_128",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0009-batch_128-seed-102.json.gz",
+      "run_index": 9,
+      "seed": 102,
+      "sha256": "2f06ec7e11c1ee8b9f9980a470d7602184f2464f25193fdfd52b11c10cea1030",
+      "size_bytes": 31598,
+      "uncompressed_bytes": 179657
+    },
+    {
+      "condition": "physics_5ms",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0010-physics_5ms-seed-102.json.gz",
+      "run_index": 10,
+      "seed": 102,
+      "sha256": "bfdb0da389df811454248983cff3c39aae7b5d0dd7ea948b09e825d8431cc66a",
+      "size_bytes": 16911,
+      "uncompressed_bytes": 171446
+    },
+    {
+      "condition": "physics_15ms",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0011-physics_15ms-seed-102.json.gz",
+      "run_index": 11,
+      "seed": 102,
+      "sha256": "eb60df1042ac70e242a999bcb40f39057bad52cf5600ac4c2b1e26ebf64ceadb",
+      "size_bytes": 13277,
+      "uncompressed_bytes": 169950
+    },
+    {
+      "condition": "sensor_5ms",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0012-sensor_5ms-seed-102.json.gz",
+      "run_index": 12,
+      "seed": 102,
+      "sha256": "a9cfa85c773cb29366e30bc562aa9017e1facdad0109059f5461aa661904ee78",
+      "size_bytes": 27892,
+      "uncompressed_bytes": 179518
+    },
+    {
+      "condition": "sensor_15ms",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0013-sensor_15ms-seed-102.json.gz",
+      "run_index": 13,
+      "seed": 102,
+      "sha256": "a80495d7ced682458c3e4f3bc83a4cd87a9d05a371eccd002a9d11699349c82c",
+      "size_bytes": 27133,
+      "uncompressed_bytes": 179382
+    },
+    {
+      "condition": "batch_1",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0014-batch_1-seed-103.json.gz",
+      "run_index": 14,
+      "seed": 103,
+      "sha256": "55401056963cebb693649e761bdf94be75168a69f837a844f3dd1e71bcc5f1d8",
+      "size_bytes": 31581,
+      "uncompressed_bytes": 179617
+    },
+    {
+      "condition": "batch_16",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0015-batch_16-seed-103.json.gz",
+      "run_index": 15,
+      "seed": 103,
+      "sha256": "687046362cab356420c45240271c0d9f27ba9f81ad78114f9ec9575e65f50bb6",
+      "size_bytes": 31586,
+      "uncompressed_bytes": 179619
+    },
+    {
+      "condition": "batch_128",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0016-batch_128-seed-103.json.gz",
+      "run_index": 16,
+      "seed": 103,
+      "sha256": "b279077445d9987bcf93432e615b47be1fd4c44dd433bcac87dee72d62b859de",
+      "size_bytes": 31589,
+      "uncompressed_bytes": 179621
+    },
+    {
+      "condition": "physics_5ms",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0017-physics_5ms-seed-103.json.gz",
+      "run_index": 17,
+      "seed": 103,
+      "sha256": "ad2c52d868b4d02e44e66b2ec8c911e8be2db43f074e4b2ef4f1c8aa72395f64",
+      "size_bytes": 16877,
+      "uncompressed_bytes": 171535
+    },
+    {
+      "condition": "physics_15ms",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0018-physics_15ms-seed-103.json.gz",
+      "run_index": 18,
+      "seed": 103,
+      "sha256": "e141c18b4f3ecc998647dc7de0ddbce438c5c367c5e63cd59f91abd58c7d6f6b",
+      "size_bytes": 13289,
+      "uncompressed_bytes": 170127
+    },
+    {
+      "condition": "sensor_5ms",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0019-sensor_5ms-seed-103.json.gz",
+      "run_index": 19,
+      "seed": 103,
+      "sha256": "228064be3a43fae2fa9ff85522e10145ac24351eac67690da5ad460da07351a9",
+      "size_bytes": 27816,
+      "uncompressed_bytes": 179582
+    },
+    {
+      "condition": "sensor_15ms",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0020-sensor_15ms-seed-103.json.gz",
+      "run_index": 20,
+      "seed": 103,
+      "sha256": "86d5fca8020366ba66269a0e83e64e4a43aa719129a27ba7b39c5452ceb62914",
+      "size_bytes": 27079,
+      "uncompressed_bytes": 179381
+    }
+  ],
+  "schema_version": "2.0",
+  "storage_policy": "immutable_raw_runs_plus_compact_current_experiment"
+}

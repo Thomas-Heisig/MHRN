@@ -1,0 +1,51 @@
+{
+  "timestamp": "2027-01-01T10:59:44.0792813+01:00",
+  "last_boot": "2027-01-01T10:52:01.5000000+01:00",
+  "total_physical_bytes": 33460604928,
+  "available_bytes": 18414837760,
+  "committed_bytes": 18012831744,
+  "commit_limit": 91442663424,
+  "pool_nonpaged_bytes": 677179392,
+  "pool_paged_bytes": 734330880,
+  "cache_bytes": 432340992,
+  "standby_bytes": 11716567040,
+  "modified_bytes": 511913984,
+  "pool_tags": {
+    "tags": 3042,
+    "nonpaged_total_bytes": 855325232,
+    "File": [
+      {
+        "tag": "File",
+        "paged_allocs": 0,
+        "paged_frees": 0,
+        "paged_bytes": 0,
+        "nonpaged_allocs": 3037325,
+        "nonpaged_frees": 2978272,
+        "nonpaged_bytes": 23541488,
+        "nonpaged_diff": 59053
+      }
+    ]
+  },
+  "mhrn_status": "idle",
+  "mhrn_health": {
+    "overall": "ok",
+    "problems": [],
+    "errors": 0,
+    "warnings": 0,
+    "stale": 0,
+    "unavailable": 0
+  },
+  "gate": "passed",
+  "model_health": {
+    "model_id": "mhrn-associative-v0-v84-840001-12",
+    "readonly_original": true,
+    "source_files_verified": 861,
+    "status": "ok"
+  },
+  "model": {
+    "training_episodes": 0,
+    "changed_vs_original": 0,
+    "original_weight_sha256": "cbd320327c7c9fc8aabc95d041445f96e0e6112aff0b19093cd5c3a046d8dcfc",
+    "working_weight_sha256": "cbd320327c7c9fc8aabc95d041445f96e0e6112aff0b19093cd5c3a046d8dcfc"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "experiment": "EXP-LOCAL-SNN002-20270101",
+  "historical": "EXP-BATCH-20260914074039-02",
+  "local_raw_hashes_verified": 3,
+  "historical_raw_hashes_verified": 3,
+  "exact_metric_matches": 0,
+  "paired_replicas": [
+    {
+      "seed": 101,
+      "spike_count": 6,
+      "spike_ticks": [
+        3,
+        30,
+        78,
+        140,
+        194,
+        242
+      ],
+      "pair_digest_match": true
+    },
+    {
+      "seed": 102,
+      "spike_count": 6,
+      "spike_ticks": [
+        3,
+        30,
+        78,
+        140,
+        194,
+        242
+      ],
+      "pair_digest_match": true
+    },
+    {
+      "seed": 103,
+      "spike_count": 6,
+      "spike_ticks": [
+        3,
+        30,
+        78,
+        140,
+        194,
+        242
+      ],
+      "pair_digest_match": true
+    }
+  ],
+  "tick_contract": "NOT_APPLICABLE",
+  "source_dirty": true,
+  "historic_source": {
+    "branch": "main",
+    "commit": "8e096931a779b2d2eb4d010eb20154150b07bbf2",
+    "dirty": true
+  },
+  "claim_boundary": "same-seed, single-neuron tonic pair technical repeat; no EVID"
+}

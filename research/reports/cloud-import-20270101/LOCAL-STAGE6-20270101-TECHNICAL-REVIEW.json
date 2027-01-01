@@ -1,0 +1,610 @@
+{
+  "mode": "local official Stage6 CLI exploratory DATA-only",
+  "actual_sha256": "6888a5b2d690bb0e583eb06fb9190053b46e0293fcef018ac8a23fc113ce97fe",
+  "historical_zip_sha256": "720685a70c75c82c2f2c02f956e54c30e52f1168d95f8fb1da48c8d655786fa4",
+  "source": {
+    "commit": "b29020a7bbb47a0debb3812cd59c00a281464194",
+    "preregistration_sha256": "670e8663abb03463b5a783cc178dff55e826cbe0ebcc5980a91c3ac6d7ecd8ff",
+    "protocol_sha256": "45334d943786ae8ad9d2d292e47628b292a367b795decf038ef058cb46df76c8"
+  },
+  "historical_source": "cd2f242636b85256c2de35467c7a684fa70f7309",
+  "total_arms": 87,
+  "metrics_exact": 87,
+  "before_digest_exact": 87,
+  "after_digest_exact": 87,
+  "local_native_returns": "not instrumented by official CLI; historical V71 counted 5568, not ascribed to this run",
+  "no_external_review": true,
+  "scientific_evidence": false,
+  "protocols": [
+    {
+      "protocol": "s6_epi_001_v1",
+      "arms": 12,
+      "metrics_exact": 12,
+      "before_digest_exact": 12,
+      "after_digest_exact": 12,
+      "snn_involved": true,
+      "primary_values_by_condition_by_seed": {
+        "intact": {
+          "accuracy": [
+            0.8333333333333334,
+            0.6666666666666666,
+            0.8333333333333334
+          ],
+          "retrievals": [
+            12,
+            12,
+            12
+          ],
+          "distractor_spikes": [
+            97,
+            103,
+            103
+          ]
+        },
+        "read_off": {
+          "accuracy": [
+            0.5,
+            0.4166666666666667,
+            0.4166666666666667
+          ],
+          "retrievals": [
+            0,
+            0,
+            0
+          ],
+          "distractor_spikes": [
+            97,
+            103,
+            103
+          ]
+        },
+        "write_off": {
+          "accuracy": [
+            0.5,
+            0.4166666666666667,
+            0.4166666666666667
+          ],
+          "retrievals": [
+            0,
+            0,
+            0
+          ],
+          "distractor_spikes": [
+            97,
+            103,
+            103
+          ]
+        },
+        "episode_shuffle": {
+          "accuracy": [
+            0.3333333333333333,
+            0.5833333333333334,
+            0.4166666666666667
+          ],
+          "retrievals": [
+            12,
+            12,
+            12
+          ],
+          "distractor_spikes": [
+            97,
+            103,
+            103
+          ]
+        }
+      },
+      "claim_scope": "neural_episodic_functional_data_only"
+    },
+    {
+      "protocol": "s6_sem_001_v1",
+      "arms": 9,
+      "metrics_exact": 9,
+      "before_digest_exact": 9,
+      "after_digest_exact": 9,
+      "snn_involved": true,
+      "primary_values_by_condition_by_seed": {
+        "intact": {
+          "accuracy": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "matched_holdout": [
+            0,
+            0,
+            0
+          ],
+          "mature_concepts": [
+            0,
+            0,
+            0
+          ]
+        },
+        "label_shuffle": {
+          "accuracy": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "matched_holdout": [
+            0,
+            0,
+            0
+          ],
+          "mature_concepts": [
+            0,
+            1,
+            1
+          ]
+        },
+        "no_semantic": {
+          "accuracy": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "matched_holdout": [
+            0,
+            0,
+            0
+          ],
+          "mature_concepts": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "claim_scope": "semantic_generalization_data_only"
+    },
+    {
+      "protocol": "s6_rpl_001_v1",
+      "arms": 12,
+      "metrics_exact": 12,
+      "before_digest_exact": 12,
+      "after_digest_exact": 12,
+      "snn_involved": true,
+      "primary_values_by_condition_by_seed": {
+        "no_replay": {
+          "mean_reactivation_fidelity": [
+            null,
+            null,
+            null
+          ],
+          "mature_concepts": [
+            0,
+            0,
+            0
+          ],
+          "budget_matched": [
+            true,
+            true,
+            true
+          ]
+        },
+        "ordered": {
+          "mean_reactivation_fidelity": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "mature_concepts": [
+            2,
+            2,
+            2
+          ],
+          "budget_matched": [
+            true,
+            true,
+            true
+          ]
+        },
+        "shuffled": {
+          "mean_reactivation_fidelity": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "mature_concepts": [
+            1,
+            1,
+            1
+          ],
+          "budget_matched": [
+            true,
+            true,
+            true
+          ]
+        },
+        "equal_budget_awake": {
+          "mean_reactivation_fidelity": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "mature_concepts": [
+            0,
+            0,
+            0
+          ],
+          "budget_matched": [
+            true,
+            true,
+            true
+          ]
+        }
+      },
+      "claim_scope": "controlled_reactivation_data_only"
+    },
+    {
+      "protocol": "s6_pe_001_v1",
+      "arms": 18,
+      "metrics_exact": 18,
+      "before_digest_exact": 18,
+      "after_digest_exact": 18,
+      "snn_involved": true,
+      "primary_values_by_condition_by_seed": {
+        "pe_correct__reward_off": {
+          "weight_delta": [
+            0.0038940039153569916,
+            0.0038940039153569916,
+            0.0038940039153569916
+          ],
+          "prediction_error_updates": [
+            1,
+            1,
+            1
+          ],
+          "reward_calls": [
+            0,
+            0,
+            0
+          ]
+        },
+        "pe_correct__reward_on": {
+          "weight_delta": [
+            0.011682011746071086,
+            0.011682011746071086,
+            0.011682011746071086
+          ],
+          "prediction_error_updates": [
+            1,
+            1,
+            1
+          ],
+          "reward_calls": [
+            1,
+            1,
+            1
+          ]
+        },
+        "pe_disabled__reward_off": {
+          "weight_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "prediction_error_updates": [
+            0,
+            0,
+            0
+          ],
+          "reward_calls": [
+            0,
+            0,
+            0
+          ]
+        },
+        "pe_disabled__reward_on": {
+          "weight_delta": [
+            0.007788007830714094,
+            0.007788007830714094,
+            0.007788007830714094
+          ],
+          "prediction_error_updates": [
+            0,
+            0,
+            0
+          ],
+          "reward_calls": [
+            1,
+            1,
+            1
+          ]
+        },
+        "pe_shuffled__reward_off": {
+          "weight_delta": [
+            -0.003894003915357047,
+            -0.003894003915357047,
+            0.0038940039153569916
+          ],
+          "prediction_error_updates": [
+            1,
+            1,
+            1
+          ],
+          "reward_calls": [
+            0,
+            0,
+            0
+          ]
+        },
+        "pe_shuffled__reward_on": {
+          "weight_delta": [
+            0.0038940039153571027,
+            0.0038940039153571027,
+            0.011682011746071086
+          ],
+          "prediction_error_updates": [
+            1,
+            1,
+            1
+          ],
+          "reward_calls": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "claim_scope": "prediction_error_reward_factorial_data_only"
+    },
+    {
+      "protocol": "s6_wm_001_v1",
+      "arms": 12,
+      "metrics_exact": 12,
+      "before_digest_exact": 12,
+      "after_digest_exact": 12,
+      "snn_involved": false,
+      "primary_values_by_condition_by_seed": {
+        "frozen_correct": {
+          "exact_final_state_rate": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "mean_absolute_final_state_error": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "completed_rollouts": [
+            20,
+            20,
+            20
+          ]
+        },
+        "frozen_shuffled": {
+          "exact_final_state_rate": [
+            0.15,
+            0.25,
+            0.25
+          ],
+          "mean_absolute_final_state_error": [
+            2.25,
+            2.0,
+            1.6
+          ],
+          "completed_rollouts": [
+            20,
+            20,
+            20
+          ]
+        },
+        "persistence": {
+          "exact_final_state_rate": [
+            0.2,
+            0.4,
+            0.25
+          ],
+          "mean_absolute_final_state_error": [
+            1.0,
+            0.8,
+            0.95
+          ],
+          "completed_rollouts": [
+            0,
+            0,
+            0
+          ]
+        },
+        "no_model": {
+          "exact_final_state_rate": [
+            null,
+            null,
+            null
+          ],
+          "mean_absolute_final_state_error": [
+            null,
+            null,
+            null
+          ],
+          "completed_rollouts": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "claim_scope": "frozen_multistep_reference_data_only"
+    },
+    {
+      "protocol": "s6_wm_002_v1",
+      "arms": 12,
+      "metrics_exact": 12,
+      "before_digest_exact": 12,
+      "after_digest_exact": 12,
+      "snn_involved": false,
+      "primary_values_by_condition_by_seed": {
+        "correct": {
+          "utility_ratio": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "achieved_utility": [
+            80.0,
+            80.0,
+            80.0
+          ],
+          "recommendations": [
+            8,
+            8,
+            8
+          ]
+        },
+        "disabled": {
+          "utility_ratio": [
+            0.5,
+            0.7,
+            0.6
+          ],
+          "achieved_utility": [
+            40.0,
+            56.0,
+            48.0
+          ],
+          "recommendations": [
+            0,
+            0,
+            0
+          ]
+        },
+        "shuffled": {
+          "utility_ratio": [
+            0.2,
+            0.2,
+            0.2
+          ],
+          "achieved_utility": [
+            16.0,
+            16.0,
+            16.0
+          ],
+          "recommendations": [
+            8,
+            8,
+            8
+          ]
+        },
+        "persistence": {
+          "utility_ratio": [
+            0.6,
+            0.6,
+            0.6
+          ],
+          "achieved_utility": [
+            48.0,
+            48.0,
+            48.0
+          ],
+          "recommendations": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "claim_scope": "offline_decision_benefit_data_only"
+    },
+    {
+      "protocol": "s6_nwm_001_v1",
+      "arms": 12,
+      "metrics_exact": 12,
+      "before_digest_exact": 12,
+      "after_digest_exact": 12,
+      "snn_involved": true,
+      "primary_values_by_condition_by_seed": {
+        "spiking_trained": {
+          "exact_accuracy": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "prediction_coverage": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "mean_latency_steps": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "mean_correct_weight_margin": [
+            129.48139563314692,
+            129.48139563314692,
+            129.48139563314692
+          ]
+        },
+        "spiking_untrained": {
+          "exact_accuracy": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "prediction_coverage": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mean_latency_steps": [
+            null,
+            null,
+            null
+          ],
+          "mean_correct_weight_margin": [
+            null,
+            null,
+            null
+          ]
+        },
+        "spiking_target_shuffled": {
+          "exact_accuracy": [
+            0.1,
+            0.1,
+            0.1
+          ],
+          "prediction_coverage": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "mean_latency_steps": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "mean_correct_weight_margin": [
+            -134.9341205958412,
+            -134.9341205958412,
+            -134.9341205958412
+          ]
+        },
+        "statistical_reference": {
+          "exact_accuracy": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "prediction_coverage": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "mean_latency_steps": [
+            null,
+            null,
+            null
+          ],
+          "mean_correct_weight_margin": [
+            null,
+            null,
+            null
+          ]
+        }
+      },
+      "claim_scope": "experimental_exact_context_neural_world_model_data_only"
+    }
+  ]
+}

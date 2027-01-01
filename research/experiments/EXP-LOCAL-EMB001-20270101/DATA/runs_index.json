@@ -1,0 +1,97 @@
+{
+  "run_count": 9,
+  "runs": [
+    {
+      "condition": "closed_loop",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0000-closed_loop-seed-101.json.gz",
+      "run_index": 0,
+      "seed": 101,
+      "sha256": "0b4e0f7111aed023730025b5a9053ff42aa63a10b0b21a59167e825b08a5829c",
+      "size_bytes": 31654,
+      "uncompressed_bytes": 179717
+    },
+    {
+      "condition": "yoked_replay",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0001-yoked_replay-seed-101.json.gz",
+      "run_index": 1,
+      "seed": 101,
+      "sha256": "bd6facee11a42e449cd2006be68487acff7dae810ebfaed8dc14e522df833725",
+      "size_bytes": 37363,
+      "uncompressed_bytes": 179529
+    },
+    {
+      "condition": "feedback_absent",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0002-feedback_absent-seed-101.json.gz",
+      "run_index": 2,
+      "seed": 101,
+      "sha256": "06b794cb8ac34576e740e3766d237180ef833fcd388df3106b20dfc46a9e62c4",
+      "size_bytes": 24676,
+      "uncompressed_bytes": 157283
+    },
+    {
+      "condition": "closed_loop",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0003-closed_loop-seed-102.json.gz",
+      "run_index": 3,
+      "seed": 102,
+      "sha256": "001605a2e7a7aea47b65c9aac5777e71fa757d170317add435886c7107c6ab57",
+      "size_bytes": 31689,
+      "uncompressed_bytes": 179758
+    },
+    {
+      "condition": "yoked_replay",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0004-yoked_replay-seed-102.json.gz",
+      "run_index": 4,
+      "seed": 102,
+      "sha256": "47edd0f4307485cc853e85eb00683492a9fb7e6b79da7fd2c57dfd5c6139eb48",
+      "size_bytes": 37458,
+      "uncompressed_bytes": 179652
+    },
+    {
+      "condition": "feedback_absent",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0005-feedback_absent-seed-102.json.gz",
+      "run_index": 5,
+      "seed": 102,
+      "sha256": "7b20799aee51b176ea1ef1143b4a0b665835419de5397b60602ceaa9eca60a05",
+      "size_bytes": 24958,
+      "uncompressed_bytes": 157643
+    },
+    {
+      "condition": "closed_loop",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0006-closed_loop-seed-103.json.gz",
+      "run_index": 6,
+      "seed": 103,
+      "sha256": "8a36070d25d2be11c1c6eb82856aac1a8c7f901951ae55aa56a661c2ea80f0a0",
+      "size_bytes": 31667,
+      "uncompressed_bytes": 179722
+    },
+    {
+      "condition": "yoked_replay",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0007-yoked_replay-seed-103.json.gz",
+      "run_index": 7,
+      "seed": 103,
+      "sha256": "c581bf473e1c5ac017fbdf023be595d002b497ba50db234a08462ee01ad6e7cc",
+      "size_bytes": 37415,
+      "uncompressed_bytes": 179684
+    },
+    {
+      "condition": "feedback_absent",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0008-feedback_absent-seed-103.json.gz",
+      "run_index": 8,
+      "seed": 103,
+      "sha256": "f6aa9bef40b7b0c4b3850742c9972a5051e84eef3b48587db70fb17b548a7aab",
+      "size_bytes": 24489,
+      "uncompressed_bytes": 157018
+    }
+  ],
+  "schema_version": "2.0",
+  "storage_policy": "immutable_raw_runs_plus_compact_current_experiment"
+}

@@ -1,0 +1,11 @@
+{
+  "last_archived_run": 11,
+  "raw_artifact": {
+    "format": "json.gz",
+    "path": "DATA/raw/run-0011-timing_shuffle-seed-103.json.gz",
+    "sha256": "969511ca181f659149c4fd2a63b5ac13e4614a994c0e99d11a7f30696a6172fc",
+    "size_bytes": 37379,
+    "uncompressed_bytes": 175422
+  },
+  "status": "idle"
+}

@@ -1,0 +1,11 @@
+{
+  "last_archived_run": 2,
+  "raw_artifact": {
+    "format": "json.gz",
+    "path": "DATA/raw/run-0002-instrumentation_gap_audit-seed-103.json.gz",
+    "sha256": "e24d702a94b01dc93c881f43589a0507520b1f195dba6e93f08e8b06e4ed388b",
+    "size_bytes": 389,
+    "uncompressed_bytes": 489
+  },
+  "status": "idle"
+}

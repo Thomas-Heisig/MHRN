@@ -1,0 +1,923 @@
+{
+  "ai_input_policy": "compact_only_raw_on_explicit_deterministic_extract",
+  "generated_by": "deterministic_research_data_v2",
+  "limits": {
+    "ai_packet_max_bytes": 1000000,
+    "run_summary_max_bytes": 5000000,
+    "sequence_preview_items": 16
+  },
+  "raw_index": {
+    "path": "DATA/runs_index.json",
+    "run_count": 12,
+    "sha256": "03b344a39342d23724e74d492aa4262c3e426e5391a3411df2545724d9bcdc5a"
+  },
+  "run_count": 12,
+  "run_preview": [
+    {
+      "_raw_artifact": {
+        "format": "json.gz",
+        "path": "DATA/raw/run-0000-adaptive_roi-seed-101.json.gz",
+        "sha256": "4492c3d87a1219fcd79c5515483c597b700a582913274a73648b73de9264836e",
+        "size_bytes": 576,
+        "uncompressed_bytes": 1040
+      },
+      "condition": "adaptive_roi",
+      "experiment_id": "EXP-LOCAL-MSBAE03-20270101",
+      "metrics": {
+        "canonical_snn_synapse_state": "not_accessed",
+        "control_matrix": {
+          "projection_treatments": {
+            "increased_dimensional": {
+              "decision": 1,
+              "dimensions": 16,
+              "l2_norm": 2.3552636711963997
+            },
+            "random": {
+              "decision": 0,
+              "dimensions": 8,
+              "l2_norm": 2.311579089845818
+            },
+            "reduced_dimensional": {
+              "decision": 1,
+              "dimensions": 4,
+              "l2_norm": 0.27562901390367206
+            },
+            "shuffled": {
+              "decision": 0,
+              "dimensions": 8,
+              "l2_norm": 1.6525467604104336
+            },
+            "structured": {
+              "decision": 1,
+              "dimensions": 8,
+              "l2_norm": 1.6525467604104336
+            }
+          }
+        },
+        "correct_per_energy_unit": 1.0,
+        "gateway_state_separate_persistence_required": true,
+        "production_peripheral_activation_enabled": false,
+        "research_question": "RQ-MSBA-E03",
+        "roi_mode": "adaptive_roi",
+        "roi_overlap_with_task_relevant_region": 1.0,
+        "task_accuracy": 1.0,
+        "visual_energy_units": 48.0
+      },
+      "runtime_error": null,
+      "seed": 101,
+      "state_digest_after": "9162226e57a97a906ba42dac5aab4d0647e392ad4528e98d114954f3fd5b5de1",
+      "state_digest_before": "9162226e57a97a906ba42dac5aab4d0647e392ad4528e98d114954f3fd5b5de1"
+    },
+    {
+      "_raw_artifact": {
+        "format": "json.gz",
+        "path": "DATA/raw/run-0001-fixed_center_roi-seed-101.json.gz",
+        "sha256": "96f878955ddec8fa7e55668f4fc8a64cb1fe5b83110d974cf64035520541e6a8",
+        "size_bytes": 597,
+        "uncompressed_bytes": 1095
+      },
+      "condition": "fixed_center_roi",
+      "experiment_id": "EXP-LOCAL-MSBAE03-20270101",
+      "metrics": {
+        "canonical_snn_synapse_state": "not_accessed",
+        "control_matrix": {
+          "projection_treatments": {
+            "increased_dimensional": {
+              "decision": 1,
+              "dimensions": 16,
+              "l2_norm": 2.3552636711963997
+            },
+            "random": {
+              "decision": 0,
+              "dimensions": 8,
+              "l2_norm": 2.311579089845818
+            },
+            "reduced_dimensional": {
+              "decision": 1,
+              "dimensions": 4,
+              "l2_norm": 0.27562901390367206
+            },
+            "shuffled": {
+              "decision": 0,
+              "dimensions": 8,
+              "l2_norm": 1.6525467604104336
+            },
+            "structured": {
+              "decision": 1,
+              "dimensions": 8,
+              "l2_norm": 1.6525467604104336
+            }
+          }
+        },
+        "correct_per_energy_unit": 0.08854166666666667,
+        "gateway_state_separate_persistence_required": true,
+        "production_peripheral_activation_enabled": false,
+        "research_question": "RQ-MSBA-E03",
+        "roi_mode": "fixed_center_roi",
+        "roi_overlap_with_task_relevant_region": 0.3541666666666667,
+        "task_accuracy": 0.3541666666666667,
+        "visual_energy_units": 192.0
+      },
+      "runtime_error": null,
+      "seed": 101,
+      "state_digest_after": "9162226e57a97a906ba42dac5aab4d0647e392ad4528e98d114954f3fd5b5de1",
+      "state_digest_before": "9162226e57a97a906ba42dac5aab4d0647e392ad4528e98d114954f3fd5b5de1"
+    },
+    {
+      "_raw_artifact": {
+        "format": "json.gz",
+        "path": "DATA/raw/run-0002-random_roi-seed-101.json.gz",
+        "sha256": "358d1040ed443b49ed74e9c432b23d2dada1e9d00361206b386be266ddfa556c",
+        "size_bytes": 574,
+        "uncompressed_bytes": 1045
+      },
+      "condition": "random_roi",
+      "experiment_id": "EXP-LOCAL-MSBAE03-20270101",
+      "metrics": {
+        "canonical_snn_synapse_state": "not_accessed",
+        "control_matrix": {
+          "projection_treatments": {
+            "increased_dimensional": {
+              "decision": 1,
+              "dimensions": 16,
+              "l2_norm": 2.3552636711963997
+            },
+            "random": {
+              "decision": 0,
+              "dimensions": 8,
+              "l2_norm": 2.311579089845818
+            },
+            "reduced_dimensional": {
+              "decision": 1,
+              "dimensions": 4,
+              "l2_norm": 0.27562901390367206
+            },
+            "shuffled": {
+              "decision": 0,
+              "dimensions": 8,
+              "l2_norm": 1.6525467604104336
+            },
+            "structured": {
+              "decision": 1,
+              "dimensions": 8,
+              "l2_norm": 1.6525467604104336
+            }
+          }
+        },
+        "correct_per_energy_unit": 0.0625,
+        "gateway_state_separate_persistence_required": true,
+        "production_peripheral_activation_enabled": false,
+        "research_question": "RQ-MSBA-E03",
+        "roi_mode": "random_roi",
+        "roi_overlap_with_task_relevant_region": 0.0625,
+        "task_accuracy": 0.0625,
+        "visual_energy_units": 48.0
+      },
+      "runtime_error": null,
+      "seed": 101,
+      "state_digest_after": "9162226e57a97a906ba42dac5aab4d0647e392ad4528e98d114954f3fd5b5de1",
+      "state_digest_before": "9162226e57a97a906ba42dac5aab4d0647e392ad4528e98d114954f3fd5b5de1"
+    },
+    {
+      "_raw_artifact": {
+        "format": "json.gz",
+        "path": "DATA/raw/run-0003-full_image-seed-101.json.gz",
+        "sha256": "22b345cbc37157476c191e29abdc2f8d730f9571f72e5742cca6b83fa57b6be9",
+        "size_bytes": 577,
+        "uncompressed_bytes": 1040
+      },
+      "condition": "full_image",
+      "experiment_id": "EXP-LOCAL-MSBAE03-20270101",
+      "metrics": {
+        "canonical_snn_synapse_state": "not_accessed",
+        "control_matrix": {
+          "projection_treatments": {
+            "increased_dimensional": {
+              "decision": 1,
+              "dimensions": 16,
+              "l2_norm": 2.3552636711963997
+            },
+            "random": {
+              "decision": 0,
+              "dimensions": 8,
+              "l2_norm": 2.311579089845818
+            },
+            "reduced_dimensional": {
+              "decision": 1,
+              "dimensions": 4,
+              "l2_norm": 0.27562901390367206
+            },
+            "shuffled": {
+              "decision": 0,
+              "dimensions": 8,
+              "l2_norm": 1.6525467604104336
+            },
+            "structured": {
+              "decision": 1,
+              "dimensions": 8,
+              "l2_norm": 1.6525467604104336
+            }
+          }
+        },
+        "correct_per_energy_unit": 0.0625,
+        "gateway_state_separate_persistence_required": true,
+        "production_peripheral_activation_enabled": false,
+        "research_question": "RQ-MSBA-E03",
+        "roi_mode": "full_image",
+        "roi_overlap_with_task_relevant_region": 1.0,
+        "task_accuracy": 1.0,
+        "visual_energy_units": 768.0
+      },
+      "runtime_error": null,
+      "seed": 101,
+      "state_digest_after": "9162226e57a97a906ba42dac5aab4d0647e392ad4528e98d114954f3fd5b5de1",
+      "state_digest_before": "9162226e57a97a906ba42dac5aab4d0647e392ad4528e98d114954f3fd5b5de1"
+    },
+    {
+      "_raw_artifact": {
+        "format": "json.gz",
+        "path": "DATA/raw/run-0004-adaptive_roi-seed-102.json.gz",
+        "sha256": "618a69d6d9ba475ac5d502b93aca35cadd402be0d278ef3fe36e3dbe6472b52c",
+        "size_bytes": 574,
+        "uncompressed_bytes": 1037
+      },
+      "condition": "adaptive_roi",
+      "experiment_id": "EXP-LOCAL-MSBAE03-20270101",
+      "metrics": {
+        "canonical_snn_synapse_state": "not_accessed",
+        "control_matrix": {
+          "projection_treatments": {
+            "increased_dimensional": {
+              "decision": 0,
+              "dimensions": 16,
+              "l2_norm": 1.4162296898250915
+            },
+            "random": {
+              "decision": 1,
+              "dimensions": 8,
+              "l2_norm": 0.641173524802001
+            },
+            "reduced_dimensional": {
+              "decision": 0,
+              "dimensions": 4,
+              "l2_norm": 0.4272375946992002
+            },
+            "shuffled": {
+              "decision": 1,
+              "dimensions": 8,
+              "l2_norm": 1.157063269858866
+            },
+            "structured": {
+              "decision": 0,
+              "dimensions": 8,
+              "l2_norm": 1.157063269858866
+            }
+          }
+        },
+        "correct_per_energy_unit": 1.0,
+        "gateway_state_separate_persistence_required": true,
+        "production_peripheral_activation_enabled": false,
+        "research_question": "RQ-MSBA-E03",
+        "roi_mode": "adaptive_roi",
+        "roi_overlap_with_task_relevant_region": 1.0,
+        "task_accuracy": 1.0,
+        "visual_energy_units": 48.0
+      },
+      "runtime_error": null,
+      "seed": 102,
+      "state_digest_after": "9162226e57a97a906ba42dac5aab4d0647e392ad4528e98d114954f3fd5b5de1",
+      "state_digest_before": "9162226e57a97a906ba42dac5aab4d0647e392ad4528e98d114954f3fd5b5de1"
+    },
+    {
+      "_raw_artifact": {
+        "format": "json.gz",
+        "path": "DATA/raw/run-0005-fixed_center_roi-seed-102.json.gz",
+        "sha256": "9ede067fedf27360daf169c95295ba0ab5d3d55cd7ed30d89733566d3094a760",
+        "size_bytes": 585,
+        "uncompressed_bytes": 1051
+      },
+      "condition": "fixed_center_roi",
+      "experiment_id": "EXP-LOCAL-MSBAE03-20270101",
+      "metrics": {
+        "canonical_snn_synapse_state": "not_accessed",
+        "control_matrix": {
+          "projection_treatments": {
+            "increased_dimensional": {
+              "decision": 0,
+              "dimensions": 16,
+              "l2_norm": 1.4162296898250915
+            },
+            "random": {
+              "decision": 1,
+              "dimensions": 8,
+              "l2_norm": 0.641173524802001
+            },
+            "reduced_dimensional": {
+              "decision": 0,
+              "dimensions": 4,
+              "l2_norm": 0.4272375946992002
+            },
+            "shuffled": {
+              "decision": 1,
+              "dimensions": 8,
+              "l2_norm": 1.157063269858866
+            },
+            "structured": {
+              "decision": 0,
+              "dimensions": 8,
+              "l2_norm": 1.157063269858866
+            }
+          }
+        },
+        "correct_per_energy_unit": 0.0625,
+        "gateway_state_separate_persistence_required": true,
+        "production_peripheral_activation_enabled": false,
+        "research_question": "RQ-MSBA-E03",
+        "roi_mode": "fixed_center_roi",
+        "roi_overlap_with_task_relevant_region": 0.25,
+        "task_accuracy": 0.25,
+        "visual_energy_units": 192.0
+      },
+      "runtime_error": null,
+      "seed": 102,
+      "state_digest_after": "9162226e57a97a906ba42dac5aab4d0647e392ad4528e98d114954f3fd5b5de1",
+      "state_digest_before": "9162226e57a97a906ba42dac5aab4d0647e392ad4528e98d114954f3fd5b5de1"
+    },
+    {
+      "_raw_artifact": {
+        "format": "json.gz",
+        "path": "DATA/raw/run-0006-random_roi-seed-102.json.gz",
+        "sha256": "481d3af30063bb64f449ea01dc136d978f4bda023567eb04759a3d204a34e5b7",
+        "size_bytes": 575,
+        "uncompressed_bytes": 1081
+      },
+      "condition": "random_roi",
+      "experiment_id": "EXP-LOCAL-MSBAE03-20270101",
+      "metrics": {
+        "canonical_snn_synapse_state": "not_accessed",
+        "control_matrix": {
+          "projection_treatments": {
+            "increased_dimensional": {
+              "decision": 0,
+              "dimensions": 16,
+              "l2_norm": 1.4162296898250915
+            },
+            "random": {
+              "decision": 1,
+              "dimensions": 8,
+              "l2_norm": 0.641173524802001
+            },
+            "reduced_dimensional": {
+              "decision": 0,
+              "dimensions": 4,
+              "l2_norm": 0.4272375946992002
+            },
+            "shuffled": {
+              "decision": 1,
+              "dimensions": 8,
+              "l2_norm": 1.157063269858866
+            },
+            "structured": {
+              "decision": 0,
+              "dimensions": 8,
+              "l2_norm": 1.157063269858866
+            }
+          }
+        },
+        "correct_per_energy_unit": 0.08333333333333333,
+        "gateway_state_separate_persistence_required": true,
+        "production_peripheral_activation_enabled": false,
+        "research_question": "RQ-MSBA-E03",
+        "roi_mode": "random_roi",
+        "roi_overlap_with_task_relevant_region": 0.08333333333333333,
+        "task_accuracy": 0.08333333333333333,
+        "visual_energy_units": 48.0
+      },
+      "runtime_error": null,
+      "seed": 102,
+      "state_digest_after": "9162226e57a97a906ba42dac5aab4d0647e392ad4528e98d114954f3fd5b5de1",
+      "state_digest_before": "9162226e57a97a906ba42dac5aab4d0647e392ad4528e98d114954f3fd5b5de1"
+    },
+    {
+      "_raw_artifact": {
+        "format": "json.gz",
+        "path": "DATA/raw/run-0007-full_image-seed-102.json.gz",
+        "sha256": "6582f85b907efefdea0a637f5bc65d4acbc11d9f7565ec27cef97ae83e0c2bd4",
+        "size_bytes": 575,
+        "uncompressed_bytes": 1037
+      },
+      "condition": "full_image",
+      "experiment_id": "EXP-LOCAL-MSBAE03-20270101",
+      "metrics": {
+        "canonical_snn_synapse_state": "not_accessed",
+        "control_matrix": {
+          "projection_treatments": {
+            "increased_dimensional": {
+              "decision": 0,
+              "dimensions": 16,
+              "l2_norm": 1.4162296898250915
+            },
+            "random": {
+              "decision": 1,
+              "dimensions": 8,
+              "l2_norm": 0.641173524802001
+            },
+            "reduced_dimensional": {
+              "decision": 0,
+              "dimensions": 4,
+              "l2_norm": 0.4272375946992002
+            },
+            "shuffled": {
+              "decision": 1,
+              "dimensions": 8,
+              "l2_norm": 1.157063269858866
+            },
+            "structured": {
+              "decision": 0,
+              "dimensions": 8,
+              "l2_norm": 1.157063269858866
+            }
+          }
+        },
+        "correct_per_energy_unit": 0.0625,
+        "gateway_state_separate_persistence_required": true,
+        "production_peripheral_activation_enabled": false,
+        "research_question": "RQ-MSBA-E03",
+        "roi_mode": "full_image",
+        "roi_overlap_with_task_relevant_region": 1.0,
+        "task_accuracy": 1.0,
+        "visual_energy_units": 768.0
+      },
+      "runtime_error": null,
+      "seed": 102,
+      "state_digest_after": "9162226e57a97a906ba42dac5aab4d0647e392ad4528e98d114954f3fd5b5de1",
+      "state_digest_before": "9162226e57a97a906ba42dac5aab4d0647e392ad4528e98d114954f3fd5b5de1"
+    },
+    {
+      "_raw_artifact": {
+        "format": "json.gz",
+        "path": "DATA/raw/run-0008-adaptive_roi-seed-103.json.gz",
+        "sha256": "35b1fc560f06197534f646acc25a6a4222c47f166b1662bd98656da4945660f5",
+        "size_bytes": 573,
+        "uncompressed_bytes": 1039
+      },
+      "condition": "adaptive_roi",
+      "experiment_id": "EXP-LOCAL-MSBAE03-20270101",
+      "metrics": {
+        "canonical_snn_synapse_state": "not_accessed",
+        "control_matrix": {
+          "projection_treatments": {
+            "increased_dimensional": {
+              "decision": 1,
+              "dimensions": 16,
+              "l2_norm": 2.2851856250305325
+            },
+            "random": {
+              "decision": 1,
+              "dimensions": 8,
+              "l2_norm": 1.532529736085419
+            },
+            "reduced_dimensional": {
+              "decision": 0,
+              "dimensions": 4,
+              "l2_norm": 0.6151300067488722
+            },
+            "shuffled": {
+              "decision": 1,
+              "dimensions": 8,
+              "l2_norm": 1.7289285452458567
+            },
+            "structured": {
+              "decision": 1,
+              "dimensions": 8,
+              "l2_norm": 1.7289285452458567
+            }
+          }
+        },
+        "correct_per_energy_unit": 1.0,
+        "gateway_state_separate_persistence_required": true,
+        "production_peripheral_activation_enabled": false,
+        "research_question": "RQ-MSBA-E03",
+        "roi_mode": "adaptive_roi",
+        "roi_overlap_with_task_relevant_region": 1.0,
+        "task_accuracy": 1.0,
+        "visual_energy_units": 48.0
+      },
+      "runtime_error": null,
+      "seed": 103,
+      "state_digest_after": "9162226e57a97a906ba42dac5aab4d0647e392ad4528e98d114954f3fd5b5de1",
+      "state_digest_before": "9162226e57a97a906ba42dac5aab4d0647e392ad4528e98d114954f3fd5b5de1"
+    },
+    {
+      "_raw_artifact": {
+        "format": "json.gz",
+        "path": "DATA/raw/run-0009-fixed_center_roi-seed-103.json.gz",
+        "sha256": "f4dbe728af24a15061fcb80a9203c2557dd84561f0e0dc53a38e495fcb4f24ba",
+        "size_bytes": 591,
+        "uncompressed_bytes": 1097
+      },
+      "condition": "fixed_center_roi",
+      "experiment_id": "EXP-LOCAL-MSBAE03-20270101",
+      "metrics": {
+        "canonical_snn_synapse_state": "not_accessed",
+        "control_matrix": {
+          "projection_treatments": {
+            "increased_dimensional": {
+              "decision": 1,
+              "dimensions": 16,
+              "l2_norm": 2.2851856250305325
+            },
+            "random": {
+              "decision": 1,
+              "dimensions": 8,
+              "l2_norm": 1.532529736085419
+            },
+            "reduced_dimensional": {
+              "decision": 0,
+              "dimensions": 4,
+              "l2_norm": 0.6151300067488722
+            },
+            "shuffled": {
+              "decision": 1,
+              "dimensions": 8,
+              "l2_norm": 1.7289285452458567
+            },
+            "structured": {
+              "decision": 1,
+              "dimensions": 8,
+              "l2_norm": 1.7289285452458567
+            }
+          }
+        },
+        "correct_per_energy_unit": 0.052083333333333336,
+        "gateway_state_separate_persistence_required": true,
+        "production_peripheral_activation_enabled": false,
+        "research_question": "RQ-MSBA-E03",
+        "roi_mode": "fixed_center_roi",
+        "roi_overlap_with_task_relevant_region": 0.20833333333333334,
+        "task_accuracy": 0.20833333333333334,
+        "visual_energy_units": 192.0
+      },
+      "runtime_error": null,
+      "seed": 103,
+      "state_digest_after": "9162226e57a97a906ba42dac5aab4d0647e392ad4528e98d114954f3fd5b5de1",
+      "state_digest_before": "9162226e57a97a906ba42dac5aab4d0647e392ad4528e98d114954f3fd5b5de1"
+    },
+    {
+      "_raw_artifact": {
+        "format": "json.gz",
+        "path": "DATA/raw/run-0010-random_roi-seed-103.json.gz",
+        "sha256": "9143f727d564ccd0698892aadda6eef9fe1da26c0ab963e717314d7cb9f9f926",
+        "size_bytes": 570,
+        "uncompressed_bytes": 1044
+      },
+      "condition": "random_roi",
+      "experiment_id": "EXP-LOCAL-MSBAE03-20270101",
+      "metrics": {
+        "canonical_snn_synapse_state": "not_accessed",
+        "control_matrix": {
+          "projection_treatments": {
+            "increased_dimensional": {
+              "decision": 1,
+              "dimensions": 16,
+              "l2_norm": 2.2851856250305325
+            },
+            "random": {
+              "decision": 1,
+              "dimensions": 8,
+              "l2_norm": 1.532529736085419
+            },
+            "reduced_dimensional": {
+              "decision": 0,
+              "dimensions": 4,
+              "l2_norm": 0.6151300067488722
+            },
+            "shuffled": {
+              "decision": 1,
+              "dimensions": 8,
+              "l2_norm": 1.7289285452458567
+            },
+            "structured": {
+              "decision": 1,
+              "dimensions": 8,
+              "l2_norm": 1.7289285452458567
+            }
+          }
+        },
+        "correct_per_energy_unit": 0.0625,
+        "gateway_state_separate_persistence_required": true,
+        "production_peripheral_activation_enabled": false,
+        "research_question": "RQ-MSBA-E03",
+        "roi_mode": "random_roi",
+        "roi_overlap_with_task_relevant_region": 0.0625,
+        "task_accuracy": 0.0625,
+        "visual_energy_units": 48.0
+      },
+      "runtime_error": null,
+      "seed": 103,
+      "state_digest_after": "9162226e57a97a906ba42dac5aab4d0647e392ad4528e98d114954f3fd5b5de1",
+      "state_digest_before": "9162226e57a97a906ba42dac5aab4d0647e392ad4528e98d114954f3fd5b5de1"
+    },
+    {
+      "_raw_artifact": {
+        "format": "json.gz",
+        "path": "DATA/raw/run-0011-full_image-seed-103.json.gz",
+        "sha256": "ecb41464cef2adb3484f66271595a6a08105be507e11506027295b55e21a4a35",
+        "size_bytes": 574,
+        "uncompressed_bytes": 1039
+      },
+      "condition": "full_image",
+      "experiment_id": "EXP-LOCAL-MSBAE03-20270101",
+      "metrics": {
+        "canonical_snn_synapse_state": "not_accessed",
+        "control_matrix": {
+          "projection_treatments": {
+            "increased_dimensional": {
+              "decision": 1,
+              "dimensions": 16,
+              "l2_norm": 2.2851856250305325
+            },
+            "random": {
+              "decision": 1,
+              "dimensions": 8,
+              "l2_norm": 1.532529736085419
+            },
+            "reduced_dimensional": {
+              "decision": 0,
+              "dimensions": 4,
+              "l2_norm": 0.6151300067488722
+            },
+            "shuffled": {
+              "decision": 1,
+              "dimensions": 8,
+              "l2_norm": 1.7289285452458567
+            },
+            "structured": {
+              "decision": 1,
+              "dimensions": 8,
+              "l2_norm": 1.7289285452458567
+            }
+          }
+        },
+        "correct_per_energy_unit": 0.0625,
+        "gateway_state_separate_persistence_required": true,
+        "production_peripheral_activation_enabled": false,
+        "research_question": "RQ-MSBA-E03",
+        "roi_mode": "full_image",
+        "roi_overlap_with_task_relevant_region": 1.0,
+        "task_accuracy": 1.0,
+        "visual_energy_units": 768.0
+      },
+      "runtime_error": null,
+      "seed": 103,
+      "state_digest_after": "9162226e57a97a906ba42dac5aab4d0647e392ad4528e98d114954f3fd5b5de1",
+      "state_digest_before": "9162226e57a97a906ba42dac5aab4d0647e392ad4528e98d114954f3fd5b5de1"
+    }
+  ],
+  "schema_version": "2.0",
+  "statistics": {
+    "conditions": {
+      "adaptive_roi": {
+        "boolean_metrics": {
+          "gateway_state_separate_persistence_required": {
+            "all_true": true,
+            "false_count": 0,
+            "n": 3,
+            "true_count": 3,
+            "true_fraction": 1.0
+          },
+          "production_peripheral_activation_enabled": {
+            "all_true": false,
+            "false_count": 3,
+            "n": 3,
+            "true_count": 0,
+            "true_fraction": 0.0
+          }
+        },
+        "metrics": {
+          "correct_per_energy_unit": {
+            "max": 1.0,
+            "mean": 1.0,
+            "median": 1.0,
+            "min": 1.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "roi_overlap_with_task_relevant_region": {
+            "max": 1.0,
+            "mean": 1.0,
+            "median": 1.0,
+            "min": 1.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "task_accuracy": {
+            "max": 1.0,
+            "mean": 1.0,
+            "median": 1.0,
+            "min": 1.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "visual_energy_units": {
+            "max": 48.0,
+            "mean": 48.0,
+            "median": 48.0,
+            "min": 48.0,
+            "n": 3,
+            "std": 0.0
+          }
+        },
+        "run_count": 3,
+        "seeds": [
+          101,
+          102,
+          103
+        ]
+      },
+      "fixed_center_roi": {
+        "boolean_metrics": {
+          "gateway_state_separate_persistence_required": {
+            "all_true": true,
+            "false_count": 0,
+            "n": 3,
+            "true_count": 3,
+            "true_fraction": 1.0
+          },
+          "production_peripheral_activation_enabled": {
+            "all_true": false,
+            "false_count": 3,
+            "n": 3,
+            "true_count": 0,
+            "true_fraction": 0.0
+          }
+        },
+        "metrics": {
+          "correct_per_energy_unit": {
+            "max": 0.08854166666666667,
+            "mean": 0.06770833333333333,
+            "median": 0.0625,
+            "min": 0.052083333333333336,
+            "n": 3,
+            "std": 0.015332918170708068
+          },
+          "roi_overlap_with_task_relevant_region": {
+            "max": 0.3541666666666667,
+            "mean": 0.2708333333333333,
+            "median": 0.25,
+            "min": 0.20833333333333334,
+            "n": 3,
+            "std": 0.061331672682832274
+          },
+          "task_accuracy": {
+            "max": 0.3541666666666667,
+            "mean": 0.2708333333333333,
+            "median": 0.25,
+            "min": 0.20833333333333334,
+            "n": 3,
+            "std": 0.061331672682832274
+          },
+          "visual_energy_units": {
+            "max": 192.0,
+            "mean": 192.0,
+            "median": 192.0,
+            "min": 192.0,
+            "n": 3,
+            "std": 0.0
+          }
+        },
+        "run_count": 3,
+        "seeds": [
+          101,
+          102,
+          103
+        ]
+      },
+      "full_image": {
+        "boolean_metrics": {
+          "gateway_state_separate_persistence_required": {
+            "all_true": true,
+            "false_count": 0,
+            "n": 3,
+            "true_count": 3,
+            "true_fraction": 1.0
+          },
+          "production_peripheral_activation_enabled": {
+            "all_true": false,
+            "false_count": 3,
+            "n": 3,
+            "true_count": 0,
+            "true_fraction": 0.0
+          }
+        },
+        "metrics": {
+          "correct_per_energy_unit": {
+            "max": 0.0625,
+            "mean": 0.0625,
+            "median": 0.0625,
+            "min": 0.0625,
+            "n": 3,
+            "std": 0.0
+          },
+          "roi_overlap_with_task_relevant_region": {
+            "max": 1.0,
+            "mean": 1.0,
+            "median": 1.0,
+            "min": 1.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "task_accuracy": {
+            "max": 1.0,
+            "mean": 1.0,
+            "median": 1.0,
+            "min": 1.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "visual_energy_units": {
+            "max": 768.0,
+            "mean": 768.0,
+            "median": 768.0,
+            "min": 768.0,
+            "n": 3,
+            "std": 0.0
+          }
+        },
+        "run_count": 3,
+        "seeds": [
+          101,
+          102,
+          103
+        ]
+      },
+      "random_roi": {
+        "boolean_metrics": {
+          "gateway_state_separate_persistence_required": {
+            "all_true": true,
+            "false_count": 0,
+            "n": 3,
+            "true_count": 3,
+            "true_fraction": 1.0
+          },
+          "production_peripheral_activation_enabled": {
+            "all_true": false,
+            "false_count": 3,
+            "n": 3,
+            "true_count": 0,
+            "true_fraction": 0.0
+          }
+        },
+        "metrics": {
+          "correct_per_energy_unit": {
+            "max": 0.08333333333333333,
+            "mean": 0.06944444444444443,
+            "median": 0.0625,
+            "min": 0.0625,
+            "n": 3,
+            "std": 0.009820927516479824
+          },
+          "roi_overlap_with_task_relevant_region": {
+            "max": 0.08333333333333333,
+            "mean": 0.06944444444444443,
+            "median": 0.0625,
+            "min": 0.0625,
+            "n": 3,
+            "std": 0.009820927516479824
+          },
+          "task_accuracy": {
+            "max": 0.08333333333333333,
+            "mean": 0.06944444444444443,
+            "median": 0.0625,
+            "min": 0.0625,
+            "n": 3,
+            "std": 0.009820927516479824
+          },
+          "visual_energy_units": {
+            "max": 48.0,
+            "mean": 48.0,
+            "median": 48.0,
+            "min": 48.0,
+            "n": 3,
+            "std": 0.0
+          }
+        },
+        "run_count": 3,
+        "seeds": [
+          101,
+          102,
+          103
+        ]
+      }
+    },
+    "formulas": {
+      "difference": "Delta_x = mean(x_B) - mean(x_A)",
+      "inter_spike_interval": "ISI_i = t_(i+1) - t_i",
+      "mean": "mean(x) = (1/n) * sum_i x_i",
+      "population_std": "sigma = sqrt((1/n) * sum_i (x_i - mean(x))^2)",
+      "ratio": "R_x = mean(x_B) / mean(x_A), defined only when mean(x_A) != 0"
+    },
+    "run_count": 12,
+    "schema_version": "2.2"
+  }
+}

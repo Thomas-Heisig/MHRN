@@ -1,0 +1,83 @@
+{
+  "experiment": "EXP-LOCAL-EVAL001-20270101",
+  "status": "technically_completed_valid_local_source_dirty",
+  "count": 130,
+  "ticks": 33280,
+  "raw_hash_and_graph_trace_digest_verified": true,
+  "means": {
+    "geometry_2d": 71.7,
+    "geometry_3d": 80,
+    "geometry_4d": 74.8,
+    "geometry_5d": 77,
+    "geometry_6d": 76.2,
+    "geometry_8d": 74.2,
+    "fixed_graph_label_2d": 77,
+    "fixed_graph_label_3d": 77,
+    "fixed_graph_label_4d": 77,
+    "fixed_graph_label_5d": 77,
+    "fixed_graph_label_6d": 77,
+    "fixed_graph_label_8d": 77,
+    "random_graph": 69.6
+  },
+  "comparisons": [
+    {
+      "comparison": "5D-2D",
+      "difference": 5.3,
+      "raw_p": 0.216796875,
+      "bootstrap_ci": [
+        -2.1,
+        12.2
+      ],
+      "dz": 0.43145077130342085,
+      "holm_p": 1
+    },
+    {
+      "comparison": "5D-3D",
+      "difference": -3,
+      "raw_p": 0.4453125,
+      "bootstrap_ci": [
+        -9,
+        4.5
+      ],
+      "dz": -0.25830521006863116,
+      "holm_p": 1
+    },
+    {
+      "comparison": "5D-4D",
+      "difference": 2.2,
+      "raw_p": 0.482421875,
+      "bootstrap_ci": [
+        -3,
+        7.7
+      ],
+      "dz": 0.23487693214166358,
+      "holm_p": 1
+    },
+    {
+      "comparison": "5D-6D",
+      "difference": 0.8,
+      "raw_p": 0.822265625,
+      "bootstrap_ci": [
+        -4.4,
+        5.8
+      ],
+      "dz": 0.09274777915203367,
+      "holm_p": 1
+    },
+    {
+      "comparison": "5D-8D",
+      "difference": 2.8,
+      "raw_p": 0.466796875,
+      "bootstrap_ci": [
+        -3.4,
+        9.7
+      ],
+      "dz": 0.23819844904147447,
+      "holm_p": 1
+    }
+  ],
+  "fixed_graph_same_trace": 50,
+  "fixed_graph_pairs": 50,
+  "human_review": false,
+  "EVID_promoted": false
+}

@@ -1,0 +1,133 @@
+{
+  "ai_exposure": "none",
+  "ai_interactions": [],
+  "ai_protocol": {
+    "bump_reason": "initial registration",
+    "version": 1
+  },
+  "ai_reproducibility": "R0",
+  "artifacts": {
+    "ai_packet": "analysis/ai_packet.json",
+    "ai_packet_digest": "analysis/ai_packet_digest.json",
+    "current_run": "DATA/current_run.json",
+    "data": "DATA/runs_compact.json",
+    "data_index": "DATA/runs_index.json",
+    "preregistration": "preregistrations/operational/catalog_completion_v1.json",
+    "raw_run_index": "DATA/runs_index.json",
+    "report": "report.md",
+    "statistics": "analysis/statistics.json",
+    "workflow": "workflow.json"
+  },
+  "causal_card": {
+    "classification": "PURE",
+    "interaction_ids": [],
+    "roles": []
+  },
+  "causal_taint": "PURE",
+  "config": {
+    "path": "F:\\MHRN\\configs\\learning_experiment.yaml",
+    "sha256": "6f6cd457caf6216c286fee47ef03b529a0b496ed2dd53ee96b85d3b51e7b3a1c"
+  },
+  "created_at": "2027-01-01T01:04:32.382838+00:00",
+  "data_partitions": [],
+  "epistemic_layers": {
+    "data": "DATA artifacts and deterministic statistics are authoritative run outputs",
+    "evid": "not_created; requires semantic validation, clean freeze and human review",
+    "interpretation": "post-hoc AI or human interpretation; never execution input",
+    "ui_state": "operator/dashboard progress only; not a scientific result"
+  },
+  "execution_contract": {
+    "hypothesis_id": "H-STDP-001-A",
+    "protocol": "stdp_pair_timing_registered_v1",
+    "question_id": "RQ-STDP-001",
+    "resolved_runner": "run_stdp_pair_registered",
+    "runtime_runner_bytecode_sha256": "69589ac530110190ecf6d25ee16b802015a0291c5d00f151c8d86e4321f87970",
+    "runtime_summary_bytecode_sha256": "462bf872a28910b7747790c4aae29f288f6aa5361c27799f0ea52a1fdc09f7a6",
+    "source_runner_bytecode_sha256": "69589ac530110190ecf6d25ee16b802015a0291c5d00f151c8d86e4321f87970",
+    "source_runtime_consistency": "MATCH",
+    "source_summary_bytecode_sha256": "462bf872a28910b7747790c4aae29f288f6aa5361c27799f0ea52a1fdc09f7a6",
+    "tick_validation": {
+      "mode": "protocol_defined_internal_trials",
+      "requested_ticks": 1000,
+      "status": "NOT_APPLICABLE"
+    },
+    "ticks_requested": 1000
+  },
+  "execution_semantics": {
+    "automatic_evidence_promotion": false,
+    "claim_scope": "component_engineering_screen_not_snn_learning",
+    "direct_test_of_hypothesis": true,
+    "external_review": "external_review/INTEGRATION.md",
+    "human_assessment": "not_recorded",
+    "kind": "functional_experiment",
+    "scientific_evidence": false,
+    "snn_involved": false
+  },
+  "experiment_id": "EXP-LOCAL-STDP001-20270101",
+  "experiment_status": "completed",
+  "git": {
+    "branch": "develop",
+    "commit": "b29020a7bbb47a0debb3812cd59c00a281464194",
+    "dirty": true
+  },
+  "hypotheses": [
+    "H-STDP-001-A"
+  ],
+  "network_mode": "OFFLINE",
+  "provenance_digests": {
+    "code": "914e1f9f99a8c9bea0644d7f63dbe18630c74fa070773a08e5809d0d5212cd7d",
+    "config": "6f6cd457caf6216c286fee47ef03b529a0b496ed2dd53ee96b85d3b51e7b3a1c",
+    "data": "7e538d349143dc905faac44124e77ff2e250db6d905bfc42d78c5be1e767574c",
+    "prompt": "dd18e473908e7e75b1717c240bac221729ea38753abfd28b701b37b20d5f5e14"
+  },
+  "research_questions": [
+    "RQ-STDP-001"
+  ],
+  "research_run_mode": "EXPLORATORY",
+  "results": {
+    "protocol": "stdp_pair_timing_registered_v1",
+    "run_count": 3,
+    "runner": "run_stdp_pair_registered",
+    "tick_contract": {
+      "mode": "protocol_defined_internal_trials",
+      "requested_ticks": 1000,
+      "status": "NOT_APPLICABLE"
+    },
+    "ticks_requested": 1000
+  },
+  "runtime": {
+    "duration_seconds": 0.017439299961552024
+  },
+  "runtime_errors": [],
+  "simulation": {
+    "protocol": "stdp_pair_timing_registered_v1",
+    "seed": 101,
+    "seeds": [
+      101,
+      102,
+      103
+    ],
+    "ticks": 1000
+  },
+  "software": {
+    "brain5d_version": "0.6.0a9",
+    "os": "Windows 11",
+    "python": "3.13.14"
+  },
+  "source_freeze_sha": "d8e5fc6aba05afc731ab8daf5a67d038ecda89fd6b068f17956696a4706b437d",
+  "timestamp": "2027-01-01T02:04:32.382829",
+  "validity": {
+    "fatal_error_count": 0,
+    "reason": null,
+    "runtime_error_count": 0,
+    "valid": true
+  },
+  "workflow_submission": {
+    "lineage": null,
+    "protocol": "stdp_pair_timing_registered_v1",
+    "requested_seeds": "101-103",
+    "requested_ticks": 1000,
+    "scientific_evidence": false,
+    "source_freeze_commit": null
+  }
+}

@@ -1,0 +1,274 @@
+{
+  "conditions": {
+    "adaptive": {
+      "boolean_metrics": {
+        "psychological_personality_claim": {
+          "all_true": false,
+          "false_count": 3,
+          "n": 3,
+          "true_count": 0,
+          "true_fraction": 0.0
+        },
+        "scientific_evidence": {
+          "all_true": false,
+          "false_count": 3,
+          "n": 3,
+          "true_count": 0,
+          "true_fraction": 0.0
+        },
+        "snn_involved": {
+          "all_true": false,
+          "false_count": 3,
+          "n": 3,
+          "true_count": 0,
+          "true_fraction": 0.0
+        }
+      },
+      "metrics": {
+        "accuracy": {
+          "max": 0.6,
+          "mean": 0.5666666666666668,
+          "median": 0.55,
+          "min": 0.55,
+          "n": 3,
+          "std": 0.023570226039551553
+        },
+        "correct": {
+          "max": 24.0,
+          "mean": 22.666666666666668,
+          "median": 22.0,
+          "min": 22.0,
+          "n": 3,
+          "std": 0.9428090415820634
+        },
+        "trials": {
+          "max": 40.0,
+          "mean": 40.0,
+          "median": 40.0,
+          "min": 40.0,
+          "n": 3,
+          "std": 0.0
+        },
+        "update_count": {
+          "max": 40.0,
+          "mean": 40.0,
+          "median": 40.0,
+          "min": 40.0,
+          "n": 3,
+          "std": 0.0
+        }
+      },
+      "run_count": 3,
+      "seeds": [
+        101,
+        102,
+        103
+      ]
+    },
+    "fixed_high_exploration": {
+      "boolean_metrics": {
+        "psychological_personality_claim": {
+          "all_true": false,
+          "false_count": 3,
+          "n": 3,
+          "true_count": 0,
+          "true_fraction": 0.0
+        },
+        "scientific_evidence": {
+          "all_true": false,
+          "false_count": 3,
+          "n": 3,
+          "true_count": 0,
+          "true_fraction": 0.0
+        },
+        "snn_involved": {
+          "all_true": false,
+          "false_count": 3,
+          "n": 3,
+          "true_count": 0,
+          "true_fraction": 0.0
+        }
+      },
+      "metrics": {
+        "accuracy": {
+          "max": 0.475,
+          "mean": 0.44166666666666665,
+          "median": 0.425,
+          "min": 0.425,
+          "n": 3,
+          "std": 0.02357022603955158
+        },
+        "correct": {
+          "max": 19.0,
+          "mean": 17.666666666666668,
+          "median": 17.0,
+          "min": 17.0,
+          "n": 3,
+          "std": 0.9428090415820634
+        },
+        "trials": {
+          "max": 40.0,
+          "mean": 40.0,
+          "median": 40.0,
+          "min": 40.0,
+          "n": 3,
+          "std": 0.0
+        },
+        "update_count": {
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "n": 3,
+          "std": 0.0
+        }
+      },
+      "run_count": 3,
+      "seeds": [
+        101,
+        102,
+        103
+      ]
+    },
+    "fixed_low_exploration": {
+      "boolean_metrics": {
+        "psychological_personality_claim": {
+          "all_true": false,
+          "false_count": 3,
+          "n": 3,
+          "true_count": 0,
+          "true_fraction": 0.0
+        },
+        "scientific_evidence": {
+          "all_true": false,
+          "false_count": 3,
+          "n": 3,
+          "true_count": 0,
+          "true_fraction": 0.0
+        },
+        "snn_involved": {
+          "all_true": false,
+          "false_count": 3,
+          "n": 3,
+          "true_count": 0,
+          "true_fraction": 0.0
+        }
+      },
+      "metrics": {
+        "accuracy": {
+          "max": 0.575,
+          "mean": 0.5583333333333332,
+          "median": 0.575,
+          "min": 0.525,
+          "n": 3,
+          "std": 0.023570226039551553
+        },
+        "correct": {
+          "max": 23.0,
+          "mean": 22.333333333333332,
+          "median": 23.0,
+          "min": 21.0,
+          "n": 3,
+          "std": 0.9428090415820634
+        },
+        "trials": {
+          "max": 40.0,
+          "mean": 40.0,
+          "median": 40.0,
+          "min": 40.0,
+          "n": 3,
+          "std": 0.0
+        },
+        "update_count": {
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "n": 3,
+          "std": 0.0
+        }
+      },
+      "run_count": 3,
+      "seeds": [
+        101,
+        102,
+        103
+      ]
+    },
+    "shuffled_profile": {
+      "boolean_metrics": {
+        "psychological_personality_claim": {
+          "all_true": false,
+          "false_count": 3,
+          "n": 3,
+          "true_count": 0,
+          "true_fraction": 0.0
+        },
+        "scientific_evidence": {
+          "all_true": false,
+          "false_count": 3,
+          "n": 3,
+          "true_count": 0,
+          "true_fraction": 0.0
+        },
+        "snn_involved": {
+          "all_true": false,
+          "false_count": 3,
+          "n": 3,
+          "true_count": 0,
+          "true_fraction": 0.0
+        }
+      },
+      "metrics": {
+        "accuracy": {
+          "max": 0.675,
+          "mean": 0.6083333333333334,
+          "median": 0.65,
+          "min": 0.5,
+          "n": 3,
+          "std": 0.07728015412913088
+        },
+        "correct": {
+          "max": 27.0,
+          "mean": 24.333333333333332,
+          "median": 26.0,
+          "min": 20.0,
+          "n": 3,
+          "std": 3.0912061651652345
+        },
+        "trials": {
+          "max": 40.0,
+          "mean": 40.0,
+          "median": 40.0,
+          "min": 40.0,
+          "n": 3,
+          "std": 0.0
+        },
+        "update_count": {
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "n": 3,
+          "std": 0.0
+        }
+      },
+      "run_count": 3,
+      "seeds": [
+        101,
+        102,
+        103
+      ]
+    }
+  },
+  "formulas": {
+    "difference": "Delta_x = mean(x_B) - mean(x_A)",
+    "inter_spike_interval": "ISI_i = t_(i+1) - t_i",
+    "mean": "mean(x) = (1/n) * sum_i x_i",
+    "population_std": "sigma = sqrt((1/n) * sum_i (x_i - mean(x))^2)",
+    "ratio": "R_x = mean(x_B) / mean(x_A), defined only when mean(x_A) != 0"
+  },
+  "generated_by": "deterministic_statistics_engine",
+  "run_count": 12,
+  "schema_version": "2.2"
+}

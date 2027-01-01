@@ -1,0 +1,331 @@
+{
+  "audits": 12,
+  "audit_rows": 144,
+  "runs": [
+    {
+      "id": "EXP-LOCAL-CONCEPT-CNS111-20270101",
+      "historical": "EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-07",
+      "verified_raw_local_historical": [
+        12,
+        12
+      ],
+      "metrics_exact": 12,
+      "execution_semantics": {
+        "automatic_evidence_promotion": false,
+        "claim_scope": "method_template_only",
+        "direct_test_of_hypothesis": false,
+        "external_review": "external_review/INTEGRATION.md",
+        "human_assessment": "not_recorded",
+        "kind": "conceptual_audit",
+        "scientific_evidence": false,
+        "snn_involved": false
+      },
+      "conditions": [
+        "alternative_model",
+        "assumption_explicit",
+        "claim_boundary",
+        "measurement_limit"
+      ],
+      "native_ticks": 0,
+      "scientific_evidence": false
+    },
+    {
+      "id": "EXP-LOCAL-CONCEPT-CNS112-20270101",
+      "historical": "EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-08",
+      "verified_raw_local_historical": [
+        12,
+        12
+      ],
+      "metrics_exact": 12,
+      "execution_semantics": {
+        "automatic_evidence_promotion": false,
+        "claim_scope": "method_template_only",
+        "direct_test_of_hypothesis": false,
+        "external_review": "external_review/INTEGRATION.md",
+        "human_assessment": "not_recorded",
+        "kind": "conceptual_audit",
+        "scientific_evidence": false,
+        "snn_involved": false
+      },
+      "conditions": [
+        "alternative_model",
+        "assumption_explicit",
+        "claim_boundary",
+        "measurement_limit"
+      ],
+      "native_ticks": 0,
+      "scientific_evidence": false
+    },
+    {
+      "id": "EXP-LOCAL-CONCEPT-CNS113-20270101",
+      "historical": "EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-09",
+      "verified_raw_local_historical": [
+        12,
+        12
+      ],
+      "metrics_exact": 12,
+      "execution_semantics": {
+        "automatic_evidence_promotion": false,
+        "claim_scope": "method_template_only",
+        "direct_test_of_hypothesis": false,
+        "external_review": "external_review/INTEGRATION.md",
+        "human_assessment": "not_recorded",
+        "kind": "conceptual_audit",
+        "scientific_evidence": false,
+        "snn_involved": false
+      },
+      "conditions": [
+        "alternative_model",
+        "assumption_explicit",
+        "claim_boundary",
+        "measurement_limit"
+      ],
+      "native_ticks": 0,
+      "scientific_evidence": false
+    },
+    {
+      "id": "EXP-LOCAL-CONCEPT-CNS114-20270101",
+      "historical": "EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-10",
+      "verified_raw_local_historical": [
+        12,
+        12
+      ],
+      "metrics_exact": 12,
+      "execution_semantics": {
+        "automatic_evidence_promotion": false,
+        "claim_scope": "method_template_only",
+        "direct_test_of_hypothesis": false,
+        "external_review": "external_review/INTEGRATION.md",
+        "human_assessment": "not_recorded",
+        "kind": "conceptual_audit",
+        "scientific_evidence": false,
+        "snn_involved": false
+      },
+      "conditions": [
+        "alternative_model",
+        "assumption_explicit",
+        "claim_boundary",
+        "measurement_limit"
+      ],
+      "native_ticks": 0,
+      "scientific_evidence": false
+    },
+    {
+      "id": "EXP-LOCAL-CONCEPT-CNS115-20270101",
+      "historical": "EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-11",
+      "verified_raw_local_historical": [
+        12,
+        12
+      ],
+      "metrics_exact": 12,
+      "execution_semantics": {
+        "automatic_evidence_promotion": false,
+        "claim_scope": "method_template_only",
+        "direct_test_of_hypothesis": false,
+        "external_review": "external_review/INTEGRATION.md",
+        "human_assessment": "not_recorded",
+        "kind": "conceptual_audit",
+        "scientific_evidence": false,
+        "snn_involved": false
+      },
+      "conditions": [
+        "alternative_model",
+        "assumption_explicit",
+        "claim_boundary",
+        "measurement_limit"
+      ],
+      "native_ticks": 0,
+      "scientific_evidence": false
+    },
+    {
+      "id": "EXP-LOCAL-CONCEPT-CNS116-20270101",
+      "historical": "EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-12",
+      "verified_raw_local_historical": [
+        12,
+        12
+      ],
+      "metrics_exact": 12,
+      "execution_semantics": {
+        "automatic_evidence_promotion": false,
+        "claim_scope": "method_template_only",
+        "direct_test_of_hypothesis": false,
+        "external_review": "external_review/INTEGRATION.md",
+        "human_assessment": "not_recorded",
+        "kind": "conceptual_audit",
+        "scientific_evidence": false,
+        "snn_involved": false
+      },
+      "conditions": [
+        "alternative_model",
+        "assumption_explicit",
+        "claim_boundary",
+        "measurement_limit"
+      ],
+      "native_ticks": 0,
+      "scientific_evidence": false
+    },
+    {
+      "id": "EXP-LOCAL-CONCEPT-CNS117-20270101",
+      "historical": "EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-13",
+      "verified_raw_local_historical": [
+        12,
+        12
+      ],
+      "metrics_exact": 12,
+      "execution_semantics": {
+        "automatic_evidence_promotion": false,
+        "claim_scope": "method_template_only",
+        "direct_test_of_hypothesis": false,
+        "external_review": "external_review/INTEGRATION.md",
+        "human_assessment": "not_recorded",
+        "kind": "conceptual_audit",
+        "scientific_evidence": false,
+        "snn_involved": false
+      },
+      "conditions": [
+        "alternative_model",
+        "assumption_explicit",
+        "claim_boundary",
+        "measurement_limit"
+      ],
+      "native_ticks": 0,
+      "scientific_evidence": false
+    },
+    {
+      "id": "EXP-LOCAL-CONCEPT-EPI101-20270101",
+      "historical": "EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-14",
+      "verified_raw_local_historical": [
+        12,
+        12
+      ],
+      "metrics_exact": 12,
+      "execution_semantics": {
+        "automatic_evidence_promotion": false,
+        "claim_scope": "method_template_only",
+        "direct_test_of_hypothesis": false,
+        "external_review": "external_review/INTEGRATION.md",
+        "human_assessment": "not_recorded",
+        "kind": "conceptual_audit",
+        "scientific_evidence": false,
+        "snn_involved": false
+      },
+      "conditions": [
+        "alternative_model",
+        "assumption_explicit",
+        "claim_boundary",
+        "measurement_limit"
+      ],
+      "native_ticks": 0,
+      "scientific_evidence": false
+    },
+    {
+      "id": "EXP-LOCAL-CONCEPT-EPI102-20270101",
+      "historical": "EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-15",
+      "verified_raw_local_historical": [
+        12,
+        12
+      ],
+      "metrics_exact": 12,
+      "execution_semantics": {
+        "automatic_evidence_promotion": false,
+        "claim_scope": "method_template_only",
+        "direct_test_of_hypothesis": false,
+        "external_review": "external_review/INTEGRATION.md",
+        "human_assessment": "not_recorded",
+        "kind": "conceptual_audit",
+        "scientific_evidence": false,
+        "snn_involved": false
+      },
+      "conditions": [
+        "alternative_model",
+        "assumption_explicit",
+        "claim_boundary",
+        "measurement_limit"
+      ],
+      "native_ticks": 0,
+      "scientific_evidence": false
+    },
+    {
+      "id": "EXP-LOCAL-CONCEPT-WEL101-20270101",
+      "historical": "EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-16",
+      "verified_raw_local_historical": [
+        12,
+        12
+      ],
+      "metrics_exact": 12,
+      "execution_semantics": {
+        "automatic_evidence_promotion": false,
+        "claim_scope": "method_template_only",
+        "direct_test_of_hypothesis": false,
+        "external_review": "external_review/INTEGRATION.md",
+        "human_assessment": "not_recorded",
+        "kind": "conceptual_audit",
+        "scientific_evidence": false,
+        "snn_involved": false
+      },
+      "conditions": [
+        "alternative_model",
+        "assumption_explicit",
+        "claim_boundary",
+        "measurement_limit"
+      ],
+      "native_ticks": 0,
+      "scientific_evidence": false
+    },
+    {
+      "id": "EXP-LOCAL-CONCEPT-WEL102-20270101",
+      "historical": "EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-17",
+      "verified_raw_local_historical": [
+        12,
+        12
+      ],
+      "metrics_exact": 12,
+      "execution_semantics": {
+        "automatic_evidence_promotion": false,
+        "claim_scope": "method_template_only",
+        "direct_test_of_hypothesis": false,
+        "external_review": "external_review/INTEGRATION.md",
+        "human_assessment": "not_recorded",
+        "kind": "conceptual_audit",
+        "scientific_evidence": false,
+        "snn_involved": false
+      },
+      "conditions": [
+        "alternative_model",
+        "assumption_explicit",
+        "claim_boundary",
+        "measurement_limit"
+      ],
+      "native_ticks": 0,
+      "scientific_evidence": false
+    },
+    {
+      "id": "EXP-LOCAL-CONCEPT-WEL103-20270101",
+      "historical": "EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-18",
+      "verified_raw_local_historical": [
+        12,
+        12
+      ],
+      "metrics_exact": 12,
+      "execution_semantics": {
+        "automatic_evidence_promotion": false,
+        "claim_scope": "method_template_only",
+        "direct_test_of_hypothesis": false,
+        "external_review": "external_review/INTEGRATION.md",
+        "human_assessment": "not_recorded",
+        "kind": "conceptual_audit",
+        "scientific_evidence": false,
+        "snn_involved": false
+      },
+      "conditions": [
+        "alternative_model",
+        "assumption_explicit",
+        "claim_boundary",
+        "measurement_limit"
+      ],
+      "native_ticks": 0,
+      "scientific_evidence": false
+    }
+  ],
+  "note": "Konzeptuelle Audits; keine empirischen SNN-Messungen, keine EVID und keine menschliche Begutachtung attestiert."
+}

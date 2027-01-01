@@ -1,0 +1,49 @@
+{
+  "experiment_id": "EXP-LOCAL-REC002-20270101",
+  "research_question": "RQ-REC-002",
+  "hypothesis": "H-REC-002-A",
+  "title": "recurrence_scale_v1 \u2014 RQ-REC-002",
+  "conditions": "loop_delay_1 (control); loop_delay_2_4_8 (treatment)",
+  "ticks": 256,
+  "ticks_contract": "minimum requested observation window",
+  "seeds": [
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120
+  ],
+  "protocol": "recurrence_scale_v1",
+  "resolved_runner": "run_recurrence_scale",
+  "tick_validation": {
+    "status": "SATISFIED",
+    "mode": "minimum_per_run",
+    "requested_ticks": 256,
+    "observed_min": 256,
+    "observed_max": 256
+  },
+  "notes": "Technische Wiederholung von EXP-BATCH-20260914074039-42, Seeds 101\u2013120, 256 Ticks, Loop-Verz\u00f6gerungen 1/2/4/8; keine neue formale Evidenz.",
+  "execution": "registered experiment_suite runner",
+  "assistant_policy": "AI is post-hoc interpretation only.",
+  "epistemic_layers": {
+    "ui_state": "operator/dashboard progress only; not a scientific result",
+    "data": "DATA artifacts and deterministic statistics are authoritative run outputs",
+    "evid": "not_created; requires semantic validation, clean freeze and human review",
+    "interpretation": "post-hoc AI or human interpretation; never execution input"
+  }
+}

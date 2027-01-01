@@ -1,0 +1,11 @@
+{
+  "last_archived_run": 49,
+  "raw_artifact": {
+    "format": "json.gz",
+    "path": "DATA/raw/run-0049-weight_shuffle-seed-20010.json.gz",
+    "sha256": "f1348d83ece9ce11a62f87e5df7d98afbb014575d769c3411d57820e02095528",
+    "size_bytes": 2343,
+    "uncompressed_bytes": 15265
+  },
+  "status": "idle"
+}

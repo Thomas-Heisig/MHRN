@@ -1,0 +1,22 @@
+{
+  "experiment": "EXP-LOCAL-WM001-20270101",
+  "historical": "EXP-EMP-20260910-017",
+  "manifest_status": "completed_valid",
+  "source_runtime": "MATCH",
+  "local_raw_sha_verified": 12,
+  "historical_compressed_uncompressed_sha_verified": true,
+  "metrics_exact": 6,
+  "before_digest_exact": 0,
+  "after_digest_exact": 0,
+  "adaptive_error": 0,
+  "frozen_error": 0,
+  "historic_adaptive_frozen_error": 0.5,
+  "persistence_errors": [
+    0.75,
+    0.7916666666666666,
+    0.7291666666666666
+  ],
+  "no_model_error": null,
+  "evaluated_predictions": 216,
+  "interpretation": "World model changed v1 to v2 with typed categorical serialization and decoded predictions; improvement reflects changed component semantics, not clean replication of old error or SNN learning. Adaptive equals frozen."
+}

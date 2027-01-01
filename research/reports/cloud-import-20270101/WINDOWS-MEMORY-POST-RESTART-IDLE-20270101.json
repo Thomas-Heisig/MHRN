@@ -1,0 +1,31 @@
+{
+  "timestamp": "2027-01-01T10:58:30.8915399+01:00",
+  "last_boot": "2027-01-01T10:52:01.5000000+01:00",
+  "minutes_since_boot": 6.4898922783333335,
+  "total_physical_bytes": 33460604928,
+  "available_bytes": 18393337856,
+  "committed_bytes": 17585098752,
+  "commit_limit": 91442663424,
+  "pool_nonpaged_bytes": 650969088,
+  "pool_paged_bytes": 673128448,
+  "cache_bytes": 371961856,
+  "standby_bytes": 8031744000,
+  "modified_bytes": 534167552,
+  "pool_tags": {
+    "tags": 3034,
+    "nonpaged_total_bytes": 832611696,
+    "File": [
+      {
+        "tag": "File",
+        "paged_allocs": 0,
+        "paged_frees": 0,
+        "paged_bytes": 0,
+        "nonpaged_allocs": 1895309,
+        "nonpaged_frees": 1842640,
+        "nonpaged_bytes": 20987184,
+        "nonpaged_diff": 52669
+      }
+    ]
+  },
+  "listeners": []
+}

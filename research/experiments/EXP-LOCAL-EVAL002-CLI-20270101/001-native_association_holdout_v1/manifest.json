@@ -1,0 +1,83 @@
+{
+  "experiment_id": "EXP-LOCAL-EVAL002-CLI-20270101-001",
+  "experiment_status": "completed",
+  "ai_exposure": "none",
+  "ai_reproducibility": "R0",
+  "ai_protocol": {
+    "version": 1,
+    "bump_reason": "initial registration"
+  },
+  "causal_taint": "PURE",
+  "ai_interactions": [],
+  "causal_card": {
+    "classification": "PURE",
+    "interaction_ids": [],
+    "roles": []
+  },
+  "timestamp": "2027-01-01T09:57:44.907896",
+  "created_at": "2027-01-01T08:57:44.907921+00:00",
+  "git": {
+    "commit": "b29020a7bbb47a0debb3812cd59c00a281464194",
+    "dirty": false,
+    "branch": "HEAD"
+  },
+  "software": {
+    "python": "3.13.14",
+    "os": "Windows 11",
+    "brain5d_version": "0.6.0a9"
+  },
+  "simulation": {
+    "seeds": [
+      20001,
+      20002,
+      20003,
+      20004,
+      20005,
+      20006,
+      20007,
+      20008,
+      20009,
+      20010
+    ],
+    "ticks": null
+  },
+  "artifacts": {
+    "raw_runs": "runs.json.gz"
+  },
+  "research_questions": [
+    "RQ-EVAL-002"
+  ],
+  "hypotheses": [
+    "H-EVAL-002-A"
+  ],
+  "config": {
+    "path": "configs/learning_experiment.yaml",
+    "sha256": "6f6cd457caf6216c286fee47ef03b529a0b496ed2dd53ee96b85d3b51e7b3a1c"
+  },
+  "validity": {
+    "valid": true,
+    "reason": null,
+    "runtime_error_count": 0,
+    "fatal_error_count": 0
+  },
+  "runtime_errors": [],
+  "research_run_mode": "EXPLORATORY",
+  "data_partitions": [],
+  "network_mode": "OFFLINE",
+  "provenance_digests": {
+    "code": "0dd5ea40ec81d75ca416c61d542b200a55e4b577394c6c4a7c7433d147375e33",
+    "config": "6f6cd457caf6216c286fee47ef03b529a0b496ed2dd53ee96b85d3b51e7b3a1c",
+    "prompt": "9aade1ef66a6c8b5bd1ceb86129cbd635d801b4040f0db9b985f64f35ee3b98e",
+    "data": "7acf3e5f833754818321e8c93a59bc3c9ecf203a742254bb1e60e0e0fa50abf9"
+  },
+  "source_freeze_sha": "71657165a00f12d938cc3ae7c1e5f6a4fb6e25d7757f642f64cb5e428ec68545",
+  "results": {
+    "protocol": "native_association_holdout_v1",
+    "run_count": 50,
+    "execution_status": "completed",
+    "ai_assisted_design": true,
+    "runtime_ai_calls": 0,
+    "pre_execution_source_digest": "0dd5ea40ec81d75ca416c61d542b200a55e4b577394c6c4a7c7433d147375e33",
+    "accepted_evidence": false
+  }
+}

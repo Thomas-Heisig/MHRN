@@ -1,0 +1,800 @@
+{
+  "ai_input_policy": "compact_only_raw_on_explicit_deterministic_extract",
+  "generated_by": "deterministic_research_data_v2",
+  "limits": {
+    "ai_packet_max_bytes": 1000000,
+    "run_summary_max_bytes": 5000000,
+    "sequence_preview_items": 16
+  },
+  "raw_index": {
+    "path": "DATA/runs_index.json",
+    "run_count": 9,
+    "sha256": "ca2df64deaad1acde3e5bc7b8529a08cc387170eeca14f5b86b14a43f4f59fcc"
+  },
+  "run_count": 9,
+  "run_preview": [
+    {
+      "_raw_artifact": {
+        "format": "json.gz",
+        "path": "DATA/raw/run-0000-nominal-seed-101.json.gz",
+        "sha256": "ed169e5210060ba7baee9e36e1f451cddaaea2e7037516941937e8e5c631c47f",
+        "size_bytes": 396,
+        "uncompressed_bytes": 948
+      },
+      "condition": "nominal",
+      "experiment_id": "EXP-LOCAL-REG001-20270101",
+      "metrics": {
+        "drives": {
+          "drives": {
+            "actuator_confidence": null,
+            "continuity_risk": 0.0,
+            "novelty": null,
+            "resource_pressure": 0.0,
+            "sensory_integrity": 1.0,
+            "task_progress": null,
+            "thermal_threat": 0.0
+          },
+          "tick": 101,
+          "uncertainty": {
+            "actuator_confidence": 1.0,
+            "continuity_risk": 0.0,
+            "novelty": 1.0,
+            "resource_pressure": 0.0,
+            "sensory_integrity": 0.0,
+            "task_progress": 1.0,
+            "thermal_threat": 0.0
+          }
+        },
+        "functional_state": {
+          "activation": 0.0,
+          "safety": 1.0,
+          "tick": 101,
+          "uncertainty": 0.42857142857142855,
+          "valence": 1.0
+        },
+        "regulatory_state": {
+          "tick": 101,
+          "uncertainty": {
+            "continuity_risk": 0.0,
+            "energy_reserve": 0.0,
+            "resource_pressure": 0.0,
+            "sensory_integrity": 0.0,
+            "task_progress": 1.0,
+            "thermal_margin": 0.0
+          },
+          "values": {
+            "continuity_risk": 0.0,
+            "energy_reserve": 1.0,
+            "resource_pressure": 0.0,
+            "sensory_integrity": 1.0,
+            "task_progress": null,
+            "thermal_margin": 1.0
+          }
+        }
+      },
+      "runtime_error": null,
+      "seed": 101,
+      "state_digest_after": "",
+      "state_digest_before": ""
+    },
+    {
+      "_raw_artifact": {
+        "format": "json.gz",
+        "path": "DATA/raw/run-0001-chronic_pressure-seed-101.json.gz",
+        "sha256": "ea9e5b8b0d1037b11431035f1bad95f531209d30f715476ecf4cce56f7e339e7",
+        "size_bytes": 428,
+        "uncompressed_bytes": 1050
+      },
+      "condition": "chronic_pressure",
+      "experiment_id": "EXP-LOCAL-REG001-20270101",
+      "metrics": {
+        "drives": {
+          "drives": {
+            "actuator_confidence": null,
+            "continuity_risk": 1.0,
+            "novelty": null,
+            "resource_pressure": 0.6666666666666666,
+            "sensory_integrity": 1.0,
+            "task_progress": null,
+            "thermal_threat": 0.6666666666666666
+          },
+          "tick": 101,
+          "uncertainty": {
+            "actuator_confidence": 1.0,
+            "continuity_risk": 0.0,
+            "novelty": 1.0,
+            "resource_pressure": 0.0,
+            "sensory_integrity": 0.0,
+            "task_progress": 1.0,
+            "thermal_threat": 0.0
+          }
+        },
+        "functional_state": {
+          "activation": 0.6666666666666666,
+          "safety": 0.0,
+          "tick": 101,
+          "uncertainty": 0.42857142857142855,
+          "valence": -1.0
+        },
+        "regulatory_state": {
+          "tick": 101,
+          "uncertainty": {
+            "continuity_risk": 0.0,
+            "energy_reserve": 0.0,
+            "resource_pressure": 0.0,
+            "sensory_integrity": 0.0,
+            "task_progress": 1.0,
+            "thermal_margin": 0.0
+          },
+          "values": {
+            "continuity_risk": 1.0,
+            "energy_reserve": 0.33333333333333337,
+            "resource_pressure": 0.6666666666666666,
+            "sensory_integrity": 1.0,
+            "task_progress": null,
+            "thermal_margin": 0.33333333333333337
+          }
+        }
+      },
+      "runtime_error": null,
+      "seed": 101,
+      "state_digest_after": "",
+      "state_digest_before": ""
+    },
+    {
+      "_raw_artifact": {
+        "format": "json.gz",
+        "path": "DATA/raw/run-0002-telemetry_unknown-seed-101.json.gz",
+        "sha256": "cb7f80796e4414bd1e75f4ff71e6e448044944936d16ecb9f6e2ba9f7b9e3a0b",
+        "size_bytes": 419,
+        "uncompressed_bytes": 971
+      },
+      "condition": "telemetry_unknown",
+      "experiment_id": "EXP-LOCAL-REG001-20270101",
+      "metrics": {
+        "drives": {
+          "drives": {
+            "actuator_confidence": null,
+            "continuity_risk": null,
+            "novelty": null,
+            "resource_pressure": null,
+            "sensory_integrity": 0.25,
+            "task_progress": null,
+            "thermal_threat": null
+          },
+          "tick": 101,
+          "uncertainty": {
+            "actuator_confidence": 1.0,
+            "continuity_risk": 1.0,
+            "novelty": 1.0,
+            "resource_pressure": 1.0,
+            "sensory_integrity": 0.75,
+            "task_progress": 1.0,
+            "thermal_threat": 1.0
+          }
+        },
+        "functional_state": {
+          "activation": null,
+          "safety": null,
+          "tick": 101,
+          "uncertainty": 0.9642857142857143,
+          "valence": null
+        },
+        "regulatory_state": {
+          "tick": 101,
+          "uncertainty": {
+            "continuity_risk": 1.0,
+            "energy_reserve": 1.0,
+            "resource_pressure": 1.0,
+            "sensory_integrity": 0.75,
+            "task_progress": 1.0,
+            "thermal_margin": 1.0
+          },
+          "values": {
+            "continuity_risk": null,
+            "energy_reserve": null,
+            "resource_pressure": null,
+            "sensory_integrity": 0.25,
+            "task_progress": null,
+            "thermal_margin": null
+          }
+        }
+      },
+      "runtime_error": null,
+      "seed": 101,
+      "state_digest_after": "",
+      "state_digest_before": ""
+    },
+    {
+      "_raw_artifact": {
+        "format": "json.gz",
+        "path": "DATA/raw/run-0003-nominal-seed-102.json.gz",
+        "sha256": "4caf514cf20b8aa816e92a3628f08c9901f69fa97b4108f34ee65b3b9cbbb297",
+        "size_bytes": 397,
+        "uncompressed_bytes": 948
+      },
+      "condition": "nominal",
+      "experiment_id": "EXP-LOCAL-REG001-20270101",
+      "metrics": {
+        "drives": {
+          "drives": {
+            "actuator_confidence": null,
+            "continuity_risk": 0.0,
+            "novelty": null,
+            "resource_pressure": 0.0,
+            "sensory_integrity": 1.0,
+            "task_progress": null,
+            "thermal_threat": 0.0
+          },
+          "tick": 102,
+          "uncertainty": {
+            "actuator_confidence": 1.0,
+            "continuity_risk": 0.0,
+            "novelty": 1.0,
+            "resource_pressure": 0.0,
+            "sensory_integrity": 0.0,
+            "task_progress": 1.0,
+            "thermal_threat": 0.0
+          }
+        },
+        "functional_state": {
+          "activation": 0.0,
+          "safety": 1.0,
+          "tick": 102,
+          "uncertainty": 0.42857142857142855,
+          "valence": 1.0
+        },
+        "regulatory_state": {
+          "tick": 102,
+          "uncertainty": {
+            "continuity_risk": 0.0,
+            "energy_reserve": 0.0,
+            "resource_pressure": 0.0,
+            "sensory_integrity": 0.0,
+            "task_progress": 1.0,
+            "thermal_margin": 0.0
+          },
+          "values": {
+            "continuity_risk": 0.0,
+            "energy_reserve": 1.0,
+            "resource_pressure": 0.0,
+            "sensory_integrity": 1.0,
+            "task_progress": null,
+            "thermal_margin": 1.0
+          }
+        }
+      },
+      "runtime_error": null,
+      "seed": 102,
+      "state_digest_after": "",
+      "state_digest_before": ""
+    },
+    {
+      "_raw_artifact": {
+        "format": "json.gz",
+        "path": "DATA/raw/run-0004-chronic_pressure-seed-102.json.gz",
+        "sha256": "014b5f60891a2a9b4c96e424131ba9c729a2f5f3b43e478e5faeced6ad57a567",
+        "size_bytes": 428,
+        "uncompressed_bytes": 1050
+      },
+      "condition": "chronic_pressure",
+      "experiment_id": "EXP-LOCAL-REG001-20270101",
+      "metrics": {
+        "drives": {
+          "drives": {
+            "actuator_confidence": null,
+            "continuity_risk": 1.0,
+            "novelty": null,
+            "resource_pressure": 0.6666666666666666,
+            "sensory_integrity": 1.0,
+            "task_progress": null,
+            "thermal_threat": 0.6666666666666666
+          },
+          "tick": 102,
+          "uncertainty": {
+            "actuator_confidence": 1.0,
+            "continuity_risk": 0.0,
+            "novelty": 1.0,
+            "resource_pressure": 0.0,
+            "sensory_integrity": 0.0,
+            "task_progress": 1.0,
+            "thermal_threat": 0.0
+          }
+        },
+        "functional_state": {
+          "activation": 0.6666666666666666,
+          "safety": 0.0,
+          "tick": 102,
+          "uncertainty": 0.42857142857142855,
+          "valence": -1.0
+        },
+        "regulatory_state": {
+          "tick": 102,
+          "uncertainty": {
+            "continuity_risk": 0.0,
+            "energy_reserve": 0.0,
+            "resource_pressure": 0.0,
+            "sensory_integrity": 0.0,
+            "task_progress": 1.0,
+            "thermal_margin": 0.0
+          },
+          "values": {
+            "continuity_risk": 1.0,
+            "energy_reserve": 0.33333333333333337,
+            "resource_pressure": 0.6666666666666666,
+            "sensory_integrity": 1.0,
+            "task_progress": null,
+            "thermal_margin": 0.33333333333333337
+          }
+        }
+      },
+      "runtime_error": null,
+      "seed": 102,
+      "state_digest_after": "",
+      "state_digest_before": ""
+    },
+    {
+      "_raw_artifact": {
+        "format": "json.gz",
+        "path": "DATA/raw/run-0005-telemetry_unknown-seed-102.json.gz",
+        "sha256": "a448981caf7463f8a1d3257a78cfaeaf985144c387b89b30645fd99432e5bfa8",
+        "size_bytes": 420,
+        "uncompressed_bytes": 971
+      },
+      "condition": "telemetry_unknown",
+      "experiment_id": "EXP-LOCAL-REG001-20270101",
+      "metrics": {
+        "drives": {
+          "drives": {
+            "actuator_confidence": null,
+            "continuity_risk": null,
+            "novelty": null,
+            "resource_pressure": null,
+            "sensory_integrity": 0.25,
+            "task_progress": null,
+            "thermal_threat": null
+          },
+          "tick": 102,
+          "uncertainty": {
+            "actuator_confidence": 1.0,
+            "continuity_risk": 1.0,
+            "novelty": 1.0,
+            "resource_pressure": 1.0,
+            "sensory_integrity": 0.75,
+            "task_progress": 1.0,
+            "thermal_threat": 1.0
+          }
+        },
+        "functional_state": {
+          "activation": null,
+          "safety": null,
+          "tick": 102,
+          "uncertainty": 0.9642857142857143,
+          "valence": null
+        },
+        "regulatory_state": {
+          "tick": 102,
+          "uncertainty": {
+            "continuity_risk": 1.0,
+            "energy_reserve": 1.0,
+            "resource_pressure": 1.0,
+            "sensory_integrity": 0.75,
+            "task_progress": 1.0,
+            "thermal_margin": 1.0
+          },
+          "values": {
+            "continuity_risk": null,
+            "energy_reserve": null,
+            "resource_pressure": null,
+            "sensory_integrity": 0.25,
+            "task_progress": null,
+            "thermal_margin": null
+          }
+        }
+      },
+      "runtime_error": null,
+      "seed": 102,
+      "state_digest_after": "",
+      "state_digest_before": ""
+    },
+    {
+      "_raw_artifact": {
+        "format": "json.gz",
+        "path": "DATA/raw/run-0006-nominal-seed-103.json.gz",
+        "sha256": "a913f9c17ff1027b4c725584a211acf6ccb7eb5874ed2993c88e29e224324225",
+        "size_bytes": 397,
+        "uncompressed_bytes": 948
+      },
+      "condition": "nominal",
+      "experiment_id": "EXP-LOCAL-REG001-20270101",
+      "metrics": {
+        "drives": {
+          "drives": {
+            "actuator_confidence": null,
+            "continuity_risk": 0.0,
+            "novelty": null,
+            "resource_pressure": 0.0,
+            "sensory_integrity": 1.0,
+            "task_progress": null,
+            "thermal_threat": 0.0
+          },
+          "tick": 103,
+          "uncertainty": {
+            "actuator_confidence": 1.0,
+            "continuity_risk": 0.0,
+            "novelty": 1.0,
+            "resource_pressure": 0.0,
+            "sensory_integrity": 0.0,
+            "task_progress": 1.0,
+            "thermal_threat": 0.0
+          }
+        },
+        "functional_state": {
+          "activation": 0.0,
+          "safety": 1.0,
+          "tick": 103,
+          "uncertainty": 0.42857142857142855,
+          "valence": 1.0
+        },
+        "regulatory_state": {
+          "tick": 103,
+          "uncertainty": {
+            "continuity_risk": 0.0,
+            "energy_reserve": 0.0,
+            "resource_pressure": 0.0,
+            "sensory_integrity": 0.0,
+            "task_progress": 1.0,
+            "thermal_margin": 0.0
+          },
+          "values": {
+            "continuity_risk": 0.0,
+            "energy_reserve": 1.0,
+            "resource_pressure": 0.0,
+            "sensory_integrity": 1.0,
+            "task_progress": null,
+            "thermal_margin": 1.0
+          }
+        }
+      },
+      "runtime_error": null,
+      "seed": 103,
+      "state_digest_after": "",
+      "state_digest_before": ""
+    },
+    {
+      "_raw_artifact": {
+        "format": "json.gz",
+        "path": "DATA/raw/run-0007-chronic_pressure-seed-103.json.gz",
+        "sha256": "fce8fb3c2a6408c1d997452e5f7efcfa449295410b4ac2ead62c676535bb8586",
+        "size_bytes": 428,
+        "uncompressed_bytes": 1050
+      },
+      "condition": "chronic_pressure",
+      "experiment_id": "EXP-LOCAL-REG001-20270101",
+      "metrics": {
+        "drives": {
+          "drives": {
+            "actuator_confidence": null,
+            "continuity_risk": 1.0,
+            "novelty": null,
+            "resource_pressure": 0.6666666666666666,
+            "sensory_integrity": 1.0,
+            "task_progress": null,
+            "thermal_threat": 0.6666666666666666
+          },
+          "tick": 103,
+          "uncertainty": {
+            "actuator_confidence": 1.0,
+            "continuity_risk": 0.0,
+            "novelty": 1.0,
+            "resource_pressure": 0.0,
+            "sensory_integrity": 0.0,
+            "task_progress": 1.0,
+            "thermal_threat": 0.0
+          }
+        },
+        "functional_state": {
+          "activation": 0.6666666666666666,
+          "safety": 0.0,
+          "tick": 103,
+          "uncertainty": 0.42857142857142855,
+          "valence": -1.0
+        },
+        "regulatory_state": {
+          "tick": 103,
+          "uncertainty": {
+            "continuity_risk": 0.0,
+            "energy_reserve": 0.0,
+            "resource_pressure": 0.0,
+            "sensory_integrity": 0.0,
+            "task_progress": 1.0,
+            "thermal_margin": 0.0
+          },
+          "values": {
+            "continuity_risk": 1.0,
+            "energy_reserve": 0.33333333333333337,
+            "resource_pressure": 0.6666666666666666,
+            "sensory_integrity": 1.0,
+            "task_progress": null,
+            "thermal_margin": 0.33333333333333337
+          }
+        }
+      },
+      "runtime_error": null,
+      "seed": 103,
+      "state_digest_after": "",
+      "state_digest_before": ""
+    },
+    {
+      "_raw_artifact": {
+        "format": "json.gz",
+        "path": "DATA/raw/run-0008-telemetry_unknown-seed-103.json.gz",
+        "sha256": "91a9dee197eae18e99a9ba410e71d4584c987ac47bc3959a7244f12676a44262",
+        "size_bytes": 419,
+        "uncompressed_bytes": 971
+      },
+      "condition": "telemetry_unknown",
+      "experiment_id": "EXP-LOCAL-REG001-20270101",
+      "metrics": {
+        "drives": {
+          "drives": {
+            "actuator_confidence": null,
+            "continuity_risk": null,
+            "novelty": null,
+            "resource_pressure": null,
+            "sensory_integrity": 0.25,
+            "task_progress": null,
+            "thermal_threat": null
+          },
+          "tick": 103,
+          "uncertainty": {
+            "actuator_confidence": 1.0,
+            "continuity_risk": 1.0,
+            "novelty": 1.0,
+            "resource_pressure": 1.0,
+            "sensory_integrity": 0.75,
+            "task_progress": 1.0,
+            "thermal_threat": 1.0
+          }
+        },
+        "functional_state": {
+          "activation": null,
+          "safety": null,
+          "tick": 103,
+          "uncertainty": 0.9642857142857143,
+          "valence": null
+        },
+        "regulatory_state": {
+          "tick": 103,
+          "uncertainty": {
+            "continuity_risk": 1.0,
+            "energy_reserve": 1.0,
+            "resource_pressure": 1.0,
+            "sensory_integrity": 0.75,
+            "task_progress": 1.0,
+            "thermal_margin": 1.0
+          },
+          "values": {
+            "continuity_risk": null,
+            "energy_reserve": null,
+            "resource_pressure": null,
+            "sensory_integrity": 0.25,
+            "task_progress": null,
+            "thermal_margin": null
+          }
+        }
+      },
+      "runtime_error": null,
+      "seed": 103,
+      "state_digest_after": "",
+      "state_digest_before": ""
+    }
+  ],
+  "schema_version": "2.0",
+  "statistics": {
+    "conditions": {
+      "chronic_pressure": {
+        "boolean_metrics": {},
+        "metrics": {
+          "functional_activation": {
+            "max": 0.6666666666666666,
+            "mean": 0.6666666666666666,
+            "median": 0.6666666666666666,
+            "min": 0.6666666666666666,
+            "n": 3,
+            "std": 0.0
+          },
+          "functional_safety": {
+            "max": 0.0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "functional_uncertainty": {
+            "max": 0.42857142857142855,
+            "mean": 0.42857142857142855,
+            "median": 0.42857142857142855,
+            "min": 0.42857142857142855,
+            "n": 3,
+            "std": 0.0
+          },
+          "functional_valence": {
+            "max": -1.0,
+            "mean": -1.0,
+            "median": -1.0,
+            "min": -1.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "regulatory_continuity_risk": {
+            "max": 1.0,
+            "mean": 1.0,
+            "median": 1.0,
+            "min": 1.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "regulatory_energy_reserve": {
+            "max": 0.33333333333333337,
+            "mean": 0.3333333333333333,
+            "median": 0.33333333333333337,
+            "min": 0.33333333333333337,
+            "n": 3,
+            "std": 0.0
+          },
+          "regulatory_resource_pressure": {
+            "max": 0.6666666666666666,
+            "mean": 0.6666666666666666,
+            "median": 0.6666666666666666,
+            "min": 0.6666666666666666,
+            "n": 3,
+            "std": 0.0
+          },
+          "regulatory_sensory_integrity": {
+            "max": 1.0,
+            "mean": 1.0,
+            "median": 1.0,
+            "min": 1.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "regulatory_thermal_margin": {
+            "max": 0.33333333333333337,
+            "mean": 0.3333333333333333,
+            "median": 0.33333333333333337,
+            "min": 0.33333333333333337,
+            "n": 3,
+            "std": 0.0
+          }
+        },
+        "run_count": 3,
+        "seeds": [
+          101,
+          102,
+          103
+        ]
+      },
+      "nominal": {
+        "boolean_metrics": {},
+        "metrics": {
+          "functional_activation": {
+            "max": 0.0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "functional_safety": {
+            "max": 1.0,
+            "mean": 1.0,
+            "median": 1.0,
+            "min": 1.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "functional_uncertainty": {
+            "max": 0.42857142857142855,
+            "mean": 0.42857142857142855,
+            "median": 0.42857142857142855,
+            "min": 0.42857142857142855,
+            "n": 3,
+            "std": 0.0
+          },
+          "functional_valence": {
+            "max": 1.0,
+            "mean": 1.0,
+            "median": 1.0,
+            "min": 1.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "regulatory_continuity_risk": {
+            "max": 0.0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "regulatory_energy_reserve": {
+            "max": 1.0,
+            "mean": 1.0,
+            "median": 1.0,
+            "min": 1.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "regulatory_resource_pressure": {
+            "max": 0.0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "regulatory_sensory_integrity": {
+            "max": 1.0,
+            "mean": 1.0,
+            "median": 1.0,
+            "min": 1.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "regulatory_thermal_margin": {
+            "max": 1.0,
+            "mean": 1.0,
+            "median": 1.0,
+            "min": 1.0,
+            "n": 3,
+            "std": 0.0
+          }
+        },
+        "run_count": 3,
+        "seeds": [
+          101,
+          102,
+          103
+        ]
+      },
+      "telemetry_unknown": {
+        "boolean_metrics": {},
+        "metrics": {
+          "functional_uncertainty": {
+            "max": 0.9642857142857143,
+            "mean": 0.9642857142857143,
+            "median": 0.9642857142857143,
+            "min": 0.9642857142857143,
+            "n": 3,
+            "std": 0.0
+          },
+          "regulatory_sensory_integrity": {
+            "max": 0.25,
+            "mean": 0.25,
+            "median": 0.25,
+            "min": 0.25,
+            "n": 3,
+            "std": 0.0
+          }
+        },
+        "run_count": 3,
+        "seeds": [
+          101,
+          102,
+          103
+        ]
+      }
+    },
+    "formulas": {
+      "difference": "Delta_x = mean(x_B) - mean(x_A)",
+      "inter_spike_interval": "ISI_i = t_(i+1) - t_i",
+      "mean": "mean(x) = (1/n) * sum_i x_i",
+      "population_std": "sigma = sqrt((1/n) * sum_i (x_i - mean(x))^2)",
+      "ratio": "R_x = mean(x_B) / mean(x_A), defined only when mean(x_A) != 0"
+    },
+    "run_count": 9,
+    "schema_version": "2.2"
+  }
+}

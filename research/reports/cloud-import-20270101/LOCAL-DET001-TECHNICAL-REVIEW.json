@@ -1,0 +1,17 @@
+{
+  "experiment": "EXP-LOCAL-DET001-20270101",
+  "historical": "EXP-BATCH-20260914074039-03",
+  "manifest_status": "completed_valid",
+  "source_runtime": "MATCH",
+  "local_raw_sha_verified": 12,
+  "historical_raw_sha_verified": 12,
+  "total_ticks": 3072,
+  "local_replicate_pairs_exact": 6,
+  "historical_metrics_exact": 0,
+  "historical_metrics_except_end_digest_exact": 12,
+  "historical_initial_digest_exact": 12,
+  "historical_end_digest_exact": 0,
+  "spikes_off": 3,
+  "spikes_on": 33,
+  "interpretation": "Same-process replicated trajectories match; historical final state hashes differ. Different from V83 and not independent external or cross-platform replication."
+}

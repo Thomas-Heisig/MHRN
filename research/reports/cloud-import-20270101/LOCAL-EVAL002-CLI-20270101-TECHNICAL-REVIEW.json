@@ -1,0 +1,276 @@
+{
+  "accepted_evidence": false,
+  "catalog_protocol": "native_association_holdout_v1",
+  "classification": "LOCAL_EXPLORATORY_DATA_ONLY",
+  "dashboard_packet_bug_fixed": false,
+  "historical_comparisons": [
+    {
+      "after_exact": 50,
+      "before_exact": 50,
+      "metrics_exact": 50,
+      "path": "research/experiments/EXP-EMP-20260910/026-native_association_holdout_v1",
+      "receipt": {
+        "compressed_data_sha256": "02d4fb0f28a0268f80e1599d7c7344fc92d666d91ab54017c3004c310df12d78",
+        "error": null,
+        "protocol": "native_association_holdout_v1",
+        "run_count": 50,
+        "status": "completed",
+        "uncompressed_data_sha256": "50dd7f5c6cf9c52b58e815ed655694f4e85315a47b90bd0da112dc7ddcf4fff9",
+        "wall_seconds": 7.967908730999994
+      }
+    },
+    {
+      "after_exact": 50,
+      "before_exact": 50,
+      "metrics_exact": 50,
+      "path": "research/experiments/EXP-EMP-20260913-A3/067-native_association_holdout_v1",
+      "receipt": {
+        "compressed_data_sha256": "f14ad7fef845351bfa70d6244eecb947af0d8800cd6cb6b208c16514a1d7c001",
+        "error": null,
+        "protocol": "native_association_holdout_v1",
+        "run_count": 50,
+        "status": "completed",
+        "uncompressed_data_sha256": "060989cb2ce6923fac46e0298716125f76c0f2d460657f643b19ba4e48aa7ff6",
+        "wall_seconds": 6.174388350000015
+      }
+    }
+  ],
+  "original_dashboard_failure_preserved": true,
+  "original_failed_raw_comparison": {
+    "after_exact": 50,
+    "before_exact": 50,
+    "metrics_exact": 50
+  },
+  "output_files_sha256": {
+    "001-native_association_holdout_v1/manifest.json": "0ed2c9e8c2b1c6ee2cbf6b2507f6fa06b1a424f6ea3cb15683287bc5d238e15f",
+    "001-native_association_holdout_v1/receipt.json": "23bd184207645da368a1be4ead84ae1e650b6598d7fcff3456c2fd19127ca6b3",
+    "001-native_association_holdout_v1/runs.json.gz": "91ac963bb41a5c94bc3ea58a9f8b7d7bc66ad5a91d84d9c9882d4528ad4bfeb8",
+    "001-native_association_holdout_v1/selection.json": "9ddffb4c34d9deced81e6a891b08741bc942c2930ab83e555121fbe666d20675",
+    "plan.json": "d5a2a56a2bbc0a691430bf0bbc46a516cea51114b4f07d408db15baf2dd7a8b1",
+    "process-001.json": "4b6401d3f68a0bb33cd96c716dc41e175484fc05dddf2cc08a27a23b9b04282f",
+    "worker-001.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "paired_comparisons": [
+    {
+      "bootstrap_replicates": 2000,
+      "bootstrap_seed": 910,
+      "control": "learning_off",
+      "holm_p": 0.0078125,
+      "mean_delta": 0.28500000000000003,
+      "p_exact": 0.001953125,
+      "paired_dz": 1.9474616822651611,
+      "percentile95": [
+        0.2,
+        0.37
+      ],
+      "seed_deltas": [
+        0.4,
+        0.35,
+        0.15,
+        0.075,
+        0.5,
+        0.1,
+        0.175,
+        0.35,
+        0.375,
+        0.375
+      ]
+    },
+    {
+      "bootstrap_replicates": 2000,
+      "bootstrap_seed": 910,
+      "control": "sham_replay",
+      "holm_p": 0.0078125,
+      "mean_delta": 0.28500000000000003,
+      "p_exact": 0.001953125,
+      "paired_dz": 1.9474616822651611,
+      "percentile95": [
+        0.2,
+        0.37
+      ],
+      "seed_deltas": [
+        0.4,
+        0.35,
+        0.15,
+        0.075,
+        0.5,
+        0.1,
+        0.175,
+        0.35,
+        0.375,
+        0.375
+      ]
+    },
+    {
+      "bootstrap_replicates": 2000,
+      "bootstrap_seed": 910,
+      "control": "weight_reset",
+      "holm_p": 0.0078125,
+      "mean_delta": 0.28500000000000003,
+      "p_exact": 0.001953125,
+      "paired_dz": 1.9474616822651611,
+      "percentile95": [
+        0.2,
+        0.37
+      ],
+      "seed_deltas": [
+        0.4,
+        0.35,
+        0.15,
+        0.075,
+        0.5,
+        0.1,
+        0.175,
+        0.35,
+        0.375,
+        0.375
+      ]
+    },
+    {
+      "bootstrap_replicates": 2000,
+      "bootstrap_seed": 910,
+      "control": "weight_shuffle",
+      "holm_p": 0.0078125,
+      "mean_delta": 0.28500000000000003,
+      "p_exact": 0.001953125,
+      "paired_dz": 1.9474616822651611,
+      "percentile95": [
+        0.2,
+        0.37
+      ],
+      "seed_deltas": [
+        0.4,
+        0.35,
+        0.15,
+        0.075,
+        0.5,
+        0.1,
+        0.175,
+        0.35,
+        0.375,
+        0.375
+      ]
+    }
+  ],
+  "plan_sha256": "d5a2a56a2bbc0a691430bf0bbc46a516cea51114b4f07d408db15baf2dd7a8b1",
+  "preregistration_sha256": "923b290fd296570c02e88f2f692bf6f8d0280f8c69651593c79c925a303a2cb9",
+  "process": {
+    "elapsed_seconds": 7.132058700080961,
+    "minimum_physical_free_bytes": 6166544384,
+    "plan_sha256": "d5a2a56a2bbc0a691430bf0bbc46a516cea51114b4f07d408db15baf2dd7a8b1",
+    "preflight_bytes": [
+      6213926912,
+      6212636672,
+      6219030528
+    ],
+    "protocol": "native_association_holdout_v1",
+    "reason": null,
+    "returncode": 0,
+    "source_unchanged": true
+  },
+  "receipt": {
+    "compressed_data_sha256": "91ac963bb41a5c94bc3ea58a9f8b7d7bc66ad5a91d84d9c9882d4528ad4bfeb8",
+    "error": null,
+    "protocol": "native_association_holdout_v1",
+    "run_count": 50,
+    "status": "completed",
+    "uncompressed_data_sha256": "7acf3e5f833754818321e8c93a59bc3c9ecf203a742254bb1e60e0e0fa50abf9",
+    "wall_seconds": 6.38335800007917
+  },
+  "source_commit": "b29020a7bbb47a0debb3812cd59c00a281464194",
+  "summary": {
+    "learning_off": {
+      "FPR": 0.0,
+      "TPR": 0.0,
+      "correct": 200,
+      "seed_accuracy": [
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "total": 400
+    },
+    "learning_on": {
+      "FPR": 0.0,
+      "TPR": 0.57,
+      "correct": 314,
+      "seed_accuracy": [
+        0.9,
+        0.85,
+        0.65,
+        0.575,
+        1.0,
+        0.6,
+        0.675,
+        0.85,
+        0.875,
+        0.875
+      ],
+      "total": 400
+    },
+    "sham_replay": {
+      "FPR": 0.0,
+      "TPR": 0.0,
+      "correct": 200,
+      "seed_accuracy": [
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "total": 400
+    },
+    "weight_reset": {
+      "FPR": 0.0,
+      "TPR": 0.0,
+      "correct": 200,
+      "seed_accuracy": [
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "total": 400
+    },
+    "weight_shuffle": {
+      "FPR": 0.0,
+      "TPR": 0.0,
+      "correct": 200,
+      "seed_accuracy": [
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "total": 400
+    }
+  },
+  "test_episodes": 2000,
+  "test_native_tick_returns": 24000,
+  "unique_test_episodes_across_conditions": 400
+}

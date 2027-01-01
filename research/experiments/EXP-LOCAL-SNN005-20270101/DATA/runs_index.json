@@ -1,0 +1,97 @@
+{
+  "run_count": 9,
+  "runs": [
+    {
+      "condition": "learning_on",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0000-learning_on-seed-101.json.gz",
+      "run_index": 0,
+      "seed": 101,
+      "sha256": "ebe32b4dcd3c26be84cd5d23e52830e72f5c8d76a13adbb3ab7907488a530ee2",
+      "size_bytes": 371,
+      "uncompressed_bytes": 571
+    },
+    {
+      "condition": "learning_off",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0001-learning_off-seed-101.json.gz",
+      "run_index": 1,
+      "seed": 101,
+      "sha256": "f7d96ef2257424dfdd28441cfb56c1dc2d3bfa9dc01133d1fb24fcd59bf746d1",
+      "size_bytes": 346,
+      "uncompressed_bytes": 542
+    },
+    {
+      "condition": "sham_replay",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0002-sham_replay-seed-101.json.gz",
+      "run_index": 2,
+      "seed": 101,
+      "sha256": "52c9c678af12fca8947519d0f2d1f54b5723f250b8440cbb2ed1364a89dd8f4f",
+      "size_bytes": 346,
+      "uncompressed_bytes": 542
+    },
+    {
+      "condition": "learning_on",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0003-learning_on-seed-102.json.gz",
+      "run_index": 3,
+      "seed": 102,
+      "sha256": "cc67bde444b25ce9dd25fb1537e2e9352a66197487a0fdb5554cdd6ef4bbd52f",
+      "size_bytes": 371,
+      "uncompressed_bytes": 571
+    },
+    {
+      "condition": "learning_off",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0004-learning_off-seed-102.json.gz",
+      "run_index": 4,
+      "seed": 102,
+      "sha256": "8c1d1dbbe00e62909730ca2850a9561b249d8c696f1aefd387b6c7b1ecdaa5df",
+      "size_bytes": 347,
+      "uncompressed_bytes": 542
+    },
+    {
+      "condition": "sham_replay",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0005-sham_replay-seed-102.json.gz",
+      "run_index": 5,
+      "seed": 102,
+      "sha256": "96faf48a3b59472bb64caf6c8cffe2416540c14162f5af4d1b0a0081b39b94c9",
+      "size_bytes": 345,
+      "uncompressed_bytes": 542
+    },
+    {
+      "condition": "learning_on",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0006-learning_on-seed-103.json.gz",
+      "run_index": 6,
+      "seed": 103,
+      "sha256": "e014b7a323740addc110dd9368525def33b3e3e3bce0eeb5dce8c6d4ac15f92e",
+      "size_bytes": 371,
+      "uncompressed_bytes": 571
+    },
+    {
+      "condition": "learning_off",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0007-learning_off-seed-103.json.gz",
+      "run_index": 7,
+      "seed": 103,
+      "sha256": "f1643a833d6cbdcf98c1114f5c251f67bc2c7c084a3f24df28592f762247bbbd",
+      "size_bytes": 347,
+      "uncompressed_bytes": 542
+    },
+    {
+      "condition": "sham_replay",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0008-sham_replay-seed-103.json.gz",
+      "run_index": 8,
+      "seed": 103,
+      "sha256": "89df56e9a1be0d85c5db2785c8cb6c8a21f28b107c5743036ad6c6a0515eb216",
+      "size_bytes": 346,
+      "uncompressed_bytes": 542
+    }
+  ],
+  "schema_version": "2.0",
+  "storage_policy": "immutable_raw_runs_plus_compact_current_experiment"
+}

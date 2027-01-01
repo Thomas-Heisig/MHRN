@@ -1,0 +1,350 @@
+[
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0000-memory_read_write-seed-101.json.gz",
+      "sha256": "f0f5168c57e0d6190f9d548066dd918942d56f33097932e9488843c9c12802e7",
+      "size_bytes": 427,
+      "uncompressed_bytes": 569
+    },
+    "condition": "memory_read_write",
+    "experiment_id": "EXP-LOCAL-MEM002-20270101",
+    "metrics": {
+      "accuracy": 1.0,
+      "claim_scope": "component_engineering_screen_not_snn_learning",
+      "correct": 24,
+      "delay_ticks": 8,
+      "independent_seed": true,
+      "read_enabled": true,
+      "retrievals": 24,
+      "scientific_evidence": false,
+      "snn_involved": false,
+      "target_leakage": false,
+      "trials": 24,
+      "write_enabled": true
+    },
+    "runtime_error": null,
+    "seed": 101,
+    "state_digest_after": "f4795690832d96eea9b72d98b7914ddaad7ebaebf9d649764e0acfb60a46b008",
+    "state_digest_before": "d84ea8c70d7d9e44316ad7ac317e55ab0b04f9cbb0433f1ee28573680b201c87"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0001-memory_read_off-seed-101.json.gz",
+      "sha256": "cc26b09833bec43f050b70b937a56925352fb85abb9f9c884bb6208ca1e028c6",
+      "size_bytes": 434,
+      "uncompressed_bytes": 582
+    },
+    "condition": "memory_read_off",
+    "experiment_id": "EXP-LOCAL-MEM002-20270101",
+    "metrics": {
+      "accuracy": 0.5416666666666666,
+      "claim_scope": "component_engineering_screen_not_snn_learning",
+      "correct": 13,
+      "delay_ticks": 8,
+      "independent_seed": true,
+      "read_enabled": false,
+      "retrievals": 0,
+      "scientific_evidence": false,
+      "snn_involved": false,
+      "target_leakage": false,
+      "trials": 24,
+      "write_enabled": true
+    },
+    "runtime_error": null,
+    "seed": 101,
+    "state_digest_after": "c8d9d5080106776d1011f44934341cac1d9ce34e821e94c19879719e9647af32",
+    "state_digest_before": "6d5be26b7cba08c63d53ecb3a6bfe9310d0cb10b469c770cea0b249457ae1665"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0002-memory_write_off-seed-101.json.gz",
+      "sha256": "2dd749dcefc383ae9344a165a5620ffbae5fde5512bea7497a2276fb80ab034a",
+      "size_bytes": 394,
+      "uncompressed_bytes": 583
+    },
+    "condition": "memory_write_off",
+    "experiment_id": "EXP-LOCAL-MEM002-20270101",
+    "metrics": {
+      "accuracy": 0.5416666666666666,
+      "claim_scope": "component_engineering_screen_not_snn_learning",
+      "correct": 13,
+      "delay_ticks": 8,
+      "independent_seed": true,
+      "read_enabled": true,
+      "retrievals": 0,
+      "scientific_evidence": false,
+      "snn_involved": false,
+      "target_leakage": false,
+      "trials": 24,
+      "write_enabled": false
+    },
+    "runtime_error": null,
+    "seed": 101,
+    "state_digest_after": "ce04d6407e1f634db914b7ec2aa634632a7f25a3e8d1811683e88d48c6cfd210",
+    "state_digest_before": "ce04d6407e1f634db914b7ec2aa634632a7f25a3e8d1811683e88d48c6cfd210"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0003-memory_time_shuffled-seed-101.json.gz",
+      "sha256": "576fa9468a3107ca90593794786addcc6ee8a00d3346ee840521584f5ebd6dd0",
+      "size_bytes": 440,
+      "uncompressed_bytes": 587
+    },
+    "condition": "memory_time_shuffled",
+    "experiment_id": "EXP-LOCAL-MEM002-20270101",
+    "metrics": {
+      "accuracy": 0.4583333333333333,
+      "claim_scope": "component_engineering_screen_not_snn_learning",
+      "correct": 11,
+      "delay_ticks": 8,
+      "independent_seed": true,
+      "read_enabled": true,
+      "retrievals": 23,
+      "scientific_evidence": false,
+      "snn_involved": false,
+      "target_leakage": false,
+      "trials": 24,
+      "write_enabled": true
+    },
+    "runtime_error": null,
+    "seed": 101,
+    "state_digest_after": "3fd9e65e32ade7b8dc8f9c37090788c4c72150d914dfa590aac7d35f1e19908d",
+    "state_digest_before": "c1944bf25a31a6f0e4d509228f3ecaca1d1bd9088e65aa625d69feb156ddd2d2"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0004-memory_read_write-seed-102.json.gz",
+      "sha256": "4afc3b1fe1afee8a3d6703eb2d5dc28093f5c7ebf338ea610271e150a4b5139c",
+      "size_bytes": 428,
+      "uncompressed_bytes": 569
+    },
+    "condition": "memory_read_write",
+    "experiment_id": "EXP-LOCAL-MEM002-20270101",
+    "metrics": {
+      "accuracy": 1.0,
+      "claim_scope": "component_engineering_screen_not_snn_learning",
+      "correct": 24,
+      "delay_ticks": 8,
+      "independent_seed": true,
+      "read_enabled": true,
+      "retrievals": 24,
+      "scientific_evidence": false,
+      "snn_involved": false,
+      "target_leakage": false,
+      "trials": 24,
+      "write_enabled": true
+    },
+    "runtime_error": null,
+    "seed": 102,
+    "state_digest_after": "9d7546a6e5c3e1911ff6affc7475a6dc163848e0390732ddda5a47771ee847e8",
+    "state_digest_before": "99c77f9e2c383302cd95af1665a9720e6549e817f4ff72c15192e8c216007d47"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0005-memory_read_off-seed-102.json.gz",
+      "sha256": "7563f056f4f355d411cba0d4e7cf84a1f94c2e8899a7f267588b5da4690fc56f",
+      "size_bytes": 431,
+      "uncompressed_bytes": 568
+    },
+    "condition": "memory_read_off",
+    "experiment_id": "EXP-LOCAL-MEM002-20270101",
+    "metrics": {
+      "accuracy": 0.375,
+      "claim_scope": "component_engineering_screen_not_snn_learning",
+      "correct": 9,
+      "delay_ticks": 8,
+      "independent_seed": true,
+      "read_enabled": false,
+      "retrievals": 0,
+      "scientific_evidence": false,
+      "snn_involved": false,
+      "target_leakage": false,
+      "trials": 24,
+      "write_enabled": true
+    },
+    "runtime_error": null,
+    "seed": 102,
+    "state_digest_after": "7b152d1ea27dd3f764de36e9b13f48178cfb16b46e53c41aeb4d91d0cfb8f026",
+    "state_digest_before": "576c82694cbf87d5002e765e3a67bfc9d31423cc62972442c74cb308fa8cced5"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0006-memory_write_off-seed-102.json.gz",
+      "sha256": "59d68be04446871322271921aeb8e84e7af48e4e9854fcba6efeb8b95a9004ed",
+      "size_bytes": 391,
+      "uncompressed_bytes": 569
+    },
+    "condition": "memory_write_off",
+    "experiment_id": "EXP-LOCAL-MEM002-20270101",
+    "metrics": {
+      "accuracy": 0.375,
+      "claim_scope": "component_engineering_screen_not_snn_learning",
+      "correct": 9,
+      "delay_ticks": 8,
+      "independent_seed": true,
+      "read_enabled": true,
+      "retrievals": 0,
+      "scientific_evidence": false,
+      "snn_involved": false,
+      "target_leakage": false,
+      "trials": 24,
+      "write_enabled": false
+    },
+    "runtime_error": null,
+    "seed": 102,
+    "state_digest_after": "11ef16e75560f08620838bcf465d167182c84745d1ec75c107d8fadd1248ba9a",
+    "state_digest_before": "11ef16e75560f08620838bcf465d167182c84745d1ec75c107d8fadd1248ba9a"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0007-memory_time_shuffled-seed-102.json.gz",
+      "sha256": "3101cc4dfda68f97c08f29b6302cd8230a2b8bb67217be6b938f22259cbb71a7",
+      "size_bytes": 439,
+      "uncompressed_bytes": 587
+    },
+    "condition": "memory_time_shuffled",
+    "experiment_id": "EXP-LOCAL-MEM002-20270101",
+    "metrics": {
+      "accuracy": 0.5416666666666666,
+      "claim_scope": "component_engineering_screen_not_snn_learning",
+      "correct": 13,
+      "delay_ticks": 8,
+      "independent_seed": true,
+      "read_enabled": true,
+      "retrievals": 23,
+      "scientific_evidence": false,
+      "snn_involved": false,
+      "target_leakage": false,
+      "trials": 24,
+      "write_enabled": true
+    },
+    "runtime_error": null,
+    "seed": 102,
+    "state_digest_after": "9f54d8fb64572901496433fa5aec41fff1592836491a6dcd0c86ec020d8cc3a6",
+    "state_digest_before": "4440cbe29ce73492dcbe24cd75bd5185c15271401157429f2d9091793660ce99"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0008-memory_read_write-seed-103.json.gz",
+      "sha256": "fe6911858626903f3d1573708bf5d16948e2f520b62adc35826f8249ca42d9c8",
+      "size_bytes": 427,
+      "uncompressed_bytes": 569
+    },
+    "condition": "memory_read_write",
+    "experiment_id": "EXP-LOCAL-MEM002-20270101",
+    "metrics": {
+      "accuracy": 1.0,
+      "claim_scope": "component_engineering_screen_not_snn_learning",
+      "correct": 24,
+      "delay_ticks": 8,
+      "independent_seed": true,
+      "read_enabled": true,
+      "retrievals": 24,
+      "scientific_evidence": false,
+      "snn_involved": false,
+      "target_leakage": false,
+      "trials": 24,
+      "write_enabled": true
+    },
+    "runtime_error": null,
+    "seed": 103,
+    "state_digest_after": "5fc54d87ca319da52b06ce8e2d4e5c7b75030d9322f37d58aff996677c846486",
+    "state_digest_before": "6d5fd4c7b6bc51f8ae70d99582936c07665419111c5cf2c8e61a65d87c01881f"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0009-memory_read_off-seed-103.json.gz",
+      "sha256": "6d2666d109ec74e286868c0e809f7c2ea69d666a6f4391681176c5bafe998573",
+      "size_bytes": 429,
+      "uncompressed_bytes": 581
+    },
+    "condition": "memory_read_off",
+    "experiment_id": "EXP-LOCAL-MEM002-20270101",
+    "metrics": {
+      "accuracy": 0.3333333333333333,
+      "claim_scope": "component_engineering_screen_not_snn_learning",
+      "correct": 8,
+      "delay_ticks": 8,
+      "independent_seed": true,
+      "read_enabled": false,
+      "retrievals": 0,
+      "scientific_evidence": false,
+      "snn_involved": false,
+      "target_leakage": false,
+      "trials": 24,
+      "write_enabled": true
+    },
+    "runtime_error": null,
+    "seed": 103,
+    "state_digest_after": "a738a3b1fc1ae7685697e805d7196256f78005b5fdbad83d7fa498867a5c8c0c",
+    "state_digest_before": "507c511650b7be831cbca2e46b5fed6d7e9067b341e5cf30ddefbfff8ec89f20"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0010-memory_write_off-seed-103.json.gz",
+      "sha256": "9e740d66b27b9a6145d21ee5963e2924b428b49f236be3f930740ada612e8deb",
+      "size_bytes": 391,
+      "uncompressed_bytes": 582
+    },
+    "condition": "memory_write_off",
+    "experiment_id": "EXP-LOCAL-MEM002-20270101",
+    "metrics": {
+      "accuracy": 0.3333333333333333,
+      "claim_scope": "component_engineering_screen_not_snn_learning",
+      "correct": 8,
+      "delay_ticks": 8,
+      "independent_seed": true,
+      "read_enabled": true,
+      "retrievals": 0,
+      "scientific_evidence": false,
+      "snn_involved": false,
+      "target_leakage": false,
+      "trials": 24,
+      "write_enabled": false
+    },
+    "runtime_error": null,
+    "seed": 103,
+    "state_digest_after": "9065a61df90b72dd2ad34d05270c9ea03ec9b429340069712d0032a2bafed55c",
+    "state_digest_before": "9065a61df90b72dd2ad34d05270c9ea03ec9b429340069712d0032a2bafed55c"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0011-memory_time_shuffled-seed-103.json.gz",
+      "sha256": "9b9d239187e558d96cf045d6f4b396d1c6d457d9c38787d1390c2e70e0b4dbb0",
+      "size_bytes": 440,
+      "uncompressed_bytes": 587
+    },
+    "condition": "memory_time_shuffled",
+    "experiment_id": "EXP-LOCAL-MEM002-20270101",
+    "metrics": {
+      "accuracy": 0.4583333333333333,
+      "claim_scope": "component_engineering_screen_not_snn_learning",
+      "correct": 11,
+      "delay_ticks": 8,
+      "independent_seed": true,
+      "read_enabled": true,
+      "retrievals": 23,
+      "scientific_evidence": false,
+      "snn_involved": false,
+      "target_leakage": false,
+      "trials": 24,
+      "write_enabled": true
+    },
+    "runtime_error": null,
+    "seed": 103,
+    "state_digest_after": "1f41c42339915c5459b57b2522b2c2b01decb9e1d400ace1e44f149d154e3f85",
+    "state_digest_before": "69c8ce4379e17067d189ca7827d35ff6c177eb3966a6b7aef823af054fd044b7"
+  }
+]

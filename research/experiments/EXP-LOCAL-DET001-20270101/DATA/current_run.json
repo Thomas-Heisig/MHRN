@@ -1,0 +1,11 @@
+{
+  "last_archived_run": 11,
+  "raw_artifact": {
+    "format": "json.gz",
+    "path": "DATA/raw/run-0011-recurrence_on_replica_b-seed-103.json.gz",
+    "sha256": "2c47984620a39f530456ee8f33065655139cb722e10327442a965e5416ef2c5c",
+    "size_bytes": 619,
+    "uncompressed_bytes": 1731
+  },
+  "status": "idle"
+}

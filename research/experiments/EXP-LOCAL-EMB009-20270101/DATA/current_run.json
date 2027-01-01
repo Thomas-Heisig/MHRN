@@ -1,0 +1,11 @@
+{
+  "last_archived_run": 11,
+  "raw_artifact": {
+    "format": "json.gz",
+    "path": "DATA/raw/run-0011-shuffled_motor-seed-103.json.gz",
+    "sha256": "be2a064a67b3dde681f7a90addf85902c709b03c923258a30957b59333728033",
+    "size_bytes": 32630,
+    "uncompressed_bytes": 181755
+  },
+  "status": "idle"
+}

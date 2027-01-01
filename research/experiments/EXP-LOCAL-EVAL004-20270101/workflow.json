@@ -1,0 +1,30 @@
+{
+  "experiment_id": "EXP-LOCAL-EVAL004-20270101",
+  "research_question": "RQ-EVAL-004",
+  "hypothesis": "H-EVAL-004-A",
+  "title": "active_scaling_v1 \u2014 RQ-EVAL-004",
+  "conditions": "n128; n1024; n5000; n25000; n100000",
+  "ticks": 32,
+  "ticks_contract": "minimum requested observation window",
+  "seeds": [
+    20001,
+    20002,
+    20003
+  ],
+  "protocol": "active_scaling_v1",
+  "resolved_runner": "run_eval_scaling",
+  "tick_validation": {
+    "status": "NOT_APPLICABLE",
+    "mode": "protocol_defined_internal_trials",
+    "requested_ticks": 32
+  },
+  "notes": "Wiederholung des registrierten historischen Plans EXP-EMP-20260910-028 (damals Koordinatenfehler, 0 Messarme); aktuelle Adresskodierung base256 korrigiert, keine neue \u00c4nderung. Seeds 20001\u201320003, f\u00fcnf Gr\u00f6\u00dfen, 32 interne Ticks (UI-Metadatum 32, historisch null). Serielle CPU-Messung, 1200s Sicherheitsbudget.",
+  "execution": "registered experiment_suite runner",
+  "assistant_policy": "AI is post-hoc interpretation only.",
+  "epistemic_layers": {
+    "ui_state": "operator/dashboard progress only; not a scientific result",
+    "data": "DATA artifacts and deterministic statistics are authoritative run outputs",
+    "evid": "not_created; requires semantic validation, clean freeze and human review",
+    "interpretation": "post-hoc AI or human interpretation; never execution input"
+  }
+}

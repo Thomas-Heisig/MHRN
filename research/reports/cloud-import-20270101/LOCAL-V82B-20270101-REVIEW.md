@@ -1,0 +1,7 @@
+# V82b – Lokale CPU-Replikation, 1. Januar 2027
+
+Thomas-PC, WSL2 Ubuntu, Python 3.12.3, isolierter CPU-Kern, unveränderter Alpha.9-Quellstand `cd2f242636b85256c2de35467c7a684fa70f7309`, abweichende Laufzeitumgebung vom Cloud-Original. Vorlauf: 3.024 native Schritte, alle Fixture-Gates bestanden. Hauptlauf: 12/12 Seeds, 36.288 native Schritte, 3.456 Trainingsepisoden und 2.592 Probeepisoden. Beide Supervisoren exit 0, Quellprüfsummen vor/nach Lauf bestätigt, keine verbleibenden Prozesse, physischer Speicher nie unter Grenzwert.
+
+**Ergebnis:** 48/48 vollständige Muster und 240/240 vorher ungesehene Teilmuster (36/48 Inputs derselben disjunkten Gruppen) exklusiv korrekt erkannt. Primäre 5 Kontrollvergleiche bestanden (Holm-p = 0,00244140625). Ohne Lernen, Sham und Initialgewichte stumm; permutierte Gewichte liefern falsche exklusive Antworten. Alle 14 Rohdateien inkl. Fixture und Abschlussdatei bytegenau identisch zum Cloud-Original; unverändertes Review ergibt exakt dieselben Ergebnisse.
+
+**Einordnung:** echte Replikation nativer beaufsichtigter synaptischer Assoziation auf dem eigenen PC, kein autonomes Boolesches Lernen, keine neuen Musterklassen, keine unabhängige menschliche Begutachtung oder EVID. Lokale Rohdaten und Supervisorbelege: `artifacts/local-replications-20270101/v82b/`. JSON-Vergleichsbericht neben diesem Dokument. Kein neuer offizieller Katalog-ID; 90/110 weiterhin gültig lokal.

@@ -1,0 +1,19 @@
+{
+  "experiment": "EXP-LOCAL-SNN003-20270101",
+  "historical": "EXP-BATCH-20260914074039-04",
+  "local_raw_hashes_verified": 18,
+  "historical_raw_hashes_verified": 18,
+  "exact_metric_matches": 0,
+  "differing_metric_keys": {
+    "network_state_digest_after": 18
+  },
+  "source_dirty": true,
+  "historic_source": {
+    "branch": "main",
+    "commit": "8e096931a779b2d2eb4d010eb20154150b07bbf2",
+    "dirty": true
+  },
+  "same_runner_local_metric_matches": 18,
+  "ticks": 4608,
+  "claim_boundary": "18/18 Metriks\u00e4tze identisch mit lokalem RQ-5D-001 (gleicher Runner/Gitter), daher keine unabh\u00e4ngige Evidenz. 18 \u00d7 256 Ticks. Jeder Arm 3 Spikes, Tiefe 1, keine rekurrenten Ereignisse."
+}

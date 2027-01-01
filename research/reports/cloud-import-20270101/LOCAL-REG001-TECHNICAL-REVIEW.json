@@ -1,0 +1,26 @@
+{
+  "experiment": "EXP-LOCAL-REG001-20270101",
+  "historical": "EXP-BATCH-20260914074039-10",
+  "manifest_status": "completed_valid",
+  "source_runtime": "MATCH",
+  "local_raw_sha_verified": 9,
+  "historical_raw_sha_verified": 9,
+  "metrics_exact": 9,
+  "nominal": {
+    "valence": 1,
+    "safety": 1,
+    "uncertainty": 0.42857142857142855
+  },
+  "chronic_pressure": {
+    "valence": -1,
+    "safety": 0,
+    "uncertainty": 0.42857142857142855
+  },
+  "telemetry_unknown": {
+    "valence": null,
+    "safety": null,
+    "uncertainty": 0.9642857142857143,
+    "activation": null
+  },
+  "interpretation": "Rule-based telemetry mapping maintains missing data as null; functional state labels do not imply affect or cognition."
+}

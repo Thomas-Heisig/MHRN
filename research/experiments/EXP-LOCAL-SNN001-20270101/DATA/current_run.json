@@ -1,0 +1,11 @@
+{
+  "last_archived_run": 19,
+  "raw_artifact": {
+    "format": "json.gz",
+    "path": "DATA/raw/run-0019-tonic_drive-seed-51.json.gz",
+    "sha256": "49e51349ac16059429dd72ab69614988f50e17e38bbbaf4e6eb257e958347895",
+    "size_bytes": 24791,
+    "uncompressed_bytes": 2102894
+  },
+  "status": "idle"
+}

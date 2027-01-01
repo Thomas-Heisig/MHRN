@@ -1,0 +1,97 @@
+{
+  "run_count": 9,
+  "runs": [
+    {
+      "condition": "nominal",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0000-nominal-seed-101.json.gz",
+      "run_index": 0,
+      "seed": 101,
+      "sha256": "ed169e5210060ba7baee9e36e1f451cddaaea2e7037516941937e8e5c631c47f",
+      "size_bytes": 396,
+      "uncompressed_bytes": 948
+    },
+    {
+      "condition": "chronic_pressure",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0001-chronic_pressure-seed-101.json.gz",
+      "run_index": 1,
+      "seed": 101,
+      "sha256": "ea9e5b8b0d1037b11431035f1bad95f531209d30f715476ecf4cce56f7e339e7",
+      "size_bytes": 428,
+      "uncompressed_bytes": 1050
+    },
+    {
+      "condition": "telemetry_unknown",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0002-telemetry_unknown-seed-101.json.gz",
+      "run_index": 2,
+      "seed": 101,
+      "sha256": "cb7f80796e4414bd1e75f4ff71e6e448044944936d16ecb9f6e2ba9f7b9e3a0b",
+      "size_bytes": 419,
+      "uncompressed_bytes": 971
+    },
+    {
+      "condition": "nominal",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0003-nominal-seed-102.json.gz",
+      "run_index": 3,
+      "seed": 102,
+      "sha256": "4caf514cf20b8aa816e92a3628f08c9901f69fa97b4108f34ee65b3b9cbbb297",
+      "size_bytes": 397,
+      "uncompressed_bytes": 948
+    },
+    {
+      "condition": "chronic_pressure",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0004-chronic_pressure-seed-102.json.gz",
+      "run_index": 4,
+      "seed": 102,
+      "sha256": "014b5f60891a2a9b4c96e424131ba9c729a2f5f3b43e478e5faeced6ad57a567",
+      "size_bytes": 428,
+      "uncompressed_bytes": 1050
+    },
+    {
+      "condition": "telemetry_unknown",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0005-telemetry_unknown-seed-102.json.gz",
+      "run_index": 5,
+      "seed": 102,
+      "sha256": "a448981caf7463f8a1d3257a78cfaeaf985144c387b89b30645fd99432e5bfa8",
+      "size_bytes": 420,
+      "uncompressed_bytes": 971
+    },
+    {
+      "condition": "nominal",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0006-nominal-seed-103.json.gz",
+      "run_index": 6,
+      "seed": 103,
+      "sha256": "a913f9c17ff1027b4c725584a211acf6ccb7eb5874ed2993c88e29e224324225",
+      "size_bytes": 397,
+      "uncompressed_bytes": 948
+    },
+    {
+      "condition": "chronic_pressure",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0007-chronic_pressure-seed-103.json.gz",
+      "run_index": 7,
+      "seed": 103,
+      "sha256": "fce8fb3c2a6408c1d997452e5f7efcfa449295410b4ac2ead62c676535bb8586",
+      "size_bytes": 428,
+      "uncompressed_bytes": 1050
+    },
+    {
+      "condition": "telemetry_unknown",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0008-telemetry_unknown-seed-103.json.gz",
+      "run_index": 8,
+      "seed": 103,
+      "sha256": "91a9dee197eae18e99a9ba410e71d4584c987ac47bc3959a7244f12676a44262",
+      "size_bytes": 419,
+      "uncompressed_bytes": 971
+    }
+  ],
+  "schema_version": "2.0",
+  "storage_policy": "immutable_raw_runs_plus_compact_current_experiment"
+}

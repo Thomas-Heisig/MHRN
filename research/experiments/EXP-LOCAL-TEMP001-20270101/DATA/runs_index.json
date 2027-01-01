@@ -1,0 +1,37 @@
+{
+  "run_count": 3,
+  "runs": [
+    {
+      "condition": "fast_medium_slow",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0000-fast_medium_slow-seed-101.json.gz",
+      "run_index": 0,
+      "seed": 101,
+      "sha256": "23428b9a320714a280fe2c4fd6ef008b1d825f36939a964486b31c99bc557312",
+      "size_bytes": 12500,
+      "uncompressed_bytes": 111773
+    },
+    {
+      "condition": "fast_medium_slow",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0001-fast_medium_slow-seed-102.json.gz",
+      "run_index": 1,
+      "seed": 102,
+      "sha256": "b956e421ef4e81d866a20d163979baa4cf02718a3b8fa39c812a08aa219733e4",
+      "size_bytes": 12496,
+      "uncompressed_bytes": 111773
+    },
+    {
+      "condition": "fast_medium_slow",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0002-fast_medium_slow-seed-103.json.gz",
+      "run_index": 2,
+      "seed": 103,
+      "sha256": "15f0746609b0f7146c2bcae7f266a70217cb7c808fc1df8e30549a1beb0f7df4",
+      "size_bytes": 12497,
+      "uncompressed_bytes": 111773
+    }
+  ],
+  "schema_version": "2.0",
+  "storage_policy": "immutable_raw_runs_plus_compact_current_experiment"
+}

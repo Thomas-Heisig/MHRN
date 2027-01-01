@@ -1,0 +1,1 @@
+{"elapsed_seconds": 7.147593799978495, "minimum_physical_free_bytes": 5107322880, "plan_sha256": "3e99fc3b8facefb300ce4a5a122ed797111ed3dfa62ae527cca5c43946c362fe", "preflight_bytes": [5325770752, 5321850880, 5337432064], "protocol": "brian2_single_neuron_v1", "reason": null, "returncode": 0, "source_unchanged": true}

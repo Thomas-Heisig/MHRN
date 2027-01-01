@@ -1,0 +1,16 @@
+{
+  "experiment": "EXP-LOCAL-LIFE001-20270101",
+  "historical": "EXP-BATCH-20260914074039-43",
+  "review_type": "technical_reproduction",
+  "manifest_status": "completed_valid",
+  "local_raw_sha_verified": 20,
+  "historical_raw_sha_verified": 20,
+  "metrics_exact": 20,
+  "seeds": "101-120",
+  "task_successes": 60,
+  "task_instances": 60,
+  "retained_fraction": 1.0,
+  "weight_range": 0.0,
+  "final_mean_weights": 0.5987452014839845,
+  "interpretation": "Independent task instances, no shared-network sequential learning or catastrophic forgetting proof; all metrics identical across seeds; no EVID."
+}

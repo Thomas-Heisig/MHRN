@@ -1,0 +1,42 @@
+{
+  "experiment": "EXP-LOCAL-REC002-20270101",
+  "historical": "EXP-BATCH-20260914074039-42",
+  "manifest_status": "completed_valid",
+  "source_runtime": "MATCH",
+  "local_raw_sha_verified": 80,
+  "historical_raw_sha_verified": 80,
+  "total_ticks": 20480,
+  "metrics_except_end_digest_exact": 80,
+  "end_digest_different": 80,
+  "conditions": [
+    {
+      "delay": 1,
+      "spikes": 33,
+      "last": 62,
+      "rec": 10,
+      "depth": 61
+    },
+    {
+      "delay": 2,
+      "spikes": 102,
+      "last": 252,
+      "rec": 33,
+      "depth": 251
+    },
+    {
+      "delay": 4,
+      "spikes": 87,
+      "last": 251,
+      "rec": 28,
+      "depth": 250
+    },
+    {
+      "delay": 8,
+      "spikes": 61,
+      "last": 245,
+      "rec": 20,
+      "depth": 244
+    }
+  ],
+  "interpretation": "All 20 seeds identical within condition; delay intervention prolongs activity in finite window, not indefinite persistence nor network size scaling."
+}

@@ -1,0 +1,39 @@
+{
+  "timestamp": "2027-01-01T10:50:18.0610797+01:00",
+  "last_boot": "2026-12-14T03:30:51.5650720+01:00",
+  "total_physical_bytes": 33460604928,
+  "available_bytes": 8567160832,
+  "committed_bytes": 57366155264,
+  "commit_limit": 72115310592,
+  "pool_nonpaged_bytes": 8686985216,
+  "pool_paged_bytes": 1865691136,
+  "cache_bytes": 604450816,
+  "standby_bytes": 5687603200,
+  "modified_bytes": 165666816,
+  "pool_tags": {
+    "tags": 3300,
+    "nonpaged_total_bytes": 7811278368,
+    "File": [
+      {
+        "tag": "File",
+        "paged_allocs": 0,
+        "paged_frees": 0,
+        "paged_bytes": 0,
+        "nonpaged_allocs": 3568748302,
+        "nonpaged_frees": 3552480416,
+        "nonpaged_bytes": 6507020096,
+        "nonpaged_diff": 16267886
+      }
+    ]
+  },
+  "model": {
+    "training_episodes": 0,
+    "changed_vs_original": 0,
+    "original_weight_sha256": "cbd320327c7c9fc8aabc95d041445f96e0e6112aff0b19093cd5c3a046d8dcfc",
+    "working_weight_sha256": "cbd320327c7c9fc8aabc95d041445f96e0e6112aff0b19093cd5c3a046d8dcfc"
+  },
+  "mhrn_runtime": "F:\\MHRN-runtime-20261230\\Scripts\\python.exe -m src.main --config F:\\MHRN\\configs\\poc_alpha5_live.yaml --dashboard-host 127.0.0.1 --dashboard-port 52440",
+  "mhrn_workdir": "F:\\MHRN",
+  "model_start": "F:\\MHRN\\artifacts\\local-models-20270101\\mhrn-associative-v0\\Start-Modell.ps1",
+  "running_manifests": []
+}

@@ -1,0 +1,11 @@
+{
+  "last_archived_run": 11,
+  "raw_artifact": {
+    "format": "json.gz",
+    "path": "DATA/raw/run-0011-restored_actuator-seed-103.json.gz",
+    "sha256": "a74c6972f7c06d60a53d64b7de801654868d23a092451d489c22f54ccdbbac7d",
+    "size_bytes": 32685,
+    "uncompressed_bytes": 178633
+  },
+  "status": "idle"
+}

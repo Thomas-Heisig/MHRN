@@ -1,0 +1,602 @@
+[
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0000-sequential_three_task_screen-seed-101.json.gz",
+      "sha256": "200654d71e9474124a5e4b4495e658d60d9ebe0099e2879289dc39e51e4a14f3",
+      "size_bytes": 375,
+      "uncompressed_bytes": 476
+    },
+    "condition": "sequential_three_task_screen",
+    "experiment_id": "EXP-LOCAL-LIFE001-20270101",
+    "metrics": {
+      "interpretation_limit": "independent task instances; precursor screen, not yet shared-network catastrophic-forgetting proof",
+      "retained_success_fraction": 1.0,
+      "task_final_mean_weights": [
+        0.5987452014839845,
+        0.5987452014839845,
+        0.5987452014839845
+      ],
+      "task_successes": [
+        true,
+        true,
+        true
+      ],
+      "weight_range": 0.0
+    },
+    "runtime_error": null,
+    "seed": 101,
+    "state_digest_after": "",
+    "state_digest_before": ""
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0001-sequential_three_task_screen-seed-102.json.gz",
+      "sha256": "9f8de5a80cbb5918274cff15df0f6d5afe59a9498e3e18bc4a981fdbd6b36fc6",
+      "size_bytes": 375,
+      "uncompressed_bytes": 476
+    },
+    "condition": "sequential_three_task_screen",
+    "experiment_id": "EXP-LOCAL-LIFE001-20270101",
+    "metrics": {
+      "interpretation_limit": "independent task instances; precursor screen, not yet shared-network catastrophic-forgetting proof",
+      "retained_success_fraction": 1.0,
+      "task_final_mean_weights": [
+        0.5987452014839845,
+        0.5987452014839845,
+        0.5987452014839845
+      ],
+      "task_successes": [
+        true,
+        true,
+        true
+      ],
+      "weight_range": 0.0
+    },
+    "runtime_error": null,
+    "seed": 102,
+    "state_digest_after": "",
+    "state_digest_before": ""
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0002-sequential_three_task_screen-seed-103.json.gz",
+      "sha256": "4ba88fe4150cd56e3e5abbb24141a898e717316a750dea40e1da34fdb36bc50e",
+      "size_bytes": 375,
+      "uncompressed_bytes": 476
+    },
+    "condition": "sequential_three_task_screen",
+    "experiment_id": "EXP-LOCAL-LIFE001-20270101",
+    "metrics": {
+      "interpretation_limit": "independent task instances; precursor screen, not yet shared-network catastrophic-forgetting proof",
+      "retained_success_fraction": 1.0,
+      "task_final_mean_weights": [
+        0.5987452014839845,
+        0.5987452014839845,
+        0.5987452014839845
+      ],
+      "task_successes": [
+        true,
+        true,
+        true
+      ],
+      "weight_range": 0.0
+    },
+    "runtime_error": null,
+    "seed": 103,
+    "state_digest_after": "",
+    "state_digest_before": ""
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0003-sequential_three_task_screen-seed-104.json.gz",
+      "sha256": "54ccd5256a187e7074952d83799cfdccf5225e84e27053b24e1a3b0ad6bb8922",
+      "size_bytes": 375,
+      "uncompressed_bytes": 476
+    },
+    "condition": "sequential_three_task_screen",
+    "experiment_id": "EXP-LOCAL-LIFE001-20270101",
+    "metrics": {
+      "interpretation_limit": "independent task instances; precursor screen, not yet shared-network catastrophic-forgetting proof",
+      "retained_success_fraction": 1.0,
+      "task_final_mean_weights": [
+        0.5987452014839845,
+        0.5987452014839845,
+        0.5987452014839845
+      ],
+      "task_successes": [
+        true,
+        true,
+        true
+      ],
+      "weight_range": 0.0
+    },
+    "runtime_error": null,
+    "seed": 104,
+    "state_digest_after": "",
+    "state_digest_before": ""
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0004-sequential_three_task_screen-seed-105.json.gz",
+      "sha256": "09404d8fc63828f1fca1a81be05a1029da4ffec9a7f9ff1ac65595e7f3cbf5d7",
+      "size_bytes": 375,
+      "uncompressed_bytes": 476
+    },
+    "condition": "sequential_three_task_screen",
+    "experiment_id": "EXP-LOCAL-LIFE001-20270101",
+    "metrics": {
+      "interpretation_limit": "independent task instances; precursor screen, not yet shared-network catastrophic-forgetting proof",
+      "retained_success_fraction": 1.0,
+      "task_final_mean_weights": [
+        0.5987452014839845,
+        0.5987452014839845,
+        0.5987452014839845
+      ],
+      "task_successes": [
+        true,
+        true,
+        true
+      ],
+      "weight_range": 0.0
+    },
+    "runtime_error": null,
+    "seed": 105,
+    "state_digest_after": "",
+    "state_digest_before": ""
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0005-sequential_three_task_screen-seed-106.json.gz",
+      "sha256": "4a87357957016b0659fdf44438f72b3d0727f434eb7003f429f7088d5dce6552",
+      "size_bytes": 375,
+      "uncompressed_bytes": 476
+    },
+    "condition": "sequential_three_task_screen",
+    "experiment_id": "EXP-LOCAL-LIFE001-20270101",
+    "metrics": {
+      "interpretation_limit": "independent task instances; precursor screen, not yet shared-network catastrophic-forgetting proof",
+      "retained_success_fraction": 1.0,
+      "task_final_mean_weights": [
+        0.5987452014839845,
+        0.5987452014839845,
+        0.5987452014839845
+      ],
+      "task_successes": [
+        true,
+        true,
+        true
+      ],
+      "weight_range": 0.0
+    },
+    "runtime_error": null,
+    "seed": 106,
+    "state_digest_after": "",
+    "state_digest_before": ""
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0006-sequential_three_task_screen-seed-107.json.gz",
+      "sha256": "09d36b0d125ae80675253dd44ee77d7a147a6cd67e66ce5d7992013565d0a064",
+      "size_bytes": 375,
+      "uncompressed_bytes": 476
+    },
+    "condition": "sequential_three_task_screen",
+    "experiment_id": "EXP-LOCAL-LIFE001-20270101",
+    "metrics": {
+      "interpretation_limit": "independent task instances; precursor screen, not yet shared-network catastrophic-forgetting proof",
+      "retained_success_fraction": 1.0,
+      "task_final_mean_weights": [
+        0.5987452014839845,
+        0.5987452014839845,
+        0.5987452014839845
+      ],
+      "task_successes": [
+        true,
+        true,
+        true
+      ],
+      "weight_range": 0.0
+    },
+    "runtime_error": null,
+    "seed": 107,
+    "state_digest_after": "",
+    "state_digest_before": ""
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0007-sequential_three_task_screen-seed-108.json.gz",
+      "sha256": "68ac5173241eb5a9b6733acb40284c964734ba2de3740b89dcd9b75484d72d0a",
+      "size_bytes": 375,
+      "uncompressed_bytes": 476
+    },
+    "condition": "sequential_three_task_screen",
+    "experiment_id": "EXP-LOCAL-LIFE001-20270101",
+    "metrics": {
+      "interpretation_limit": "independent task instances; precursor screen, not yet shared-network catastrophic-forgetting proof",
+      "retained_success_fraction": 1.0,
+      "task_final_mean_weights": [
+        0.5987452014839845,
+        0.5987452014839845,
+        0.5987452014839845
+      ],
+      "task_successes": [
+        true,
+        true,
+        true
+      ],
+      "weight_range": 0.0
+    },
+    "runtime_error": null,
+    "seed": 108,
+    "state_digest_after": "",
+    "state_digest_before": ""
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0008-sequential_three_task_screen-seed-109.json.gz",
+      "sha256": "265091e3d8b9f0f1e9e2bf1ef4dcfd3c17aef2b662b6cca7763caf7c67d696fa",
+      "size_bytes": 375,
+      "uncompressed_bytes": 476
+    },
+    "condition": "sequential_three_task_screen",
+    "experiment_id": "EXP-LOCAL-LIFE001-20270101",
+    "metrics": {
+      "interpretation_limit": "independent task instances; precursor screen, not yet shared-network catastrophic-forgetting proof",
+      "retained_success_fraction": 1.0,
+      "task_final_mean_weights": [
+        0.5987452014839845,
+        0.5987452014839845,
+        0.5987452014839845
+      ],
+      "task_successes": [
+        true,
+        true,
+        true
+      ],
+      "weight_range": 0.0
+    },
+    "runtime_error": null,
+    "seed": 109,
+    "state_digest_after": "",
+    "state_digest_before": ""
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0009-sequential_three_task_screen-seed-110.json.gz",
+      "sha256": "d5ef3552bd2635781820d2b57b1bcbcf7759932c127675243ba10bd1c0ca559f",
+      "size_bytes": 375,
+      "uncompressed_bytes": 476
+    },
+    "condition": "sequential_three_task_screen",
+    "experiment_id": "EXP-LOCAL-LIFE001-20270101",
+    "metrics": {
+      "interpretation_limit": "independent task instances; precursor screen, not yet shared-network catastrophic-forgetting proof",
+      "retained_success_fraction": 1.0,
+      "task_final_mean_weights": [
+        0.5987452014839845,
+        0.5987452014839845,
+        0.5987452014839845
+      ],
+      "task_successes": [
+        true,
+        true,
+        true
+      ],
+      "weight_range": 0.0
+    },
+    "runtime_error": null,
+    "seed": 110,
+    "state_digest_after": "",
+    "state_digest_before": ""
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0010-sequential_three_task_screen-seed-111.json.gz",
+      "sha256": "dcb8159af5b2765eb03a6dd3d6fd55bafe80ce63d1335d0806f4d71babd1a254",
+      "size_bytes": 375,
+      "uncompressed_bytes": 476
+    },
+    "condition": "sequential_three_task_screen",
+    "experiment_id": "EXP-LOCAL-LIFE001-20270101",
+    "metrics": {
+      "interpretation_limit": "independent task instances; precursor screen, not yet shared-network catastrophic-forgetting proof",
+      "retained_success_fraction": 1.0,
+      "task_final_mean_weights": [
+        0.5987452014839845,
+        0.5987452014839845,
+        0.5987452014839845
+      ],
+      "task_successes": [
+        true,
+        true,
+        true
+      ],
+      "weight_range": 0.0
+    },
+    "runtime_error": null,
+    "seed": 111,
+    "state_digest_after": "",
+    "state_digest_before": ""
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0011-sequential_three_task_screen-seed-112.json.gz",
+      "sha256": "23d7a76b57c42600cb0124fe59234954f0466d99d57cd809dc00ca8aed58565b",
+      "size_bytes": 375,
+      "uncompressed_bytes": 476
+    },
+    "condition": "sequential_three_task_screen",
+    "experiment_id": "EXP-LOCAL-LIFE001-20270101",
+    "metrics": {
+      "interpretation_limit": "independent task instances; precursor screen, not yet shared-network catastrophic-forgetting proof",
+      "retained_success_fraction": 1.0,
+      "task_final_mean_weights": [
+        0.5987452014839845,
+        0.5987452014839845,
+        0.5987452014839845
+      ],
+      "task_successes": [
+        true,
+        true,
+        true
+      ],
+      "weight_range": 0.0
+    },
+    "runtime_error": null,
+    "seed": 112,
+    "state_digest_after": "",
+    "state_digest_before": ""
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0012-sequential_three_task_screen-seed-113.json.gz",
+      "sha256": "f612ffbbdc23350e5de04d2470ddd731e81fd8b054a3b3c369e82f8970e8bcbc",
+      "size_bytes": 375,
+      "uncompressed_bytes": 476
+    },
+    "condition": "sequential_three_task_screen",
+    "experiment_id": "EXP-LOCAL-LIFE001-20270101",
+    "metrics": {
+      "interpretation_limit": "independent task instances; precursor screen, not yet shared-network catastrophic-forgetting proof",
+      "retained_success_fraction": 1.0,
+      "task_final_mean_weights": [
+        0.5987452014839845,
+        0.5987452014839845,
+        0.5987452014839845
+      ],
+      "task_successes": [
+        true,
+        true,
+        true
+      ],
+      "weight_range": 0.0
+    },
+    "runtime_error": null,
+    "seed": 113,
+    "state_digest_after": "",
+    "state_digest_before": ""
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0013-sequential_three_task_screen-seed-114.json.gz",
+      "sha256": "6956ea1ffaba1aeedc31a2a42f1203a0fdabeb120e46224ae153350c34b488e3",
+      "size_bytes": 375,
+      "uncompressed_bytes": 476
+    },
+    "condition": "sequential_three_task_screen",
+    "experiment_id": "EXP-LOCAL-LIFE001-20270101",
+    "metrics": {
+      "interpretation_limit": "independent task instances; precursor screen, not yet shared-network catastrophic-forgetting proof",
+      "retained_success_fraction": 1.0,
+      "task_final_mean_weights": [
+        0.5987452014839845,
+        0.5987452014839845,
+        0.5987452014839845
+      ],
+      "task_successes": [
+        true,
+        true,
+        true
+      ],
+      "weight_range": 0.0
+    },
+    "runtime_error": null,
+    "seed": 114,
+    "state_digest_after": "",
+    "state_digest_before": ""
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0014-sequential_three_task_screen-seed-115.json.gz",
+      "sha256": "f5869dd579404aaa15f6c9bbd507e3b5149ab66551993c2be5d937cd3043c773",
+      "size_bytes": 375,
+      "uncompressed_bytes": 476
+    },
+    "condition": "sequential_three_task_screen",
+    "experiment_id": "EXP-LOCAL-LIFE001-20270101",
+    "metrics": {
+      "interpretation_limit": "independent task instances; precursor screen, not yet shared-network catastrophic-forgetting proof",
+      "retained_success_fraction": 1.0,
+      "task_final_mean_weights": [
+        0.5987452014839845,
+        0.5987452014839845,
+        0.5987452014839845
+      ],
+      "task_successes": [
+        true,
+        true,
+        true
+      ],
+      "weight_range": 0.0
+    },
+    "runtime_error": null,
+    "seed": 115,
+    "state_digest_after": "",
+    "state_digest_before": ""
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0015-sequential_three_task_screen-seed-116.json.gz",
+      "sha256": "a0a9fb49e1b88ea38aae253aafd26fe8bfd3a404365b4cea88b9bd34b4b10753",
+      "size_bytes": 375,
+      "uncompressed_bytes": 476
+    },
+    "condition": "sequential_three_task_screen",
+    "experiment_id": "EXP-LOCAL-LIFE001-20270101",
+    "metrics": {
+      "interpretation_limit": "independent task instances; precursor screen, not yet shared-network catastrophic-forgetting proof",
+      "retained_success_fraction": 1.0,
+      "task_final_mean_weights": [
+        0.5987452014839845,
+        0.5987452014839845,
+        0.5987452014839845
+      ],
+      "task_successes": [
+        true,
+        true,
+        true
+      ],
+      "weight_range": 0.0
+    },
+    "runtime_error": null,
+    "seed": 116,
+    "state_digest_after": "",
+    "state_digest_before": ""
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0016-sequential_three_task_screen-seed-117.json.gz",
+      "sha256": "d344fd24f933b5a0064ee616f3d073b490eefbf78ff06050e006c5f407fbdef5",
+      "size_bytes": 375,
+      "uncompressed_bytes": 476
+    },
+    "condition": "sequential_three_task_screen",
+    "experiment_id": "EXP-LOCAL-LIFE001-20270101",
+    "metrics": {
+      "interpretation_limit": "independent task instances; precursor screen, not yet shared-network catastrophic-forgetting proof",
+      "retained_success_fraction": 1.0,
+      "task_final_mean_weights": [
+        0.5987452014839845,
+        0.5987452014839845,
+        0.5987452014839845
+      ],
+      "task_successes": [
+        true,
+        true,
+        true
+      ],
+      "weight_range": 0.0
+    },
+    "runtime_error": null,
+    "seed": 117,
+    "state_digest_after": "",
+    "state_digest_before": ""
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0017-sequential_three_task_screen-seed-118.json.gz",
+      "sha256": "d237f0db0d06cf49bcd1e895253074d9ef833498d00c3c88e1c56032403020c0",
+      "size_bytes": 375,
+      "uncompressed_bytes": 476
+    },
+    "condition": "sequential_three_task_screen",
+    "experiment_id": "EXP-LOCAL-LIFE001-20270101",
+    "metrics": {
+      "interpretation_limit": "independent task instances; precursor screen, not yet shared-network catastrophic-forgetting proof",
+      "retained_success_fraction": 1.0,
+      "task_final_mean_weights": [
+        0.5987452014839845,
+        0.5987452014839845,
+        0.5987452014839845
+      ],
+      "task_successes": [
+        true,
+        true,
+        true
+      ],
+      "weight_range": 0.0
+    },
+    "runtime_error": null,
+    "seed": 118,
+    "state_digest_after": "",
+    "state_digest_before": ""
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0018-sequential_three_task_screen-seed-119.json.gz",
+      "sha256": "5a5a088bf3780bed84954674346708c1caa8a44dd3b90f9c52c7e5c1d55d7f4f",
+      "size_bytes": 375,
+      "uncompressed_bytes": 476
+    },
+    "condition": "sequential_three_task_screen",
+    "experiment_id": "EXP-LOCAL-LIFE001-20270101",
+    "metrics": {
+      "interpretation_limit": "independent task instances; precursor screen, not yet shared-network catastrophic-forgetting proof",
+      "retained_success_fraction": 1.0,
+      "task_final_mean_weights": [
+        0.5987452014839845,
+        0.5987452014839845,
+        0.5987452014839845
+      ],
+      "task_successes": [
+        true,
+        true,
+        true
+      ],
+      "weight_range": 0.0
+    },
+    "runtime_error": null,
+    "seed": 119,
+    "state_digest_after": "",
+    "state_digest_before": ""
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0019-sequential_three_task_screen-seed-120.json.gz",
+      "sha256": "c81a4494a612ef9142392f41da8da53f6e25be9696fee9b9188d910bd99f259a",
+      "size_bytes": 375,
+      "uncompressed_bytes": 476
+    },
+    "condition": "sequential_three_task_screen",
+    "experiment_id": "EXP-LOCAL-LIFE001-20270101",
+    "metrics": {
+      "interpretation_limit": "independent task instances; precursor screen, not yet shared-network catastrophic-forgetting proof",
+      "retained_success_fraction": 1.0,
+      "task_final_mean_weights": [
+        0.5987452014839845,
+        0.5987452014839845,
+        0.5987452014839845
+      ],
+      "task_successes": [
+        true,
+        true,
+        true
+      ],
+      "weight_range": 0.0
+    },
+    "runtime_error": null,
+    "seed": 120,
+    "state_digest_after": "",
+    "state_digest_before": ""
+  }
+]

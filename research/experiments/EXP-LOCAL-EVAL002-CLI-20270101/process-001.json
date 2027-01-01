@@ -1,0 +1,1 @@
+{"elapsed_seconds": 7.132058700080961, "minimum_physical_free_bytes": 6166544384, "plan_sha256": "d5a2a56a2bbc0a691430bf0bbc46a516cea51114b4f07d408db15baf2dd7a8b1", "preflight_bytes": [6213926912, 6212636672, 6219030528], "protocol": "native_association_holdout_v1", "reason": null, "returncode": 0, "source_unchanged": true}

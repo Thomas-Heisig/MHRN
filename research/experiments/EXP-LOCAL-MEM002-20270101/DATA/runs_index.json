@@ -1,0 +1,127 @@
+{
+  "run_count": 12,
+  "runs": [
+    {
+      "condition": "memory_read_write",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0000-memory_read_write-seed-101.json.gz",
+      "run_index": 0,
+      "seed": 101,
+      "sha256": "f0f5168c57e0d6190f9d548066dd918942d56f33097932e9488843c9c12802e7",
+      "size_bytes": 427,
+      "uncompressed_bytes": 569
+    },
+    {
+      "condition": "memory_read_off",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0001-memory_read_off-seed-101.json.gz",
+      "run_index": 1,
+      "seed": 101,
+      "sha256": "cc26b09833bec43f050b70b937a56925352fb85abb9f9c884bb6208ca1e028c6",
+      "size_bytes": 434,
+      "uncompressed_bytes": 582
+    },
+    {
+      "condition": "memory_write_off",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0002-memory_write_off-seed-101.json.gz",
+      "run_index": 2,
+      "seed": 101,
+      "sha256": "2dd749dcefc383ae9344a165a5620ffbae5fde5512bea7497a2276fb80ab034a",
+      "size_bytes": 394,
+      "uncompressed_bytes": 583
+    },
+    {
+      "condition": "memory_time_shuffled",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0003-memory_time_shuffled-seed-101.json.gz",
+      "run_index": 3,
+      "seed": 101,
+      "sha256": "576fa9468a3107ca90593794786addcc6ee8a00d3346ee840521584f5ebd6dd0",
+      "size_bytes": 440,
+      "uncompressed_bytes": 587
+    },
+    {
+      "condition": "memory_read_write",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0004-memory_read_write-seed-102.json.gz",
+      "run_index": 4,
+      "seed": 102,
+      "sha256": "4afc3b1fe1afee8a3d6703eb2d5dc28093f5c7ebf338ea610271e150a4b5139c",
+      "size_bytes": 428,
+      "uncompressed_bytes": 569
+    },
+    {
+      "condition": "memory_read_off",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0005-memory_read_off-seed-102.json.gz",
+      "run_index": 5,
+      "seed": 102,
+      "sha256": "7563f056f4f355d411cba0d4e7cf84a1f94c2e8899a7f267588b5da4690fc56f",
+      "size_bytes": 431,
+      "uncompressed_bytes": 568
+    },
+    {
+      "condition": "memory_write_off",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0006-memory_write_off-seed-102.json.gz",
+      "run_index": 6,
+      "seed": 102,
+      "sha256": "59d68be04446871322271921aeb8e84e7af48e4e9854fcba6efeb8b95a9004ed",
+      "size_bytes": 391,
+      "uncompressed_bytes": 569
+    },
+    {
+      "condition": "memory_time_shuffled",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0007-memory_time_shuffled-seed-102.json.gz",
+      "run_index": 7,
+      "seed": 102,
+      "sha256": "3101cc4dfda68f97c08f29b6302cd8230a2b8bb67217be6b938f22259cbb71a7",
+      "size_bytes": 439,
+      "uncompressed_bytes": 587
+    },
+    {
+      "condition": "memory_read_write",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0008-memory_read_write-seed-103.json.gz",
+      "run_index": 8,
+      "seed": 103,
+      "sha256": "fe6911858626903f3d1573708bf5d16948e2f520b62adc35826f8249ca42d9c8",
+      "size_bytes": 427,
+      "uncompressed_bytes": 569
+    },
+    {
+      "condition": "memory_read_off",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0009-memory_read_off-seed-103.json.gz",
+      "run_index": 9,
+      "seed": 103,
+      "sha256": "6d2666d109ec74e286868c0e809f7c2ea69d666a6f4391681176c5bafe998573",
+      "size_bytes": 429,
+      "uncompressed_bytes": 581
+    },
+    {
+      "condition": "memory_write_off",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0010-memory_write_off-seed-103.json.gz",
+      "run_index": 10,
+      "seed": 103,
+      "sha256": "9e740d66b27b9a6145d21ee5963e2924b428b49f236be3f930740ada612e8deb",
+      "size_bytes": 391,
+      "uncompressed_bytes": 582
+    },
+    {
+      "condition": "memory_time_shuffled",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0011-memory_time_shuffled-seed-103.json.gz",
+      "run_index": 11,
+      "seed": 103,
+      "sha256": "9b9d239187e558d96cf045d6f4b396d1c6d457d9c38787d1390c2e70e0b4dbb0",
+      "size_bytes": 440,
+      "uncompressed_bytes": 587
+    }
+  ],
+  "schema_version": "2.0",
+  "storage_policy": "immutable_raw_runs_plus_compact_current_experiment"
+}

@@ -1,0 +1,39 @@
+{
+  "experiment_id": "EXP-LOCAL-PERF001-20270101",
+  "research_question": "RQ-PERF-001",
+  "hypothesis": "H-PERF-001-A",
+  "title": "subsystem_performance_v1 \u2014 RQ-PERF-001",
+  "conditions": "subsystem_profile (comparison)",
+  "ticks": 10000,
+  "ticks_contract": "minimum requested observation window",
+  "seeds": [
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110
+  ],
+  "protocol": "subsystem_performance_v1",
+  "resolved_runner": "run_performance_profile",
+  "tick_validation": {
+    "status": "SATISFIED",
+    "mode": "minimum_per_run",
+    "requested_ticks": 10000,
+    "observed_min": 10000,
+    "observed_max": 10000
+  },
+  "notes": "Technische Wiederholung von EXP-BATCH-20260914074039-41, Seeds 101\u2013110, 10000 Ticks, registriertes Subsystem-Profil; Zeitmessung ist hardware- und lastabh\u00e4ngig.",
+  "execution": "registered experiment_suite runner",
+  "assistant_policy": "AI is post-hoc interpretation only.",
+  "epistemic_layers": {
+    "ui_state": "operator/dashboard progress only; not a scientific result",
+    "data": "DATA artifacts and deterministic statistics are authoritative run outputs",
+    "evid": "not_created; requires semantic validation, clean freeze and human review",
+    "interpretation": "post-hoc AI or human interpretation; never execution input"
+  }
+}

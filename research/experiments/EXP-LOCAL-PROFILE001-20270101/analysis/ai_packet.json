@@ -1,0 +1,2916 @@
+{
+  "ai_input_policy": "compact_only_raw_on_explicit_deterministic_extract",
+  "generated_by": "deterministic_research_data_v2",
+  "limits": {
+    "ai_packet_max_bytes": 1000000,
+    "run_summary_max_bytes": 5000000,
+    "sequence_preview_items": 16
+  },
+  "raw_index": {
+    "path": "DATA/runs_index.json",
+    "run_count": 12,
+    "sha256": "7cbcf67e1e08990774901d35a31fa59cd7e2d01c2a5fdce532f7c1f6b0f466b3"
+  },
+  "run_count": 12,
+  "run_preview": [
+    {
+      "_raw_artifact": {
+        "format": "json.gz",
+        "path": "DATA/raw/run-0000-fixed_low_exploration-seed-101.json.gz",
+        "sha256": "38725b80a54f7052476e482012d55f726ffccba73f719057e6e3d7805984c0e4",
+        "size_bytes": 675,
+        "uncompressed_bytes": 1242
+      },
+      "condition": "fixed_low_exploration",
+      "experiment_id": "EXP-LOCAL-PROFILE001-20270101",
+      "metrics": {
+        "accuracy": 0.525,
+        "behavioral_causal_path": "BehaviorProfile.select_action",
+        "claim_scope": "component_engineering_screen_not_snn_learning",
+        "correct": 21,
+        "final_profile": {
+          "disposition": {
+            "cost_weight": 0.5,
+            "exploration": 0.0,
+            "novelty_response": 0.5,
+            "persistence": 0.5,
+            "strategy_switching": 0.3
+          },
+          "initial": {
+            "cost_weight": 0.5,
+            "exploration": 0.0,
+            "novelty_response": 0.5,
+            "persistence": 0.5,
+            "strategy_switching": 0.3
+          },
+          "integrity_digest": "1fade63cd4b73fe87e9e9fc49f4bd52081af7c793f114773e3e47faccf02abab",
+          "max_update_log": 256,
+          "owner": "profiles.behavior",
+          "profile_id": "WESEN-0101",
+          "schema_version": 1,
+          "situational": {
+            "cost_weight": 0.0,
+            "exploration": 0.0,
+            "novelty_response": 0.0,
+            "persistence": 0.0,
+            "strategy_switching": 0.0
+          },
+          "update_log": [],
+          "update_rate": 0.05
+        },
+        "psychological_personality_claim": false,
+        "scientific_evidence": false,
+        "selection_digest": "7de996a9c27cfc0d7d57c35768127f359bc41a6e6272eb1ade5f642a3023c735",
+        "snn_involved": false,
+        "trials": 40,
+        "update_count": 0
+      },
+      "runtime_error": null,
+      "seed": 101,
+      "state_digest_after": "e7af0ebc5b6b3061d398b4215fb488c5e73f9e6a3d726d20df69eb14660c0ec0",
+      "state_digest_before": "e7af0ebc5b6b3061d398b4215fb488c5e73f9e6a3d726d20df69eb14660c0ec0"
+    },
+    {
+      "_raw_artifact": {
+        "format": "json.gz",
+        "path": "DATA/raw/run-0001-fixed_high_exploration-seed-101.json.gz",
+        "sha256": "d3e977b271db3a2d385ab07e6c15352e06da95c3eb3f79291d095ce663e24982",
+        "size_bytes": 681,
+        "uncompressed_bytes": 1243
+      },
+      "condition": "fixed_high_exploration",
+      "experiment_id": "EXP-LOCAL-PROFILE001-20270101",
+      "metrics": {
+        "accuracy": 0.425,
+        "behavioral_causal_path": "BehaviorProfile.select_action",
+        "claim_scope": "component_engineering_screen_not_snn_learning",
+        "correct": 17,
+        "final_profile": {
+          "disposition": {
+            "cost_weight": 0.5,
+            "exploration": 1.0,
+            "novelty_response": 0.5,
+            "persistence": 0.5,
+            "strategy_switching": 0.3
+          },
+          "initial": {
+            "cost_weight": 0.5,
+            "exploration": 1.0,
+            "novelty_response": 0.5,
+            "persistence": 0.5,
+            "strategy_switching": 0.3
+          },
+          "integrity_digest": "97abee277ea71730fcecc8d136d4f4ac78d7e7d39426af32405a021a636e5b6d",
+          "max_update_log": 256,
+          "owner": "profiles.behavior",
+          "profile_id": "WESEN-0101",
+          "schema_version": 1,
+          "situational": {
+            "cost_weight": 0.0,
+            "exploration": 0.0,
+            "novelty_response": 0.0,
+            "persistence": 0.0,
+            "strategy_switching": 0.0
+          },
+          "update_log": [],
+          "update_rate": 0.05
+        },
+        "psychological_personality_claim": false,
+        "scientific_evidence": false,
+        "selection_digest": "3e794a1ef43b17cd54a66d56f21bee1da7e54237112de1f82281a295e82bfe5e",
+        "snn_involved": false,
+        "trials": 40,
+        "update_count": 0
+      },
+      "runtime_error": null,
+      "seed": 101,
+      "state_digest_after": "a9ca2b496ca8769a62039c623fdc089b6f8320dce490ad6438001db6ecae7da4",
+      "state_digest_before": "a9ca2b496ca8769a62039c623fdc089b6f8320dce490ad6438001db6ecae7da4"
+    },
+    {
+      "_raw_artifact": {
+        "format": "json.gz",
+        "path": "DATA/raw/run-0002-adaptive-seed-101.json.gz",
+        "sha256": "ce77e1bb3c2d992e281b294c1896c1b35c11233c67f917a114486e7e369fc131",
+        "size_bytes": 2003,
+        "uncompressed_bytes": 16842
+      },
+      "condition": "adaptive",
+      "experiment_id": "EXP-LOCAL-PROFILE001-20270101",
+      "metrics": {
+        "accuracy": 0.6,
+        "behavioral_causal_path": "BehaviorProfile.select_action",
+        "claim_scope": "component_engineering_screen_not_snn_learning",
+        "correct": 24,
+        "final_profile": {
+          "disposition": {
+            "cost_weight": 0.5,
+            "exploration": 0.35,
+            "novelty_response": 0.5,
+            "persistence": 0.3998044529540895,
+            "strategy_switching": 0.37410202164106887
+          },
+          "initial": {
+            "cost_weight": 0.5,
+            "exploration": 0.35,
+            "novelty_response": 0.5,
+            "persistence": 0.5,
+            "strategy_switching": 0.3
+          },
+          "integrity_digest": "c585c92a70f298149bb89472fea8b773e5180de4a7f14033e148ac49fc532c8e",
+          "max_update_log": 256,
+          "owner": "profiles.behavior",
+          "profile_id": "WESEN-0101",
+          "schema_version": 1,
+          "situational": {
+            "cost_weight": 0.0,
+            "exploration": 0.0,
+            "novelty_response": 0.0,
+            "persistence": 0.2,
+            "strategy_switching": 0.0
+          },
+          "update_log": {
+            "_projection": "bounded_sequence",
+            "head": [
+              {
+                "after": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.475,
+                  "strategy_switching": 0.285
+                },
+                "before": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.5,
+                  "strategy_switching": 0.3
+                },
+                "rule": "bounded_ema_to_outcome_target_v1",
+                "source": "registered_profile_control",
+                "success": true,
+                "tick": 1
+              },
+              {
+                "after": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.45125,
+                  "strategy_switching": 0.27075
+                },
+                "before": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.475,
+                  "strategy_switching": 0.285
+                },
+                "rule": "bounded_ema_to_outcome_target_v1",
+                "source": "registered_profile_control",
+                "success": true,
+                "tick": 2
+              },
+              {
+                "after": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.4786875,
+                  "strategy_switching": 0.3072125
+                },
+                "before": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.45125,
+                  "strategy_switching": 0.27075
+                },
+                "rule": "bounded_ema_to_outcome_target_v1",
+                "source": "registered_profile_control",
+                "success": false,
+                "tick": 3
+              },
+              {
+                "after": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.504753125,
+                  "strategy_switching": 0.341851875
+                },
+                "before": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.4786875,
+                  "strategy_switching": 0.3072125
+                },
+                "rule": "bounded_ema_to_outcome_target_v1",
+                "source": "registered_profile_control",
+                "success": false,
+                "tick": 4
+              },
+              {
+                "after": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.52951546875,
+                  "strategy_switching": 0.37475928125
+                },
+                "before": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.504753125,
+                  "strategy_switching": 0.341851875
+                },
+                "rule": "bounded_ema_to_outcome_target_v1",
+                "source": "registered_profile_control",
+                "success": false,
+                "tick": 5
+              },
+              {
+                "after": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.5030396953125,
+                  "strategy_switching": 0.3560213171875
+                },
+                "before": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.52951546875,
+                  "strategy_switching": 0.37475928125
+                },
+                "rule": "bounded_ema_to_outcome_target_v1",
+                "source": "registered_profile_control",
+                "success": true,
+                "tick": 6
+              },
+              {
+                "after": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.477887710546875,
+                  "strategy_switching": 0.338220251328125
+                },
+                "before": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.5030396953125,
+                  "strategy_switching": 0.3560213171875
+                },
+                "rule": "bounded_ema_to_outcome_target_v1",
+                "source": "registered_profile_control",
+                "success": true,
+                "tick": 7
+              },
+              {
+                "after": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.45399332501953127,
+                  "strategy_switching": 0.32130923876171874
+                },
+                "before": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.477887710546875,
+                  "strategy_switching": 0.338220251328125
+                },
+                "rule": "bounded_ema_to_outcome_target_v1",
+                "source": "registered_profile_control",
+                "success": true,
+                "tick": 8
+              },
+              {
+                "after": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.4312936587685547,
+                  "strategy_switching": 0.3052437768236328
+                },
+                "before": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.45399332501953127,
+                  "strategy_switching": 0.32130923876171874
+                },
+                "rule": "bounded_ema_to_outcome_target_v1",
+                "source": "registered_profile_control",
+                "success": true,
+                "tick": 9
+              },
+              {
+                "after": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.40972897583012696,
+                  "strategy_switching": 0.28998158798245116
+                },
+                "before": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.4312936587685547,
+                  "strategy_switching": 0.3052437768236328
+                },
+                "rule": "bounded_ema_to_outcome_target_v1",
+                "source": "registered_profile_control",
+                "success": true,
+                "tick": 10
+              },
+              {
+                "after": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.3892425270386206,
+                  "strategy_switching": 0.2754825085833286
+                },
+                "before": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.40972897583012696,
+                  "strategy_switching": 0.28998158798245116
+                },
+                "rule": "bounded_ema_to_outcome_target_v1",
+                "source": "registered_profile_control",
+                "success": true,
+                "tick": 11
+              },
+              {
+                "after": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.4197804006866896,
+                  "strategy_switching": 0.3117083831541622
+                },
+                "before": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.3892425270386206,
+                  "strategy_switching": 0.2754825085833286
+                },
+                "rule": "bounded_ema_to_outcome_target_v1",
+                "source": "registered_profile_control",
+                "success": false,
+                "tick": 12
+              },
+              {
+                "after": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.3987913806523551,
+                  "strategy_switching": 0.2961229639964541
+                },
+                "before": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.4197804006866896,
+                  "strategy_switching": 0.3117083831541622
+                },
+                "rule": "bounded_ema_to_outcome_target_v1",
+                "source": "registered_profile_control",
+                "success": true,
+                "tick": 13
+              },
+              {
+                "after": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.42885181161973734,
+                  "strategy_switching": 0.3313168157966314
+                },
+                "before": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.3987913806523551,
+                  "strategy_switching": 0.2961229639964541
+                },
+                "rule": "bounded_ema_to_outcome_target_v1",
+                "source": "registered_profile_control",
+                "success": false,
+                "tick": 14
+              },
+              {
+                "after": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.4074092210387505,
+                  "strategy_switching": 0.3147509750067998
+                },
+                "before": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.42885181161973734,
+                  "strategy_switching": 0.3313168157966314
+                },
+                "rule": "bounded_ema_to_outcome_target_v1",
+                "source": "registered_profile_control",
+                "success": true,
+                "tick": 15
+              },
+              {
+                "after": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.43703875998681296,
+                  "strategy_switching": 0.3490134262564598
+                },
+                "before": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.4074092210387505,
+                  "strategy_switching": 0.3147509750067998
+                },
+                "rule": "bounded_ema_to_outcome_target_v1",
+                "source": "registered_profile_control",
+                "success": false,
+                "tick": 16
+              }
+            ],
+            "item_count": 40,
+            "tail": [
+              {
+                "after": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.4352972389479172,
+                  "strategy_switching": 0.3798193243235505
+                },
+                "before": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.458207619945176,
+                  "strategy_switching": 0.3998098150774215
+                },
+                "rule": "bounded_ema_to_outcome_target_v1",
+                "source": "registered_profile_control",
+                "success": true,
+                "tick": 25
+              },
+              {
+                "after": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.46353237700052136,
+                  "strategy_switching": 0.41082835810737295
+                },
+                "before": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.4352972389479172,
+                  "strategy_switching": 0.3798193243235505
+                },
+                "rule": "bounded_ema_to_outcome_target_v1",
+                "source": "registered_profile_control",
+                "success": false,
+                "tick": 26
+              },
+              {
+                "after": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.44035575815049527,
+                  "strategy_switching": 0.3902869402020043
+                },
+                "before": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.46353237700052136,
+                  "strategy_switching": 0.41082835810737295
+                },
+                "rule": "bounded_ema_to_outcome_target_v1",
+                "source": "registered_profile_control",
+                "success": true,
+                "tick": 27
+              },
+              {
+                "after": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.4683379702429705,
+                  "strategy_switching": 0.4207725931919041
+                },
+                "before": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.44035575815049527,
+                  "strategy_switching": 0.3902869402020043
+                },
+                "rule": "bounded_ema_to_outcome_target_v1",
+                "source": "registered_profile_control",
+                "success": false,
+                "tick": 28
+              },
+              {
+                "after": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.444921071730822,
+                  "strategy_switching": 0.3997339635323089
+                },
+                "before": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.4683379702429705,
+                  "strategy_switching": 0.4207725931919041
+                },
+                "rule": "bounded_ema_to_outcome_target_v1",
+                "source": "registered_profile_control",
+                "success": true,
+                "tick": 29
+              },
+              {
+                "after": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.4726750181442809,
+                  "strategy_switching": 0.42974726535569346
+                },
+                "before": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.444921071730822,
+                  "strategy_switching": 0.3997339635323089
+                },
+                "rule": "bounded_ema_to_outcome_target_v1",
+                "source": "registered_profile_control",
+                "success": false,
+                "tick": 30
+              },
+              {
+                "after": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.4490412672370669,
+                  "strategy_switching": 0.4082599020879088
+                },
+                "before": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.4726750181442809,
+                  "strategy_switching": 0.42974726535569346
+                },
+                "rule": "bounded_ema_to_outcome_target_v1",
+                "source": "registered_profile_control",
+                "success": true,
+                "tick": 31
+              },
+              {
+                "after": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.42658920387521354,
+                  "strategy_switching": 0.3878469069835134
+                },
+                "before": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.4490412672370669,
+                  "strategy_switching": 0.4082599020879088
+                },
+                "rule": "bounded_ema_to_outcome_target_v1",
+                "source": "registered_profile_control",
+                "success": true,
+                "tick": 32
+              },
+              {
+                "after": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.4552597436814529,
+                  "strategy_switching": 0.4184545616343377
+                },
+                "before": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.42658920387521354,
+                  "strategy_switching": 0.3878469069835134
+                },
+                "rule": "bounded_ema_to_outcome_target_v1",
+                "source": "registered_profile_control",
+                "success": false,
+                "tick": 33
+              },
+              {
+                "after": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.4824967564973802,
+                  "strategy_switching": 0.44753183355262083
+                },
+                "before": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.4552597436814529,
+                  "strategy_switching": 0.4184545616343377
+                },
+                "rule": "bounded_ema_to_outcome_target_v1",
+                "source": "registered_profile_control",
+                "success": false,
+                "tick": 34
+              },
+              {
+                "after": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.4583719186725112,
+                  "strategy_switching": 0.42515524187498976
+                },
+                "before": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.4824967564973802,
+                  "strategy_switching": 0.44753183355262083
+                },
+                "rule": "bounded_ema_to_outcome_target_v1",
+                "source": "registered_profile_control",
+                "success": true,
+                "tick": 35
+              },
+              {
+                "after": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.43545332273888565,
+                  "strategy_switching": 0.4038974797812403
+                },
+                "before": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.4583719186725112,
+                  "strategy_switching": 0.42515524187498976
+                },
+                "rule": "bounded_ema_to_outcome_target_v1",
+                "source": "registered_profile_control",
+                "success": true,
+                "tick": 36
+              },
+              {
+                "after": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.41368065660194137,
+                  "strategy_switching": 0.3837026057921783
+                },
+                "before": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.43545332273888565,
+                  "strategy_switching": 0.4038974797812403
+                },
+                "rule": "bounded_ema_to_outcome_target_v1",
+                "source": "registered_profile_control",
+                "success": true,
+                "tick": 37
+              },
+              {
+                "after": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.4429966237718443,
+                  "strategy_switching": 0.4145174755025694
+                },
+                "before": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.41368065660194137,
+                  "strategy_switching": 0.3837026057921783
+                },
+                "rule": "bounded_ema_to_outcome_target_v1",
+                "source": "registered_profile_control",
+                "success": false,
+                "tick": 38
+              },
+              {
+                "after": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.4208467925832521,
+                  "strategy_switching": 0.39379160172744093
+                },
+                "before": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.4429966237718443,
+                  "strategy_switching": 0.4145174755025694
+                },
+                "rule": "bounded_ema_to_outcome_target_v1",
+                "source": "registered_profile_control",
+                "success": true,
+                "tick": 39
+              },
+              {
+                "after": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.3998044529540895,
+                  "strategy_switching": 0.37410202164106887
+                },
+                "before": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.4208467925832521,
+                  "strategy_switching": 0.39379160172744093
+                },
+                "rule": "bounded_ema_to_outcome_target_v1",
+                "source": "registered_profile_control",
+                "success": true,
+                "tick": 40
+              }
+            ]
+          },
+          "update_rate": 0.05
+        },
+        "psychological_personality_claim": false,
+        "scientific_evidence": false,
+        "selection_digest": "bf2da6a78f2688d0a57076f8d3c8482982d8ff23c73ec58ec0ca266a777d377b",
+        "snn_involved": false,
+        "trials": 40,
+        "update_count": 40
+      },
+      "runtime_error": null,
+      "seed": 101,
+      "state_digest_after": "a2ac982dc5f71ad5145b83666ce440aaef16e85ecec48f0b3815b8221e009410",
+      "state_digest_before": "e4a65b7c3ced2040a6c3e925eb5c410c7808ee5024a98abe30580ca94b4c8d93"
+    },
+    {
+      "_raw_artifact": {
+        "format": "json.gz",
+        "path": "DATA/raw/run-0003-shuffled_profile-seed-101.json.gz",
+        "sha256": "351d6d41f40384960483c3a280ef90211c8a2f0c1158ff7f973cb1da3716f964",
+        "size_bytes": 669,
+        "uncompressed_bytes": 1239
+      },
+      "condition": "shuffled_profile",
+      "experiment_id": "EXP-LOCAL-PROFILE001-20270101",
+      "metrics": {
+        "accuracy": 0.675,
+        "behavioral_causal_path": "BehaviorProfile.select_action",
+        "claim_scope": "component_engineering_screen_not_snn_learning",
+        "correct": 27,
+        "final_profile": {
+          "disposition": {
+            "cost_weight": 0.5,
+            "exploration": 0.35,
+            "novelty_response": 0.5,
+            "persistence": 0.5,
+            "strategy_switching": 0.3
+          },
+          "initial": {
+            "cost_weight": 0.5,
+            "exploration": 0.35,
+            "novelty_response": 0.5,
+            "persistence": 0.5,
+            "strategy_switching": 0.3
+          },
+          "integrity_digest": "7cf23d0d7f40a36f768cd0a91b6a91c3d5d2a1edf42c3ef30a9927e43780a1ad",
+          "max_update_log": 256,
+          "owner": "profiles.behavior",
+          "profile_id": "WESEN-0101",
+          "schema_version": 1,
+          "situational": {
+            "cost_weight": 0.0,
+            "exploration": 0.0,
+            "novelty_response": 0.0,
+            "persistence": 0.0,
+            "strategy_switching": 0.0
+          },
+          "update_log": [],
+          "update_rate": 0.05
+        },
+        "psychological_personality_claim": false,
+        "scientific_evidence": false,
+        "selection_digest": "ceadccf9ee8f2adc4ffa1dd6f901462eea48a433b950ca164e0b60ba198f1cec",
+        "snn_involved": false,
+        "trials": 40,
+        "update_count": 0
+      },
+      "runtime_error": null,
+      "seed": 101,
+      "state_digest_after": "e4a65b7c3ced2040a6c3e925eb5c410c7808ee5024a98abe30580ca94b4c8d93",
+      "state_digest_before": "e4a65b7c3ced2040a6c3e925eb5c410c7808ee5024a98abe30580ca94b4c8d93"
+    },
+    {
+      "_raw_artifact": {
+        "format": "json.gz",
+        "path": "DATA/raw/run-0004-fixed_low_exploration-seed-102.json.gz",
+        "sha256": "43d1ba701f1a5f62821d6a4cc202d2c838c76bbaa7067391b0ce9a8e6563cfc7",
+        "size_bytes": 676,
+        "uncompressed_bytes": 1242
+      },
+      "condition": "fixed_low_exploration",
+      "experiment_id": "EXP-LOCAL-PROFILE001-20270101",
+      "metrics": {
+        "accuracy": 0.575,
+        "behavioral_causal_path": "BehaviorProfile.select_action",
+        "claim_scope": "component_engineering_screen_not_snn_learning",
+        "correct": 23,
+        "final_profile": {
+          "disposition": {
+            "cost_weight": 0.5,
+            "exploration": 0.0,
+            "novelty_response": 0.5,
+            "persistence": 0.5,
+            "strategy_switching": 0.3
+          },
+          "initial": {
+            "cost_weight": 0.5,
+            "exploration": 0.0,
+            "novelty_response": 0.5,
+            "persistence": 0.5,
+            "strategy_switching": 0.3
+          },
+          "integrity_digest": "d2d6ff2c641265f3c1f1d8b7ca0626092fede2178cac935831d48d160c33b095",
+          "max_update_log": 256,
+          "owner": "profiles.behavior",
+          "profile_id": "WESEN-0102",
+          "schema_version": 1,
+          "situational": {
+            "cost_weight": 0.0,
+            "exploration": 0.0,
+            "novelty_response": 0.0,
+            "persistence": 0.0,
+            "strategy_switching": 0.0
+          },
+          "update_log": [],
+          "update_rate": 0.05
+        },
+        "psychological_personality_claim": false,
+        "scientific_evidence": false,
+        "selection_digest": "7de996a9c27cfc0d7d57c35768127f359bc41a6e6272eb1ade5f642a3023c735",
+        "snn_involved": false,
+        "trials": 40,
+        "update_count": 0
+      },
+      "runtime_error": null,
+      "seed": 102,
+      "state_digest_after": "2576b15c0acb92079894ad3a5d965a6b71da0024fbbeae14a1c904f09bcff3aa",
+      "state_digest_before": "2576b15c0acb92079894ad3a5d965a6b71da0024fbbeae14a1c904f09bcff3aa"
+    },
+    {
+      "_raw_artifact": {
+        "format": "json.gz",
+        "path": "DATA/raw/run-0005-fixed_high_exploration-seed-102.json.gz",
+        "sha256": "58da4810ea2083c411f349f05c652d7f4c6eac32439305ff346883597a3df133",
+        "size_bytes": 679,
+        "uncompressed_bytes": 1243
+      },
+      "condition": "fixed_high_exploration",
+      "experiment_id": "EXP-LOCAL-PROFILE001-20270101",
+      "metrics": {
+        "accuracy": 0.475,
+        "behavioral_causal_path": "BehaviorProfile.select_action",
+        "claim_scope": "component_engineering_screen_not_snn_learning",
+        "correct": 19,
+        "final_profile": {
+          "disposition": {
+            "cost_weight": 0.5,
+            "exploration": 1.0,
+            "novelty_response": 0.5,
+            "persistence": 0.5,
+            "strategy_switching": 0.3
+          },
+          "initial": {
+            "cost_weight": 0.5,
+            "exploration": 1.0,
+            "novelty_response": 0.5,
+            "persistence": 0.5,
+            "strategy_switching": 0.3
+          },
+          "integrity_digest": "29255a2ec3b511f01f0f8f69fd06264abe0d6f604fcae8303e7172199db32d34",
+          "max_update_log": 256,
+          "owner": "profiles.behavior",
+          "profile_id": "WESEN-0102",
+          "schema_version": 1,
+          "situational": {
+            "cost_weight": 0.0,
+            "exploration": 0.0,
+            "novelty_response": 0.0,
+            "persistence": 0.0,
+            "strategy_switching": 0.0
+          },
+          "update_log": [],
+          "update_rate": 0.05
+        },
+        "psychological_personality_claim": false,
+        "scientific_evidence": false,
+        "selection_digest": "3e794a1ef43b17cd54a66d56f21bee1da7e54237112de1f82281a295e82bfe5e",
+        "snn_involved": false,
+        "trials": 40,
+        "update_count": 0
+      },
+      "runtime_error": null,
+      "seed": 102,
+      "state_digest_after": "8e59f35f345915972fdb1fff3652ea65322931e8727275a5dc48dedf800a885f",
+      "state_digest_before": "8e59f35f345915972fdb1fff3652ea65322931e8727275a5dc48dedf800a885f"
+    },
+    {
+      "_raw_artifact": {
+        "format": "json.gz",
+        "path": "DATA/raw/run-0006-adaptive-seed-102.json.gz",
+        "sha256": "9d65aad4da84c72e0ff52c0a2ca54d168d37443bc7cb4cb21471f490b7f8060d",
+        "size_bytes": 2020,
+        "uncompressed_bytes": 16881
+      },
+      "condition": "adaptive",
+      "experiment_id": "EXP-LOCAL-PROFILE001-20270101",
+      "metrics": {
+        "accuracy": 0.55,
+        "behavioral_causal_path": "BehaviorProfile.select_action",
+        "claim_scope": "component_engineering_screen_not_snn_learning",
+        "correct": 22,
+        "final_profile": {
+          "disposition": {
+            "cost_weight": 0.5,
+            "exploration": 0.35,
+            "novelty_response": 0.5,
+            "persistence": 0.5148213598676634,
+            "strategy_switching": 0.4891189285546428
+          },
+          "initial": {
+            "cost_weight": 0.5,
+            "exploration": 0.35,
+            "novelty_response": 0.5,
+            "persistence": 0.5,
+            "strategy_switching": 0.3
+          },
+          "integrity_digest": "5646fac9f92d3c45b952bd6f8b47096676e029cf600b71a2ade7c326606a066f",
+          "max_update_log": 256,
+          "owner": "profiles.behavior",
+          "profile_id": "WESEN-0102",
+          "schema_version": 1,
+          "situational": {
+            "cost_weight": 0.0,
+            "exploration": 0.0,
+            "novelty_response": 0.0,
+            "persistence": 0.6,
+            "strategy_switching": 0.2
+          },
+          "update_log": {
+            "_projection": "bounded_sequence",
+            "head": [
+              {
+                "after": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.475,
+                  "strategy_switching": 0.285
+                },
+                "before": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.5,
+                  "strategy_switching": 0.3
+                },
+                "rule": "bounded_ema_to_outcome_target_v1",
+                "source": "registered_profile_control",
+                "success": true,
+                "tick": 1
+              },
+              {
+                "after": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.45125,
+                  "strategy_switching": 0.27075
+                },
+                "before": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.475,
+                  "strategy_switching": 0.285
+                },
+                "rule": "bounded_ema_to_outcome_target_v1",
+                "source": "registered_profile_control",
+                "success": true,
+                "tick": 2
+              },
+              {
+                "after": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.4786875,
+                  "strategy_switching": 0.3072125
+                },
+                "before": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.45125,
+                  "strategy_switching": 0.27075
+                },
+                "rule": "bounded_ema_to_outcome_target_v1",
+                "source": "registered_profile_control",
+                "success": false,
+                "tick": 3
+              },
+              {
+                "after": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.454753125,
+                  "strategy_switching": 0.291851875
+                },
+                "before": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.4786875,
+                  "strategy_switching": 0.3072125
+                },
+                "rule": "bounded_ema_to_outcome_target_v1",
+                "source": "registered_profile_control",
+                "success": true,
+                "tick": 4
+              },
+              {
+                "after": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.43201546874999996,
+                  "strategy_switching": 0.27725928125
+                },
+                "before": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.454753125,
+                  "strategy_switching": 0.291851875
+                },
+                "rule": "bounded_ema_to_outcome_target_v1",
+                "source": "registered_profile_control",
+                "success": true,
+                "tick": 5
+              },
+              {
+                "after": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.46041469531249996,
+                  "strategy_switching": 0.3133963171875
+                },
+                "before": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.43201546874999996,
+                  "strategy_switching": 0.27725928125
+                },
+                "rule": "bounded_ema_to_outcome_target_v1",
+                "source": "registered_profile_control",
+                "success": false,
+                "tick": 6
+              },
+              {
+                "after": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.43739396054687496,
+                  "strategy_switching": 0.297726501328125
+                },
+                "before": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.46041469531249996,
+                  "strategy_switching": 0.3133963171875
+                },
+                "rule": "bounded_ema_to_outcome_target_v1",
+                "source": "registered_profile_control",
+                "success": true,
+                "tick": 7
+              },
+              {
+                "after": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.41552426251953123,
+                  "strategy_switching": 0.28284017626171876
+                },
+                "before": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.43739396054687496,
+                  "strategy_switching": 0.297726501328125
+                },
+                "rule": "bounded_ema_to_outcome_target_v1",
+                "source": "registered_profile_control",
+                "success": true,
+                "tick": 8
+              },
+              {
+                "after": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.3947480493935547,
+                  "strategy_switching": 0.26869816744863284
+                },
+                "before": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.41552426251953123,
+                  "strategy_switching": 0.28284017626171876
+                },
+                "rule": "bounded_ema_to_outcome_target_v1",
+                "source": "registered_profile_control",
+                "success": true,
+                "tick": 9
+              },
+              {
+                "after": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.3750106469238769,
+                  "strategy_switching": 0.2552632590762012
+                },
+                "before": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.3947480493935547,
+                  "strategy_switching": 0.26869816744863284
+                },
+                "rule": "bounded_ema_to_outcome_target_v1",
+                "source": "registered_profile_control",
+                "success": true,
+                "tick": 10
+              },
+              {
+                "after": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.4062601145776831,
+                  "strategy_switching": 0.29250009612239114
+                },
+                "before": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.3750106469238769,
+                  "strategy_switching": 0.2552632590762012
+                },
+                "rule": "bounded_ema_to_outcome_target_v1",
+                "source": "registered_profile_control",
+                "success": false,
+                "tick": 11
+              },
+              {
+                "after": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.3859471088487989,
+                  "strategy_switching": 0.2778750913162716
+                },
+                "before": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.4062601145776831,
+                  "strategy_switching": 0.29250009612239114
+                },
+                "rule": "bounded_ema_to_outcome_target_v1",
+                "source": "registered_profile_control",
+                "success": true,
+                "tick": 12
+              },
+              {
+                "after": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.41664975340635896,
+                  "strategy_switching": 0.31398133675045803
+                },
+                "before": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.3859471088487989,
+                  "strategy_switching": 0.2778750913162716
+                },
+                "rule": "bounded_ema_to_outcome_target_v1",
+                "source": "registered_profile_control",
+                "success": false,
+                "tick": 13
+              },
+              {
+                "after": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.39581726573604104,
+                  "strategy_switching": 0.2982822699129351
+                },
+                "before": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.41664975340635896,
+                  "strategy_switching": 0.31398133675045803
+                },
+                "rule": "bounded_ema_to_outcome_target_v1",
+                "source": "registered_profile_control",
+                "success": true,
+                "tick": 14
+              },
+              {
+                "after": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.426026402449239,
+                  "strategy_switching": 0.33336815641728834
+                },
+                "before": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.39581726573604104,
+                  "strategy_switching": 0.2982822699129351
+                },
+                "rule": "bounded_ema_to_outcome_target_v1",
+                "source": "registered_profile_control",
+                "success": false,
+                "tick": 15
+              },
+              {
+                "after": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.40472508232677706,
+                  "strategy_switching": 0.3166997485964239
+                },
+                "before": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.426026402449239,
+                  "strategy_switching": 0.33336815641728834
+                },
+                "rule": "bounded_ema_to_outcome_target_v1",
+                "source": "registered_profile_control",
+                "success": true,
+                "tick": 16
+              }
+            ],
+            "item_count": 40,
+            "tail": [
+              {
+                "after": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.4669089684168827,
+                  "strategy_switching": 0.4114310537925159
+                },
+                "before": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.43885154570198176,
+                  "strategy_switching": 0.3804537408342272
+                },
+                "rule": "bounded_ema_to_outcome_target_v1",
+                "source": "registered_profile_control",
+                "success": false,
+                "tick": 25
+              },
+              {
+                "after": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.49356351999603854,
+                  "strategy_switching": 0.4408595011028901
+                },
+                "before": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.4669089684168827,
+                  "strategy_switching": 0.4114310537925159
+                },
+                "rule": "bounded_ema_to_outcome_target_v1",
+                "source": "registered_profile_control",
+                "success": false,
+                "tick": 26
+              },
+              {
+                "after": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.4688853439962366,
+                  "strategy_switching": 0.41881652604774555
+                },
+                "before": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.49356351999603854,
+                  "strategy_switching": 0.4408595011028901
+                },
+                "rule": "bounded_ema_to_outcome_target_v1",
+                "source": "registered_profile_control",
+                "success": true,
+                "tick": 27
+              },
+              {
+                "after": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.4954410767964248,
+                  "strategy_switching": 0.4478756997453583
+                },
+                "before": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.4688853439962366,
+                  "strategy_switching": 0.41881652604774555
+                },
+                "rule": "bounded_ema_to_outcome_target_v1",
+                "source": "registered_profile_control",
+                "success": false,
+                "tick": 28
+              },
+              {
+                "after": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.5206690229566036,
+                  "strategy_switching": 0.4754819147580904
+                },
+                "before": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.4954410767964248,
+                  "strategy_switching": 0.4478756997453583
+                },
+                "rule": "bounded_ema_to_outcome_target_v1",
+                "source": "registered_profile_control",
+                "success": false,
+                "tick": 29
+              },
+              {
+                "after": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.4946355718087734,
+                  "strategy_switching": 0.45170781902018586
+                },
+                "before": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.5206690229566036,
+                  "strategy_switching": 0.4754819147580904
+                },
+                "rule": "bounded_ema_to_outcome_target_v1",
+                "source": "registered_profile_control",
+                "success": true,
+                "tick": 30
+              },
+              {
+                "after": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.4699037932183347,
+                  "strategy_switching": 0.42912242806917655
+                },
+                "before": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.4946355718087734,
+                  "strategy_switching": 0.45170781902018586
+                },
+                "rule": "bounded_ema_to_outcome_target_v1",
+                "source": "registered_profile_control",
+                "success": true,
+                "tick": 31
+              },
+              {
+                "after": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.49640860355741795,
+                  "strategy_switching": 0.4576663066657177
+                },
+                "before": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.4699037932183347,
+                  "strategy_switching": 0.42912242806917655
+                },
+                "rule": "bounded_ema_to_outcome_target_v1",
+                "source": "registered_profile_control",
+                "success": false,
+                "tick": 32
+              },
+              {
+                "after": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.47158817337954706,
+                  "strategy_switching": 0.4347829913324318
+                },
+                "before": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.49640860355741795,
+                  "strategy_switching": 0.4576663066657177
+                },
+                "rule": "bounded_ema_to_outcome_target_v1",
+                "source": "registered_profile_control",
+                "success": true,
+                "tick": 33
+              },
+              {
+                "after": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.4480087647105697,
+                  "strategy_switching": 0.4130438417658102
+                },
+                "before": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.47158817337954706,
+                  "strategy_switching": 0.4347829913324318
+                },
+                "rule": "bounded_ema_to_outcome_target_v1",
+                "source": "registered_profile_control",
+                "success": true,
+                "tick": 34
+              },
+              {
+                "after": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.4256083264750412,
+                  "strategy_switching": 0.3923916496775197
+                },
+                "before": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.4480087647105697,
+                  "strategy_switching": 0.4130438417658102
+                },
+                "rule": "bounded_ema_to_outcome_target_v1",
+                "source": "registered_profile_control",
+                "success": true,
+                "tick": 35
+              },
+              {
+                "after": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.40432791015128916,
+                  "strategy_switching": 0.37277206719364375
+                },
+                "before": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.4256083264750412,
+                  "strategy_switching": 0.3923916496775197
+                },
+                "rule": "bounded_ema_to_outcome_target_v1",
+                "source": "registered_profile_control",
+                "success": true,
+                "tick": 36
+              },
+              {
+                "after": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.4341115146437247,
+                  "strategy_switching": 0.40413346383396154
+                },
+                "before": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.40432791015128916,
+                  "strategy_switching": 0.37277206719364375
+                },
+                "rule": "bounded_ema_to_outcome_target_v1",
+                "source": "registered_profile_control",
+                "success": false,
+                "tick": 37
+              },
+              {
+                "after": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.46240593891153847,
+                  "strategy_switching": 0.43392679064226347
+                },
+                "before": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.4341115146437247,
+                  "strategy_switching": 0.40413346383396154
+                },
+                "rule": "bounded_ema_to_outcome_target_v1",
+                "source": "registered_profile_control",
+                "success": false,
+                "tick": 38
+              },
+              {
+                "after": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.4892856419659615,
+                  "strategy_switching": 0.4622304511101503
+                },
+                "before": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.46240593891153847,
+                  "strategy_switching": 0.43392679064226347
+                },
+                "rule": "bounded_ema_to_outcome_target_v1",
+                "source": "registered_profile_control",
+                "success": false,
+                "tick": 39
+              },
+              {
+                "after": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.5148213598676634,
+                  "strategy_switching": 0.4891189285546428
+                },
+                "before": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.4892856419659615,
+                  "strategy_switching": 0.4622304511101503
+                },
+                "rule": "bounded_ema_to_outcome_target_v1",
+                "source": "registered_profile_control",
+                "success": false,
+                "tick": 40
+              }
+            ]
+          },
+          "update_rate": 0.05
+        },
+        "psychological_personality_claim": false,
+        "scientific_evidence": false,
+        "selection_digest": "bf2da6a78f2688d0a57076f8d3c8482982d8ff23c73ec58ec0ca266a777d377b",
+        "snn_involved": false,
+        "trials": 40,
+        "update_count": 40
+      },
+      "runtime_error": null,
+      "seed": 102,
+      "state_digest_after": "d5e72c10e7d13978f9feefb85e16a462e2a358b76c8bf788472a8764cb4bd874",
+      "state_digest_before": "8bb2ef84ce2abbfe7be384bc19f721738b3070078db609514c3a7abe1f2f63ea"
+    },
+    {
+      "_raw_artifact": {
+        "format": "json.gz",
+        "path": "DATA/raw/run-0007-shuffled_profile-seed-102.json.gz",
+        "sha256": "d6125b0d058df2919ca627f505fb4a99a3a40d64b349add93e9dea7acd2d47d7",
+        "size_bytes": 673,
+        "uncompressed_bytes": 1237
+      },
+      "condition": "shuffled_profile",
+      "experiment_id": "EXP-LOCAL-PROFILE001-20270101",
+      "metrics": {
+        "accuracy": 0.5,
+        "behavioral_causal_path": "BehaviorProfile.select_action",
+        "claim_scope": "component_engineering_screen_not_snn_learning",
+        "correct": 20,
+        "final_profile": {
+          "disposition": {
+            "cost_weight": 0.5,
+            "exploration": 0.35,
+            "novelty_response": 0.5,
+            "persistence": 0.5,
+            "strategy_switching": 0.3
+          },
+          "initial": {
+            "cost_weight": 0.5,
+            "exploration": 0.35,
+            "novelty_response": 0.5,
+            "persistence": 0.5,
+            "strategy_switching": 0.3
+          },
+          "integrity_digest": "b5b1f8f84c13b793dd481607af16fc6117f491594b97c6f86faeae82cf2adea0",
+          "max_update_log": 256,
+          "owner": "profiles.behavior",
+          "profile_id": "WESEN-0102",
+          "schema_version": 1,
+          "situational": {
+            "cost_weight": 0.0,
+            "exploration": 0.0,
+            "novelty_response": 0.0,
+            "persistence": 0.0,
+            "strategy_switching": 0.0
+          },
+          "update_log": [],
+          "update_rate": 0.05
+        },
+        "psychological_personality_claim": false,
+        "scientific_evidence": false,
+        "selection_digest": "3de2b4e7a7569a029245188ab3335ed0d969185209834e9774db298e8e687c36",
+        "snn_involved": false,
+        "trials": 40,
+        "update_count": 0
+      },
+      "runtime_error": null,
+      "seed": 102,
+      "state_digest_after": "8bb2ef84ce2abbfe7be384bc19f721738b3070078db609514c3a7abe1f2f63ea",
+      "state_digest_before": "8bb2ef84ce2abbfe7be384bc19f721738b3070078db609514c3a7abe1f2f63ea"
+    },
+    {
+      "_raw_artifact": {
+        "format": "json.gz",
+        "path": "DATA/raw/run-0008-fixed_low_exploration-seed-103.json.gz",
+        "sha256": "a9e5c9dfddeda2c4648ed586d01d42c5be56d0551acb8be9dc910f3cce26edd6",
+        "size_bytes": 678,
+        "uncompressed_bytes": 1242
+      },
+      "condition": "fixed_low_exploration",
+      "experiment_id": "EXP-LOCAL-PROFILE001-20270101",
+      "metrics": {
+        "accuracy": 0.575,
+        "behavioral_causal_path": "BehaviorProfile.select_action",
+        "claim_scope": "component_engineering_screen_not_snn_learning",
+        "correct": 23,
+        "final_profile": {
+          "disposition": {
+            "cost_weight": 0.5,
+            "exploration": 0.0,
+            "novelty_response": 0.5,
+            "persistence": 0.5,
+            "strategy_switching": 0.3
+          },
+          "initial": {
+            "cost_weight": 0.5,
+            "exploration": 0.0,
+            "novelty_response": 0.5,
+            "persistence": 0.5,
+            "strategy_switching": 0.3
+          },
+          "integrity_digest": "ab0a6fcb5af73181c8c4bb6255a2ae9c1825a64b533d4f5609530c36bbc6b507",
+          "max_update_log": 256,
+          "owner": "profiles.behavior",
+          "profile_id": "WESEN-0103",
+          "schema_version": 1,
+          "situational": {
+            "cost_weight": 0.0,
+            "exploration": 0.0,
+            "novelty_response": 0.0,
+            "persistence": 0.0,
+            "strategy_switching": 0.0
+          },
+          "update_log": [],
+          "update_rate": 0.05
+        },
+        "psychological_personality_claim": false,
+        "scientific_evidence": false,
+        "selection_digest": "7de996a9c27cfc0d7d57c35768127f359bc41a6e6272eb1ade5f642a3023c735",
+        "snn_involved": false,
+        "trials": 40,
+        "update_count": 0
+      },
+      "runtime_error": null,
+      "seed": 103,
+      "state_digest_after": "7ae12af31237086bca3ff26c761c3204c79d202269e89ffea7c1860704677a0e",
+      "state_digest_before": "7ae12af31237086bca3ff26c761c3204c79d202269e89ffea7c1860704677a0e"
+    },
+    {
+      "_raw_artifact": {
+        "format": "json.gz",
+        "path": "DATA/raw/run-0009-fixed_high_exploration-seed-103.json.gz",
+        "sha256": "ffd04a8c2283dd44feac53743bab26c52695e980029644ed651dc9c08bfcaf30",
+        "size_bytes": 680,
+        "uncompressed_bytes": 1243
+      },
+      "condition": "fixed_high_exploration",
+      "experiment_id": "EXP-LOCAL-PROFILE001-20270101",
+      "metrics": {
+        "accuracy": 0.425,
+        "behavioral_causal_path": "BehaviorProfile.select_action",
+        "claim_scope": "component_engineering_screen_not_snn_learning",
+        "correct": 17,
+        "final_profile": {
+          "disposition": {
+            "cost_weight": 0.5,
+            "exploration": 1.0,
+            "novelty_response": 0.5,
+            "persistence": 0.5,
+            "strategy_switching": 0.3
+          },
+          "initial": {
+            "cost_weight": 0.5,
+            "exploration": 1.0,
+            "novelty_response": 0.5,
+            "persistence": 0.5,
+            "strategy_switching": 0.3
+          },
+          "integrity_digest": "88f3ae2a969fc755d2a4578a7165d5ebe4493a5ebad4db81b56c5d10a64dbfd7",
+          "max_update_log": 256,
+          "owner": "profiles.behavior",
+          "profile_id": "WESEN-0103",
+          "schema_version": 1,
+          "situational": {
+            "cost_weight": 0.0,
+            "exploration": 0.0,
+            "novelty_response": 0.0,
+            "persistence": 0.0,
+            "strategy_switching": 0.0
+          },
+          "update_log": [],
+          "update_rate": 0.05
+        },
+        "psychological_personality_claim": false,
+        "scientific_evidence": false,
+        "selection_digest": "3e794a1ef43b17cd54a66d56f21bee1da7e54237112de1f82281a295e82bfe5e",
+        "snn_involved": false,
+        "trials": 40,
+        "update_count": 0
+      },
+      "runtime_error": null,
+      "seed": 103,
+      "state_digest_after": "14ff1b006a24f55cc5a20d479bfcc33a695a9b5db7557a8b324d6fc84c0416c4",
+      "state_digest_before": "14ff1b006a24f55cc5a20d479bfcc33a695a9b5db7557a8b324d6fc84c0416c4"
+    },
+    {
+      "_raw_artifact": {
+        "format": "json.gz",
+        "path": "DATA/raw/run-0010-adaptive-seed-103.json.gz",
+        "sha256": "b084319fcedc0559d4e81d9f9f3c685737e36c661b7b1cf2e235505a2080b480",
+        "size_bytes": 2015,
+        "uncompressed_bytes": 16861
+      },
+      "condition": "adaptive",
+      "experiment_id": "EXP-LOCAL-PROFILE001-20270101",
+      "metrics": {
+        "accuracy": 0.55,
+        "behavioral_causal_path": "BehaviorProfile.select_action",
+        "claim_scope": "component_engineering_screen_not_snn_learning",
+        "correct": 22,
+        "final_profile": {
+          "disposition": {
+            "cost_weight": 0.5,
+            "exploration": 0.35,
+            "novelty_response": 0.5,
+            "persistence": 0.45521832313011035,
+            "strategy_switching": 0.4295158918170896
+          },
+          "initial": {
+            "cost_weight": 0.5,
+            "exploration": 0.35,
+            "novelty_response": 0.5,
+            "persistence": 0.5,
+            "strategy_switching": 0.3
+          },
+          "integrity_digest": "0264997010aa15e9832869cfefc47f86a4e10b42eb8fdea2439b3829d0fcfe3f",
+          "max_update_log": 256,
+          "owner": "profiles.behavior",
+          "profile_id": "WESEN-0103",
+          "schema_version": 1,
+          "situational": {
+            "cost_weight": 0.0,
+            "exploration": 0.0,
+            "novelty_response": 0.0,
+            "persistence": 0.6,
+            "strategy_switching": 0.2
+          },
+          "update_log": {
+            "_projection": "bounded_sequence",
+            "head": [
+              {
+                "after": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.475,
+                  "strategy_switching": 0.285
+                },
+                "before": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.5,
+                  "strategy_switching": 0.3
+                },
+                "rule": "bounded_ema_to_outcome_target_v1",
+                "source": "registered_profile_control",
+                "success": true,
+                "tick": 1
+              },
+              {
+                "after": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.45125,
+                  "strategy_switching": 0.27075
+                },
+                "before": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.475,
+                  "strategy_switching": 0.285
+                },
+                "rule": "bounded_ema_to_outcome_target_v1",
+                "source": "registered_profile_control",
+                "success": true,
+                "tick": 2
+              },
+              {
+                "after": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.4786875,
+                  "strategy_switching": 0.3072125
+                },
+                "before": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.45125,
+                  "strategy_switching": 0.27075
+                },
+                "rule": "bounded_ema_to_outcome_target_v1",
+                "source": "registered_profile_control",
+                "success": false,
+                "tick": 3
+              },
+              {
+                "after": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.454753125,
+                  "strategy_switching": 0.291851875
+                },
+                "before": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.4786875,
+                  "strategy_switching": 0.3072125
+                },
+                "rule": "bounded_ema_to_outcome_target_v1",
+                "source": "registered_profile_control",
+                "success": true,
+                "tick": 4
+              },
+              {
+                "after": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.43201546874999996,
+                  "strategy_switching": 0.27725928125
+                },
+                "before": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.454753125,
+                  "strategy_switching": 0.291851875
+                },
+                "rule": "bounded_ema_to_outcome_target_v1",
+                "source": "registered_profile_control",
+                "success": true,
+                "tick": 5
+              },
+              {
+                "after": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.46041469531249996,
+                  "strategy_switching": 0.3133963171875
+                },
+                "before": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.43201546874999996,
+                  "strategy_switching": 0.27725928125
+                },
+                "rule": "bounded_ema_to_outcome_target_v1",
+                "source": "registered_profile_control",
+                "success": false,
+                "tick": 6
+              },
+              {
+                "after": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.48739396054687495,
+                  "strategy_switching": 0.347726501328125
+                },
+                "before": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.46041469531249996,
+                  "strategy_switching": 0.3133963171875
+                },
+                "rule": "bounded_ema_to_outcome_target_v1",
+                "source": "registered_profile_control",
+                "success": false,
+                "tick": 7
+              },
+              {
+                "after": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.4630242625195312,
+                  "strategy_switching": 0.33034017626171874
+                },
+                "before": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.48739396054687495,
+                  "strategy_switching": 0.347726501328125
+                },
+                "rule": "bounded_ema_to_outcome_target_v1",
+                "source": "registered_profile_control",
+                "success": true,
+                "tick": 8
+              },
+              {
+                "after": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.43987304939355465,
+                  "strategy_switching": 0.3138231674486328
+                },
+                "before": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.4630242625195312,
+                  "strategy_switching": 0.33034017626171874
+                },
+                "rule": "bounded_ema_to_outcome_target_v1",
+                "source": "registered_profile_control",
+                "success": true,
+                "tick": 9
+              },
+              {
+                "after": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.4678793969238769,
+                  "strategy_switching": 0.3481320090762012
+                },
+                "before": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.43987304939355465,
+                  "strategy_switching": 0.3138231674486328
+                },
+                "rule": "bounded_ema_to_outcome_target_v1",
+                "source": "registered_profile_control",
+                "success": false,
+                "tick": 10
+              },
+              {
+                "after": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.49448542707768306,
+                  "strategy_switching": 0.3807254086223911
+                },
+                "before": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.4678793969238769,
+                  "strategy_switching": 0.3481320090762012
+                },
+                "rule": "bounded_ema_to_outcome_target_v1",
+                "source": "registered_profile_control",
+                "success": false,
+                "tick": 11
+              },
+              {
+                "after": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.4697611557237989,
+                  "strategy_switching": 0.3616891381912716
+                },
+                "before": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.49448542707768306,
+                  "strategy_switching": 0.3807254086223911
+                },
+                "rule": "bounded_ema_to_outcome_target_v1",
+                "source": "registered_profile_control",
+                "success": true,
+                "tick": 12
+              },
+              {
+                "after": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.44627309793760894,
+                  "strategy_switching": 0.343604681281708
+                },
+                "before": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.4697611557237989,
+                  "strategy_switching": 0.3616891381912716
+                },
+                "rule": "bounded_ema_to_outcome_target_v1",
+                "source": "registered_profile_control",
+                "success": true,
+                "tick": 13
+              },
+              {
+                "after": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.4239594430407285,
+                  "strategy_switching": 0.3264244472176226
+                },
+                "before": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.44627309793760894,
+                  "strategy_switching": 0.343604681281708
+                },
+                "rule": "bounded_ema_to_outcome_target_v1",
+                "source": "registered_profile_control",
+                "success": true,
+                "tick": 14
+              },
+              {
+                "after": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.4027614708886921,
+                  "strategy_switching": 0.31010322485674147
+                },
+                "before": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.4239594430407285,
+                  "strategy_switching": 0.3264244472176226
+                },
+                "rule": "bounded_ema_to_outcome_target_v1",
+                "source": "registered_profile_control",
+                "success": true,
+                "tick": 15
+              },
+              {
+                "after": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.4326233973442575,
+                  "strategy_switching": 0.3445980636139044
+                },
+                "before": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.4027614708886921,
+                  "strategy_switching": 0.31010322485674147
+                },
+                "rule": "bounded_ema_to_outcome_target_v1",
+                "source": "registered_profile_control",
+                "success": false,
+                "tick": 16
+              }
+            ],
+            "item_count": 40,
+            "tail": [
+              {
+                "after": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.5605316365534141,
+                  "strategy_switching": 0.5050537219290472
+                },
+                "before": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.5374017226878043,
+                  "strategy_switching": 0.4790039178200497
+                },
+                "rule": "bounded_ema_to_outcome_target_v1",
+                "source": "registered_profile_control",
+                "success": false,
+                "tick": 25
+              },
+              {
+                "after": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.5325050547257434,
+                  "strategy_switching": 0.4798010358325948
+                },
+                "before": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.5605316365534141,
+                  "strategy_switching": 0.5050537219290472
+                },
+                "rule": "bounded_ema_to_outcome_target_v1",
+                "source": "registered_profile_control",
+                "success": true,
+                "tick": 26
+              },
+              {
+                "after": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.5058798019894563,
+                  "strategy_switching": 0.4558109840409651
+                },
+                "before": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.5325050547257434,
+                  "strategy_switching": 0.4798010358325948
+                },
+                "rule": "bounded_ema_to_outcome_target_v1",
+                "source": "registered_profile_control",
+                "success": true,
+                "tick": 27
+              },
+              {
+                "after": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.5305858118899834,
+                  "strategy_switching": 0.4830204348389168
+                },
+                "before": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.5058798019894563,
+                  "strategy_switching": 0.4558109840409651
+                },
+                "rule": "bounded_ema_to_outcome_target_v1",
+                "source": "registered_profile_control",
+                "success": false,
+                "tick": 28
+              },
+              {
+                "after": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.5040565212954843,
+                  "strategy_switching": 0.458869413096971
+                },
+                "before": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.5305858118899834,
+                  "strategy_switching": 0.4830204348389168
+                },
+                "rule": "bounded_ema_to_outcome_target_v1",
+                "source": "registered_profile_control",
+                "success": true,
+                "tick": 29
+              },
+              {
+                "after": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.4788536952307101,
+                  "strategy_switching": 0.43592594244212246
+                },
+                "before": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.5040565212954843,
+                  "strategy_switching": 0.458869413096971
+                },
+                "rule": "bounded_ema_to_outcome_target_v1",
+                "source": "registered_profile_control",
+                "success": true,
+                "tick": 30
+              },
+              {
+                "after": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.4549110104691746,
+                  "strategy_switching": 0.41412964532001634
+                },
+                "before": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.4788536952307101,
+                  "strategy_switching": 0.43592594244212246
+                },
+                "rule": "bounded_ema_to_outcome_target_v1",
+                "source": "registered_profile_control",
+                "success": true,
+                "tick": 31
+              },
+              {
+                "after": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.43216545994571587,
+                  "strategy_switching": 0.39342316305401553
+                },
+                "before": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.4549110104691746,
+                  "strategy_switching": 0.41412964532001634
+                },
+                "rule": "bounded_ema_to_outcome_target_v1",
+                "source": "registered_profile_control",
+                "success": true,
+                "tick": 32
+              },
+              {
+                "after": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.46055718694843006,
+                  "strategy_switching": 0.42375200490131476
+                },
+                "before": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.43216545994571587,
+                  "strategy_switching": 0.39342316305401553
+                },
+                "rule": "bounded_ema_to_outcome_target_v1",
+                "source": "registered_profile_control",
+                "success": false,
+                "tick": 33
+              },
+              {
+                "after": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.43752932760100854,
+                  "strategy_switching": 0.40256440465624904
+                },
+                "before": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.46055718694843006,
+                  "strategy_switching": 0.42375200490131476
+                },
+                "rule": "bounded_ema_to_outcome_target_v1",
+                "source": "registered_profile_control",
+                "success": true,
+                "tick": 34
+              },
+              {
+                "after": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.4156528612209581,
+                  "strategy_switching": 0.3824361844234366
+                },
+                "before": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.43752932760100854,
+                  "strategy_switching": 0.40256440465624904
+                },
+                "rule": "bounded_ema_to_outcome_target_v1",
+                "source": "registered_profile_control",
+                "success": true,
+                "tick": 35
+              },
+              {
+                "after": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.44487021815991024,
+                  "strategy_switching": 0.41331437520226477
+                },
+                "before": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.4156528612209581,
+                  "strategy_switching": 0.3824361844234366
+                },
+                "rule": "bounded_ema_to_outcome_target_v1",
+                "source": "registered_profile_control",
+                "success": false,
+                "tick": 36
+              },
+              {
+                "after": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.47262670725191475,
+                  "strategy_switching": 0.4426486564421515
+                },
+                "before": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.44487021815991024,
+                  "strategy_switching": 0.41331437520226477
+                },
+                "rule": "bounded_ema_to_outcome_target_v1",
+                "source": "registered_profile_control",
+                "success": false,
+                "tick": 37
+              },
+              {
+                "after": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.448995371889319,
+                  "strategy_switching": 0.4205162236200439
+                },
+                "before": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.47262670725191475,
+                  "strategy_switching": 0.4426486564421515
+                },
+                "rule": "bounded_ema_to_outcome_target_v1",
+                "source": "registered_profile_control",
+                "success": true,
+                "tick": 38
+              },
+              {
+                "after": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.426545603294853,
+                  "strategy_switching": 0.3994904124390417
+                },
+                "before": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.448995371889319,
+                  "strategy_switching": 0.4205162236200439
+                },
+                "rule": "bounded_ema_to_outcome_target_v1",
+                "source": "registered_profile_control",
+                "success": true,
+                "tick": 39
+              },
+              {
+                "after": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.45521832313011035,
+                  "strategy_switching": 0.4295158918170896
+                },
+                "before": {
+                  "cost_weight": 0.5,
+                  "exploration": 0.35,
+                  "novelty_response": 0.5,
+                  "persistence": 0.426545603294853,
+                  "strategy_switching": 0.3994904124390417
+                },
+                "rule": "bounded_ema_to_outcome_target_v1",
+                "source": "registered_profile_control",
+                "success": false,
+                "tick": 40
+              }
+            ]
+          },
+          "update_rate": 0.05
+        },
+        "psychological_personality_claim": false,
+        "scientific_evidence": false,
+        "selection_digest": "bf2da6a78f2688d0a57076f8d3c8482982d8ff23c73ec58ec0ca266a777d377b",
+        "snn_involved": false,
+        "trials": 40,
+        "update_count": 40
+      },
+      "runtime_error": null,
+      "seed": 103,
+      "state_digest_after": "3de2b774650938f158d04062d74cc2ef7c6e3710cd3de2680db35eee91516db4",
+      "state_digest_before": "cf5df7eca290acf67fed8de6d4aef1c8aa21a77c6b346edc557f720523d8f2cb"
+    },
+    {
+      "_raw_artifact": {
+        "format": "json.gz",
+        "path": "DATA/raw/run-0011-shuffled_profile-seed-103.json.gz",
+        "sha256": "9effc49658ec784e7e467fb03a79066428f5776c0d30768ba783f9abc674c067",
+        "size_bytes": 672,
+        "uncompressed_bytes": 1238
+      },
+      "condition": "shuffled_profile",
+      "experiment_id": "EXP-LOCAL-PROFILE001-20270101",
+      "metrics": {
+        "accuracy": 0.65,
+        "behavioral_causal_path": "BehaviorProfile.select_action",
+        "claim_scope": "component_engineering_screen_not_snn_learning",
+        "correct": 26,
+        "final_profile": {
+          "disposition": {
+            "cost_weight": 0.5,
+            "exploration": 0.35,
+            "novelty_response": 0.5,
+            "persistence": 0.5,
+            "strategy_switching": 0.3
+          },
+          "initial": {
+            "cost_weight": 0.5,
+            "exploration": 0.35,
+            "novelty_response": 0.5,
+            "persistence": 0.5,
+            "strategy_switching": 0.3
+          },
+          "integrity_digest": "88f7f939e0aeced5fe489ca2d771838a883cefe5a37253eeedcec1165844ca79",
+          "max_update_log": 256,
+          "owner": "profiles.behavior",
+          "profile_id": "WESEN-0103",
+          "schema_version": 1,
+          "situational": {
+            "cost_weight": 0.0,
+            "exploration": 0.0,
+            "novelty_response": 0.0,
+            "persistence": 0.0,
+            "strategy_switching": 0.0
+          },
+          "update_log": [],
+          "update_rate": 0.05
+        },
+        "psychological_personality_claim": false,
+        "scientific_evidence": false,
+        "selection_digest": "768b36c013fce67e785673139c4a26fb77b14bb124eab5fcc0f09de4716a7d0e",
+        "snn_involved": false,
+        "trials": 40,
+        "update_count": 0
+      },
+      "runtime_error": null,
+      "seed": 103,
+      "state_digest_after": "cf5df7eca290acf67fed8de6d4aef1c8aa21a77c6b346edc557f720523d8f2cb",
+      "state_digest_before": "cf5df7eca290acf67fed8de6d4aef1c8aa21a77c6b346edc557f720523d8f2cb"
+    }
+  ],
+  "schema_version": "2.0",
+  "statistics": {
+    "conditions": {
+      "adaptive": {
+        "boolean_metrics": {
+          "psychological_personality_claim": {
+            "all_true": false,
+            "false_count": 3,
+            "n": 3,
+            "true_count": 0,
+            "true_fraction": 0.0
+          },
+          "scientific_evidence": {
+            "all_true": false,
+            "false_count": 3,
+            "n": 3,
+            "true_count": 0,
+            "true_fraction": 0.0
+          },
+          "snn_involved": {
+            "all_true": false,
+            "false_count": 3,
+            "n": 3,
+            "true_count": 0,
+            "true_fraction": 0.0
+          }
+        },
+        "metrics": {
+          "accuracy": {
+            "max": 0.6,
+            "mean": 0.5666666666666668,
+            "median": 0.55,
+            "min": 0.55,
+            "n": 3,
+            "std": 0.023570226039551553
+          },
+          "correct": {
+            "max": 24.0,
+            "mean": 22.666666666666668,
+            "median": 22.0,
+            "min": 22.0,
+            "n": 3,
+            "std": 0.9428090415820634
+          },
+          "trials": {
+            "max": 40.0,
+            "mean": 40.0,
+            "median": 40.0,
+            "min": 40.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "update_count": {
+            "max": 40.0,
+            "mean": 40.0,
+            "median": 40.0,
+            "min": 40.0,
+            "n": 3,
+            "std": 0.0
+          }
+        },
+        "run_count": 3,
+        "seeds": [
+          101,
+          102,
+          103
+        ]
+      },
+      "fixed_high_exploration": {
+        "boolean_metrics": {
+          "psychological_personality_claim": {
+            "all_true": false,
+            "false_count": 3,
+            "n": 3,
+            "true_count": 0,
+            "true_fraction": 0.0
+          },
+          "scientific_evidence": {
+            "all_true": false,
+            "false_count": 3,
+            "n": 3,
+            "true_count": 0,
+            "true_fraction": 0.0
+          },
+          "snn_involved": {
+            "all_true": false,
+            "false_count": 3,
+            "n": 3,
+            "true_count": 0,
+            "true_fraction": 0.0
+          }
+        },
+        "metrics": {
+          "accuracy": {
+            "max": 0.475,
+            "mean": 0.44166666666666665,
+            "median": 0.425,
+            "min": 0.425,
+            "n": 3,
+            "std": 0.02357022603955158
+          },
+          "correct": {
+            "max": 19.0,
+            "mean": 17.666666666666668,
+            "median": 17.0,
+            "min": 17.0,
+            "n": 3,
+            "std": 0.9428090415820634
+          },
+          "trials": {
+            "max": 40.0,
+            "mean": 40.0,
+            "median": 40.0,
+            "min": 40.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "update_count": {
+            "max": 0.0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "n": 3,
+            "std": 0.0
+          }
+        },
+        "run_count": 3,
+        "seeds": [
+          101,
+          102,
+          103
+        ]
+      },
+      "fixed_low_exploration": {
+        "boolean_metrics": {
+          "psychological_personality_claim": {
+            "all_true": false,
+            "false_count": 3,
+            "n": 3,
+            "true_count": 0,
+            "true_fraction": 0.0
+          },
+          "scientific_evidence": {
+            "all_true": false,
+            "false_count": 3,
+            "n": 3,
+            "true_count": 0,
+            "true_fraction": 0.0
+          },
+          "snn_involved": {
+            "all_true": false,
+            "false_count": 3,
+            "n": 3,
+            "true_count": 0,
+            "true_fraction": 0.0
+          }
+        },
+        "metrics": {
+          "accuracy": {
+            "max": 0.575,
+            "mean": 0.5583333333333332,
+            "median": 0.575,
+            "min": 0.525,
+            "n": 3,
+            "std": 0.023570226039551553
+          },
+          "correct": {
+            "max": 23.0,
+            "mean": 22.333333333333332,
+            "median": 23.0,
+            "min": 21.0,
+            "n": 3,
+            "std": 0.9428090415820634
+          },
+          "trials": {
+            "max": 40.0,
+            "mean": 40.0,
+            "median": 40.0,
+            "min": 40.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "update_count": {
+            "max": 0.0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "n": 3,
+            "std": 0.0
+          }
+        },
+        "run_count": 3,
+        "seeds": [
+          101,
+          102,
+          103
+        ]
+      },
+      "shuffled_profile": {
+        "boolean_metrics": {
+          "psychological_personality_claim": {
+            "all_true": false,
+            "false_count": 3,
+            "n": 3,
+            "true_count": 0,
+            "true_fraction": 0.0
+          },
+          "scientific_evidence": {
+            "all_true": false,
+            "false_count": 3,
+            "n": 3,
+            "true_count": 0,
+            "true_fraction": 0.0
+          },
+          "snn_involved": {
+            "all_true": false,
+            "false_count": 3,
+            "n": 3,
+            "true_count": 0,
+            "true_fraction": 0.0
+          }
+        },
+        "metrics": {
+          "accuracy": {
+            "max": 0.675,
+            "mean": 0.6083333333333334,
+            "median": 0.65,
+            "min": 0.5,
+            "n": 3,
+            "std": 0.07728015412913088
+          },
+          "correct": {
+            "max": 27.0,
+            "mean": 24.333333333333332,
+            "median": 26.0,
+            "min": 20.0,
+            "n": 3,
+            "std": 3.0912061651652345
+          },
+          "trials": {
+            "max": 40.0,
+            "mean": 40.0,
+            "median": 40.0,
+            "min": 40.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "update_count": {
+            "max": 0.0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "n": 3,
+            "std": 0.0
+          }
+        },
+        "run_count": 3,
+        "seeds": [
+          101,
+          102,
+          103
+        ]
+      }
+    },
+    "formulas": {
+      "difference": "Delta_x = mean(x_B) - mean(x_A)",
+      "inter_spike_interval": "ISI_i = t_(i+1) - t_i",
+      "mean": "mean(x) = (1/n) * sum_i x_i",
+      "population_std": "sigma = sqrt((1/n) * sum_i (x_i - mean(x))^2)",
+      "ratio": "R_x = mean(x_B) / mean(x_A), defined only when mean(x_A) != 0"
+    },
+    "run_count": 12,
+    "schema_version": "2.2"
+  }
+}

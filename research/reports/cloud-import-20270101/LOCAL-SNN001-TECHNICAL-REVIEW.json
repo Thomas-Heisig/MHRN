@@ -1,0 +1,183 @@
+{
+  "experiment": "EXP-LOCAL-SNN001-20270101",
+  "historical": "EXP-BATCH-20260914074039-01",
+  "local_raw_hashes_verified": 20,
+  "historical_raw_hashes_verified": 20,
+  "exact_metric_matches": 20,
+  "historical_endpoint_matches": 20,
+  "differing_metric_keys": {},
+  "conditions": {
+    "no_input_control": [
+      {
+        "seed": 42,
+        "mean": 0.0,
+        "cv": 0,
+        "drift": 0.0,
+        "spike_total": 0,
+        "criteria": true
+      },
+      {
+        "seed": 43,
+        "mean": 0.0,
+        "cv": 0,
+        "drift": 0.0,
+        "spike_total": 0,
+        "criteria": true
+      },
+      {
+        "seed": 44,
+        "mean": 0.0,
+        "cv": 0,
+        "drift": 0.0,
+        "spike_total": 0,
+        "criteria": true
+      },
+      {
+        "seed": 45,
+        "mean": 0.0,
+        "cv": 0,
+        "drift": 0.0,
+        "spike_total": 0,
+        "criteria": true
+      },
+      {
+        "seed": 46,
+        "mean": 0.0,
+        "cv": 0,
+        "drift": 0.0,
+        "spike_total": 0,
+        "criteria": true
+      },
+      {
+        "seed": 47,
+        "mean": 0.0,
+        "cv": 0,
+        "drift": 0.0,
+        "spike_total": 0,
+        "criteria": true
+      },
+      {
+        "seed": 48,
+        "mean": 0.0,
+        "cv": 0,
+        "drift": 0.0,
+        "spike_total": 0,
+        "criteria": true
+      },
+      {
+        "seed": 49,
+        "mean": 0.0,
+        "cv": 0,
+        "drift": 0.0,
+        "spike_total": 0,
+        "criteria": true
+      },
+      {
+        "seed": 50,
+        "mean": 0.0,
+        "cv": 0,
+        "drift": 0.0,
+        "spike_total": 0,
+        "criteria": true
+      },
+      {
+        "seed": 51,
+        "mean": 0.0,
+        "cv": 0,
+        "drift": 0.0,
+        "spike_total": 0,
+        "criteria": true
+      }
+    ],
+    "tonic_drive": [
+      {
+        "seed": 42,
+        "mean": 300.0,
+        "cv": 0.0,
+        "drift": 0.0,
+        "spike_total": 30010,
+        "criteria": true
+      },
+      {
+        "seed": 43,
+        "mean": 300.0,
+        "cv": 0.0,
+        "drift": 0.0,
+        "spike_total": 30010,
+        "criteria": true
+      },
+      {
+        "seed": 44,
+        "mean": 300.0,
+        "cv": 0.0,
+        "drift": 0.0,
+        "spike_total": 30010,
+        "criteria": true
+      },
+      {
+        "seed": 45,
+        "mean": 300.0,
+        "cv": 0.0,
+        "drift": 0.0,
+        "spike_total": 30010,
+        "criteria": true
+      },
+      {
+        "seed": 46,
+        "mean": 300.0,
+        "cv": 0.0,
+        "drift": 0.0,
+        "spike_total": 30010,
+        "criteria": true
+      },
+      {
+        "seed": 47,
+        "mean": 300.0,
+        "cv": 0.0,
+        "drift": 0.0,
+        "spike_total": 30010,
+        "criteria": true
+      },
+      {
+        "seed": 48,
+        "mean": 300.0,
+        "cv": 0.0,
+        "drift": 0.0,
+        "spike_total": 30010,
+        "criteria": true
+      },
+      {
+        "seed": 49,
+        "mean": 300.0,
+        "cv": 0.0,
+        "drift": 0.0,
+        "spike_total": 30010,
+        "criteria": true
+      },
+      {
+        "seed": 50,
+        "mean": 300.0,
+        "cv": 0.0,
+        "drift": 0.0,
+        "spike_total": 30010,
+        "criteria": true
+      },
+      {
+        "seed": 51,
+        "mean": 300.0,
+        "cv": 0.0,
+        "drift": 0.0,
+        "spike_total": 30010,
+        "criteria": true
+      }
+    ]
+  },
+  "ticks": 2000000,
+  "source_dirty": true,
+  "historic_source": {
+    "branch": "main",
+    "commit": "8e096931a779b2d2eb4d010eb20154150b07bbf2",
+    "dirty": true
+  },
+  "claim_boundary": "constant external drive only, fixed small network, no autonomous long activity, no valid confirmatory clean-source evidence"
+}

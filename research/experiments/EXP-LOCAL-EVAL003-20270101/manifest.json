@@ -1,0 +1,65 @@
+{
+  "experiment_id": "EXP-LOCAL-EVAL003-20270101",
+  "experiment_status": "failed",
+  "ai_exposure": "none",
+  "ai_reproducibility": "R0",
+  "ai_protocol": {
+    "version": 1,
+    "bump_reason": "initial registration"
+  },
+  "causal_taint": "PURE",
+  "ai_interactions": [],
+  "causal_card": {
+    "classification": "PURE",
+    "interaction_ids": [],
+    "roles": []
+  },
+  "timestamp": "2027-01-01T02:45:39.848592",
+  "created_at": "2027-01-01T01:45:39.848599+00:00",
+  "git": {
+    "commit": "b29020a7bbb47a0debb3812cd59c00a281464194",
+    "dirty": true,
+    "branch": "develop"
+  },
+  "software": {
+    "python": "3.13.14",
+    "os": "Windows 11",
+    "brain5d_version": "0.6.0a9"
+  },
+  "simulation": {},
+  "artifacts": {},
+  "research_questions": [
+    "RQ-EVAL-003"
+  ],
+  "hypotheses": [
+    "H-EVAL-003-A"
+  ],
+  "config": {},
+  "validity": {
+    "valid": false,
+    "reason": "1 runtime error(s), 1 fatal",
+    "runtime_error_count": 1,
+    "fatal_error_count": 1
+  },
+  "runtime_errors": [
+    {
+      "tick": 0,
+      "phase": "workflow.preflight_or_science_execution",
+      "exception_type": "ValueError",
+      "message": "signal only works in main thread of the main interpreter",
+      "fatal": true,
+      "traceback_hash": ""
+    }
+  ],
+  "research_run_mode": "EXPLORATORY",
+  "data_partitions": [],
+  "network_mode": "OFFLINE",
+  "workflow_submission": {
+    "protocol": "brian2_single_neuron_v1",
+    "requested_ticks": 48,
+    "requested_seeds": "20001,20002,20003",
+    "source_freeze_commit": null,
+    "lineage": null,
+    "scientific_evidence": false
+  }
+}

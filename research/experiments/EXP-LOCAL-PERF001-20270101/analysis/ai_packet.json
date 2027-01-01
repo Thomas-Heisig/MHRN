@@ -1,0 +1,345 @@
+{
+  "ai_input_policy": "compact_only_raw_on_explicit_deterministic_extract",
+  "generated_by": "deterministic_research_data_v2",
+  "limits": {
+    "ai_packet_max_bytes": 1000000,
+    "run_summary_max_bytes": 5000000,
+    "sequence_preview_items": 16
+  },
+  "raw_index": {
+    "path": "DATA/runs_index.json",
+    "run_count": 10,
+    "sha256": "496c6b96eed6d9cc5ffa3c00ebe9d254f0d863fecbbf385e4b094d929e9fb810"
+  },
+  "run_count": 10,
+  "run_preview": [
+    {
+      "_raw_artifact": {
+        "format": "json.gz",
+        "path": "DATA/raw/run-0000-subsystem_profile-seed-101.json.gz",
+        "sha256": "30056f367b552ae47f3bc133785f0fb3189b87c7ead86f24ab196abd7d7cadfa",
+        "size_bytes": 406,
+        "uncompressed_bytes": 549
+      },
+      "condition": "subsystem_profile",
+      "experiment_id": "EXP-LOCAL-PERF001-20270101",
+      "metrics": {
+        "construction_seconds": 0.00017869984731078148,
+        "core_step_seconds": 0.08015100006014109,
+        "digest_seconds": 0.00019580009393393993,
+        "measured_total_seconds": 0.08052550000138581,
+        "ticks_executed": 10000,
+        "ticks_per_second": 124764.50689943391,
+        "total_spikes": 33
+      },
+      "runtime_error": null,
+      "seed": 101,
+      "state_digest_after": "37d45294490c6a06ea7d3b5d12b5a50e03993078b1429664a276467b6a052603",
+      "state_digest_before": "ba402efb16e4d0d13da3fba5c3a01307f575e7643a4330b58f0717254e133d1d"
+    },
+    {
+      "_raw_artifact": {
+        "format": "json.gz",
+        "path": "DATA/raw/run-0001-subsystem_profile-seed-102.json.gz",
+        "sha256": "3ec7864b79e5c49fab08a464b6b5b47730d79156dea369a4f4c621e890263abf",
+        "size_bytes": 412,
+        "uncompressed_bytes": 549
+      },
+      "condition": "subsystem_profile",
+      "experiment_id": "EXP-LOCAL-PERF001-20270101",
+      "metrics": {
+        "construction_seconds": 0.00011419993825256824,
+        "core_step_seconds": 0.06986429984681308,
+        "digest_seconds": 0.00019990000873804092,
+        "measured_total_seconds": 0.07017839979380369,
+        "ticks_executed": 10000,
+        "ticks_per_second": 143134.61985486653,
+        "total_spikes": 33
+      },
+      "runtime_error": null,
+      "seed": 102,
+      "state_digest_after": "0de02f38ff8f4ff080804b1c25edf5e30fb34350af6e1ad96ebf94aa707761fa",
+      "state_digest_before": "848dc262b2ac17e7da6d0fdd66d416a9c689190bdeefa35c1605c66b0ca13383"
+    },
+    {
+      "_raw_artifact": {
+        "format": "json.gz",
+        "path": "DATA/raw/run-0002-subsystem_profile-seed-103.json.gz",
+        "sha256": "63608c4010a78872482e3b63360f8c18186f77bdddc25f961a0165814fe5cee5",
+        "size_bytes": 408,
+        "uncompressed_bytes": 547
+      },
+      "condition": "subsystem_profile",
+      "experiment_id": "EXP-LOCAL-PERF001-20270101",
+      "metrics": {
+        "construction_seconds": 0.00011129979975521564,
+        "core_step_seconds": 0.0720877000130713,
+        "digest_seconds": 0.00020970008336007595,
+        "measured_total_seconds": 0.07240869989618659,
+        "ticks_executed": 10000,
+        "ticks_per_second": 138719.9202941244,
+        "total_spikes": 33
+      },
+      "runtime_error": null,
+      "seed": 103,
+      "state_digest_after": "082c762f5aca2de1f1c245a95176ce0d799c1e5ddfb07d151a7f77d7e0f00cbb",
+      "state_digest_before": "e84ab528e6de83094b60bdcac1570c31f081260c883d1b7e8808d33af7f39a7b"
+    },
+    {
+      "_raw_artifact": {
+        "format": "json.gz",
+        "path": "DATA/raw/run-0003-subsystem_profile-seed-104.json.gz",
+        "sha256": "f10bddb442e5be14b710fbe546eee94715a4903bc3238789637b138423320af2",
+        "size_bytes": 408,
+        "uncompressed_bytes": 549
+      },
+      "condition": "subsystem_profile",
+      "experiment_id": "EXP-LOCAL-PERF001-20270101",
+      "metrics": {
+        "construction_seconds": 0.00011830008588731289,
+        "core_step_seconds": 0.07286530011333525,
+        "digest_seconds": 0.00022380007430911064,
+        "measured_total_seconds": 0.07320740027353168,
+        "ticks_executed": 10000,
+        "ticks_per_second": 137239.53630117385,
+        "total_spikes": 33
+      },
+      "runtime_error": null,
+      "seed": 104,
+      "state_digest_after": "e543ce985e445c85a727942f5bef602647c8a260aac3ae6d3dc1da554d482d98",
+      "state_digest_before": "1d16e8a9c6c11ba0ee93e0413431845c533bff92f80b1571d3dd92175ae6b389"
+    },
+    {
+      "_raw_artifact": {
+        "format": "json.gz",
+        "path": "DATA/raw/run-0004-subsystem_profile-seed-105.json.gz",
+        "sha256": "a8d1682d6105097c30e1daab171940ec7a41d708355fb0689d21c260f2a564e2",
+        "size_bytes": 409,
+        "uncompressed_bytes": 548
+      },
+      "condition": "subsystem_profile",
+      "experiment_id": "EXP-LOCAL-PERF001-20270101",
+      "metrics": {
+        "construction_seconds": 0.00011899997480213642,
+        "core_step_seconds": 0.07233319990336895,
+        "digest_seconds": 0.00022620009258389473,
+        "measured_total_seconds": 0.07267839997075498,
+        "ticks_executed": 10000,
+        "ticks_per_second": 138249.1029480122,
+        "total_spikes": 33
+      },
+      "runtime_error": null,
+      "seed": 105,
+      "state_digest_after": "6a77a291110d0b2f2ef79b1f92e4b1f629251b0fdc3a58966124eb6ef36133e6",
+      "state_digest_before": "7704d1b835769636a32191a9d0c460ae90bb178c87a5c0a68d4516596d8f16c8"
+    },
+    {
+      "_raw_artifact": {
+        "format": "json.gz",
+        "path": "DATA/raw/run-0005-subsystem_profile-seed-106.json.gz",
+        "sha256": "5bee5e3709413070e20c6bd2d56b15327ee757026075534ffb839618a1e6cf18",
+        "size_bytes": 409,
+        "uncompressed_bytes": 548
+      },
+      "condition": "subsystem_profile",
+      "experiment_id": "EXP-LOCAL-PERF001-20270101",
+      "metrics": {
+        "construction_seconds": 0.00012599979527294636,
+        "core_step_seconds": 0.07809660001657903,
+        "digest_seconds": 0.0010689999908208847,
+        "measured_total_seconds": 0.07929159980267286,
+        "ticks_executed": 10000,
+        "ticks_per_second": 128046.54745375742,
+        "total_spikes": 33
+      },
+      "runtime_error": null,
+      "seed": 106,
+      "state_digest_after": "7653f6ad46344e58d5c56d1ac68459dddd0d7f93bb56aa9b758748bef5589a5c",
+      "state_digest_before": "55301b7ef79881a4d625ae4272eccab669b809637c300bcdaf233158138849ea"
+    },
+    {
+      "_raw_artifact": {
+        "format": "json.gz",
+        "path": "DATA/raw/run-0006-subsystem_profile-seed-107.json.gz",
+        "sha256": "6a7471ce43a6184fe6f4ec669fbd109654e28b62f4312d6bd3ec6f213b6699e1",
+        "size_bytes": 406,
+        "uncompressed_bytes": 546
+      },
+      "condition": "subsystem_profile",
+      "experiment_id": "EXP-LOCAL-PERF001-20270101",
+      "metrics": {
+        "construction_seconds": 0.00012230011634528637,
+        "core_step_seconds": 0.08059599995613098,
+        "digest_seconds": 0.000219699926674366,
+        "measured_total_seconds": 0.08093799999915063,
+        "ticks_executed": 10000,
+        "ticks_per_second": 124075.6365755506,
+        "total_spikes": 33
+      },
+      "runtime_error": null,
+      "seed": 107,
+      "state_digest_after": "6793ec42d7fafb7f3ca9126dd7fc1b1536844abef757417331227e6384ed0360",
+      "state_digest_before": "6933184fc8a47f22d06c7dece37d9b5e712cd72865264f6ef2aa757520d93845"
+    },
+    {
+      "_raw_artifact": {
+        "format": "json.gz",
+        "path": "DATA/raw/run-0007-subsystem_profile-seed-108.json.gz",
+        "sha256": "eeaba4bdc265fa3bb2adde2d03dd143e37b5c03b045deb4f6b6b65d126fc017d",
+        "size_bytes": 405,
+        "uncompressed_bytes": 547
+      },
+      "condition": "subsystem_profile",
+      "experiment_id": "EXP-LOCAL-PERF001-20270101",
+      "metrics": {
+        "construction_seconds": 0.00011710007674992085,
+        "core_step_seconds": 0.07467570016160607,
+        "digest_seconds": 0.0002077000681310892,
+        "measured_total_seconds": 0.07500050030648708,
+        "ticks_executed": 10000,
+        "ticks_per_second": 133912.3701332421,
+        "total_spikes": 33
+      },
+      "runtime_error": null,
+      "seed": 108,
+      "state_digest_after": "c9bf02a4bd2bc49000620528983090fee5c1fcfef3536b7c3a4940b0253941e4",
+      "state_digest_before": "e0455fa9fbacb7bbe072cd74666df158140e9f4d5a1b59301b48d54f5680fe9d"
+    },
+    {
+      "_raw_artifact": {
+        "format": "json.gz",
+        "path": "DATA/raw/run-0008-subsystem_profile-seed-109.json.gz",
+        "sha256": "1bbee6dedaf3bdc7325c4d30816758d3bb14f9b236412d9850c08ddcb585a432",
+        "size_bytes": 407,
+        "uncompressed_bytes": 547
+      },
+      "condition": "subsystem_profile",
+      "experiment_id": "EXP-LOCAL-PERF001-20270101",
+      "metrics": {
+        "construction_seconds": 0.0001159000676125288,
+        "core_step_seconds": 0.09525029989890754,
+        "digest_seconds": 0.0001634000800549984,
+        "measured_total_seconds": 0.09552960004657507,
+        "ticks_executed": 10000,
+        "ticks_per_second": 104986.54608555928,
+        "total_spikes": 33
+      },
+      "runtime_error": null,
+      "seed": 109,
+      "state_digest_after": "c9cb9fce52be0f5456f1eec7c082fac4ea56339ee03ccc689b2646bf18cb2684",
+      "state_digest_before": "c05e839b8d5191a622481819fccebea4619589a9d2b85428a2277fbdf7ec6812"
+    },
+    {
+      "_raw_artifact": {
+        "format": "json.gz",
+        "path": "DATA/raw/run-0009-subsystem_profile-seed-110.json.gz",
+        "sha256": "faa364976b5e17558cd57428a9d2b127cae900d924f4bfe5103ec872fb6e590d",
+        "size_bytes": 406,
+        "uncompressed_bytes": 548
+      },
+      "condition": "subsystem_profile",
+      "experiment_id": "EXP-LOCAL-PERF001-20270101",
+      "metrics": {
+        "construction_seconds": 0.00012159999459981918,
+        "core_step_seconds": 0.07510889996774495,
+        "digest_seconds": 0.00021590013056993484,
+        "measured_total_seconds": 0.0754464000929147,
+        "ticks_executed": 10000,
+        "ticks_per_second": 133140.01409013363,
+        "total_spikes": 33
+      },
+      "runtime_error": null,
+      "seed": 110,
+      "state_digest_after": "39369fd64dfddc5f63f3543238d1f8e02d8023e95a12242b7b9cc21e386984a2",
+      "state_digest_before": "12382cefeb8da6b5d25ac19cada6556962cee30d38d52cc4a03aa8bc064bb78e"
+    }
+  ],
+  "schema_version": "2.0",
+  "statistics": {
+    "conditions": {
+      "subsystem_profile": {
+        "boolean_metrics": {},
+        "metrics": {
+          "construction_seconds": {
+            "max": 0.00017869984731078148,
+            "mean": 0.00012443996965885162,
+            "median": 0.00011865003034472466,
+            "min": 0.00011129979975521564,
+            "n": 10,
+            "std": 1.8522499262331824e-05
+          },
+          "core_step_seconds": {
+            "max": 0.09525029989890754,
+            "mean": 0.07710289999376982,
+            "median": 0.07489230006467551,
+            "min": 0.06986429984681308,
+            "n": 10,
+            "std": 0.006927715454433563
+          },
+          "digest_seconds": {
+            "max": 0.0010689999908208847,
+            "mean": 0.00029311005491763356,
+            "median": 0.0002128001069650054,
+            "min": 0.0001634000800549984,
+            "n": 10,
+            "std": 0.0002592046559084738
+          },
+          "measured_total_seconds": {
+            "max": 0.09552960004657507,
+            "mean": 0.07752045001834632,
+            "median": 0.07522345019970089,
+            "min": 0.07017839979380369,
+            "n": 10,
+            "std": 0.006934780434799984
+          },
+          "ticks_executed": {
+            "max": 10000.0,
+            "mean": 10000.0,
+            "median": 10000.0,
+            "min": 10000.0,
+            "n": 10,
+            "std": 0.0
+          },
+          "ticks_per_second": {
+            "max": 143134.61985486653,
+            "mean": 130626.8800635854,
+            "median": 133526.19211168785,
+            "min": 104986.54608555928,
+            "n": 10,
+            "std": 10403.113476005483
+          },
+          "total_spikes": {
+            "max": 33.0,
+            "mean": 33.0,
+            "median": 33.0,
+            "min": 33.0,
+            "n": 10,
+            "std": 0.0
+          }
+        },
+        "run_count": 10,
+        "seeds": [
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110
+        ]
+      }
+    },
+    "formulas": {
+      "difference": "Delta_x = mean(x_B) - mean(x_A)",
+      "inter_spike_interval": "ISI_i = t_(i+1) - t_i",
+      "mean": "mean(x) = (1/n) * sum_i x_i",
+      "population_std": "sigma = sqrt((1/n) * sum_i (x_i - mean(x))^2)",
+      "ratio": "R_x = mean(x_B) / mean(x_A), defined only when mean(x_A) != 0"
+    },
+    "run_count": 10,
+    "schema_version": "2.2"
+  }
+}

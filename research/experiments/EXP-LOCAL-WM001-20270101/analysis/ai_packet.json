@@ -1,0 +1,719 @@
+{
+  "ai_input_policy": "compact_only_raw_on_explicit_deterministic_extract",
+  "generated_by": "deterministic_research_data_v2",
+  "limits": {
+    "ai_packet_max_bytes": 1000000,
+    "run_summary_max_bytes": 5000000,
+    "sequence_preview_items": 16
+  },
+  "raw_index": {
+    "path": "DATA/runs_index.json",
+    "run_count": 12,
+    "sha256": "c979bdbb6227ed2eb9898bbe9fda428e1ea8ff7aaf6b87e9219137a7ece497bb"
+  },
+  "run_count": 12,
+  "run_preview": [
+    {
+      "_raw_artifact": {
+        "format": "json.gz",
+        "path": "DATA/raw/run-0000-adaptive-seed-101.json.gz",
+        "sha256": "ea0edb3b34d2f9d62fd63fe1387f0ebde42fbdceda4a6bf9d52f2f1c7945f9fc",
+        "size_bytes": 448,
+        "uncompressed_bytes": 652
+      },
+      "condition": "adaptive",
+      "experiment_id": "EXP-LOCAL-WM001-20270101",
+      "metrics": {
+        "adaptive_prediction_count": 24,
+        "claim_scope": "component_engineering_screen_not_snn_learning",
+        "evaluated_predictions": 24,
+        "evaluation_mode": "prequential_online_update",
+        "held_out": false,
+        "held_out_trials": 24,
+        "mean_prediction_error": 0.0,
+        "scientific_evidence": false,
+        "snn_involved": false,
+        "target_leakage": false,
+        "training_trials": 32,
+        "world_model_influences_actions": false
+      },
+      "runtime_error": null,
+      "seed": 101,
+      "state_digest_after": "9494bce52c1dba3a895525e4dedf809320398a496b6a95f648bbe251c0b2ac8f",
+      "state_digest_before": "9b0facdac5895267ffba1f11413c0e17ae9b4109448028d7b09a4a430d2623f7"
+    },
+    {
+      "_raw_artifact": {
+        "format": "json.gz",
+        "path": "DATA/raw/run-0001-frozen-seed-101.json.gz",
+        "sha256": "8a8263e33ca4bba54bc17b7f64b280ea9c25b8e11395c379b6d060cfca664062",
+        "size_bytes": 440,
+        "uncompressed_bytes": 641
+      },
+      "condition": "frozen",
+      "experiment_id": "EXP-LOCAL-WM001-20270101",
+      "metrics": {
+        "adaptive_prediction_count": 24,
+        "claim_scope": "component_engineering_screen_not_snn_learning",
+        "evaluated_predictions": 24,
+        "evaluation_mode": "frozen_evaluation",
+        "held_out": true,
+        "held_out_trials": 24,
+        "mean_prediction_error": 0.0,
+        "scientific_evidence": false,
+        "snn_involved": false,
+        "target_leakage": false,
+        "training_trials": 32,
+        "world_model_influences_actions": false
+      },
+      "runtime_error": null,
+      "seed": 101,
+      "state_digest_after": "9bff6316675f0cd0e0aeb8d997a34212e5210439284d34826cf0893ce8546f65",
+      "state_digest_before": "9b0facdac5895267ffba1f11413c0e17ae9b4109448028d7b09a4a430d2623f7"
+    },
+    {
+      "_raw_artifact": {
+        "format": "json.gz",
+        "path": "DATA/raw/run-0002-persistence-seed-101.json.gz",
+        "sha256": "38c16d24929c9e08706b666fb05d1e410b53fca20363455287b6d243938eba31",
+        "size_bytes": 410,
+        "uncompressed_bytes": 646
+      },
+      "condition": "persistence",
+      "experiment_id": "EXP-LOCAL-WM001-20270101",
+      "metrics": {
+        "adaptive_prediction_count": 0,
+        "claim_scope": "component_engineering_screen_not_snn_learning",
+        "evaluated_predictions": 24,
+        "evaluation_mode": "frozen_evaluation",
+        "held_out": true,
+        "held_out_trials": 24,
+        "mean_prediction_error": 0.75,
+        "scientific_evidence": false,
+        "snn_involved": false,
+        "target_leakage": false,
+        "training_trials": 32,
+        "world_model_influences_actions": false
+      },
+      "runtime_error": null,
+      "seed": 101,
+      "state_digest_after": "9b0facdac5895267ffba1f11413c0e17ae9b4109448028d7b09a4a430d2623f7",
+      "state_digest_before": "9b0facdac5895267ffba1f11413c0e17ae9b4109448028d7b09a4a430d2623f7"
+    },
+    {
+      "_raw_artifact": {
+        "format": "json.gz",
+        "path": "DATA/raw/run-0003-no_model-seed-101.json.gz",
+        "sha256": "f94a866ad269cb36b453b97524d218c5532423cc1e449bfc4cdc1eade8dec3d4",
+        "size_bytes": 400,
+        "uncompressed_bytes": 642
+      },
+      "condition": "no_model",
+      "experiment_id": "EXP-LOCAL-WM001-20270101",
+      "metrics": {
+        "adaptive_prediction_count": 0,
+        "claim_scope": "component_engineering_screen_not_snn_learning",
+        "evaluated_predictions": 0,
+        "evaluation_mode": "frozen_evaluation",
+        "held_out": true,
+        "held_out_trials": 24,
+        "mean_prediction_error": null,
+        "scientific_evidence": false,
+        "snn_involved": false,
+        "target_leakage": false,
+        "training_trials": 32,
+        "world_model_influences_actions": false
+      },
+      "runtime_error": null,
+      "seed": 101,
+      "state_digest_after": "9b0facdac5895267ffba1f11413c0e17ae9b4109448028d7b09a4a430d2623f7",
+      "state_digest_before": "9b0facdac5895267ffba1f11413c0e17ae9b4109448028d7b09a4a430d2623f7"
+    },
+    {
+      "_raw_artifact": {
+        "format": "json.gz",
+        "path": "DATA/raw/run-0004-adaptive-seed-102.json.gz",
+        "sha256": "52bbf968515365d0d34444549b5264ef7f89115f0e841d343852b75ec8221158",
+        "size_bytes": 447,
+        "uncompressed_bytes": 652
+      },
+      "condition": "adaptive",
+      "experiment_id": "EXP-LOCAL-WM001-20270101",
+      "metrics": {
+        "adaptive_prediction_count": 24,
+        "claim_scope": "component_engineering_screen_not_snn_learning",
+        "evaluated_predictions": 24,
+        "evaluation_mode": "prequential_online_update",
+        "held_out": false,
+        "held_out_trials": 24,
+        "mean_prediction_error": 0.0,
+        "scientific_evidence": false,
+        "snn_involved": false,
+        "target_leakage": false,
+        "training_trials": 32,
+        "world_model_influences_actions": false
+      },
+      "runtime_error": null,
+      "seed": 102,
+      "state_digest_after": "8f35b01d5f2d718c87fe0c3f9e293847714c953f7e4f1a856eae07fe2efe67db",
+      "state_digest_before": "9b0facdac5895267ffba1f11413c0e17ae9b4109448028d7b09a4a430d2623f7"
+    },
+    {
+      "_raw_artifact": {
+        "format": "json.gz",
+        "path": "DATA/raw/run-0005-frozen-seed-102.json.gz",
+        "sha256": "415cc329d334efbd73173791eca2b1cbbdf0e759b78b6f9f47861a667928a734",
+        "size_bytes": 439,
+        "uncompressed_bytes": 641
+      },
+      "condition": "frozen",
+      "experiment_id": "EXP-LOCAL-WM001-20270101",
+      "metrics": {
+        "adaptive_prediction_count": 24,
+        "claim_scope": "component_engineering_screen_not_snn_learning",
+        "evaluated_predictions": 24,
+        "evaluation_mode": "frozen_evaluation",
+        "held_out": true,
+        "held_out_trials": 24,
+        "mean_prediction_error": 0.0,
+        "scientific_evidence": false,
+        "snn_involved": false,
+        "target_leakage": false,
+        "training_trials": 32,
+        "world_model_influences_actions": false
+      },
+      "runtime_error": null,
+      "seed": 102,
+      "state_digest_after": "d1530d3df62934856e45b06edbbcb686114bc708efd9b03526f5a7b79a0423a3",
+      "state_digest_before": "9b0facdac5895267ffba1f11413c0e17ae9b4109448028d7b09a4a430d2623f7"
+    },
+    {
+      "_raw_artifact": {
+        "format": "json.gz",
+        "path": "DATA/raw/run-0006-persistence-seed-102.json.gz",
+        "sha256": "7782e0fa45b1ec7d8e84aa8f321601b570ce69be8ac65840062a68a6f4023ff5",
+        "size_bytes": 412,
+        "uncompressed_bytes": 660
+      },
+      "condition": "persistence",
+      "experiment_id": "EXP-LOCAL-WM001-20270101",
+      "metrics": {
+        "adaptive_prediction_count": 0,
+        "claim_scope": "component_engineering_screen_not_snn_learning",
+        "evaluated_predictions": 24,
+        "evaluation_mode": "frozen_evaluation",
+        "held_out": true,
+        "held_out_trials": 24,
+        "mean_prediction_error": 0.7916666666666666,
+        "scientific_evidence": false,
+        "snn_involved": false,
+        "target_leakage": false,
+        "training_trials": 32,
+        "world_model_influences_actions": false
+      },
+      "runtime_error": null,
+      "seed": 102,
+      "state_digest_after": "9b0facdac5895267ffba1f11413c0e17ae9b4109448028d7b09a4a430d2623f7",
+      "state_digest_before": "9b0facdac5895267ffba1f11413c0e17ae9b4109448028d7b09a4a430d2623f7"
+    },
+    {
+      "_raw_artifact": {
+        "format": "json.gz",
+        "path": "DATA/raw/run-0007-no_model-seed-102.json.gz",
+        "sha256": "69eda3193d7a71343e1d621fcf4bf38722e1c4100b68d69974c20a4a7aec9531",
+        "size_bytes": 399,
+        "uncompressed_bytes": 642
+      },
+      "condition": "no_model",
+      "experiment_id": "EXP-LOCAL-WM001-20270101",
+      "metrics": {
+        "adaptive_prediction_count": 0,
+        "claim_scope": "component_engineering_screen_not_snn_learning",
+        "evaluated_predictions": 0,
+        "evaluation_mode": "frozen_evaluation",
+        "held_out": true,
+        "held_out_trials": 24,
+        "mean_prediction_error": null,
+        "scientific_evidence": false,
+        "snn_involved": false,
+        "target_leakage": false,
+        "training_trials": 32,
+        "world_model_influences_actions": false
+      },
+      "runtime_error": null,
+      "seed": 102,
+      "state_digest_after": "9b0facdac5895267ffba1f11413c0e17ae9b4109448028d7b09a4a430d2623f7",
+      "state_digest_before": "9b0facdac5895267ffba1f11413c0e17ae9b4109448028d7b09a4a430d2623f7"
+    },
+    {
+      "_raw_artifact": {
+        "format": "json.gz",
+        "path": "DATA/raw/run-0008-adaptive-seed-103.json.gz",
+        "sha256": "795f28c7efbeb024d1af6f2437f66e693e4f7e2bac080de4831f06c50602c597",
+        "size_bytes": 449,
+        "uncompressed_bytes": 652
+      },
+      "condition": "adaptive",
+      "experiment_id": "EXP-LOCAL-WM001-20270101",
+      "metrics": {
+        "adaptive_prediction_count": 24,
+        "claim_scope": "component_engineering_screen_not_snn_learning",
+        "evaluated_predictions": 24,
+        "evaluation_mode": "prequential_online_update",
+        "held_out": false,
+        "held_out_trials": 24,
+        "mean_prediction_error": 0.0,
+        "scientific_evidence": false,
+        "snn_involved": false,
+        "target_leakage": false,
+        "training_trials": 32,
+        "world_model_influences_actions": false
+      },
+      "runtime_error": null,
+      "seed": 103,
+      "state_digest_after": "6f9c532dd89ff8e0f5944e13792a097371b8576403e76464a1cf080dfd878a90",
+      "state_digest_before": "9b0facdac5895267ffba1f11413c0e17ae9b4109448028d7b09a4a430d2623f7"
+    },
+    {
+      "_raw_artifact": {
+        "format": "json.gz",
+        "path": "DATA/raw/run-0009-frozen-seed-103.json.gz",
+        "sha256": "7e03b8eb6e92241dcb666ebdc4f133807f55d9f55efd02a7842cc87305cc900e",
+        "size_bytes": 440,
+        "uncompressed_bytes": 641
+      },
+      "condition": "frozen",
+      "experiment_id": "EXP-LOCAL-WM001-20270101",
+      "metrics": {
+        "adaptive_prediction_count": 24,
+        "claim_scope": "component_engineering_screen_not_snn_learning",
+        "evaluated_predictions": 24,
+        "evaluation_mode": "frozen_evaluation",
+        "held_out": true,
+        "held_out_trials": 24,
+        "mean_prediction_error": 0.0,
+        "scientific_evidence": false,
+        "snn_involved": false,
+        "target_leakage": false,
+        "training_trials": 32,
+        "world_model_influences_actions": false
+      },
+      "runtime_error": null,
+      "seed": 103,
+      "state_digest_after": "6b29d2005e92a1fc3c73889df98875a4ce7094d1ee6767435c6d78e8a4a8bf09",
+      "state_digest_before": "9b0facdac5895267ffba1f11413c0e17ae9b4109448028d7b09a4a430d2623f7"
+    },
+    {
+      "_raw_artifact": {
+        "format": "json.gz",
+        "path": "DATA/raw/run-0010-persistence-seed-103.json.gz",
+        "sha256": "0ca1f57c90f502dbf6acf683459af75bab8beb250b3cf728de921a6239958487",
+        "size_bytes": 415,
+        "uncompressed_bytes": 660
+      },
+      "condition": "persistence",
+      "experiment_id": "EXP-LOCAL-WM001-20270101",
+      "metrics": {
+        "adaptive_prediction_count": 0,
+        "claim_scope": "component_engineering_screen_not_snn_learning",
+        "evaluated_predictions": 24,
+        "evaluation_mode": "frozen_evaluation",
+        "held_out": true,
+        "held_out_trials": 24,
+        "mean_prediction_error": 0.7291666666666666,
+        "scientific_evidence": false,
+        "snn_involved": false,
+        "target_leakage": false,
+        "training_trials": 32,
+        "world_model_influences_actions": false
+      },
+      "runtime_error": null,
+      "seed": 103,
+      "state_digest_after": "9b0facdac5895267ffba1f11413c0e17ae9b4109448028d7b09a4a430d2623f7",
+      "state_digest_before": "9b0facdac5895267ffba1f11413c0e17ae9b4109448028d7b09a4a430d2623f7"
+    },
+    {
+      "_raw_artifact": {
+        "format": "json.gz",
+        "path": "DATA/raw/run-0011-no_model-seed-103.json.gz",
+        "sha256": "4fe75c753fcb1ed6382da5ef8dd8a3a1d35bbbc2d35fe621df29f392f316e087",
+        "size_bytes": 400,
+        "uncompressed_bytes": 642
+      },
+      "condition": "no_model",
+      "experiment_id": "EXP-LOCAL-WM001-20270101",
+      "metrics": {
+        "adaptive_prediction_count": 0,
+        "claim_scope": "component_engineering_screen_not_snn_learning",
+        "evaluated_predictions": 0,
+        "evaluation_mode": "frozen_evaluation",
+        "held_out": true,
+        "held_out_trials": 24,
+        "mean_prediction_error": null,
+        "scientific_evidence": false,
+        "snn_involved": false,
+        "target_leakage": false,
+        "training_trials": 32,
+        "world_model_influences_actions": false
+      },
+      "runtime_error": null,
+      "seed": 103,
+      "state_digest_after": "9b0facdac5895267ffba1f11413c0e17ae9b4109448028d7b09a4a430d2623f7",
+      "state_digest_before": "9b0facdac5895267ffba1f11413c0e17ae9b4109448028d7b09a4a430d2623f7"
+    }
+  ],
+  "schema_version": "2.0",
+  "statistics": {
+    "conditions": {
+      "adaptive": {
+        "boolean_metrics": {
+          "held_out": {
+            "all_true": false,
+            "false_count": 3,
+            "n": 3,
+            "true_count": 0,
+            "true_fraction": 0.0
+          },
+          "scientific_evidence": {
+            "all_true": false,
+            "false_count": 3,
+            "n": 3,
+            "true_count": 0,
+            "true_fraction": 0.0
+          },
+          "snn_involved": {
+            "all_true": false,
+            "false_count": 3,
+            "n": 3,
+            "true_count": 0,
+            "true_fraction": 0.0
+          },
+          "target_leakage": {
+            "all_true": false,
+            "false_count": 3,
+            "n": 3,
+            "true_count": 0,
+            "true_fraction": 0.0
+          },
+          "world_model_influences_actions": {
+            "all_true": false,
+            "false_count": 3,
+            "n": 3,
+            "true_count": 0,
+            "true_fraction": 0.0
+          }
+        },
+        "metrics": {
+          "adaptive_prediction_count": {
+            "max": 24.0,
+            "mean": 24.0,
+            "median": 24.0,
+            "min": 24.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "evaluated_predictions": {
+            "max": 24.0,
+            "mean": 24.0,
+            "median": 24.0,
+            "min": 24.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "held_out_trials": {
+            "max": 24.0,
+            "mean": 24.0,
+            "median": 24.0,
+            "min": 24.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "mean_prediction_error": {
+            "max": 0.0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "training_trials": {
+            "max": 32.0,
+            "mean": 32.0,
+            "median": 32.0,
+            "min": 32.0,
+            "n": 3,
+            "std": 0.0
+          }
+        },
+        "run_count": 3,
+        "seeds": [
+          101,
+          102,
+          103
+        ]
+      },
+      "frozen": {
+        "boolean_metrics": {
+          "held_out": {
+            "all_true": true,
+            "false_count": 0,
+            "n": 3,
+            "true_count": 3,
+            "true_fraction": 1.0
+          },
+          "scientific_evidence": {
+            "all_true": false,
+            "false_count": 3,
+            "n": 3,
+            "true_count": 0,
+            "true_fraction": 0.0
+          },
+          "snn_involved": {
+            "all_true": false,
+            "false_count": 3,
+            "n": 3,
+            "true_count": 0,
+            "true_fraction": 0.0
+          },
+          "target_leakage": {
+            "all_true": false,
+            "false_count": 3,
+            "n": 3,
+            "true_count": 0,
+            "true_fraction": 0.0
+          },
+          "world_model_influences_actions": {
+            "all_true": false,
+            "false_count": 3,
+            "n": 3,
+            "true_count": 0,
+            "true_fraction": 0.0
+          }
+        },
+        "metrics": {
+          "adaptive_prediction_count": {
+            "max": 24.0,
+            "mean": 24.0,
+            "median": 24.0,
+            "min": 24.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "evaluated_predictions": {
+            "max": 24.0,
+            "mean": 24.0,
+            "median": 24.0,
+            "min": 24.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "held_out_trials": {
+            "max": 24.0,
+            "mean": 24.0,
+            "median": 24.0,
+            "min": 24.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "mean_prediction_error": {
+            "max": 0.0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "training_trials": {
+            "max": 32.0,
+            "mean": 32.0,
+            "median": 32.0,
+            "min": 32.0,
+            "n": 3,
+            "std": 0.0
+          }
+        },
+        "run_count": 3,
+        "seeds": [
+          101,
+          102,
+          103
+        ]
+      },
+      "no_model": {
+        "boolean_metrics": {
+          "held_out": {
+            "all_true": true,
+            "false_count": 0,
+            "n": 3,
+            "true_count": 3,
+            "true_fraction": 1.0
+          },
+          "scientific_evidence": {
+            "all_true": false,
+            "false_count": 3,
+            "n": 3,
+            "true_count": 0,
+            "true_fraction": 0.0
+          },
+          "snn_involved": {
+            "all_true": false,
+            "false_count": 3,
+            "n": 3,
+            "true_count": 0,
+            "true_fraction": 0.0
+          },
+          "target_leakage": {
+            "all_true": false,
+            "false_count": 3,
+            "n": 3,
+            "true_count": 0,
+            "true_fraction": 0.0
+          },
+          "world_model_influences_actions": {
+            "all_true": false,
+            "false_count": 3,
+            "n": 3,
+            "true_count": 0,
+            "true_fraction": 0.0
+          }
+        },
+        "metrics": {
+          "adaptive_prediction_count": {
+            "max": 0.0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "evaluated_predictions": {
+            "max": 0.0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "held_out_trials": {
+            "max": 24.0,
+            "mean": 24.0,
+            "median": 24.0,
+            "min": 24.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "training_trials": {
+            "max": 32.0,
+            "mean": 32.0,
+            "median": 32.0,
+            "min": 32.0,
+            "n": 3,
+            "std": 0.0
+          }
+        },
+        "run_count": 3,
+        "seeds": [
+          101,
+          102,
+          103
+        ]
+      },
+      "persistence": {
+        "boolean_metrics": {
+          "held_out": {
+            "all_true": true,
+            "false_count": 0,
+            "n": 3,
+            "true_count": 3,
+            "true_fraction": 1.0
+          },
+          "scientific_evidence": {
+            "all_true": false,
+            "false_count": 3,
+            "n": 3,
+            "true_count": 0,
+            "true_fraction": 0.0
+          },
+          "snn_involved": {
+            "all_true": false,
+            "false_count": 3,
+            "n": 3,
+            "true_count": 0,
+            "true_fraction": 0.0
+          },
+          "target_leakage": {
+            "all_true": false,
+            "false_count": 3,
+            "n": 3,
+            "true_count": 0,
+            "true_fraction": 0.0
+          },
+          "world_model_influences_actions": {
+            "all_true": false,
+            "false_count": 3,
+            "n": 3,
+            "true_count": 0,
+            "true_fraction": 0.0
+          }
+        },
+        "metrics": {
+          "adaptive_prediction_count": {
+            "max": 0.0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "evaluated_predictions": {
+            "max": 24.0,
+            "mean": 24.0,
+            "median": 24.0,
+            "min": 24.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "held_out_trials": {
+            "max": 24.0,
+            "mean": 24.0,
+            "median": 24.0,
+            "min": 24.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "mean_prediction_error": {
+            "max": 0.7916666666666666,
+            "mean": 0.7569444444444443,
+            "median": 0.75,
+            "min": 0.7291666666666666,
+            "n": 3,
+            "std": 0.025983731852596812
+          },
+          "training_trials": {
+            "max": 32.0,
+            "mean": 32.0,
+            "median": 32.0,
+            "min": 32.0,
+            "n": 3,
+            "std": 0.0
+          }
+        },
+        "run_count": 3,
+        "seeds": [
+          101,
+          102,
+          103
+        ]
+      }
+    },
+    "formulas": {
+      "difference": "Delta_x = mean(x_B) - mean(x_A)",
+      "inter_spike_interval": "ISI_i = t_(i+1) - t_i",
+      "mean": "mean(x) = (1/n) * sum_i x_i",
+      "population_std": "sigma = sqrt((1/n) * sum_i (x_i - mean(x))^2)",
+      "ratio": "R_x = mean(x_B) / mean(x_A), defined only when mean(x_A) != 0"
+    },
+    "run_count": 12,
+    "schema_version": "2.2"
+  }
+}

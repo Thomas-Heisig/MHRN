@@ -1,0 +1,682 @@
+{
+  "ai_input_policy": "compact_only_raw_on_explicit_deterministic_extract",
+  "generated_by": "deterministic_research_data_v2",
+  "limits": {
+    "ai_packet_max_bytes": 1000000,
+    "run_summary_max_bytes": 5000000,
+    "sequence_preview_items": 16
+  },
+  "raw_index": {
+    "path": "DATA/runs_index.json",
+    "run_count": 9,
+    "sha256": "75668cde4b46117a7c3e6e530109fc231375f4f88a85e46dbff9545fdaf0159a"
+  },
+  "run_count": 9,
+  "run_preview": [
+    {
+      "_raw_artifact": {
+        "format": "json.gz",
+        "path": "DATA/raw/run-0000-learning_on-seed-101.json.gz",
+        "sha256": "ebe32b4dcd3c26be84cd5d23e52830e72f5c8d76a13adbb3ab7907488a530ee2",
+        "size_bytes": 371,
+        "uncompressed_bytes": 571
+      },
+      "condition": "learning_on",
+      "experiment_id": "EXP-LOCAL-SNN005-20270101",
+      "metrics": {
+        "after_greater_than_before": true,
+        "final_mean_weight": 0.517280469842843,
+        "holdout_trial_count": 4,
+        "initial_mean_weight": 0.05,
+        "mean_weight_delta": 0.46728046984284305,
+        "p_success_after": 1.0,
+        "p_success_before": 0.0,
+        "protocol_id": "PROTOCOL-STDP-0002",
+        "protocol_version": 1,
+        "reward_weight_updates": 576,
+        "rewards_received": 12,
+        "success_after": true,
+        "success_before": false,
+        "train_trial_count": 12,
+        "validation_trial_count": 4
+      },
+      "runtime_error": null,
+      "seed": 101,
+      "state_digest_after": "",
+      "state_digest_before": ""
+    },
+    {
+      "_raw_artifact": {
+        "format": "json.gz",
+        "path": "DATA/raw/run-0001-learning_off-seed-101.json.gz",
+        "sha256": "f7d96ef2257424dfdd28441cfb56c1dc2d3bfa9dc01133d1fb24fcd59bf746d1",
+        "size_bytes": 346,
+        "uncompressed_bytes": 542
+      },
+      "condition": "learning_off",
+      "experiment_id": "EXP-LOCAL-SNN005-20270101",
+      "metrics": {
+        "after_greater_than_before": false,
+        "final_mean_weight": 0.05,
+        "holdout_trial_count": 4,
+        "initial_mean_weight": 0.05,
+        "mean_weight_delta": 0.0,
+        "p_success_after": 0.0,
+        "p_success_before": 0.0,
+        "protocol_id": "PROTOCOL-STDP-0002",
+        "protocol_version": 1,
+        "reward_weight_updates": 0,
+        "rewards_received": 0,
+        "success_after": false,
+        "success_before": false,
+        "train_trial_count": 12,
+        "validation_trial_count": 4
+      },
+      "runtime_error": null,
+      "seed": 101,
+      "state_digest_after": "",
+      "state_digest_before": ""
+    },
+    {
+      "_raw_artifact": {
+        "format": "json.gz",
+        "path": "DATA/raw/run-0002-sham_replay-seed-101.json.gz",
+        "sha256": "52c9c678af12fca8947519d0f2d1f54b5723f250b8440cbb2ed1364a89dd8f4f",
+        "size_bytes": 346,
+        "uncompressed_bytes": 542
+      },
+      "condition": "sham_replay",
+      "experiment_id": "EXP-LOCAL-SNN005-20270101",
+      "metrics": {
+        "after_greater_than_before": false,
+        "final_mean_weight": 0.05,
+        "holdout_trial_count": 4,
+        "initial_mean_weight": 0.05,
+        "mean_weight_delta": 0.0,
+        "p_success_after": 0.0,
+        "p_success_before": 0.0,
+        "protocol_id": "PROTOCOL-STDP-0002",
+        "protocol_version": 1,
+        "reward_weight_updates": 0,
+        "rewards_received": 12,
+        "success_after": false,
+        "success_before": false,
+        "train_trial_count": 12,
+        "validation_trial_count": 4
+      },
+      "runtime_error": null,
+      "seed": 101,
+      "state_digest_after": "",
+      "state_digest_before": ""
+    },
+    {
+      "_raw_artifact": {
+        "format": "json.gz",
+        "path": "DATA/raw/run-0003-learning_on-seed-102.json.gz",
+        "sha256": "cc67bde444b25ce9dd25fb1537e2e9352a66197487a0fdb5554cdd6ef4bbd52f",
+        "size_bytes": 371,
+        "uncompressed_bytes": 571
+      },
+      "condition": "learning_on",
+      "experiment_id": "EXP-LOCAL-SNN005-20270101",
+      "metrics": {
+        "after_greater_than_before": true,
+        "final_mean_weight": 0.517280469842843,
+        "holdout_trial_count": 4,
+        "initial_mean_weight": 0.05,
+        "mean_weight_delta": 0.46728046984284305,
+        "p_success_after": 1.0,
+        "p_success_before": 0.0,
+        "protocol_id": "PROTOCOL-STDP-0002",
+        "protocol_version": 1,
+        "reward_weight_updates": 576,
+        "rewards_received": 12,
+        "success_after": true,
+        "success_before": false,
+        "train_trial_count": 12,
+        "validation_trial_count": 4
+      },
+      "runtime_error": null,
+      "seed": 102,
+      "state_digest_after": "",
+      "state_digest_before": ""
+    },
+    {
+      "_raw_artifact": {
+        "format": "json.gz",
+        "path": "DATA/raw/run-0004-learning_off-seed-102.json.gz",
+        "sha256": "8c1d1dbbe00e62909730ca2850a9561b249d8c696f1aefd387b6c7b1ecdaa5df",
+        "size_bytes": 347,
+        "uncompressed_bytes": 542
+      },
+      "condition": "learning_off",
+      "experiment_id": "EXP-LOCAL-SNN005-20270101",
+      "metrics": {
+        "after_greater_than_before": false,
+        "final_mean_weight": 0.05,
+        "holdout_trial_count": 4,
+        "initial_mean_weight": 0.05,
+        "mean_weight_delta": 0.0,
+        "p_success_after": 0.0,
+        "p_success_before": 0.0,
+        "protocol_id": "PROTOCOL-STDP-0002",
+        "protocol_version": 1,
+        "reward_weight_updates": 0,
+        "rewards_received": 0,
+        "success_after": false,
+        "success_before": false,
+        "train_trial_count": 12,
+        "validation_trial_count": 4
+      },
+      "runtime_error": null,
+      "seed": 102,
+      "state_digest_after": "",
+      "state_digest_before": ""
+    },
+    {
+      "_raw_artifact": {
+        "format": "json.gz",
+        "path": "DATA/raw/run-0005-sham_replay-seed-102.json.gz",
+        "sha256": "96faf48a3b59472bb64caf6c8cffe2416540c14162f5af4d1b0a0081b39b94c9",
+        "size_bytes": 345,
+        "uncompressed_bytes": 542
+      },
+      "condition": "sham_replay",
+      "experiment_id": "EXP-LOCAL-SNN005-20270101",
+      "metrics": {
+        "after_greater_than_before": false,
+        "final_mean_weight": 0.05,
+        "holdout_trial_count": 4,
+        "initial_mean_weight": 0.05,
+        "mean_weight_delta": 0.0,
+        "p_success_after": 0.0,
+        "p_success_before": 0.0,
+        "protocol_id": "PROTOCOL-STDP-0002",
+        "protocol_version": 1,
+        "reward_weight_updates": 0,
+        "rewards_received": 12,
+        "success_after": false,
+        "success_before": false,
+        "train_trial_count": 12,
+        "validation_trial_count": 4
+      },
+      "runtime_error": null,
+      "seed": 102,
+      "state_digest_after": "",
+      "state_digest_before": ""
+    },
+    {
+      "_raw_artifact": {
+        "format": "json.gz",
+        "path": "DATA/raw/run-0006-learning_on-seed-103.json.gz",
+        "sha256": "e014b7a323740addc110dd9368525def33b3e3e3bce0eeb5dce8c6d4ac15f92e",
+        "size_bytes": 371,
+        "uncompressed_bytes": 571
+      },
+      "condition": "learning_on",
+      "experiment_id": "EXP-LOCAL-SNN005-20270101",
+      "metrics": {
+        "after_greater_than_before": true,
+        "final_mean_weight": 0.517280469842843,
+        "holdout_trial_count": 4,
+        "initial_mean_weight": 0.05,
+        "mean_weight_delta": 0.46728046984284305,
+        "p_success_after": 1.0,
+        "p_success_before": 0.0,
+        "protocol_id": "PROTOCOL-STDP-0002",
+        "protocol_version": 1,
+        "reward_weight_updates": 576,
+        "rewards_received": 12,
+        "success_after": true,
+        "success_before": false,
+        "train_trial_count": 12,
+        "validation_trial_count": 4
+      },
+      "runtime_error": null,
+      "seed": 103,
+      "state_digest_after": "",
+      "state_digest_before": ""
+    },
+    {
+      "_raw_artifact": {
+        "format": "json.gz",
+        "path": "DATA/raw/run-0007-learning_off-seed-103.json.gz",
+        "sha256": "f1643a833d6cbdcf98c1114f5c251f67bc2c7c084a3f24df28592f762247bbbd",
+        "size_bytes": 347,
+        "uncompressed_bytes": 542
+      },
+      "condition": "learning_off",
+      "experiment_id": "EXP-LOCAL-SNN005-20270101",
+      "metrics": {
+        "after_greater_than_before": false,
+        "final_mean_weight": 0.05,
+        "holdout_trial_count": 4,
+        "initial_mean_weight": 0.05,
+        "mean_weight_delta": 0.0,
+        "p_success_after": 0.0,
+        "p_success_before": 0.0,
+        "protocol_id": "PROTOCOL-STDP-0002",
+        "protocol_version": 1,
+        "reward_weight_updates": 0,
+        "rewards_received": 0,
+        "success_after": false,
+        "success_before": false,
+        "train_trial_count": 12,
+        "validation_trial_count": 4
+      },
+      "runtime_error": null,
+      "seed": 103,
+      "state_digest_after": "",
+      "state_digest_before": ""
+    },
+    {
+      "_raw_artifact": {
+        "format": "json.gz",
+        "path": "DATA/raw/run-0008-sham_replay-seed-103.json.gz",
+        "sha256": "89df56e9a1be0d85c5db2785c8cb6c8a21f28b107c5743036ad6c6a0515eb216",
+        "size_bytes": 346,
+        "uncompressed_bytes": 542
+      },
+      "condition": "sham_replay",
+      "experiment_id": "EXP-LOCAL-SNN005-20270101",
+      "metrics": {
+        "after_greater_than_before": false,
+        "final_mean_weight": 0.05,
+        "holdout_trial_count": 4,
+        "initial_mean_weight": 0.05,
+        "mean_weight_delta": 0.0,
+        "p_success_after": 0.0,
+        "p_success_before": 0.0,
+        "protocol_id": "PROTOCOL-STDP-0002",
+        "protocol_version": 1,
+        "reward_weight_updates": 0,
+        "rewards_received": 12,
+        "success_after": false,
+        "success_before": false,
+        "train_trial_count": 12,
+        "validation_trial_count": 4
+      },
+      "runtime_error": null,
+      "seed": 103,
+      "state_digest_after": "",
+      "state_digest_before": ""
+    }
+  ],
+  "schema_version": "2.0",
+  "statistics": {
+    "conditions": {
+      "learning_off": {
+        "boolean_metrics": {
+          "after_greater_than_before": {
+            "all_true": false,
+            "false_count": 3,
+            "n": 3,
+            "true_count": 0,
+            "true_fraction": 0.0
+          },
+          "success_after": {
+            "all_true": false,
+            "false_count": 3,
+            "n": 3,
+            "true_count": 0,
+            "true_fraction": 0.0
+          },
+          "success_before": {
+            "all_true": false,
+            "false_count": 3,
+            "n": 3,
+            "true_count": 0,
+            "true_fraction": 0.0
+          }
+        },
+        "metrics": {
+          "final_mean_weight": {
+            "max": 0.05,
+            "mean": 0.05000000000000001,
+            "median": 0.05,
+            "min": 0.05,
+            "n": 3,
+            "std": 0.0
+          },
+          "holdout_trial_count": {
+            "max": 4.0,
+            "mean": 4.0,
+            "median": 4.0,
+            "min": 4.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "initial_mean_weight": {
+            "max": 0.05,
+            "mean": 0.05000000000000001,
+            "median": 0.05,
+            "min": 0.05,
+            "n": 3,
+            "std": 0.0
+          },
+          "mean_weight_delta": {
+            "max": 0.0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "p_success_after": {
+            "max": 0.0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "p_success_before": {
+            "max": 0.0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "protocol_version": {
+            "max": 1.0,
+            "mean": 1.0,
+            "median": 1.0,
+            "min": 1.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "reward_weight_updates": {
+            "max": 0.0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "rewards_received": {
+            "max": 0.0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "train_trial_count": {
+            "max": 12.0,
+            "mean": 12.0,
+            "median": 12.0,
+            "min": 12.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "validation_trial_count": {
+            "max": 4.0,
+            "mean": 4.0,
+            "median": 4.0,
+            "min": 4.0,
+            "n": 3,
+            "std": 0.0
+          }
+        },
+        "run_count": 3,
+        "seeds": [
+          101,
+          102,
+          103
+        ]
+      },
+      "learning_on": {
+        "boolean_metrics": {
+          "after_greater_than_before": {
+            "all_true": true,
+            "false_count": 0,
+            "n": 3,
+            "true_count": 3,
+            "true_fraction": 1.0
+          },
+          "success_after": {
+            "all_true": true,
+            "false_count": 0,
+            "n": 3,
+            "true_count": 3,
+            "true_fraction": 1.0
+          },
+          "success_before": {
+            "all_true": false,
+            "false_count": 3,
+            "n": 3,
+            "true_count": 0,
+            "true_fraction": 0.0
+          }
+        },
+        "metrics": {
+          "final_mean_weight": {
+            "max": 0.517280469842843,
+            "mean": 0.517280469842843,
+            "median": 0.517280469842843,
+            "min": 0.517280469842843,
+            "n": 3,
+            "std": 0.0
+          },
+          "holdout_trial_count": {
+            "max": 4.0,
+            "mean": 4.0,
+            "median": 4.0,
+            "min": 4.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "initial_mean_weight": {
+            "max": 0.05,
+            "mean": 0.05000000000000001,
+            "median": 0.05,
+            "min": 0.05,
+            "n": 3,
+            "std": 0.0
+          },
+          "mean_weight_delta": {
+            "max": 0.46728046984284305,
+            "mean": 0.46728046984284305,
+            "median": 0.46728046984284305,
+            "min": 0.46728046984284305,
+            "n": 3,
+            "std": 0.0
+          },
+          "p_success_after": {
+            "max": 1.0,
+            "mean": 1.0,
+            "median": 1.0,
+            "min": 1.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "p_success_before": {
+            "max": 0.0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "protocol_version": {
+            "max": 1.0,
+            "mean": 1.0,
+            "median": 1.0,
+            "min": 1.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "reward_weight_updates": {
+            "max": 576.0,
+            "mean": 576.0,
+            "median": 576.0,
+            "min": 576.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "rewards_received": {
+            "max": 12.0,
+            "mean": 12.0,
+            "median": 12.0,
+            "min": 12.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "train_trial_count": {
+            "max": 12.0,
+            "mean": 12.0,
+            "median": 12.0,
+            "min": 12.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "validation_trial_count": {
+            "max": 4.0,
+            "mean": 4.0,
+            "median": 4.0,
+            "min": 4.0,
+            "n": 3,
+            "std": 0.0
+          }
+        },
+        "run_count": 3,
+        "seeds": [
+          101,
+          102,
+          103
+        ]
+      },
+      "sham_replay": {
+        "boolean_metrics": {
+          "after_greater_than_before": {
+            "all_true": false,
+            "false_count": 3,
+            "n": 3,
+            "true_count": 0,
+            "true_fraction": 0.0
+          },
+          "success_after": {
+            "all_true": false,
+            "false_count": 3,
+            "n": 3,
+            "true_count": 0,
+            "true_fraction": 0.0
+          },
+          "success_before": {
+            "all_true": false,
+            "false_count": 3,
+            "n": 3,
+            "true_count": 0,
+            "true_fraction": 0.0
+          }
+        },
+        "metrics": {
+          "final_mean_weight": {
+            "max": 0.05,
+            "mean": 0.05000000000000001,
+            "median": 0.05,
+            "min": 0.05,
+            "n": 3,
+            "std": 0.0
+          },
+          "holdout_trial_count": {
+            "max": 4.0,
+            "mean": 4.0,
+            "median": 4.0,
+            "min": 4.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "initial_mean_weight": {
+            "max": 0.05,
+            "mean": 0.05000000000000001,
+            "median": 0.05,
+            "min": 0.05,
+            "n": 3,
+            "std": 0.0
+          },
+          "mean_weight_delta": {
+            "max": 0.0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "p_success_after": {
+            "max": 0.0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "p_success_before": {
+            "max": 0.0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "protocol_version": {
+            "max": 1.0,
+            "mean": 1.0,
+            "median": 1.0,
+            "min": 1.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "reward_weight_updates": {
+            "max": 0.0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "rewards_received": {
+            "max": 12.0,
+            "mean": 12.0,
+            "median": 12.0,
+            "min": 12.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "train_trial_count": {
+            "max": 12.0,
+            "mean": 12.0,
+            "median": 12.0,
+            "min": 12.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "validation_trial_count": {
+            "max": 4.0,
+            "mean": 4.0,
+            "median": 4.0,
+            "min": 4.0,
+            "n": 3,
+            "std": 0.0
+          }
+        },
+        "run_count": 3,
+        "seeds": [
+          101,
+          102,
+          103
+        ]
+      }
+    },
+    "formulas": {
+      "difference": "Delta_x = mean(x_B) - mean(x_A)",
+      "inter_spike_interval": "ISI_i = t_(i+1) - t_i",
+      "mean": "mean(x) = (1/n) * sum_i x_i",
+      "population_std": "sigma = sqrt((1/n) * sum_i (x_i - mean(x))^2)",
+      "ratio": "R_x = mean(x_B) / mean(x_A), defined only when mean(x_A) != 0"
+    },
+    "run_count": 9,
+    "schema_version": "2.2"
+  }
+}

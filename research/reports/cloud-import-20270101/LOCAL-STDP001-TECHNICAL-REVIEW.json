@@ -1,0 +1,20 @@
+{
+  "experiment": "EXP-LOCAL-STDP001-20270101",
+  "historical": "EXP-BATCH-20260914074039-11",
+  "review_type": "technical_reproduction",
+  "manifest_status": "completed_valid",
+  "source_runtime": "MATCH",
+  "dirty": true,
+  "local_raw_sha_verified": 3,
+  "historical_raw_sha_verified": 3,
+  "metrics_exact": 3,
+  "conditions": 11,
+  "repeated_evaluations_per_label": 110,
+  "independent_runs": 0,
+  "internal_seed": 42,
+  "mean_ltd": -0.06687660736992224,
+  "mean_ltp": 0.05573050614160189,
+  "zero_delta": 0,
+  "native_snn": false,
+  "interpretation": "Deterministic isolated timing curve; no independent replication, native learning or EVID."
+}

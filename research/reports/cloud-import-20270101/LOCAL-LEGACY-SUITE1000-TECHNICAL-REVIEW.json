@@ -1,0 +1,868 @@
+{
+  "experiment_id": "EXP-LOCAL-LEGACY-SUITE1000-20270101",
+  "scope": "Historical 1000-tick diagnostic variant; no exact historical source freeze; no confirmatory EVID; no new catalog identity.",
+  "inputs": {
+    "EXP-LOCAL-LEGACY-SUITE1000-20270101": {
+      "sha256": "f7821edea92e26f76d3fef6ccf938d6d386be6b3a9ca8d3845a21f63d898a436",
+      "git": {
+        "branch": "develop",
+        "commit": "b29020a7bbb47a0debb3812cd59c00a281464194",
+        "dirty": true
+      },
+      "valid": true,
+      "raw_sha_verified": 54,
+      "runner": "run_all",
+      "source_runtime_consistency": "MATCH"
+    },
+    "EXP-GEN-0025": {
+      "sha256": "165f9f4bcc6d7b613a0b7d8c3168d469a9d83beb25b10aa97c5669b22fd79cb3",
+      "git": {
+        "branch": "main",
+        "commit": "086766afc437278e0b11c4475c83773d117e25ae",
+        "dirty": true
+      },
+      "valid": true,
+      "raw_sha_verified": 51,
+      "runner": "run_all",
+      "source_runtime_consistency": "MATCH"
+    },
+    "EXP-GEN-0027": {
+      "sha256": "72a16c2c72d73a180a5fa5f4f8af2efcce8d84a53304acc71b1ded4b853ac5f0",
+      "git": {
+        "branch": "main",
+        "commit": "89c28cedbbd75431c424b4f70ccfbc478a02d020",
+        "dirty": true
+      },
+      "valid": true,
+      "raw_sha_verified": 51,
+      "runner": "run_all",
+      "source_runtime_consistency": "MATCH"
+    }
+  },
+  "comparisons": {
+    "EXP-GEN-0025": {
+      "shared_keys": 51,
+      "exact_metrics": 18,
+      "before_nonempty_equal": 30,
+      "before_both_present": 30,
+      "after_nonempty_equal": 9,
+      "after_both_present": 30,
+      "metric_difference_counts": {
+        "control": 15,
+        "network_state_digest_after": 21,
+        "drives": 3,
+        "functional_state": 3,
+        "regulatory_state": 3,
+        "baseline_probes_executed": 3,
+        "generalization_success": 3,
+        "holdout_episodes_executed": 3,
+        "holdout_success_fraction": 3,
+        "partition_counts_are_declared": 3,
+        "post_training_probes_executed": 3,
+        "validation_episodes_executed": 3,
+        "validation_success_fraction": 3,
+        "duration_seconds": 6,
+        "ticks_per_second": 6
+      },
+      "extra_local_keys": [
+        [
+          "5d:5d_shuffled",
+          42
+        ],
+        [
+          "5d:5d_shuffled",
+          43
+        ],
+        [
+          "5d:5d_shuffled",
+          44
+        ]
+      ],
+      "missing_local_keys": [],
+      "per_arm": {
+        "5d:1d|42": {
+          "differing_metrics": [
+            "control",
+            "network_state_digest_after"
+          ],
+          "before_nonempty_equal": true,
+          "after_nonempty_equal": false
+        },
+        "5d:1d|43": {
+          "differing_metrics": [
+            "control",
+            "network_state_digest_after"
+          ],
+          "before_nonempty_equal": true,
+          "after_nonempty_equal": false
+        },
+        "5d:1d|44": {
+          "differing_metrics": [
+            "control",
+            "network_state_digest_after"
+          ],
+          "before_nonempty_equal": true,
+          "after_nonempty_equal": false
+        },
+        "5d:2d|42": {
+          "differing_metrics": [
+            "control",
+            "network_state_digest_after"
+          ],
+          "before_nonempty_equal": true,
+          "after_nonempty_equal": false
+        },
+        "5d:2d|43": {
+          "differing_metrics": [
+            "control",
+            "network_state_digest_after"
+          ],
+          "before_nonempty_equal": true,
+          "after_nonempty_equal": false
+        },
+        "5d:2d|44": {
+          "differing_metrics": [
+            "control",
+            "network_state_digest_after"
+          ],
+          "before_nonempty_equal": true,
+          "after_nonempty_equal": false
+        },
+        "5d:3d|42": {
+          "differing_metrics": [
+            "control",
+            "network_state_digest_after"
+          ],
+          "before_nonempty_equal": true,
+          "after_nonempty_equal": false
+        },
+        "5d:3d|43": {
+          "differing_metrics": [
+            "control",
+            "network_state_digest_after"
+          ],
+          "before_nonempty_equal": true,
+          "after_nonempty_equal": false
+        },
+        "5d:3d|44": {
+          "differing_metrics": [
+            "control",
+            "network_state_digest_after"
+          ],
+          "before_nonempty_equal": true,
+          "after_nonempty_equal": false
+        },
+        "5d:5d|42": {
+          "differing_metrics": [
+            "control",
+            "network_state_digest_after"
+          ],
+          "before_nonempty_equal": true,
+          "after_nonempty_equal": false
+        },
+        "5d:5d|43": {
+          "differing_metrics": [
+            "control",
+            "network_state_digest_after"
+          ],
+          "before_nonempty_equal": true,
+          "after_nonempty_equal": false
+        },
+        "5d:5d|44": {
+          "differing_metrics": [
+            "control",
+            "network_state_digest_after"
+          ],
+          "before_nonempty_equal": true,
+          "after_nonempty_equal": false
+        },
+        "5d:random_graph|42": {
+          "differing_metrics": [
+            "control",
+            "network_state_digest_after"
+          ],
+          "before_nonempty_equal": true,
+          "after_nonempty_equal": false
+        },
+        "5d:random_graph|43": {
+          "differing_metrics": [
+            "control",
+            "network_state_digest_after"
+          ],
+          "before_nonempty_equal": true,
+          "after_nonempty_equal": false
+        },
+        "5d:random_graph|44": {
+          "differing_metrics": [
+            "control",
+            "network_state_digest_after"
+          ],
+          "before_nonempty_equal": true,
+          "after_nonempty_equal": false
+        },
+        "learning:learning_off|42": {
+          "differing_metrics": [],
+          "before_nonempty_equal": false,
+          "after_nonempty_equal": false
+        },
+        "learning:learning_off|43": {
+          "differing_metrics": [],
+          "before_nonempty_equal": false,
+          "after_nonempty_equal": false
+        },
+        "learning:learning_off|44": {
+          "differing_metrics": [],
+          "before_nonempty_equal": false,
+          "after_nonempty_equal": false
+        },
+        "learning:learning_on|42": {
+          "differing_metrics": [],
+          "before_nonempty_equal": false,
+          "after_nonempty_equal": false
+        },
+        "learning:learning_on|43": {
+          "differing_metrics": [],
+          "before_nonempty_equal": false,
+          "after_nonempty_equal": false
+        },
+        "learning:learning_on|44": {
+          "differing_metrics": [],
+          "before_nonempty_equal": false,
+          "after_nonempty_equal": false
+        },
+        "learning:sham_replay|42": {
+          "differing_metrics": [],
+          "before_nonempty_equal": false,
+          "after_nonempty_equal": false
+        },
+        "learning:sham_replay|43": {
+          "differing_metrics": [],
+          "before_nonempty_equal": false,
+          "after_nonempty_equal": false
+        },
+        "learning:sham_replay|44": {
+          "differing_metrics": [],
+          "before_nonempty_equal": false,
+          "after_nonempty_equal": false
+        },
+        "ping:recurrence_off|42": {
+          "differing_metrics": [
+            "network_state_digest_after"
+          ],
+          "before_nonempty_equal": true,
+          "after_nonempty_equal": false
+        },
+        "ping:recurrence_off|43": {
+          "differing_metrics": [
+            "network_state_digest_after"
+          ],
+          "before_nonempty_equal": true,
+          "after_nonempty_equal": false
+        },
+        "ping:recurrence_off|44": {
+          "differing_metrics": [
+            "network_state_digest_after"
+          ],
+          "before_nonempty_equal": true,
+          "after_nonempty_equal": false
+        },
+        "ping:recurrence_on|42": {
+          "differing_metrics": [
+            "network_state_digest_after"
+          ],
+          "before_nonempty_equal": true,
+          "after_nonempty_equal": false
+        },
+        "ping:recurrence_on|43": {
+          "differing_metrics": [
+            "network_state_digest_after"
+          ],
+          "before_nonempty_equal": true,
+          "after_nonempty_equal": false
+        },
+        "ping:recurrence_on|44": {
+          "differing_metrics": [
+            "network_state_digest_after"
+          ],
+          "before_nonempty_equal": true,
+          "after_nonempty_equal": false
+        },
+        "regulation:chronic_pressure|42": {
+          "differing_metrics": [],
+          "before_nonempty_equal": false,
+          "after_nonempty_equal": false
+        },
+        "regulation:chronic_pressure|43": {
+          "differing_metrics": [],
+          "before_nonempty_equal": false,
+          "after_nonempty_equal": false
+        },
+        "regulation:chronic_pressure|44": {
+          "differing_metrics": [],
+          "before_nonempty_equal": false,
+          "after_nonempty_equal": false
+        },
+        "regulation:nominal|42": {
+          "differing_metrics": [],
+          "before_nonempty_equal": false,
+          "after_nonempty_equal": false
+        },
+        "regulation:nominal|43": {
+          "differing_metrics": [],
+          "before_nonempty_equal": false,
+          "after_nonempty_equal": false
+        },
+        "regulation:nominal|44": {
+          "differing_metrics": [],
+          "before_nonempty_equal": false,
+          "after_nonempty_equal": false
+        },
+        "regulation:telemetry_unknown|42": {
+          "differing_metrics": [
+            "drives",
+            "functional_state",
+            "regulatory_state"
+          ],
+          "before_nonempty_equal": false,
+          "after_nonempty_equal": false
+        },
+        "regulation:telemetry_unknown|43": {
+          "differing_metrics": [
+            "drives",
+            "functional_state",
+            "regulatory_state"
+          ],
+          "before_nonempty_equal": false,
+          "after_nonempty_equal": false
+        },
+        "regulation:telemetry_unknown|44": {
+          "differing_metrics": [
+            "drives",
+            "functional_state",
+            "regulatory_state"
+          ],
+          "before_nonempty_equal": false,
+          "after_nonempty_equal": false
+        },
+        "stdp:productive_reward_stdp|42": {
+          "differing_metrics": [
+            "baseline_probes_executed",
+            "generalization_success",
+            "holdout_episodes_executed",
+            "holdout_success_fraction",
+            "partition_counts_are_declared",
+            "post_training_probes_executed",
+            "validation_episodes_executed",
+            "validation_success_fraction"
+          ],
+          "before_nonempty_equal": false,
+          "after_nonempty_equal": false
+        },
+        "stdp:productive_reward_stdp|43": {
+          "differing_metrics": [
+            "baseline_probes_executed",
+            "generalization_success",
+            "holdout_episodes_executed",
+            "holdout_success_fraction",
+            "partition_counts_are_declared",
+            "post_training_probes_executed",
+            "validation_episodes_executed",
+            "validation_success_fraction"
+          ],
+          "before_nonempty_equal": false,
+          "after_nonempty_equal": false
+        },
+        "stdp:productive_reward_stdp|44": {
+          "differing_metrics": [
+            "baseline_probes_executed",
+            "generalization_success",
+            "holdout_episodes_executed",
+            "holdout_success_fraction",
+            "partition_counts_are_declared",
+            "post_training_probes_executed",
+            "validation_episodes_executed",
+            "validation_success_fraction"
+          ],
+          "before_nonempty_equal": false,
+          "after_nonempty_equal": false
+        },
+        "temporal:fast_medium_slow|42": {
+          "differing_metrics": [],
+          "before_nonempty_equal": true,
+          "after_nonempty_equal": true
+        },
+        "temporal:fast_medium_slow|43": {
+          "differing_metrics": [],
+          "before_nonempty_equal": true,
+          "after_nonempty_equal": true
+        },
+        "temporal:fast_medium_slow|44": {
+          "differing_metrics": [],
+          "before_nonempty_equal": true,
+          "after_nonempty_equal": true
+        },
+        "time:100|42": {
+          "differing_metrics": [
+            "duration_seconds",
+            "ticks_per_second"
+          ],
+          "before_nonempty_equal": true,
+          "after_nonempty_equal": true
+        },
+        "time:100|43": {
+          "differing_metrics": [
+            "duration_seconds",
+            "ticks_per_second"
+          ],
+          "before_nonempty_equal": true,
+          "after_nonempty_equal": true
+        },
+        "time:100|44": {
+          "differing_metrics": [
+            "duration_seconds",
+            "ticks_per_second"
+          ],
+          "before_nonempty_equal": true,
+          "after_nonempty_equal": true
+        },
+        "time:1000|42": {
+          "differing_metrics": [
+            "duration_seconds",
+            "ticks_per_second"
+          ],
+          "before_nonempty_equal": true,
+          "after_nonempty_equal": true
+        },
+        "time:1000|43": {
+          "differing_metrics": [
+            "duration_seconds",
+            "ticks_per_second"
+          ],
+          "before_nonempty_equal": true,
+          "after_nonempty_equal": true
+        },
+        "time:1000|44": {
+          "differing_metrics": [
+            "duration_seconds",
+            "ticks_per_second"
+          ],
+          "before_nonempty_equal": true,
+          "after_nonempty_equal": true
+        }
+      }
+    },
+    "EXP-GEN-0027": {
+      "shared_keys": 51,
+      "exact_metrics": 18,
+      "before_nonempty_equal": 30,
+      "before_both_present": 30,
+      "after_nonempty_equal": 9,
+      "after_both_present": 30,
+      "metric_difference_counts": {
+        "control": 15,
+        "network_state_digest_after": 21,
+        "drives": 3,
+        "functional_state": 3,
+        "regulatory_state": 3,
+        "baseline_probes_executed": 3,
+        "generalization_success": 3,
+        "holdout_episodes_executed": 3,
+        "holdout_success_fraction": 3,
+        "partition_counts_are_declared": 3,
+        "post_training_probes_executed": 3,
+        "validation_episodes_executed": 3,
+        "validation_success_fraction": 3,
+        "duration_seconds": 6,
+        "ticks_per_second": 6
+      },
+      "extra_local_keys": [
+        [
+          "5d:5d_shuffled",
+          42
+        ],
+        [
+          "5d:5d_shuffled",
+          43
+        ],
+        [
+          "5d:5d_shuffled",
+          44
+        ]
+      ],
+      "missing_local_keys": [],
+      "per_arm": {
+        "5d:1d|42": {
+          "differing_metrics": [
+            "control",
+            "network_state_digest_after"
+          ],
+          "before_nonempty_equal": true,
+          "after_nonempty_equal": false
+        },
+        "5d:1d|43": {
+          "differing_metrics": [
+            "control",
+            "network_state_digest_after"
+          ],
+          "before_nonempty_equal": true,
+          "after_nonempty_equal": false
+        },
+        "5d:1d|44": {
+          "differing_metrics": [
+            "control",
+            "network_state_digest_after"
+          ],
+          "before_nonempty_equal": true,
+          "after_nonempty_equal": false
+        },
+        "5d:2d|42": {
+          "differing_metrics": [
+            "control",
+            "network_state_digest_after"
+          ],
+          "before_nonempty_equal": true,
+          "after_nonempty_equal": false
+        },
+        "5d:2d|43": {
+          "differing_metrics": [
+            "control",
+            "network_state_digest_after"
+          ],
+          "before_nonempty_equal": true,
+          "after_nonempty_equal": false
+        },
+        "5d:2d|44": {
+          "differing_metrics": [
+            "control",
+            "network_state_digest_after"
+          ],
+          "before_nonempty_equal": true,
+          "after_nonempty_equal": false
+        },
+        "5d:3d|42": {
+          "differing_metrics": [
+            "control",
+            "network_state_digest_after"
+          ],
+          "before_nonempty_equal": true,
+          "after_nonempty_equal": false
+        },
+        "5d:3d|43": {
+          "differing_metrics": [
+            "control",
+            "network_state_digest_after"
+          ],
+          "before_nonempty_equal": true,
+          "after_nonempty_equal": false
+        },
+        "5d:3d|44": {
+          "differing_metrics": [
+            "control",
+            "network_state_digest_after"
+          ],
+          "before_nonempty_equal": true,
+          "after_nonempty_equal": false
+        },
+        "5d:5d|42": {
+          "differing_metrics": [
+            "control",
+            "network_state_digest_after"
+          ],
+          "before_nonempty_equal": true,
+          "after_nonempty_equal": false
+        },
+        "5d:5d|43": {
+          "differing_metrics": [
+            "control",
+            "network_state_digest_after"
+          ],
+          "before_nonempty_equal": true,
+          "after_nonempty_equal": false
+        },
+        "5d:5d|44": {
+          "differing_metrics": [
+            "control",
+            "network_state_digest_after"
+          ],
+          "before_nonempty_equal": true,
+          "after_nonempty_equal": false
+        },
+        "5d:random_graph|42": {
+          "differing_metrics": [
+            "control",
+            "network_state_digest_after"
+          ],
+          "before_nonempty_equal": true,
+          "after_nonempty_equal": false
+        },
+        "5d:random_graph|43": {
+          "differing_metrics": [
+            "control",
+            "network_state_digest_after"
+          ],
+          "before_nonempty_equal": true,
+          "after_nonempty_equal": false
+        },
+        "5d:random_graph|44": {
+          "differing_metrics": [
+            "control",
+            "network_state_digest_after"
+          ],
+          "before_nonempty_equal": true,
+          "after_nonempty_equal": false
+        },
+        "learning:learning_off|42": {
+          "differing_metrics": [],
+          "before_nonempty_equal": false,
+          "after_nonempty_equal": false
+        },
+        "learning:learning_off|43": {
+          "differing_metrics": [],
+          "before_nonempty_equal": false,
+          "after_nonempty_equal": false
+        },
+        "learning:learning_off|44": {
+          "differing_metrics": [],
+          "before_nonempty_equal": false,
+          "after_nonempty_equal": false
+        },
+        "learning:learning_on|42": {
+          "differing_metrics": [],
+          "before_nonempty_equal": false,
+          "after_nonempty_equal": false
+        },
+        "learning:learning_on|43": {
+          "differing_metrics": [],
+          "before_nonempty_equal": false,
+          "after_nonempty_equal": false
+        },
+        "learning:learning_on|44": {
+          "differing_metrics": [],
+          "before_nonempty_equal": false,
+          "after_nonempty_equal": false
+        },
+        "learning:sham_replay|42": {
+          "differing_metrics": [],
+          "before_nonempty_equal": false,
+          "after_nonempty_equal": false
+        },
+        "learning:sham_replay|43": {
+          "differing_metrics": [],
+          "before_nonempty_equal": false,
+          "after_nonempty_equal": false
+        },
+        "learning:sham_replay|44": {
+          "differing_metrics": [],
+          "before_nonempty_equal": false,
+          "after_nonempty_equal": false
+        },
+        "ping:recurrence_off|42": {
+          "differing_metrics": [
+            "network_state_digest_after"
+          ],
+          "before_nonempty_equal": true,
+          "after_nonempty_equal": false
+        },
+        "ping:recurrence_off|43": {
+          "differing_metrics": [
+            "network_state_digest_after"
+          ],
+          "before_nonempty_equal": true,
+          "after_nonempty_equal": false
+        },
+        "ping:recurrence_off|44": {
+          "differing_metrics": [
+            "network_state_digest_after"
+          ],
+          "before_nonempty_equal": true,
+          "after_nonempty_equal": false
+        },
+        "ping:recurrence_on|42": {
+          "differing_metrics": [
+            "network_state_digest_after"
+          ],
+          "before_nonempty_equal": true,
+          "after_nonempty_equal": false
+        },
+        "ping:recurrence_on|43": {
+          "differing_metrics": [
+            "network_state_digest_after"
+          ],
+          "before_nonempty_equal": true,
+          "after_nonempty_equal": false
+        },
+        "ping:recurrence_on|44": {
+          "differing_metrics": [
+            "network_state_digest_after"
+          ],
+          "before_nonempty_equal": true,
+          "after_nonempty_equal": false
+        },
+        "regulation:chronic_pressure|42": {
+          "differing_metrics": [],
+          "before_nonempty_equal": false,
+          "after_nonempty_equal": false
+        },
+        "regulation:chronic_pressure|43": {
+          "differing_metrics": [],
+          "before_nonempty_equal": false,
+          "after_nonempty_equal": false
+        },
+        "regulation:chronic_pressure|44": {
+          "differing_metrics": [],
+          "before_nonempty_equal": false,
+          "after_nonempty_equal": false
+        },
+        "regulation:nominal|42": {
+          "differing_metrics": [],
+          "before_nonempty_equal": false,
+          "after_nonempty_equal": false
+        },
+        "regulation:nominal|43": {
+          "differing_metrics": [],
+          "before_nonempty_equal": false,
+          "after_nonempty_equal": false
+        },
+        "regulation:nominal|44": {
+          "differing_metrics": [],
+          "before_nonempty_equal": false,
+          "after_nonempty_equal": false
+        },
+        "regulation:telemetry_unknown|42": {
+          "differing_metrics": [
+            "drives",
+            "functional_state",
+            "regulatory_state"
+          ],
+          "before_nonempty_equal": false,
+          "after_nonempty_equal": false
+        },
+        "regulation:telemetry_unknown|43": {
+          "differing_metrics": [
+            "drives",
+            "functional_state",
+            "regulatory_state"
+          ],
+          "before_nonempty_equal": false,
+          "after_nonempty_equal": false
+        },
+        "regulation:telemetry_unknown|44": {
+          "differing_metrics": [
+            "drives",
+            "functional_state",
+            "regulatory_state"
+          ],
+          "before_nonempty_equal": false,
+          "after_nonempty_equal": false
+        },
+        "stdp:productive_reward_stdp|42": {
+          "differing_metrics": [
+            "baseline_probes_executed",
+            "generalization_success",
+            "holdout_episodes_executed",
+            "holdout_success_fraction",
+            "partition_counts_are_declared",
+            "post_training_probes_executed",
+            "validation_episodes_executed",
+            "validation_success_fraction"
+          ],
+          "before_nonempty_equal": false,
+          "after_nonempty_equal": false
+        },
+        "stdp:productive_reward_stdp|43": {
+          "differing_metrics": [
+            "baseline_probes_executed",
+            "generalization_success",
+            "holdout_episodes_executed",
+            "holdout_success_fraction",
+            "partition_counts_are_declared",
+            "post_training_probes_executed",
+            "validation_episodes_executed",
+            "validation_success_fraction"
+          ],
+          "before_nonempty_equal": false,
+          "after_nonempty_equal": false
+        },
+        "stdp:productive_reward_stdp|44": {
+          "differing_metrics": [
+            "baseline_probes_executed",
+            "generalization_success",
+            "holdout_episodes_executed",
+            "holdout_success_fraction",
+            "partition_counts_are_declared",
+            "post_training_probes_executed",
+            "validation_episodes_executed",
+            "validation_success_fraction"
+          ],
+          "before_nonempty_equal": false,
+          "after_nonempty_equal": false
+        },
+        "temporal:fast_medium_slow|42": {
+          "differing_metrics": [],
+          "before_nonempty_equal": true,
+          "after_nonempty_equal": true
+        },
+        "temporal:fast_medium_slow|43": {
+          "differing_metrics": [],
+          "before_nonempty_equal": true,
+          "after_nonempty_equal": true
+        },
+        "temporal:fast_medium_slow|44": {
+          "differing_metrics": [],
+          "before_nonempty_equal": true,
+          "after_nonempty_equal": true
+        },
+        "time:100|42": {
+          "differing_metrics": [
+            "duration_seconds",
+            "ticks_per_second"
+          ],
+          "before_nonempty_equal": true,
+          "after_nonempty_equal": true
+        },
+        "time:100|43": {
+          "differing_metrics": [
+            "duration_seconds",
+            "ticks_per_second"
+          ],
+          "before_nonempty_equal": true,
+          "after_nonempty_equal": true
+        },
+        "time:100|44": {
+          "differing_metrics": [
+            "duration_seconds",
+            "ticks_per_second"
+          ],
+          "before_nonempty_equal": true,
+          "after_nonempty_equal": true
+        },
+        "time:1000|42": {
+          "differing_metrics": [
+            "duration_seconds",
+            "ticks_per_second"
+          ],
+          "before_nonempty_equal": true,
+          "after_nonempty_equal": true
+        },
+        "time:1000|43": {
+          "differing_metrics": [
+            "duration_seconds",
+            "ticks_per_second"
+          ],
+          "before_nonempty_equal": true,
+          "after_nonempty_equal": true
+        },
+        "time:1000|44": {
+          "differing_metrics": [
+            "duration_seconds",
+            "ticks_per_second"
+          ],
+          "before_nonempty_equal": true,
+          "after_nonempty_equal": true
+        }
+      }
+    }
+  },
+  "scientific_evidence": false,
+  "human_review": false
+}

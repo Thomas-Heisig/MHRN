@@ -1,0 +1,11 @@
+{
+  "last_archived_run": 59,
+  "raw_artifact": {
+    "format": "json.gz",
+    "path": "DATA/raw/run-0059-simultaneous-seed-120.json.gz",
+    "sha256": "d3d52a85a5a03d9945854476643ca080e88e1cf19ad4b6443046f41b9ab05d95",
+    "size_bytes": 342,
+    "uncompressed_bytes": 456
+  },
+  "status": "idle"
+}

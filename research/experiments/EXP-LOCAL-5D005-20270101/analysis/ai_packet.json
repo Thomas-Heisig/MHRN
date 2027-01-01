@@ -1,0 +1,1727 @@
+{
+  "ai_input_policy": "compact_only_raw_on_explicit_deterministic_extract",
+  "generated_by": "deterministic_research_data_v2",
+  "limits": {
+    "ai_packet_max_bytes": 1000000,
+    "run_summary_max_bytes": 5000000,
+    "sequence_preview_items": 16
+  },
+  "raw_index": {
+    "path": "DATA/runs_index.json",
+    "run_count": 120,
+    "sha256": "dfd0f27e23ce03c04a792c86f1089b619d7f2caf9820b1139b010b0e59395fac"
+  },
+  "run_count": 120,
+  "run_preview": {
+    "_projection": "bounded_sequence",
+    "head": [
+      {
+        "_raw_artifact": {
+          "format": "json.gz",
+          "path": "DATA/raw/run-0000-1d-seed-101.json.gz",
+          "sha256": "b36aed176e306387bc416b9f2c2a0ae34fcad74e9d7a8c215d8869a654d43bc1",
+          "size_bytes": 555,
+          "uncompressed_bytes": 1083
+        },
+        "condition": "1d",
+        "experiment_id": "EXP-LOCAL-5D005-20270101",
+        "metrics": {
+          "activated_neurons": 3,
+          "delivered_synaptic_events": 2,
+          "dimensions": [
+            3,
+            1,
+            1,
+            1,
+            1
+          ],
+          "first_response_latency": 2,
+          "last_response_latency": 2,
+          "matched_degree_pattern": "chain_1_1_0",
+          "matched_neuron_count": 3,
+          "matched_synapse_count": 2,
+          "matched_weight_pattern": [
+            100.0,
+            100.0
+          ],
+          "max_synaptic_current_targets": 1,
+          "network_state_digest_after": "3fc17bc9dafdd3eeb0c3166ceb274c157c472bce360b5cc8ea5fcc9b484a6fbf",
+          "network_state_digest_before": "1771a5db39762c3f7493abcddc6e461322470687395291a7b18bfb719f8ac27f",
+          "peak_spike_rate": 1.0,
+          "propagation_depth": 1,
+          "recurrent_events": 0,
+          "return_latency": null,
+          "spike_sequence": [
+            {
+              "neuron_id": 0,
+              "tick": 0
+            },
+            {
+              "neuron_id": 1,
+              "tick": 1
+            },
+            {
+              "neuron_id": 2,
+              "tick": 2
+            }
+          ],
+          "stopped_on_quiescence": false,
+          "synaptic_activity_ticks": 2,
+          "ticks_executed": 64,
+          "ticks_requested": 64,
+          "total_spikes": 3,
+          "total_synapses": 2
+        },
+        "runtime_error": null,
+        "seed": 101,
+        "state_digest_after": "3fc17bc9dafdd3eeb0c3166ceb274c157c472bce360b5cc8ea5fcc9b484a6fbf",
+        "state_digest_before": "1771a5db39762c3f7493abcddc6e461322470687395291a7b18bfb719f8ac27f"
+      },
+      {
+        "_raw_artifact": {
+          "format": "json.gz",
+          "path": "DATA/raw/run-0001-2d-seed-101.json.gz",
+          "sha256": "dd6b9c8a88da787415b8a4bda87159c482c4b8e61647ecb93c3ef58d83a24432",
+          "size_bytes": 558,
+          "uncompressed_bytes": 1085
+        },
+        "condition": "2d",
+        "experiment_id": "EXP-LOCAL-5D005-20270101",
+        "metrics": {
+          "activated_neurons": 3,
+          "delivered_synaptic_events": 2,
+          "dimensions": [
+            2,
+            2,
+            1,
+            1,
+            1
+          ],
+          "first_response_latency": 2,
+          "last_response_latency": 2,
+          "matched_degree_pattern": "chain_1_1_0",
+          "matched_neuron_count": 3,
+          "matched_synapse_count": 2,
+          "matched_weight_pattern": [
+            100.0,
+            100.0
+          ],
+          "max_synaptic_current_targets": 1,
+          "network_state_digest_after": "03ea851509f3494eb5c9a9b9a893ebe35fe5c093ad1f82536f29499c9719b8fc",
+          "network_state_digest_before": "bfdaeb6df051577458c8e789bab7dc6d740a78cbe4635f313c3f27b381fe963d",
+          "peak_spike_rate": 1.0,
+          "propagation_depth": 1,
+          "recurrent_events": 0,
+          "return_latency": null,
+          "spike_sequence": [
+            {
+              "neuron_id": 0,
+              "tick": 0
+            },
+            {
+              "neuron_id": 1,
+              "tick": 1
+            },
+            {
+              "neuron_id": 257,
+              "tick": 2
+            }
+          ],
+          "stopped_on_quiescence": false,
+          "synaptic_activity_ticks": 2,
+          "ticks_executed": 64,
+          "ticks_requested": 64,
+          "total_spikes": 3,
+          "total_synapses": 2
+        },
+        "runtime_error": null,
+        "seed": 101,
+        "state_digest_after": "03ea851509f3494eb5c9a9b9a893ebe35fe5c093ad1f82536f29499c9719b8fc",
+        "state_digest_before": "bfdaeb6df051577458c8e789bab7dc6d740a78cbe4635f313c3f27b381fe963d"
+      },
+      {
+        "_raw_artifact": {
+          "format": "json.gz",
+          "path": "DATA/raw/run-0002-3d-seed-101.json.gz",
+          "sha256": "cc9b4bc339de5473d4ec8463e7466010d08e83a8192b05063a2eec291451d9bc",
+          "size_bytes": 557,
+          "uncompressed_bytes": 1087
+        },
+        "condition": "3d",
+        "experiment_id": "EXP-LOCAL-5D005-20270101",
+        "metrics": {
+          "activated_neurons": 3,
+          "delivered_synaptic_events": 2,
+          "dimensions": [
+            2,
+            2,
+            2,
+            1,
+            1
+          ],
+          "first_response_latency": 2,
+          "last_response_latency": 2,
+          "matched_degree_pattern": "chain_1_1_0",
+          "matched_neuron_count": 3,
+          "matched_synapse_count": 2,
+          "matched_weight_pattern": [
+            100.0,
+            100.0
+          ],
+          "max_synaptic_current_targets": 1,
+          "network_state_digest_after": "b4fee206ab3d3bc352a0b4b4e08e8d3c70e38feb8bc995be66cff6835dd8c7a4",
+          "network_state_digest_before": "c55fe38b18e71d27c13d8d42339c26d0e632935f08eabfe31cea236be86fca63",
+          "peak_spike_rate": 1.0,
+          "propagation_depth": 1,
+          "recurrent_events": 0,
+          "return_latency": null,
+          "spike_sequence": [
+            {
+              "neuron_id": 0,
+              "tick": 0
+            },
+            {
+              "neuron_id": 1,
+              "tick": 1
+            },
+            {
+              "neuron_id": 65793,
+              "tick": 2
+            }
+          ],
+          "stopped_on_quiescence": false,
+          "synaptic_activity_ticks": 2,
+          "ticks_executed": 64,
+          "ticks_requested": 64,
+          "total_spikes": 3,
+          "total_synapses": 2
+        },
+        "runtime_error": null,
+        "seed": 101,
+        "state_digest_after": "b4fee206ab3d3bc352a0b4b4e08e8d3c70e38feb8bc995be66cff6835dd8c7a4",
+        "state_digest_before": "c55fe38b18e71d27c13d8d42339c26d0e632935f08eabfe31cea236be86fca63"
+      },
+      {
+        "_raw_artifact": {
+          "format": "json.gz",
+          "path": "DATA/raw/run-0003-5d-seed-101.json.gz",
+          "sha256": "5e5ba7a99f796c61a9da91441edf0611c8bc070fab6c89b61263312ca7c2b26b",
+          "size_bytes": 561,
+          "uncompressed_bytes": 1092
+        },
+        "condition": "5d",
+        "experiment_id": "EXP-LOCAL-5D005-20270101",
+        "metrics": {
+          "activated_neurons": 3,
+          "delivered_synaptic_events": 2,
+          "dimensions": [
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "first_response_latency": 2,
+          "last_response_latency": 2,
+          "matched_degree_pattern": "chain_1_1_0",
+          "matched_neuron_count": 3,
+          "matched_synapse_count": 2,
+          "matched_weight_pattern": [
+            100.0,
+            100.0
+          ],
+          "max_synaptic_current_targets": 1,
+          "network_state_digest_after": "18d0fce5ef1d479e8f185b021611d54b106f46c2eac83ef0c418979853c84d6e",
+          "network_state_digest_before": "c03e9d505542e218835ccf56fd038590b1c40c14bcb01cd04a6901098063c373",
+          "peak_spike_rate": 1.0,
+          "propagation_depth": 1,
+          "recurrent_events": 0,
+          "return_latency": null,
+          "spike_sequence": [
+            {
+              "neuron_id": 0,
+              "tick": 0
+            },
+            {
+              "neuron_id": 1,
+              "tick": 1
+            },
+            {
+              "neuron_id": 4311810305,
+              "tick": 2
+            }
+          ],
+          "stopped_on_quiescence": false,
+          "synaptic_activity_ticks": 2,
+          "ticks_executed": 64,
+          "ticks_requested": 64,
+          "total_spikes": 3,
+          "total_synapses": 2
+        },
+        "runtime_error": null,
+        "seed": 101,
+        "state_digest_after": "18d0fce5ef1d479e8f185b021611d54b106f46c2eac83ef0c418979853c84d6e",
+        "state_digest_before": "c03e9d505542e218835ccf56fd038590b1c40c14bcb01cd04a6901098063c373"
+      },
+      {
+        "_raw_artifact": {
+          "format": "json.gz",
+          "path": "DATA/raw/run-0004-1d-seed-102.json.gz",
+          "sha256": "1ed8e0579499432fb7a75ee4cac1bdf963c81c35a758f607f122cf0b5198a9cd",
+          "size_bytes": 551,
+          "uncompressed_bytes": 1083
+        },
+        "condition": "1d",
+        "experiment_id": "EXP-LOCAL-5D005-20270101",
+        "metrics": {
+          "activated_neurons": 3,
+          "delivered_synaptic_events": 2,
+          "dimensions": [
+            3,
+            1,
+            1,
+            1,
+            1
+          ],
+          "first_response_latency": 2,
+          "last_response_latency": 2,
+          "matched_degree_pattern": "chain_1_1_0",
+          "matched_neuron_count": 3,
+          "matched_synapse_count": 2,
+          "matched_weight_pattern": [
+            100.0,
+            100.0
+          ],
+          "max_synaptic_current_targets": 1,
+          "network_state_digest_after": "5f4e637fa3f85d6e503f8724c211e1f4d4911f2862b9673e6633e1a8c7a26da5",
+          "network_state_digest_before": "dea90be4cc96ecd982339529935b2286e82c20cf45e76d435b23c29953c97dbe",
+          "peak_spike_rate": 1.0,
+          "propagation_depth": 1,
+          "recurrent_events": 0,
+          "return_latency": null,
+          "spike_sequence": [
+            {
+              "neuron_id": 0,
+              "tick": 0
+            },
+            {
+              "neuron_id": 1,
+              "tick": 1
+            },
+            {
+              "neuron_id": 2,
+              "tick": 2
+            }
+          ],
+          "stopped_on_quiescence": false,
+          "synaptic_activity_ticks": 2,
+          "ticks_executed": 64,
+          "ticks_requested": 64,
+          "total_spikes": 3,
+          "total_synapses": 2
+        },
+        "runtime_error": null,
+        "seed": 102,
+        "state_digest_after": "5f4e637fa3f85d6e503f8724c211e1f4d4911f2862b9673e6633e1a8c7a26da5",
+        "state_digest_before": "dea90be4cc96ecd982339529935b2286e82c20cf45e76d435b23c29953c97dbe"
+      },
+      {
+        "_raw_artifact": {
+          "format": "json.gz",
+          "path": "DATA/raw/run-0005-2d-seed-102.json.gz",
+          "sha256": "8c2fe0070288ef8a24a6442d28923de2ff9113b5d33ba1078d97fe21421e3888",
+          "size_bytes": 556,
+          "uncompressed_bytes": 1085
+        },
+        "condition": "2d",
+        "experiment_id": "EXP-LOCAL-5D005-20270101",
+        "metrics": {
+          "activated_neurons": 3,
+          "delivered_synaptic_events": 2,
+          "dimensions": [
+            2,
+            2,
+            1,
+            1,
+            1
+          ],
+          "first_response_latency": 2,
+          "last_response_latency": 2,
+          "matched_degree_pattern": "chain_1_1_0",
+          "matched_neuron_count": 3,
+          "matched_synapse_count": 2,
+          "matched_weight_pattern": [
+            100.0,
+            100.0
+          ],
+          "max_synaptic_current_targets": 1,
+          "network_state_digest_after": "d09eead0a6a2d144d10e5fa40adba8704e72c45278fdd5d4b61c35e90fa89fbf",
+          "network_state_digest_before": "6b5e955bb19124499acc7f0e724338c44879e3772aaec3c3b20fe3cb09a3e8eb",
+          "peak_spike_rate": 1.0,
+          "propagation_depth": 1,
+          "recurrent_events": 0,
+          "return_latency": null,
+          "spike_sequence": [
+            {
+              "neuron_id": 0,
+              "tick": 0
+            },
+            {
+              "neuron_id": 1,
+              "tick": 1
+            },
+            {
+              "neuron_id": 257,
+              "tick": 2
+            }
+          ],
+          "stopped_on_quiescence": false,
+          "synaptic_activity_ticks": 2,
+          "ticks_executed": 64,
+          "ticks_requested": 64,
+          "total_spikes": 3,
+          "total_synapses": 2
+        },
+        "runtime_error": null,
+        "seed": 102,
+        "state_digest_after": "d09eead0a6a2d144d10e5fa40adba8704e72c45278fdd5d4b61c35e90fa89fbf",
+        "state_digest_before": "6b5e955bb19124499acc7f0e724338c44879e3772aaec3c3b20fe3cb09a3e8eb"
+      },
+      {
+        "_raw_artifact": {
+          "format": "json.gz",
+          "path": "DATA/raw/run-0006-3d-seed-102.json.gz",
+          "sha256": "8dda60b4e458eb4e95ea0425ba6c08c5067df10c871c16cb222f83176beeb9f0",
+          "size_bytes": 556,
+          "uncompressed_bytes": 1087
+        },
+        "condition": "3d",
+        "experiment_id": "EXP-LOCAL-5D005-20270101",
+        "metrics": {
+          "activated_neurons": 3,
+          "delivered_synaptic_events": 2,
+          "dimensions": [
+            2,
+            2,
+            2,
+            1,
+            1
+          ],
+          "first_response_latency": 2,
+          "last_response_latency": 2,
+          "matched_degree_pattern": "chain_1_1_0",
+          "matched_neuron_count": 3,
+          "matched_synapse_count": 2,
+          "matched_weight_pattern": [
+            100.0,
+            100.0
+          ],
+          "max_synaptic_current_targets": 1,
+          "network_state_digest_after": "38a8a05fbe3cb3f296c7590aae77f3c9a918531234b12e5e8142af6aa2f015fb",
+          "network_state_digest_before": "a52d726df9cab8126d9ab9edf5063976cb7d553b3e3df95db21342c2c6b2d153",
+          "peak_spike_rate": 1.0,
+          "propagation_depth": 1,
+          "recurrent_events": 0,
+          "return_latency": null,
+          "spike_sequence": [
+            {
+              "neuron_id": 0,
+              "tick": 0
+            },
+            {
+              "neuron_id": 1,
+              "tick": 1
+            },
+            {
+              "neuron_id": 65793,
+              "tick": 2
+            }
+          ],
+          "stopped_on_quiescence": false,
+          "synaptic_activity_ticks": 2,
+          "ticks_executed": 64,
+          "ticks_requested": 64,
+          "total_spikes": 3,
+          "total_synapses": 2
+        },
+        "runtime_error": null,
+        "seed": 102,
+        "state_digest_after": "38a8a05fbe3cb3f296c7590aae77f3c9a918531234b12e5e8142af6aa2f015fb",
+        "state_digest_before": "a52d726df9cab8126d9ab9edf5063976cb7d553b3e3df95db21342c2c6b2d153"
+      },
+      {
+        "_raw_artifact": {
+          "format": "json.gz",
+          "path": "DATA/raw/run-0007-5d-seed-102.json.gz",
+          "sha256": "ada2443f7ed6b9f864f0e089c5b6b21e29ab68f93aa625fae2c72bed4bcf02f3",
+          "size_bytes": 560,
+          "uncompressed_bytes": 1092
+        },
+        "condition": "5d",
+        "experiment_id": "EXP-LOCAL-5D005-20270101",
+        "metrics": {
+          "activated_neurons": 3,
+          "delivered_synaptic_events": 2,
+          "dimensions": [
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "first_response_latency": 2,
+          "last_response_latency": 2,
+          "matched_degree_pattern": "chain_1_1_0",
+          "matched_neuron_count": 3,
+          "matched_synapse_count": 2,
+          "matched_weight_pattern": [
+            100.0,
+            100.0
+          ],
+          "max_synaptic_current_targets": 1,
+          "network_state_digest_after": "34bdab0b4dc566d12ae732e65fb485664a1448ea6ca9312443733e103d16b55f",
+          "network_state_digest_before": "877256ef519004959f6cf3f3ddafe96e973e18c952cab7bc0a3af8d4e6a11a31",
+          "peak_spike_rate": 1.0,
+          "propagation_depth": 1,
+          "recurrent_events": 0,
+          "return_latency": null,
+          "spike_sequence": [
+            {
+              "neuron_id": 0,
+              "tick": 0
+            },
+            {
+              "neuron_id": 1,
+              "tick": 1
+            },
+            {
+              "neuron_id": 4311810305,
+              "tick": 2
+            }
+          ],
+          "stopped_on_quiescence": false,
+          "synaptic_activity_ticks": 2,
+          "ticks_executed": 64,
+          "ticks_requested": 64,
+          "total_spikes": 3,
+          "total_synapses": 2
+        },
+        "runtime_error": null,
+        "seed": 102,
+        "state_digest_after": "34bdab0b4dc566d12ae732e65fb485664a1448ea6ca9312443733e103d16b55f",
+        "state_digest_before": "877256ef519004959f6cf3f3ddafe96e973e18c952cab7bc0a3af8d4e6a11a31"
+      }
+    ],
+    "item_count": 120,
+    "tail": [
+      {
+        "_raw_artifact": {
+          "format": "json.gz",
+          "path": "DATA/raw/run-0112-1d-seed-129.json.gz",
+          "sha256": "1f9435f12b3ee908bac6fac1a0aef15b1d6c2d24eafa28b7dc227073d43ba3ba",
+          "size_bytes": 553,
+          "uncompressed_bytes": 1083
+        },
+        "condition": "1d",
+        "experiment_id": "EXP-LOCAL-5D005-20270101",
+        "metrics": {
+          "activated_neurons": 3,
+          "delivered_synaptic_events": 2,
+          "dimensions": [
+            3,
+            1,
+            1,
+            1,
+            1
+          ],
+          "first_response_latency": 2,
+          "last_response_latency": 2,
+          "matched_degree_pattern": "chain_1_1_0",
+          "matched_neuron_count": 3,
+          "matched_synapse_count": 2,
+          "matched_weight_pattern": [
+            100.0,
+            100.0
+          ],
+          "max_synaptic_current_targets": 1,
+          "network_state_digest_after": "001452d7fe47bff4df46c6aeac603f6844f4f048815e6c8a9cd23a5ec7c76a8c",
+          "network_state_digest_before": "0354c811ebfed48a93ea148ce34c6f38626f82a9b9cf2a55fd2c54a9e5b80c8d",
+          "peak_spike_rate": 1.0,
+          "propagation_depth": 1,
+          "recurrent_events": 0,
+          "return_latency": null,
+          "spike_sequence": [
+            {
+              "neuron_id": 0,
+              "tick": 0
+            },
+            {
+              "neuron_id": 1,
+              "tick": 1
+            },
+            {
+              "neuron_id": 2,
+              "tick": 2
+            }
+          ],
+          "stopped_on_quiescence": false,
+          "synaptic_activity_ticks": 2,
+          "ticks_executed": 64,
+          "ticks_requested": 64,
+          "total_spikes": 3,
+          "total_synapses": 2
+        },
+        "runtime_error": null,
+        "seed": 129,
+        "state_digest_after": "001452d7fe47bff4df46c6aeac603f6844f4f048815e6c8a9cd23a5ec7c76a8c",
+        "state_digest_before": "0354c811ebfed48a93ea148ce34c6f38626f82a9b9cf2a55fd2c54a9e5b80c8d"
+      },
+      {
+        "_raw_artifact": {
+          "format": "json.gz",
+          "path": "DATA/raw/run-0113-2d-seed-129.json.gz",
+          "sha256": "3e7ef52a1f55442c75b205cf4edd1a7788ae1849f4ad12b56f133f0ada5bd43f",
+          "size_bytes": 556,
+          "uncompressed_bytes": 1085
+        },
+        "condition": "2d",
+        "experiment_id": "EXP-LOCAL-5D005-20270101",
+        "metrics": {
+          "activated_neurons": 3,
+          "delivered_synaptic_events": 2,
+          "dimensions": [
+            2,
+            2,
+            1,
+            1,
+            1
+          ],
+          "first_response_latency": 2,
+          "last_response_latency": 2,
+          "matched_degree_pattern": "chain_1_1_0",
+          "matched_neuron_count": 3,
+          "matched_synapse_count": 2,
+          "matched_weight_pattern": [
+            100.0,
+            100.0
+          ],
+          "max_synaptic_current_targets": 1,
+          "network_state_digest_after": "86b1c2c2ee32e5aee9349657a819a7d222c8e45afa26413117395a1f76cdcfec",
+          "network_state_digest_before": "acd6ba8b8d4f895238c1b39acd3cb0bf0301537a06345e62aa2ba08b67796662",
+          "peak_spike_rate": 1.0,
+          "propagation_depth": 1,
+          "recurrent_events": 0,
+          "return_latency": null,
+          "spike_sequence": [
+            {
+              "neuron_id": 0,
+              "tick": 0
+            },
+            {
+              "neuron_id": 1,
+              "tick": 1
+            },
+            {
+              "neuron_id": 257,
+              "tick": 2
+            }
+          ],
+          "stopped_on_quiescence": false,
+          "synaptic_activity_ticks": 2,
+          "ticks_executed": 64,
+          "ticks_requested": 64,
+          "total_spikes": 3,
+          "total_synapses": 2
+        },
+        "runtime_error": null,
+        "seed": 129,
+        "state_digest_after": "86b1c2c2ee32e5aee9349657a819a7d222c8e45afa26413117395a1f76cdcfec",
+        "state_digest_before": "acd6ba8b8d4f895238c1b39acd3cb0bf0301537a06345e62aa2ba08b67796662"
+      },
+      {
+        "_raw_artifact": {
+          "format": "json.gz",
+          "path": "DATA/raw/run-0114-3d-seed-129.json.gz",
+          "sha256": "56d03aeef65c3cd6f104d188fce239d4c86b1efb5a58ef94a3d83de1109d3999",
+          "size_bytes": 557,
+          "uncompressed_bytes": 1087
+        },
+        "condition": "3d",
+        "experiment_id": "EXP-LOCAL-5D005-20270101",
+        "metrics": {
+          "activated_neurons": 3,
+          "delivered_synaptic_events": 2,
+          "dimensions": [
+            2,
+            2,
+            2,
+            1,
+            1
+          ],
+          "first_response_latency": 2,
+          "last_response_latency": 2,
+          "matched_degree_pattern": "chain_1_1_0",
+          "matched_neuron_count": 3,
+          "matched_synapse_count": 2,
+          "matched_weight_pattern": [
+            100.0,
+            100.0
+          ],
+          "max_synaptic_current_targets": 1,
+          "network_state_digest_after": "a355cb63c5f62f8892fc1c8dbdce393e6162c1fd5210ba2cae29ee714e970349",
+          "network_state_digest_before": "7033690077581b985f25168a42bf25524efd6d98e0d0e327dcfdcee6cc31171d",
+          "peak_spike_rate": 1.0,
+          "propagation_depth": 1,
+          "recurrent_events": 0,
+          "return_latency": null,
+          "spike_sequence": [
+            {
+              "neuron_id": 0,
+              "tick": 0
+            },
+            {
+              "neuron_id": 1,
+              "tick": 1
+            },
+            {
+              "neuron_id": 65793,
+              "tick": 2
+            }
+          ],
+          "stopped_on_quiescence": false,
+          "synaptic_activity_ticks": 2,
+          "ticks_executed": 64,
+          "ticks_requested": 64,
+          "total_spikes": 3,
+          "total_synapses": 2
+        },
+        "runtime_error": null,
+        "seed": 129,
+        "state_digest_after": "a355cb63c5f62f8892fc1c8dbdce393e6162c1fd5210ba2cae29ee714e970349",
+        "state_digest_before": "7033690077581b985f25168a42bf25524efd6d98e0d0e327dcfdcee6cc31171d"
+      },
+      {
+        "_raw_artifact": {
+          "format": "json.gz",
+          "path": "DATA/raw/run-0115-5d-seed-129.json.gz",
+          "sha256": "5eff86b8c589ab97f480579d2ad39ee94f8a67ab8f31f00b81fb46a0f6fba471",
+          "size_bytes": 562,
+          "uncompressed_bytes": 1092
+        },
+        "condition": "5d",
+        "experiment_id": "EXP-LOCAL-5D005-20270101",
+        "metrics": {
+          "activated_neurons": 3,
+          "delivered_synaptic_events": 2,
+          "dimensions": [
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "first_response_latency": 2,
+          "last_response_latency": 2,
+          "matched_degree_pattern": "chain_1_1_0",
+          "matched_neuron_count": 3,
+          "matched_synapse_count": 2,
+          "matched_weight_pattern": [
+            100.0,
+            100.0
+          ],
+          "max_synaptic_current_targets": 1,
+          "network_state_digest_after": "f59321880811edce182b2db1e6d60f27ba0b754fd1a5940c12fff1cd6f8999ef",
+          "network_state_digest_before": "2a00e3cc7830391b466116bba38156bc4e43465fdf0896fd248b23d416ff2ab2",
+          "peak_spike_rate": 1.0,
+          "propagation_depth": 1,
+          "recurrent_events": 0,
+          "return_latency": null,
+          "spike_sequence": [
+            {
+              "neuron_id": 0,
+              "tick": 0
+            },
+            {
+              "neuron_id": 1,
+              "tick": 1
+            },
+            {
+              "neuron_id": 4311810305,
+              "tick": 2
+            }
+          ],
+          "stopped_on_quiescence": false,
+          "synaptic_activity_ticks": 2,
+          "ticks_executed": 64,
+          "ticks_requested": 64,
+          "total_spikes": 3,
+          "total_synapses": 2
+        },
+        "runtime_error": null,
+        "seed": 129,
+        "state_digest_after": "f59321880811edce182b2db1e6d60f27ba0b754fd1a5940c12fff1cd6f8999ef",
+        "state_digest_before": "2a00e3cc7830391b466116bba38156bc4e43465fdf0896fd248b23d416ff2ab2"
+      },
+      {
+        "_raw_artifact": {
+          "format": "json.gz",
+          "path": "DATA/raw/run-0116-1d-seed-130.json.gz",
+          "sha256": "f13fe6209d5a347be3527a16a825da79d689d5d0c20ed74ff4d9844ddf5fabd7",
+          "size_bytes": 552,
+          "uncompressed_bytes": 1083
+        },
+        "condition": "1d",
+        "experiment_id": "EXP-LOCAL-5D005-20270101",
+        "metrics": {
+          "activated_neurons": 3,
+          "delivered_synaptic_events": 2,
+          "dimensions": [
+            3,
+            1,
+            1,
+            1,
+            1
+          ],
+          "first_response_latency": 2,
+          "last_response_latency": 2,
+          "matched_degree_pattern": "chain_1_1_0",
+          "matched_neuron_count": 3,
+          "matched_synapse_count": 2,
+          "matched_weight_pattern": [
+            100.0,
+            100.0
+          ],
+          "max_synaptic_current_targets": 1,
+          "network_state_digest_after": "e02d234b24dbd7e81b4489f812cceaefc755e77093c517e2dc87ce7d62f841ae",
+          "network_state_digest_before": "b1610b8141b213feabb000c74e2bafb241c9e1c85c8807cea0203967f1fd3891",
+          "peak_spike_rate": 1.0,
+          "propagation_depth": 1,
+          "recurrent_events": 0,
+          "return_latency": null,
+          "spike_sequence": [
+            {
+              "neuron_id": 0,
+              "tick": 0
+            },
+            {
+              "neuron_id": 1,
+              "tick": 1
+            },
+            {
+              "neuron_id": 2,
+              "tick": 2
+            }
+          ],
+          "stopped_on_quiescence": false,
+          "synaptic_activity_ticks": 2,
+          "ticks_executed": 64,
+          "ticks_requested": 64,
+          "total_spikes": 3,
+          "total_synapses": 2
+        },
+        "runtime_error": null,
+        "seed": 130,
+        "state_digest_after": "e02d234b24dbd7e81b4489f812cceaefc755e77093c517e2dc87ce7d62f841ae",
+        "state_digest_before": "b1610b8141b213feabb000c74e2bafb241c9e1c85c8807cea0203967f1fd3891"
+      },
+      {
+        "_raw_artifact": {
+          "format": "json.gz",
+          "path": "DATA/raw/run-0117-2d-seed-130.json.gz",
+          "sha256": "0ea361f889619662c48be699396d993887bb7c64ebf87b962f031b2f5f0dee52",
+          "size_bytes": 556,
+          "uncompressed_bytes": 1085
+        },
+        "condition": "2d",
+        "experiment_id": "EXP-LOCAL-5D005-20270101",
+        "metrics": {
+          "activated_neurons": 3,
+          "delivered_synaptic_events": 2,
+          "dimensions": [
+            2,
+            2,
+            1,
+            1,
+            1
+          ],
+          "first_response_latency": 2,
+          "last_response_latency": 2,
+          "matched_degree_pattern": "chain_1_1_0",
+          "matched_neuron_count": 3,
+          "matched_synapse_count": 2,
+          "matched_weight_pattern": [
+            100.0,
+            100.0
+          ],
+          "max_synaptic_current_targets": 1,
+          "network_state_digest_after": "07eefa876e616af3f5090246f6a440b3a618463031376ec1d2ed0086defc3689",
+          "network_state_digest_before": "4bf3d2ae4321cb221039ee4407d1a103f7607367108d7a251512fc91464a7a15",
+          "peak_spike_rate": 1.0,
+          "propagation_depth": 1,
+          "recurrent_events": 0,
+          "return_latency": null,
+          "spike_sequence": [
+            {
+              "neuron_id": 0,
+              "tick": 0
+            },
+            {
+              "neuron_id": 1,
+              "tick": 1
+            },
+            {
+              "neuron_id": 257,
+              "tick": 2
+            }
+          ],
+          "stopped_on_quiescence": false,
+          "synaptic_activity_ticks": 2,
+          "ticks_executed": 64,
+          "ticks_requested": 64,
+          "total_spikes": 3,
+          "total_synapses": 2
+        },
+        "runtime_error": null,
+        "seed": 130,
+        "state_digest_after": "07eefa876e616af3f5090246f6a440b3a618463031376ec1d2ed0086defc3689",
+        "state_digest_before": "4bf3d2ae4321cb221039ee4407d1a103f7607367108d7a251512fc91464a7a15"
+      },
+      {
+        "_raw_artifact": {
+          "format": "json.gz",
+          "path": "DATA/raw/run-0118-3d-seed-130.json.gz",
+          "sha256": "1c979facf12daa1cd63af6107391afd6e51a783c3bce206e089840b3d1f95f62",
+          "size_bytes": 556,
+          "uncompressed_bytes": 1087
+        },
+        "condition": "3d",
+        "experiment_id": "EXP-LOCAL-5D005-20270101",
+        "metrics": {
+          "activated_neurons": 3,
+          "delivered_synaptic_events": 2,
+          "dimensions": [
+            2,
+            2,
+            2,
+            1,
+            1
+          ],
+          "first_response_latency": 2,
+          "last_response_latency": 2,
+          "matched_degree_pattern": "chain_1_1_0",
+          "matched_neuron_count": 3,
+          "matched_synapse_count": 2,
+          "matched_weight_pattern": [
+            100.0,
+            100.0
+          ],
+          "max_synaptic_current_targets": 1,
+          "network_state_digest_after": "6f9ab0bf22882b414644df75577e11640671fe91cd6b54ebfb5c1f2bd1461005",
+          "network_state_digest_before": "353cb6c956e5fc154cae621326e8f3bf7bef8beeee785d2eebaf1568fd81d785",
+          "peak_spike_rate": 1.0,
+          "propagation_depth": 1,
+          "recurrent_events": 0,
+          "return_latency": null,
+          "spike_sequence": [
+            {
+              "neuron_id": 0,
+              "tick": 0
+            },
+            {
+              "neuron_id": 1,
+              "tick": 1
+            },
+            {
+              "neuron_id": 65793,
+              "tick": 2
+            }
+          ],
+          "stopped_on_quiescence": false,
+          "synaptic_activity_ticks": 2,
+          "ticks_executed": 64,
+          "ticks_requested": 64,
+          "total_spikes": 3,
+          "total_synapses": 2
+        },
+        "runtime_error": null,
+        "seed": 130,
+        "state_digest_after": "6f9ab0bf22882b414644df75577e11640671fe91cd6b54ebfb5c1f2bd1461005",
+        "state_digest_before": "353cb6c956e5fc154cae621326e8f3bf7bef8beeee785d2eebaf1568fd81d785"
+      },
+      {
+        "_raw_artifact": {
+          "format": "json.gz",
+          "path": "DATA/raw/run-0119-5d-seed-130.json.gz",
+          "sha256": "68439dc1ee0280e75b3bc6228afd1e4c977575808b4f0ad200950b5d6261012d",
+          "size_bytes": 560,
+          "uncompressed_bytes": 1092
+        },
+        "condition": "5d",
+        "experiment_id": "EXP-LOCAL-5D005-20270101",
+        "metrics": {
+          "activated_neurons": 3,
+          "delivered_synaptic_events": 2,
+          "dimensions": [
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "first_response_latency": 2,
+          "last_response_latency": 2,
+          "matched_degree_pattern": "chain_1_1_0",
+          "matched_neuron_count": 3,
+          "matched_synapse_count": 2,
+          "matched_weight_pattern": [
+            100.0,
+            100.0
+          ],
+          "max_synaptic_current_targets": 1,
+          "network_state_digest_after": "c905ef7b78c35b950b804b7b695bef505222689533086a20721c3c1844f75e88",
+          "network_state_digest_before": "5dc75955c63b9d9a5ba0a208e65579a67f9aac9619278a5c92bd3f9dde22bc15",
+          "peak_spike_rate": 1.0,
+          "propagation_depth": 1,
+          "recurrent_events": 0,
+          "return_latency": null,
+          "spike_sequence": [
+            {
+              "neuron_id": 0,
+              "tick": 0
+            },
+            {
+              "neuron_id": 1,
+              "tick": 1
+            },
+            {
+              "neuron_id": 4311810305,
+              "tick": 2
+            }
+          ],
+          "stopped_on_quiescence": false,
+          "synaptic_activity_ticks": 2,
+          "ticks_executed": 64,
+          "ticks_requested": 64,
+          "total_spikes": 3,
+          "total_synapses": 2
+        },
+        "runtime_error": null,
+        "seed": 130,
+        "state_digest_after": "c905ef7b78c35b950b804b7b695bef505222689533086a20721c3c1844f75e88",
+        "state_digest_before": "5dc75955c63b9d9a5ba0a208e65579a67f9aac9619278a5c92bd3f9dde22bc15"
+      }
+    ]
+  },
+  "schema_version": "2.0",
+  "statistics": {
+    "conditions": {
+      "1d": {
+        "boolean_metrics": {
+          "stopped_on_quiescence": {
+            "all_true": false,
+            "false_count": 30,
+            "n": 30,
+            "true_count": 0,
+            "true_fraction": 0.0
+          }
+        },
+        "metrics": {
+          "activated_neurons": {
+            "max": 3.0,
+            "mean": 3.0,
+            "median": 3.0,
+            "min": 3.0,
+            "n": 30,
+            "std": 0.0
+          },
+          "delivered_synaptic_events": {
+            "max": 2.0,
+            "mean": 2.0,
+            "median": 2.0,
+            "min": 2.0,
+            "n": 30,
+            "std": 0.0
+          },
+          "first_response_latency": {
+            "max": 2.0,
+            "mean": 2.0,
+            "median": 2.0,
+            "min": 2.0,
+            "n": 30,
+            "std": 0.0
+          },
+          "last_response_latency": {
+            "max": 2.0,
+            "mean": 2.0,
+            "median": 2.0,
+            "min": 2.0,
+            "n": 30,
+            "std": 0.0
+          },
+          "matched_neuron_count": {
+            "max": 3.0,
+            "mean": 3.0,
+            "median": 3.0,
+            "min": 3.0,
+            "n": 30,
+            "std": 0.0
+          },
+          "matched_synapse_count": {
+            "max": 2.0,
+            "mean": 2.0,
+            "median": 2.0,
+            "min": 2.0,
+            "n": 30,
+            "std": 0.0
+          },
+          "max_synaptic_current_targets": {
+            "max": 1.0,
+            "mean": 1.0,
+            "median": 1.0,
+            "min": 1.0,
+            "n": 30,
+            "std": 0.0
+          },
+          "peak_spike_rate": {
+            "max": 1.0,
+            "mean": 1.0,
+            "median": 1.0,
+            "min": 1.0,
+            "n": 30,
+            "std": 0.0
+          },
+          "propagation_depth": {
+            "max": 1.0,
+            "mean": 1.0,
+            "median": 1.0,
+            "min": 1.0,
+            "n": 30,
+            "std": 0.0
+          },
+          "recurrent_events": {
+            "max": 0.0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "n": 30,
+            "std": 0.0
+          },
+          "synaptic_activity_ticks": {
+            "max": 2.0,
+            "mean": 2.0,
+            "median": 2.0,
+            "min": 2.0,
+            "n": 30,
+            "std": 0.0
+          },
+          "ticks_executed": {
+            "max": 64.0,
+            "mean": 64.0,
+            "median": 64.0,
+            "min": 64.0,
+            "n": 30,
+            "std": 0.0
+          },
+          "ticks_requested": {
+            "max": 64.0,
+            "mean": 64.0,
+            "median": 64.0,
+            "min": 64.0,
+            "n": 30,
+            "std": 0.0
+          },
+          "total_spikes": {
+            "max": 3.0,
+            "mean": 3.0,
+            "median": 3.0,
+            "min": 3.0,
+            "n": 30,
+            "std": 0.0
+          },
+          "total_synapses": {
+            "max": 2.0,
+            "mean": 2.0,
+            "median": 2.0,
+            "min": 2.0,
+            "n": 30,
+            "std": 0.0
+          }
+        },
+        "run_count": 30,
+        "seeds": [
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124,
+          125,
+          126,
+          127,
+          128,
+          129,
+          130
+        ]
+      },
+      "2d": {
+        "boolean_metrics": {
+          "stopped_on_quiescence": {
+            "all_true": false,
+            "false_count": 30,
+            "n": 30,
+            "true_count": 0,
+            "true_fraction": 0.0
+          }
+        },
+        "metrics": {
+          "activated_neurons": {
+            "max": 3.0,
+            "mean": 3.0,
+            "median": 3.0,
+            "min": 3.0,
+            "n": 30,
+            "std": 0.0
+          },
+          "delivered_synaptic_events": {
+            "max": 2.0,
+            "mean": 2.0,
+            "median": 2.0,
+            "min": 2.0,
+            "n": 30,
+            "std": 0.0
+          },
+          "first_response_latency": {
+            "max": 2.0,
+            "mean": 2.0,
+            "median": 2.0,
+            "min": 2.0,
+            "n": 30,
+            "std": 0.0
+          },
+          "last_response_latency": {
+            "max": 2.0,
+            "mean": 2.0,
+            "median": 2.0,
+            "min": 2.0,
+            "n": 30,
+            "std": 0.0
+          },
+          "matched_neuron_count": {
+            "max": 3.0,
+            "mean": 3.0,
+            "median": 3.0,
+            "min": 3.0,
+            "n": 30,
+            "std": 0.0
+          },
+          "matched_synapse_count": {
+            "max": 2.0,
+            "mean": 2.0,
+            "median": 2.0,
+            "min": 2.0,
+            "n": 30,
+            "std": 0.0
+          },
+          "max_synaptic_current_targets": {
+            "max": 1.0,
+            "mean": 1.0,
+            "median": 1.0,
+            "min": 1.0,
+            "n": 30,
+            "std": 0.0
+          },
+          "peak_spike_rate": {
+            "max": 1.0,
+            "mean": 1.0,
+            "median": 1.0,
+            "min": 1.0,
+            "n": 30,
+            "std": 0.0
+          },
+          "propagation_depth": {
+            "max": 1.0,
+            "mean": 1.0,
+            "median": 1.0,
+            "min": 1.0,
+            "n": 30,
+            "std": 0.0
+          },
+          "recurrent_events": {
+            "max": 0.0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "n": 30,
+            "std": 0.0
+          },
+          "synaptic_activity_ticks": {
+            "max": 2.0,
+            "mean": 2.0,
+            "median": 2.0,
+            "min": 2.0,
+            "n": 30,
+            "std": 0.0
+          },
+          "ticks_executed": {
+            "max": 64.0,
+            "mean": 64.0,
+            "median": 64.0,
+            "min": 64.0,
+            "n": 30,
+            "std": 0.0
+          },
+          "ticks_requested": {
+            "max": 64.0,
+            "mean": 64.0,
+            "median": 64.0,
+            "min": 64.0,
+            "n": 30,
+            "std": 0.0
+          },
+          "total_spikes": {
+            "max": 3.0,
+            "mean": 3.0,
+            "median": 3.0,
+            "min": 3.0,
+            "n": 30,
+            "std": 0.0
+          },
+          "total_synapses": {
+            "max": 2.0,
+            "mean": 2.0,
+            "median": 2.0,
+            "min": 2.0,
+            "n": 30,
+            "std": 0.0
+          }
+        },
+        "run_count": 30,
+        "seeds": [
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124,
+          125,
+          126,
+          127,
+          128,
+          129,
+          130
+        ]
+      },
+      "3d": {
+        "boolean_metrics": {
+          "stopped_on_quiescence": {
+            "all_true": false,
+            "false_count": 30,
+            "n": 30,
+            "true_count": 0,
+            "true_fraction": 0.0
+          }
+        },
+        "metrics": {
+          "activated_neurons": {
+            "max": 3.0,
+            "mean": 3.0,
+            "median": 3.0,
+            "min": 3.0,
+            "n": 30,
+            "std": 0.0
+          },
+          "delivered_synaptic_events": {
+            "max": 2.0,
+            "mean": 2.0,
+            "median": 2.0,
+            "min": 2.0,
+            "n": 30,
+            "std": 0.0
+          },
+          "first_response_latency": {
+            "max": 2.0,
+            "mean": 2.0,
+            "median": 2.0,
+            "min": 2.0,
+            "n": 30,
+            "std": 0.0
+          },
+          "last_response_latency": {
+            "max": 2.0,
+            "mean": 2.0,
+            "median": 2.0,
+            "min": 2.0,
+            "n": 30,
+            "std": 0.0
+          },
+          "matched_neuron_count": {
+            "max": 3.0,
+            "mean": 3.0,
+            "median": 3.0,
+            "min": 3.0,
+            "n": 30,
+            "std": 0.0
+          },
+          "matched_synapse_count": {
+            "max": 2.0,
+            "mean": 2.0,
+            "median": 2.0,
+            "min": 2.0,
+            "n": 30,
+            "std": 0.0
+          },
+          "max_synaptic_current_targets": {
+            "max": 1.0,
+            "mean": 1.0,
+            "median": 1.0,
+            "min": 1.0,
+            "n": 30,
+            "std": 0.0
+          },
+          "peak_spike_rate": {
+            "max": 1.0,
+            "mean": 1.0,
+            "median": 1.0,
+            "min": 1.0,
+            "n": 30,
+            "std": 0.0
+          },
+          "propagation_depth": {
+            "max": 1.0,
+            "mean": 1.0,
+            "median": 1.0,
+            "min": 1.0,
+            "n": 30,
+            "std": 0.0
+          },
+          "recurrent_events": {
+            "max": 0.0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "n": 30,
+            "std": 0.0
+          },
+          "synaptic_activity_ticks": {
+            "max": 2.0,
+            "mean": 2.0,
+            "median": 2.0,
+            "min": 2.0,
+            "n": 30,
+            "std": 0.0
+          },
+          "ticks_executed": {
+            "max": 64.0,
+            "mean": 64.0,
+            "median": 64.0,
+            "min": 64.0,
+            "n": 30,
+            "std": 0.0
+          },
+          "ticks_requested": {
+            "max": 64.0,
+            "mean": 64.0,
+            "median": 64.0,
+            "min": 64.0,
+            "n": 30,
+            "std": 0.0
+          },
+          "total_spikes": {
+            "max": 3.0,
+            "mean": 3.0,
+            "median": 3.0,
+            "min": 3.0,
+            "n": 30,
+            "std": 0.0
+          },
+          "total_synapses": {
+            "max": 2.0,
+            "mean": 2.0,
+            "median": 2.0,
+            "min": 2.0,
+            "n": 30,
+            "std": 0.0
+          }
+        },
+        "run_count": 30,
+        "seeds": [
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124,
+          125,
+          126,
+          127,
+          128,
+          129,
+          130
+        ]
+      },
+      "5d": {
+        "boolean_metrics": {
+          "stopped_on_quiescence": {
+            "all_true": false,
+            "false_count": 30,
+            "n": 30,
+            "true_count": 0,
+            "true_fraction": 0.0
+          }
+        },
+        "metrics": {
+          "activated_neurons": {
+            "max": 3.0,
+            "mean": 3.0,
+            "median": 3.0,
+            "min": 3.0,
+            "n": 30,
+            "std": 0.0
+          },
+          "delivered_synaptic_events": {
+            "max": 2.0,
+            "mean": 2.0,
+            "median": 2.0,
+            "min": 2.0,
+            "n": 30,
+            "std": 0.0
+          },
+          "first_response_latency": {
+            "max": 2.0,
+            "mean": 2.0,
+            "median": 2.0,
+            "min": 2.0,
+            "n": 30,
+            "std": 0.0
+          },
+          "last_response_latency": {
+            "max": 2.0,
+            "mean": 2.0,
+            "median": 2.0,
+            "min": 2.0,
+            "n": 30,
+            "std": 0.0
+          },
+          "matched_neuron_count": {
+            "max": 3.0,
+            "mean": 3.0,
+            "median": 3.0,
+            "min": 3.0,
+            "n": 30,
+            "std": 0.0
+          },
+          "matched_synapse_count": {
+            "max": 2.0,
+            "mean": 2.0,
+            "median": 2.0,
+            "min": 2.0,
+            "n": 30,
+            "std": 0.0
+          },
+          "max_synaptic_current_targets": {
+            "max": 1.0,
+            "mean": 1.0,
+            "median": 1.0,
+            "min": 1.0,
+            "n": 30,
+            "std": 0.0
+          },
+          "peak_spike_rate": {
+            "max": 1.0,
+            "mean": 1.0,
+            "median": 1.0,
+            "min": 1.0,
+            "n": 30,
+            "std": 0.0
+          },
+          "propagation_depth": {
+            "max": 1.0,
+            "mean": 1.0,
+            "median": 1.0,
+            "min": 1.0,
+            "n": 30,
+            "std": 0.0
+          },
+          "recurrent_events": {
+            "max": 0.0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "n": 30,
+            "std": 0.0
+          },
+          "synaptic_activity_ticks": {
+            "max": 2.0,
+            "mean": 2.0,
+            "median": 2.0,
+            "min": 2.0,
+            "n": 30,
+            "std": 0.0
+          },
+          "ticks_executed": {
+            "max": 64.0,
+            "mean": 64.0,
+            "median": 64.0,
+            "min": 64.0,
+            "n": 30,
+            "std": 0.0
+          },
+          "ticks_requested": {
+            "max": 64.0,
+            "mean": 64.0,
+            "median": 64.0,
+            "min": 64.0,
+            "n": 30,
+            "std": 0.0
+          },
+          "total_spikes": {
+            "max": 3.0,
+            "mean": 3.0,
+            "median": 3.0,
+            "min": 3.0,
+            "n": 30,
+            "std": 0.0
+          },
+          "total_synapses": {
+            "max": 2.0,
+            "mean": 2.0,
+            "median": 2.0,
+            "min": 2.0,
+            "n": 30,
+            "std": 0.0
+          }
+        },
+        "run_count": 30,
+        "seeds": [
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124,
+          125,
+          126,
+          127,
+          128,
+          129,
+          130
+        ]
+      }
+    },
+    "formulas": {
+      "difference": "Delta_x = mean(x_B) - mean(x_A)",
+      "inter_spike_interval": "ISI_i = t_(i+1) - t_i",
+      "mean": "mean(x) = (1/n) * sum_i x_i",
+      "population_std": "sigma = sqrt((1/n) * sum_i (x_i - mean(x))^2)",
+      "ratio": "R_x = mean(x_B) / mean(x_A), defined only when mean(x_A) != 0"
+    },
+    "inter_spike_intervals": {
+      "1d": {
+        "max": 1.0,
+        "mean": 1.0,
+        "median": 1.0,
+        "min": 1.0,
+        "n": 60,
+        "std": 0.0
+      },
+      "2d": {
+        "max": 1.0,
+        "mean": 1.0,
+        "median": 1.0,
+        "min": 1.0,
+        "n": 60,
+        "std": 0.0
+      },
+      "3d": {
+        "max": 1.0,
+        "mean": 1.0,
+        "median": 1.0,
+        "min": 1.0,
+        "n": 60,
+        "std": 0.0
+      },
+      "5d": {
+        "max": 1.0,
+        "mean": 1.0,
+        "median": 1.0,
+        "min": 1.0,
+        "n": 60,
+        "std": 0.0
+      }
+    },
+    "run_count": 120,
+    "schema_version": "2.2"
+  }
+}

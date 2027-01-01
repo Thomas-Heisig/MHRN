@@ -1,0 +1,50 @@
+{
+  "experiment": "EXP-LOCAL-5D001-20270101",
+  "historical": "EXP-BATCH-20260914074039-15",
+  "local_raw_hashes_verified": 18,
+  "historical_raw_hashes_verified": 18,
+  "exact_metric_matches": 0,
+  "differing_metric_keys": {
+    "network_state_digest_after": 18
+  },
+  "conditions": {
+    "1d": {
+      "mean_total_spikes": 3,
+      "mean_depth": 1,
+      "mean_recurrent_events": 0
+    },
+    "2d": {
+      "mean_total_spikes": 3,
+      "mean_depth": 1,
+      "mean_recurrent_events": 0
+    },
+    "3d": {
+      "mean_total_spikes": 3,
+      "mean_depth": 1,
+      "mean_recurrent_events": 0
+    },
+    "5d": {
+      "mean_total_spikes": 3,
+      "mean_depth": 1,
+      "mean_recurrent_events": 0
+    },
+    "5d_shuffled": {
+      "mean_total_spikes": 3,
+      "mean_depth": 1,
+      "mean_recurrent_events": 0
+    },
+    "random_graph": {
+      "mean_total_spikes": 3,
+      "mean_depth": 1,
+      "mean_recurrent_events": 0
+    }
+  },
+  "ticks": 4608,
+  "source_dirty": true,
+  "historic_source": {
+    "branch": "main",
+    "commit": "8e096931a779b2d2eb4d010eb20154150b07bbf2",
+    "dirty": true
+  },
+  "claim_boundary": "small exploratory dimension dynamics; matched simple output, no general advantage; no EVID"
+}

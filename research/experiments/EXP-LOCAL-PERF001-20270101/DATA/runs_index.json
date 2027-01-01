@@ -1,0 +1,107 @@
+{
+  "run_count": 10,
+  "runs": [
+    {
+      "condition": "subsystem_profile",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0000-subsystem_profile-seed-101.json.gz",
+      "run_index": 0,
+      "seed": 101,
+      "sha256": "30056f367b552ae47f3bc133785f0fb3189b87c7ead86f24ab196abd7d7cadfa",
+      "size_bytes": 406,
+      "uncompressed_bytes": 549
+    },
+    {
+      "condition": "subsystem_profile",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0001-subsystem_profile-seed-102.json.gz",
+      "run_index": 1,
+      "seed": 102,
+      "sha256": "3ec7864b79e5c49fab08a464b6b5b47730d79156dea369a4f4c621e890263abf",
+      "size_bytes": 412,
+      "uncompressed_bytes": 549
+    },
+    {
+      "condition": "subsystem_profile",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0002-subsystem_profile-seed-103.json.gz",
+      "run_index": 2,
+      "seed": 103,
+      "sha256": "63608c4010a78872482e3b63360f8c18186f77bdddc25f961a0165814fe5cee5",
+      "size_bytes": 408,
+      "uncompressed_bytes": 547
+    },
+    {
+      "condition": "subsystem_profile",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0003-subsystem_profile-seed-104.json.gz",
+      "run_index": 3,
+      "seed": 104,
+      "sha256": "f10bddb442e5be14b710fbe546eee94715a4903bc3238789637b138423320af2",
+      "size_bytes": 408,
+      "uncompressed_bytes": 549
+    },
+    {
+      "condition": "subsystem_profile",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0004-subsystem_profile-seed-105.json.gz",
+      "run_index": 4,
+      "seed": 105,
+      "sha256": "a8d1682d6105097c30e1daab171940ec7a41d708355fb0689d21c260f2a564e2",
+      "size_bytes": 409,
+      "uncompressed_bytes": 548
+    },
+    {
+      "condition": "subsystem_profile",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0005-subsystem_profile-seed-106.json.gz",
+      "run_index": 5,
+      "seed": 106,
+      "sha256": "5bee5e3709413070e20c6bd2d56b15327ee757026075534ffb839618a1e6cf18",
+      "size_bytes": 409,
+      "uncompressed_bytes": 548
+    },
+    {
+      "condition": "subsystem_profile",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0006-subsystem_profile-seed-107.json.gz",
+      "run_index": 6,
+      "seed": 107,
+      "sha256": "6a7471ce43a6184fe6f4ec669fbd109654e28b62f4312d6bd3ec6f213b6699e1",
+      "size_bytes": 406,
+      "uncompressed_bytes": 546
+    },
+    {
+      "condition": "subsystem_profile",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0007-subsystem_profile-seed-108.json.gz",
+      "run_index": 7,
+      "seed": 108,
+      "sha256": "eeaba4bdc265fa3bb2adde2d03dd143e37b5c03b045deb4f6b6b65d126fc017d",
+      "size_bytes": 405,
+      "uncompressed_bytes": 547
+    },
+    {
+      "condition": "subsystem_profile",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0008-subsystem_profile-seed-109.json.gz",
+      "run_index": 8,
+      "seed": 109,
+      "sha256": "1bbee6dedaf3bdc7325c4d30816758d3bb14f9b236412d9850c08ddcb585a432",
+      "size_bytes": 407,
+      "uncompressed_bytes": 547
+    },
+    {
+      "condition": "subsystem_profile",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0009-subsystem_profile-seed-110.json.gz",
+      "run_index": 9,
+      "seed": 110,
+      "sha256": "faa364976b5e17558cd57428a9d2b127cae900d924f4bfe5103ec872fb6e590d",
+      "size_bytes": 406,
+      "uncompressed_bytes": 548
+    }
+  ],
+  "schema_version": "2.0",
+  "storage_policy": "immutable_raw_runs_plus_compact_current_experiment"
+}

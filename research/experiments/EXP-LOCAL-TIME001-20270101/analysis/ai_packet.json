@@ -1,0 +1,455 @@
+{
+  "ai_input_policy": "compact_only_raw_on_explicit_deterministic_extract",
+  "generated_by": "deterministic_research_data_v2",
+  "limits": {
+    "ai_packet_max_bytes": 1000000,
+    "run_summary_max_bytes": 5000000,
+    "sequence_preview_items": 16
+  },
+  "raw_index": {
+    "path": "DATA/runs_index.json",
+    "run_count": 12,
+    "sha256": "3502b85409c7a9021d3e41ae314419c4586b9813b9cbc25635c9cd0a6fd053c0"
+  },
+  "run_count": 12,
+  "run_preview": [
+    {
+      "_raw_artifact": {
+        "format": "json.gz",
+        "path": "DATA/raw/run-0000-100-seed-101.json.gz",
+        "sha256": "5258fafc5a5027afe64c55d7e2e301ddf3cace209d3f0065ef187278dc145c10",
+        "size_bytes": 322,
+        "uncompressed_bytes": 401
+      },
+      "condition": "100",
+      "experiment_id": "EXP-LOCAL-TIME001-20270101",
+      "metrics": {
+        "duration_seconds": 0.0008574998937547207,
+        "ticks": 100,
+        "ticks_per_second": 116618.09025087063,
+        "ticks_requested": 100000
+      },
+      "runtime_error": null,
+      "seed": 101,
+      "state_digest_after": "0613ae29548d4b3f6675d9e45b4c8561fd30b3cf262abfe267d0ab4999b13abc",
+      "state_digest_before": "1771a5db39762c3f7493abcddc6e461322470687395291a7b18bfb719f8ac27f"
+    },
+    {
+      "_raw_artifact": {
+        "format": "json.gz",
+        "path": "DATA/raw/run-0001-1000-seed-101.json.gz",
+        "sha256": "827ae625d0b711fc32dc677ca9fbfffba67cd36538d0c2b46df1691450cc3709",
+        "size_bytes": 326,
+        "uncompressed_bytes": 403
+      },
+      "condition": "1000",
+      "experiment_id": "EXP-LOCAL-TIME001-20270101",
+      "metrics": {
+        "duration_seconds": 0.0066627999767661095,
+        "ticks": 1000,
+        "ticks_per_second": 150087.05101265325,
+        "ticks_requested": 100000
+      },
+      "runtime_error": null,
+      "seed": 101,
+      "state_digest_after": "0dfc4d8791199eb14181ef67642a6d86d338b34738cd68e97c9a0c68af535394",
+      "state_digest_before": "1771a5db39762c3f7493abcddc6e461322470687395291a7b18bfb719f8ac27f"
+    },
+    {
+      "_raw_artifact": {
+        "format": "json.gz",
+        "path": "DATA/raw/run-0002-10000-seed-101.json.gz",
+        "sha256": "127b28c8f955a72fdb8f6f899566cb30de1f2d4e8684bcd66b25c1a01c1d65bd",
+        "size_bytes": 324,
+        "uncompressed_bytes": 403
+      },
+      "condition": "10000",
+      "experiment_id": "EXP-LOCAL-TIME001-20270101",
+      "metrics": {
+        "duration_seconds": 0.07500599999912083,
+        "ticks": 10000,
+        "ticks_per_second": 133322.66752149444,
+        "ticks_requested": 100000
+      },
+      "runtime_error": null,
+      "seed": 101,
+      "state_digest_after": "2ea003c4cbdd553348df3eab93303ebfeac93e3a6e818ff03f88e3cc253883e1",
+      "state_digest_before": "1771a5db39762c3f7493abcddc6e461322470687395291a7b18bfb719f8ac27f"
+    },
+    {
+      "_raw_artifact": {
+        "format": "json.gz",
+        "path": "DATA/raw/run-0003-100000-seed-101.json.gz",
+        "sha256": "1b6f015e75f9ae49e9726ca778afbf3e580e5c18d98e607b196eab3d5aa347a4",
+        "size_bytes": 324,
+        "uncompressed_bytes": 403
+      },
+      "condition": "100000",
+      "experiment_id": "EXP-LOCAL-TIME001-20270101",
+      "metrics": {
+        "duration_seconds": 0.7291528000496328,
+        "ticks": 100000,
+        "ticks_per_second": 137145.4652484268,
+        "ticks_requested": 100000
+      },
+      "runtime_error": null,
+      "seed": 101,
+      "state_digest_after": "40f5c6f3dc13df43a3d11173d651a0c7e1f8a4196b283174592ef1f385d015fd",
+      "state_digest_before": "1771a5db39762c3f7493abcddc6e461322470687395291a7b18bfb719f8ac27f"
+    },
+    {
+      "_raw_artifact": {
+        "format": "json.gz",
+        "path": "DATA/raw/run-0004-100-seed-102.json.gz",
+        "sha256": "8f75400a9392ffdeebf5d115b79b30e65f3fcb7fc6d2ced6a5eb470df157794d",
+        "size_bytes": 320,
+        "uncompressed_bytes": 400
+      },
+      "condition": "100",
+      "experiment_id": "EXP-LOCAL-TIME001-20270101",
+      "metrics": {
+        "duration_seconds": 0.0007120000664144754,
+        "ticks": 100,
+        "ticks_per_second": 140449.4251012993,
+        "ticks_requested": 100000
+      },
+      "runtime_error": null,
+      "seed": 102,
+      "state_digest_after": "68bc57f3595fbd6cbb459c34deffaa7e2d90b8845497d78ff4ddac212008cd7a",
+      "state_digest_before": "dea90be4cc96ecd982339529935b2286e82c20cf45e76d435b23c29953c97dbe"
+    },
+    {
+      "_raw_artifact": {
+        "format": "json.gz",
+        "path": "DATA/raw/run-0005-1000-seed-102.json.gz",
+        "sha256": "d5c5509551b9898176e6893bc53ead5866eab47e62c8df11abe9893aab8c7e6c",
+        "size_bytes": 323,
+        "uncompressed_bytes": 401
+      },
+      "condition": "1000",
+      "experiment_id": "EXP-LOCAL-TIME001-20270101",
+      "metrics": {
+        "duration_seconds": 0.006638500140979886,
+        "ticks": 1000,
+        "ticks_per_second": 150636.4357555611,
+        "ticks_requested": 100000
+      },
+      "runtime_error": null,
+      "seed": 102,
+      "state_digest_after": "ffbe7d713891bbec90c2f879144290b608fff976669c1f72dd1129cd768c8b2c",
+      "state_digest_before": "dea90be4cc96ecd982339529935b2286e82c20cf45e76d435b23c29953c97dbe"
+    },
+    {
+      "_raw_artifact": {
+        "format": "json.gz",
+        "path": "DATA/raw/run-0006-10000-seed-102.json.gz",
+        "sha256": "3b714fb0ebe065682b738b4f832360cd8dc4d95570012cfc8bf5d6038167267e",
+        "size_bytes": 322,
+        "uncompressed_bytes": 403
+      },
+      "condition": "10000",
+      "experiment_id": "EXP-LOCAL-TIME001-20270101",
+      "metrics": {
+        "duration_seconds": 0.07560710003599524,
+        "ticks": 10000,
+        "ticks_per_second": 132262.71071419446,
+        "ticks_requested": 100000
+      },
+      "runtime_error": null,
+      "seed": 102,
+      "state_digest_after": "d419ae717779c6efc3904f870283bb57be5dc4b062578c17e4b816a11b095c7b",
+      "state_digest_before": "dea90be4cc96ecd982339529935b2286e82c20cf45e76d435b23c29953c97dbe"
+    },
+    {
+      "_raw_artifact": {
+        "format": "json.gz",
+        "path": "DATA/raw/run-0007-100000-seed-102.json.gz",
+        "sha256": "beea252382eac885818bcd9319b29e25cc1be05e75950efb3f14d411298a9303",
+        "size_bytes": 323,
+        "uncompressed_bytes": 404
+      },
+      "condition": "100000",
+      "experiment_id": "EXP-LOCAL-TIME001-20270101",
+      "metrics": {
+        "duration_seconds": 0.7098883001599461,
+        "ticks": 100000,
+        "ticks_per_second": 140867.23217930036,
+        "ticks_requested": 100000
+      },
+      "runtime_error": null,
+      "seed": 102,
+      "state_digest_after": "6947cb63510d87d6466b95e8b9de5015380d5f3ae67159dfae431a2bdd2eb6bf",
+      "state_digest_before": "dea90be4cc96ecd982339529935b2286e82c20cf45e76d435b23c29953c97dbe"
+    },
+    {
+      "_raw_artifact": {
+        "format": "json.gz",
+        "path": "DATA/raw/run-0008-100-seed-103.json.gz",
+        "sha256": "5cecf8cf121ea95c8ae8d19f85fb2b213ee4cfc0ab1ba4797ec32ff96a0cb374",
+        "size_bytes": 323,
+        "uncompressed_bytes": 400
+      },
+      "condition": "100",
+      "experiment_id": "EXP-LOCAL-TIME001-20270101",
+      "metrics": {
+        "duration_seconds": 0.0006901000160723925,
+        "ticks": 100,
+        "ticks_per_second": 144906.5319098759,
+        "ticks_requested": 100000
+      },
+      "runtime_error": null,
+      "seed": 103,
+      "state_digest_after": "898fac71983283fae80321439a4af44c12781a1cace8109f8b506c9d1d91e5d7",
+      "state_digest_before": "9de84571ead9f21e68a65636aba8ca24658f562322755aa7c976905a4682bf6e"
+    },
+    {
+      "_raw_artifact": {
+        "format": "json.gz",
+        "path": "DATA/raw/run-0009-1000-seed-103.json.gz",
+        "sha256": "d47a5e4a1150571d7d937f0da11d18ded843d6a79d3aa3f291b36ad25aa45ad9",
+        "size_bytes": 325,
+        "uncompressed_bytes": 402
+      },
+      "condition": "1000",
+      "experiment_id": "EXP-LOCAL-TIME001-20270101",
+      "metrics": {
+        "duration_seconds": 0.006947499932721257,
+        "ticks": 1000,
+        "ticks_per_second": 143936.66926000404,
+        "ticks_requested": 100000
+      },
+      "runtime_error": null,
+      "seed": 103,
+      "state_digest_after": "7a3dea7246428e55b7fa6e5e3431d775846519ce2e3b17ad447a4a2b1ade54b8",
+      "state_digest_before": "9de84571ead9f21e68a65636aba8ca24658f562322755aa7c976905a4682bf6e"
+    },
+    {
+      "_raw_artifact": {
+        "format": "json.gz",
+        "path": "DATA/raw/run-0010-10000-seed-103.json.gz",
+        "sha256": "a56488c299026ecaf4d091a465887ff6edf7237a167ddd03f76e2c58f481e13c",
+        "size_bytes": 325,
+        "uncompressed_bytes": 403
+      },
+      "condition": "10000",
+      "experiment_id": "EXP-LOCAL-TIME001-20270101",
+      "metrics": {
+        "duration_seconds": 0.06933910003863275,
+        "ticks": 10000,
+        "ticks_per_second": 144218.77403122382,
+        "ticks_requested": 100000
+      },
+      "runtime_error": null,
+      "seed": 103,
+      "state_digest_after": "8ea630bd84f831d2025c4e64aab07bf6275b4ebcd63009a74592617826345d94",
+      "state_digest_before": "9de84571ead9f21e68a65636aba8ca24658f562322755aa7c976905a4682bf6e"
+    },
+    {
+      "_raw_artifact": {
+        "format": "json.gz",
+        "path": "DATA/raw/run-0011-100000-seed-103.json.gz",
+        "sha256": "fce4cf57fa43b7da53971cb6b29d4fd74b965830bae90ac23774541737a96a3b",
+        "size_bytes": 326,
+        "uncompressed_bytes": 404
+      },
+      "condition": "100000",
+      "experiment_id": "EXP-LOCAL-TIME001-20270101",
+      "metrics": {
+        "duration_seconds": 0.7084484999068081,
+        "ticks": 100000,
+        "ticks_per_second": 141153.52070496918,
+        "ticks_requested": 100000
+      },
+      "runtime_error": null,
+      "seed": 103,
+      "state_digest_after": "ef4c24da2f767f636a6cdf1db3b1d44f03dc16ff4e650456bcb3e2ee339049da",
+      "state_digest_before": "9de84571ead9f21e68a65636aba8ca24658f562322755aa7c976905a4682bf6e"
+    }
+  ],
+  "schema_version": "2.0",
+  "statistics": {
+    "conditions": {
+      "100": {
+        "boolean_metrics": {},
+        "metrics": {
+          "duration_seconds": {
+            "max": 0.0008574998937547207,
+            "mean": 0.0007531999920805296,
+            "median": 0.0007120000664144754,
+            "min": 0.0006901000160723925,
+            "n": 3,
+            "std": 7.429111731641004e-05
+          },
+          "ticks": {
+            "max": 100.0,
+            "mean": 100.0,
+            "median": 100.0,
+            "min": 100.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "ticks_per_second": {
+            "max": 144906.5319098759,
+            "mean": 133991.34908734862,
+            "median": 140449.4251012993,
+            "min": 116618.09025087063,
+            "n": 3,
+            "std": 12418.777240539424
+          },
+          "ticks_requested": {
+            "max": 100000.0,
+            "mean": 100000.0,
+            "median": 100000.0,
+            "min": 100000.0,
+            "n": 3,
+            "std": 0.0
+          }
+        },
+        "run_count": 3,
+        "seeds": [
+          101,
+          102,
+          103
+        ]
+      },
+      "1000": {
+        "boolean_metrics": {},
+        "metrics": {
+          "duration_seconds": {
+            "max": 0.006947499932721257,
+            "mean": 0.006749600016822417,
+            "median": 0.0066627999767661095,
+            "min": 0.006638500140979886,
+            "n": 3,
+            "std": 0.0001402875690368067
+          },
+          "ticks": {
+            "max": 1000.0,
+            "mean": 1000.0,
+            "median": 1000.0,
+            "min": 1000.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "ticks_per_second": {
+            "max": 150636.4357555611,
+            "mean": 148220.05200940612,
+            "median": 150087.05101265325,
+            "min": 143936.66926000404,
+            "n": 3,
+            "std": 3037.1018786930786
+          },
+          "ticks_requested": {
+            "max": 100000.0,
+            "mean": 100000.0,
+            "median": 100000.0,
+            "min": 100000.0,
+            "n": 3,
+            "std": 0.0
+          }
+        },
+        "run_count": 3,
+        "seeds": [
+          101,
+          102,
+          103
+        ]
+      },
+      "10000": {
+        "boolean_metrics": {},
+        "metrics": {
+          "duration_seconds": {
+            "max": 0.07560710003599524,
+            "mean": 0.07331740002458294,
+            "median": 0.07500599999912083,
+            "min": 0.06933910003863275,
+            "n": 3,
+            "std": 0.0028237662081271385
+          },
+          "ticks": {
+            "max": 10000.0,
+            "mean": 10000.0,
+            "median": 10000.0,
+            "min": 10000.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "ticks_per_second": {
+            "max": 144218.77403122382,
+            "mean": 136601.38408897092,
+            "median": 133322.66752149444,
+            "min": 132262.71071419446,
+            "n": 3,
+            "std": 5403.6622925313195
+          },
+          "ticks_requested": {
+            "max": 100000.0,
+            "mean": 100000.0,
+            "median": 100000.0,
+            "min": 100000.0,
+            "n": 3,
+            "std": 0.0
+          }
+        },
+        "run_count": 3,
+        "seeds": [
+          101,
+          102,
+          103
+        ]
+      },
+      "100000": {
+        "boolean_metrics": {},
+        "metrics": {
+          "duration_seconds": {
+            "max": 0.7291528000496328,
+            "mean": 0.7158298667054623,
+            "median": 0.7098883001599461,
+            "min": 0.7084484999068081,
+            "n": 3,
+            "std": 0.009439056127323348
+          },
+          "ticks": {
+            "max": 100000.0,
+            "mean": 100000.0,
+            "median": 100000.0,
+            "min": 100000.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "ticks_per_second": {
+            "max": 141153.52070496918,
+            "mean": 139722.0727108988,
+            "median": 140867.23217930036,
+            "min": 137145.4652484268,
+            "n": 3,
+            "std": 1825.6815698494877
+          },
+          "ticks_requested": {
+            "max": 100000.0,
+            "mean": 100000.0,
+            "median": 100000.0,
+            "min": 100000.0,
+            "n": 3,
+            "std": 0.0
+          }
+        },
+        "run_count": 3,
+        "seeds": [
+          101,
+          102,
+          103
+        ]
+      }
+    },
+    "formulas": {
+      "difference": "Delta_x = mean(x_B) - mean(x_A)",
+      "inter_spike_interval": "ISI_i = t_(i+1) - t_i",
+      "mean": "mean(x) = (1/n) * sum_i x_i",
+      "population_std": "sigma = sqrt((1/n) * sum_i (x_i - mean(x))^2)",
+      "ratio": "R_x = mean(x_B) / mean(x_A), defined only when mean(x_A) != 0"
+    },
+    "run_count": 12,
+    "schema_version": "2.2"
+  }
+}

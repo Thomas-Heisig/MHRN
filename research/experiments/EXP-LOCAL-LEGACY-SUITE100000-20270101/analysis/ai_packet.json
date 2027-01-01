@@ -1,0 +1,3937 @@
+{
+  "ai_input_policy": "compact_only_raw_on_explicit_deterministic_extract",
+  "generated_by": "deterministic_research_data_v2",
+  "limits": {
+    "ai_packet_max_bytes": 1000000,
+    "run_summary_max_bytes": 5000000,
+    "sequence_preview_items": 16
+  },
+  "raw_index": {
+    "path": "DATA/runs_index.json",
+    "run_count": 60,
+    "sha256": "7b2cd2e198a4e21d433f87bfecc56ddbe6b5ec7b4bca0832a08786f2be6eca78"
+  },
+  "run_count": 60,
+  "run_preview": {
+    "_projection": "bounded_sequence",
+    "head": [
+      {
+        "_raw_artifact": {
+          "format": "json.gz",
+          "path": "DATA/raw/run-0000-ping-recurrence_off-seed-42.json.gz",
+          "sha256": "9c0b438831ed57166a9c57cdf9d3f6c1ffd29e900cc0233aea8ef70cc5a92069",
+          "size_bytes": 614,
+          "uncompressed_bytes": 1123
+        },
+        "condition": "ping:recurrence_off",
+        "experiment_id": "EXP-LOCAL-LEGACY-SUITE100000-20270101",
+        "metrics": {
+          "activated_neurons": 3,
+          "delivered_synaptic_events": 2,
+          "first_response_latency": 2,
+          "last_response_latency": 2,
+          "max_synaptic_current_targets": 1,
+          "network_state_digest_after": "bf2aca671bb733247a97e966f683a199588b59185e6d06e6a99720fc873564f4",
+          "network_state_digest_before": "948e46105c1fae911b2d633441056fd71c90db468e07a70b59b4ac9be2f506c6",
+          "peak_spike_rate": 1.0,
+          "propagation_depth": 1,
+          "recurrent_events": 0,
+          "reproducibility_sample_count": 3,
+          "reproducible_across_seeds": true,
+          "return_latency": null,
+          "spike_sequence": [
+            {
+              "neuron_id": 0,
+              "tick": 0
+            },
+            {
+              "neuron_id": 1,
+              "tick": 1
+            },
+            {
+              "neuron_id": 2,
+              "tick": 2
+            }
+          ],
+          "spike_sequence_digest": "58ad40d6c47a726bd0da836d74ef392565bdbce0f9ce59000d4de3b9569a3442",
+          "stopped_on_quiescence": false,
+          "synaptic_activity_ticks": 2,
+          "ticks_executed": 100000,
+          "ticks_requested": 100000,
+          "total_spikes": 3,
+          "total_synapses": 2
+        },
+        "runtime_error": null,
+        "seed": 42,
+        "state_digest_after": "bf2aca671bb733247a97e966f683a199588b59185e6d06e6a99720fc873564f4",
+        "state_digest_before": "948e46105c1fae911b2d633441056fd71c90db468e07a70b59b4ac9be2f506c6"
+      },
+      {
+        "_raw_artifact": {
+          "format": "json.gz",
+          "path": "DATA/raw/run-0001-ping-recurrence_on-seed-42.json.gz",
+          "sha256": "aa53a2daa8cf8a5c1a7029e47388681648d884048b78087412bad3d831ecde27",
+          "size_bytes": 712,
+          "uncompressed_bytes": 1900
+        },
+        "condition": "ping:recurrence_on",
+        "experiment_id": "EXP-LOCAL-LEGACY-SUITE100000-20270101",
+        "metrics": {
+          "activated_neurons": 3,
+          "delivered_synaptic_events": 33,
+          "first_response_latency": 2,
+          "last_response_latency": 62,
+          "max_synaptic_current_targets": 1,
+          "network_state_digest_after": "4c94a84505dc183c9a5a93b1fc08e55d433fbb1c05f0742d73afae13e379e029",
+          "network_state_digest_before": "0a8ad1a7fb422030d84c0c2b79bb4aaa9a365de2f1561a3cab47e7c869f23874",
+          "peak_spike_rate": 1.0,
+          "propagation_depth": 61,
+          "recurrent_events": 10,
+          "reproducibility_sample_count": 3,
+          "reproducible_across_seeds": true,
+          "return_latency": 3,
+          "spike_sequence": {
+            "_projection": "bounded_sequence",
+            "head": [
+              {
+                "neuron_id": 0,
+                "tick": 0
+              },
+              {
+                "neuron_id": 1,
+                "tick": 1
+              },
+              {
+                "neuron_id": 2,
+                "tick": 2
+              },
+              {
+                "neuron_id": 0,
+                "tick": 3
+              },
+              {
+                "neuron_id": 1,
+                "tick": 4
+              },
+              {
+                "neuron_id": 2,
+                "tick": 5
+              },
+              {
+                "neuron_id": 0,
+                "tick": 7
+              },
+              {
+                "neuron_id": 1,
+                "tick": 9
+              },
+              {
+                "neuron_id": 2,
+                "tick": 11
+              },
+              {
+                "neuron_id": 0,
+                "tick": 13
+              },
+              {
+                "neuron_id": 1,
+                "tick": 15
+              },
+              {
+                "neuron_id": 2,
+                "tick": 17
+              },
+              {
+                "neuron_id": 0,
+                "tick": 19
+              },
+              {
+                "neuron_id": 1,
+                "tick": 21
+              },
+              {
+                "neuron_id": 2,
+                "tick": 23
+              },
+              {
+                "neuron_id": 0,
+                "tick": 25
+              }
+            ],
+            "item_count": 33,
+            "tail": [
+              {
+                "neuron_id": 2,
+                "tick": 29
+              },
+              {
+                "neuron_id": 0,
+                "tick": 31
+              },
+              {
+                "neuron_id": 1,
+                "tick": 33
+              },
+              {
+                "neuron_id": 2,
+                "tick": 35
+              },
+              {
+                "neuron_id": 0,
+                "tick": 37
+              },
+              {
+                "neuron_id": 1,
+                "tick": 39
+              },
+              {
+                "neuron_id": 2,
+                "tick": 41
+              },
+              {
+                "neuron_id": 0,
+                "tick": 43
+              },
+              {
+                "neuron_id": 1,
+                "tick": 45
+              },
+              {
+                "neuron_id": 2,
+                "tick": 47
+              },
+              {
+                "neuron_id": 0,
+                "tick": 50
+              },
+              {
+                "neuron_id": 1,
+                "tick": 52
+              },
+              {
+                "neuron_id": 2,
+                "tick": 54
+              },
+              {
+                "neuron_id": 0,
+                "tick": 58
+              },
+              {
+                "neuron_id": 1,
+                "tick": 60
+              },
+              {
+                "neuron_id": 2,
+                "tick": 62
+              }
+            ]
+          },
+          "spike_sequence_digest": "792fba51d8342fb746ee823018199857abbb23f3538ef983796cec9cbb3c8035",
+          "stopped_on_quiescence": false,
+          "synaptic_activity_ticks": 33,
+          "ticks_executed": 100000,
+          "ticks_requested": 100000,
+          "total_spikes": 33,
+          "total_synapses": 3
+        },
+        "runtime_error": null,
+        "seed": 42,
+        "state_digest_after": "4c94a84505dc183c9a5a93b1fc08e55d433fbb1c05f0742d73afae13e379e029",
+        "state_digest_before": "0a8ad1a7fb422030d84c0c2b79bb4aaa9a365de2f1561a3cab47e7c869f23874"
+      },
+      {
+        "_raw_artifact": {
+          "format": "json.gz",
+          "path": "DATA/raw/run-0002-ping-recurrence_off-seed-43.json.gz",
+          "sha256": "02f90ab43e89b5c12b80778026243d539be2db347a4c8e67321f25531fbe3fab",
+          "size_bytes": 611,
+          "uncompressed_bytes": 1123
+        },
+        "condition": "ping:recurrence_off",
+        "experiment_id": "EXP-LOCAL-LEGACY-SUITE100000-20270101",
+        "metrics": {
+          "activated_neurons": 3,
+          "delivered_synaptic_events": 2,
+          "first_response_latency": 2,
+          "last_response_latency": 2,
+          "max_synaptic_current_targets": 1,
+          "network_state_digest_after": "8f438442304e38a7bcd0be21967dfd4d6a7b86bab465958b50f4dff8e7b22f1e",
+          "network_state_digest_before": "4fcc89d08159461ca910a6e6689e6ae8ac36cccb0c84cfa4affdda374e64465d",
+          "peak_spike_rate": 1.0,
+          "propagation_depth": 1,
+          "recurrent_events": 0,
+          "reproducibility_sample_count": 3,
+          "reproducible_across_seeds": true,
+          "return_latency": null,
+          "spike_sequence": [
+            {
+              "neuron_id": 0,
+              "tick": 0
+            },
+            {
+              "neuron_id": 1,
+              "tick": 1
+            },
+            {
+              "neuron_id": 2,
+              "tick": 2
+            }
+          ],
+          "spike_sequence_digest": "58ad40d6c47a726bd0da836d74ef392565bdbce0f9ce59000d4de3b9569a3442",
+          "stopped_on_quiescence": false,
+          "synaptic_activity_ticks": 2,
+          "ticks_executed": 100000,
+          "ticks_requested": 100000,
+          "total_spikes": 3,
+          "total_synapses": 2
+        },
+        "runtime_error": null,
+        "seed": 43,
+        "state_digest_after": "8f438442304e38a7bcd0be21967dfd4d6a7b86bab465958b50f4dff8e7b22f1e",
+        "state_digest_before": "4fcc89d08159461ca910a6e6689e6ae8ac36cccb0c84cfa4affdda374e64465d"
+      },
+      {
+        "_raw_artifact": {
+          "format": "json.gz",
+          "path": "DATA/raw/run-0003-ping-recurrence_on-seed-43.json.gz",
+          "sha256": "88da67edd418a17e9f5637d333da31f403ae9220c524d42fa86eab8779aea9bd",
+          "size_bytes": 712,
+          "uncompressed_bytes": 1900
+        },
+        "condition": "ping:recurrence_on",
+        "experiment_id": "EXP-LOCAL-LEGACY-SUITE100000-20270101",
+        "metrics": {
+          "activated_neurons": 3,
+          "delivered_synaptic_events": 33,
+          "first_response_latency": 2,
+          "last_response_latency": 62,
+          "max_synaptic_current_targets": 1,
+          "network_state_digest_after": "9da2a060ed09cb9e78526f5b83c5ddf095322ac1f4d55032c699079363a7b7b1",
+          "network_state_digest_before": "c10c3887580e114ae492a7ccdcffe32fab38635f6ee73fcf8f7d7d5938618b50",
+          "peak_spike_rate": 1.0,
+          "propagation_depth": 61,
+          "recurrent_events": 10,
+          "reproducibility_sample_count": 3,
+          "reproducible_across_seeds": true,
+          "return_latency": 3,
+          "spike_sequence": {
+            "_projection": "bounded_sequence",
+            "head": [
+              {
+                "neuron_id": 0,
+                "tick": 0
+              },
+              {
+                "neuron_id": 1,
+                "tick": 1
+              },
+              {
+                "neuron_id": 2,
+                "tick": 2
+              },
+              {
+                "neuron_id": 0,
+                "tick": 3
+              },
+              {
+                "neuron_id": 1,
+                "tick": 4
+              },
+              {
+                "neuron_id": 2,
+                "tick": 5
+              },
+              {
+                "neuron_id": 0,
+                "tick": 7
+              },
+              {
+                "neuron_id": 1,
+                "tick": 9
+              },
+              {
+                "neuron_id": 2,
+                "tick": 11
+              },
+              {
+                "neuron_id": 0,
+                "tick": 13
+              },
+              {
+                "neuron_id": 1,
+                "tick": 15
+              },
+              {
+                "neuron_id": 2,
+                "tick": 17
+              },
+              {
+                "neuron_id": 0,
+                "tick": 19
+              },
+              {
+                "neuron_id": 1,
+                "tick": 21
+              },
+              {
+                "neuron_id": 2,
+                "tick": 23
+              },
+              {
+                "neuron_id": 0,
+                "tick": 25
+              }
+            ],
+            "item_count": 33,
+            "tail": [
+              {
+                "neuron_id": 2,
+                "tick": 29
+              },
+              {
+                "neuron_id": 0,
+                "tick": 31
+              },
+              {
+                "neuron_id": 1,
+                "tick": 33
+              },
+              {
+                "neuron_id": 2,
+                "tick": 35
+              },
+              {
+                "neuron_id": 0,
+                "tick": 37
+              },
+              {
+                "neuron_id": 1,
+                "tick": 39
+              },
+              {
+                "neuron_id": 2,
+                "tick": 41
+              },
+              {
+                "neuron_id": 0,
+                "tick": 43
+              },
+              {
+                "neuron_id": 1,
+                "tick": 45
+              },
+              {
+                "neuron_id": 2,
+                "tick": 47
+              },
+              {
+                "neuron_id": 0,
+                "tick": 50
+              },
+              {
+                "neuron_id": 1,
+                "tick": 52
+              },
+              {
+                "neuron_id": 2,
+                "tick": 54
+              },
+              {
+                "neuron_id": 0,
+                "tick": 58
+              },
+              {
+                "neuron_id": 1,
+                "tick": 60
+              },
+              {
+                "neuron_id": 2,
+                "tick": 62
+              }
+            ]
+          },
+          "spike_sequence_digest": "792fba51d8342fb746ee823018199857abbb23f3538ef983796cec9cbb3c8035",
+          "stopped_on_quiescence": false,
+          "synaptic_activity_ticks": 33,
+          "ticks_executed": 100000,
+          "ticks_requested": 100000,
+          "total_spikes": 33,
+          "total_synapses": 3
+        },
+        "runtime_error": null,
+        "seed": 43,
+        "state_digest_after": "9da2a060ed09cb9e78526f5b83c5ddf095322ac1f4d55032c699079363a7b7b1",
+        "state_digest_before": "c10c3887580e114ae492a7ccdcffe32fab38635f6ee73fcf8f7d7d5938618b50"
+      },
+      {
+        "_raw_artifact": {
+          "format": "json.gz",
+          "path": "DATA/raw/run-0004-ping-recurrence_off-seed-44.json.gz",
+          "sha256": "6db2609e8ccc859a630280a446a5ffaf7cbf51babb0560e8d795b502457acb89",
+          "size_bytes": 610,
+          "uncompressed_bytes": 1123
+        },
+        "condition": "ping:recurrence_off",
+        "experiment_id": "EXP-LOCAL-LEGACY-SUITE100000-20270101",
+        "metrics": {
+          "activated_neurons": 3,
+          "delivered_synaptic_events": 2,
+          "first_response_latency": 2,
+          "last_response_latency": 2,
+          "max_synaptic_current_targets": 1,
+          "network_state_digest_after": "5c6030cd54f35c3ffc6fbcd62fea235583cdfd23db78388ce2723c79823ec735",
+          "network_state_digest_before": "ced23c5f0af4831be2c3092bcf3aaa9fa97f5aea32c602ba63302492034005a6",
+          "peak_spike_rate": 1.0,
+          "propagation_depth": 1,
+          "recurrent_events": 0,
+          "reproducibility_sample_count": 3,
+          "reproducible_across_seeds": true,
+          "return_latency": null,
+          "spike_sequence": [
+            {
+              "neuron_id": 0,
+              "tick": 0
+            },
+            {
+              "neuron_id": 1,
+              "tick": 1
+            },
+            {
+              "neuron_id": 2,
+              "tick": 2
+            }
+          ],
+          "spike_sequence_digest": "58ad40d6c47a726bd0da836d74ef392565bdbce0f9ce59000d4de3b9569a3442",
+          "stopped_on_quiescence": false,
+          "synaptic_activity_ticks": 2,
+          "ticks_executed": 100000,
+          "ticks_requested": 100000,
+          "total_spikes": 3,
+          "total_synapses": 2
+        },
+        "runtime_error": null,
+        "seed": 44,
+        "state_digest_after": "5c6030cd54f35c3ffc6fbcd62fea235583cdfd23db78388ce2723c79823ec735",
+        "state_digest_before": "ced23c5f0af4831be2c3092bcf3aaa9fa97f5aea32c602ba63302492034005a6"
+      },
+      {
+        "_raw_artifact": {
+          "format": "json.gz",
+          "path": "DATA/raw/run-0005-ping-recurrence_on-seed-44.json.gz",
+          "sha256": "9676f1a3e260483f3db7c4f450f755abbc931f224d6a108e4895d6ce0eb458c1",
+          "size_bytes": 712,
+          "uncompressed_bytes": 1900
+        },
+        "condition": "ping:recurrence_on",
+        "experiment_id": "EXP-LOCAL-LEGACY-SUITE100000-20270101",
+        "metrics": {
+          "activated_neurons": 3,
+          "delivered_synaptic_events": 33,
+          "first_response_latency": 2,
+          "last_response_latency": 62,
+          "max_synaptic_current_targets": 1,
+          "network_state_digest_after": "69f101cb2753da3e94b7a6b1146bff19af3b0814a5429340630c89c4e192307d",
+          "network_state_digest_before": "57ae9847ec97986b82bd27956de09c6827806196b4cc2880af3b6bb4d2170e3f",
+          "peak_spike_rate": 1.0,
+          "propagation_depth": 61,
+          "recurrent_events": 10,
+          "reproducibility_sample_count": 3,
+          "reproducible_across_seeds": true,
+          "return_latency": 3,
+          "spike_sequence": {
+            "_projection": "bounded_sequence",
+            "head": [
+              {
+                "neuron_id": 0,
+                "tick": 0
+              },
+              {
+                "neuron_id": 1,
+                "tick": 1
+              },
+              {
+                "neuron_id": 2,
+                "tick": 2
+              },
+              {
+                "neuron_id": 0,
+                "tick": 3
+              },
+              {
+                "neuron_id": 1,
+                "tick": 4
+              },
+              {
+                "neuron_id": 2,
+                "tick": 5
+              },
+              {
+                "neuron_id": 0,
+                "tick": 7
+              },
+              {
+                "neuron_id": 1,
+                "tick": 9
+              },
+              {
+                "neuron_id": 2,
+                "tick": 11
+              },
+              {
+                "neuron_id": 0,
+                "tick": 13
+              },
+              {
+                "neuron_id": 1,
+                "tick": 15
+              },
+              {
+                "neuron_id": 2,
+                "tick": 17
+              },
+              {
+                "neuron_id": 0,
+                "tick": 19
+              },
+              {
+                "neuron_id": 1,
+                "tick": 21
+              },
+              {
+                "neuron_id": 2,
+                "tick": 23
+              },
+              {
+                "neuron_id": 0,
+                "tick": 25
+              }
+            ],
+            "item_count": 33,
+            "tail": [
+              {
+                "neuron_id": 2,
+                "tick": 29
+              },
+              {
+                "neuron_id": 0,
+                "tick": 31
+              },
+              {
+                "neuron_id": 1,
+                "tick": 33
+              },
+              {
+                "neuron_id": 2,
+                "tick": 35
+              },
+              {
+                "neuron_id": 0,
+                "tick": 37
+              },
+              {
+                "neuron_id": 1,
+                "tick": 39
+              },
+              {
+                "neuron_id": 2,
+                "tick": 41
+              },
+              {
+                "neuron_id": 0,
+                "tick": 43
+              },
+              {
+                "neuron_id": 1,
+                "tick": 45
+              },
+              {
+                "neuron_id": 2,
+                "tick": 47
+              },
+              {
+                "neuron_id": 0,
+                "tick": 50
+              },
+              {
+                "neuron_id": 1,
+                "tick": 52
+              },
+              {
+                "neuron_id": 2,
+                "tick": 54
+              },
+              {
+                "neuron_id": 0,
+                "tick": 58
+              },
+              {
+                "neuron_id": 1,
+                "tick": 60
+              },
+              {
+                "neuron_id": 2,
+                "tick": 62
+              }
+            ]
+          },
+          "spike_sequence_digest": "792fba51d8342fb746ee823018199857abbb23f3538ef983796cec9cbb3c8035",
+          "stopped_on_quiescence": false,
+          "synaptic_activity_ticks": 33,
+          "ticks_executed": 100000,
+          "ticks_requested": 100000,
+          "total_spikes": 33,
+          "total_synapses": 3
+        },
+        "runtime_error": null,
+        "seed": 44,
+        "state_digest_after": "69f101cb2753da3e94b7a6b1146bff19af3b0814a5429340630c89c4e192307d",
+        "state_digest_before": "57ae9847ec97986b82bd27956de09c6827806196b4cc2880af3b6bb4d2170e3f"
+      },
+      {
+        "_raw_artifact": {
+          "format": "json.gz",
+          "path": "DATA/raw/run-0006-temporal-fast_medium_slow-seed-42.json.gz",
+          "sha256": "ca66456e8c069f319fbd64dc5687a19b16bac8a7bb5735b55623f81f43661bc9",
+          "size_bytes": 1369392,
+          "uncompressed_bytes": 37419988
+        },
+        "condition": "temporal:fast_medium_slow",
+        "experiment_id": "EXP-LOCAL-LEGACY-SUITE100000-20270101",
+        "metrics": {
+          "comparisons": {
+            "_projection": "bounded_sequence",
+            "head": [
+              {
+                "changed_metrics": [],
+                "current_tick": 1,
+                "digest_changed": null,
+                "discrepancy": null,
+                "horizon": "fast",
+                "reference_tick": null
+              },
+              {
+                "changed_metrics": [],
+                "current_tick": 1,
+                "digest_changed": null,
+                "discrepancy": null,
+                "horizon": "medium",
+                "reference_tick": null
+              },
+              {
+                "changed_metrics": [],
+                "current_tick": 1,
+                "digest_changed": null,
+                "discrepancy": null,
+                "horizon": "slow",
+                "reference_tick": null
+              },
+              {
+                "changed_metrics": [],
+                "current_tick": 2,
+                "digest_changed": null,
+                "discrepancy": null,
+                "horizon": "fast",
+                "reference_tick": null
+              },
+              {
+                "changed_metrics": [],
+                "current_tick": 2,
+                "digest_changed": null,
+                "discrepancy": null,
+                "horizon": "medium",
+                "reference_tick": null
+              },
+              {
+                "changed_metrics": [],
+                "current_tick": 2,
+                "digest_changed": null,
+                "discrepancy": null,
+                "horizon": "slow",
+                "reference_tick": null
+              },
+              {
+                "changed_metrics": [
+                  "mean_v"
+                ],
+                "current_tick": 3,
+                "digest_changed": true,
+                "discrepancy": 0.9520109699251881,
+                "horizon": "fast",
+                "reference_tick": 1
+              },
+              {
+                "changed_metrics": [],
+                "current_tick": 3,
+                "digest_changed": null,
+                "discrepancy": null,
+                "horizon": "medium",
+                "reference_tick": null
+              },
+              {
+                "changed_metrics": [],
+                "current_tick": 3,
+                "digest_changed": null,
+                "discrepancy": null,
+                "horizon": "slow",
+                "reference_tick": null
+              },
+              {
+                "changed_metrics": [
+                  "mean_v"
+                ],
+                "current_tick": 4,
+                "digest_changed": true,
+                "discrepancy": 0.4783499384678673,
+                "horizon": "fast",
+                "reference_tick": 2
+              },
+              {
+                "changed_metrics": [],
+                "current_tick": 4,
+                "digest_changed": null,
+                "discrepancy": null,
+                "horizon": "medium",
+                "reference_tick": null
+              },
+              {
+                "changed_metrics": [],
+                "current_tick": 4,
+                "digest_changed": null,
+                "discrepancy": null,
+                "horizon": "slow",
+                "reference_tick": null
+              },
+              {
+                "changed_metrics": [
+                  "mean_v"
+                ],
+                "current_tick": 5,
+                "digest_changed": true,
+                "discrepancy": 0.20693013913367034,
+                "horizon": "fast",
+                "reference_tick": 3
+              },
+              {
+                "changed_metrics": [
+                  "mean_v"
+                ],
+                "current_tick": 5,
+                "digest_changed": true,
+                "discrepancy": 1.1589411090588584,
+                "horizon": "medium",
+                "reference_tick": 1
+              },
+              {
+                "changed_metrics": [],
+                "current_tick": 5,
+                "digest_changed": null,
+                "discrepancy": null,
+                "horizon": "slow",
+                "reference_tick": null
+              },
+              {
+                "changed_metrics": [
+                  "mean_v"
+                ],
+                "current_tick": 6,
+                "digest_changed": true,
+                "discrepancy": 0.07665972813165922,
+                "horizon": "fast",
+                "reference_tick": 4
+              }
+            ],
+            "item_count": 300000,
+            "tail": [
+              {
+                "changed_metrics": [],
+                "current_tick": 99995,
+                "digest_changed": true,
+                "discrepancy": 0.0,
+                "horizon": "slow",
+                "reference_tick": 99989
+              },
+              {
+                "changed_metrics": [],
+                "current_tick": 99996,
+                "digest_changed": true,
+                "discrepancy": 0.0,
+                "horizon": "fast",
+                "reference_tick": 99994
+              },
+              {
+                "changed_metrics": [],
+                "current_tick": 99996,
+                "digest_changed": true,
+                "discrepancy": 0.0,
+                "horizon": "medium",
+                "reference_tick": 99992
+              },
+              {
+                "changed_metrics": [],
+                "current_tick": 99996,
+                "digest_changed": true,
+                "discrepancy": 0.0,
+                "horizon": "slow",
+                "reference_tick": 99990
+              },
+              {
+                "changed_metrics": [],
+                "current_tick": 99997,
+                "digest_changed": true,
+                "discrepancy": 0.0,
+                "horizon": "fast",
+                "reference_tick": 99995
+              },
+              {
+                "changed_metrics": [],
+                "current_tick": 99997,
+                "digest_changed": true,
+                "discrepancy": 0.0,
+                "horizon": "medium",
+                "reference_tick": 99993
+              },
+              {
+                "changed_metrics": [],
+                "current_tick": 99997,
+                "digest_changed": true,
+                "discrepancy": 0.0,
+                "horizon": "slow",
+                "reference_tick": 99991
+              },
+              {
+                "changed_metrics": [],
+                "current_tick": 99998,
+                "digest_changed": true,
+                "discrepancy": 0.0,
+                "horizon": "fast",
+                "reference_tick": 99996
+              },
+              {
+                "changed_metrics": [],
+                "current_tick": 99998,
+                "digest_changed": true,
+                "discrepancy": 0.0,
+                "horizon": "medium",
+                "reference_tick": 99994
+              },
+              {
+                "changed_metrics": [],
+                "current_tick": 99998,
+                "digest_changed": true,
+                "discrepancy": 0.0,
+                "horizon": "slow",
+                "reference_tick": 99992
+              },
+              {
+                "changed_metrics": [],
+                "current_tick": 99999,
+                "digest_changed": true,
+                "discrepancy": 0.0,
+                "horizon": "fast",
+                "reference_tick": 99997
+              },
+              {
+                "changed_metrics": [],
+                "current_tick": 99999,
+                "digest_changed": true,
+                "discrepancy": 0.0,
+                "horizon": "medium",
+                "reference_tick": 99995
+              },
+              {
+                "changed_metrics": [],
+                "current_tick": 99999,
+                "digest_changed": true,
+                "discrepancy": 0.0,
+                "horizon": "slow",
+                "reference_tick": 99993
+              },
+              {
+                "changed_metrics": [],
+                "current_tick": 100000,
+                "digest_changed": true,
+                "discrepancy": 0.0,
+                "horizon": "fast",
+                "reference_tick": 99998
+              },
+              {
+                "changed_metrics": [],
+                "current_tick": 100000,
+                "digest_changed": true,
+                "discrepancy": 0.0,
+                "horizon": "medium",
+                "reference_tick": 99996
+              },
+              {
+                "changed_metrics": [],
+                "current_tick": 100000,
+                "digest_changed": true,
+                "discrepancy": 0.0,
+                "horizon": "slow",
+                "reference_tick": 99994
+              }
+            ]
+          },
+          "novelty": "not_registered",
+          "prediction_error": "not_available",
+          "ticks_executed": 100000,
+          "ticks_requested": 100000,
+          "total_spikes": 0
+        },
+        "runtime_error": null,
+        "seed": 42,
+        "state_digest_after": "03ffc133e4e94330f394457e9cda1101a77d9d28a36423187d75d0a0a6a79031",
+        "state_digest_before": "948e46105c1fae911b2d633441056fd71c90db468e07a70b59b4ac9be2f506c6"
+      },
+      {
+        "_raw_artifact": {
+          "format": "json.gz",
+          "path": "DATA/raw/run-0007-temporal-fast_medium_slow-seed-43.json.gz",
+          "sha256": "bec3842ecf49644d88add607ebf4b756ee07429bbaf09918772400aabd9f0dcb",
+          "size_bytes": 1369397,
+          "uncompressed_bytes": 37419988
+        },
+        "condition": "temporal:fast_medium_slow",
+        "experiment_id": "EXP-LOCAL-LEGACY-SUITE100000-20270101",
+        "metrics": {
+          "comparisons": {
+            "_projection": "bounded_sequence",
+            "head": [
+              {
+                "changed_metrics": [],
+                "current_tick": 1,
+                "digest_changed": null,
+                "discrepancy": null,
+                "horizon": "fast",
+                "reference_tick": null
+              },
+              {
+                "changed_metrics": [],
+                "current_tick": 1,
+                "digest_changed": null,
+                "discrepancy": null,
+                "horizon": "medium",
+                "reference_tick": null
+              },
+              {
+                "changed_metrics": [],
+                "current_tick": 1,
+                "digest_changed": null,
+                "discrepancy": null,
+                "horizon": "slow",
+                "reference_tick": null
+              },
+              {
+                "changed_metrics": [],
+                "current_tick": 2,
+                "digest_changed": null,
+                "discrepancy": null,
+                "horizon": "fast",
+                "reference_tick": null
+              },
+              {
+                "changed_metrics": [],
+                "current_tick": 2,
+                "digest_changed": null,
+                "discrepancy": null,
+                "horizon": "medium",
+                "reference_tick": null
+              },
+              {
+                "changed_metrics": [],
+                "current_tick": 2,
+                "digest_changed": null,
+                "discrepancy": null,
+                "horizon": "slow",
+                "reference_tick": null
+              },
+              {
+                "changed_metrics": [
+                  "mean_v"
+                ],
+                "current_tick": 3,
+                "digest_changed": true,
+                "discrepancy": 0.9520109699251881,
+                "horizon": "fast",
+                "reference_tick": 1
+              },
+              {
+                "changed_metrics": [],
+                "current_tick": 3,
+                "digest_changed": null,
+                "discrepancy": null,
+                "horizon": "medium",
+                "reference_tick": null
+              },
+              {
+                "changed_metrics": [],
+                "current_tick": 3,
+                "digest_changed": null,
+                "discrepancy": null,
+                "horizon": "slow",
+                "reference_tick": null
+              },
+              {
+                "changed_metrics": [
+                  "mean_v"
+                ],
+                "current_tick": 4,
+                "digest_changed": true,
+                "discrepancy": 0.4783499384678673,
+                "horizon": "fast",
+                "reference_tick": 2
+              },
+              {
+                "changed_metrics": [],
+                "current_tick": 4,
+                "digest_changed": null,
+                "discrepancy": null,
+                "horizon": "medium",
+                "reference_tick": null
+              },
+              {
+                "changed_metrics": [],
+                "current_tick": 4,
+                "digest_changed": null,
+                "discrepancy": null,
+                "horizon": "slow",
+                "reference_tick": null
+              },
+              {
+                "changed_metrics": [
+                  "mean_v"
+                ],
+                "current_tick": 5,
+                "digest_changed": true,
+                "discrepancy": 0.20693013913367034,
+                "horizon": "fast",
+                "reference_tick": 3
+              },
+              {
+                "changed_metrics": [
+                  "mean_v"
+                ],
+                "current_tick": 5,
+                "digest_changed": true,
+                "discrepancy": 1.1589411090588584,
+                "horizon": "medium",
+                "reference_tick": 1
+              },
+              {
+                "changed_metrics": [],
+                "current_tick": 5,
+                "digest_changed": null,
+                "discrepancy": null,
+                "horizon": "slow",
+                "reference_tick": null
+              },
+              {
+                "changed_metrics": [
+                  "mean_v"
+                ],
+                "current_tick": 6,
+                "digest_changed": true,
+                "discrepancy": 0.07665972813165922,
+                "horizon": "fast",
+                "reference_tick": 4
+              }
+            ],
+            "item_count": 300000,
+            "tail": [
+              {
+                "changed_metrics": [],
+                "current_tick": 99995,
+                "digest_changed": true,
+                "discrepancy": 0.0,
+                "horizon": "slow",
+                "reference_tick": 99989
+              },
+              {
+                "changed_metrics": [],
+                "current_tick": 99996,
+                "digest_changed": true,
+                "discrepancy": 0.0,
+                "horizon": "fast",
+                "reference_tick": 99994
+              },
+              {
+                "changed_metrics": [],
+                "current_tick": 99996,
+                "digest_changed": true,
+                "discrepancy": 0.0,
+                "horizon": "medium",
+                "reference_tick": 99992
+              },
+              {
+                "changed_metrics": [],
+                "current_tick": 99996,
+                "digest_changed": true,
+                "discrepancy": 0.0,
+                "horizon": "slow",
+                "reference_tick": 99990
+              },
+              {
+                "changed_metrics": [],
+                "current_tick": 99997,
+                "digest_changed": true,
+                "discrepancy": 0.0,
+                "horizon": "fast",
+                "reference_tick": 99995
+              },
+              {
+                "changed_metrics": [],
+                "current_tick": 99997,
+                "digest_changed": true,
+                "discrepancy": 0.0,
+                "horizon": "medium",
+                "reference_tick": 99993
+              },
+              {
+                "changed_metrics": [],
+                "current_tick": 99997,
+                "digest_changed": true,
+                "discrepancy": 0.0,
+                "horizon": "slow",
+                "reference_tick": 99991
+              },
+              {
+                "changed_metrics": [],
+                "current_tick": 99998,
+                "digest_changed": true,
+                "discrepancy": 0.0,
+                "horizon": "fast",
+                "reference_tick": 99996
+              },
+              {
+                "changed_metrics": [],
+                "current_tick": 99998,
+                "digest_changed": true,
+                "discrepancy": 0.0,
+                "horizon": "medium",
+                "reference_tick": 99994
+              },
+              {
+                "changed_metrics": [],
+                "current_tick": 99998,
+                "digest_changed": true,
+                "discrepancy": 0.0,
+                "horizon": "slow",
+                "reference_tick": 99992
+              },
+              {
+                "changed_metrics": [],
+                "current_tick": 99999,
+                "digest_changed": true,
+                "discrepancy": 0.0,
+                "horizon": "fast",
+                "reference_tick": 99997
+              },
+              {
+                "changed_metrics": [],
+                "current_tick": 99999,
+                "digest_changed": true,
+                "discrepancy": 0.0,
+                "horizon": "medium",
+                "reference_tick": 99995
+              },
+              {
+                "changed_metrics": [],
+                "current_tick": 99999,
+                "digest_changed": true,
+                "discrepancy": 0.0,
+                "horizon": "slow",
+                "reference_tick": 99993
+              },
+              {
+                "changed_metrics": [],
+                "current_tick": 100000,
+                "digest_changed": true,
+                "discrepancy": 0.0,
+                "horizon": "fast",
+                "reference_tick": 99998
+              },
+              {
+                "changed_metrics": [],
+                "current_tick": 100000,
+                "digest_changed": true,
+                "discrepancy": 0.0,
+                "horizon": "medium",
+                "reference_tick": 99996
+              },
+              {
+                "changed_metrics": [],
+                "current_tick": 100000,
+                "digest_changed": true,
+                "discrepancy": 0.0,
+                "horizon": "slow",
+                "reference_tick": 99994
+              }
+            ]
+          },
+          "novelty": "not_registered",
+          "prediction_error": "not_available",
+          "ticks_executed": 100000,
+          "ticks_requested": 100000,
+          "total_spikes": 0
+        },
+        "runtime_error": null,
+        "seed": 43,
+        "state_digest_after": "d29ac348d367add73bd99f3dd895db07923ca0c73ab727e61fbaa9124025a89e",
+        "state_digest_before": "4fcc89d08159461ca910a6e6689e6ae8ac36cccb0c84cfa4affdda374e64465d"
+      }
+    ],
+    "item_count": 60,
+    "tail": [
+      {
+        "_raw_artifact": {
+          "format": "json.gz",
+          "path": "DATA/raw/run-0052-regulation-chronic_pressure-seed-42.json.gz",
+          "sha256": "6681c215dca37d096899f5eb4b237b27733a01fc6208b72cea96ad6aca8f278a",
+          "size_bytes": 456,
+          "uncompressed_bytes": 1069
+        },
+        "condition": "regulation:chronic_pressure",
+        "experiment_id": "EXP-LOCAL-LEGACY-SUITE100000-20270101",
+        "metrics": {
+          "drives": {
+            "drives": {
+              "actuator_confidence": null,
+              "continuity_risk": 1.0,
+              "novelty": null,
+              "resource_pressure": 0.6666666666666666,
+              "sensory_integrity": 1.0,
+              "task_progress": null,
+              "thermal_threat": 0.6666666666666666
+            },
+            "tick": 42,
+            "uncertainty": {
+              "actuator_confidence": 1.0,
+              "continuity_risk": 0.0,
+              "novelty": 1.0,
+              "resource_pressure": 0.0,
+              "sensory_integrity": 0.0,
+              "task_progress": 1.0,
+              "thermal_threat": 0.0
+            }
+          },
+          "functional_state": {
+            "activation": 0.6666666666666666,
+            "safety": 0.0,
+            "tick": 42,
+            "uncertainty": 0.42857142857142855,
+            "valence": -1.0
+          },
+          "regulatory_state": {
+            "tick": 42,
+            "uncertainty": {
+              "continuity_risk": 0.0,
+              "energy_reserve": 0.0,
+              "resource_pressure": 0.0,
+              "sensory_integrity": 0.0,
+              "task_progress": 1.0,
+              "thermal_margin": 0.0
+            },
+            "values": {
+              "continuity_risk": 1.0,
+              "energy_reserve": 0.33333333333333337,
+              "resource_pressure": 0.6666666666666666,
+              "sensory_integrity": 1.0,
+              "task_progress": null,
+              "thermal_margin": 0.33333333333333337
+            }
+          }
+        },
+        "runtime_error": null,
+        "seed": 42,
+        "state_digest_after": "",
+        "state_digest_before": ""
+      },
+      {
+        "_raw_artifact": {
+          "format": "json.gz",
+          "path": "DATA/raw/run-0053-regulation-telemetry_unknown-seed-42.json.gz",
+          "sha256": "243b06e5ace0fd893313fc5a52460b1242c499346875664cf9f2fe908c2814cd",
+          "size_bytes": 446,
+          "uncompressed_bytes": 990
+        },
+        "condition": "regulation:telemetry_unknown",
+        "experiment_id": "EXP-LOCAL-LEGACY-SUITE100000-20270101",
+        "metrics": {
+          "drives": {
+            "drives": {
+              "actuator_confidence": null,
+              "continuity_risk": null,
+              "novelty": null,
+              "resource_pressure": null,
+              "sensory_integrity": 0.25,
+              "task_progress": null,
+              "thermal_threat": null
+            },
+            "tick": 42,
+            "uncertainty": {
+              "actuator_confidence": 1.0,
+              "continuity_risk": 1.0,
+              "novelty": 1.0,
+              "resource_pressure": 1.0,
+              "sensory_integrity": 0.75,
+              "task_progress": 1.0,
+              "thermal_threat": 1.0
+            }
+          },
+          "functional_state": {
+            "activation": null,
+            "safety": null,
+            "tick": 42,
+            "uncertainty": 0.9642857142857143,
+            "valence": null
+          },
+          "regulatory_state": {
+            "tick": 42,
+            "uncertainty": {
+              "continuity_risk": 1.0,
+              "energy_reserve": 1.0,
+              "resource_pressure": 1.0,
+              "sensory_integrity": 0.75,
+              "task_progress": 1.0,
+              "thermal_margin": 1.0
+            },
+            "values": {
+              "continuity_risk": null,
+              "energy_reserve": null,
+              "resource_pressure": null,
+              "sensory_integrity": 0.25,
+              "task_progress": null,
+              "thermal_margin": null
+            }
+          }
+        },
+        "runtime_error": null,
+        "seed": 42,
+        "state_digest_after": "",
+        "state_digest_before": ""
+      },
+      {
+        "_raw_artifact": {
+          "format": "json.gz",
+          "path": "DATA/raw/run-0054-regulation-nominal-seed-43.json.gz",
+          "sha256": "9d19f1454e390bc066b4cceccad6a20729eaad8a733177f81761806461633ae0",
+          "size_bytes": 423,
+          "uncompressed_bytes": 967
+        },
+        "condition": "regulation:nominal",
+        "experiment_id": "EXP-LOCAL-LEGACY-SUITE100000-20270101",
+        "metrics": {
+          "drives": {
+            "drives": {
+              "actuator_confidence": null,
+              "continuity_risk": 0.0,
+              "novelty": null,
+              "resource_pressure": 0.0,
+              "sensory_integrity": 1.0,
+              "task_progress": null,
+              "thermal_threat": 0.0
+            },
+            "tick": 43,
+            "uncertainty": {
+              "actuator_confidence": 1.0,
+              "continuity_risk": 0.0,
+              "novelty": 1.0,
+              "resource_pressure": 0.0,
+              "sensory_integrity": 0.0,
+              "task_progress": 1.0,
+              "thermal_threat": 0.0
+            }
+          },
+          "functional_state": {
+            "activation": 0.0,
+            "safety": 1.0,
+            "tick": 43,
+            "uncertainty": 0.42857142857142855,
+            "valence": 1.0
+          },
+          "regulatory_state": {
+            "tick": 43,
+            "uncertainty": {
+              "continuity_risk": 0.0,
+              "energy_reserve": 0.0,
+              "resource_pressure": 0.0,
+              "sensory_integrity": 0.0,
+              "task_progress": 1.0,
+              "thermal_margin": 0.0
+            },
+            "values": {
+              "continuity_risk": 0.0,
+              "energy_reserve": 1.0,
+              "resource_pressure": 0.0,
+              "sensory_integrity": 1.0,
+              "task_progress": null,
+              "thermal_margin": 1.0
+            }
+          }
+        },
+        "runtime_error": null,
+        "seed": 43,
+        "state_digest_after": "",
+        "state_digest_before": ""
+      },
+      {
+        "_raw_artifact": {
+          "format": "json.gz",
+          "path": "DATA/raw/run-0055-regulation-chronic_pressure-seed-43.json.gz",
+          "sha256": "8b19a147114f0ef92d60e5ffc5171a2f7b780e22403472d52fa313e56e4139d6",
+          "size_bytes": 456,
+          "uncompressed_bytes": 1069
+        },
+        "condition": "regulation:chronic_pressure",
+        "experiment_id": "EXP-LOCAL-LEGACY-SUITE100000-20270101",
+        "metrics": {
+          "drives": {
+            "drives": {
+              "actuator_confidence": null,
+              "continuity_risk": 1.0,
+              "novelty": null,
+              "resource_pressure": 0.6666666666666666,
+              "sensory_integrity": 1.0,
+              "task_progress": null,
+              "thermal_threat": 0.6666666666666666
+            },
+            "tick": 43,
+            "uncertainty": {
+              "actuator_confidence": 1.0,
+              "continuity_risk": 0.0,
+              "novelty": 1.0,
+              "resource_pressure": 0.0,
+              "sensory_integrity": 0.0,
+              "task_progress": 1.0,
+              "thermal_threat": 0.0
+            }
+          },
+          "functional_state": {
+            "activation": 0.6666666666666666,
+            "safety": 0.0,
+            "tick": 43,
+            "uncertainty": 0.42857142857142855,
+            "valence": -1.0
+          },
+          "regulatory_state": {
+            "tick": 43,
+            "uncertainty": {
+              "continuity_risk": 0.0,
+              "energy_reserve": 0.0,
+              "resource_pressure": 0.0,
+              "sensory_integrity": 0.0,
+              "task_progress": 1.0,
+              "thermal_margin": 0.0
+            },
+            "values": {
+              "continuity_risk": 1.0,
+              "energy_reserve": 0.33333333333333337,
+              "resource_pressure": 0.6666666666666666,
+              "sensory_integrity": 1.0,
+              "task_progress": null,
+              "thermal_margin": 0.33333333333333337
+            }
+          }
+        },
+        "runtime_error": null,
+        "seed": 43,
+        "state_digest_after": "",
+        "state_digest_before": ""
+      },
+      {
+        "_raw_artifact": {
+          "format": "json.gz",
+          "path": "DATA/raw/run-0056-regulation-telemetry_unknown-seed-43.json.gz",
+          "sha256": "1a2925320bcf21d28723aee39c1ec22eed2bfffe3b1a8a6e1701d79dc035a00a",
+          "size_bytes": 445,
+          "uncompressed_bytes": 990
+        },
+        "condition": "regulation:telemetry_unknown",
+        "experiment_id": "EXP-LOCAL-LEGACY-SUITE100000-20270101",
+        "metrics": {
+          "drives": {
+            "drives": {
+              "actuator_confidence": null,
+              "continuity_risk": null,
+              "novelty": null,
+              "resource_pressure": null,
+              "sensory_integrity": 0.25,
+              "task_progress": null,
+              "thermal_threat": null
+            },
+            "tick": 43,
+            "uncertainty": {
+              "actuator_confidence": 1.0,
+              "continuity_risk": 1.0,
+              "novelty": 1.0,
+              "resource_pressure": 1.0,
+              "sensory_integrity": 0.75,
+              "task_progress": 1.0,
+              "thermal_threat": 1.0
+            }
+          },
+          "functional_state": {
+            "activation": null,
+            "safety": null,
+            "tick": 43,
+            "uncertainty": 0.9642857142857143,
+            "valence": null
+          },
+          "regulatory_state": {
+            "tick": 43,
+            "uncertainty": {
+              "continuity_risk": 1.0,
+              "energy_reserve": 1.0,
+              "resource_pressure": 1.0,
+              "sensory_integrity": 0.75,
+              "task_progress": 1.0,
+              "thermal_margin": 1.0
+            },
+            "values": {
+              "continuity_risk": null,
+              "energy_reserve": null,
+              "resource_pressure": null,
+              "sensory_integrity": 0.25,
+              "task_progress": null,
+              "thermal_margin": null
+            }
+          }
+        },
+        "runtime_error": null,
+        "seed": 43,
+        "state_digest_after": "",
+        "state_digest_before": ""
+      },
+      {
+        "_raw_artifact": {
+          "format": "json.gz",
+          "path": "DATA/raw/run-0057-regulation-nominal-seed-44.json.gz",
+          "sha256": "3c27617a07aadc6bec4562fccad3343603b4b918611e80bfb857665d9e66dfc3",
+          "size_bytes": 423,
+          "uncompressed_bytes": 967
+        },
+        "condition": "regulation:nominal",
+        "experiment_id": "EXP-LOCAL-LEGACY-SUITE100000-20270101",
+        "metrics": {
+          "drives": {
+            "drives": {
+              "actuator_confidence": null,
+              "continuity_risk": 0.0,
+              "novelty": null,
+              "resource_pressure": 0.0,
+              "sensory_integrity": 1.0,
+              "task_progress": null,
+              "thermal_threat": 0.0
+            },
+            "tick": 44,
+            "uncertainty": {
+              "actuator_confidence": 1.0,
+              "continuity_risk": 0.0,
+              "novelty": 1.0,
+              "resource_pressure": 0.0,
+              "sensory_integrity": 0.0,
+              "task_progress": 1.0,
+              "thermal_threat": 0.0
+            }
+          },
+          "functional_state": {
+            "activation": 0.0,
+            "safety": 1.0,
+            "tick": 44,
+            "uncertainty": 0.42857142857142855,
+            "valence": 1.0
+          },
+          "regulatory_state": {
+            "tick": 44,
+            "uncertainty": {
+              "continuity_risk": 0.0,
+              "energy_reserve": 0.0,
+              "resource_pressure": 0.0,
+              "sensory_integrity": 0.0,
+              "task_progress": 1.0,
+              "thermal_margin": 0.0
+            },
+            "values": {
+              "continuity_risk": 0.0,
+              "energy_reserve": 1.0,
+              "resource_pressure": 0.0,
+              "sensory_integrity": 1.0,
+              "task_progress": null,
+              "thermal_margin": 1.0
+            }
+          }
+        },
+        "runtime_error": null,
+        "seed": 44,
+        "state_digest_after": "",
+        "state_digest_before": ""
+      },
+      {
+        "_raw_artifact": {
+          "format": "json.gz",
+          "path": "DATA/raw/run-0058-regulation-chronic_pressure-seed-44.json.gz",
+          "sha256": "71f183636c08a0481e19b405bf4f7a2d318e1e1b7b3e98b23039b507516a8453",
+          "size_bytes": 456,
+          "uncompressed_bytes": 1069
+        },
+        "condition": "regulation:chronic_pressure",
+        "experiment_id": "EXP-LOCAL-LEGACY-SUITE100000-20270101",
+        "metrics": {
+          "drives": {
+            "drives": {
+              "actuator_confidence": null,
+              "continuity_risk": 1.0,
+              "novelty": null,
+              "resource_pressure": 0.6666666666666666,
+              "sensory_integrity": 1.0,
+              "task_progress": null,
+              "thermal_threat": 0.6666666666666666
+            },
+            "tick": 44,
+            "uncertainty": {
+              "actuator_confidence": 1.0,
+              "continuity_risk": 0.0,
+              "novelty": 1.0,
+              "resource_pressure": 0.0,
+              "sensory_integrity": 0.0,
+              "task_progress": 1.0,
+              "thermal_threat": 0.0
+            }
+          },
+          "functional_state": {
+            "activation": 0.6666666666666666,
+            "safety": 0.0,
+            "tick": 44,
+            "uncertainty": 0.42857142857142855,
+            "valence": -1.0
+          },
+          "regulatory_state": {
+            "tick": 44,
+            "uncertainty": {
+              "continuity_risk": 0.0,
+              "energy_reserve": 0.0,
+              "resource_pressure": 0.0,
+              "sensory_integrity": 0.0,
+              "task_progress": 1.0,
+              "thermal_margin": 0.0
+            },
+            "values": {
+              "continuity_risk": 1.0,
+              "energy_reserve": 0.33333333333333337,
+              "resource_pressure": 0.6666666666666666,
+              "sensory_integrity": 1.0,
+              "task_progress": null,
+              "thermal_margin": 0.33333333333333337
+            }
+          }
+        },
+        "runtime_error": null,
+        "seed": 44,
+        "state_digest_after": "",
+        "state_digest_before": ""
+      },
+      {
+        "_raw_artifact": {
+          "format": "json.gz",
+          "path": "DATA/raw/run-0059-regulation-telemetry_unknown-seed-44.json.gz",
+          "sha256": "812020f47635b469919746b5af758803e54052590f05b037f05a60d7e325e0e8",
+          "size_bytes": 446,
+          "uncompressed_bytes": 990
+        },
+        "condition": "regulation:telemetry_unknown",
+        "experiment_id": "EXP-LOCAL-LEGACY-SUITE100000-20270101",
+        "metrics": {
+          "drives": {
+            "drives": {
+              "actuator_confidence": null,
+              "continuity_risk": null,
+              "novelty": null,
+              "resource_pressure": null,
+              "sensory_integrity": 0.25,
+              "task_progress": null,
+              "thermal_threat": null
+            },
+            "tick": 44,
+            "uncertainty": {
+              "actuator_confidence": 1.0,
+              "continuity_risk": 1.0,
+              "novelty": 1.0,
+              "resource_pressure": 1.0,
+              "sensory_integrity": 0.75,
+              "task_progress": 1.0,
+              "thermal_threat": 1.0
+            }
+          },
+          "functional_state": {
+            "activation": null,
+            "safety": null,
+            "tick": 44,
+            "uncertainty": 0.9642857142857143,
+            "valence": null
+          },
+          "regulatory_state": {
+            "tick": 44,
+            "uncertainty": {
+              "continuity_risk": 1.0,
+              "energy_reserve": 1.0,
+              "resource_pressure": 1.0,
+              "sensory_integrity": 0.75,
+              "task_progress": 1.0,
+              "thermal_margin": 1.0
+            },
+            "values": {
+              "continuity_risk": null,
+              "energy_reserve": null,
+              "resource_pressure": null,
+              "sensory_integrity": 0.25,
+              "task_progress": null,
+              "thermal_margin": null
+            }
+          }
+        },
+        "runtime_error": null,
+        "seed": 44,
+        "state_digest_after": "",
+        "state_digest_before": ""
+      }
+    ]
+  },
+  "schema_version": "2.0",
+  "statistics": {
+    "conditions": {
+      "5d:1d": {
+        "boolean_metrics": {
+          "stopped_on_quiescence": {
+            "all_true": false,
+            "false_count": 3,
+            "n": 3,
+            "true_count": 0,
+            "true_fraction": 0.0
+          }
+        },
+        "metrics": {
+          "activated_neurons": {
+            "max": 3.0,
+            "mean": 3.0,
+            "median": 3.0,
+            "min": 3.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "delivered_synaptic_events": {
+            "max": 2.0,
+            "mean": 2.0,
+            "median": 2.0,
+            "min": 2.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "first_response_latency": {
+            "max": 2.0,
+            "mean": 2.0,
+            "median": 2.0,
+            "min": 2.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "last_response_latency": {
+            "max": 2.0,
+            "mean": 2.0,
+            "median": 2.0,
+            "min": 2.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "max_synaptic_current_targets": {
+            "max": 1.0,
+            "mean": 1.0,
+            "median": 1.0,
+            "min": 1.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "peak_spike_rate": {
+            "max": 1.0,
+            "mean": 1.0,
+            "median": 1.0,
+            "min": 1.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "propagation_depth": {
+            "max": 1.0,
+            "mean": 1.0,
+            "median": 1.0,
+            "min": 1.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "recurrent_events": {
+            "max": 0.0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "synaptic_activity_ticks": {
+            "max": 2.0,
+            "mean": 2.0,
+            "median": 2.0,
+            "min": 2.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "ticks_executed": {
+            "max": 100000.0,
+            "mean": 100000.0,
+            "median": 100000.0,
+            "min": 100000.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "ticks_requested": {
+            "max": 100000.0,
+            "mean": 100000.0,
+            "median": 100000.0,
+            "min": 100000.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "total_spikes": {
+            "max": 3.0,
+            "mean": 3.0,
+            "median": 3.0,
+            "min": 3.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "total_synapses": {
+            "max": 2.0,
+            "mean": 2.0,
+            "median": 2.0,
+            "min": 2.0,
+            "n": 3,
+            "std": 0.0
+          }
+        },
+        "run_count": 3,
+        "seeds": [
+          42,
+          43,
+          44
+        ]
+      },
+      "5d:2d": {
+        "boolean_metrics": {
+          "stopped_on_quiescence": {
+            "all_true": false,
+            "false_count": 3,
+            "n": 3,
+            "true_count": 0,
+            "true_fraction": 0.0
+          }
+        },
+        "metrics": {
+          "activated_neurons": {
+            "max": 3.0,
+            "mean": 3.0,
+            "median": 3.0,
+            "min": 3.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "delivered_synaptic_events": {
+            "max": 2.0,
+            "mean": 2.0,
+            "median": 2.0,
+            "min": 2.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "first_response_latency": {
+            "max": 2.0,
+            "mean": 2.0,
+            "median": 2.0,
+            "min": 2.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "last_response_latency": {
+            "max": 2.0,
+            "mean": 2.0,
+            "median": 2.0,
+            "min": 2.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "max_synaptic_current_targets": {
+            "max": 1.0,
+            "mean": 1.0,
+            "median": 1.0,
+            "min": 1.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "peak_spike_rate": {
+            "max": 1.0,
+            "mean": 1.0,
+            "median": 1.0,
+            "min": 1.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "propagation_depth": {
+            "max": 1.0,
+            "mean": 1.0,
+            "median": 1.0,
+            "min": 1.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "recurrent_events": {
+            "max": 0.0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "synaptic_activity_ticks": {
+            "max": 2.0,
+            "mean": 2.0,
+            "median": 2.0,
+            "min": 2.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "ticks_executed": {
+            "max": 100000.0,
+            "mean": 100000.0,
+            "median": 100000.0,
+            "min": 100000.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "ticks_requested": {
+            "max": 100000.0,
+            "mean": 100000.0,
+            "median": 100000.0,
+            "min": 100000.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "total_spikes": {
+            "max": 3.0,
+            "mean": 3.0,
+            "median": 3.0,
+            "min": 3.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "total_synapses": {
+            "max": 2.0,
+            "mean": 2.0,
+            "median": 2.0,
+            "min": 2.0,
+            "n": 3,
+            "std": 0.0
+          }
+        },
+        "run_count": 3,
+        "seeds": [
+          42,
+          43,
+          44
+        ]
+      },
+      "5d:3d": {
+        "boolean_metrics": {
+          "stopped_on_quiescence": {
+            "all_true": false,
+            "false_count": 3,
+            "n": 3,
+            "true_count": 0,
+            "true_fraction": 0.0
+          }
+        },
+        "metrics": {
+          "activated_neurons": {
+            "max": 3.0,
+            "mean": 3.0,
+            "median": 3.0,
+            "min": 3.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "delivered_synaptic_events": {
+            "max": 2.0,
+            "mean": 2.0,
+            "median": 2.0,
+            "min": 2.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "first_response_latency": {
+            "max": 2.0,
+            "mean": 2.0,
+            "median": 2.0,
+            "min": 2.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "last_response_latency": {
+            "max": 2.0,
+            "mean": 2.0,
+            "median": 2.0,
+            "min": 2.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "max_synaptic_current_targets": {
+            "max": 1.0,
+            "mean": 1.0,
+            "median": 1.0,
+            "min": 1.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "peak_spike_rate": {
+            "max": 1.0,
+            "mean": 1.0,
+            "median": 1.0,
+            "min": 1.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "propagation_depth": {
+            "max": 1.0,
+            "mean": 1.0,
+            "median": 1.0,
+            "min": 1.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "recurrent_events": {
+            "max": 0.0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "synaptic_activity_ticks": {
+            "max": 2.0,
+            "mean": 2.0,
+            "median": 2.0,
+            "min": 2.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "ticks_executed": {
+            "max": 100000.0,
+            "mean": 100000.0,
+            "median": 100000.0,
+            "min": 100000.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "ticks_requested": {
+            "max": 100000.0,
+            "mean": 100000.0,
+            "median": 100000.0,
+            "min": 100000.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "total_spikes": {
+            "max": 3.0,
+            "mean": 3.0,
+            "median": 3.0,
+            "min": 3.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "total_synapses": {
+            "max": 2.0,
+            "mean": 2.0,
+            "median": 2.0,
+            "min": 2.0,
+            "n": 3,
+            "std": 0.0
+          }
+        },
+        "run_count": 3,
+        "seeds": [
+          42,
+          43,
+          44
+        ]
+      },
+      "5d:5d": {
+        "boolean_metrics": {
+          "stopped_on_quiescence": {
+            "all_true": false,
+            "false_count": 3,
+            "n": 3,
+            "true_count": 0,
+            "true_fraction": 0.0
+          }
+        },
+        "metrics": {
+          "activated_neurons": {
+            "max": 3.0,
+            "mean": 3.0,
+            "median": 3.0,
+            "min": 3.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "delivered_synaptic_events": {
+            "max": 2.0,
+            "mean": 2.0,
+            "median": 2.0,
+            "min": 2.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "first_response_latency": {
+            "max": 2.0,
+            "mean": 2.0,
+            "median": 2.0,
+            "min": 2.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "last_response_latency": {
+            "max": 2.0,
+            "mean": 2.0,
+            "median": 2.0,
+            "min": 2.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "max_synaptic_current_targets": {
+            "max": 1.0,
+            "mean": 1.0,
+            "median": 1.0,
+            "min": 1.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "peak_spike_rate": {
+            "max": 1.0,
+            "mean": 1.0,
+            "median": 1.0,
+            "min": 1.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "propagation_depth": {
+            "max": 1.0,
+            "mean": 1.0,
+            "median": 1.0,
+            "min": 1.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "recurrent_events": {
+            "max": 0.0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "synaptic_activity_ticks": {
+            "max": 2.0,
+            "mean": 2.0,
+            "median": 2.0,
+            "min": 2.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "ticks_executed": {
+            "max": 100000.0,
+            "mean": 100000.0,
+            "median": 100000.0,
+            "min": 100000.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "ticks_requested": {
+            "max": 100000.0,
+            "mean": 100000.0,
+            "median": 100000.0,
+            "min": 100000.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "total_spikes": {
+            "max": 3.0,
+            "mean": 3.0,
+            "median": 3.0,
+            "min": 3.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "total_synapses": {
+            "max": 2.0,
+            "mean": 2.0,
+            "median": 2.0,
+            "min": 2.0,
+            "n": 3,
+            "std": 0.0
+          }
+        },
+        "run_count": 3,
+        "seeds": [
+          42,
+          43,
+          44
+        ]
+      },
+      "5d:5d_shuffled": {
+        "boolean_metrics": {
+          "stopped_on_quiescence": {
+            "all_true": false,
+            "false_count": 3,
+            "n": 3,
+            "true_count": 0,
+            "true_fraction": 0.0
+          }
+        },
+        "metrics": {
+          "activated_neurons": {
+            "max": 3.0,
+            "mean": 3.0,
+            "median": 3.0,
+            "min": 3.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "delivered_synaptic_events": {
+            "max": 2.0,
+            "mean": 2.0,
+            "median": 2.0,
+            "min": 2.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "first_response_latency": {
+            "max": 2.0,
+            "mean": 2.0,
+            "median": 2.0,
+            "min": 2.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "last_response_latency": {
+            "max": 2.0,
+            "mean": 2.0,
+            "median": 2.0,
+            "min": 2.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "max_synaptic_current_targets": {
+            "max": 1.0,
+            "mean": 1.0,
+            "median": 1.0,
+            "min": 1.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "peak_spike_rate": {
+            "max": 1.0,
+            "mean": 1.0,
+            "median": 1.0,
+            "min": 1.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "propagation_depth": {
+            "max": 1.0,
+            "mean": 1.0,
+            "median": 1.0,
+            "min": 1.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "recurrent_events": {
+            "max": 0.0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "synaptic_activity_ticks": {
+            "max": 2.0,
+            "mean": 2.0,
+            "median": 2.0,
+            "min": 2.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "ticks_executed": {
+            "max": 100000.0,
+            "mean": 100000.0,
+            "median": 100000.0,
+            "min": 100000.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "ticks_requested": {
+            "max": 100000.0,
+            "mean": 100000.0,
+            "median": 100000.0,
+            "min": 100000.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "total_spikes": {
+            "max": 3.0,
+            "mean": 3.0,
+            "median": 3.0,
+            "min": 3.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "total_synapses": {
+            "max": 2.0,
+            "mean": 2.0,
+            "median": 2.0,
+            "min": 2.0,
+            "n": 3,
+            "std": 0.0
+          }
+        },
+        "run_count": 3,
+        "seeds": [
+          42,
+          43,
+          44
+        ]
+      },
+      "5d:random_graph": {
+        "boolean_metrics": {
+          "stopped_on_quiescence": {
+            "all_true": false,
+            "false_count": 3,
+            "n": 3,
+            "true_count": 0,
+            "true_fraction": 0.0
+          }
+        },
+        "metrics": {
+          "activated_neurons": {
+            "max": 3.0,
+            "mean": 3.0,
+            "median": 3.0,
+            "min": 3.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "delivered_synaptic_events": {
+            "max": 2.0,
+            "mean": 2.0,
+            "median": 2.0,
+            "min": 2.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "first_response_latency": {
+            "max": 1.0,
+            "mean": 1.0,
+            "median": 1.0,
+            "min": 1.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "last_response_latency": {
+            "max": 1.0,
+            "mean": 1.0,
+            "median": 1.0,
+            "min": 1.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "max_synaptic_current_targets": {
+            "max": 1.0,
+            "mean": 1.0,
+            "median": 1.0,
+            "min": 1.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "peak_spike_rate": {
+            "max": 1.0,
+            "mean": 1.0,
+            "median": 1.0,
+            "min": 1.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "propagation_depth": {
+            "max": 1.0,
+            "mean": 1.0,
+            "median": 1.0,
+            "min": 1.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "recurrent_events": {
+            "max": 0.0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "synaptic_activity_ticks": {
+            "max": 2.0,
+            "mean": 2.0,
+            "median": 2.0,
+            "min": 2.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "ticks_executed": {
+            "max": 100000.0,
+            "mean": 100000.0,
+            "median": 100000.0,
+            "min": 100000.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "ticks_requested": {
+            "max": 100000.0,
+            "mean": 100000.0,
+            "median": 100000.0,
+            "min": 100000.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "total_spikes": {
+            "max": 3.0,
+            "mean": 3.0,
+            "median": 3.0,
+            "min": 3.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "total_synapses": {
+            "max": 2.0,
+            "mean": 2.0,
+            "median": 2.0,
+            "min": 2.0,
+            "n": 3,
+            "std": 0.0
+          }
+        },
+        "run_count": 3,
+        "seeds": [
+          42,
+          43,
+          44
+        ]
+      },
+      "learning:learning_off": {
+        "boolean_metrics": {
+          "after_greater_than_before": {
+            "all_true": false,
+            "false_count": 3,
+            "n": 3,
+            "true_count": 0,
+            "true_fraction": 0.0
+          },
+          "success_after": {
+            "all_true": false,
+            "false_count": 3,
+            "n": 3,
+            "true_count": 0,
+            "true_fraction": 0.0
+          },
+          "success_before": {
+            "all_true": false,
+            "false_count": 3,
+            "n": 3,
+            "true_count": 0,
+            "true_fraction": 0.0
+          }
+        },
+        "metrics": {
+          "final_mean_weight": {
+            "max": 0.05,
+            "mean": 0.05000000000000001,
+            "median": 0.05,
+            "min": 0.05,
+            "n": 3,
+            "std": 0.0
+          },
+          "holdout_trial_count": {
+            "max": 4.0,
+            "mean": 4.0,
+            "median": 4.0,
+            "min": 4.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "initial_mean_weight": {
+            "max": 0.05,
+            "mean": 0.05000000000000001,
+            "median": 0.05,
+            "min": 0.05,
+            "n": 3,
+            "std": 0.0
+          },
+          "mean_weight_delta": {
+            "max": 0.0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "p_success_after": {
+            "max": 0.0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "p_success_before": {
+            "max": 0.0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "protocol_version": {
+            "max": 1.0,
+            "mean": 1.0,
+            "median": 1.0,
+            "min": 1.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "reward_weight_updates": {
+            "max": 0.0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "rewards_received": {
+            "max": 0.0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "train_trial_count": {
+            "max": 12.0,
+            "mean": 12.0,
+            "median": 12.0,
+            "min": 12.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "validation_trial_count": {
+            "max": 4.0,
+            "mean": 4.0,
+            "median": 4.0,
+            "min": 4.0,
+            "n": 3,
+            "std": 0.0
+          }
+        },
+        "run_count": 3,
+        "seeds": [
+          42,
+          43,
+          44
+        ]
+      },
+      "learning:learning_on": {
+        "boolean_metrics": {
+          "after_greater_than_before": {
+            "all_true": true,
+            "false_count": 0,
+            "n": 3,
+            "true_count": 3,
+            "true_fraction": 1.0
+          },
+          "success_after": {
+            "all_true": true,
+            "false_count": 0,
+            "n": 3,
+            "true_count": 3,
+            "true_fraction": 1.0
+          },
+          "success_before": {
+            "all_true": false,
+            "false_count": 3,
+            "n": 3,
+            "true_count": 0,
+            "true_fraction": 0.0
+          }
+        },
+        "metrics": {
+          "final_mean_weight": {
+            "max": 0.517280469842843,
+            "mean": 0.517280469842843,
+            "median": 0.517280469842843,
+            "min": 0.517280469842843,
+            "n": 3,
+            "std": 0.0
+          },
+          "holdout_trial_count": {
+            "max": 4.0,
+            "mean": 4.0,
+            "median": 4.0,
+            "min": 4.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "initial_mean_weight": {
+            "max": 0.05,
+            "mean": 0.05000000000000001,
+            "median": 0.05,
+            "min": 0.05,
+            "n": 3,
+            "std": 0.0
+          },
+          "mean_weight_delta": {
+            "max": 0.46728046984284305,
+            "mean": 0.46728046984284305,
+            "median": 0.46728046984284305,
+            "min": 0.46728046984284305,
+            "n": 3,
+            "std": 0.0
+          },
+          "p_success_after": {
+            "max": 1.0,
+            "mean": 1.0,
+            "median": 1.0,
+            "min": 1.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "p_success_before": {
+            "max": 0.0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "protocol_version": {
+            "max": 1.0,
+            "mean": 1.0,
+            "median": 1.0,
+            "min": 1.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "reward_weight_updates": {
+            "max": 576.0,
+            "mean": 576.0,
+            "median": 576.0,
+            "min": 576.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "rewards_received": {
+            "max": 12.0,
+            "mean": 12.0,
+            "median": 12.0,
+            "min": 12.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "train_trial_count": {
+            "max": 12.0,
+            "mean": 12.0,
+            "median": 12.0,
+            "min": 12.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "validation_trial_count": {
+            "max": 4.0,
+            "mean": 4.0,
+            "median": 4.0,
+            "min": 4.0,
+            "n": 3,
+            "std": 0.0
+          }
+        },
+        "run_count": 3,
+        "seeds": [
+          42,
+          43,
+          44
+        ]
+      },
+      "learning:sham_replay": {
+        "boolean_metrics": {
+          "after_greater_than_before": {
+            "all_true": false,
+            "false_count": 3,
+            "n": 3,
+            "true_count": 0,
+            "true_fraction": 0.0
+          },
+          "success_after": {
+            "all_true": false,
+            "false_count": 3,
+            "n": 3,
+            "true_count": 0,
+            "true_fraction": 0.0
+          },
+          "success_before": {
+            "all_true": false,
+            "false_count": 3,
+            "n": 3,
+            "true_count": 0,
+            "true_fraction": 0.0
+          }
+        },
+        "metrics": {
+          "final_mean_weight": {
+            "max": 0.05,
+            "mean": 0.05000000000000001,
+            "median": 0.05,
+            "min": 0.05,
+            "n": 3,
+            "std": 0.0
+          },
+          "holdout_trial_count": {
+            "max": 4.0,
+            "mean": 4.0,
+            "median": 4.0,
+            "min": 4.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "initial_mean_weight": {
+            "max": 0.05,
+            "mean": 0.05000000000000001,
+            "median": 0.05,
+            "min": 0.05,
+            "n": 3,
+            "std": 0.0
+          },
+          "mean_weight_delta": {
+            "max": 0.0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "p_success_after": {
+            "max": 0.0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "p_success_before": {
+            "max": 0.0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "protocol_version": {
+            "max": 1.0,
+            "mean": 1.0,
+            "median": 1.0,
+            "min": 1.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "reward_weight_updates": {
+            "max": 0.0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "rewards_received": {
+            "max": 12.0,
+            "mean": 12.0,
+            "median": 12.0,
+            "min": 12.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "train_trial_count": {
+            "max": 12.0,
+            "mean": 12.0,
+            "median": 12.0,
+            "min": 12.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "validation_trial_count": {
+            "max": 4.0,
+            "mean": 4.0,
+            "median": 4.0,
+            "min": 4.0,
+            "n": 3,
+            "std": 0.0
+          }
+        },
+        "run_count": 3,
+        "seeds": [
+          42,
+          43,
+          44
+        ]
+      },
+      "ping:recurrence_off": {
+        "boolean_metrics": {
+          "reproducible_across_seeds": {
+            "all_true": true,
+            "false_count": 0,
+            "n": 3,
+            "true_count": 3,
+            "true_fraction": 1.0
+          },
+          "stopped_on_quiescence": {
+            "all_true": false,
+            "false_count": 3,
+            "n": 3,
+            "true_count": 0,
+            "true_fraction": 0.0
+          }
+        },
+        "metrics": {
+          "activated_neurons": {
+            "max": 3.0,
+            "mean": 3.0,
+            "median": 3.0,
+            "min": 3.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "delivered_synaptic_events": {
+            "max": 2.0,
+            "mean": 2.0,
+            "median": 2.0,
+            "min": 2.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "first_response_latency": {
+            "max": 2.0,
+            "mean": 2.0,
+            "median": 2.0,
+            "min": 2.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "last_response_latency": {
+            "max": 2.0,
+            "mean": 2.0,
+            "median": 2.0,
+            "min": 2.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "max_synaptic_current_targets": {
+            "max": 1.0,
+            "mean": 1.0,
+            "median": 1.0,
+            "min": 1.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "peak_spike_rate": {
+            "max": 1.0,
+            "mean": 1.0,
+            "median": 1.0,
+            "min": 1.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "propagation_depth": {
+            "max": 1.0,
+            "mean": 1.0,
+            "median": 1.0,
+            "min": 1.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "recurrent_events": {
+            "max": 0.0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "reproducibility_sample_count": {
+            "max": 3.0,
+            "mean": 3.0,
+            "median": 3.0,
+            "min": 3.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "synaptic_activity_ticks": {
+            "max": 2.0,
+            "mean": 2.0,
+            "median": 2.0,
+            "min": 2.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "ticks_executed": {
+            "max": 100000.0,
+            "mean": 100000.0,
+            "median": 100000.0,
+            "min": 100000.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "ticks_requested": {
+            "max": 100000.0,
+            "mean": 100000.0,
+            "median": 100000.0,
+            "min": 100000.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "total_spikes": {
+            "max": 3.0,
+            "mean": 3.0,
+            "median": 3.0,
+            "min": 3.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "total_synapses": {
+            "max": 2.0,
+            "mean": 2.0,
+            "median": 2.0,
+            "min": 2.0,
+            "n": 3,
+            "std": 0.0
+          }
+        },
+        "run_count": 3,
+        "seeds": [
+          42,
+          43,
+          44
+        ]
+      },
+      "ping:recurrence_on": {
+        "boolean_metrics": {
+          "reproducible_across_seeds": {
+            "all_true": true,
+            "false_count": 0,
+            "n": 3,
+            "true_count": 3,
+            "true_fraction": 1.0
+          },
+          "stopped_on_quiescence": {
+            "all_true": false,
+            "false_count": 3,
+            "n": 3,
+            "true_count": 0,
+            "true_fraction": 0.0
+          }
+        },
+        "metrics": {
+          "activated_neurons": {
+            "max": 3.0,
+            "mean": 3.0,
+            "median": 3.0,
+            "min": 3.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "delivered_synaptic_events": {
+            "max": 33.0,
+            "mean": 33.0,
+            "median": 33.0,
+            "min": 33.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "first_response_latency": {
+            "max": 2.0,
+            "mean": 2.0,
+            "median": 2.0,
+            "min": 2.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "last_response_latency": {
+            "max": 62.0,
+            "mean": 62.0,
+            "median": 62.0,
+            "min": 62.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "max_synaptic_current_targets": {
+            "max": 1.0,
+            "mean": 1.0,
+            "median": 1.0,
+            "min": 1.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "peak_spike_rate": {
+            "max": 1.0,
+            "mean": 1.0,
+            "median": 1.0,
+            "min": 1.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "propagation_depth": {
+            "max": 61.0,
+            "mean": 61.0,
+            "median": 61.0,
+            "min": 61.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "recurrent_events": {
+            "max": 10.0,
+            "mean": 10.0,
+            "median": 10.0,
+            "min": 10.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "reproducibility_sample_count": {
+            "max": 3.0,
+            "mean": 3.0,
+            "median": 3.0,
+            "min": 3.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "return_latency": {
+            "max": 3.0,
+            "mean": 3.0,
+            "median": 3.0,
+            "min": 3.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "synaptic_activity_ticks": {
+            "max": 33.0,
+            "mean": 33.0,
+            "median": 33.0,
+            "min": 33.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "ticks_executed": {
+            "max": 100000.0,
+            "mean": 100000.0,
+            "median": 100000.0,
+            "min": 100000.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "ticks_requested": {
+            "max": 100000.0,
+            "mean": 100000.0,
+            "median": 100000.0,
+            "min": 100000.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "total_spikes": {
+            "max": 33.0,
+            "mean": 33.0,
+            "median": 33.0,
+            "min": 33.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "total_synapses": {
+            "max": 3.0,
+            "mean": 3.0,
+            "median": 3.0,
+            "min": 3.0,
+            "n": 3,
+            "std": 0.0
+          }
+        },
+        "run_count": 3,
+        "seeds": [
+          42,
+          43,
+          44
+        ]
+      },
+      "regulation:chronic_pressure": {
+        "boolean_metrics": {},
+        "metrics": {
+          "functional_activation": {
+            "max": 0.6666666666666666,
+            "mean": 0.6666666666666666,
+            "median": 0.6666666666666666,
+            "min": 0.6666666666666666,
+            "n": 3,
+            "std": 0.0
+          },
+          "functional_safety": {
+            "max": 0.0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "functional_uncertainty": {
+            "max": 0.42857142857142855,
+            "mean": 0.42857142857142855,
+            "median": 0.42857142857142855,
+            "min": 0.42857142857142855,
+            "n": 3,
+            "std": 0.0
+          },
+          "functional_valence": {
+            "max": -1.0,
+            "mean": -1.0,
+            "median": -1.0,
+            "min": -1.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "regulatory_continuity_risk": {
+            "max": 1.0,
+            "mean": 1.0,
+            "median": 1.0,
+            "min": 1.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "regulatory_energy_reserve": {
+            "max": 0.33333333333333337,
+            "mean": 0.3333333333333333,
+            "median": 0.33333333333333337,
+            "min": 0.33333333333333337,
+            "n": 3,
+            "std": 0.0
+          },
+          "regulatory_resource_pressure": {
+            "max": 0.6666666666666666,
+            "mean": 0.6666666666666666,
+            "median": 0.6666666666666666,
+            "min": 0.6666666666666666,
+            "n": 3,
+            "std": 0.0
+          },
+          "regulatory_sensory_integrity": {
+            "max": 1.0,
+            "mean": 1.0,
+            "median": 1.0,
+            "min": 1.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "regulatory_thermal_margin": {
+            "max": 0.33333333333333337,
+            "mean": 0.3333333333333333,
+            "median": 0.33333333333333337,
+            "min": 0.33333333333333337,
+            "n": 3,
+            "std": 0.0
+          }
+        },
+        "run_count": 3,
+        "seeds": [
+          42,
+          43,
+          44
+        ]
+      },
+      "regulation:nominal": {
+        "boolean_metrics": {},
+        "metrics": {
+          "functional_activation": {
+            "max": 0.0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "functional_safety": {
+            "max": 1.0,
+            "mean": 1.0,
+            "median": 1.0,
+            "min": 1.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "functional_uncertainty": {
+            "max": 0.42857142857142855,
+            "mean": 0.42857142857142855,
+            "median": 0.42857142857142855,
+            "min": 0.42857142857142855,
+            "n": 3,
+            "std": 0.0
+          },
+          "functional_valence": {
+            "max": 1.0,
+            "mean": 1.0,
+            "median": 1.0,
+            "min": 1.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "regulatory_continuity_risk": {
+            "max": 0.0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "regulatory_energy_reserve": {
+            "max": 1.0,
+            "mean": 1.0,
+            "median": 1.0,
+            "min": 1.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "regulatory_resource_pressure": {
+            "max": 0.0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "regulatory_sensory_integrity": {
+            "max": 1.0,
+            "mean": 1.0,
+            "median": 1.0,
+            "min": 1.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "regulatory_thermal_margin": {
+            "max": 1.0,
+            "mean": 1.0,
+            "median": 1.0,
+            "min": 1.0,
+            "n": 3,
+            "std": 0.0
+          }
+        },
+        "run_count": 3,
+        "seeds": [
+          42,
+          43,
+          44
+        ]
+      },
+      "regulation:telemetry_unknown": {
+        "boolean_metrics": {},
+        "metrics": {
+          "functional_uncertainty": {
+            "max": 0.9642857142857143,
+            "mean": 0.9642857142857143,
+            "median": 0.9642857142857143,
+            "min": 0.9642857142857143,
+            "n": 3,
+            "std": 0.0
+          },
+          "regulatory_sensory_integrity": {
+            "max": 0.25,
+            "mean": 0.25,
+            "median": 0.25,
+            "min": 0.25,
+            "n": 3,
+            "std": 0.0
+          }
+        },
+        "run_count": 3,
+        "seeds": [
+          42,
+          43,
+          44
+        ]
+      },
+      "stdp:productive_reward_stdp": {
+        "boolean_metrics": {
+          "baseline_target_spiked": {
+            "all_true": false,
+            "false_count": 3,
+            "n": 3,
+            "true_count": 0,
+            "true_fraction": 0.0
+          },
+          "generalization_success": {
+            "all_true": true,
+            "false_count": 0,
+            "n": 3,
+            "true_count": 3,
+            "true_fraction": 1.0
+          },
+          "partition_counts_are_declared": {
+            "all_true": false,
+            "false_count": 3,
+            "n": 3,
+            "true_count": 0,
+            "true_fraction": 0.0
+          },
+          "trained_target_spiked": {
+            "all_true": true,
+            "false_count": 0,
+            "n": 3,
+            "true_count": 3,
+            "true_fraction": 1.0
+          }
+        },
+        "metrics": {
+          "baseline_probes_executed": {
+            "max": 9.0,
+            "mean": 9.0,
+            "median": 9.0,
+            "min": 9.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "baseline_target_peak_v": {
+            "max": -65.0,
+            "mean": -65.0,
+            "median": -65.0,
+            "min": -65.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "final_mean_weight": {
+            "max": 0.517280469842843,
+            "mean": 0.517280469842843,
+            "median": 0.517280469842843,
+            "min": 0.517280469842843,
+            "n": 3,
+            "std": 0.0
+          },
+          "holdout_episodes_executed": {
+            "max": 4.0,
+            "mean": 4.0,
+            "median": 4.0,
+            "min": 4.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "holdout_success_fraction": {
+            "max": 1.0,
+            "mean": 1.0,
+            "median": 1.0,
+            "min": 1.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "holdout_trial_count": {
+            "max": 4.0,
+            "mean": 4.0,
+            "median": 4.0,
+            "min": 4.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "initial_mean_weight": {
+            "max": 0.05,
+            "mean": 0.05000000000000001,
+            "median": 0.05,
+            "min": 0.05,
+            "n": 3,
+            "std": 0.0
+          },
+          "mean_weight_delta": {
+            "max": 0.46728046984284305,
+            "mean": 0.46728046984284305,
+            "median": 0.46728046984284305,
+            "min": 0.46728046984284305,
+            "n": 3,
+            "std": 0.0
+          },
+          "post_training_probes_executed": {
+            "max": 9.0,
+            "mean": 9.0,
+            "median": 9.0,
+            "min": 9.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "presynaptic_neurons": {
+            "max": 48.0,
+            "mean": 48.0,
+            "median": 48.0,
+            "min": 48.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "protocol_version": {
+            "max": 1.0,
+            "mean": 1.0,
+            "median": 1.0,
+            "min": 1.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "reward_weight_updates": {
+            "max": 576.0,
+            "mean": 576.0,
+            "median": 576.0,
+            "min": 576.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "rewards_applied": {
+            "max": 12.0,
+            "mean": 12.0,
+            "median": 12.0,
+            "min": 12.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "rewards_received": {
+            "max": 12.0,
+            "mean": 12.0,
+            "median": 12.0,
+            "min": 12.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "train_trial_count": {
+            "max": 12.0,
+            "mean": 12.0,
+            "median": 12.0,
+            "min": 12.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "trained_target_peak_v": {
+            "max": 26.239795413974708,
+            "mean": 26.239795413974708,
+            "median": 26.239795413974708,
+            "min": 26.239795413974708,
+            "n": 3,
+            "std": 0.0
+          },
+          "trained_target_spike_tick": {
+            "max": 4.0,
+            "mean": 4.0,
+            "median": 4.0,
+            "min": 4.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "training_trials": {
+            "max": 20.0,
+            "mean": 20.0,
+            "median": 20.0,
+            "min": 20.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "validation_episodes_executed": {
+            "max": 4.0,
+            "mean": 4.0,
+            "median": 4.0,
+            "min": 4.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "validation_success_fraction": {
+            "max": 1.0,
+            "mean": 1.0,
+            "median": 1.0,
+            "min": 1.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "validation_trial_count": {
+            "max": 4.0,
+            "mean": 4.0,
+            "median": 4.0,
+            "min": 4.0,
+            "n": 3,
+            "std": 0.0
+          }
+        },
+        "run_count": 3,
+        "seeds": [
+          42,
+          43,
+          44
+        ]
+      },
+      "temporal:fast_medium_slow": {
+        "boolean_metrics": {},
+        "metrics": {
+          "ticks_executed": {
+            "max": 100000.0,
+            "mean": 100000.0,
+            "median": 100000.0,
+            "min": 100000.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "ticks_requested": {
+            "max": 100000.0,
+            "mean": 100000.0,
+            "median": 100000.0,
+            "min": 100000.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "total_spikes": {
+            "max": 0.0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "n": 3,
+            "std": 0.0
+          }
+        },
+        "run_count": 3,
+        "seeds": [
+          42,
+          43,
+          44
+        ]
+      },
+      "time:100": {
+        "boolean_metrics": {},
+        "metrics": {
+          "duration_seconds": {
+            "max": 0.001109799835830927,
+            "mean": 0.0008330667236198982,
+            "median": 0.0007188001181930304,
+            "min": 0.0006706002168357372,
+            "n": 3,
+            "std": 0.00019666675565232093
+          },
+          "ticks": {
+            "max": 100.0,
+            "mean": 100.0,
+            "median": 100.0,
+            "min": 100.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "ticks_per_second": {
+            "max": 149120.14265646276,
+            "mean": 126115.73846359858,
+            "median": 139120.73394115033,
+            "min": 90106.33879318266,
+            "n": 3,
+            "std": 25787.654567405953
+          },
+          "ticks_requested": {
+            "max": 100000.0,
+            "mean": 100000.0,
+            "median": 100000.0,
+            "min": 100000.0,
+            "n": 3,
+            "std": 0.0
+          }
+        },
+        "run_count": 3,
+        "seeds": [
+          42,
+          43,
+          44
+        ]
+      },
+      "time:1000": {
+        "boolean_metrics": {},
+        "metrics": {
+          "duration_seconds": {
+            "max": 0.0077217998914420605,
+            "mean": 0.0072908999864012,
+            "median": 0.007476600119844079,
+            "min": 0.006674299947917461,
+            "n": 3,
+            "std": 0.00044734583012216755
+          },
+          "ticks": {
+            "max": 1000.0,
+            "mean": 1000.0,
+            "median": 1000.0,
+            "min": 1000.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "ticks_per_second": {
+            "max": 149828.44759801717,
+            "mean": 137694.18874465604,
+            "median": 133750.63317159918,
+            "min": 129503.48546435178,
+            "n": 3,
+            "std": 8753.656163838967
+          },
+          "ticks_requested": {
+            "max": 100000.0,
+            "mean": 100000.0,
+            "median": 100000.0,
+            "min": 100000.0,
+            "n": 3,
+            "std": 0.0
+          }
+        },
+        "run_count": 3,
+        "seeds": [
+          42,
+          43,
+          44
+        ]
+      },
+      "time:10000": {
+        "boolean_metrics": {},
+        "metrics": {
+          "duration_seconds": {
+            "max": 0.07376219984143972,
+            "mean": 0.0713175000467648,
+            "median": 0.07312840013764799,
+            "min": 0.06706190016120672,
+            "n": 3,
+            "std": 0.003020267461181006
+          },
+          "ticks": {
+            "max": 10000.0,
+            "mean": 10000.0,
+            "median": 10000.0,
+            "min": 10000.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "ticks_per_second": {
+            "max": 149115.96563714277,
+            "mean": 140477.51268058526,
+            "median": 136745.77840041925,
+            "min": 135570.79400419377,
+            "n": 3,
+            "std": 6127.114557159631
+          },
+          "ticks_requested": {
+            "max": 100000.0,
+            "mean": 100000.0,
+            "median": 100000.0,
+            "min": 100000.0,
+            "n": 3,
+            "std": 0.0
+          }
+        },
+        "run_count": 3,
+        "seeds": [
+          42,
+          43,
+          44
+        ]
+      },
+      "time:100000": {
+        "boolean_metrics": {},
+        "metrics": {
+          "duration_seconds": {
+            "max": 0.7540845000185072,
+            "mean": 0.736102533293888,
+            "median": 0.7505343998782337,
+            "min": 0.703688699984923,
+            "n": 3,
+            "std": 0.022965818732593558
+          },
+          "ticks": {
+            "max": 100000.0,
+            "mean": 100000.0,
+            "median": 100000.0,
+            "min": 100000.0,
+            "n": 3,
+            "std": 0.0
+          },
+          "ticks_per_second": {
+            "max": 142108.29305933515,
+            "mean": 135985.9409048923,
+            "median": 133238.39655613914,
+            "min": 132611.1330992027,
+            "n": 3,
+            "std": 4336.723939285654
+          },
+          "ticks_requested": {
+            "max": 100000.0,
+            "mean": 100000.0,
+            "median": 100000.0,
+            "min": 100000.0,
+            "n": 3,
+            "std": 0.0
+          }
+        },
+        "run_count": 3,
+        "seeds": [
+          42,
+          43,
+          44
+        ]
+      }
+    },
+    "formulas": {
+      "difference": "Delta_x = mean(x_B) - mean(x_A)",
+      "inter_spike_interval": "ISI_i = t_(i+1) - t_i",
+      "mean": "mean(x) = (1/n) * sum_i x_i",
+      "population_std": "sigma = sqrt((1/n) * sum_i (x_i - mean(x))^2)",
+      "ratio": "R_x = mean(x_B) / mean(x_A), defined only when mean(x_A) != 0"
+    },
+    "inter_spike_intervals": {
+      "5d:1d": {
+        "max": 1.0,
+        "mean": 1.0,
+        "median": 1.0,
+        "min": 1.0,
+        "n": 6,
+        "std": 0.0
+      },
+      "5d:2d": {
+        "max": 1.0,
+        "mean": 1.0,
+        "median": 1.0,
+        "min": 1.0,
+        "n": 6,
+        "std": 0.0
+      },
+      "5d:3d": {
+        "max": 1.0,
+        "mean": 1.0,
+        "median": 1.0,
+        "min": 1.0,
+        "n": 6,
+        "std": 0.0
+      },
+      "5d:5d": {
+        "max": 1.0,
+        "mean": 1.0,
+        "median": 1.0,
+        "min": 1.0,
+        "n": 6,
+        "std": 0.0
+      },
+      "5d:5d_shuffled": {
+        "max": 1.0,
+        "mean": 1.0,
+        "median": 1.0,
+        "min": 1.0,
+        "n": 6,
+        "std": 0.0
+      },
+      "5d:random_graph": {
+        "max": 1.0,
+        "mean": 1.0,
+        "median": 1.0,
+        "min": 1.0,
+        "n": 6,
+        "std": 0.0
+      },
+      "ping:recurrence_off": {
+        "max": 1.0,
+        "mean": 1.0,
+        "median": 1.0,
+        "min": 1.0,
+        "n": 6,
+        "std": 0.0
+      },
+      "ping:recurrence_on": {
+        "max": 4.0,
+        "mean": 1.9375,
+        "median": 2.0,
+        "min": 1.0,
+        "n": 96,
+        "std": 0.5555121510822243
+      }
+    },
+    "run_count": 60,
+    "schema_version": "2.2",
+    "temporal_horizons": {
+      "fast": {
+        "discrepancy": {
+          "max": 0.9520109699251881,
+          "mean": 2.625756624016953e-05,
+          "median": 0.0,
+          "min": 0.0,
+          "n": 299994,
+          "std": 0.003455365917866527
+        },
+        "nonzero_comparisons": 3237,
+        "nonzero_discrepancy": {
+          "max": 0.9520109699251881,
+          "mean": 0.0024334607125898727,
+          "median": 1.3668795872945338e-08,
+          "min": 4.736951571734001e-15,
+          "n": 3237,
+          "std": 0.03317617869139413
+        },
+        "nonzero_fraction": 0.010790215804316087,
+        "reference_comparisons": 299994
+      },
+      "medium": {
+        "discrepancy": {
+          "max": 1.1589411090588584,
+          "mean": 3.783427242102845e-05,
+          "median": 0.0,
+          "min": 0.0,
+          "n": 299988,
+          "std": 0.004178554678274577
+        },
+        "nonzero_comparisons": 3300,
+        "nonzero_discrepancy": {
+          "max": 1.1589411090588584,
+          "mean": 0.003439341731830146,
+          "median": 2.0000368768554228e-08,
+          "min": 4.736951571734001e-15,
+          "n": 3300,
+          "std": 0.039693063711026086
+        },
+        "nonzero_fraction": 0.011000440017600704,
+        "reference_comparisons": 299988
+      },
+      "slow": {
+        "discrepancy": {
+          "max": 1.1784193297739733,
+          "mean": 4.610938236103611e-05,
+          "median": 0.0,
+          "min": 0.0,
+          "n": 299982,
+          "std": 0.0042703889111769125
+        },
+        "nonzero_comparisons": 3336,
+        "nonzero_discrepancy": {
+          "max": 1.1784193297739733,
+          "mean": 0.004146278399109213,
+          "median": 2.481197943401033e-08,
+          "min": 4.736951571734001e-15,
+          "n": 3336,
+          "std": 0.04028460168923322
+        },
+        "nonzero_fraction": 0.011120667240034403,
+        "reference_comparisons": 299982
+      }
+    }
+  }
+}

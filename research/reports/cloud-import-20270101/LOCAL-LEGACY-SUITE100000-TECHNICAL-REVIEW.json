@@ -1,0 +1,510 @@
+{
+  "accepted_evidence": false,
+  "comparisons": {
+    "EXP-GEN-0028": {
+      "additional_local_keys": [
+        [
+          "5d:5d_shuffled",
+          42
+        ],
+        [
+          "5d:5d_shuffled",
+          43
+        ],
+        [
+          "5d:5d_shuffled",
+          44
+        ]
+      ],
+      "digests": {
+        "state_digest_after": {
+          "both_present": 36,
+          "equal": 15
+        },
+        "state_digest_before": {
+          "both_present": 36,
+          "equal": 36
+        }
+      },
+      "exact_metrics": 18,
+      "metric_difference_counts": {
+        "baseline_probes_executed": 3,
+        "control": 15,
+        "drives": 3,
+        "duration_seconds": 12,
+        "functional_state": 3,
+        "generalization_success": 3,
+        "holdout_episodes_executed": 3,
+        "holdout_success_fraction": 3,
+        "network_state_digest_after": 21,
+        "partition_counts_are_declared": 3,
+        "post_training_probes_executed": 3,
+        "regulatory_state": 3,
+        "ticks_per_second": 12,
+        "validation_episodes_executed": 3,
+        "validation_success_fraction": 3
+      },
+      "shared_keys": 57
+    },
+    "EXP-GEN-0033": {
+      "additional_local_keys": [
+        [
+          "5d:5d_shuffled",
+          42
+        ],
+        [
+          "5d:5d_shuffled",
+          43
+        ],
+        [
+          "5d:5d_shuffled",
+          44
+        ]
+      ],
+      "digests": {
+        "state_digest_after": {
+          "both_present": 36,
+          "equal": 15
+        },
+        "state_digest_before": {
+          "both_present": 36,
+          "equal": 36
+        }
+      },
+      "exact_metrics": 18,
+      "metric_difference_counts": {
+        "baseline_probes_executed": 3,
+        "control": 15,
+        "drives": 3,
+        "duration_seconds": 12,
+        "functional_state": 3,
+        "generalization_success": 3,
+        "holdout_episodes_executed": 3,
+        "holdout_success_fraction": 3,
+        "network_state_digest_after": 21,
+        "partition_counts_are_declared": 3,
+        "post_training_probes_executed": 3,
+        "regulatory_state": 3,
+        "ticks_per_second": 12,
+        "validation_episodes_executed": 3,
+        "validation_success_fraction": 3
+      },
+      "shared_keys": 57
+    },
+    "EXP-GEN-0033-R1": {
+      "additional_local_keys": [
+        [
+          "5d:5d_shuffled",
+          42
+        ],
+        [
+          "5d:5d_shuffled",
+          43
+        ],
+        [
+          "5d:5d_shuffled",
+          44
+        ]
+      ],
+      "digests": {
+        "state_digest_after": {
+          "both_present": 36,
+          "equal": 15
+        },
+        "state_digest_before": {
+          "both_present": 36,
+          "equal": 36
+        }
+      },
+      "exact_metrics": 18,
+      "metric_difference_counts": {
+        "baseline_probes_executed": 3,
+        "control": 15,
+        "drives": 3,
+        "duration_seconds": 12,
+        "functional_state": 3,
+        "generalization_success": 3,
+        "holdout_episodes_executed": 3,
+        "holdout_success_fraction": 3,
+        "network_state_digest_after": 21,
+        "partition_counts_are_declared": 3,
+        "post_training_probes_executed": 3,
+        "regulatory_state": 3,
+        "ticks_per_second": 12,
+        "validation_episodes_executed": 3,
+        "validation_success_fraction": 3
+      },
+      "shared_keys": 57
+    }
+  },
+  "experiment_id": "EXP-LOCAL-LEGACY-SUITE100000-20270101",
+  "inputs": {
+    "EXP-GEN-0028": {
+      "git": {
+        "branch": "main",
+        "commit": "bf47018f39de615b418166ebbb46e92b1fd1d301",
+        "dirty": true
+      },
+      "index_sha256": "9891efc1426496dc44ba218015a7deab156e025204a0662f18b9bb569ce1b745",
+      "manifest_sha256": "47777566caf18aced3df458fcd09a227bf783f38339db71e6c621d3602705676",
+      "raw_sha_verified": 57,
+      "runner": "run_all",
+      "runtime": {
+        "duration_seconds": 277.1345347999595
+      },
+      "simulation": {
+        "protocol": "science_all_v1",
+        "seed": 42,
+        "seeds": [
+          42,
+          43,
+          44
+        ],
+        "ticks": 100000
+      },
+      "source_runtime_consistency": "MATCH",
+      "valid": true
+    },
+    "EXP-GEN-0033": {
+      "git": {
+        "branch": "main",
+        "commit": "4cfcaf64e55b5c33f6fd818605a39da2c92871f9",
+        "dirty": true
+      },
+      "index_sha256": "b694324acb1f46e2afe5068afadaa83798d4c1de90f5512339514355ef6e5b83",
+      "manifest_sha256": "8a8e9ceea6e7d0d21e9aeea112786ba785141f6744a2137537857a2126f30ef3",
+      "raw_sha_verified": 57,
+      "runner": "run_all",
+      "runtime": {
+        "duration_seconds": 277.7192116000224
+      },
+      "simulation": {
+        "protocol": "science_all_v1",
+        "seed": 42,
+        "seeds": [
+          42,
+          43,
+          44
+        ],
+        "ticks": 100000
+      },
+      "source_runtime_consistency": "MATCH",
+      "valid": true
+    },
+    "EXP-GEN-0033-R1": {
+      "git": {
+        "branch": "main",
+        "commit": "0c64eb428430fcf0627715989857c875d674a74c",
+        "dirty": true
+      },
+      "index_sha256": "719554c565f4f5ac5449d84bde61c97a7faecaa88f476456fd73f0365ebf8dbe",
+      "manifest_sha256": "019bed7af9c17e9528fa0815732a0de6c735002cb70a8852a72e720a4c1a2626",
+      "raw_sha_verified": 57,
+      "runner": "run_all",
+      "runtime": {
+        "duration_seconds": 204.51168389990926
+      },
+      "simulation": {
+        "protocol": "science_all_v1",
+        "seed": 42,
+        "seeds": [
+          42,
+          43,
+          44
+        ],
+        "ticks": 100000
+      },
+      "source_runtime_consistency": "MATCH",
+      "valid": true
+    },
+    "EXP-LOCAL-LEGACY-SUITE100000-20270101": {
+      "git": {
+        "branch": "develop",
+        "commit": "b29020a7bbb47a0debb3812cd59c00a281464194",
+        "dirty": true
+      },
+      "index_sha256": "7b2cd2e198a4e21d433f87bfecc56ddbe6b5ec7b4bca0832a08786f2be6eca78",
+      "manifest_sha256": "daebd0f2b91657119d7d9246f9092b95d7ada549c1071c8ca8f6cf2f286d30ef",
+      "raw_sha_verified": 60,
+      "runner": "run_all",
+      "runtime": {
+        "duration_seconds": 242.66027119988576
+      },
+      "simulation": {
+        "protocol": "science_all_v1",
+        "seed": 42,
+        "seeds": [
+          42,
+          43,
+          44
+        ],
+        "ticks": 100000
+      },
+      "source_runtime_consistency": "MATCH",
+      "valid": true
+    }
+  },
+  "local_condition_summaries": {
+    "5d:1d": {
+      "arms": 3,
+      "output_spikes": [
+        null,
+        null,
+        null
+      ],
+      "ticks_executed": [
+        100000,
+        100000,
+        100000
+      ]
+    },
+    "5d:2d": {
+      "arms": 3,
+      "output_spikes": [
+        null,
+        null,
+        null
+      ],
+      "ticks_executed": [
+        100000,
+        100000,
+        100000
+      ]
+    },
+    "5d:3d": {
+      "arms": 3,
+      "output_spikes": [
+        null,
+        null,
+        null
+      ],
+      "ticks_executed": [
+        100000,
+        100000,
+        100000
+      ]
+    },
+    "5d:5d": {
+      "arms": 3,
+      "output_spikes": [
+        null,
+        null,
+        null
+      ],
+      "ticks_executed": [
+        100000,
+        100000,
+        100000
+      ]
+    },
+    "5d:5d_shuffled": {
+      "arms": 3,
+      "output_spikes": [
+        null,
+        null,
+        null
+      ],
+      "ticks_executed": [
+        100000,
+        100000,
+        100000
+      ]
+    },
+    "5d:random_graph": {
+      "arms": 3,
+      "output_spikes": [
+        null,
+        null,
+        null
+      ],
+      "ticks_executed": [
+        100000,
+        100000,
+        100000
+      ]
+    },
+    "learning:learning_off": {
+      "arms": 3,
+      "output_spikes": [
+        null,
+        null,
+        null
+      ],
+      "ticks_executed": [
+        null,
+        null,
+        null
+      ]
+    },
+    "learning:learning_on": {
+      "arms": 3,
+      "output_spikes": [
+        null,
+        null,
+        null
+      ],
+      "ticks_executed": [
+        null,
+        null,
+        null
+      ]
+    },
+    "learning:sham_replay": {
+      "arms": 3,
+      "output_spikes": [
+        null,
+        null,
+        null
+      ],
+      "ticks_executed": [
+        null,
+        null,
+        null
+      ]
+    },
+    "ping:recurrence_off": {
+      "arms": 3,
+      "output_spikes": [
+        null,
+        null,
+        null
+      ],
+      "ticks_executed": [
+        100000,
+        100000,
+        100000
+      ]
+    },
+    "ping:recurrence_on": {
+      "arms": 3,
+      "output_spikes": [
+        null,
+        null,
+        null
+      ],
+      "ticks_executed": [
+        100000,
+        100000,
+        100000
+      ]
+    },
+    "regulation:chronic_pressure": {
+      "arms": 3,
+      "output_spikes": [
+        null,
+        null,
+        null
+      ],
+      "ticks_executed": [
+        null,
+        null,
+        null
+      ]
+    },
+    "regulation:nominal": {
+      "arms": 3,
+      "output_spikes": [
+        null,
+        null,
+        null
+      ],
+      "ticks_executed": [
+        null,
+        null,
+        null
+      ]
+    },
+    "regulation:telemetry_unknown": {
+      "arms": 3,
+      "output_spikes": [
+        null,
+        null,
+        null
+      ],
+      "ticks_executed": [
+        null,
+        null,
+        null
+      ]
+    },
+    "stdp:productive_reward_stdp": {
+      "arms": 3,
+      "output_spikes": [
+        null,
+        null,
+        null
+      ],
+      "ticks_executed": [
+        null,
+        null,
+        null
+      ]
+    },
+    "temporal:fast_medium_slow": {
+      "arms": 3,
+      "output_spikes": [
+        null,
+        null,
+        null
+      ],
+      "ticks_executed": [
+        100000,
+        100000,
+        100000
+      ]
+    },
+    "time:100": {
+      "arms": 3,
+      "output_spikes": [
+        null,
+        null,
+        null
+      ],
+      "ticks_executed": [
+        null,
+        null,
+        null
+      ]
+    },
+    "time:1000": {
+      "arms": 3,
+      "output_spikes": [
+        null,
+        null,
+        null
+      ],
+      "ticks_executed": [
+        null,
+        null,
+        null
+      ]
+    },
+    "time:10000": {
+      "arms": 3,
+      "output_spikes": [
+        null,
+        null,
+        null
+      ],
+      "ticks_executed": [
+        null,
+        null,
+        null
+      ]
+    },
+    "time:100000": {
+      "arms": 3,
+      "output_spikes": [
+        null,
+        null,
+        null
+      ],
+      "ticks_executed": [
+        null,
+        null,
+        null
+      ]
+    }
+  },
+  "scope": "historical 100000-tick exploratory diagnostic; current runner and old dirty source not identical; not an extra catalog ID or EVID"
+}

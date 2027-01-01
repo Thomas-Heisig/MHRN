@@ -1,0 +1,27 @@
+{
+  "experiment": "EXP-LOCAL-5D005-20270101",
+  "historical": "EXP-BATCH-20260914074039-38",
+  "manifest_status": "completed_valid",
+  "source_runtime": "MATCH",
+  "local_raw_sha_verified": 120,
+  "historical_raw_sha_verified": 120,
+  "total_ticks": 7680,
+  "metrics_except_end_digest_exact": 120,
+  "end_digest_different": 120,
+  "matched_neurons": 3,
+  "matched_synapses": 2,
+  "matched_weights": [
+    100,
+    100
+  ],
+  "seed_groups_equal_spike_ticks": 30,
+  "spike_ticks": [
+    0,
+    1,
+    2
+  ],
+  "first_response": 2,
+  "last_response": 2,
+  "depth": 1,
+  "interpretation": "Equal matched chain dynamics across 1D/2D/3D/5D. Different address IDs expected. No 5D advantage or general topology claim."
+}

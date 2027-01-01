@@ -1,0 +1,92 @@
+{
+  "accepted_evidence": false,
+  "catalog_protocol": "brian2_single_neuron_v1",
+  "classification": "LOCAL_EXPLORATORY_DATA_ONLY",
+  "conformance_supported": false,
+  "dashboard_background_worker_fixed": false,
+  "global_campaign_plan_blocker": "Registered runner missing: run_sustained_stability_v2",
+  "historic_comparisons": [
+    {
+      "before_after_digests_exact": 3,
+      "compressed_sha256": "059a003186bafc271be0a40b803a46b5a816b5d9d39be33f72a7a4c6425194b0",
+      "metric_sets_excluding_runtime_exact": 3,
+      "path": "research/experiments/EXP-EMP-20260910/027-brian2_single_neuron_v1",
+      "uncompressed_sha256": "e37f96578a52ba28856960429248326c6c6e650546055ebf0abcfce49f9ed1ea"
+    },
+    {
+      "before_after_digests_exact": 3,
+      "compressed_sha256": "615fe46e5b948d824bff17b44c220888b094f3662eadaa61b2746dcb9a95e954",
+      "metric_sets_excluding_runtime_exact": 3,
+      "path": "research/experiments/EXP-EMP-20260913-A3/068-brian2_single_neuron_v1",
+      "uncompressed_sha256": "3357c36836a5dae8cefb3be3e0b5c7ddea9824339b74a02ff38bc19a022b6a93"
+    }
+  ],
+  "native_neuron_updates": 15000,
+  "original_failed_dashboard_manifest_preserved": true,
+  "output_files_sha256": {
+    "001-brian2_single_neuron_v1/manifest.json": "51bb53e80973e88b99b593c5fbe859276cef0b6b382fb5359a878a068fd5f528",
+    "001-brian2_single_neuron_v1/receipt.json": "d67ce660c0bb61378034c3d7ef1891c3baa9b9137d8a19771f2916dab27fc5e8",
+    "001-brian2_single_neuron_v1/runs.json.gz": "d80c76307047f2cf6f67e3100e97e58b61d51da6b0a6c0b4d0343f3b48ce85f3",
+    "001-brian2_single_neuron_v1/selection.json": "8937a80c78b7d681c1e6cf4b26b8877f91a5af833f503147fa87e22cc0d4b8d3",
+    "plan.json": "3e99fc3b8facefb300ce4a5a122ed797111ed3dfa62ae527cca5c43946c362fe",
+    "process-001.json": "0b615c6d2bacac5bbe7065417bee59c3cdc1e285402418724948ad18c6db6336",
+    "worker-001.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "plan_sha256": "3e99fc3b8facefb300ce4a5a122ed797111ed3dfa62ae527cca5c43946c362fe",
+  "preregistration_sha256": "48fe0fbe51988a1cad91ae1a317351aa4f0d60d8fce957d1d2a3129ca89b79f4",
+  "process": {
+    "elapsed_seconds": 7.147593799978495,
+    "minimum_physical_free_bytes": 5107322880,
+    "plan_sha256": "3e99fc3b8facefb300ce4a5a122ed797111ed3dfa62ae527cca5c43946c362fe",
+    "preflight_bytes": [
+      5325770752,
+      5321850880,
+      5337432064
+    ],
+    "protocol": "brian2_single_neuron_v1",
+    "reason": null,
+    "returncode": 0,
+    "source_unchanged": true
+  },
+  "question": "RQ-EVAL-003",
+  "receipt": {
+    "compressed_data_sha256": "d80c76307047f2cf6f67e3100e97e58b61d51da6b0a6c0b4d0343f3b48ce85f3",
+    "error": null,
+    "protocol": "brian2_single_neuron_v1",
+    "run_count": 3,
+    "status": "completed",
+    "uncompressed_data_sha256": "d77d65a862e46f249aff36cbe39bdb84206e0fd997bf9bcb86536a26398ee907",
+    "wall_seconds": 6.048737299861386
+  },
+  "rows": [
+    {
+      "brian2_spikes": 130,
+      "conformance": false,
+      "max_abs_u_error": 13.995956927875636,
+      "max_abs_v_error": 99.58106769895082,
+      "native_spikes": 131,
+      "seed": 20001,
+      "spike_events_equal": false
+    },
+    {
+      "brian2_spikes": 129,
+      "conformance": false,
+      "max_abs_u_error": 13.995956927875636,
+      "max_abs_v_error": 99.58106769895082,
+      "native_spikes": 130,
+      "seed": 20002,
+      "spike_events_equal": false
+    },
+    {
+      "brian2_spikes": 133,
+      "conformance": false,
+      "max_abs_u_error": 13.995956927875636,
+      "max_abs_v_error": 99.58106769895082,
+      "native_spikes": 134,
+      "seed": 20003,
+      "spike_events_equal": false
+    }
+  ],
+  "source_commit": "b29020a7bbb47a0debb3812cd59c00a281464194",
+  "source_digest": "0dd5ea40ec81d75ca416c61d542b200a55e4b577394c6c4a7c7433d147375e33"
+}

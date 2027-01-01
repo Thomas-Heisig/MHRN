@@ -1,0 +1,30 @@
+{
+  "experiment_id": "EXP-LOCAL-PROFILE001-20270101",
+  "research_question": "RQ-PROFILE-001",
+  "hypothesis": "H-PROFILE-001-A",
+  "title": "behavior_profile_control_v1 \u2014 RQ-PROFILE-001",
+  "conditions": "fixed_low_exploration; fixed_high_exploration; adaptive; shuffled_profile",
+  "ticks": 48,
+  "ticks_contract": "minimum requested observation window",
+  "seeds": [
+    101,
+    102,
+    103
+  ],
+  "protocol": "behavior_profile_control_v1",
+  "resolved_runner": "run_behavior_profile_control",
+  "tick_validation": {
+    "status": "NOT_APPLICABLE",
+    "mode": "protocol_defined_internal_trials",
+    "requested_ticks": 48
+  },
+  "notes": "Technische Wiederholung von EXP-EMP-20260910-018; Seeds 101\u2013103, vier registrierte Bedingungen. UI-Tickwert 48 nur Metadatum (historisch null). Keine automatische Evidenzfreigabe.",
+  "execution": "registered experiment_suite runner",
+  "assistant_policy": "AI is post-hoc interpretation only.",
+  "epistemic_layers": {
+    "ui_state": "operator/dashboard progress only; not a scientific result",
+    "data": "DATA artifacts and deterministic statistics are authoritative run outputs",
+    "evid": "not_created; requires semantic validation, clean freeze and human review",
+    "interpretation": "post-hoc AI or human interpretation; never execution input"
+  }
+}

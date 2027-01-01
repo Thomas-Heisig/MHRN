@@ -1,0 +1,16 @@
+{
+  "experiment": "EXP-LOCAL-MSBAE04-20270101",
+  "historical": "EXP-BATCH-20260914074039-93",
+  "manifest_status": "completed_valid",
+  "source_runtime": "MATCH",
+  "local_raw_sha_verified": 9,
+  "historical_raw_sha_verified": 9,
+  "metrics_exact": 9,
+  "inputs_total": 576,
+  "admitted_total": 450,
+  "checksum_mismatches": 0,
+  "payload_mismatches": 0,
+  "admission_throttled": 0.671875,
+  "admission_unthrottled": 1,
+  "interpretation": "Identity adapter peripheral digital payload integrity only; 126 not admitted across two throttled modes; no learned SNN or lossless full stream claim."
+}

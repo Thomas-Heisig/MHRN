@@ -1,0 +1,28 @@
+{
+  "experiment": "EXP-LOCAL-SNN004-20270101",
+  "historical": "EXP-BATCH-20260914074039-05",
+  "local_raw_hashes_verified": 3,
+  "historical_raw_hashes_verified": 3,
+  "exact_metric_matches": 0,
+  "differing_metric_keys": {
+    "validation_success_fraction": 3,
+    "validation_episodes_executed": 3,
+    "partition_counts_are_declared": 3,
+    "baseline_probes_executed": 3,
+    "holdout_success_fraction": 3,
+    "holdout_episodes_executed": 3,
+    "generalization_success": 3,
+    "post_training_probes_executed": 3
+  },
+  "source_dirty": true,
+  "historic_source": {
+    "branch": "main",
+    "commit": "8e096931a779b2d2eb4d010eb20154150b07bbf2",
+    "dirty": true
+  },
+  "learn_success_after": 3,
+  "learn_success_before": 0,
+  "native_updates": 1728,
+  "related_learning_effect_matches": 3,
+  "claim_boundary": "3/3 Zielspikes nach Training, 0/3 vor Training, 1728 native Reward-Updates. Keine Kontrollarme in diesem Runner. Gleiche lernende Einzelzielkonfiguration wie SNN-005; 3/3 Seed-Wirkungen \u00fcbereinstimmend, keine unabh\u00e4ngige Evidenz. Tickvertrag NOT_APPLICABLE."
+}

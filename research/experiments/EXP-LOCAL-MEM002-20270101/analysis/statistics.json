@@ -1,0 +1,390 @@
+{
+  "conditions": {
+    "memory_read_off": {
+      "boolean_metrics": {
+        "independent_seed": {
+          "all_true": true,
+          "false_count": 0,
+          "n": 3,
+          "true_count": 3,
+          "true_fraction": 1.0
+        },
+        "read_enabled": {
+          "all_true": false,
+          "false_count": 3,
+          "n": 3,
+          "true_count": 0,
+          "true_fraction": 0.0
+        },
+        "scientific_evidence": {
+          "all_true": false,
+          "false_count": 3,
+          "n": 3,
+          "true_count": 0,
+          "true_fraction": 0.0
+        },
+        "snn_involved": {
+          "all_true": false,
+          "false_count": 3,
+          "n": 3,
+          "true_count": 0,
+          "true_fraction": 0.0
+        },
+        "target_leakage": {
+          "all_true": false,
+          "false_count": 3,
+          "n": 3,
+          "true_count": 0,
+          "true_fraction": 0.0
+        },
+        "write_enabled": {
+          "all_true": true,
+          "false_count": 0,
+          "n": 3,
+          "true_count": 3,
+          "true_fraction": 1.0
+        }
+      },
+      "metrics": {
+        "accuracy": {
+          "max": 0.5416666666666666,
+          "mean": 0.4166666666666667,
+          "median": 0.375,
+          "min": 0.3333333333333333,
+          "n": 3,
+          "std": 0.09001028747788693
+        },
+        "correct": {
+          "max": 13.0,
+          "mean": 10.0,
+          "median": 9.0,
+          "min": 8.0,
+          "n": 3,
+          "std": 2.160246899469287
+        },
+        "delay_ticks": {
+          "max": 8.0,
+          "mean": 8.0,
+          "median": 8.0,
+          "min": 8.0,
+          "n": 3,
+          "std": 0.0
+        },
+        "retrievals": {
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "n": 3,
+          "std": 0.0
+        },
+        "trials": {
+          "max": 24.0,
+          "mean": 24.0,
+          "median": 24.0,
+          "min": 24.0,
+          "n": 3,
+          "std": 0.0
+        }
+      },
+      "run_count": 3,
+      "seeds": [
+        101,
+        102,
+        103
+      ]
+    },
+    "memory_read_write": {
+      "boolean_metrics": {
+        "independent_seed": {
+          "all_true": true,
+          "false_count": 0,
+          "n": 3,
+          "true_count": 3,
+          "true_fraction": 1.0
+        },
+        "read_enabled": {
+          "all_true": true,
+          "false_count": 0,
+          "n": 3,
+          "true_count": 3,
+          "true_fraction": 1.0
+        },
+        "scientific_evidence": {
+          "all_true": false,
+          "false_count": 3,
+          "n": 3,
+          "true_count": 0,
+          "true_fraction": 0.0
+        },
+        "snn_involved": {
+          "all_true": false,
+          "false_count": 3,
+          "n": 3,
+          "true_count": 0,
+          "true_fraction": 0.0
+        },
+        "target_leakage": {
+          "all_true": false,
+          "false_count": 3,
+          "n": 3,
+          "true_count": 0,
+          "true_fraction": 0.0
+        },
+        "write_enabled": {
+          "all_true": true,
+          "false_count": 0,
+          "n": 3,
+          "true_count": 3,
+          "true_fraction": 1.0
+        }
+      },
+      "metrics": {
+        "accuracy": {
+          "max": 1.0,
+          "mean": 1.0,
+          "median": 1.0,
+          "min": 1.0,
+          "n": 3,
+          "std": 0.0
+        },
+        "correct": {
+          "max": 24.0,
+          "mean": 24.0,
+          "median": 24.0,
+          "min": 24.0,
+          "n": 3,
+          "std": 0.0
+        },
+        "delay_ticks": {
+          "max": 8.0,
+          "mean": 8.0,
+          "median": 8.0,
+          "min": 8.0,
+          "n": 3,
+          "std": 0.0
+        },
+        "retrievals": {
+          "max": 24.0,
+          "mean": 24.0,
+          "median": 24.0,
+          "min": 24.0,
+          "n": 3,
+          "std": 0.0
+        },
+        "trials": {
+          "max": 24.0,
+          "mean": 24.0,
+          "median": 24.0,
+          "min": 24.0,
+          "n": 3,
+          "std": 0.0
+        }
+      },
+      "run_count": 3,
+      "seeds": [
+        101,
+        102,
+        103
+      ]
+    },
+    "memory_time_shuffled": {
+      "boolean_metrics": {
+        "independent_seed": {
+          "all_true": true,
+          "false_count": 0,
+          "n": 3,
+          "true_count": 3,
+          "true_fraction": 1.0
+        },
+        "read_enabled": {
+          "all_true": true,
+          "false_count": 0,
+          "n": 3,
+          "true_count": 3,
+          "true_fraction": 1.0
+        },
+        "scientific_evidence": {
+          "all_true": false,
+          "false_count": 3,
+          "n": 3,
+          "true_count": 0,
+          "true_fraction": 0.0
+        },
+        "snn_involved": {
+          "all_true": false,
+          "false_count": 3,
+          "n": 3,
+          "true_count": 0,
+          "true_fraction": 0.0
+        },
+        "target_leakage": {
+          "all_true": false,
+          "false_count": 3,
+          "n": 3,
+          "true_count": 0,
+          "true_fraction": 0.0
+        },
+        "write_enabled": {
+          "all_true": true,
+          "false_count": 0,
+          "n": 3,
+          "true_count": 3,
+          "true_fraction": 1.0
+        }
+      },
+      "metrics": {
+        "accuracy": {
+          "max": 0.5416666666666666,
+          "mean": 0.4861111111111111,
+          "median": 0.4583333333333333,
+          "min": 0.4583333333333333,
+          "n": 3,
+          "std": 0.0392837100659193
+        },
+        "correct": {
+          "max": 13.0,
+          "mean": 11.666666666666666,
+          "median": 11.0,
+          "min": 11.0,
+          "n": 3,
+          "std": 0.9428090415820634
+        },
+        "delay_ticks": {
+          "max": 8.0,
+          "mean": 8.0,
+          "median": 8.0,
+          "min": 8.0,
+          "n": 3,
+          "std": 0.0
+        },
+        "retrievals": {
+          "max": 23.0,
+          "mean": 23.0,
+          "median": 23.0,
+          "min": 23.0,
+          "n": 3,
+          "std": 0.0
+        },
+        "trials": {
+          "max": 24.0,
+          "mean": 24.0,
+          "median": 24.0,
+          "min": 24.0,
+          "n": 3,
+          "std": 0.0
+        }
+      },
+      "run_count": 3,
+      "seeds": [
+        101,
+        102,
+        103
+      ]
+    },
+    "memory_write_off": {
+      "boolean_metrics": {
+        "independent_seed": {
+          "all_true": true,
+          "false_count": 0,
+          "n": 3,
+          "true_count": 3,
+          "true_fraction": 1.0
+        },
+        "read_enabled": {
+          "all_true": true,
+          "false_count": 0,
+          "n": 3,
+          "true_count": 3,
+          "true_fraction": 1.0
+        },
+        "scientific_evidence": {
+          "all_true": false,
+          "false_count": 3,
+          "n": 3,
+          "true_count": 0,
+          "true_fraction": 0.0
+        },
+        "snn_involved": {
+          "all_true": false,
+          "false_count": 3,
+          "n": 3,
+          "true_count": 0,
+          "true_fraction": 0.0
+        },
+        "target_leakage": {
+          "all_true": false,
+          "false_count": 3,
+          "n": 3,
+          "true_count": 0,
+          "true_fraction": 0.0
+        },
+        "write_enabled": {
+          "all_true": false,
+          "false_count": 3,
+          "n": 3,
+          "true_count": 0,
+          "true_fraction": 0.0
+        }
+      },
+      "metrics": {
+        "accuracy": {
+          "max": 0.5416666666666666,
+          "mean": 0.4166666666666667,
+          "median": 0.375,
+          "min": 0.3333333333333333,
+          "n": 3,
+          "std": 0.09001028747788693
+        },
+        "correct": {
+          "max": 13.0,
+          "mean": 10.0,
+          "median": 9.0,
+          "min": 8.0,
+          "n": 3,
+          "std": 2.160246899469287
+        },
+        "delay_ticks": {
+          "max": 8.0,
+          "mean": 8.0,
+          "median": 8.0,
+          "min": 8.0,
+          "n": 3,
+          "std": 0.0
+        },
+        "retrievals": {
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "n": 3,
+          "std": 0.0
+        },
+        "trials": {
+          "max": 24.0,
+          "mean": 24.0,
+          "median": 24.0,
+          "min": 24.0,
+          "n": 3,
+          "std": 0.0
+        }
+      },
+      "run_count": 3,
+      "seeds": [
+        101,
+        102,
+        103
+      ]
+    }
+  },
+  "formulas": {
+    "difference": "Delta_x = mean(x_B) - mean(x_A)",
+    "inter_spike_interval": "ISI_i = t_(i+1) - t_i",
+    "mean": "mean(x) = (1/n) * sum_i x_i",
+    "population_std": "sigma = sqrt((1/n) * sum_i (x_i - mean(x))^2)",
+    "ratio": "R_x = mean(x_B) / mean(x_A), defined only when mean(x_A) != 0"
+  },
+  "generated_by": "deterministic_statistics_engine",
+  "run_count": 12,
+  "schema_version": "2.2"
+}

@@ -1,0 +1,40 @@
+{
+  "experiment": "EXP-LOCAL-MEM002-20270101",
+  "historical": "EXP-EMP-20260910-016",
+  "manifest_status": "completed_valid",
+  "source_runtime": "MATCH",
+  "local_raw_sha_verified": 12,
+  "historical_compressed_uncompressed_sha_verified": true,
+  "metrics_exact": 12,
+  "before_digest_exact": 12,
+  "after_digest_exact": 12,
+  "trials": 288,
+  "delay": 8,
+  "conditions": [
+    {
+      "correct": 72,
+      "retrievals": 72,
+      "trials": 72,
+      "mode": "read_write"
+    },
+    {
+      "correct": 30,
+      "retrievals": 0,
+      "trials": 72,
+      "mode": "read_off"
+    },
+    {
+      "correct": 30,
+      "retrievals": 0,
+      "trials": 72,
+      "mode": "write_off"
+    },
+    {
+      "correct": 35,
+      "retrievals": 69,
+      "trials": 72,
+      "mode": "time_shuffled"
+    }
+  ],
+  "interpretation": "Explicit episode-ID memory store read/write component; not SNN or learned retrieval, 3 seeds, exploratory."
+}

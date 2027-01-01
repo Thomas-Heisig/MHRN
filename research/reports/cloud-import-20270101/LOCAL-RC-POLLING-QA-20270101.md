@@ -1,0 +1,7 @@
+# Local candidate verification: route-aware telemetry (2027-01-01)
+
+Exact draft PR #350 head `a84ce776033527739f645e0af5d58396e28ca4a0`, tree `e135434fcb341195f5c33fdad67c4cb0a98d83e0`, detached QA worktree `F:\MHRN-local-rcqa-20270101`. Active head `b29020a7bbb47a0debb3812cd59c00a281464194` unchanged. Real Chromium via Playwright1.63.0 on Thomas-PC; original technical browser fixture startup on isolated ports 4174/4175, disposable data. No scientific runs/deployment.
+
+Three tests ran with unchanged assertions/timeouts: combined Labor (3.6 s), previously failed Builder PAN body and recorded replay (3.1 s), route-aware polling and job-priority regression (15.5 s). 3/3 expected pass, 0 unexpected/flaky/skipped, 26.8 s total. In the actual Playground view: desktop 14 and mobile 10 API requests per 5.2-second observation; specified hidden expensive telemetry endpoints absent, global status continues, test-mocked job request bypasses telemetry lane, previously hidden network view resumes actual refresh upon navigation. The prior CI trace had 99 initiated calls during a different 10-second loaded job phase; not a directly matched performance comparison.
+
+Raw Playwright JSON at `F:\MHRN-local-rcqa-20270101\qa-polling-results.json`, SHA256 `85DDB31A0903C69029F205BA3766915F86D2C8820AD2DF9A2C001A3E5B01DBCB`. No source modifications in active checkout. These are engineering checks only. Rerun actual cumulative source after beginner/footer polling merge because legitimate shared I/O may change the observed request list.

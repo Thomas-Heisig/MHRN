@@ -1,0 +1,1502 @@
+[
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0000-forward-seed-101.json.gz",
+      "sha256": "359f997bcf309bec6c70fbdba758f77e9d8fddd50ee61ac1c650483f6d174062",
+      "size_bytes": 333,
+      "uncompressed_bytes": 451
+    },
+    "condition": "forward",
+    "experiment_id": "EXP-LOCAL-TEMP002-20270101",
+    "metrics": {
+      "output_spike_count": 2,
+      "schedule": [
+        0,
+        4
+      ],
+      "sequence_digest": "47fcaa7ea4170bab76e7ec0f9a5b25dbd67b94e20988eda66546039b2270e1a1",
+      "ticks_executed": 32,
+      "total_spikes": 6
+    },
+    "runtime_error": null,
+    "seed": 101,
+    "state_digest_after": "47fcaa7ea4170bab76e7ec0f9a5b25dbd67b94e20988eda66546039b2270e1a1",
+    "state_digest_before": "1771a5db39762c3f7493abcddc6e461322470687395291a7b18bfb719f8ac27f"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0001-reverse-seed-101.json.gz",
+      "sha256": "e2a2b5987ec0ab19f548254fac6f43fbd6f1258137573f3f848ffe2ecb17881f",
+      "size_bytes": 333,
+      "uncompressed_bytes": 451
+    },
+    "condition": "reverse",
+    "experiment_id": "EXP-LOCAL-TEMP002-20270101",
+    "metrics": {
+      "output_spike_count": 2,
+      "schedule": [
+        4,
+        0
+      ],
+      "sequence_digest": "47fcaa7ea4170bab76e7ec0f9a5b25dbd67b94e20988eda66546039b2270e1a1",
+      "ticks_executed": 32,
+      "total_spikes": 6
+    },
+    "runtime_error": null,
+    "seed": 101,
+    "state_digest_after": "47fcaa7ea4170bab76e7ec0f9a5b25dbd67b94e20988eda66546039b2270e1a1",
+    "state_digest_before": "1771a5db39762c3f7493abcddc6e461322470687395291a7b18bfb719f8ac27f"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0002-simultaneous-seed-101.json.gz",
+      "sha256": "5349c5eadd6814835241173834bdf1c73e88f36fb0edca211a5f732b3286317c",
+      "size_bytes": 342,
+      "uncompressed_bytes": 456
+    },
+    "condition": "simultaneous",
+    "experiment_id": "EXP-LOCAL-TEMP002-20270101",
+    "metrics": {
+      "output_spike_count": 1,
+      "schedule": [
+        0,
+        0
+      ],
+      "sequence_digest": "09004579fd5109140598a5a2e617cabca0195821898a225c9a39fab27b17848b",
+      "ticks_executed": 32,
+      "total_spikes": 3
+    },
+    "runtime_error": null,
+    "seed": 101,
+    "state_digest_after": "09004579fd5109140598a5a2e617cabca0195821898a225c9a39fab27b17848b",
+    "state_digest_before": "1771a5db39762c3f7493abcddc6e461322470687395291a7b18bfb719f8ac27f"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0003-forward-seed-102.json.gz",
+      "sha256": "fcd79232456a377c0e934f1d5c030afdb6f66521c78d04c9cbe0b2477ad4fbcf",
+      "size_bytes": 330,
+      "uncompressed_bytes": 451
+    },
+    "condition": "forward",
+    "experiment_id": "EXP-LOCAL-TEMP002-20270101",
+    "metrics": {
+      "output_spike_count": 2,
+      "schedule": [
+        0,
+        4
+      ],
+      "sequence_digest": "42a9cbea80b37d894a1c8919882717fd3a0def611794f6f74b10f708fa45c47b",
+      "ticks_executed": 32,
+      "total_spikes": 6
+    },
+    "runtime_error": null,
+    "seed": 102,
+    "state_digest_after": "42a9cbea80b37d894a1c8919882717fd3a0def611794f6f74b10f708fa45c47b",
+    "state_digest_before": "dea90be4cc96ecd982339529935b2286e82c20cf45e76d435b23c29953c97dbe"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0004-reverse-seed-102.json.gz",
+      "sha256": "f33259c68338dd49721d29a20bdf1982e7ff024b42c44d0d0f6cc0df09966f47",
+      "size_bytes": 330,
+      "uncompressed_bytes": 451
+    },
+    "condition": "reverse",
+    "experiment_id": "EXP-LOCAL-TEMP002-20270101",
+    "metrics": {
+      "output_spike_count": 2,
+      "schedule": [
+        4,
+        0
+      ],
+      "sequence_digest": "42a9cbea80b37d894a1c8919882717fd3a0def611794f6f74b10f708fa45c47b",
+      "ticks_executed": 32,
+      "total_spikes": 6
+    },
+    "runtime_error": null,
+    "seed": 102,
+    "state_digest_after": "42a9cbea80b37d894a1c8919882717fd3a0def611794f6f74b10f708fa45c47b",
+    "state_digest_before": "dea90be4cc96ecd982339529935b2286e82c20cf45e76d435b23c29953c97dbe"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0005-simultaneous-seed-102.json.gz",
+      "sha256": "76b3266c1780b6dc6781b7243b3d00ed966913461f6c0f232508b339b4e0c6f7",
+      "size_bytes": 339,
+      "uncompressed_bytes": 456
+    },
+    "condition": "simultaneous",
+    "experiment_id": "EXP-LOCAL-TEMP002-20270101",
+    "metrics": {
+      "output_spike_count": 1,
+      "schedule": [
+        0,
+        0
+      ],
+      "sequence_digest": "bdc761465866496fdfa878f3a4a2acee7e7d531b972b61070dd1d816f163c8a0",
+      "ticks_executed": 32,
+      "total_spikes": 3
+    },
+    "runtime_error": null,
+    "seed": 102,
+    "state_digest_after": "bdc761465866496fdfa878f3a4a2acee7e7d531b972b61070dd1d816f163c8a0",
+    "state_digest_before": "dea90be4cc96ecd982339529935b2286e82c20cf45e76d435b23c29953c97dbe"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0006-forward-seed-103.json.gz",
+      "sha256": "b556e3de0c0f822f2466e9b1506202079ecc6ebb5e8f156cec1b6be77e6a5925",
+      "size_bytes": 334,
+      "uncompressed_bytes": 451
+    },
+    "condition": "forward",
+    "experiment_id": "EXP-LOCAL-TEMP002-20270101",
+    "metrics": {
+      "output_spike_count": 2,
+      "schedule": [
+        0,
+        4
+      ],
+      "sequence_digest": "345da661e74568e14e55b2c8d1b2e5bcb9a7c9fceb93f4f5a135f801fac57ecc",
+      "ticks_executed": 32,
+      "total_spikes": 6
+    },
+    "runtime_error": null,
+    "seed": 103,
+    "state_digest_after": "345da661e74568e14e55b2c8d1b2e5bcb9a7c9fceb93f4f5a135f801fac57ecc",
+    "state_digest_before": "9de84571ead9f21e68a65636aba8ca24658f562322755aa7c976905a4682bf6e"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0007-reverse-seed-103.json.gz",
+      "sha256": "fd2911040f7a6e1582507f6b69e391922179182c8064ca07fff502317854f790",
+      "size_bytes": 334,
+      "uncompressed_bytes": 451
+    },
+    "condition": "reverse",
+    "experiment_id": "EXP-LOCAL-TEMP002-20270101",
+    "metrics": {
+      "output_spike_count": 2,
+      "schedule": [
+        4,
+        0
+      ],
+      "sequence_digest": "345da661e74568e14e55b2c8d1b2e5bcb9a7c9fceb93f4f5a135f801fac57ecc",
+      "ticks_executed": 32,
+      "total_spikes": 6
+    },
+    "runtime_error": null,
+    "seed": 103,
+    "state_digest_after": "345da661e74568e14e55b2c8d1b2e5bcb9a7c9fceb93f4f5a135f801fac57ecc",
+    "state_digest_before": "9de84571ead9f21e68a65636aba8ca24658f562322755aa7c976905a4682bf6e"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0008-simultaneous-seed-103.json.gz",
+      "sha256": "57164ff7edcd14f33cf96adeaa3932ee9816b843e87862665070082f33458a8e",
+      "size_bytes": 340,
+      "uncompressed_bytes": 456
+    },
+    "condition": "simultaneous",
+    "experiment_id": "EXP-LOCAL-TEMP002-20270101",
+    "metrics": {
+      "output_spike_count": 1,
+      "schedule": [
+        0,
+        0
+      ],
+      "sequence_digest": "05d4b90259ecde7b1ed6e35f3cfc72f89578eb22d69b6296fa50c02a125d8a2c",
+      "ticks_executed": 32,
+      "total_spikes": 3
+    },
+    "runtime_error": null,
+    "seed": 103,
+    "state_digest_after": "05d4b90259ecde7b1ed6e35f3cfc72f89578eb22d69b6296fa50c02a125d8a2c",
+    "state_digest_before": "9de84571ead9f21e68a65636aba8ca24658f562322755aa7c976905a4682bf6e"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0009-forward-seed-104.json.gz",
+      "sha256": "b79c31c7cce38fc3e504543d165c1147ccd9c98189f2fea7b46ffb0547a730a0",
+      "size_bytes": 334,
+      "uncompressed_bytes": 451
+    },
+    "condition": "forward",
+    "experiment_id": "EXP-LOCAL-TEMP002-20270101",
+    "metrics": {
+      "output_spike_count": 2,
+      "schedule": [
+        0,
+        4
+      ],
+      "sequence_digest": "8ceb238e74c0ab74dc8bba1784095c7a1934a2ae500e866935cc35534d9efd43",
+      "ticks_executed": 32,
+      "total_spikes": 6
+    },
+    "runtime_error": null,
+    "seed": 104,
+    "state_digest_after": "8ceb238e74c0ab74dc8bba1784095c7a1934a2ae500e866935cc35534d9efd43",
+    "state_digest_before": "3db856360ff2be38912625fb691355455ba83a4dece36ea955cdbb9916be7bbf"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0010-reverse-seed-104.json.gz",
+      "sha256": "6188962e096705d016550fd11d992ed20f38df181861825bac277c5a87ee0cb1",
+      "size_bytes": 333,
+      "uncompressed_bytes": 451
+    },
+    "condition": "reverse",
+    "experiment_id": "EXP-LOCAL-TEMP002-20270101",
+    "metrics": {
+      "output_spike_count": 2,
+      "schedule": [
+        4,
+        0
+      ],
+      "sequence_digest": "8ceb238e74c0ab74dc8bba1784095c7a1934a2ae500e866935cc35534d9efd43",
+      "ticks_executed": 32,
+      "total_spikes": 6
+    },
+    "runtime_error": null,
+    "seed": 104,
+    "state_digest_after": "8ceb238e74c0ab74dc8bba1784095c7a1934a2ae500e866935cc35534d9efd43",
+    "state_digest_before": "3db856360ff2be38912625fb691355455ba83a4dece36ea955cdbb9916be7bbf"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0011-simultaneous-seed-104.json.gz",
+      "sha256": "20df2b39b55776ef8cb5d0f89dcdbcd477781abf54c97891c3de8547be4907c2",
+      "size_bytes": 341,
+      "uncompressed_bytes": 456
+    },
+    "condition": "simultaneous",
+    "experiment_id": "EXP-LOCAL-TEMP002-20270101",
+    "metrics": {
+      "output_spike_count": 1,
+      "schedule": [
+        0,
+        0
+      ],
+      "sequence_digest": "a96b44b7ab65be616ea66b28fb033acc35bb2659517efe2cebd9a5299b6e95c2",
+      "ticks_executed": 32,
+      "total_spikes": 3
+    },
+    "runtime_error": null,
+    "seed": 104,
+    "state_digest_after": "a96b44b7ab65be616ea66b28fb033acc35bb2659517efe2cebd9a5299b6e95c2",
+    "state_digest_before": "3db856360ff2be38912625fb691355455ba83a4dece36ea955cdbb9916be7bbf"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0012-forward-seed-105.json.gz",
+      "sha256": "26072e1d04694eaccc2bb072612fa5d5fd63d7f80acd6229a5728568afb5942f",
+      "size_bytes": 334,
+      "uncompressed_bytes": 451
+    },
+    "condition": "forward",
+    "experiment_id": "EXP-LOCAL-TEMP002-20270101",
+    "metrics": {
+      "output_spike_count": 2,
+      "schedule": [
+        0,
+        4
+      ],
+      "sequence_digest": "ca54f036f5304ccae8a5f4a9f653d63572da8597e2432f0edd8cf59c3395bb3c",
+      "ticks_executed": 32,
+      "total_spikes": 6
+    },
+    "runtime_error": null,
+    "seed": 105,
+    "state_digest_after": "ca54f036f5304ccae8a5f4a9f653d63572da8597e2432f0edd8cf59c3395bb3c",
+    "state_digest_before": "57015cba99517cadde27f64b959983b7366570df1419b4c14b920f215871cbf2"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0013-reverse-seed-105.json.gz",
+      "sha256": "9a269b65585da083c27d9e401f58a6e9c1038494cab806ec606d00fcb4f707d1",
+      "size_bytes": 334,
+      "uncompressed_bytes": 451
+    },
+    "condition": "reverse",
+    "experiment_id": "EXP-LOCAL-TEMP002-20270101",
+    "metrics": {
+      "output_spike_count": 2,
+      "schedule": [
+        4,
+        0
+      ],
+      "sequence_digest": "ca54f036f5304ccae8a5f4a9f653d63572da8597e2432f0edd8cf59c3395bb3c",
+      "ticks_executed": 32,
+      "total_spikes": 6
+    },
+    "runtime_error": null,
+    "seed": 105,
+    "state_digest_after": "ca54f036f5304ccae8a5f4a9f653d63572da8597e2432f0edd8cf59c3395bb3c",
+    "state_digest_before": "57015cba99517cadde27f64b959983b7366570df1419b4c14b920f215871cbf2"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0014-simultaneous-seed-105.json.gz",
+      "sha256": "6415088bd48d0ad8bf54a62b398cdb8ce0ebe794f0356a8d60fe42f233e77607",
+      "size_bytes": 341,
+      "uncompressed_bytes": 456
+    },
+    "condition": "simultaneous",
+    "experiment_id": "EXP-LOCAL-TEMP002-20270101",
+    "metrics": {
+      "output_spike_count": 1,
+      "schedule": [
+        0,
+        0
+      ],
+      "sequence_digest": "09a3d7707ed1cc58e2d4ed2db907db2caad6b0824c69a72fc212753e64620622",
+      "ticks_executed": 32,
+      "total_spikes": 3
+    },
+    "runtime_error": null,
+    "seed": 105,
+    "state_digest_after": "09a3d7707ed1cc58e2d4ed2db907db2caad6b0824c69a72fc212753e64620622",
+    "state_digest_before": "57015cba99517cadde27f64b959983b7366570df1419b4c14b920f215871cbf2"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0015-forward-seed-106.json.gz",
+      "sha256": "b3344fc22a30964842992bc7ed36844b1bfae36ca4fe17476d717708f1d8b552",
+      "size_bytes": 335,
+      "uncompressed_bytes": 451
+    },
+    "condition": "forward",
+    "experiment_id": "EXP-LOCAL-TEMP002-20270101",
+    "metrics": {
+      "output_spike_count": 2,
+      "schedule": [
+        0,
+        4
+      ],
+      "sequence_digest": "919b9f1b725908bfc40dea9696489f3e5a74e994605b8d3b5f90eb13b008d0b5",
+      "ticks_executed": 32,
+      "total_spikes": 6
+    },
+    "runtime_error": null,
+    "seed": 106,
+    "state_digest_after": "919b9f1b725908bfc40dea9696489f3e5a74e994605b8d3b5f90eb13b008d0b5",
+    "state_digest_before": "0720d49cf9e361765658fdb910b8321439671c8d20c049ed7373c1e1723dd1f4"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0016-reverse-seed-106.json.gz",
+      "sha256": "675247a8ee35c793e70e78eb3e74c6d159f4078044d41d86a42681be64f15c03",
+      "size_bytes": 334,
+      "uncompressed_bytes": 451
+    },
+    "condition": "reverse",
+    "experiment_id": "EXP-LOCAL-TEMP002-20270101",
+    "metrics": {
+      "output_spike_count": 2,
+      "schedule": [
+        4,
+        0
+      ],
+      "sequence_digest": "919b9f1b725908bfc40dea9696489f3e5a74e994605b8d3b5f90eb13b008d0b5",
+      "ticks_executed": 32,
+      "total_spikes": 6
+    },
+    "runtime_error": null,
+    "seed": 106,
+    "state_digest_after": "919b9f1b725908bfc40dea9696489f3e5a74e994605b8d3b5f90eb13b008d0b5",
+    "state_digest_before": "0720d49cf9e361765658fdb910b8321439671c8d20c049ed7373c1e1723dd1f4"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0017-simultaneous-seed-106.json.gz",
+      "sha256": "4a6bb06ed23183ff63b9c7ee5ec737bcaa2c0dae358428a10ea4163c4ec471e3",
+      "size_bytes": 341,
+      "uncompressed_bytes": 456
+    },
+    "condition": "simultaneous",
+    "experiment_id": "EXP-LOCAL-TEMP002-20270101",
+    "metrics": {
+      "output_spike_count": 1,
+      "schedule": [
+        0,
+        0
+      ],
+      "sequence_digest": "8039e8137c0b5394b5879d05cdbb1d48a4b8d2d3cdbb745950e81aac50307ed3",
+      "ticks_executed": 32,
+      "total_spikes": 3
+    },
+    "runtime_error": null,
+    "seed": 106,
+    "state_digest_after": "8039e8137c0b5394b5879d05cdbb1d48a4b8d2d3cdbb745950e81aac50307ed3",
+    "state_digest_before": "0720d49cf9e361765658fdb910b8321439671c8d20c049ed7373c1e1723dd1f4"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0018-forward-seed-107.json.gz",
+      "sha256": "faa0203edfea2ee975f4b77519c885abcda6d1508eded224ef84e1347321a8b4",
+      "size_bytes": 335,
+      "uncompressed_bytes": 451
+    },
+    "condition": "forward",
+    "experiment_id": "EXP-LOCAL-TEMP002-20270101",
+    "metrics": {
+      "output_spike_count": 2,
+      "schedule": [
+        0,
+        4
+      ],
+      "sequence_digest": "693335146bbf043519350ddf2100875982e3775b3e61a08d0b41792cdf1df420",
+      "ticks_executed": 32,
+      "total_spikes": 6
+    },
+    "runtime_error": null,
+    "seed": 107,
+    "state_digest_after": "693335146bbf043519350ddf2100875982e3775b3e61a08d0b41792cdf1df420",
+    "state_digest_before": "9c74459063668de55df237bb50df1359512ad6b22c87b18c83872a196bdad39e"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0019-reverse-seed-107.json.gz",
+      "sha256": "480d993b87a4b0e8c08b433bab33b658d72c576c13bfa261bb1a3c3ce756f1f1",
+      "size_bytes": 334,
+      "uncompressed_bytes": 451
+    },
+    "condition": "reverse",
+    "experiment_id": "EXP-LOCAL-TEMP002-20270101",
+    "metrics": {
+      "output_spike_count": 2,
+      "schedule": [
+        4,
+        0
+      ],
+      "sequence_digest": "693335146bbf043519350ddf2100875982e3775b3e61a08d0b41792cdf1df420",
+      "ticks_executed": 32,
+      "total_spikes": 6
+    },
+    "runtime_error": null,
+    "seed": 107,
+    "state_digest_after": "693335146bbf043519350ddf2100875982e3775b3e61a08d0b41792cdf1df420",
+    "state_digest_before": "9c74459063668de55df237bb50df1359512ad6b22c87b18c83872a196bdad39e"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0020-simultaneous-seed-107.json.gz",
+      "sha256": "de14f1cedddfbd3ed2e1be4fc6f7e439d073ad3aef3b7d6f2323ecce51599e79",
+      "size_bytes": 340,
+      "uncompressed_bytes": 456
+    },
+    "condition": "simultaneous",
+    "experiment_id": "EXP-LOCAL-TEMP002-20270101",
+    "metrics": {
+      "output_spike_count": 1,
+      "schedule": [
+        0,
+        0
+      ],
+      "sequence_digest": "7cfdc6b9ea63c7c23502dbeca7d94538ffe89965c9ef44275f88e521eab28ab4",
+      "ticks_executed": 32,
+      "total_spikes": 3
+    },
+    "runtime_error": null,
+    "seed": 107,
+    "state_digest_after": "7cfdc6b9ea63c7c23502dbeca7d94538ffe89965c9ef44275f88e521eab28ab4",
+    "state_digest_before": "9c74459063668de55df237bb50df1359512ad6b22c87b18c83872a196bdad39e"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0021-forward-seed-108.json.gz",
+      "sha256": "6c955055beab1274098000c73a7e02f3ba3f1384f0deb5e8c13a7612cb49159f",
+      "size_bytes": 333,
+      "uncompressed_bytes": 451
+    },
+    "condition": "forward",
+    "experiment_id": "EXP-LOCAL-TEMP002-20270101",
+    "metrics": {
+      "output_spike_count": 2,
+      "schedule": [
+        0,
+        4
+      ],
+      "sequence_digest": "e67a702d1c3c2d2af94ba54c7d0ba7c7589c9f775c1d88a146a763d1a98d6fe6",
+      "ticks_executed": 32,
+      "total_spikes": 6
+    },
+    "runtime_error": null,
+    "seed": 108,
+    "state_digest_after": "e67a702d1c3c2d2af94ba54c7d0ba7c7589c9f775c1d88a146a763d1a98d6fe6",
+    "state_digest_before": "7fe3aacdc2e847ddbe518b6dfd1e70d10255665d0ddaf81530a82aa1da0af44c"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0022-reverse-seed-108.json.gz",
+      "sha256": "819912bfc4705bec8ad6d53f6592cbc7f98a8d3315963ef3b77a89605d1946bb",
+      "size_bytes": 333,
+      "uncompressed_bytes": 451
+    },
+    "condition": "reverse",
+    "experiment_id": "EXP-LOCAL-TEMP002-20270101",
+    "metrics": {
+      "output_spike_count": 2,
+      "schedule": [
+        4,
+        0
+      ],
+      "sequence_digest": "e67a702d1c3c2d2af94ba54c7d0ba7c7589c9f775c1d88a146a763d1a98d6fe6",
+      "ticks_executed": 32,
+      "total_spikes": 6
+    },
+    "runtime_error": null,
+    "seed": 108,
+    "state_digest_after": "e67a702d1c3c2d2af94ba54c7d0ba7c7589c9f775c1d88a146a763d1a98d6fe6",
+    "state_digest_before": "7fe3aacdc2e847ddbe518b6dfd1e70d10255665d0ddaf81530a82aa1da0af44c"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0023-simultaneous-seed-108.json.gz",
+      "sha256": "8f04be19a1a647677494037b2842e28081e67dcba2c850cce3ca64af73de9060",
+      "size_bytes": 340,
+      "uncompressed_bytes": 456
+    },
+    "condition": "simultaneous",
+    "experiment_id": "EXP-LOCAL-TEMP002-20270101",
+    "metrics": {
+      "output_spike_count": 1,
+      "schedule": [
+        0,
+        0
+      ],
+      "sequence_digest": "3d00a75f6b2ed16bedb4854e177c19619d2933328a98feb5dffc9d906d838405",
+      "ticks_executed": 32,
+      "total_spikes": 3
+    },
+    "runtime_error": null,
+    "seed": 108,
+    "state_digest_after": "3d00a75f6b2ed16bedb4854e177c19619d2933328a98feb5dffc9d906d838405",
+    "state_digest_before": "7fe3aacdc2e847ddbe518b6dfd1e70d10255665d0ddaf81530a82aa1da0af44c"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0024-forward-seed-109.json.gz",
+      "sha256": "59eea593615074424a73010b80830a6318d71fc9121bdd54f18effa3dc4982fb",
+      "size_bytes": 334,
+      "uncompressed_bytes": 451
+    },
+    "condition": "forward",
+    "experiment_id": "EXP-LOCAL-TEMP002-20270101",
+    "metrics": {
+      "output_spike_count": 2,
+      "schedule": [
+        0,
+        4
+      ],
+      "sequence_digest": "7b28e6385edbf21d0a64ac3ddbb4bb3ce2ab62947c2536fc61f8833c74493314",
+      "ticks_executed": 32,
+      "total_spikes": 6
+    },
+    "runtime_error": null,
+    "seed": 109,
+    "state_digest_after": "7b28e6385edbf21d0a64ac3ddbb4bb3ce2ab62947c2536fc61f8833c74493314",
+    "state_digest_before": "aa10f465aa6cc5953a7cbfcdac5b33c58bf87d6ed82baf8c918d23847c71efb7"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0025-reverse-seed-109.json.gz",
+      "sha256": "33d783fd7678c8c3432e8507826600273eb2734430e710f957c25baabe8382ae",
+      "size_bytes": 334,
+      "uncompressed_bytes": 451
+    },
+    "condition": "reverse",
+    "experiment_id": "EXP-LOCAL-TEMP002-20270101",
+    "metrics": {
+      "output_spike_count": 2,
+      "schedule": [
+        4,
+        0
+      ],
+      "sequence_digest": "7b28e6385edbf21d0a64ac3ddbb4bb3ce2ab62947c2536fc61f8833c74493314",
+      "ticks_executed": 32,
+      "total_spikes": 6
+    },
+    "runtime_error": null,
+    "seed": 109,
+    "state_digest_after": "7b28e6385edbf21d0a64ac3ddbb4bb3ce2ab62947c2536fc61f8833c74493314",
+    "state_digest_before": "aa10f465aa6cc5953a7cbfcdac5b33c58bf87d6ed82baf8c918d23847c71efb7"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0026-simultaneous-seed-109.json.gz",
+      "sha256": "9f8c185da7f49bf450941e24afe4ab4eeec478b19674801c031332c13b562ac6",
+      "size_bytes": 340,
+      "uncompressed_bytes": 456
+    },
+    "condition": "simultaneous",
+    "experiment_id": "EXP-LOCAL-TEMP002-20270101",
+    "metrics": {
+      "output_spike_count": 1,
+      "schedule": [
+        0,
+        0
+      ],
+      "sequence_digest": "68ce12c9cb2a047b75822eae7347cb5b9f465e3c3286a47b39ea9a8121f15431",
+      "ticks_executed": 32,
+      "total_spikes": 3
+    },
+    "runtime_error": null,
+    "seed": 109,
+    "state_digest_after": "68ce12c9cb2a047b75822eae7347cb5b9f465e3c3286a47b39ea9a8121f15431",
+    "state_digest_before": "aa10f465aa6cc5953a7cbfcdac5b33c58bf87d6ed82baf8c918d23847c71efb7"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0027-forward-seed-110.json.gz",
+      "sha256": "404757b39de84114679ab99014d4f4c759608c138b617a60162fbd0b8d0fedf6",
+      "size_bytes": 335,
+      "uncompressed_bytes": 451
+    },
+    "condition": "forward",
+    "experiment_id": "EXP-LOCAL-TEMP002-20270101",
+    "metrics": {
+      "output_spike_count": 2,
+      "schedule": [
+        0,
+        4
+      ],
+      "sequence_digest": "212166cb7b18908801ba72a68e55414304a1026917ef78114840ab1346cba44f",
+      "ticks_executed": 32,
+      "total_spikes": 6
+    },
+    "runtime_error": null,
+    "seed": 110,
+    "state_digest_after": "212166cb7b18908801ba72a68e55414304a1026917ef78114840ab1346cba44f",
+    "state_digest_before": "955b8d8d267a9bfddd475f13dab55fe3a9d6bc1d752cb069e188d1f7488c2fa3"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0028-reverse-seed-110.json.gz",
+      "sha256": "d3e5d3b5102ce29de5a98a0656a6f1a2073479f3de554776b62ed15862d66f28",
+      "size_bytes": 334,
+      "uncompressed_bytes": 451
+    },
+    "condition": "reverse",
+    "experiment_id": "EXP-LOCAL-TEMP002-20270101",
+    "metrics": {
+      "output_spike_count": 2,
+      "schedule": [
+        4,
+        0
+      ],
+      "sequence_digest": "212166cb7b18908801ba72a68e55414304a1026917ef78114840ab1346cba44f",
+      "ticks_executed": 32,
+      "total_spikes": 6
+    },
+    "runtime_error": null,
+    "seed": 110,
+    "state_digest_after": "212166cb7b18908801ba72a68e55414304a1026917ef78114840ab1346cba44f",
+    "state_digest_before": "955b8d8d267a9bfddd475f13dab55fe3a9d6bc1d752cb069e188d1f7488c2fa3"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0029-simultaneous-seed-110.json.gz",
+      "sha256": "884b6a2781b5e8bd53a5c7c628bdc1039f97792f0050fb4a3bafdbfa36d440c2",
+      "size_bytes": 341,
+      "uncompressed_bytes": 456
+    },
+    "condition": "simultaneous",
+    "experiment_id": "EXP-LOCAL-TEMP002-20270101",
+    "metrics": {
+      "output_spike_count": 1,
+      "schedule": [
+        0,
+        0
+      ],
+      "sequence_digest": "4ccf87650cc204b8fbfd39356cc30c215aa3593313633a2ff02b96975ea478de",
+      "ticks_executed": 32,
+      "total_spikes": 3
+    },
+    "runtime_error": null,
+    "seed": 110,
+    "state_digest_after": "4ccf87650cc204b8fbfd39356cc30c215aa3593313633a2ff02b96975ea478de",
+    "state_digest_before": "955b8d8d267a9bfddd475f13dab55fe3a9d6bc1d752cb069e188d1f7488c2fa3"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0030-forward-seed-111.json.gz",
+      "sha256": "67aa57ef2b253955ffab9f9fb167a514e3d34c8495aaca919ce15ae6bc37d74d",
+      "size_bytes": 334,
+      "uncompressed_bytes": 451
+    },
+    "condition": "forward",
+    "experiment_id": "EXP-LOCAL-TEMP002-20270101",
+    "metrics": {
+      "output_spike_count": 2,
+      "schedule": [
+        0,
+        4
+      ],
+      "sequence_digest": "98fece73d6b69d39830d440b42581067d39e212873e46663e1377b9c3b7449ca",
+      "ticks_executed": 32,
+      "total_spikes": 6
+    },
+    "runtime_error": null,
+    "seed": 111,
+    "state_digest_after": "98fece73d6b69d39830d440b42581067d39e212873e46663e1377b9c3b7449ca",
+    "state_digest_before": "77af98026f3d716c20b0ae45be52706c3e3a5da9ab7c147ce4e40c9cbd5ab5f1"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0031-reverse-seed-111.json.gz",
+      "sha256": "c90580100c0d26cdf21184e98843631f527151b839132b594fcb1b4dcf1a0c4e",
+      "size_bytes": 334,
+      "uncompressed_bytes": 451
+    },
+    "condition": "reverse",
+    "experiment_id": "EXP-LOCAL-TEMP002-20270101",
+    "metrics": {
+      "output_spike_count": 2,
+      "schedule": [
+        4,
+        0
+      ],
+      "sequence_digest": "98fece73d6b69d39830d440b42581067d39e212873e46663e1377b9c3b7449ca",
+      "ticks_executed": 32,
+      "total_spikes": 6
+    },
+    "runtime_error": null,
+    "seed": 111,
+    "state_digest_after": "98fece73d6b69d39830d440b42581067d39e212873e46663e1377b9c3b7449ca",
+    "state_digest_before": "77af98026f3d716c20b0ae45be52706c3e3a5da9ab7c147ce4e40c9cbd5ab5f1"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0032-simultaneous-seed-111.json.gz",
+      "sha256": "97dbd45da219269010a1279e33cb04e52093010ede21685260aaac189391d10d",
+      "size_bytes": 339,
+      "uncompressed_bytes": 456
+    },
+    "condition": "simultaneous",
+    "experiment_id": "EXP-LOCAL-TEMP002-20270101",
+    "metrics": {
+      "output_spike_count": 1,
+      "schedule": [
+        0,
+        0
+      ],
+      "sequence_digest": "08fad6bae71db03b1085e1ece15568115446a021a050be6441ad8a32e0b8cbaf",
+      "ticks_executed": 32,
+      "total_spikes": 3
+    },
+    "runtime_error": null,
+    "seed": 111,
+    "state_digest_after": "08fad6bae71db03b1085e1ece15568115446a021a050be6441ad8a32e0b8cbaf",
+    "state_digest_before": "77af98026f3d716c20b0ae45be52706c3e3a5da9ab7c147ce4e40c9cbd5ab5f1"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0033-forward-seed-112.json.gz",
+      "sha256": "c10c527ee0e67781d4c8ddb56ab55e627fcf29e84687b430214a4cd4f3a2ba5b",
+      "size_bytes": 331,
+      "uncompressed_bytes": 451
+    },
+    "condition": "forward",
+    "experiment_id": "EXP-LOCAL-TEMP002-20270101",
+    "metrics": {
+      "output_spike_count": 2,
+      "schedule": [
+        0,
+        4
+      ],
+      "sequence_digest": "ef1aceaaa4227d186f0c0f1b06529e5a057c9b0e1d4fbef3a0e80b5135dc8969",
+      "ticks_executed": 32,
+      "total_spikes": 6
+    },
+    "runtime_error": null,
+    "seed": 112,
+    "state_digest_after": "ef1aceaaa4227d186f0c0f1b06529e5a057c9b0e1d4fbef3a0e80b5135dc8969",
+    "state_digest_before": "fc9731754ae47963bdfea7ffc801e6a66e17df1c3335351db6b4c56f5346a27a"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0034-reverse-seed-112.json.gz",
+      "sha256": "3197a9b10f6e90afb9828091f35745420ede6cd8e7966acbcaaa4a7d0487f571",
+      "size_bytes": 332,
+      "uncompressed_bytes": 451
+    },
+    "condition": "reverse",
+    "experiment_id": "EXP-LOCAL-TEMP002-20270101",
+    "metrics": {
+      "output_spike_count": 2,
+      "schedule": [
+        4,
+        0
+      ],
+      "sequence_digest": "ef1aceaaa4227d186f0c0f1b06529e5a057c9b0e1d4fbef3a0e80b5135dc8969",
+      "ticks_executed": 32,
+      "total_spikes": 6
+    },
+    "runtime_error": null,
+    "seed": 112,
+    "state_digest_after": "ef1aceaaa4227d186f0c0f1b06529e5a057c9b0e1d4fbef3a0e80b5135dc8969",
+    "state_digest_before": "fc9731754ae47963bdfea7ffc801e6a66e17df1c3335351db6b4c56f5346a27a"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0035-simultaneous-seed-112.json.gz",
+      "sha256": "481a28eff34ba4d9639180e5dbe25de08c184dfe559441cc1d5ffd30d25670d2",
+      "size_bytes": 340,
+      "uncompressed_bytes": 456
+    },
+    "condition": "simultaneous",
+    "experiment_id": "EXP-LOCAL-TEMP002-20270101",
+    "metrics": {
+      "output_spike_count": 1,
+      "schedule": [
+        0,
+        0
+      ],
+      "sequence_digest": "e86c43f9fc8a9fe284edc86c7ef74b54dcde01ff455f7624e982f5d4bc31c750",
+      "ticks_executed": 32,
+      "total_spikes": 3
+    },
+    "runtime_error": null,
+    "seed": 112,
+    "state_digest_after": "e86c43f9fc8a9fe284edc86c7ef74b54dcde01ff455f7624e982f5d4bc31c750",
+    "state_digest_before": "fc9731754ae47963bdfea7ffc801e6a66e17df1c3335351db6b4c56f5346a27a"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0036-forward-seed-113.json.gz",
+      "sha256": "03b7513fc9954fd86b5a7c0626b7262afdae38cf051fa16a14db31b50ebf9155",
+      "size_bytes": 334,
+      "uncompressed_bytes": 451
+    },
+    "condition": "forward",
+    "experiment_id": "EXP-LOCAL-TEMP002-20270101",
+    "metrics": {
+      "output_spike_count": 2,
+      "schedule": [
+        0,
+        4
+      ],
+      "sequence_digest": "9921e083b3c43397d1cfff863e4bd44fd55e1c13b5d3d338c5f657a8d67494ea",
+      "ticks_executed": 32,
+      "total_spikes": 6
+    },
+    "runtime_error": null,
+    "seed": 113,
+    "state_digest_after": "9921e083b3c43397d1cfff863e4bd44fd55e1c13b5d3d338c5f657a8d67494ea",
+    "state_digest_before": "ccfe63f342bf8af43d3f942a0d962e8af68080141ad3b5104b7c58b907c8298a"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0037-reverse-seed-113.json.gz",
+      "sha256": "f7236cfa1cc374d397a2e558000ee718ef9cdc1342759b701d331182f304b801",
+      "size_bytes": 334,
+      "uncompressed_bytes": 451
+    },
+    "condition": "reverse",
+    "experiment_id": "EXP-LOCAL-TEMP002-20270101",
+    "metrics": {
+      "output_spike_count": 2,
+      "schedule": [
+        4,
+        0
+      ],
+      "sequence_digest": "9921e083b3c43397d1cfff863e4bd44fd55e1c13b5d3d338c5f657a8d67494ea",
+      "ticks_executed": 32,
+      "total_spikes": 6
+    },
+    "runtime_error": null,
+    "seed": 113,
+    "state_digest_after": "9921e083b3c43397d1cfff863e4bd44fd55e1c13b5d3d338c5f657a8d67494ea",
+    "state_digest_before": "ccfe63f342bf8af43d3f942a0d962e8af68080141ad3b5104b7c58b907c8298a"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0038-simultaneous-seed-113.json.gz",
+      "sha256": "50562539b470864214dfd7ee6561d9e3c6e7c2eca6c35f824807b2efaa470f07",
+      "size_bytes": 342,
+      "uncompressed_bytes": 456
+    },
+    "condition": "simultaneous",
+    "experiment_id": "EXP-LOCAL-TEMP002-20270101",
+    "metrics": {
+      "output_spike_count": 1,
+      "schedule": [
+        0,
+        0
+      ],
+      "sequence_digest": "0f5cd391ca434f3688cbc4812162dcf122d923ddc18244956c965d4ee0500c78",
+      "ticks_executed": 32,
+      "total_spikes": 3
+    },
+    "runtime_error": null,
+    "seed": 113,
+    "state_digest_after": "0f5cd391ca434f3688cbc4812162dcf122d923ddc18244956c965d4ee0500c78",
+    "state_digest_before": "ccfe63f342bf8af43d3f942a0d962e8af68080141ad3b5104b7c58b907c8298a"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0039-forward-seed-114.json.gz",
+      "sha256": "442d371539a33c5efc0356f3412ee9e65938f9ba9d3985fd5c8526a77fef4e91",
+      "size_bytes": 334,
+      "uncompressed_bytes": 451
+    },
+    "condition": "forward",
+    "experiment_id": "EXP-LOCAL-TEMP002-20270101",
+    "metrics": {
+      "output_spike_count": 2,
+      "schedule": [
+        0,
+        4
+      ],
+      "sequence_digest": "12efebb8cff1c78dad0e49ba3649c7e6f4b4b8400b5be6aec778c43e229b1775",
+      "ticks_executed": 32,
+      "total_spikes": 6
+    },
+    "runtime_error": null,
+    "seed": 114,
+    "state_digest_after": "12efebb8cff1c78dad0e49ba3649c7e6f4b4b8400b5be6aec778c43e229b1775",
+    "state_digest_before": "4b5305281c1de033f95598319f76bceadb6f68dd4282571638b4d27dbb8b4cbe"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0040-reverse-seed-114.json.gz",
+      "sha256": "f278e0f648a36286e5dd408db81bdf286c52fb872b230630c1765bd19300664c",
+      "size_bytes": 333,
+      "uncompressed_bytes": 451
+    },
+    "condition": "reverse",
+    "experiment_id": "EXP-LOCAL-TEMP002-20270101",
+    "metrics": {
+      "output_spike_count": 2,
+      "schedule": [
+        4,
+        0
+      ],
+      "sequence_digest": "12efebb8cff1c78dad0e49ba3649c7e6f4b4b8400b5be6aec778c43e229b1775",
+      "ticks_executed": 32,
+      "total_spikes": 6
+    },
+    "runtime_error": null,
+    "seed": 114,
+    "state_digest_after": "12efebb8cff1c78dad0e49ba3649c7e6f4b4b8400b5be6aec778c43e229b1775",
+    "state_digest_before": "4b5305281c1de033f95598319f76bceadb6f68dd4282571638b4d27dbb8b4cbe"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0041-simultaneous-seed-114.json.gz",
+      "sha256": "010716dcbfd03315a1dd203c5b58492c26968411ea15225e39d6d853bab71fc0",
+      "size_bytes": 340,
+      "uncompressed_bytes": 456
+    },
+    "condition": "simultaneous",
+    "experiment_id": "EXP-LOCAL-TEMP002-20270101",
+    "metrics": {
+      "output_spike_count": 1,
+      "schedule": [
+        0,
+        0
+      ],
+      "sequence_digest": "33e70bd08aad95d4eda649f0266eae9d3693ef580a356ebe4a8851dde1c6512c",
+      "ticks_executed": 32,
+      "total_spikes": 3
+    },
+    "runtime_error": null,
+    "seed": 114,
+    "state_digest_after": "33e70bd08aad95d4eda649f0266eae9d3693ef580a356ebe4a8851dde1c6512c",
+    "state_digest_before": "4b5305281c1de033f95598319f76bceadb6f68dd4282571638b4d27dbb8b4cbe"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0042-forward-seed-115.json.gz",
+      "sha256": "ec7c083e4cea4ea2e1df3f78c824dcfabd87fda2a976b25ce22b0ca3b136ddd8",
+      "size_bytes": 334,
+      "uncompressed_bytes": 451
+    },
+    "condition": "forward",
+    "experiment_id": "EXP-LOCAL-TEMP002-20270101",
+    "metrics": {
+      "output_spike_count": 2,
+      "schedule": [
+        0,
+        4
+      ],
+      "sequence_digest": "be898c3f8f3394bd2b28f0469335d8645197a41808168513143d34665690a878",
+      "ticks_executed": 32,
+      "total_spikes": 6
+    },
+    "runtime_error": null,
+    "seed": 115,
+    "state_digest_after": "be898c3f8f3394bd2b28f0469335d8645197a41808168513143d34665690a878",
+    "state_digest_before": "38e5236b868c167b6415e224afa0bf6c95e0e185fc83c8d676089d80f8a496b1"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0043-reverse-seed-115.json.gz",
+      "sha256": "6316a49f765f7f3f7d7657c1da36dd064e4c11f7e42f625fdaced03631912742",
+      "size_bytes": 333,
+      "uncompressed_bytes": 451
+    },
+    "condition": "reverse",
+    "experiment_id": "EXP-LOCAL-TEMP002-20270101",
+    "metrics": {
+      "output_spike_count": 2,
+      "schedule": [
+        4,
+        0
+      ],
+      "sequence_digest": "be898c3f8f3394bd2b28f0469335d8645197a41808168513143d34665690a878",
+      "ticks_executed": 32,
+      "total_spikes": 6
+    },
+    "runtime_error": null,
+    "seed": 115,
+    "state_digest_after": "be898c3f8f3394bd2b28f0469335d8645197a41808168513143d34665690a878",
+    "state_digest_before": "38e5236b868c167b6415e224afa0bf6c95e0e185fc83c8d676089d80f8a496b1"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0044-simultaneous-seed-115.json.gz",
+      "sha256": "bfe59c91672be887de3c5f7667d6e704846301cca604aa3a44204ce8548716c5",
+      "size_bytes": 342,
+      "uncompressed_bytes": 456
+    },
+    "condition": "simultaneous",
+    "experiment_id": "EXP-LOCAL-TEMP002-20270101",
+    "metrics": {
+      "output_spike_count": 1,
+      "schedule": [
+        0,
+        0
+      ],
+      "sequence_digest": "0d3df52e7c00c55221092416d5358782a3dc04baac1087720216cfa6c957e18b",
+      "ticks_executed": 32,
+      "total_spikes": 3
+    },
+    "runtime_error": null,
+    "seed": 115,
+    "state_digest_after": "0d3df52e7c00c55221092416d5358782a3dc04baac1087720216cfa6c957e18b",
+    "state_digest_before": "38e5236b868c167b6415e224afa0bf6c95e0e185fc83c8d676089d80f8a496b1"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0045-forward-seed-116.json.gz",
+      "sha256": "385e7690cb5e0af857b0bcfca8c180cf5d849b498432d6cc8d101edec34fe217",
+      "size_bytes": 332,
+      "uncompressed_bytes": 451
+    },
+    "condition": "forward",
+    "experiment_id": "EXP-LOCAL-TEMP002-20270101",
+    "metrics": {
+      "output_spike_count": 2,
+      "schedule": [
+        0,
+        4
+      ],
+      "sequence_digest": "98d086600d9781da1dcb8ee51e8bab03aca5b82f285cd16d03b1fbac22a247e6",
+      "ticks_executed": 32,
+      "total_spikes": 6
+    },
+    "runtime_error": null,
+    "seed": 116,
+    "state_digest_after": "98d086600d9781da1dcb8ee51e8bab03aca5b82f285cd16d03b1fbac22a247e6",
+    "state_digest_before": "9fb5a9fb259e50bf33ee3b8e752faca15b5cda10303c0bd328d907e9f29743ab"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0046-reverse-seed-116.json.gz",
+      "sha256": "a148158347aa3a1ebb4ad8650de91af91686490561083ac97cb2ddd596c3be41",
+      "size_bytes": 331,
+      "uncompressed_bytes": 451
+    },
+    "condition": "reverse",
+    "experiment_id": "EXP-LOCAL-TEMP002-20270101",
+    "metrics": {
+      "output_spike_count": 2,
+      "schedule": [
+        4,
+        0
+      ],
+      "sequence_digest": "98d086600d9781da1dcb8ee51e8bab03aca5b82f285cd16d03b1fbac22a247e6",
+      "ticks_executed": 32,
+      "total_spikes": 6
+    },
+    "runtime_error": null,
+    "seed": 116,
+    "state_digest_after": "98d086600d9781da1dcb8ee51e8bab03aca5b82f285cd16d03b1fbac22a247e6",
+    "state_digest_before": "9fb5a9fb259e50bf33ee3b8e752faca15b5cda10303c0bd328d907e9f29743ab"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0047-simultaneous-seed-116.json.gz",
+      "sha256": "8bfc9997e58b70cc8498336ef25b085ddaa80cff5b5ed8052eb6bae51a7d8d48",
+      "size_bytes": 341,
+      "uncompressed_bytes": 456
+    },
+    "condition": "simultaneous",
+    "experiment_id": "EXP-LOCAL-TEMP002-20270101",
+    "metrics": {
+      "output_spike_count": 1,
+      "schedule": [
+        0,
+        0
+      ],
+      "sequence_digest": "bfc78155efce64e8c59055eb541a76c1320492eabcad2a6dd7a9b200922c0939",
+      "ticks_executed": 32,
+      "total_spikes": 3
+    },
+    "runtime_error": null,
+    "seed": 116,
+    "state_digest_after": "bfc78155efce64e8c59055eb541a76c1320492eabcad2a6dd7a9b200922c0939",
+    "state_digest_before": "9fb5a9fb259e50bf33ee3b8e752faca15b5cda10303c0bd328d907e9f29743ab"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0048-forward-seed-117.json.gz",
+      "sha256": "c0887ecc2bd4123dda53370b6a7131f4b9eda934e9266ac0b15ffe1dd4036298",
+      "size_bytes": 334,
+      "uncompressed_bytes": 451
+    },
+    "condition": "forward",
+    "experiment_id": "EXP-LOCAL-TEMP002-20270101",
+    "metrics": {
+      "output_spike_count": 2,
+      "schedule": [
+        0,
+        4
+      ],
+      "sequence_digest": "00494ad0fa8f284f76d3f1c549d0030aa573333cb4cc773ff56c31648ceb27ab",
+      "ticks_executed": 32,
+      "total_spikes": 6
+    },
+    "runtime_error": null,
+    "seed": 117,
+    "state_digest_after": "00494ad0fa8f284f76d3f1c549d0030aa573333cb4cc773ff56c31648ceb27ab",
+    "state_digest_before": "e3ecdba4a93a7600050422a518861f6cfedf630676f33be4240d021598cfd0e6"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0049-reverse-seed-117.json.gz",
+      "sha256": "96f7ab6e166984282c074d575b3453a0cdbd3049a9f945c6788542c54d618a56",
+      "size_bytes": 333,
+      "uncompressed_bytes": 451
+    },
+    "condition": "reverse",
+    "experiment_id": "EXP-LOCAL-TEMP002-20270101",
+    "metrics": {
+      "output_spike_count": 2,
+      "schedule": [
+        4,
+        0
+      ],
+      "sequence_digest": "00494ad0fa8f284f76d3f1c549d0030aa573333cb4cc773ff56c31648ceb27ab",
+      "ticks_executed": 32,
+      "total_spikes": 6
+    },
+    "runtime_error": null,
+    "seed": 117,
+    "state_digest_after": "00494ad0fa8f284f76d3f1c549d0030aa573333cb4cc773ff56c31648ceb27ab",
+    "state_digest_before": "e3ecdba4a93a7600050422a518861f6cfedf630676f33be4240d021598cfd0e6"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0050-simultaneous-seed-117.json.gz",
+      "sha256": "08afa70639f2cce10e947de94280332261baf1bcf68fd1b3f321224f1f6153f5",
+      "size_bytes": 339,
+      "uncompressed_bytes": 456
+    },
+    "condition": "simultaneous",
+    "experiment_id": "EXP-LOCAL-TEMP002-20270101",
+    "metrics": {
+      "output_spike_count": 1,
+      "schedule": [
+        0,
+        0
+      ],
+      "sequence_digest": "53a86540fb7c30a200e6d605ee5106ad506bc45fd3c5ca567e1936f9631b19c0",
+      "ticks_executed": 32,
+      "total_spikes": 3
+    },
+    "runtime_error": null,
+    "seed": 117,
+    "state_digest_after": "53a86540fb7c30a200e6d605ee5106ad506bc45fd3c5ca567e1936f9631b19c0",
+    "state_digest_before": "e3ecdba4a93a7600050422a518861f6cfedf630676f33be4240d021598cfd0e6"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0051-forward-seed-118.json.gz",
+      "sha256": "62639438abb9af4b2e24ad5384db0251427a39ac2d390ab6013481f57919b333",
+      "size_bytes": 332,
+      "uncompressed_bytes": 451
+    },
+    "condition": "forward",
+    "experiment_id": "EXP-LOCAL-TEMP002-20270101",
+    "metrics": {
+      "output_spike_count": 2,
+      "schedule": [
+        0,
+        4
+      ],
+      "sequence_digest": "01f0ff42740fcf37020b34f9590920d0873946e383fa3d9a325fc9d8468c165e",
+      "ticks_executed": 32,
+      "total_spikes": 6
+    },
+    "runtime_error": null,
+    "seed": 118,
+    "state_digest_after": "01f0ff42740fcf37020b34f9590920d0873946e383fa3d9a325fc9d8468c165e",
+    "state_digest_before": "00c3c96efab6f4828dec997dbe305ef1e3931da329eae20b9fc5ef2cb4e1a0ef"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0052-reverse-seed-118.json.gz",
+      "sha256": "d7b56617022263b4b11e0273a7e71af8d727a74fa20cc3fe137a13cddd49edce",
+      "size_bytes": 331,
+      "uncompressed_bytes": 451
+    },
+    "condition": "reverse",
+    "experiment_id": "EXP-LOCAL-TEMP002-20270101",
+    "metrics": {
+      "output_spike_count": 2,
+      "schedule": [
+        4,
+        0
+      ],
+      "sequence_digest": "01f0ff42740fcf37020b34f9590920d0873946e383fa3d9a325fc9d8468c165e",
+      "ticks_executed": 32,
+      "total_spikes": 6
+    },
+    "runtime_error": null,
+    "seed": 118,
+    "state_digest_after": "01f0ff42740fcf37020b34f9590920d0873946e383fa3d9a325fc9d8468c165e",
+    "state_digest_before": "00c3c96efab6f4828dec997dbe305ef1e3931da329eae20b9fc5ef2cb4e1a0ef"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0053-simultaneous-seed-118.json.gz",
+      "sha256": "9dfc6d9104487ba1474533db2bba2fe7b5fa43effbbabbb33b41ffedcaa90c2b",
+      "size_bytes": 341,
+      "uncompressed_bytes": 456
+    },
+    "condition": "simultaneous",
+    "experiment_id": "EXP-LOCAL-TEMP002-20270101",
+    "metrics": {
+      "output_spike_count": 1,
+      "schedule": [
+        0,
+        0
+      ],
+      "sequence_digest": "e37bd8684e88975018dcae185053d365af67940a4f75078c687d6f0b7aac1bd5",
+      "ticks_executed": 32,
+      "total_spikes": 3
+    },
+    "runtime_error": null,
+    "seed": 118,
+    "state_digest_after": "e37bd8684e88975018dcae185053d365af67940a4f75078c687d6f0b7aac1bd5",
+    "state_digest_before": "00c3c96efab6f4828dec997dbe305ef1e3931da329eae20b9fc5ef2cb4e1a0ef"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0054-forward-seed-119.json.gz",
+      "sha256": "ed0a7c6f1503fa2dedeadb7d68d5750a335406f7105507a1e5d343d861377d13",
+      "size_bytes": 333,
+      "uncompressed_bytes": 451
+    },
+    "condition": "forward",
+    "experiment_id": "EXP-LOCAL-TEMP002-20270101",
+    "metrics": {
+      "output_spike_count": 2,
+      "schedule": [
+        0,
+        4
+      ],
+      "sequence_digest": "f16fb8f9b81e6b9cb887ff79971dd52a141313a364c873afd6cc96a5c2bb677a",
+      "ticks_executed": 32,
+      "total_spikes": 6
+    },
+    "runtime_error": null,
+    "seed": 119,
+    "state_digest_after": "f16fb8f9b81e6b9cb887ff79971dd52a141313a364c873afd6cc96a5c2bb677a",
+    "state_digest_before": "d975138e9ed8751dcb007ce4542fde5f55eb245c72adef03b48a78076794a08d"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0055-reverse-seed-119.json.gz",
+      "sha256": "47b4f7c524320c922d6f02a992d6acc0ede2288484bafe0616de9198f056daa8",
+      "size_bytes": 334,
+      "uncompressed_bytes": 451
+    },
+    "condition": "reverse",
+    "experiment_id": "EXP-LOCAL-TEMP002-20270101",
+    "metrics": {
+      "output_spike_count": 2,
+      "schedule": [
+        4,
+        0
+      ],
+      "sequence_digest": "f16fb8f9b81e6b9cb887ff79971dd52a141313a364c873afd6cc96a5c2bb677a",
+      "ticks_executed": 32,
+      "total_spikes": 6
+    },
+    "runtime_error": null,
+    "seed": 119,
+    "state_digest_after": "f16fb8f9b81e6b9cb887ff79971dd52a141313a364c873afd6cc96a5c2bb677a",
+    "state_digest_before": "d975138e9ed8751dcb007ce4542fde5f55eb245c72adef03b48a78076794a08d"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0056-simultaneous-seed-119.json.gz",
+      "sha256": "1855ae314ebdee7001460a3100dd85bfd5e9128fbf67dfa4f75ee3ceea7599f2",
+      "size_bytes": 339,
+      "uncompressed_bytes": 456
+    },
+    "condition": "simultaneous",
+    "experiment_id": "EXP-LOCAL-TEMP002-20270101",
+    "metrics": {
+      "output_spike_count": 1,
+      "schedule": [
+        0,
+        0
+      ],
+      "sequence_digest": "03bd055317cf8ded8d72191bd9b630a8a20986522e8de9d2b2a69d269f08454b",
+      "ticks_executed": 32,
+      "total_spikes": 3
+    },
+    "runtime_error": null,
+    "seed": 119,
+    "state_digest_after": "03bd055317cf8ded8d72191bd9b630a8a20986522e8de9d2b2a69d269f08454b",
+    "state_digest_before": "d975138e9ed8751dcb007ce4542fde5f55eb245c72adef03b48a78076794a08d"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0057-forward-seed-120.json.gz",
+      "sha256": "2aef00174a306642290effe22636354e26bee22a6f503c4b0f7d81b0a2d66253",
+      "size_bytes": 333,
+      "uncompressed_bytes": 451
+    },
+    "condition": "forward",
+    "experiment_id": "EXP-LOCAL-TEMP002-20270101",
+    "metrics": {
+      "output_spike_count": 2,
+      "schedule": [
+        0,
+        4
+      ],
+      "sequence_digest": "d48b1abe754a24c9d9814aef363b86cf0b2ccdafc2944a2858a4edfedf4515c5",
+      "ticks_executed": 32,
+      "total_spikes": 6
+    },
+    "runtime_error": null,
+    "seed": 120,
+    "state_digest_after": "d48b1abe754a24c9d9814aef363b86cf0b2ccdafc2944a2858a4edfedf4515c5",
+    "state_digest_before": "97020b627d70f04b07b3cebd5fa657d1bc099945df12fbb820e17777cd5e9292"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0058-reverse-seed-120.json.gz",
+      "sha256": "b333192e7c664ff55340aeb57affca68ef65eba41edd4f7227d55b461fbbfaa1",
+      "size_bytes": 333,
+      "uncompressed_bytes": 451
+    },
+    "condition": "reverse",
+    "experiment_id": "EXP-LOCAL-TEMP002-20270101",
+    "metrics": {
+      "output_spike_count": 2,
+      "schedule": [
+        4,
+        0
+      ],
+      "sequence_digest": "d48b1abe754a24c9d9814aef363b86cf0b2ccdafc2944a2858a4edfedf4515c5",
+      "ticks_executed": 32,
+      "total_spikes": 6
+    },
+    "runtime_error": null,
+    "seed": 120,
+    "state_digest_after": "d48b1abe754a24c9d9814aef363b86cf0b2ccdafc2944a2858a4edfedf4515c5",
+    "state_digest_before": "97020b627d70f04b07b3cebd5fa657d1bc099945df12fbb820e17777cd5e9292"
+  },
+  {
+    "_raw_artifact": {
+      "format": "json.gz",
+      "path": "DATA/raw/run-0059-simultaneous-seed-120.json.gz",
+      "sha256": "d3d52a85a5a03d9945854476643ca080e88e1cf19ad4b6443046f41b9ab05d95",
+      "size_bytes": 342,
+      "uncompressed_bytes": 456
+    },
+    "condition": "simultaneous",
+    "experiment_id": "EXP-LOCAL-TEMP002-20270101",
+    "metrics": {
+      "output_spike_count": 1,
+      "schedule": [
+        0,
+        0
+      ],
+      "sequence_digest": "eb1e467148961cdd8a658d81616b423e5d23069e4a7a1c6b279642505f835040",
+      "ticks_executed": 32,
+      "total_spikes": 3
+    },
+    "runtime_error": null,
+    "seed": 120,
+    "state_digest_after": "eb1e467148961cdd8a658d81616b423e5d23069e4a7a1c6b279642505f835040",
+    "state_digest_before": "97020b627d70f04b07b3cebd5fa657d1bc099945df12fbb820e17777cd5e9292"
+  }
+]

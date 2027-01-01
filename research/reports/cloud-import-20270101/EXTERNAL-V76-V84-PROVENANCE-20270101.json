@@ -1,0 +1,270 @@
+{
+  "scope": "External provenance reconciliation on Thomas-PC; original results only, no local experiments executed; technical checksum and selected raw count/trace review, not new independent empirical or human review.",
+  "archives": [
+    {
+      "archive": "MHRN-V76-CL002-CL003-Rohdaten-und-Review.zip",
+      "sha256": "64f051b10c51b76acb02142b13729b357923dc7b6a596f1e3a86238cfc750e7c",
+      "crc_members": 75,
+      "internal_sha_verified": 0,
+      "library_source_hash_previously_pinned": true
+    },
+    {
+      "archive": "MHRN-V77-Rohdaten-und-Protokoll.zip",
+      "sha256": "22c957e7406cabf7a017545471e39df47d5391491c0dcda4abc964654a41690b",
+      "crc_members": 207,
+      "internal_sha_verified": 206,
+      "library_source_hash_previously_pinned": true
+    },
+    {
+      "archive": "MHRN-V78-und-V78b-Rohdaten.zip",
+      "sha256": "2dd5708a1dc3d204709e2ac9107ce1a9e711d4fbd4bd6b405e9ec595c71efd8e",
+      "crc_members": 219,
+      "internal_sha_verified": 218,
+      "library_source_hash_previously_pinned": true
+    },
+    {
+      "archive": "MHRN-V79-Rohdaten-und-Protokoll.zip",
+      "sha256": "7ad1300b29655b5739d1fcf09ed0249b4735cafe092c71c28c58a916b5d06699",
+      "crc_members": 23,
+      "internal_sha_verified": 22,
+      "library_source_hash_previously_pinned": true
+    },
+    {
+      "archive": "MHRN-V80-Persistenz-Rohdaten.zip",
+      "sha256": "8573e1733fcf0a9720b0b481b5e120ecb92602ac7cee513d6d597ab3d9e92e0e",
+      "crc_members": 207,
+      "internal_sha_verified": 206,
+      "library_source_hash_previously_pinned": true
+    },
+    {
+      "archive": "MHRN-V81-Synaptisches-Gedaechtnis-Rohdaten.zip",
+      "sha256": "8a72002017d2deb59dff99355ac7e0ddfa975961666f7ada11194e647af80cc1",
+      "crc_members": 28,
+      "internal_sha_verified": 27,
+      "library_source_hash_previously_pinned": true
+    },
+    {
+      "archive": "MHRN-V82-Lerndosis-Rohdaten.zip",
+      "sha256": "890c0095bd039358e556328486a44b6a7093eef63a5c10f328cb3524b5ffcd8b",
+      "crc_members": 34,
+      "internal_sha_verified": 33,
+      "library_source_hash_previously_pinned": true
+    },
+    {
+      "archive": "MHRN-V83-Rohdaten.zip",
+      "sha256": "cad2ff71664421b816eb6822f777cd3ffdb07b41a1fbf7467e0f667ce47bcdf1",
+      "crc_members": 40,
+      "internal_sha_verified": 39,
+      "library_source_hash_previously_pinned": true
+    },
+    {
+      "archive": "MHRN-V84-Rohdaten.zip",
+      "sha256": "aedd8bb5fb56c979f725e101ef24c4a7fcba35fe3e0f488def8260125bbefb48",
+      "crc_members": 56,
+      "internal_sha_verified": 55,
+      "library_source_hash_previously_pinned": true
+    }
+  ],
+  "studies": [
+    {
+      "study": "v76",
+      "archive": "MHRN-V76-CL002-CL003-Rohdaten-und-Review.zip",
+      "original_review": "review-v76.json",
+      "review_sha256": "e41b8464d08d4cdcd7fd371722305a21fe5c396c94219a76080046150e69a721",
+      "origin": "external cloud; imported into local MHRN; not a new local run",
+      "EVID": false,
+      "external_peer_review": false,
+      "raw_declared_hashes_verified": 0,
+      "replays": [
+        {
+          "experiment_id": "EXP-S6-SEM-CL-002",
+          "raw_seed_files": 9,
+          "arms": 36,
+          "native_returns": 0,
+          "predictions": 216000,
+          "readout_updates": 370800,
+          "historical_rows_exact_match_reported": 36,
+          "actual_result_path": "actual-v76-clreplay-2/replay-result.json",
+          "claims_boundary": "supervised softmax, not native SNN"
+        },
+        {
+          "experiment_id": "EXP-S6-SEM-CL-003",
+          "raw_seed_files": 12,
+          "arms": 84,
+          "native_returns": 0,
+          "predictions": 504000,
+          "readout_updates": 840000,
+          "historical_rows_exact_match_reported": 84,
+          "actual_result_path": "actual-v76-clreplay-3/replay-result.json",
+          "claims_boundary": "supervised softmax, not native SNN"
+        }
+      ],
+      "disposition": "completed; two externally acquired supervised readout repeats; no native SNN"
+    },
+    {
+      "study": "v77",
+      "archive": "MHRN-V77-Rohdaten-und-Protokoll.zip",
+      "original_review": "review-v77.json",
+      "review_sha256": "90d33c2c04f743f801929cc462c7b7742db18d02c2cf35265edb3ee949ec3a6c",
+      "origin": "external cloud; imported into local MHRN; not a new local run",
+      "EVID": false,
+      "external_peer_review": false,
+      "raw_declared_hashes_verified": 192,
+      "actual_native_steps": 12288,
+      "arms": 192,
+      "address_identical": 48,
+      "modularity_support": false,
+      "disposition": "completed; negative or no support for primary hypothesis"
+    },
+    {
+      "study": "v78",
+      "archive": "MHRN-V78-und-V78b-Rohdaten.zip",
+      "original_review": "review-v78.json",
+      "review_sha256": "8c2f96d2cb9157557f07aa7f29ac8f4369ae78c8562e6fd006faaf8043f7350a",
+      "origin": "external cloud; imported into local MHRN; not a new local run",
+      "EVID": false,
+      "external_peer_review": false,
+      "raw_declared_hashes_verified": 96,
+      "actual_native_steps": 288000,
+      "arms": 96,
+      "interior_support": false,
+      "synergy_support": false,
+      "disposition": "invalid manipulation (threshold adaptation disabled); preserve, excluded from valid result"
+    },
+    {
+      "study": "v78b",
+      "archive": "MHRN-V78-und-V78b-Rohdaten.zip",
+      "original_review": "review-v78b.json",
+      "review_sha256": "778a7f995c59da3af3a00366b703f30a7dff7f483fe3ca65e72e3142d7bc08dd",
+      "origin": "external cloud; imported into local MHRN; not a new local run",
+      "EVID": false,
+      "external_peer_review": false,
+      "raw_declared_hashes_verified": 96,
+      "actual_native_steps": 288000,
+      "arms": 96,
+      "interior_support": false,
+      "synergy_support": false,
+      "disposition": "completed; negative or no support for primary hypothesis"
+    },
+    {
+      "study": "v79",
+      "archive": "MHRN-V79-Rohdaten-und-Protokoll.zip",
+      "original_review": "review-v79.json",
+      "review_sha256": "231ac983a2cac9fe0140e45c984c0e8fc9630cc39506c857f884a25399d10f39",
+      "origin": "external cloud; imported into local MHRN; not a new local run",
+      "EVID": false,
+      "external_peer_review": false,
+      "raw_declared_hashes_verified": 9,
+      "actual_native_steps": 288,
+      "arms": 9,
+      "all_scope_tolerances_pass": true,
+      "neuron_updates": 14880000,
+      "disposition": "completed; bounded technical result, not autonomous learning"
+    },
+    {
+      "study": "v80b",
+      "archive": "MHRN-V80-Persistenz-Rohdaten.zip",
+      "original_review": "review-v80b.json",
+      "review_sha256": "3f03dcab287720d746b58ccc162d90e0265d3d13906fca80345925ec85567e9c",
+      "origin": "external cloud; imported into local MHRN; not a new local run",
+      "EVID": false,
+      "external_peer_review": false,
+      "raw_declared_hashes_verified": 0,
+      "native_returns": 2304,
+      "exact_pairs": 12,
+      "missing_sidecar_rejected": 12,
+      "raw_pairs_rechecked": 12,
+      "disposition": "completed; bounded technical result, not autonomous learning"
+    },
+    {
+      "study": "v80",
+      "archive": "MHRN-V80-Persistenz-Rohdaten.zip",
+      "original_review": "actual-v80-preflight-supervisor.json",
+      "review_sha256": "256ac91bdc0da3c55f3c0efd0988c56eacccc23a538c61c103166cf655875ed6",
+      "origin": "external cloud; imported only",
+      "disposition": "failed original preflight; no valid experimental measurement",
+      "EVID": false,
+      "external_peer_review": false
+    },
+    {
+      "study": "v81",
+      "archive": "MHRN-V81-Synaptisches-Gedaechtnis-Rohdaten.zip",
+      "original_review": "review-v81.json",
+      "review_sha256": "237ff5c93424ed7099068092e93bb19d266ceac9151b9c02c6f4b5c8bf9a41f8",
+      "origin": "external cloud; imported into local MHRN; not a new local run",
+      "EVID": false,
+      "external_peer_review": false,
+      "raw_declared_hashes_verified": 0,
+      "native_returns": 13824,
+      "passing_seeds": 0,
+      "primary_pass": false,
+      "train_episodes": 864,
+      "probe_episodes": 1440,
+      "raw_seed_returns_reconciled": 12,
+      "disposition": "completed; negative or no support for primary hypothesis"
+    },
+    {
+      "study": "v82b",
+      "archive": "MHRN-V82-Lerndosis-Rohdaten.zip",
+      "original_review": "review-v82b.json",
+      "review_sha256": "0cc2f3b85638ed1f6f907518ee7675861f8e20d9cf122a4bb56e1c30fd6a96d9",
+      "origin": "external cloud; imported into local MHRN; not a new local run",
+      "EVID": false,
+      "external_peer_review": false,
+      "raw_declared_hashes_verified": 0,
+      "native_returns": 36288,
+      "passing_seeds": 12,
+      "primary_pass": true,
+      "train_episodes": 3456,
+      "probe_episodes": 2592,
+      "raw_seed_returns_reconciled": 12,
+      "disposition": "completed; bounded native supervised associative learning result, not autonomous logic"
+    },
+    {
+      "study": "v82",
+      "archive": "MHRN-V82-Lerndosis-Rohdaten.zip",
+      "original_review": "actual-v82-preflight-supervisor.json",
+      "review_sha256": "7b9e86d624aa56b9060277c66d0ec7fc257d1f89d6e4193501d090e9a585f6d7",
+      "origin": "external cloud; imported only",
+      "disposition": "failed original preflight; no valid experimental measurement",
+      "EVID": false,
+      "external_peer_review": false
+    },
+    {
+      "study": "v83",
+      "archive": "MHRN-V83-Rohdaten.zip",
+      "original_review": "review-v83.json",
+      "review_sha256": "432336a33a71680dc25d36e67de242045dc456be72a4661b62d77d309ea37596",
+      "origin": "external cloud; imported into local MHRN; not a new local run",
+      "EVID": false,
+      "external_peer_review": false,
+      "raw_declared_hashes_verified": 20,
+      "native_returns": 40000,
+      "pairs": 20,
+      "primary_pairs_passed": 20,
+      "primary_outcome": "SUPPORT_BOUNDED_CPU_SELF_PARITY",
+      "disposition": "completed; bounded technical result, not autonomous learning"
+    },
+    {
+      "study": "v84",
+      "archive": "MHRN-V84-Rohdaten.zip",
+      "original_review": "review-v84.json",
+      "review_sha256": "65d943ebc6ac0f9581966160016bc8efd94e84d663f7373db60e47a483121da2",
+      "origin": "external cloud; imported into local MHRN; not a new local run",
+      "EVID": false,
+      "external_peer_review": false,
+      "raw_declared_hashes_verified": 36,
+      "native_returns": 88128,
+      "passing_seeds": 12,
+      "primary_pass": true,
+      "train_episodes": 10368,
+      "probe_episodes": 4320,
+      "disposition": "completed; bounded native supervised associative learning result, not autonomous logic"
+    }
+  ],
+  "archive_count": 9,
+  "crc_members": 889,
+  "inner_sha_verified": 806,
+  "claims_promoted": 0,
+  "new_local_runs": 0
+}

@@ -1,0 +1,11 @@
+{
+  "last_archived_run": 79,
+  "raw_artifact": {
+    "format": "json.gz",
+    "path": "DATA/raw/run-0079-loop_delay_8-seed-120.json.gz",
+    "sha256": "7666aebeabb559c97d2cc8735186211164528749637009d7dc689d2bd39c55e4",
+    "size_bytes": 713,
+    "uncompressed_bytes": 2513
+  },
+  "status": "idle"
+}

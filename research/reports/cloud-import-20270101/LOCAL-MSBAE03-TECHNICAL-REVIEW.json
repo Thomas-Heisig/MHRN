@@ -1,0 +1,36 @@
+{
+  "experiment": "EXP-LOCAL-MSBAE03-20270101",
+  "historical": "EXP-BATCH-20260914074039-92",
+  "manifest_status": "completed_valid",
+  "source_runtime": "MATCH",
+  "local_raw_sha_verified": 12,
+  "historical_raw_sha_verified": 12,
+  "metrics_exact": 12,
+  "conditions": [
+    {
+      "accuracy": 1,
+      "overlap": 1,
+      "mode": "adaptive_roi",
+      "energy": 48
+    },
+    {
+      "accuracy": 0.27083333333333337,
+      "overlap": 0.27083333333333337,
+      "mode": "fixed_center_roi",
+      "energy": 192
+    },
+    {
+      "accuracy": 1,
+      "overlap": 1,
+      "mode": "full_image",
+      "energy": 768
+    },
+    {
+      "accuracy": 0.06944444444444443,
+      "overlap": 0.06944444444444443,
+      "mode": "random_roi",
+      "energy": 48
+    }
+  ],
+  "interpretation": "Peripheral ROI synthetic task, modeled units not joules, canonical SNN not accessed, no evidence of learned visual attention."
+}

@@ -1,0 +1,124 @@
+{
+  "ai_exposure": "none",
+  "ai_interactions": [],
+  "ai_protocol": {
+    "bump_reason": "initial registration",
+    "version": 1
+  },
+  "ai_reproducibility": "R0",
+  "artifacts": {
+    "ai_packet": "analysis/ai_packet.json",
+    "ai_packet_digest": "analysis/ai_packet_digest.json",
+    "current_run": "DATA/current_run.json",
+    "data": "DATA/runs_compact.json",
+    "data_index": "DATA/runs_index.json",
+    "gateway_state": "DATA/gateway_state.json",
+    "preregistration": "preregistrations/PREREG-MSBA-E03.json",
+    "raw_run_index": "DATA/runs_index.json",
+    "report": "report.md",
+    "statistics": "analysis/statistics.json",
+    "workflow": "workflow.json"
+  },
+  "causal_card": {
+    "classification": "PURE",
+    "interaction_ids": [],
+    "roles": []
+  },
+  "causal_taint": "PURE",
+  "config": {
+    "path": "F:\\MHRN\\configs\\learning_experiment.yaml",
+    "sha256": "6f6cd457caf6216c286fee47ef03b529a0b496ed2dd53ee96b85d3b51e7b3a1c"
+  },
+  "created_at": "2027-01-01T01:26:24.183602+00:00",
+  "data_partitions": [],
+  "epistemic_layers": {
+    "data": "DATA artifacts and deterministic statistics are authoritative run outputs",
+    "evid": "not_created; requires semantic validation, clean freeze and human review",
+    "interpretation": "post-hoc AI or human interpretation; never execution input",
+    "ui_state": "operator/dashboard progress only; not a scientific result"
+  },
+  "execution_contract": {
+    "hypothesis_id": "H-MSBA-E03-A",
+    "protocol": "msba_visual_roi_v1",
+    "question_id": "RQ-MSBA-E03",
+    "resolved_runner": "run_msba_e03",
+    "runtime_runner_bytecode_sha256": "ddc3639196e0af5e639126e3cb4e3d7686d83ee6311b31e98fcb3321aadf6889",
+    "runtime_summary_bytecode_sha256": "462bf872a28910b7747790c4aae29f288f6aa5361c27799f0ea52a1fdc09f7a6",
+    "source_runner_bytecode_sha256": "ddc3639196e0af5e639126e3cb4e3d7686d83ee6311b31e98fcb3321aadf6889",
+    "source_runtime_consistency": "MATCH",
+    "source_summary_bytecode_sha256": "462bf872a28910b7747790c4aae29f288f6aa5361c27799f0ea52a1fdc09f7a6",
+    "tick_validation": {
+      "mode": "protocol_defined_internal_trials",
+      "requested_ticks": 48,
+      "status": "NOT_APPLICABLE"
+    },
+    "ticks_requested": 48
+  },
+  "experiment_id": "EXP-LOCAL-MSBAE03-20270101",
+  "experiment_status": "completed",
+  "git": {
+    "branch": "develop",
+    "commit": "b29020a7bbb47a0debb3812cd59c00a281464194",
+    "dirty": true
+  },
+  "hypotheses": [
+    "H-MSBA-E03-A"
+  ],
+  "network_mode": "OFFLINE",
+  "provenance_digests": {
+    "code": "914e1f9f99a8c9bea0644d7f63dbe18630c74fa070773a08e5809d0d5212cd7d",
+    "config": "6f6cd457caf6216c286fee47ef03b529a0b496ed2dd53ee96b85d3b51e7b3a1c",
+    "data": "2de3b6c1a8cc09136445ffa96e0e3eddfaa9b1219e510e105536de8c566ab21a",
+    "prompt": "dd18e473908e7e75b1717c240bac221729ea38753abfd28b701b37b20d5f5e14"
+  },
+  "research_questions": [
+    "RQ-MSBA-E03"
+  ],
+  "research_run_mode": "CONFIRMATORY",
+  "results": {
+    "protocol": "msba_visual_roi_v1",
+    "run_count": 12,
+    "runner": "run_msba_e03",
+    "tick_contract": {
+      "mode": "protocol_defined_internal_trials",
+      "requested_ticks": 48,
+      "status": "NOT_APPLICABLE"
+    },
+    "ticks_requested": 48
+  },
+  "runtime": {
+    "duration_seconds": 0.013590899994596839
+  },
+  "runtime_errors": [],
+  "simulation": {
+    "protocol": "msba_visual_roi_v1",
+    "seed": 101,
+    "seeds": [
+      101,
+      102,
+      103
+    ],
+    "ticks": 48
+  },
+  "software": {
+    "brain5d_version": "0.6.0a9",
+    "os": "Windows 11",
+    "python": "3.13.14"
+  },
+  "source_freeze_sha": "f51de540222707fc0127bba17074472e465a39262e9ce0f9a1923381ddd78a52",
+  "timestamp": "2027-01-01T02:26:24.183593",
+  "validity": {
+    "fatal_error_count": 0,
+    "reason": null,
+    "runtime_error_count": 0,
+    "valid": true
+  },
+  "workflow_submission": {
+    "lineage": null,
+    "protocol": "msba_visual_roi_v1",
+    "requested_seeds": "101-103",
+    "requested_ticks": 48,
+    "scientific_evidence": false,
+    "source_freeze_commit": null
+  }
+}

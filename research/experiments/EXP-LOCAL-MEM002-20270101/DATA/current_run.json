@@ -1,0 +1,11 @@
+{
+  "last_archived_run": 11,
+  "raw_artifact": {
+    "format": "json.gz",
+    "path": "DATA/raw/run-0011-memory_time_shuffled-seed-103.json.gz",
+    "sha256": "9b9d239187e558d96cf045d6f4b396d1c6d457d9c38787d1390c2e70e0b4dbb0",
+    "size_bytes": 440,
+    "uncompressed_bytes": 587
+  },
+  "status": "idle"
+}

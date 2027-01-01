@@ -1,0 +1,133 @@
+{
+  "ai_exposure": "none",
+  "ai_interactions": [],
+  "ai_protocol": {
+    "bump_reason": "initial registration",
+    "version": 1
+  },
+  "ai_reproducibility": "R0",
+  "artifacts": {
+    "ai_packet": "analysis/ai_packet.json",
+    "ai_packet_digest": "analysis/ai_packet_digest.json",
+    "current_run": "DATA/current_run.json",
+    "data": "DATA/runs_compact.json",
+    "data_index": "DATA/runs_index.json",
+    "preregistration": "preregistrations/operational/cognition_bundle_v1.json",
+    "raw_run_index": "DATA/runs_index.json",
+    "report": "report.md",
+    "statistics": "analysis/statistics.json",
+    "workflow": "workflow.json"
+  },
+  "causal_card": {
+    "classification": "PURE",
+    "interaction_ids": [],
+    "roles": []
+  },
+  "causal_taint": "PURE",
+  "config": {
+    "path": "F:\\MHRN\\configs\\learning_experiment.yaml",
+    "sha256": "6f6cd457caf6216c286fee47ef03b529a0b496ed2dd53ee96b85d3b51e7b3a1c"
+  },
+  "created_at": "2027-01-01T01:36:44.615091+00:00",
+  "data_partitions": [],
+  "epistemic_layers": {
+    "data": "DATA artifacts and deterministic statistics are authoritative run outputs",
+    "evid": "not_created; requires semantic validation, clean freeze and human review",
+    "interpretation": "post-hoc AI or human interpretation; never execution input",
+    "ui_state": "operator/dashboard progress only; not a scientific result"
+  },
+  "execution_contract": {
+    "hypothesis_id": "H-WM-001-A",
+    "protocol": "world_model_prediction_v1",
+    "question_id": "RQ-WM-001",
+    "resolved_runner": "run_world_model_prediction",
+    "runtime_runner_bytecode_sha256": "f35e4b3f2d5a139a05e923746604a08013d7ffcd9834bc5b83606dee973fef1c",
+    "runtime_summary_bytecode_sha256": "462bf872a28910b7747790c4aae29f288f6aa5361c27799f0ea52a1fdc09f7a6",
+    "source_runner_bytecode_sha256": "f35e4b3f2d5a139a05e923746604a08013d7ffcd9834bc5b83606dee973fef1c",
+    "source_runtime_consistency": "MATCH",
+    "source_summary_bytecode_sha256": "462bf872a28910b7747790c4aae29f288f6aa5361c27799f0ea52a1fdc09f7a6",
+    "tick_validation": {
+      "mode": "protocol_defined_internal_trials",
+      "requested_ticks": 48,
+      "status": "NOT_APPLICABLE"
+    },
+    "ticks_requested": 48
+  },
+  "execution_semantics": {
+    "automatic_evidence_promotion": false,
+    "claim_scope": "component_engineering_screen_not_snn_learning",
+    "direct_test_of_hypothesis": true,
+    "external_review": "external_review/INTEGRATION.md",
+    "human_assessment": "not_recorded",
+    "kind": "functional_experiment",
+    "scientific_evidence": false,
+    "snn_involved": false
+  },
+  "experiment_id": "EXP-LOCAL-WM001-20270101",
+  "experiment_status": "completed",
+  "git": {
+    "branch": "develop",
+    "commit": "b29020a7bbb47a0debb3812cd59c00a281464194",
+    "dirty": true
+  },
+  "hypotheses": [
+    "H-WM-001-A"
+  ],
+  "network_mode": "OFFLINE",
+  "provenance_digests": {
+    "code": "914e1f9f99a8c9bea0644d7f63dbe18630c74fa070773a08e5809d0d5212cd7d",
+    "config": "6f6cd457caf6216c286fee47ef03b529a0b496ed2dd53ee96b85d3b51e7b3a1c",
+    "data": "028f958e1dac381e5f4e5080f50dce243100801571350702aab54fd5b7391c4a",
+    "prompt": "dd18e473908e7e75b1717c240bac221729ea38753abfd28b701b37b20d5f5e14"
+  },
+  "research_questions": [
+    "RQ-WM-001"
+  ],
+  "research_run_mode": "EXPLORATORY",
+  "results": {
+    "protocol": "world_model_prediction_v1",
+    "run_count": 12,
+    "runner": "run_world_model_prediction",
+    "tick_contract": {
+      "mode": "protocol_defined_internal_trials",
+      "requested_ticks": 48,
+      "status": "NOT_APPLICABLE"
+    },
+    "ticks_requested": 48
+  },
+  "runtime": {
+    "duration_seconds": 0.019555999897420406
+  },
+  "runtime_errors": [],
+  "simulation": {
+    "protocol": "world_model_prediction_v1",
+    "seed": 101,
+    "seeds": [
+      101,
+      102,
+      103
+    ],
+    "ticks": 48
+  },
+  "software": {
+    "brain5d_version": "0.6.0a9",
+    "os": "Windows 11",
+    "python": "3.13.14"
+  },
+  "source_freeze_sha": "abf172036972aa0c04b8707f0635c290062c90b5b65ab4e709e7f76320b2d5c8",
+  "timestamp": "2027-01-01T02:36:44.615081",
+  "validity": {
+    "fatal_error_count": 0,
+    "reason": null,
+    "runtime_error_count": 0,
+    "valid": true
+  },
+  "workflow_submission": {
+    "lineage": null,
+    "protocol": "world_model_prediction_v1",
+    "requested_seeds": "101-103",
+    "requested_ticks": 48,
+    "scientific_evidence": false,
+    "source_freeze_commit": null
+  }
+}

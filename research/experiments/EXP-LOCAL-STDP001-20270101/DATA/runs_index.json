@@ -1,0 +1,37 @@
+{
+  "run_count": 3,
+  "runs": [
+    {
+      "condition": "registered_pair_timing_curve",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0000-registered_pair_timing_curve-seed-101.json.gz",
+      "run_index": 0,
+      "seed": 101,
+      "sha256": "19df8b5cf5caef33b4a7ff841440d76e66cb2997d92a11b15cae1e6515be879b",
+      "size_bytes": 863,
+      "uncompressed_bytes": 2940
+    },
+    {
+      "condition": "registered_pair_timing_curve",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0001-registered_pair_timing_curve-seed-102.json.gz",
+      "run_index": 1,
+      "seed": 102,
+      "sha256": "c7960fcc10b1c3e82a1ecab482ca2f546f87263505251e3e397621e4cab7dd22",
+      "size_bytes": 862,
+      "uncompressed_bytes": 2940
+    },
+    {
+      "condition": "registered_pair_timing_curve",
+      "format": "json.gz",
+      "path": "DATA/raw/run-0002-registered_pair_timing_curve-seed-103.json.gz",
+      "run_index": 2,
+      "seed": 103,
+      "sha256": "d4352029d212f59bef9d09525b73c0609a4a9c3983696a0e35f9ddf80b754f7a",
+      "size_bytes": 862,
+      "uncompressed_bytes": 2940
+    }
+  ],
+  "schema_version": "2.0",
+  "storage_policy": "immutable_raw_runs_plus_compact_current_experiment"
+}
