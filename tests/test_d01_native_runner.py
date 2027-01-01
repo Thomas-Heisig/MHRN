@@ -101,3 +101,55 @@ def test_progress_markers_are_immutable_and_exclusive(tmp_path):
     assert json.loads(markers[1].read_text())["completed_training_episodes"] == 40
     with pytest.raises(FileExistsError):
         runner._write_once(markers[0], {"attempt": "overwrite"})
+
+
+def test_freeze_is_exact_and_consumed_receipt_cannot_launch(tmp_path, monkeypatch):
+    identity = {"commit": "synthetic", "tree": "synthetic", "files_sha256": {}}
+    verified = {
+        "schema": runner.VERIFICATION_SCHEMA,
+        "source": identity,
+        "junit": "synthetic.xml",
+        "test_source_recorded_by_operator": "synthetic",
+    }
+    monkeypatch.setattr(runner, "source_identity", lambda: identity)
+    monkeypatch.setattr(runner, "verification_receipt", lambda *args: verified)
+    monkeypatch.setattr(runner, "_host", lambda: None)
+    receipt = tmp_path / "qa.json"
+    runner._write_once(receipt, verified)
+    frozen = tmp_path / "frozen.json"
+    frozen_sha = runner.freeze(receipt, frozen)
+    assert runner.validate_frozen(frozen, frozen_sha)["source"] == identity
+    with pytest.raises(ValueError, match="SHA mismatch"):
+        runner.validate_frozen(frozen, "0" * 64)
+    with pytest.raises(FileExistsError):
+        runner.freeze(receipt, frozen)
+    runner._write_once(frozen.with_suffix(".json.consumed.json"), {"test_only": True})
+    out = tmp_path / "EXP-LOCAL-D01-test"
+    with pytest.raises(ValueError, match="already consumed"):
+        runner.run(frozen, frozen_sha, out)
+    assert not out.exists()
+
+
+def test_single_zero_control_fixture_writes_and_recounts_real_raw_receipt(
+    tmp_path, monkeypatch
+):
+    seed = plan.SEEDS[0]
+    case = plan.training_cases(seed)[0]
+    h = plan.holdout_cases(seed)[0]
+    monkeypatch.setattr(plan, "training_cases", lambda _: (case,))
+    monkeypatch.setattr(plan, "holdout_cases", lambda _: (h,))
+    monkeypatch.setattr(plan, "HOLDOUT_EPISODES", 1)
+    monkeypatch.setattr(runner.Monitor, "resource", lambda self: {"test_only": True})
+    (tmp_path / "arms").mkdir()
+    (tmp_path / "progress").mkdir()
+    m = runner.Monitor(tmp_path, 0.0)
+    score, _ = runner.run_arm(tmp_path, "XOR", seed, "zero", (), m)
+    assert score.valid and score.trials == 1
+    arm = tmp_path / "arms" / f"XOR-{seed}-zero"
+    assert (arm / "observations.jsonl.gz").is_file()
+    assert not (arm / "observations.jsonl.gz.partial").exists()
+    assert (
+        json.loads((arm / "receipt.json").read_text())["classification"]
+        == "LOCAL_DATA_CANDIDATE_REQUIRES_REVIEW"
+    )
+    assert m.completed_training == m.completed_holdout == m.completed_arms == 1

@@ -7,7 +7,7 @@ import json
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-from src.dashboard.network_design_api import post_design
+from src.dashboard.network_design_api import get_design, post_design
 from src.playground.network_configurator import (
     configuration_catalog,
     validate_network_plan,
@@ -97,6 +97,8 @@ class PreviewHandler(BaseHTTPRequestHandler):
             return self._json(200, {"graph": example_graph(), "frame": example_frame()})
         if self.path == "/api/network-design/benchmark/catalog":
             return self._json(200, capability_catalog())
+        if self.path == "/api/network-design/d01/progress":
+            return self._json(200, get_design("d01/progress"))
         if self.path == "/api/network-design/catalog":
             return self._json(200, configuration_catalog())
         return self._json(404, {"error": "unknown endpoint"})

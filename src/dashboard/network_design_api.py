@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 from typing import Any, cast
 
+from src.dashboard.d01_local_progress import local_d01_progress
 from src.playground.native_hidden_preview import run_hidden
 from src.playground.network_configurator import (
     configuration_catalog,
@@ -32,6 +33,8 @@ PREFIX = "/api/network-design/"
 def get_design(operation: str) -> dict[str, Any] | None:
     if operation == "catalog":
         return configuration_catalog()
+    if operation == "d01/progress":
+        return local_d01_progress()
     if operation == "benchmark/catalog":
         return capability_catalog()
     if operation == "gate/catalog":

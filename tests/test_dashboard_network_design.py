@@ -220,3 +220,27 @@ def test_native_hidden_core_http_contract_isolated_and_hash_bound():
         server.shutdown()
         server.server_close()
         worker.join(timeout=5)
+
+
+def test_d01_progress_http_is_loopback_read_only(monkeypatch):
+    monkeypatch.delenv("MHRN_D01_LIVE_PATH", raising=False)
+    store = DashboardStateStore()
+    server = DashboardServer(("127.0.0.1", 0), store, None, None)
+    worker = Thread(target=server.serve_forever, daemon=True)
+    worker.start()
+    try:
+        status, payload = request_json(
+            server, "GET", "/api/network-design/d01/progress"
+        )
+        assert (
+            status == 200
+            and payload["status"] == "NOT_CONFIGURED"
+            and payload["launch_allowed"] is False
+        )
+        status, _ = request_json(server, "POST", "/api/network-design/d01/progress", {})
+        assert status == 404
+        assert store.snapshot().experiment_state.active_session is None
+    finally:
+        server.shutdown()
+        server.server_close()
+        worker.join(timeout=5)
