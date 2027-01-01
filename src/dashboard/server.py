@@ -134,6 +134,7 @@ from .observation_identity import (
 )
 from .openapi_contract import build_openapi_contract
 from .operator_bridge import OperatorBridge
+from .network_design_api import PREFIX as NETWORK_DESIGN_PREFIX, get_design, post_design
 from .playground_api import (
     PlaygroundBusyError,
     PlaygroundRateLimitError,
@@ -398,6 +399,17 @@ class DashboardRequestHandler(BaseHTTPRequestHandler):
 
             if path in {"/openapi.json", "/api/openapi.json"}:
                 self._send_json(build_openapi_contract())
+                return
+
+            if path.startswith(NETWORK_DESIGN_PREFIX):
+                if not self._model_lab_local_only():
+                    self._send_json({"error": "Network design is local-only"}, HTTPStatus.FORBIDDEN)
+                    return
+                design_get = get_design(path.removeprefix(NETWORK_DESIGN_PREFIX)) if not query else None
+                if design_get is None:
+                    self._send_api_not_found(path)
+                else:
+                    self._send_json(cast(Mapping[str, JSONValue], design_get))
                 return
 
             if path.startswith("/api/model-lab/"):
@@ -943,6 +955,29 @@ class DashboardRequestHandler(BaseHTTPRequestHandler):
             # ----------------------------------------------------------------
             # Playground API — non-canonical, non-evidential
             # ----------------------------------------------------------------
+
+            if path.startswith(NETWORK_DESIGN_PREFIX):
+                if not self._model_lab_local_only():
+                    self._send_json({"error": "Network design is local-only"}, HTTPStatus.FORBIDDEN)
+                    return
+                if parsed.query:
+                    self._send_api_not_found(path)
+                    return
+                operation = path.removeprefix(NETWORK_DESIGN_PREFIX)
+                if operation == "gate/trace" and self.dashboard_server.dashboard_state.snapshot().experiment_state.active_session is not None:
+                    self._send_json({"error": "Active experiment session; trace paused"}, HTTPStatus.CONFLICT)
+                    return
+                body_design = self._read_json_object()
+                try:
+                    design_post = post_design(operation, body_design)
+                except (KeyError, TypeError, ValueError, OverflowError) as exc:
+                    self._send_json({"error": str(exc), "scientific_evidence": False}, HTTPStatus.BAD_REQUEST)
+                    return
+                if design_post is None:
+                    self._send_api_not_found(path)
+                else:
+                    self._send_json(cast(Mapping[str, JSONValue], design_post))
+                return
 
             if path.startswith("/api/model-lab/"):
                 if not self._model_lab_local_only():

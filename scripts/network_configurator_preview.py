@@ -40,33 +40,33 @@ class PreviewHandler(BaseHTTPRequestHandler):
     def do_GET(self) -> None:
         if not self._local():
             return self._json(403, {"error": "loopback only"})
-        if self.path == "/":
+        if self.path in ("/", "/network-configurator-preview.html"):
             return self._respond(200, HTML.read_bytes(), "text/html; charset=utf-8")
-        if self.path == "/gates":
+        if self.path in ("/gates", "/signal-gate-room.html"):
             return self._respond(200, (HTML.parent / "signal-gate-room.html").read_bytes(), "text/html; charset=utf-8")
-        if self.path == "/api/gate/catalog":
+        if self.path == "/api/network-design/gate/catalog":
             return self._json(200, gate_catalog())
-        if self.path == "/api/gate/learning-example":
+        if self.path == "/api/network-design/gate/learning-example":
             return self._json(200, {"graph": learning_example_graph(), "frame": learning_example_frame()})
-        if self.path == "/api/gate/example":
+        if self.path == "/api/network-design/gate/example":
             return self._json(200, {"graph": example_graph(), "frame": example_frame()})
-        if self.path == "/api/catalog":
+        if self.path == "/api/network-design/catalog":
             return self._json(200, configuration_catalog())
         return self._json(404, {"error": "unknown endpoint"})
 
     def do_POST(self) -> None:
         if not self._local():
             return self._json(403, {"error": "loopback only"})
-        if self.path not in ("/api/validate", "/api/gate/compile", "/api/gate/trace"):
+        if self.path not in ("/api/network-design/validate", "/api/network-design/gate/compile", "/api/network-design/gate/trace"):
             return self._json(404, {"error": "no execution endpoint"})
         try:
             length = int(self.headers.get("Content-Length", "0"))
             if not 0 < length <= MAX_BODY:
                 raise ValueError("invalid request size")
             plan = json.loads(self.rfile.read(length))
-            if self.path == "/api/gate/compile":
+            if self.path == "/api/network-design/gate/compile":
                 receipt = compile_graph(plan)
-            elif self.path == "/api/gate/trace":
+            elif self.path == "/api/network-design/gate/trace":
                 receipt = run_reference(plan["graph"], plan["frames"])
             else:
                 receipt = validate_network_plan(plan)
