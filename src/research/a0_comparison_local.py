@@ -211,7 +211,17 @@ def _active(path: Path, row: dict[str, Any]) -> None:
     # Transient monitor only; immutable arm receipts/raw data are never overwritten.
     tmp = path.with_suffix(".tmp")
     authority.write_exclusive(tmp, row)
-    os.replace(tmp, path)
+    # Windows readers can briefly deny deletion of the previous monitor file.
+    # Retry only this atomic metadata publication, never an arm or its raw data.
+    # The original arm/campaign clocks keep running, and persistent errors fail closed.
+    for attempt in range(26):
+        try:
+            os.replace(tmp, path)
+            return
+        except PermissionError as exc:
+            if getattr(exc, "winerror", None) not in (5, 32, 33) or attempt == 25:
+                raise
+            time.sleep(0.01)
 
 
 def _receipt(
