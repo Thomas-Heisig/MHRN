@@ -5,8 +5,8 @@
 The canonical ResearchRegistry remains authoritative. Historical/design references and test-only fixtures are listed with explicit reasons; an unknown missing identifier fails CI.
 
 ## Summary
-- Question references: 6134
-- Hypothesis references: 4610
+- Question references: 6137
+- Hypothesis references: 4613
 - Missing questions: 27
 - Missing hypotheses: 24
 - Registry link issues: 0

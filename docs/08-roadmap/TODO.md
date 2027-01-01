@@ -156,8 +156,14 @@ records runner changes separately; the historical audit is not a current run.
   do not retroactively reclassify SNN005, V82b or V84, or promote EVID automatically.
   Candidate engineering implementation: [proposal](../../research/proposals/PROPOSED-GEN001-V2.json) and
   [native episode evaluator](../../src/research/generalization_episode_v2.py).
-  The proposed seed range is blocked and only six-episode tiny synthetic QA
-  fixtures are callable; no formal runner registration or scientific result.
+  The [review package](../../research/proposals/PROPOSED-GEN001-V2-review.md)
+  materializes all 20 exact seed schedules, freezes the complete parameter
+  candidate and prespecifies paired descriptive/conditional analyses. The
+  public fixture path remains limited to six tiny synthetic episodes. The
+  separate protected local worker requires genuine source-bound CI/Gates A–C,
+  explicit human plan review and a one-use THOMAS-PC authorization outside
+  Git; none is issued by this candidate. No registered scientific runner,
+  claim of confirmatory inference, or scientific result.
 - [x] Complete the separate plastic-network benchmark package and lower-bound
   Stage-3 stability/throughput point. The 10k-neuron/100k-synapse 100-epoch
   run, preflight, real LearningEngine hooks, snapshots and provenance are

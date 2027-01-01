@@ -14,7 +14,7 @@ import itertools
 import json
 import math
 import random
-from collections.abc import Mapping, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from dataclasses import asdict, dataclass
 from typing import Any, Literal, cast
 
@@ -221,6 +221,7 @@ class EpisodeObservation:
     expected_output: int
     scale: float
     cue_sha256: str
+    config_sha256: str
     input_node_ids: tuple[int, ...]
     output_node_ids: tuple[int, ...]
     state_before_sha256: str
@@ -336,7 +337,46 @@ def _weights(
     return tuple(result)
 
 
-def observe_episode(
+def _finite_runtime(network: NeuralNetwork) -> None:
+    """Reject non-finite state anywhere, not merely the two observed outputs."""
+    _require(
+        all(
+            math.isfinite(value)
+            for neuron in network.neurons.values()
+            for value in (
+                neuron.v,
+                neuron.u,
+                neuron.energy,
+                neuron.threshold_adaptation,
+                neuron.last_external_current,
+                neuron.last_synaptic_current,
+                neuron.pre_trace,
+                neuron.post_trace,
+                neuron.firing_rate_estimate,
+            )
+        ),
+        "non-finite native neuron state",
+    )
+    _require(
+        all(
+            math.isfinite(syn.weight) and math.isfinite(syn.eligibility)
+            for connections in network.synapses.values()
+            for syn in connections
+        ),
+        "non-finite native synapse state",
+    )
+    _require(
+        all(
+            math.isfinite(event.weight)
+            for slot in network.event_slots
+            for event in slot
+        )
+        and all(math.isfinite(value) for value in network.pending_currents.values()),
+        "non-finite native event or input state",
+    )
+
+
+def _observe_episode_core(
     config: Mapping[str, Any],
     plan: EpisodePlan,
     episode: Episode,
@@ -351,7 +391,6 @@ def observe_episode(
     networks with frozen weight vectors and **no attached learning engine**.
     """
     plan.validate()
-    _require_fixture_scope(plan)
     _require(episode in plan.episodes, "episode outside manifest")
     training = arm is not None
     _require(arm in ARMS or arm is None, "unknown arm")
@@ -367,6 +406,7 @@ def observe_episode(
     learning = LearningEngine(network, cfg) if training else None
     if learning is not None:
         learning.attach()
+    _finite_runtime(network)
     weight_before = _weights(network, inputs, outputs)
     before = _state(network, cfg_sha, learning)
     pulses = episode.realized(scale)
@@ -394,6 +434,7 @@ def observe_episode(
                 Pulse(tick, channel, current) for channel, current in events
             )
             result = network.step()
+            _finite_runtime(network)
             _require(
                 result.tick == tick and result.external_injection_count == len(batch),
                 "actual tick/input count mismatch",
@@ -434,6 +475,7 @@ def observe_episode(
                     learning.reset_state()  # same exposure and reward, no eligibility pairing
                 learning.set_reward(plan.reward, result.tick)
                 reward_submission = (result.tick, plan.reward)
+        _finite_runtime(network)
         weights_after = _weights(network, inputs, outputs)
         after = _state(network, cfg_sha, learning)
         stats = learning.stats if learning is not None else None
@@ -462,6 +504,7 @@ def observe_episode(
             episode.expected_output,
             scale,
             cue_sha,
+            cfg_sha,
             inputs,
             outputs,
             before,
@@ -482,9 +525,60 @@ def observe_episode(
             stats.rewards_received if stats else 0,
             stats.reward_weight_updates if stats else 0,
         )
+    except Exception as exc:
+        partial: dict[str, Any] = {
+            "episode_id": episode.episode_id,
+            "partition": episode.partition,
+            "expected_output": episode.expected_output,
+            "scale": scale,
+            "planned_cue_sha256": episode.stimulus_sha256(scale),
+            "config_sha256": cfg_sha,
+            "input_node_ids": inputs,
+            "output_node_ids": outputs,
+            "state_before_sha256": before,
+            "weights_before": weight_before,
+            "reward_submission": reward_submission,
+            "delivered_prefix": [asdict(p) for p in delivered],
+            "trace_prefix": [asdict(row) for row in trace],
+            "error_type": type(exc).__name__,
+            "error": str(exc),
+        }
+        try:
+            partial["state_at_failure_sha256"] = _state(network, cfg_sha, learning)
+            partial["weights_at_failure"] = _weights(network, inputs, outputs)
+        except Exception as capture_error:
+            partial["failure_capture_error"] = type(capture_error).__name__
+        # Do not invent state or normalize invalid numerical values into valid DATA.
+        try:
+            partial["trace_prefix_sha256"] = _digest(partial["trace_prefix"])
+        except ValueError:
+            partial["trace_prefix_sha256"] = None
+        raise EpisodeIntegrityError(str(exc), partial) from exc
     finally:
         if learning is not None:
             learning.detach()
+
+
+class EpisodeIntegrityError(ValueError):
+    """Retain the actual available prefix of an invalid native episode."""
+
+    def __init__(self, message: str, partial: dict[str, Any]) -> None:
+        super().__init__(message)
+        self.partial = partial
+
+
+def observe_episode(
+    config: Mapping[str, Any],
+    plan: EpisodePlan,
+    episode: Episode,
+    weights: Weights,
+    *,
+    arm: Arm | None = None,
+    scale: float = 1.0,
+) -> EpisodeObservation:
+    """Public primitive remains limited to the small engineering fixture scope."""
+    _require_fixture_scope(plan)
+    return _observe_episode_core(config, plan, episode, weights, arm=arm, scale=scale)
 
 
 @dataclass(frozen=True, slots=True)
@@ -775,42 +869,82 @@ def reduce_observed_seed(
     return decision
 
 
-def _evaluate_seed(
-    config: Mapping[str, Any], plan: EpisodePlan
+def _evaluate_seed_core(
+    config: Mapping[str, Any],
+    plan: EpisodePlan,
+    emit: Callable[[dict[str, Any]], None],
 ) -> tuple[dict[Arm, ArmObservations], dict[str, Any]]:
-    """Shared complete native episode evaluation; not a registered execution path."""
+    """Internal episode evaluator: only guarded fixture/consumed-owner entrypoints use it."""
     plan.validate()
-    _require_fixture_scope(plan)
     initial = float(config.get("learning_experiment", {}).get("initial_weight", 0.05))
     initial_weights = (initial,) * (plan.channels * 2)
     test_set = _test_set(plan)
+
+    def record(
+        role: str,
+        episode: Episode,
+        weights: Weights,
+        *,
+        owner_arm: Arm | None = None,
+        scale: float = 1.0,
+    ) -> EpisodeObservation:
+        try:
+            result = _observe_episode_core(
+                config,
+                plan,
+                episode,
+                weights,
+                arm=owner_arm if role == "training" else None,
+                scale=scale,
+            )
+        except EpisodeIntegrityError as exc:
+            emit(
+                {
+                    "role": "invalid",
+                    "attempted_role": role,
+                    "arm": owner_arm,
+                    "partial": exc.partial,
+                }
+            )
+            raise
+        emit({"role": role, "arm": owner_arm, "observation": asdict(result)})
+        return result
+
     baseline = tuple(
-        observe_episode(config, plan, ep, initial_weights, scale=scale)
-        for ep, scale in test_set
+        record("baseline", ep, initial_weights, scale=scale) for ep, scale in test_set
     )
     results: dict[Arm, ArmObservations] = {}
     for arm in ARMS:
         weights = initial_weights
         training: list[EpisodeObservation] = []
         for episode in plan.partition("train"):
-            record = observe_episode(config, plan, episode, weights, arm=arm)
-            training.append(record)
-            weights = record.weights_after
+            observation = record("training", episode, weights, owner_arm=arm)
+            training.append(observation)
+            weights = observation.weights_after
         evaluated = tuple(
-            observe_episode(config, plan, ep, weights, scale=scale)
+            record("evaluated", ep, weights, owner_arm=arm, scale=scale)
             for ep, scale in test_set
         )
-        diagnostic = observe_episode(config, plan, plan.partition("train")[0], weights)
+        diagnostic = record(
+            "diagnostic", plan.partition("train")[0], weights, owner_arm=arm
+        )
         results[arm] = ArmObservations(
             arm, tuple(training), baseline, evaluated, diagnostic, weights
         )
     return results, reduce_observed_seed(plan, results)
 
 
+def _evaluate_seed(
+    config: Mapping[str, Any], plan: EpisodePlan
+) -> tuple[dict[Arm, ArmObservations], dict[str, Any]]:
+    _require_fixture_scope(plan)
+    return _evaluate_seed_core(config, plan, lambda _event: None)
+
+
 def _require_fixture_scope(plan: EpisodePlan) -> None:
-    # This draft cannot execute a scientific-size or proposed-seed plan, even
-    # through its episode primitive. The future reviewed activation must bind
-    # an exact source and preregistration before relaxing this fixture envelope.
+    # Public fixture entry cannot execute scientific-size or proposed-seed
+    # plans. The separate one-use protected local worker verifies reviewed
+    # authority, exact source/current gates and the complete reviewed plan.
     if not (
         0 <= plan.seed <= 1000
         and plan.channels <= 4
