@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
   "status": "verified",
-  "test_run_head": "b76878ddb4efc56851fe0358e332ce6b3ed8b210",
-  "tested_commit": "b76878ddb4efc56851fe0358e332ce6b3ed8b210",
-  "tested_tree_digest": "342ef36e8df79ad5843987354e19f20c8fb18dab03fbe7a2d0d2d3eff52afe85",
+  "test_run_head": "caa5511f2d66eb9bde75586c858f9bf25eafd9ec",
+  "tested_commit": "caa5511f2d66eb9bde75586c858f9bf25eafd9ec",
+  "tested_tree_digest": "79ae6da914baadda431f39d5aaf594cf29e7e2e7d2ad907ded97f6022298e788",
   "scope": "restore_determinism",
   "scope_digest": "68f120cf26f71c767abd0e9affa1355f0a06cd24c583ec27df47df6deed946f0",
-  "timestamp": "2027-01-01T15:29:52+0000",
+  "timestamp": "2027-01-01T16:20:41+0000",
   "python": "3.13.18",
   "test_files": [
     "tests/test_rng_persistence.py",

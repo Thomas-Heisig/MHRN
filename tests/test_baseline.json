@@ -1,7 +1,7 @@
 {
   "schema_version": 3,
-  "tested_commit": "b76878ddb4efc56851fe0358e332ce6b3ed8b210",
-  "tested_tree_digest": "342ef36e8df79ad5843987354e19f20c8fb18dab03fbe7a2d0d2d3eff52afe85",
+  "tested_commit": "caa5511f2d66eb9bde75586c858f9bf25eafd9ec",
+  "tested_tree_digest": "79ae6da914baadda431f39d5aaf594cf29e7e2e7d2ad907ded97f6022298e788",
   "tree_digest_paths": [
     "src/",
     "configs/",
@@ -12,20 +12,20 @@
   "tree_digest_excludes": [
     "tests/test_baseline.json"
   ],
-  "timestamp": "2027-01-01T15:29:36.454804+00:00",
+  "timestamp": "2027-01-01T16:20:31.143846+00:00",
   "python": "3.13.18",
-  "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
+  "platform": "Linux-7.0.0-1021-aws-x86_64-with-glibc2.43",
   "source_unchanged_during_run": true,
   "full_collection": {
     "status": "passed",
-    "collected": 2861,
+    "collected": 2863,
     "collection_errors": 0
   },
   "full_suite": {
     "command": "python -m pytest tests/ -q -ra -p scripts.baseline_nodeids --junitxml=<temporary-report>",
     "status": "passed",
     "exit_code": 0,
-    "passed": 2791,
+    "passed": 2793,
     "failed": 0,
     "errors": 0,
     "skipped": 70,
@@ -106,14 +106,14 @@
   },
   "node_receipt": {
     "schema_version": 1,
-    "tested_commit": "b76878ddb4efc56851fe0358e332ce6b3ed8b210",
-    "tested_tree_digest": "342ef36e8df79ad5843987354e19f20c8fb18dab03fbe7a2d0d2d3eff52afe85",
-    "scope_digest": "b986f28feb5efc0d8911d7b5ba8b41aaddfb9f13eee46a92d7d310474e6205ce",
+    "tested_commit": "caa5511f2d66eb9bde75586c858f9bf25eafd9ec",
+    "tested_tree_digest": "79ae6da914baadda431f39d5aaf594cf29e7e2e7d2ad907ded97f6022298e788",
+    "scope_digest": "aeb2eab9aa1ba61b8ba6286055cf450c0e19d0f3555faa7df27a9ca3090f907f",
     "clean_input": true,
     "source_unchanged_during_run": true,
     "command": "python -m pytest tests/ -q -ra -p scripts.baseline_nodeids --junitxml=<temporary-report>",
     "selection": "complete tests/; no filters or ignored paths",
-    "junit_sha256": "2d9ac26d50a5dea9c54124ea821bfc49d5fd226ffbe5339f739145589f148413",
+    "junit_sha256": "18727cb76117e2f648c616c87c4377a5a687d0caf82284b9d17ed0a2726bdddb",
     "nodes": [
       {
         "node_id": "tests/test_5d_matched_r2.py::test_exhausted_budget_stops_before_spawning",
@@ -5931,7 +5931,17 @@
         "skip_reason": ""
       },
       {
+        "node_id": "tests/test_gen001_v2_local.py::test_actual_supervisor_process_chain",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
         "node_id": "tests/test_gen001_v2_local.py::test_complete_fixed_sequence_synthetic_not_evidence",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_gen001_v2_local.py::test_exact_venv_redirector_guard",
         "outcome": "passed",
         "skip_reason": ""
       },
@@ -14422,7 +14432,7 @@
       }
     ]
   },
-  "node_receipt_sha256": "bdb8a4534c458000a14023935f23e9f88a582029c3e6973f674a12420da26576",
+  "node_receipt_sha256": "5b4eec04d023b0f9ac2aff56fa70dd03f355bd896ee17d9f1496fd0924e0fb2d",
   "source_files": {
     "src/__init__.py": "d4338ff560ef4f0b3c7ef71a523cb7ed096448286b8643966ec94af43b8ffb6e",
     "src/acceleration/__init__.py": "9d5d763130bcdf7508bcc01ca025dd7f25d3f06501a6a6d4b76f52bb0f4eddf2",
@@ -14856,7 +14866,7 @@
     "src/research/followup_experiments.py": "d295c4f9d98e00e8d66a9ea2e59e140571519d2794fc8990b3ef12ac035e3768",
     "src/research/gen001_v2_authority.py": "659d9464cb4262e13c17796a709b26d6849e96cf165a7bfbe4b2335be5c91ddd",
     "src/research/gen001_v2_execution.py": "c553c3d6e6ebdfc77ce8e3f7e4fe2bc4e449674ed6d85097285d3c2ed74cac56",
-    "src/research/gen001_v2_local.py": "b26bfcf15269634294082769330d8ac49ef2f131ee9f71f9a9bfa939a043fbfa",
+    "src/research/gen001_v2_local.py": "e9d58466d3d8b6f03a7f3987468ba8c4aeab1730060eae54cb07f314d88794b7",
     "src/research/gen001_v2_plan.py": "9ef8e6741ebe8a32c99187d40a6e604ccac42f06cb521dd7b377a33073363b83",
     "src/research/generalization_episode_v2.py": "033611d011b0fe7b2b03952395f7ce1d589da2c929b203b1d59293315baa4ed6",
     "src/research/literature_registry.py": "c2a311a9a7d2e8a6660dae24847e77b2d0d8272fe7b26562108e7520480304f5",
@@ -15168,7 +15178,7 @@
     "tests/test_gateway_runtime.py": "0ae6ec1951ac274936b8b3c690fec98a226d9232ec51ab46f8515282f5ec4fcb",
     "tests/test_gen001_v2_authority.py": "a1653ee5ed89a9be73f2b8da432b7cb8863a7840333bc763698d6b2a0563c613",
     "tests/test_gen001_v2_execution.py": "24c566cfcaf4d0a6dcc3745fe5ca778737ec62294a500baa69fdb9ba3dc2d126",
-    "tests/test_gen001_v2_local.py": "2822382e765d2289e60cd2db2a4986c0d8442d2e595dbd3f26b4b4dda4629a02",
+    "tests/test_gen001_v2_local.py": "b81848e41961c253200d81f0ba703847a965830e85ea9c3ff74c7d37f267038b",
     "tests/test_gen001_v2_plan.py": "0ba8387b70ec44837470744297fc939ca53ae8ba9d11a0fa97aeaf52081a0ea5",
     "tests/test_generalization_episode_v2.py": "22664dd0d3e611009bf6afed24e16f0d4b6b22b9f0bb84087353cfee8237c352",
     "tests/test_golden_chain.py": "e6beaefb0fb66b6dc6e670b8309a43f7ab91b33641cc3e7baec2f5a61b19acf0",
