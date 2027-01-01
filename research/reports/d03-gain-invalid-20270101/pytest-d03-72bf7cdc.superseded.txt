@@ -1,0 +1,1 @@
+Engineering full QA intentionally stopped before completion, because prospective D03 JSON roundtrip and refutation logic required correction. Not a scientific run, not passing QA, retained stdout/stderr.

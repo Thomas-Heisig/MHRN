@@ -1,0 +1,22 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\T_hei\MHRN-Alpha7-Git-QA-20270101\d03-calibration-f13d34a7\src\research\d03_gain_diagnostic.py", line 646, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\T_hei\MHRN-Alpha7-Git-QA-20270101\d03-calibration-f13d34a7\src\research\d03_gain_diagnostic.py", line 637, in main
+    for k, v in run(args.frozen, args.sha256, args.output).items()
+                ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\T_hei\MHRN-Alpha7-Git-QA-20270101\d03-calibration-f13d34a7\src\research\d03_gain_diagnostic.py", line 538, in run
+    obs = observe(
+        frozen_config(), ep_plan, ep, vector, "train", arm, 1
+    )
+  File "C:\Users\T_hei\MHRN-Alpha7-Git-QA-20270101\d03-calibration-f13d34a7\src\research\d03_gain_diagnostic.py", line 499, in observe
+    outcome(obs)
+    ~~~~~~~^^^^^
+  File "C:\Users\T_hei\MHRN-Alpha7-Git-QA-20270101\d03-calibration-f13d34a7\src\research\d03_gain_diagnostic.py", line 323, in outcome
+    require(result == obs.outcome, "actual raw spike recount differs")
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\T_hei\MHRN-Alpha7-Git-QA-20270101\d03-calibration-f13d34a7\src\research\d03_gain_diagnostic.py", line 70, in require
+    raise ValueError(message)
+ValueError: actual raw spike recount differs
