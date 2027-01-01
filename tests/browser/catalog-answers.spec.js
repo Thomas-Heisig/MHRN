@@ -25,6 +25,7 @@ test('short reviewed and unknown answers wrap on mobile without changing outcome
     Object.assign(panel, {elements:{}, hypotheses:[], protocols:[], questions:[
       {id:'RQ-TEST-001', label:'Testfrage körperlich klar eingegrenzt', answer_summary:'Im eingefrorenen Sechs-Neuronen-Test gab es ein Signal. Keine Aussage zu Lernen oder verallgemeinerter Kognition.', answer_state:'bounded_reviewed',answer_outcome:'supports',answer_evidence_ids:['EVID-TEST-1'],answer_independent_authorship_replication:false,answer_replication_class:'INTERNAL_PROMOTION_REPLICATION',evidence_status:'review_required',experiment_progress:'data_available',experiment_counts:{completed:1}},
       {id:'RQ-TEST-002', label:'Frage ohne Prüfung', answer_summary:'Noch keine belastbare Antwort',answer_state:'unknown',answer_measurement_status:'Messdaten liegen vor (Dateihash geprüft); fachliche Auswertung/Review offen'},
+      {id:'RQ-DET-001', label:'Arbeitsantwort zur Reproduzierbarkeit', answer_summary:'20/20 technische Paare.', answer_state:'bounded_working_answer',answer_owner_interpretation_recorded:true,answer_review_basis:'owner_accepted_bounded_technical_interpretation',answer_evidence_ids:[]},
       {id:'RQ-GEN-001', label:'Vorläufige Forschung', answer_summary:'Technisch nachgerechneter DATA-Kandidat, noch keine EVID-Freigabe.', answer_state:'bounded_data_candidate',answer_candidate_result:'criteria_met',answer_evidence_ids:[],evidence_status:'none'},
       {id:'RQ-BROWSER-001', label:'Negatives Testresultat', answer_summary:'Begrenzte Antwort im Test',answer_state:'bounded_reviewed',answer_outcome:'refutes',answer_evidence_ids:['EVID-TEST-3'],answer_independent_authorship_replication:false},
     ]});
@@ -40,6 +41,10 @@ test('short reviewed and unknown answers wrap on mobile without changing outcome
   await expect(second).toContainText('Noch keine belastbare Antwort');
   await expect(second).toContainText('fachliche Auswertung/Review offen');
   await expect(page.locator('[data-rq-id="RQ-BROWSER-001"]')).toContainText('Widerlegt');
+  const working=page.locator('[data-rq-id="RQ-DET-001"]');
+  await expect(working).toContainText('Begrenzte Arbeitsantwort');
+  await expect(working).toContainText('Begrenzte Autorinterpretation dokumentiert');
+  await expect(working).not.toContainText('menschlicher Quellreview dokumentiert');
   const provisional=page.locator('[data-rq-id="RQ-GEN-001"]');
   await expect(provisional).toContainText('Vorläufige DATA-Antwort');
   await expect(provisional).toContainText('menschliche Review offen');

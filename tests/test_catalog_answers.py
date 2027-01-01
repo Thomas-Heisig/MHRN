@@ -295,3 +295,85 @@ def test_candidate_duplicate_and_path_traversal_fail_closed(source_tree):
     v["answers"][0]["report"] = "../synthetic-candidate"
     path.write_text(json.dumps(v))
     assert _rows(source_tree)["RQ-GEN-001"]["answer_state"] == "unknown"
+
+
+def _working_fixture(root: Path, owner_basis: bool = False) -> tuple[Path, Path]:
+    import yaml
+
+    from src.research.catalog_answers import WORKING_ANSWER_INDEX
+
+    path = root / "registry/questions.yaml"
+    q = yaml.safe_load(path.read_text(encoding="utf-8"))
+    row = next(x for x in q if x["id"] == "RQ-GEN-001")
+    row["answer"][
+        "current"
+    ] = "Source-bound engineering fixture, not scientific evidence"
+    path.write_text(yaml.safe_dump(q, allow_unicode=True), encoding="utf-8")
+    folder = root / "reports" / "synthetic-working"
+    folder.mkdir(parents=True)
+    source = folder / "source.json"
+    source.write_text(json.dumps({"record": "technical fixture"}))
+    bundle = folder / "ANSWER-SOURCES.json"
+    bundle.write_text(
+        json.dumps(
+            {
+                "kind": "BOUNDED_RQ_ANSWER_SYNTHESIS_NOT_NEW_EVID",
+                "evidence_promoted": False,
+                "answers": [
+                    {
+                        "rq": "RQ-GEN-001",
+                        "answer": row["answer"]["current"],
+                        "basis": (
+                            "owner_accepted_bounded_technical_interpretation"
+                            if owner_basis
+                            else "ai_verified_data_human_review_pending"
+                        ),
+                        "source_files": [
+                            {
+                                "path": "research/reports/synthetic-working/source.json",
+                                "sha256": hashlib.sha256(
+                                    source.read_bytes()
+                                ).hexdigest(),
+                            }
+                        ],
+                    }
+                ],
+            }
+        )
+    )
+    index = root / WORKING_ANSWER_INDEX
+    index.write_text(
+        json.dumps(
+            {
+                "schema_version": 1,
+                "bundles": [
+                    {
+                        "path": "reports/synthetic-working/ANSWER-SOURCES.json",
+                        "sha256": hashlib.sha256(bundle.read_bytes()).hexdigest(),
+                    }
+                ],
+            }
+        )
+    )
+    return source, bundle
+
+
+def test_working_answer_requires_exact_registry_and_sources(source_tree):
+    src, _ = _working_fixture(source_tree)
+    row = _rows(source_tree)["RQ-GEN-001"]
+    assert row["answer_state"] == "bounded_working_answer"
+    assert row["answer_outcome"] is None and row["answer_evidence_ids"] == []
+    assert row["answer_human_review_recorded"] is False
+    src.write_bytes(src.read_bytes() + b"\n")
+    assert _rows(source_tree)["RQ-GEN-001"]["answer_state"] == "unknown"
+
+
+def test_working_owner_basis_without_actual_owner_record_is_unknown(source_tree):
+    _working_fixture(source_tree, owner_basis=True)
+    assert _rows(source_tree)["RQ-GEN-001"]["answer_state"] == "unknown"
+
+
+def test_working_data_candidate_precedence(source_tree):
+    _working_fixture(source_tree)
+    _candidate_fixture(source_tree)
+    assert _rows(source_tree)["RQ-GEN-001"]["answer_state"] == "bounded_data_candidate"
