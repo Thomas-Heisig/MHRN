@@ -1,0 +1,81 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "schema_version",
+    "bindings"
+  ],
+  "properties": {
+    "format": {
+      "const": "mhrn.configuration-units"
+    },
+    "schema_version": {
+      "const": 1
+    },
+    "bindings": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 7,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "path",
+          "unit",
+          "value"
+        ],
+        "properties": {
+          "path": {
+            "enum": [
+              "simulation.dt_ms",
+              "simulation.max_delay",
+              "neuron.lif_tau_m_ms",
+              "neuron.refractory_ticks",
+              "stdp.tau_plus",
+              "stdp.tau_minus",
+              "reward.delay_ticks"
+            ]
+          },
+          "unit": {
+            "enum": [
+              "1",
+              "s",
+              "ms",
+              "us",
+              "Hz",
+              "kHz",
+              "V",
+              "mV",
+              "A",
+              "uA",
+              "nA",
+              "pA",
+              "Ohm",
+              "kOhm",
+              "MOhm",
+              "F",
+              "uF",
+              "nF",
+              "pF",
+              "S",
+              "mS",
+              "uS",
+              "nS",
+              "tick"
+            ]
+          },
+          "value": {
+            "type": "number",
+            "minimum": -1000000000000000.0,
+            "maximum": 1000000000000000.0
+          }
+        }
+      }
+    }
+  },
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://brain-5d.dev/schemas/configuration_units_v1.schema.json",
+  "title": "MHRN optional configuration units sidecar v1",
+  "description": "Structural shape only; runtime validator checks exact raw configuration value, documented field dimensions and range. No values are converted in the canonical runtime."
+}
