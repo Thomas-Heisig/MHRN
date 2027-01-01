@@ -88,12 +88,20 @@ def source_receipt() -> dict[str, Any]:
 
 
 def runner(name: str) -> Any:
-    for module in (
-        "src.research.experiment_suite",
-        "src.research.followup_experiments",
-    ):
+    if name not in OPERATIONAL_RUNNERS.values():
+        raise ValueError(f"Registered runner missing: {name}")
+
+    # Bind this protocol to its actual module, never to a user-supplied path.
+    if name == "run_sustained_stability_v2":
+        modules = ("src.research.stability_followups",)
+    else:
+        modules = (
+            "src.research.experiment_suite",
+            "src.research.followup_experiments",
+        )
+    for module in modules:
         value = getattr(importlib.import_module(module), name, None)
-        if value is not None:
+        if callable(value):
             return value
     raise ValueError(f"Registered runner missing: {name}")
 

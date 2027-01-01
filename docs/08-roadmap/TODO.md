@@ -125,6 +125,39 @@ or review request. Do not launch/promote this path until holdout execution is
 protocol-faithful and auditable; human review remains a separate required gate.
 The later [R2 closure contract](../../research/r2_productive_learning_closure.json)
 records runner changes separately; the historical audit is not a current run.
+- [ ] **GEN-001: genuine held-out stimulus generalization (post-0.7 source audit,
+  `102f7a256`).** The current partition loop
+  [`probe_learning_partitions`](../../src/experiments/learning_lab.py)
+  iterates validation/holdout labels but does not use `_trial_index` when
+  probing (lines 341–370); the direct `run_learning_experiment` loop repeats
+  the same omission (lines 390–405). Each partition thus repeats the deterministic
+  configuration and weight vector; the episode count is not evidence of distinct
+  stimuli. [`run_generalization`](../../src/research/followup_experiments.py)
+  changes drive scale across 0.85/1.00/1.15 but writes empty before/after state
+  digests. Its `generalization_success=trained_spiked` and `p_success_after`
+  are derived from a single diagnostic probe despite separately recorded
+  holdout fractions; the direct learning lab instead tests positive holdout
+  fraction against validation fraction. The two decision rules are inconsistent.
+  Retain the existing observations only as bounded drive-perturbation results,
+  not proof of unseen-stimulus generalization. Before any new execution,
+  preregister a separately versioned protocol with distinct, seed-bound stimulus
+  identities and disjoint train/validation/holdout manifests. Use one shared
+  episode-driven evaluator for both entry points; freeze trained weights before
+  evaluation, preserve learning-on/off/sham matched controls, record actual
+  delivered schedules, weight/state hashes and spike/response traces per episode,
+  and reject train/holdout schedule identity even when stimulus IDs differ.
+  Freeze the per-seed decision rule so actual held-out performance and
+  perturbation improvement are compared against **both** learning-off and sham
+  controls; do not score a diagnostic cue as generalization. Add an explicit
+  fixture where the diagnostic cue succeeds but genuine holdout fails, and
+  require the generalization decision to fail. Require source-bound engineering
+  fixtures and human protocol review before separate owner-PC execution
+  authorization. Preserve historical protocol, observations and review state;
+  do not retroactively reclassify SNN005, V82b or V84, or promote EVID automatically.
+  Candidate engineering implementation: [proposal](../../research/proposals/PROPOSED-GEN001-V2.json) and
+  [native episode evaluator](../../src/research/generalization_episode_v2.py).
+  The proposed seed range is blocked and only six-episode tiny synthetic QA
+  fixtures are callable; no formal runner registration or scientific result.
 - [x] Complete the separate plastic-network benchmark package and lower-bound
   Stage-3 stability/throughput point. The 10k-neuron/100k-synapse 100-epoch
   run, preflight, real LearningEngine hooks, snapshots and provenance are
@@ -227,6 +260,23 @@ and execution-provenance continuation remain open.
 ## Empirical evaluation, 2026-09-10
 
 - [x] Execute the available protocol campaign with immutable raw observations, failures and source receipts.
+- [ ] **Sustained-activity V2 campaign dispatch (post-0.7 source audit,
+  `102f7a256`).** The registered
+  [`sustained_activity_stability_v2` protocol](../../research/protocols/SNN_STABILITY_V2.operational.json)
+  names `run_sustained_stability_v2` in
+  [`stability_followups`](../../src/research/stability_followups.py), but
+  [`empirical_campaign.runner`](../../scripts/empirical_campaign.py) searches
+  only `experiment_suite` and `followup_experiments`. The current campaign
+  dispatch therefore cannot resolve this registered runner; do not treat it
+  as measured or failed science. Add one explicit allowlisted protocol-to-runner
+  resolution and an engineering fixture proving exact registration resolves,
+  while unknown/arbitrary runners still fail closed. Preserve the existing
+  frozen seed-bound paired-control contract and resource preflight; a distinct
+  source-bound review and local execution authorization are required before
+  any formal run. No execution or result is claimed by this TODO.
+  Candidate dispatcher implementation and exact registered-runner fixture are
+  prepared; only the technical name resolution has been checked. The formal
+  source review, local authorization and study remain open.
 - [x] Add real graph geometry ablations, frozen native association tests, Brian2 conformance and active scaling with explicit amendment.
 - [x] Publish manuscript 1.4 and data-bound uncertainty analysis without automatic EVID promotion.
 - [x] Diagnose Brian2 numerical divergence using separately frozen
