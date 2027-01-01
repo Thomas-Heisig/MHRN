@@ -132,13 +132,19 @@ def _json(data: bytes) -> Any:
 
 
 def _matrix(value: object, ticks: int, cells: int) -> list[list[int | float]]:
-    if not isinstance(value, list) or len(value) != ticks:
+    if not isinstance(value, list):
         raise ValueError("invalid tick count")
-    for row in value:
-        if not isinstance(row, list) or len(row) != cells:
+    rows = cast(list[object], value)
+    if len(rows) != ticks:
+        raise ValueError("invalid tick count")
+    for record in rows:
+        if not isinstance(record, list):
+            raise ValueError("invalid neuron count")
+        row = cast(list[object], record)
+        if len(row) != cells:
             raise ValueError("invalid neuron count")
         for x in row:
-            if type(x) not in (int, float) or not math.isfinite(x):
+            if type(x) not in (int, float) or not math.isfinite(cast(int | float, x)):
                 raise ValueError("nonfinite/non-numeric source signal")
     return cast(list[list[int | float]], value)
 
@@ -146,18 +152,17 @@ def _matrix(value: object, ticks: int, cells: int) -> list[list[int | float]]:
 def _spikes(value: object, ticks: int, cells: int) -> set[tuple[int, int]]:
     if not isinstance(value, list):
         raise ValueError("invalid spikes")
-    result = set()
-    for x in value:
-        if (
-            not isinstance(x, list)
-            or len(x) != 2
-            or any(type(v) is not int for v in x)
-            or not 0 <= x[0] < ticks
-            or not 0 <= x[1] < cells
-            or tuple(x) in result
-        ):
+    result: set[tuple[int, int]] = set()
+    for entry in cast(list[object], value):
+        if not isinstance(entry, list):
             raise ValueError("invalid or duplicate spike")
-        result.add(tuple(x))
+        row = cast(list[object], entry)
+        if len(row) != 2 or any(type(v) is not int for v in row):
+            raise ValueError("invalid or duplicate spike")
+        pair = (cast(int, row[0]), cast(int, row[1]))
+        if not 0 <= pair[0] < ticks or not 0 <= pair[1] < cells or pair in result:
+            raise ValueError("invalid or duplicate spike")
+        result.add(pair)
     return result
 
 
@@ -211,8 +216,8 @@ def export_brian2_archive(source: Path, destination: Path) -> dict[str, Any]:
         or [r["seed"] for r in runs] != selection["seeds"]
     ):
         raise ValueError("run/seed coverage mismatch")
-    rows = []
-    summaries = []
+    rows: list[list[Any]] = []
+    summaries: list[dict[str, Any]] = []
     events: list[list[Any]] = []
     for r in runs:
         if r["runtime_error"] is not None:
@@ -312,7 +317,7 @@ def export_brian2_archive(source: Path, destination: Path) -> dict[str, Any]:
             ["seed", "engine", "source_event_index", "source_tick", "cell_index"]
         )
         w.writerows(events)
-    report = {
+    report: dict[str, Any] = {
         "schema": SCHEMA,
         "classification": "Derived read-only export of existing DATA",
         "new_measurement": False,

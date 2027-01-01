@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import json
-from typing import Any
+from typing import Any, cast
 
 from src.playground.network_configurator import (
     configuration_catalog,
@@ -74,22 +74,31 @@ def post_design(operation: str, body: dict[str, Any]) -> dict[str, Any] | None:
         return None
     if set(body) != {"graph", "frames"}:
         raise ValueError("trace requires graph and frames only")
-    graph, frames = body["graph"], body["frames"]
-    if not isinstance(graph, dict) or not isinstance(frames, list):
+    raw_graph: object = body["graph"]
+    raw_frames: object = body["frames"]
+    if not isinstance(raw_graph, dict) or not isinstance(raw_frames, list):
         raise ValueError("invalid graph or frames")
-    gates = graph.get("gates")
+    graph = cast(dict[str, Any], raw_graph)
+    frames_unchecked = cast(list[object], raw_frames)
+    gates: object = graph.get("gates")
+    if not isinstance(gates, list):
+        raise ValueError("local dashboard trace requires a gate list")
     if (
-        not isinstance(gates, list)
-        or not 1 <= len(gates) <= 512
-        or not 1 <= len(frames) <= 32
+        not 1 <= len(cast(list[object], gates)) <= 512
+        or not 1 <= len(frames_unchecked) <= 32
     ):
         raise ValueError("local dashboard trace limited to 512 gates, 32 ticks")
-    if any(
-        not isinstance(frame, dict)
-        or any(isinstance(v, list) and len(v) > 64 for v in frame.values())
-        for frame in frames
-    ):
-        raise ValueError("invalid frame or vector over 64 values")
+    frames: list[dict[str, Any]] = []
+    for raw_frame in frames_unchecked:
+        if not isinstance(raw_frame, dict):
+            raise ValueError("invalid frame or vector over 64 values")
+        frame = cast(dict[str, Any], raw_frame)
+        if any(
+            isinstance(v, list) and len(cast(list[object], v)) > 64
+            for v in frame.values()
+        ):
+            raise ValueError("invalid frame or vector over 64 values")
+        frames.append(frame)
     result = run_reference(graph, frames)
     if len(json.dumps(result, allow_nan=False).encode()) > 4 * 1024 * 1024:
         raise ValueError("trace response exceeds local reference budget")
