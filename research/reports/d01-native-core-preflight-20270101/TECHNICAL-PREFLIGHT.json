@@ -1,0 +1,134 @@
+{
+  "classification": "ENGINEERING_PREFLIGHT_AND_PROSPECTIVE_PROTOCOL_NOT_DATA",
+  "source_commit": "f13d34a7c348394fed2945d424d7bc5f378fca9b",
+  "previous_regression_source": "ac22fd1c",
+  "previous_regression": {
+    "tests": 2988,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 75,
+    "passed": 2913,
+    "duration_seconds": 259.5
+  },
+  "latest_full_regression": "RUNNING",
+  "black_files": 978,
+  "ruff": "PASS",
+  "mypy_files": 389,
+  "mypy": "PASS",
+  "pyright": {
+    "filesAnalyzed": 241,
+    "errorCount": 0,
+    "warningCount": 0,
+    "informationCount": 0,
+    "timeInSec": 8.804
+  },
+  "pyright_integration": {
+    "filesAnalyzed": 13,
+    "errorCount": 0,
+    "warningCount": 0,
+    "informationCount": 0,
+    "timeInSec": 2.702
+  },
+  "browser": {
+    "classification": "ENGINEERING_BROWSER_QA_ONLY",
+    "source": "f13d34a7",
+    "native_neurons": 38,
+    "native_edges": 224,
+    "hidden_counts": [
+      0,
+      4,
+      0,
+      0
+    ],
+    "spike_count": 12,
+    "post_commit_scalar": 1,
+    "weight_updates": 56,
+    "followup_episode": 1,
+    "trace_sha256": [
+      "04480656e59078ac931e9316d4ce2ca4420f3b5240089d5c760c5aef2d25756e",
+      "9bded2aef4d12f6dfa151a735838739fe4177f2119de5391c0e7fd03a57fc919"
+    ],
+    "mobile": {
+      "viewport": 390,
+      "document": 390
+    },
+    "page_errors": [],
+    "passed": true
+  },
+  "protocol_proposal_sha256": "9079040c8ee90df83d26efe9a87c2772059c41daa709599b7db204e4b9fe0f7d",
+  "formal_freeze_created": false,
+  "formal_run_launched": false,
+  "scope": "Actual native Core engineering UI, 38 neurons/224 edges, actual sensor spikes and post-commit scalar changes in hand-specified technical fixture, no trained task/accuracy, no scientific evidence. New D01 candidate protocol before any formal run. No remote CI or release claim.",
+  "files": [
+    {
+      "file": "pytest-ac22fd1c.out.log",
+      "sha256": "af191862f5e7b7be619de94cfe02b41a859d3894c31470e9f178889bebe12e7b",
+      "bytes": 8272
+    },
+    {
+      "file": "pytest-ac22fd1c.err.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "file": "pytest-ac22fd1c.junit.xml",
+      "sha256": "2236ca2b7d284816066497c59f040551499d1eda07e7ebc3a9c0c41afb351bbe",
+      "bytes": 420268
+    },
+    {
+      "file": "native-hidden-browser-ac22fd1c.py",
+      "sha256": "63bebcb9f2ab9c80387a7cff5ced3b83894488c79a677e0f6ce8fb30c44832ce",
+      "bytes": 4364
+    },
+    {
+      "file": "native-hidden-browser-ac22fd1c.json",
+      "sha256": "bec2594a7437e1ae6f26221284ffd8b864b59bc7b9811dd0a036636758de0914",
+      "bytes": 566
+    },
+    {
+      "file": "native-hidden-desktop-ac22fd1c.png",
+      "sha256": "2dfaf05f3bf6ac5a2d9307a02c63f5041282754ca115bfa08fcca1cd05ca8b01",
+      "bytes": 455022
+    },
+    {
+      "file": "native-hidden-mobile-ac22fd1c.png",
+      "sha256": "414dce67f0f5ba078c5e68f565800ecece6f33719d5627fb9d86408fca6cd36a",
+      "bytes": 316105
+    },
+    {
+      "file": "native-hidden-browser-f13d34a7.py",
+      "sha256": "bf49edeb96822217379a8d1458e4c2bec5d4f3c23223ba61b4b6169e48031871",
+      "bytes": 4593
+    },
+    {
+      "file": "native-hidden-browser-f13d34a7.json",
+      "sha256": "1cea15b9ec06148561c896443187051eda1690b007fee08fbf2d16869ef4e090",
+      "bytes": 566
+    },
+    {
+      "file": "native-hidden-desktop-f13d34a7.png",
+      "sha256": "1f458ecdb21487d05862c5e584670d6d3a09f7c23521d298a0058fca7a75d542",
+      "bytes": 468570
+    },
+    {
+      "file": "native-hidden-mobile-f13d34a7.png",
+      "sha256": "daeed15bfb84986e7be0f534f90a4765c775c88095796242453cfa1533c2cb97",
+      "bytes": 330367
+    },
+    {
+      "file": "mypy-f13d34a7.txt",
+      "sha256": "45b3937859ca1362de9d922312b2ecf1b3769768399ddb91c9efc9940909042f",
+      "bytes": 46
+    },
+    {
+      "file": "pyright-f13d34a7.json",
+      "sha256": "d5b2e7ca10422efdda9b0eced27942ac0f1f4a1e487230484d4a502352f2f680",
+      "bytes": 253
+    },
+    {
+      "file": "pyright-integration-f13d34a7.json",
+      "sha256": "89cf13cc701b60d497aeb3050b20f4cddb850c6fd1e8f7483cba7c28fe47eba9",
+      "bytes": 252
+    }
+  ]
+}

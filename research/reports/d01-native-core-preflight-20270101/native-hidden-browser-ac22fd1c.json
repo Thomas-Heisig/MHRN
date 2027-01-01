@@ -1,0 +1,26 @@
+{
+  "classification": "ENGINEERING_BROWSER_QA_ONLY",
+  "source": "ac22fd1c",
+  "native_neurons": 38,
+  "native_edges": 224,
+  "hidden_counts": [
+    0,
+    4,
+    0,
+    0
+  ],
+  "spike_count": 12,
+  "post_commit_scalar": 1,
+  "weight_updates": 56,
+  "followup_episode": 1,
+  "trace_sha256": [
+    "04480656e59078ac931e9316d4ce2ca4420f3b5240089d5c760c5aef2d25756e",
+    "9bded2aef4d12f6dfa151a735838739fe4177f2119de5391c0e7fd03a57fc919"
+  ],
+  "mobile": {
+    "viewport": 390,
+    "document": 390
+  },
+  "page_errors": [],
+  "passed": true
+}

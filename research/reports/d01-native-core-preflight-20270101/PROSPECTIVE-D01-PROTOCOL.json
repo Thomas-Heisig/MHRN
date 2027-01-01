@@ -1,0 +1,103 @@
+{
+  "schema": "MHRN_D01_NATIVE_COINCIDENCE_V1",
+  "architecture": "native-hidden-coincidence-engineering-v1",
+  "classification": "PROSPECTIVE_LOCAL_SCIENTIFIC_DATA_CANDIDATE",
+  "scientific_evidence_promotion": false,
+  "independent_replication": false,
+  "tasks": [
+    "AND",
+    "OR",
+    "XOR"
+  ],
+  "conditions": [
+    "learn",
+    "learning-off",
+    "zero",
+    "yoked",
+    "random-label"
+  ],
+  "seeds": [
+    41001,
+    41002,
+    41003,
+    41004,
+    41005,
+    41006,
+    41007,
+    41008,
+    41009,
+    41010,
+    41011,
+    41012
+  ],
+  "architecture_scope": {
+    "neurons": 38,
+    "synapses": 224,
+    "hidden_edges": 128,
+    "symmetric_four_coincidence_groups": true,
+    "all_edges_plastic": true,
+    "initial_topology_prestructured": true,
+    "target_not_in_forward_computation": true,
+    "native_learning_engine": "scalar reward after immutable native spike-count action",
+    "backend": "native Core CPU only",
+    "cuda_learning_claim": false
+  },
+  "training": {
+    "epochs_per_seed_arm": 80,
+    "balanced_cases_per_epoch": 4,
+    "episodes_per_seed_arm": 320,
+    "ticks_per_episode": 12,
+    "input_timings": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "explore": true,
+    "reward": "positive when committed action equals label, negative otherwise, zero on tie/abstention",
+    "zero_feedback": 0.0,
+    "off_learning": false,
+    "yoked": "per-seed/task learned reward multiset independently shuffled",
+    "random_label": "within each logical pair 40 zeros and 40 ones independently permuted; no fixed class mapping"
+  },
+  "holdout": {
+    "seed_offset": 100000,
+    "repeats_per_pair": 12,
+    "episodes_per_seed_arm": 48,
+    "stimulus_transfer_not_unseen_boolean_rows": true,
+    "per_rail": "independent 50% chance omit one of four cells; remaining timings uniform 0..2",
+    "explore": false,
+    "learning": false,
+    "weight_changes_allowed": false
+  },
+  "budget": {
+    "arms": 180,
+    "training_episodes": 57600,
+    "holdout_episodes": 8640,
+    "training_ticks": 691200,
+    "wall_seconds_limit": 10800,
+    "free_ram_min_bytes": 2147483648,
+    "free_disk_min_bytes": 5368709120,
+    "resource_check_every_episodes": 20,
+    "progress_every_episodes": 40
+  },
+  "analysis": {
+    "independent_unit": "seed, not individual correlated trials",
+    "primary": "XOR score and matched controls, with AND/OR positive controls",
+    "learn_min_correct_of_48": 44,
+    "learning_off_max_correct_of_48": 23,
+    "random_label_max_correct_of_48": 28,
+    "scope_of_numeric_acceptance": "learn, off and random-label thresholds checked for every seed of every task; strict off/random thresholds retained even if non-XOR class imbalance makes them conservative",
+    "abstention": "counts as incorrect; report coverage separately",
+    "paired_tests": "XOR learning vs learning-off, zero, yoked and random-label; exact one-sided sign-flip test on 12 seed-level differences in integer correct counts",
+    "multiple_comparison": "Holm four primary comparisons",
+    "uncertainty": "descriptive paired seed-level 95% t-interval, fixed t(11)=2.20098516; exact sign-flip p-values remain primary",
+    "alpha": 0.05,
+    "all_success_requirements": "all numeric thresholds and all four adjusted primary p <= alpha",
+    "retain_all_negative_and_invalid": true,
+    "no_exclusions_or_seed_replacement": true,
+    "engineering_recount": "recompute actions and sparse state chain for all rows, deterministic replay first and last training and holdout row of each arm; same native implementation, not independent science replication",
+    "no_posthoc_parameter_tuning": true,
+    "stop": "invalid trace/update/log, source change, resource or wall limit; retain partial, no retry/replacement"
+  }
+}

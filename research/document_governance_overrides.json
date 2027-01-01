@@ -1136,6 +1136,15 @@
       "citation": "cite_source_commit_exact_artifact_hash",
       "evidence_role": "engineering_verification_not_scientific_evidence",
       "rationale": "Repeated physical exact scalar and typed graph checks after refactor plus actual local browser QA; immutable duplicate raw values referenced by SHA-256, new bytes preserved; no DATA/EVID or learned function."
+    },
+    "research/reports/d01-native-core-preflight-20270101": {
+      "kind": "engineering_verification_and_prospective_protocol",
+      "status": "current_wip",
+      "authority": "source_bound_local_research_artifact",
+      "mutability": "immutable_originals_with_append_only_reviews",
+      "citation": "cite_source_commit_exact_artifact_hash",
+      "evidence_role": "engineering_and_planning_not_scientific_evidence",
+      "rationale": "Actual native Core browser and local engineering QA plus prospective D01 protocol. No formal run or scientific evidence in preflight."
     }
   }
 }
