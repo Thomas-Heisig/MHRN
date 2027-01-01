@@ -33,3 +33,8 @@ Verweise: [Externe Benchmarks R11](EXTERNAL-BENCHMARKS-2027-01-01.md), [Simulato
 - Falsifizierbare Integrationshypothese: Anti-Hebbian-Confidence plus referenzbasierte Index-Hierarchie verbessert ungesehene Few-Shot-Komposition bei gleicher Kapazität gegenüber separaten plastischen Pfaden; Effekt/Richtung und Mindestgröße vorab festlegen, Vergleich auch gegen deduplizierte Baseline.
 - Positiver Replikationskandidat EVID-19 oder EVID-20 sowie negativer GEN001-V2; V84 separat als funktionaler Befund mit Grenzen. Jeweils eigenständiges, versionsgebundenes Code/Daten/Protokollpaket, Container/CLI und Reproduktionsanweisung, keine Ergebnismanipulation. Erst nach Freigabe außen informieren. Nicht jeden positiven Befund von einem externen Urteil abhängig machen, aber Anspruch und Evidenzgrenzen deutlich ausweisen.
 - FAIR: NeuroML für Modellrepräsentation, PyNN für gemeinsamen Simulator-Subset; BIDS nur bei passenden empirischen Neuroimaging-/Elektrophysiologiedaten, nicht als universelles Modellformat. Offene tabellarische/strukturierte Daten mit Schema, Einheiten, Provenienz und dauerhafter Versions-ID.
+
+
+## D01-Abschluss: nächste überprüfbare Grenze
+
+Der vorregistriert abgegrenzte D01-Lauf ist abgeschlossen, aber die Funktionsabnahme nicht erfüllt: 50 % richtige, 50 % unentschiedene native Ausgabe. [Originaldaten und begrenzte Interpretation](reports/d01-native-local-20270101/TECHNICAL-SCIENTIFIC-REVIEW.md). Eine separate Diagnose von Koinzidenzselektivität und Ausgangskonkurrenz ist nun wichtiger als höhere Skalierung. Kein nachträgliches Verändern der Schwelle, kein EVID- oder Release-Upgrade.

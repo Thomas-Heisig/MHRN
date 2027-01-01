@@ -195,3 +195,10 @@ Alle anderen Positionen bleiben gemäß Plan offen, sofern kein positionsspezifi
 ### Nachtrag: Planstruktur maschinell verifiziert (01.01.2027, 23:24 MEZ)
 
 Alle 79 eindeutigen Positionen mit individuellen Abnahmebedingungen, Rollen und Aufwand sind vorhanden. Die 164 aufgelösten Abhängigkeiten enthalten keine fehlenden IDs und keinen Zyklus; Summenspanne 352–1025 Personentage. Der maschinenlesbare Begleiter `MHRN-UMSETZUNGSPLAN-2027-01-01.json` enthält die Planungsdaten ohne automatisch gesetzten Erledigungsstatus. Die vollständige lokale Testserie für den neuesten Codekandidaten läuft; D01 bleibt bis zur erfolgreichen exakten Quellenprüfung und zum Freeze ein Vorschlag. C03-Ergebnisse bleiben technische Verifikation, GEN001-V2 bleibt der separat dokumentierte negative Messbefund, EVID17 bleibt retired.
+
+
+### Abnahmejournal – Stand 01.01.2027, 23:27 MEZ
+
+- **A01/I03 (lokaler Scope):** `f13d34a7` 2.924 bestandene Tests, 75 dokumentierte Skips, null Fehler, neun kanonische Vertragsprüfungen erfolgreich; D01-Protokoll vor tatsächlichem Lauf quellen- und hashgebunden eingefroren. Keine neue Remote-CI- oder Release-Freigabe.
+- **D01 (Messung abgeschlossen, Funktionsabnahme nicht erfüllt):** 180/180 vollständig, 36/36 Lerner-Seeds 24/48 = 50 %, 50 % echte Ausgabegleichstände, keine falschen eindeutigen Antworten. XOR-Vergleiche Holm-p 0,0009765625, absolute Schwelle >90 % nicht erfüllt. Rohdaten vollständig erneut ausgezählt, 720 Same-Engine-Replayzeugen, Research `6d4e3e99`. [Abschlussbericht](../../research/reports/d01-native-local-20270101/TECHNICAL-SCIENTIFIC-REVIEW.md). DATA-Kandidat, menschliche Review ausstehend; D01 bleibt funktional offen.
+- **D03:** Separate Gain-Diagnose auf neuen Kalibrierseeds (95201–95212), feste primäre Gain-Stufe 256, unabhängige bekannte und neutrale Messkettenkontrollen; bisher nur Entwicklungs- und Protokollvorbereitung, keine Messung. Alte GEN001-V2-Negativdaten und EVID17-retired unverändert.
