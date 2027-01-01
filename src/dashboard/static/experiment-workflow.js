@@ -372,6 +372,7 @@ export class ExperimentWorkflowPanel extends BaseExperimentWorkflowPanel {
     results.innerHTML = visible
       .map((question) => {
         const operational = this._isOperational(question.id);
+        const localAuthorization = question.execution_status === "REVIEW_READY_LOCAL_SOURCE_ENVIRONMENT_AUTHORIZATION_REQUIRED";
         const hypotheses = this._matchingHypotheses(question.id);
         const expanded = detailOpen === question.id;
         const hypothesisRows = hypotheses.length
@@ -380,7 +381,7 @@ export class ExperimentWorkflowPanel extends BaseExperimentWorkflowPanel {
         return `<button type="button" class="research-rq-card ${selected === question.id ? "is-selected" : ""} ${expanded ? "is-detail-open" : ""}" data-rq-id="${escapeHtml(question.id)}" role="option" aria-selected="${selected === question.id}" aria-expanded="${expanded}" aria-controls="workflow-research-detail">
           <span class="research-rq-head">
             <span class="research-rq-identity"><strong>${escapeHtml(question.id)}</strong><small>${escapeHtml(question.status || "status unbekannt")}</small></span>
-            <span class="research-rq-badge ${operational ? "operational" : "exploratory"}">${operational ? "OPERATIONAL" : "EXPLORATORY"}</span>
+            <span class="research-rq-badge ${operational && !localAuthorization ? "operational" : "exploratory"}">${localAuthorization ? "FREIGABE AUSSTEHEND" : operational ? "OPERATIONAL" : "EXPLORATORY"}</span>
           </span>
           <span class="research-rq-question">${escapeHtml(question.label)}</span>
           <span class="research-rq-facts">

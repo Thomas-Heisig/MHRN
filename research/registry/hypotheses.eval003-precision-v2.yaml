@@ -1,0 +1,14 @@
+- id: H-EVAL-007-A
+  research_question: RQ-EVAL-007
+  hypothesis: Bei identischem bereitgestelltem numerischem Ausgangszustand stimmen die lokale native isolierte Izhikevich-Transition (tatsächlicher Neuron.step sowie Membranhelfer) und der gematchte Brian2-Split-Euler-Einzelschritt vor/nach Reset innerhalb 1e-8 überein; alle Spike-Entscheidungen sind exakt gleich.
+  status: untested
+  evidence: []
+  created: '2027-01-01'
+  updated: '2027-01-01'
+- id: H-EVAL-007-B
+  research_question: RQ-EVAL-007
+  hypothesis: Wenn lokale Transitionen übereinstimmen, aber freie Trajektorien divergieren, ist die Abweichung mit numerischer Akkumulation und Schwellwertsensitivität vereinbar; gemeinsamer Vorgänger, exakte native Selbstwiederholung, geordnete skalare Kontrolle und Phasenkontrolle prüfen diese begrenzte Diagnose.
+  status: untested
+  evidence: []
+  created: '2027-01-01'
+  updated: '2027-01-01'
