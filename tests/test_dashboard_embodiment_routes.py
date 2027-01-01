@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 from http.client import HTTPConnection
 from pathlib import Path
-from threading import Thread
+from threading import Event, Thread
 from types import SimpleNamespace
 from typing import Any, cast
 
@@ -513,4 +513,58 @@ def test_gateway_report_is_written_as_non_evidentiary_artifact(tmp_path) -> None
         assert manifest["record_kind"] == "gateway_experiment"
         assert manifest["scientific_evidence"] is False
     finally:
+        _stop(server, thread)
+
+
+def test_slow_device_discovery_never_blocks_read_only_catalog() -> None:
+    started = Event()
+    release = Event()
+
+    class SlowManager(ConnectionManager):
+        def _discover_local_resources(self) -> None:
+            started.set()
+            release.wait(10)
+
+    manager = SlowManager(cache_seconds=60)
+    server = DashboardServer(
+        ("127.0.0.1", 0),
+        DashboardStateStore(),
+        heatmaps=None,
+        connection_manager=manager,
+    )
+    thread = Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    host, port = server.server_address[:2]
+    assert isinstance(host, str)
+    try:
+        payload = _get(host, port, "/api/embodiment/connections")
+        assert (
+            payload["discovery"]["refresh_pending"] is True
+            and payload["discovery"]["last_completed_monotonic_ms"] is None
+        )
+        assert started.wait(1)
+        manager.register(
+            ConnectionDescriptor(
+                connection_id="sensor.explicit-slow-test",
+                name="Explicit",
+                kind=ConnectionKind.SENSOR,
+                relationship=RelationshipClass.USABLE,
+                status=ConnectionStatus.CONNECTED,
+                available=True,
+                authorized=True,
+                active=True,
+            )
+        )
+        updated = _get(host, port, "/api/embodiment/connections")
+        assert (
+            next(
+                x
+                for x in updated["connections"]
+                if x["connection_id"] == "sensor.explicit-slow-test"
+            )["authorized"]
+            is True
+        )
+        assert updated["discovery"]["refresh_pending"] is True
+    finally:
+        release.set()
         _stop(server, thread)

@@ -2083,7 +2083,9 @@ class DashboardRequestHandler(BaseHTTPRequestHandler):
 
     def _send_embodiment_connections(self) -> None:
         """Serve discovered and configured body connections without activating them."""
-        self._send_json(self.dashboard_server.connection_manager.to_json())
+        self._send_json(
+            self.dashboard_server.connection_manager.to_json(background_refresh=True)
+        )
 
     def _send_sensor_collection(self) -> None:
         """Serve only registered sensor descriptors and recent lifecycle audit."""
