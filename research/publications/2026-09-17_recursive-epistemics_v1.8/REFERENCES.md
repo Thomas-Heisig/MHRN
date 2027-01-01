@@ -250,10 +250,186 @@ Quellentyp: Primärliteratur / Forschungssoftware-Methode
 Originalquelle: https://elifesciences.org/articles/47314  
 Prüfumfang: primary_text_checked; geprüft am 2026-09-27. Primary eLife article checked for bibliographic metadata and Brian 2 method description. The current CeCILL 2.1 software-license notice is verified separately against the upstream Brian2 LICENSE and recorded in THIRD_PARTY_NOTICES.md. This citation supports attribution/description of Brian 2, not MHRN efficacy claims.
 
-## Ergänzende Literatur und Gegenpositionen (01.01.2027, Arbeitsnachtrag)
+<a id="ref-IZHIKEVICH2025MANIFESTO"></a>
 
-Ein [quellengeprüfter Literatur-Nachtrag](../../literature/LUT-PLASTICITY-COMPILERS-2027-01-01.md) ordnet zeitkodierte LUTs (Izhikevich 2025; Liang et al. 2022), anti-Hebbsche Stabilisierung und SAL (Baron et al. 2026; Gierlich et al. 2026), hierarchische Sequenzkomposition (Maes et al. 2021), präzisionsspezifische Compiler-Parität (García Gener und Rollón de Pinedo 2026), alternatives lokales Lernen (Wang et al. 2026; Kubo 2026; Nallani und Shah 2026) und Continual Learning (Hajizada et al. 2026) ein. Die dort aufgeführten Primärquellen, Einschränkungen und Gegenhypothesen sind Teil der Arbeitsfassung, nicht Teil der eingefrorenen empirischen Baseline.
+Izhikevich, E. (2025). Spiking Manifesto. https://doi.org/10.48550/arXiv.2512.11843
 
-## Adaptive Schwellen und Aktivitätsfenster (Arbeitsnachtrag 01.01.2027)
+Quellentyp: Preprint/Manifest  
+Originalquelle: https://arxiv.org/abs/2512.11843v2  
+Prüfumfang: primary_metadata_and_abstract_checked; geprüft am 2027-01-01. Conceptual proposal, relative spike timing and LUT indexing; not MHRN measurement.
 
-Glackin et al. (2011), Nguyen (2026, Preprint), Kumaresan und Sivasubramani (2026, Preprint), Mishra et al. (2025), Liu et al. (2026), Yang et al. (2026): [bibliografische Angaben, DOI, geprüfter Umfang und Abgrenzung](../../literature/ADAPTIVE-THRESHOLD-ACTIVITY-SCHEDULING-2027-01-01.md).
+<a id="ref-LIANG2022H2LEARN"></a>
+
+Liang, L.; Qu, Z.; Chen, Z.; Tu, F.; Wu, Y.; Deng, L.; Li, G.; Li, P.; Xie, Y. (2022). H2Learn: High-Efficiency Learning Accelerator for High-Accuracy Spiking Neural Networks. https://doi.org/10.1109/TCAD.2021.3138347
+
+Quellentyp: Primärliteratur / Hardware  
+Originalquelle: https://arxiv.org/abs/2107.11746  
+Prüfumfang: primary_metadata_and_abstract_checked; geprüft am 2027-01-01. Accelerator with LUT-based operations and BPTT; different learning architecture.
+
+<a id="ref-BARON2026REPLAY"></a>
+
+Baron, L.; Diba, K.; Amarasingham, A. (2026). The Role of Plasticity in Replay: Stability Through Anti-Hebbian Rules. https://doi.org/10.1002/hipo.70089
+
+Quellentyp: Primärliteratur  
+Originalquelle: https://pmc.ncbi.nlm.nih.gov/articles/PMC13069501/  
+Prüfumfang: primary_metadata_and_abstract_checked; geprüft am 2027-01-01. Model-specific replay stability, not proof of MHRN negative credit.
+
+<a id="ref-GIERLICH2026SAL"></a>
+
+Gierlich, T.; Baumbach, A.; Kungl, A. F.; Max, K.; Petrovici, M. A. (2026). Spike-based alignment learning solves the weight transport problem. https://doi.org/10.1038/s41467-026-74460-8
+
+Quellentyp: Primärliteratur  
+Originalquelle: https://pmc.ncbi.nlm.nih.gov/articles/PMC13490435/  
+Prüfumfang: primary_metadata_and_abstract_checked; geprüft am 2027-01-01. Spike-based alignment and local feedback; distinct from the MHRN four-case rule.
+
+<a id="ref-MAES2021SEQUENCES"></a>
+
+Maes, A.; Barahona, M.; Clopath, C. (2021). Learning compositional sequences with multiple time scales through a hierarchical network of spiking neurons. https://doi.org/10.1371/journal.pcbi.1008866
+
+Quellentyp: Primärliteratur  
+Originalquelle: https://doi.org/10.1371/journal.pcbi.1008866  
+Prüfumfang: primary_metadata_and_abstract_checked; geprüft am 2027-01-01. Hierarchical composition with distinct timescales; not reference-based MHRN storage.
+
+<a id="ref-GARCIA2026SNNMLIR"></a>
+
+García Gener, A.; Rollón de Pinedo, A. (2026). SNN-MLIR: An MLIR Dialect for Compiling Neuromorphic SNNs from NIR to Bare-Metal C. https://doi.org/10.48550/arXiv.2606.09213
+
+Quellentyp: Preprint  
+Originalquelle: https://arxiv.org/abs/2606.09213v1  
+Prüfumfang: primary_metadata_and_abstract_checked; geprüft am 2027-01-01. Precision-specific CPU lowering; not CUDA or recurrent learning verification.
+
+<a id="ref-WANG2026PCSNN"></a>
+
+Wang, H.; Xiong, X.; Lan, M.; Chu, Y.; Jiang, Z.; Santosh, K. C.; Wang, S.; Zhong, R. (2026). PC-SNN: Predictive coding-based local Hebbian plasticity learning in spiking neural networks. https://doi.org/10.1016/j.neucom.2026.133421
+
+Quellentyp: Primärliteratur  
+Originalquelle: https://doi.org/10.1016/j.neucom.2026.133421  
+Prüfumfang: primary_metadata_and_abstract_checked; geprüft am 2027-01-01. Alternative local training method; adapter remains proposed.
+
+<a id="ref-KUBO2026EP"></a>
+
+Kubo, Y. (2026). Equilibrium Propagation with Predictive Learning in Leaky Integrate-and-Fire Spiking Neural Networks. https://doi.org/10.64898/2026.05.19.726261
+
+Quellentyp: Preprint  
+Originalquelle: https://doi.org/10.64898/2026.05.19.726261  
+Prüfumfang: primary_metadata_and_abstract_checked; geprüft am 2027-01-01. EP/LIF and BP/LIF comparison, no MHRN data.
+
+<a id="ref-NALLANI2026TRACES"></a>
+
+Nallani, S. V. C.; Shah, S. (2026). Dual-Timescale Hebbian Accumulators for Online Spiking Neural Network Decoding in Intracortical Brain Machine Interfaces. https://doi.org/10.48550/arXiv.2509.14447
+
+Quellentyp: Preprint  
+Originalquelle: https://arxiv.org/abs/2509.14447v3  
+Prüfumfang: primary_metadata_and_abstract_checked; geprüft am 2027-01-01. v3; sequence-length memory claim is not total graph memory.
+
+<a id="ref-HAJIZADA2026CLP"></a>
+
+Hajizada, E.; Rager, D.; Shea, T.; Campos-Macias, L.; Wild, A.; Hüllermeier, E.; Sandamirskaya, Y.; Davies, M. (2026). Online Continual Learning on Intel Loihi 2 via a Co-designed Spiking Neural Network. https://doi.org/10.48550/arXiv.2511.01553
+
+Quellentyp: Preprint  
+Originalquelle: https://arxiv.org/abs/2511.01553v3  
+Prüfumfang: primary_metadata_and_abstract_checked; geprüft am 2027-01-01. v3 hardware-specific continual-learning comparison.
+
+<a id="ref-GLACKIN2011FUZZY"></a>
+
+Glackin, C.; Maguire, L.; McDaid, L.; Sayers, H. (2011). Receptive field optimisation and supervision of a fuzzy spiking neural network. https://doi.org/10.1016/j.neunet.2010.11.008
+
+Quellentyp: Primärliteratur  
+Originalquelle: https://pubmed.ncbi.nlm.nih.gov/21277162/  
+Prüfumfang: primary_metadata_and_abstract_checked; geprüft am 2027-01-01. Abstract: fuzzy receptive fields and firing-rate coding; not analog spikes.
+
+<a id="ref-NGUYEN2026GRAPH"></a>
+
+Nguyen, H. (2026). Biomimetic Spiking Neural Graph Dynamics: Neuromorphic Memory Consolidation and Neurotransmitter Modulation in Autonomous Cognitive Operating Systems. https://doi.org/10.5281/zenodo.22920232
+
+Quellentyp: Preprint v2  
+Originalquelle: https://doi.org/10.5281/zenodo.22920232  
+Prüfumfang: primary_metadata_and_abstract_checked; geprüft am 2027-01-01. Model-specific threshold modulation; retrieval latency is not full graph tick.
+
+<a id="ref-KUMARESAN2026LFSR"></a>
+
+Kumaresan, P.; Sivasubramani, S. (2026). An Open-Source LFSR-Based Stochastic Leaky Integrate-and-Fire Neuron in SkyWater 130 nm: Design, Stochastic Characterisation, and Rate Coding. https://doi.org/10.48550/arXiv.2606.23532
+
+Quellentyp: Preprint  
+Originalquelle: https://arxiv.org/abs/2606.23532  
+Prüfumfang: primary_metadata_and_abstract_checked; geprüft am 2027-01-01. Stochastic programmable firing probability; pre-silicon simulation.
+
+<a id="ref-MISHRA2025ADAPTIVE"></a>
+
+Mishra, S. M.; Shekhawat, H. S.; Pidanic, J.; Trivedi, G. (2025). FPGA-Based Adaptive LIF Neuron for High-Speed, Energy-Efficient Spiking Neural Network. https://doi.org/10.1109/TCASAI.2025.3568365
+
+Quellentyp: Primärliteratur  
+Originalquelle: https://ieeexplore.ieee.org/document/10994369/  
+Prüfumfang: primary_metadata_and_abstract_checked; geprüft am 2027-01-01. Adaptive threshold and leak in FPGA, not a threshold-table claim.
+
+<a id="ref-LIU2026ASYNC"></a>
+
+Liu, J.; Zhang, Y.; Song, Z.; Lai, Z.; Liu, J.; Tian, F.; Lee, K. H.; Dong, Q.; Zhu, L.; Hu, B. (2026). An asynchronous neuromorphic architecture for wearable EEG emotion recognition. https://doi.org/10.1093/nsr/nwag673
+
+Quellentyp: Primärliteratur  
+Originalquelle: https://pmc.ncbi.nlm.nih.gov/articles/PMC13826018/  
+Prüfumfang: primary_metadata_and_abstract_checked; geprüft am 2027-01-01. Asynchronous neural inference and device-specific energy; no MHRN tick skipping.
+
+<a id="ref-YANG2026ORGANIC"></a>
+
+Yang, C. Y.; Zhao, Z.; Wu, H. Y.; Gao, D.; Huang, J. D.; Ji, J.; Xiong, M.; Liu, T.; Harikesh, P. C.; Marks, A.; Wang, X. Y.; Massetti, M.; Shao, S.; Pei, J.; McCulloch, I.; Berggren, M.; Tu, D.; Gelinas, J.; Khodagholy, D.; Fabiano, S. (2026). High-frequency, low-energy organic event-based sensors for closed-loop neurostimulation. https://doi.org/10.1038/s44460-025-00007-x
+
+Quellentyp: Primärliteratur  
+Originalquelle: https://www.nature.com/articles/s44460-025-00007-x  
+Prüfumfang: primary_metadata_and_abstract_checked; geprüft am 2027-01-01. Device-specific latency and energy, no general simulation or clinical claim.
+
+<a id="ref-CAVIGLIA2026NEUROTRAIN"></a>
+
+Caviglia, A.; Marostica, F.; Bardini, R.; Savino, A.; Di Carlo, S. (2026). NeuroTrain: Surveying Local Learning Rules for Spiking Neural Networks with an Open Benchmarking Framework. https://doi.org/10.48550/arXiv.2605.15058
+
+Quellentyp: Preprint / Survey  
+Originalquelle: https://arxiv.org/abs/2605.15058  
+Prüfumfang: primary_metadata_and_abstract_checked; geprüft am 2027-01-01. Benchmark framework; no reproduction or performance claim yet.
+
+<a id="ref-SHEN2025STEP"></a>
+
+Shen, S.; Zhao, D.; Feng, L.; Yue, Z.; Li, J.; Li, T.; Shen, G.; Zeng, Y. (2025). STEP: A Unified Spiking Transformer Evaluation Platform for Fair and Reproducible Benchmarking. https://doi.org/10.48550/arXiv.2505.11151
+
+Quellentyp: Konferenzbeitrag / Primärliteratur  
+Originalquelle: https://papers.nips.cc/paper_files/paper/2025/hash/e9fece10c0f4ffdcf015ab676f370fbd-Abstract-Datasets_and_Benchmarks_Track.html  
+Prüfumfang: primary_metadata_and_abstract_checked; geprüft am 2027-01-01. Standardized comparisons and analytical energy model; not measured MHRN energy.
+
+<a id="ref-HINDMAN2026TEMPO"></a>
+
+Hindman, L. S.; Cantley, K. D. (2026). TEMPO: a stochastic benchmarking protocol for evaluating temporal robustness in spiking neural networks. https://doi.org/10.1088/2634-4386/ae84f7
+
+Quellentyp: Primärliteratur  
+Originalquelle: https://iopscience.iop.org/article/10.1088/2634-4386/ae84f7  
+Prüfumfang: primary_metadata_and_abstract_checked; geprüft am 2027-01-01. Temporal robustness and timing-destroyed controls, MIT code archive; no local reproduction yet.
+
+<a id="ref-FUNASAKI2026MEMORY"></a>
+
+Funasaki, H. (2026). Hierarchical Memory SNN v2: 11-Dimensional Hypercube Topology and Japanese Language Model with 1000x RAM Reduction. https://doi.org/10.5281/zenodo.18357584
+
+Quellentyp: Zenodo Text / Selbstbericht  
+Originalquelle: https://doi.org/10.5281/zenodo.18357584  
+Prüfumfang: primary_metadata_and_abstract_checked; geprüft am 2027-01-01. DataCite metadata and author summary checked; memory accounting and quality not independently reproduced.
+
+<a id="ref-XU2025SPIKEX"></a>
+
+Xu, B.; Boone, R.; Li, P. (2025). SpikeX: Exploring Accelerator Architecture and Network-Hardware Co-Optimization for Sparse Spiking Neural Networks. https://doi.org/10.48550/arXiv.2505.12292
+
+Quellentyp: ArXiv-Fassung  
+Originalquelle: https://arxiv.org/abs/2505.12292  
+Prüfumfang: primary_metadata_and_abstract_checked; geprüft am 2027-01-01. Accelerator architecture, hardware-specific energy-delay comparison.
+
+<a id="ref-KOOLSCHIJN2026NA"></a>
+
+Koolschijn, R. S.; Parthasarathy, P.; Browning, M.; Przygodda, X.; Capitão, L. P.; Clarke, W. T.; Vogels, T. P.; O'Reilly, J. X.; Barron, H. C. (2026). Noradrenaline causes a spread of association in the hippocampal cognitive map. https://doi.org/10.1038/s41467-026-70659-x
+
+Quellentyp: Primärliteratur  
+Originalquelle: https://www.nature.com/articles/s41467-026-70659-x  
+Prüfumfang: primary_metadata_and_abstract_checked; geprüft am 2027-01-01. Human study and modelling; not proof of simulated NA parameter.
+
+<a id="ref-STIMBERG2020GENN"></a>
+
+Stimberg, M.; Goodman, D. F. M.; Nowotny, T. (2020). Brian2GeNN: accelerating spiking neural network simulations with graphics hardware. https://doi.org/10.1038/s41598-019-54957-7
+
+Quellentyp: Primärliteratur  
+Originalquelle: https://www.nature.com/articles/s41598-019-54957-7  
+Prüfumfang: primary_metadata_and_abstract_checked; geprüft am 2027-01-01. Measured benchmark hardware and precision differences; no direct MHRN speed claim.

@@ -380,3 +380,18 @@ stärkere Aussage tragen.
 2. Für EXP-GEN-0048 sind Instrumentierungsfehler und Protokolladäquanz vor einer neuen prospektiven Ausführung zu prüfen. Der gescheiterte Lauf wird weder repariert noch nachträglich als Evidenz verwendet.
 3. CL-003 Human Review, die erneute Genehmigung der revidierten Kompressionsfrage und die getrennten R2-Freeze-/Ausführungsgates bleiben offen. Die redaktionelle Integration erteilt keine Versuchsgenehmigung.
 4. Vor externer Einreichung sind das konkrete Publikationsobjekt, Zielmedium und dessen Anforderungen festzulegen. Danach werden ein versionsgebundenes Prüfpaket, fachlich unabhängige Gutachter und Interessenkonflikte dokumentiert, Kritik beantwortet und Revisionen nachvollziehbar gebunden. Das vorhandene [externe Reviewverfahren](../../../external_review/INTEGRATION.md) liefert den Ablauf; es ersetzt weder tatsächliche Gutachten noch ein Journal-Peer-Review. Ein Einreichungsdatum oder zugesagter DOI-Termin wird nicht vorweggenommen.
+
+## Forschungs- und Architekturprogramm – Arbeitsnachtrag 1. Januar 2027
+
+Zeitkodierte LUTs, lokale Plastizität und Hierarchien besitzen externe Vorläufer: [@IZHIKEVICH2025MANIFESTO], [@LIANG2022H2LEARN], [@BARON2026REPLAY], [@GIERLICH2026SAL], [@MAES2021SEQUENCES]. Die Compiler-/Präzisionsfrage ist getrennt von funktionalem Lernen zu prüfen [@GARCIA2026SNNMLIR]. Alternative Lernverfahren und Hardware-Continual-Learning liefern Vergleichskandidaten [@WANG2026PCSNN], [@KUBO2026EP], [@NALLANI2026TRACES], [@HAJIZADA2026CLP]. Die [ursprüngliche Literaturaufarbeitung](../../literature/LUT-PLASTICITY-COMPILERS-2027-01-01.md) enthält Methoden, Aussagegrenzen und offene Quellenfragen.
+
+Graduelle Zugehörigkeit, deterministische und stochastische Spikes, modulierte Schwelle und Aktivitätszeitfenster werden als unabhängige Mechanismen untersucht [@GLACKIN2011FUZZY], [@NGUYEN2026GRAPH], [@KUMARESAN2026LFSR], [@MISHRA2025ADAPTIVE], [@LIU2026ASYNC], [@YANG2026ORGANIC]. Die biologischen Analogien sind keine MHRN-Messungen. [R8-Literatur](../../literature/ADAPTIVE-THRESHOLD-ACTIVITY-SCHEDULING-2027-01-01.md), [R9-Ablationen](../../PUBLICATION-ROADMAP-2027-01-01.md), [R10 kontinuierliche Dynamik und Gesamtwerk](../../CONTINUOUS-DYNAMICS-AND-BOOK-2027-01-01.md). Kontinuierliche dynamische Zustände werden auf digitaler Hardware endlich quantisiert; Beobachtungsfenster, Störungen und tatsächliche Laufzeitfehler bleiben unterscheidbar.
+
+Externe Benchmarks, Lernregeln und exakte Adapterverträge sind zentrale Aufgaben [@CAVIGLIA2026NEUROTRAIN], [@SHEN2025STEP], [@HINDMAN2026TEMPO], [@FUNASAKI2026MEMORY], [@XU2025SPIKEX], [@KOOLSCHIJN2026NA], [@STIMBERG2020GENN]. Keine ungesicherte Originalitäts- oder Überlegenheitsbehauptung. Externe Selbstberichte, modellierte Energie, unabhängige Replikation und eigene Messungen bleiben verschieden.
+
+- [R11 externe Benchmarks](../../EXTERNAL-BENCHMARKS-2027-01-01.md)
+- [R12 Simulatorinteroperabilität](../../SIMULATOR-INTEROPERABILITY-2027-01-01.md)
+- [Kritische Verbesserungsprioritäten](../../CRITICAL-IMPROVEMENT-GATE-2027-01-01.md)
+- [Priorisierter Verbesserungskatalog](../../../docs/08-roadmap/MHRN-VERBESSERUNGSKATALOG-2027-01-01.md)
+
+Alle diese Nachträge sind prospektive Architektur- und Forschungsplanung. Sie verändern keine historischen DATA/EVID, keine eingefrorenen Editionen und autorisieren keinen neuen Versuch.

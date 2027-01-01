@@ -1,4 +1,6 @@
 # MHRN – Vollständiger Verbesserungskatalog
+
+[Umsetzungs- und Abnahmeplan mit 79 Definition-of-Done-Kriterien](MHRN-UMSETZUNGSPLAN-2027-01-01.md).
 Stand: 01.01.2027, 22:00 MEZ. Arbeitskatalog, nicht Abnahmebericht. Priorität P0 = Blocker/Kern, P1 = nächste Forschungs-/Engineeringphase, P2 = anschließende Ausbau-/Publikationsphase. Alle Einträge bedürfen einer tatsächlichen Ergebnisprüfung. Der originale TODO-Bestand und alle Forschungsfragen bleiben erhalten.
 
 ## P0 · Release- und Integrationssicherheit (6)

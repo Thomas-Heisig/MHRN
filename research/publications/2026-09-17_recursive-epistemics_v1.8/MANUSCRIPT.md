@@ -3463,6 +3463,21 @@ stärkere Aussage tragen.
 3. CL-003 Human Review, die erneute Genehmigung der revidierten Kompressionsfrage und die getrennten R2-Freeze-/Ausführungsgates bleiben offen. Die redaktionelle Integration erteilt keine Versuchsgenehmigung.
 4. Vor externer Einreichung sind das konkrete Publikationsobjekt, Zielmedium und dessen Anforderungen festzulegen. Danach werden ein versionsgebundenes Prüfpaket, fachlich unabhängige Gutachter und Interessenkonflikte dokumentiert, Kritik beantwortet und Revisionen nachvollziehbar gebunden. Das vorhandene [externe Reviewverfahren](../../external_review/INTEGRATION.md) liefert den Ablauf; es ersetzt weder tatsächliche Gutachten noch ein Journal-Peer-Review. Ein Einreichungsdatum oder zugesagter DOI-Termin wird nicht vorweggenommen.
 
+## Forschungs- und Architekturprogramm – Arbeitsnachtrag 1. Januar 2027
+
+Zeitkodierte LUTs, lokale Plastizität und Hierarchien besitzen externe Vorläufer: [Izhikevich, 2025](REFERENCES.md#ref-IZHIKEVICH2025MANIFESTO), [Liang et al., 2022](REFERENCES.md#ref-LIANG2022H2LEARN), [Baron et al., 2026](REFERENCES.md#ref-BARON2026REPLAY), [Gierlich et al., 2026](REFERENCES.md#ref-GIERLICH2026SAL), [Maes et al., 2021](REFERENCES.md#ref-MAES2021SEQUENCES). Die Compiler-/Präzisionsfrage ist getrennt von funktionalem Lernen zu prüfen [García Gener & Rollón de Pinedo, 2026](REFERENCES.md#ref-GARCIA2026SNNMLIR). Alternative Lernverfahren und Hardware-Continual-Learning liefern Vergleichskandidaten [Wang et al., 2026](REFERENCES.md#ref-WANG2026PCSNN), [Kubo, 2026](REFERENCES.md#ref-KUBO2026EP), [Nallani & Shah, 2026](REFERENCES.md#ref-NALLANI2026TRACES), [Hajizada et al., 2026](REFERENCES.md#ref-HAJIZADA2026CLP). Die [ursprüngliche Literaturaufarbeitung](../literature/LUT-PLASTICITY-COMPILERS-2027-01-01.md) enthält Methoden, Aussagegrenzen und offene Quellenfragen.
+
+Graduelle Zugehörigkeit, deterministische und stochastische Spikes, modulierte Schwelle und Aktivitätszeitfenster werden als unabhängige Mechanismen untersucht [Glackin et al., 2011](REFERENCES.md#ref-GLACKIN2011FUZZY), [Nguyen, 2026](REFERENCES.md#ref-NGUYEN2026GRAPH), [Kumaresan & Sivasubramani, 2026](REFERENCES.md#ref-KUMARESAN2026LFSR), [Mishra et al., 2025](REFERENCES.md#ref-MISHRA2025ADAPTIVE), [Liu et al., 2026](REFERENCES.md#ref-LIU2026ASYNC), [Yang et al., 2026](REFERENCES.md#ref-YANG2026ORGANIC). Die biologischen Analogien sind keine MHRN-Messungen. [R8-Literatur](../literature/ADAPTIVE-THRESHOLD-ACTIVITY-SCHEDULING-2027-01-01.md), [R9-Ablationen](../PUBLICATION-ROADMAP-2027-01-01.md), [R10 kontinuierliche Dynamik und Gesamtwerk](../CONTINUOUS-DYNAMICS-AND-BOOK-2027-01-01.md). Kontinuierliche dynamische Zustände werden auf digitaler Hardware endlich quantisiert; Beobachtungsfenster, Störungen und tatsächliche Laufzeitfehler bleiben unterscheidbar.
+
+Externe Benchmarks, Lernregeln und exakte Adapterverträge sind zentrale Aufgaben [Caviglia et al., 2026](REFERENCES.md#ref-CAVIGLIA2026NEUROTRAIN), [Shen et al., 2025](REFERENCES.md#ref-SHEN2025STEP), [Hindman & Cantley, 2026](REFERENCES.md#ref-HINDMAN2026TEMPO), [Funasaki, 2026](REFERENCES.md#ref-FUNASAKI2026MEMORY), [Xu et al., 2025](REFERENCES.md#ref-XU2025SPIKEX), [Koolschijn et al., 2026](REFERENCES.md#ref-KOOLSCHIJN2026NA), [Stimberg et al., 2020](REFERENCES.md#ref-STIMBERG2020GENN). Keine ungesicherte Originalitäts- oder Überlegenheitsbehauptung. Externe Selbstberichte, modellierte Energie, unabhängige Replikation und eigene Messungen bleiben verschieden.
+
+- [R11 externe Benchmarks](../EXTERNAL-BENCHMARKS-2027-01-01.md)
+- [R12 Simulatorinteroperabilität](../SIMULATOR-INTEROPERABILITY-2027-01-01.md)
+- [Kritische Verbesserungsprioritäten](../CRITICAL-IMPROVEMENT-GATE-2027-01-01.md)
+- [Priorisierter Verbesserungskatalog](../../docs/08-roadmap/MHRN-VERBESSERUNGSKATALOG-2027-01-01.md)
+
+Alle diese Nachträge sind prospektive Architektur- und Forschungsplanung. Sie verändern keine historischen DATA/EVID, keine eingefrorenen Editionen und autorisieren keinen neuen Versuch.
+
 
 ---
 
@@ -3471,15 +3486,3 @@ stärkere Aussage tragen.
 [Alle Forschungsfragen und Hypothesen](RESEARCH_REGISTER.md) · [Quellenindex](SOURCE_INDEX.md) · [Semantische Corpus-Integration](CONTENT_INTEGRATION.md) · [Ungekürzter Quellenband 1.7](LEGACY_V17.md) · [Weitere Vorarbeiten](PRIOR_WORK_MAP.md) · [Literatur](REFERENCES.md) · [Prüfmanifest](manifest.json).
 
 Die Quellenbestandsaufnahme belegt referenzierte Datei-Erhaltung am angegebenen Commit, nicht die vollständige semantische Erfassung jeder Idee. Die außerhalb des Repositories rekonstruierte Vorgeschichte ist ausdrücklich unvollständig.
-
-## Ergänzende Literatur und Gegenpositionen (01.01.2027, Arbeitsnachtrag)
-
-Ein [quellengeprüfter Literatur-Nachtrag](../../literature/LUT-PLASTICITY-COMPILERS-2027-01-01.md) ordnet zeitkodierte LUTs (Izhikevich 2025; Liang et al. 2022), anti-Hebbsche Stabilisierung und SAL (Baron et al. 2026; Gierlich et al. 2026), hierarchische Sequenzkomposition (Maes et al. 2021), präzisionsspezifische Compiler-Parität (García Gener und Rollón de Pinedo 2026), alternatives lokales Lernen (Wang et al. 2026; Kubo 2026; Nallani und Shah 2026) und Continual Learning (Hajizada et al. 2026) ein. Die dort aufgeführten Primärquellen, Einschränkungen und Gegenhypothesen sind Teil der Arbeitsfassung, nicht Teil der eingefrorenen empirischen Baseline.
-
-## Prospektiver Architektur- und Publikationsnachtrag (01.01.2027)
-
-Graduelle Membership, modulierte Schwellen und Aktivitätsfenster sind getrennte Hypothesen mit externen Vorläufern; siehe [R8-Literatur](../../literature/ADAPTIVE-THRESHOLD-ACTIVITY-SCHEDULING-2027-01-01.md). Die drei Kandidaten Referenzhierarchie, vier Lernfälle und Speicher-Tiering benötigen [R9-Ablationen und Neuheitsprüfung](../../PUBLICATION-ROADMAP-2027-01-01.md). Keine neue Evidenz aus diesem Arbeitsnachtrag.
-
-## Kontinuierliche Dynamik als Forschungsprämisse (01.01.2027)
-
-[Modellgrenzen, R10 und Gesamtwerk](../../CONTINUOUS-DYNAMICS-AND-BOOK-2027-01-01.md). Kontinuierliche Dynamik wird digital angenähert; Quantisierung, Messfenster, modellierte Störungen und tatsächliche Laufzeitfehler bleiben unterscheidbar. Keine neue empirische Evidenz.
