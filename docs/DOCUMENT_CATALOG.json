@@ -4,13 +4,13 @@
   "scope": "docs",
   "warning": "Classification describes document role; it does not promote DATA to EVID or certify scientific validity.",
   "summary": {
-    "file_count": 213,
+    "file_count": 221,
     "status": {
       "archive": 8,
-      "current": 135,
+      "current": 139,
       "current_wip": 4,
       "experimental": 2,
-      "historical": 64
+      "historical": 68
     },
     "kind": {
       "architecture": 33,
@@ -22,8 +22,8 @@
       "canonical_hardware_acceptance_contract": 1,
       "canonical_semantic_contract_draft": 2,
       "canonical_verification_contract": 1,
-      "changelog": 14,
-      "dashboard_contract": 5,
+      "changelog": 17,
+      "dashboard_contract": 7,
       "documentation_index": 2,
       "governance": 2,
       "guide": 10,
@@ -33,8 +33,8 @@
       "integration_record": 9,
       "playground_documentation": 30,
       "quality_policy": 21,
-      "release_record": 11,
-      "research_documentation": 19,
+      "release_record": 12,
+      "research_documentation": 21,
       "roadmap": 19,
       "sprint_record": 10,
       "update_record": 4
@@ -45,11 +45,11 @@
       "canonical_docs_navigation": 1,
       "current_architecture_documentation": 33,
       "engineering_verification": 2,
-      "historical_change_record": 18,
+      "historical_change_record": 21,
       "historical_context": 6,
       "historical_integration_context": 9,
       "historical_planning_record": 10,
-      "historical_release_provenance": 11,
+      "historical_release_provenance": 12,
       "historical_research_context": 5,
       "historical_versioned_context": 5,
       "noncanonical_playground_documentation": 30,
@@ -65,8 +65,8 @@
       "normative_structural_approval_contract_draft": 1,
       "operator_or_developer_guidance": 9,
       "planning": 19,
-      "research_context": 11,
-      "technical_interface_documentation": 4
+      "research_context": 13,
+      "technical_interface_documentation": 6
     },
     "review_required": 0
   },
@@ -683,6 +683,19 @@
       "review_required": false
     },
     {
+      "path": "docs/03-dashboard/COMBINED_MODEL_LAB.md",
+      "domain": "docs",
+      "kind": "dashboard_contract",
+      "status": "current",
+      "authority": "technical_interface_documentation",
+      "mutability": "editable",
+      "citation": "cite_exact_path_and_revision",
+      "evidence_role": "contract_not_evidence",
+      "rationale": "Rule-classified repository documentation; exact scientific authority depends on referenced DATA/EVID.",
+      "classification_rule": "docs-zone:03-dashboard",
+      "review_required": false
+    },
+    {
       "path": "docs/03-dashboard/DASHBOARD.md",
       "domain": "docs",
       "kind": "dashboard_contract",
@@ -710,6 +723,19 @@
     },
     {
       "path": "docs/03-dashboard/DASHBOARD_CONTROL_PLANE.md",
+      "domain": "docs",
+      "kind": "dashboard_contract",
+      "status": "current",
+      "authority": "technical_interface_documentation",
+      "mutability": "editable",
+      "citation": "cite_exact_path_and_revision",
+      "evidence_role": "contract_not_evidence",
+      "rationale": "Rule-classified repository documentation; exact scientific authority depends on referenced DATA/EVID.",
+      "classification_rule": "docs-zone:03-dashboard",
+      "review_required": false
+    },
+    {
+      "path": "docs/03-dashboard/ROUTE_AWARE_POLLING.md",
       "domain": "docs",
       "kind": "dashboard_contract",
       "status": "current",
@@ -1229,6 +1255,19 @@
       "review_required": false
     },
     {
+      "path": "docs/06-research/NATIVE_ASSOCIATIVE_MODEL_PROTOTYPE.md",
+      "domain": "docs",
+      "kind": "research_documentation",
+      "status": "current",
+      "authority": "research_context",
+      "mutability": "editable",
+      "citation": "cite_exact_path_and_revision",
+      "evidence_role": "interpretation_only",
+      "rationale": "Rule-classified repository documentation; exact scientific authority depends on referenced DATA/EVID.",
+      "classification_rule": "docs-zone:06-research",
+      "review_required": false
+    },
+    {
       "path": "docs/06-research/NEURAL_TISSUE_MULTISCALE_INTEGRATION.md",
       "domain": "docs",
       "kind": "research_documentation",
@@ -1282,6 +1321,19 @@
     },
     {
       "path": "docs/06-research/RESEARCH_POSITIONING_AND_EVIDENCE_PROGRAM.md",
+      "domain": "docs",
+      "kind": "research_documentation",
+      "status": "current",
+      "authority": "research_context",
+      "mutability": "editable",
+      "citation": "cite_exact_path_and_revision",
+      "evidence_role": "interpretation_only",
+      "rationale": "Rule-classified repository documentation; exact scientific authority depends on referenced DATA/EVID.",
+      "classification_rule": "docs-zone:06-research",
+      "review_required": false
+    },
+    {
+      "path": "docs/06-research/isolated-registered-reproduction.md",
       "domain": "docs",
       "kind": "research_documentation",
       "status": "current",
@@ -1490,6 +1542,45 @@
     },
     {
       "path": "docs/07-changelog/2026-12-29_TODO_COMPLETED.md",
+      "domain": "docs",
+      "kind": "changelog",
+      "status": "historical",
+      "authority": "historical_change_record",
+      "mutability": "editable",
+      "citation": "cite_with_version_or_date",
+      "evidence_role": "historical_only",
+      "rationale": "Rule-classified repository documentation; exact scientific authority depends on referenced DATA/EVID.",
+      "classification_rule": "docs-zone:07-changelog",
+      "review_required": false
+    },
+    {
+      "path": "docs/07-changelog/2027-01-01_HF_SPACE_CLEANUP_REVIEW.md",
+      "domain": "docs",
+      "kind": "changelog",
+      "status": "historical",
+      "authority": "historical_change_record",
+      "mutability": "editable",
+      "citation": "cite_with_version_or_date",
+      "evidence_role": "historical_only",
+      "rationale": "Rule-classified repository documentation; exact scientific authority depends on referenced DATA/EVID.",
+      "classification_rule": "docs-zone:07-changelog",
+      "review_required": false
+    },
+    {
+      "path": "docs/07-changelog/2027-01-01_RC_EVAL_WORKFLOW_AND_LOCAL_RESULTS.md",
+      "domain": "docs",
+      "kind": "changelog",
+      "status": "historical",
+      "authority": "historical_change_record",
+      "mutability": "editable",
+      "citation": "cite_with_version_or_date",
+      "evidence_role": "historical_only",
+      "rationale": "Rule-classified repository documentation; exact scientific authority depends on referenced DATA/EVID.",
+      "classification_rule": "docs-zone:07-changelog",
+      "review_required": false
+    },
+    {
+      "path": "docs/07-changelog/2027-01-01_RC_FEASIBLE_TODO_LEDGER.md",
       "domain": "docs",
       "kind": "changelog",
       "status": "historical",
@@ -1915,6 +2006,19 @@
       "evidence_role": "historical_only",
       "rationale": "Rule-classified repository documentation; exact scientific authority depends on referenced DATA/EVID.",
       "classification_rule": "docs-zone:09-sprints",
+      "review_required": false
+    },
+    {
+      "path": "docs/10-releases/CLEAN_TEMPLATE_EXPORT.md",
+      "domain": "docs",
+      "kind": "release_record",
+      "status": "historical",
+      "authority": "historical_release_provenance",
+      "mutability": "editable",
+      "citation": "cite_with_version_or_date",
+      "evidence_role": "historical_only",
+      "rationale": "Rule-classified repository documentation; exact scientific authority depends on referenced DATA/EVID.",
+      "classification_rule": "docs-zone:10-releases",
       "review_required": false
     },
     {
