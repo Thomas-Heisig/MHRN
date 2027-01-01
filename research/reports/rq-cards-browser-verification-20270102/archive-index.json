@@ -1,0 +1,79 @@
+{
+  "kind": "ENGINEERING_BROWSER_QA_ONLY",
+  "source_commit": "6ac1071d91e184151751ac44d3a977795b4a5c14",
+  "focused_python_test_count": 21,
+  "full_static_exit_codes": {
+    "black": 0,
+    "ruff": 0,
+    "mypy": 0,
+    "pyright": 0
+  },
+  "actual_research_browser_tests_passed": true,
+  "new_working_answers": 13,
+  "new_confirmatory_data_candidate": 1,
+  "previous_bounded_reviewed_evid_answers": 2,
+  "unknown": 112,
+  "scope": "Actual local private Research responses projected in isolated real Edge desktop and 390px mobile fixture; not deployed to active application. No automatic EVID, no human inference. Full integrated regression pending.",
+  "files": [
+    {
+      "path": "rq-data-candidate-browser.py",
+      "sha256": "911609fe10fdb323f8ac9fca13a3f4b87143de2e2144de27bfe8dcf433d41ce5",
+      "bytes": 3363
+    },
+    {
+      "path": "rq-data-candidate-browser.json",
+      "sha256": "6ced428cd1d619a61c31bba3ffe0f1e6ca5218e14bfe0e64f1fc1b28c137e0bf",
+      "bytes": 5561
+    },
+    {
+      "path": "rq-data-candidate-mobile.png",
+      "sha256": "f3ad95068f5b4d9062932c334f4a903e466ed6591f1eb77e46ee88b5f7d4fd95",
+      "bytes": 97475
+    },
+    {
+      "path": "rq-data-candidate-desktop.png",
+      "sha256": "32a9be2da5eb35cf6404c22e5b7adda484242b1c3ad74584270897f1930a3be3",
+      "bytes": 80835
+    },
+    {
+      "path": "rq-working-answers-browser.py",
+      "sha256": "3f2214b4b9f9ffe69f659a50bb144ee3edc84e3838fe9fd5ec7485836575bc7b",
+      "bytes": 3931
+    },
+    {
+      "path": "rq-working-answers-browser.json",
+      "sha256": "f67243bf4d2dbfc40fdd39582b4dcf9e5a162eee72f3d900e1b1975b0f973d8f",
+      "bytes": 15120
+    },
+    {
+      "path": "rq-working-answers-mobile.png",
+      "sha256": "20e7fe51cf04c17c4832f600d59e303924398c1e9680cc976845eb3eb1fb1cad",
+      "bytes": 198196
+    },
+    {
+      "path": "rq-working-answers-desktop.png",
+      "sha256": "1d18dfcc5cd42eaf528a1a828e4b5147f78780c70a53e8e1627e113657faf5b2",
+      "bytes": 163160
+    },
+    {
+      "path": "black-rq-6ac1071d.log",
+      "sha256": "96fc055610fc8088ec3940bacfdf0cc6d8bdaec049a9e0f43a551df54db599c1",
+      "bytes": 71
+    },
+    {
+      "path": "ruff-rq-6ac1071d.log",
+      "sha256": "a4443afdcfb6d7363adb285762515ccf7cf50473b1a05c20c1a50f6bed4d26b0",
+      "bytes": 20
+    },
+    {
+      "path": "mypy-rq-6ac1071d.log",
+      "sha256": "68342a3807218dbcbf9bcefd6f8667c3986979784f6b0152eec9edcd0a24b252",
+      "bytes": 46
+    },
+    {
+      "path": "pyright-rq-6ac1071d.json",
+      "sha256": "42115249fd55f4ec5100411a4dfb9154f5ffcc5e2a5282a72c5e9b4ba3ae6bb0",
+      "bytes": 266
+    }
+  ]
+}

@@ -1,0 +1,131 @@
+{
+  "classification": "ENGINEERING_BROWSER_QA_ONLY",
+  "actual_research_question": [
+    {
+      "answer_summary": "GEN16: 562/576 (97,57 %) richtige neue Teilmuster zweier trainierter Familien, 24 neue Seeds; Off/Sham 0, Random-Labels 82, Gewichtspermutation 112. Vorab-Kriterien erfüllt. GEN001-V2 blieb 0/480; keine autonome Logik oder allgemeine Generalisierung.",
+      "answer_state": "bounded_data_candidate",
+      "answer_outcome": null,
+      "answer_evidence_ids": [],
+      "answer_candidate_result": "criteria_met",
+      "answer_experiment_id": "EXP-LOCAL-GEN16-CONFIRM-20270102",
+      "answer_human_review_recorded": false,
+      "answer_independent_authorship_replication": false,
+      "answer_source_sha256": "ad50e0242d6d1cc1ec6cae0e05997f4a8ee4a06439247fc3e66fb030046af091",
+      "answer_candidate_sha256": "c2c13bfc8644546e48bb0e182e4b5976a109581bb31dd49f31145b17bae3d4ec",
+      "answer_measurement_status": "DATA nachgerechnet; menschliche Review und EVID offen",
+      "id": "RQ-GEN-001",
+      "label": "Verbessert reward-moduliertes lokales Lernen die Leistung auf Holdout- und Perturbationsbedingungen, die nicht zur Anpassung verwendet wurden?",
+      "domain": "Learning Generalization",
+      "status": "in_progress",
+      "operational": true,
+      "workflow_selectable": true,
+      "execution_status": "existing_workflow_contract",
+      "consciousness_inference": "not_established",
+      "evidence_status": "none",
+      "evidence_ids": [],
+      "evidence_linkage": "none",
+      "evidence_records": [],
+      "experiment_progress": "data_available",
+      "experiment_counts": {
+        "completed": 3,
+        "failed": 1
+      },
+      "completed_manifest_count": 3,
+      "completed_manifest_validity_counts": {
+        "valid_reported": 3,
+        "invalid": 0,
+        "unknown": 0
+      },
+      "manifest_scan_complete": true,
+      "progress_is_not_evidence": true
+    },
+    {
+      "answer_summary": "Im eingefrorenen Sechs-Neuronen-Test waren Vorwärts-/Rückwärtsfolgen bei unterscheidbaren Kanälen korrekt decodierbar; die Identitätskontrolle beseitigte das Signal. Simultanität war eine separate Kontrolle. Perfekte Werte begrenzen die Aussagekraft; kein Lernen, kein allgemeines Zeitverständnis.",
+      "answer_state": "bounded_reviewed",
+      "answer_outcome": "supports",
+      "answer_evidence_ids": [
+        "EVID-2026-20"
+      ],
+      "answer_claim_id": "CLAIM-S1-TEMP-001",
+      "answer_experiment_id": "EXP-S1-TEMP-PROMO-R1-20260927",
+      "answer_human_review_recorded": true,
+      "answer_independent_authorship_replication": false,
+      "answer_replication_class": "INTERNAL_PROMOTION_REPLICATION",
+      "answer_source_sha256": "2e805d440e3c2f638ae79c69f0dec3a22768c866533f8dc6cca78a91c8968cc8",
+      "answer_measurement_status": null,
+      "id": "RQ-TEMP-002",
+      "label": "Reagiert Brain-5D auf spike-tragende zeitliche Reihenfolge anders als auf umgekehrte oder simultane Kontrollfolgen?",
+      "domain": "Temporal Learning",
+      "status": "inconclusive",
+      "operational": true,
+      "workflow_selectable": true,
+      "execution_status": "existing_workflow_contract",
+      "consciousness_inference": "not_established",
+      "evidence_status": "review_required",
+      "evidence_ids": [
+        "EVID-2026-20"
+      ],
+      "evidence_linkage": "linked",
+      "evidence_records": [
+        {
+          "id": "EVID-2026-20",
+          "record_available": true,
+          "recorded_evidence_outcome": "supports",
+          "human_review_recorded": true,
+          "human_review_decision": "supports",
+          "reviewer": "Thomas Heisig",
+          "review_date": "2026-09-27",
+          "decision_scope": "supports CLAIM-S1-TEMP-001 only within the frozen six-neuron, two-channel task",
+          "independent_authorship_replication": false
+        }
+      ],
+      "experiment_progress": "data_available",
+      "experiment_counts": {
+        "completed": 5,
+        "failed": 1
+      },
+      "completed_manifest_count": 5,
+      "completed_manifest_validity_counts": {
+        "valid_reported": 5,
+        "invalid": 0,
+        "unknown": 0
+      },
+      "manifest_scan_complete": true,
+      "progress_is_not_evidence": true
+    },
+    {
+      "answer_summary": "Noch keine belastbare Antwort",
+      "answer_state": "unknown",
+      "answer_outcome": null,
+      "answer_evidence_ids": [],
+      "answer_measurement_status": "Abgeschlossene Laufdatensätze vorhanden; Datenprüfung offen",
+      "id": "RQ-CNS-116",
+      "label": "Überträgt das System gelernte Regeln auf strikt zurückgehaltene Aufgabenfamilien ohne externen Informationszugang?",
+      "domain": "Generalization",
+      "status": "open",
+      "operational": true,
+      "workflow_selectable": true,
+      "execution_status": "existing_workflow_contract",
+      "consciousness_inference": "not_established",
+      "evidence_status": "none",
+      "evidence_ids": [],
+      "evidence_linkage": "none",
+      "evidence_records": [],
+      "experiment_progress": "data_available",
+      "experiment_counts": {
+        "completed": 2
+      },
+      "completed_manifest_count": 2,
+      "completed_manifest_validity_counts": {
+        "valid_reported": 2,
+        "invalid": 0,
+        "unknown": 0
+      },
+      "manifest_scan_complete": true,
+      "progress_is_not_evidence": true
+    }
+  ],
+  "mobile_fits": true,
+  "page_errors": [],
+  "passed": true
+}
