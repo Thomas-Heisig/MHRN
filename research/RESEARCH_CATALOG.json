@@ -4,9 +4,9 @@
   "scope": "research",
   "warning": "Classification describes document role; it does not promote DATA to EVID or certify scientific validity.",
   "summary": {
-    "file_count": 9498,
+    "file_count": 9499,
     "status": {
-      "archive": 2,
+      "archive": 3,
       "current": 294,
       "current_wip": 84,
       "experimental": 8565,
@@ -39,6 +39,7 @@
       "governance_configuration": 2,
       "governance_status": 2,
       "host_authorization": 1,
+      "imported_research_context": 1,
       "integrity_policy": 1,
       "learning_proposal": 1,
       "learning_proposal_revision": 1,
@@ -119,6 +120,7 @@
       "normative_research_registry": 57,
       "normative_schema": 11,
       "normative_seed_provenance_specification": 1,
+      "owner_imported_provenance_and_technical_context": 1,
       "planning_status": 2,
       "pre_execution_method_calibration": 8,
       "proposal_and_programme_planning_only": 1,
@@ -122656,6 +122658,19 @@
       "evidence_role": "research_definition_not_evidence_by_itself",
       "rationale": "Canonical RQ/H/claim/experiment registry definitions.",
       "classification_rule": "override:research/registry",
+      "review_required": false
+    },
+    {
+      "path": "research/reports/cloud-import-20270101/LOCAL-ALPHA10-CLEAN-FIRST-START-QA-20270101.md",
+      "domain": "research",
+      "kind": "imported_research_context",
+      "status": "archive",
+      "authority": "owner_imported_provenance_and_technical_context",
+      "mutability": "immutable_imported_bytes",
+      "citation": "cite_original_commit_path_digest_and_underlying_manifest",
+      "evidence_role": "contextual_review_or_planning_not_accepted_evidence",
+      "rationale": "The dated owner-supplied import contains provenance, technical reviews, diagnostics and prospective planning. Preserve original bytes; classification describes file role only, never human review, scientific validation, accepted EVID, or independent replication. Assess each claim against its underlying source manifest and actual review separately.",
+      "classification_rule": "override:research/reports/cloud-import-20270101",
       "review_required": false
     },
     {
