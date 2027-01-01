@@ -1,0 +1,9 @@
+{
+  "experiment_id": "EXP-LOCAL-A0-CPU-IMMUTABLE-20270101",
+  "decision": "limited_interpretation_accepted",
+  "accepted_at": "2027-01-01T20:19:12Z",
+  "scope": "Owner accepts bounded interpretation of CPU membrane response and reproducibility on four tested inputs; not raw human inspection, autonomous learning, superiority, EVID or independent replication.",
+  "scientific_evidence": false,
+  "human_raw_review": false,
+  "independent_replication": false
+}
