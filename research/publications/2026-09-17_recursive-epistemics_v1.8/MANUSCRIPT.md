@@ -3479,3 +3479,7 @@ Ein [quellengeprüfter Literatur-Nachtrag](../../literature/LUT-PLASTICITY-COMPI
 ## Prospektiver Architektur- und Publikationsnachtrag (01.01.2027)
 
 Graduelle Membership, modulierte Schwellen und Aktivitätsfenster sind getrennte Hypothesen mit externen Vorläufern; siehe [R8-Literatur](../../literature/ADAPTIVE-THRESHOLD-ACTIVITY-SCHEDULING-2027-01-01.md). Die drei Kandidaten Referenzhierarchie, vier Lernfälle und Speicher-Tiering benötigen [R9-Ablationen und Neuheitsprüfung](../../PUBLICATION-ROADMAP-2027-01-01.md). Keine neue Evidenz aus diesem Arbeitsnachtrag.
+
+## Kontinuierliche Dynamik als Forschungsprämisse (01.01.2027)
+
+[Modellgrenzen, R10 und Gesamtwerk](../../CONTINUOUS-DYNAMICS-AND-BOOK-2027-01-01.md). Kontinuierliche Dynamik wird digital angenähert; Quantisierung, Messfenster, modellierte Störungen und tatsächliche Laufzeitfehler bleiben unterscheidbar. Keine neue empirische Evidenz.
