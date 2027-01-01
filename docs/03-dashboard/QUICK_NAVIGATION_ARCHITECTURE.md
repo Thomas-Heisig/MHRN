@@ -55,3 +55,27 @@ Gate freshness uses `gateObservedAt` from the existing shared receipt; integrati
 4. Extend saved workspace customization, route ordering, optional panels and accessibility only as opt-in presentation; no hidden request or execution, and maintain old links. Responsive UI inherits the existing light, dark, contrast and Labor teal tokens.
 
 No production deployment, scientific run or evidence promotion is performed by this change.
+
+## Research networks & Git (optional follow-up)
+
+The third Workspaces tab opens the public research network registry on demand.
+It requests only the fixed same-origin GET `/api/publication/research-networks`
+and projects descriptive public fields from `research-network-registry.json`.
+No path selection, credentials, token names, external API polling, account login,
+push, merge, issue writes, release, or communications are available. Registry
+status is explicitly historical/descriptive, not an external session or a live
+connection. Unknown, paused, missing and merely configured entries are not
+presented as connected. The Zenodo concept DOI and verified version DOIs remain
+separate. Prepared manuscript and rolling data mirror without immutable DOI
+are not called publications with DOI. Every registered network is represented;
+only recorded HTTPS links on explicitly allowed hosts are rendered, and GitHub
+links are limited to the canonical repository and owner profile.
+
+The Git panel supplies direct links to repository, branches, pull requests,
+issues, Actions and releases; a local release link uses the existing router.
+The local source SHA and exact-HEAD CI status are taken only from the existing
+source-bound live gate receipt, expiring after 30 seconds; published external
+registry SHA is not used as a substitute. Missing packaged public registry
+metadata or failed reads remain visibly unavailable, with manual re-read.
+No external account privileges are inferred or requested. Scientific evidence
+and independent review remain separate from network indexing and publication.

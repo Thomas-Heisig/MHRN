@@ -856,6 +856,10 @@ class DashboardRequestHandler(BaseHTTPRequestHandler):
                 self._serve_current_publication(requested_language)
                 return
 
+            if path == "/api/publication/research-networks" and not query:
+                self._serve_public_research_networks()
+                return
+
             if path == "/api/publication/imprint":
                 self._serve_publication_imprint()
                 return
@@ -2634,6 +2638,108 @@ class DashboardRequestHandler(BaseHTTPRequestHandler):
                     "source": "releases/current.json",
                     "error": str(exc),
                 }
+            )
+
+    def _serve_public_research_networks(self) -> None:
+        """Read a fixed public registry, projecting only descriptive fields.
+
+        No credentials, account state checks, external calls or path parameters.
+        Missing packaged metadata is explicitly unavailable rather than guessed.
+        """
+        registry_path = (
+            Path(__file__).resolve().parents[2] / "research-network-registry.json"
+        )
+        try:
+            if registry_path.stat().st_size > 256_000:
+                raise ValueError("Registry exceeds public metadata limit")
+            raw: object = json.loads(registry_path.read_text(encoding="utf-8"))
+            if not isinstance(raw, dict):
+                raise ValueError("Invalid registry")
+            registry = cast(dict[str, Any], raw)
+
+            def project(value: object, fields: tuple[str, ...]) -> dict[str, JSONValue]:
+                if not isinstance(value, dict):
+                    raise ValueError("Invalid registry entry")
+                entry = cast(dict[str, object], value)
+                result: dict[str, JSONValue] = {}
+                for field in fields:
+                    item = entry.get(field)
+                    if isinstance(item, (str, bool, int)) or item is None:
+                        result[field] = item
+                return result
+
+            networks = registry.get("networks")
+            citations = registry.get("citable_objects")
+            if not isinstance(networks, list) or not isinstance(citations, list):
+                raise ValueError("Invalid registry collections")
+            payload: dict[str, JSONValue] = {
+                "source": "research-network-registry.json",
+                "read_only": True,
+                "registry": project(
+                    registry,
+                    (
+                        "schema_version",
+                        "updated",
+                        "canonical_repository",
+                        "epistemic_boundary",
+                    ),
+                ),
+                "networks": [
+                    project(
+                        item,
+                        (
+                            "name",
+                            "role",
+                            "status",
+                            "url",
+                            "note",
+                            "access_note",
+                            "runtime_status",
+                            "last_sync_source",
+                            "last_sync_workflow",
+                            "signed_head",
+                            "release",
+                            "record_url",
+                            "doi",
+                            "concept_doi",
+                            "archive_status",
+                            "connection_authorized_on",
+                        ),
+                    )
+                    for item in cast(list[object], networks)
+                ],
+                "citable_objects": [
+                    project(
+                        item,
+                        (
+                            "id",
+                            "kind",
+                            "title",
+                            "version",
+                            "canonical_url",
+                            "doi",
+                            "status",
+                            "zenodo_route",
+                            "source_commit",
+                        ),
+                    )
+                    for item in cast(list[object], citations)
+                ],
+                "author": project(registry.get("author"), ("name", "orcid")),
+                "author_routes": project(
+                    registry.get("author_routes"),
+                    ("github", "osf", "huggingface", "neurostars"),
+                ),
+                "project_routes": project(registry.get("project_routes"), ("website",)),
+            }
+            self._send_json(payload)
+        except (OSError, ValueError):
+            self._send_json(
+                {
+                    "source": "research-network-registry.json",
+                    "error": "Public registry unavailable",
+                },
+                HTTPStatus.SERVICE_UNAVAILABLE,
             )
 
     def _serve_publication_imprint(self) -> None:
