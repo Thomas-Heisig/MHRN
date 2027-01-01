@@ -5,8 +5,8 @@
 The canonical ResearchRegistry remains authoritative. Historical/design references and test-only fixtures are listed with explicit reasons; an unknown missing identifier fails CI.
 
 ## Summary
-- Question references: 6517
-- Hypothesis references: 4968
+- Question references: 6520
+- Hypothesis references: 4970
 - Missing questions: 27
 - Missing hypotheses: 24
 - Registry link issues: 0
@@ -46,7 +46,7 @@ The canonical ResearchRegistry remains authoritative. Historical/design referenc
 - `H-DATA-001-A`: Research-report generation test fixture. Sources: `research/registry/catalog_audit_allow_list.yaml`, `tests/test_research_report_generation.py`
 - `H-EXTRA-E01-A`: Registry-fragment test fixture. Sources: `research/registry/catalog_audit_allow_list.yaml`, `tests/test_research_registry_fragments.py`
 - `H-MISSING-001`: Catalog-audit negative test fixture. Sources: `research/registry/catalog_audit_allow_list.yaml`, `tests/test_research_catalog_audit.py`
-- `H-TEST-001-A`: Catalog-audit test fixture. Sources: `research/registry/catalog_audit_allow_list.yaml`, `tests/test_experiment_validity.py`, `tests/test_research_catalog_audit.py`, `tests/test_research_question_maturity.py`, `tests/test_scientific_execution_contract.py`
+- `H-TEST-001-A`: Catalog-audit test fixture. Sources: `research/registry/catalog_audit_allow_list.yaml`, `tests/test_clean_template_export.py`, `tests/test_experiment_validity.py`, `tests/test_research_catalog_audit.py`, `tests/test_research_question_maturity.py`, `tests/test_scientific_execution_contract.py`
 - `H-TEST-002-A`: Generated evidence-matrix status-separation regression fixture. Sources: `research/registry/catalog_audit_allow_list.yaml`, `tests/test_publication_edition.py`, `tests/test_research_report_generation.py`, `tests/test_review_inbox.py`
 - `RQ-BASE-001`: Registry-fragment test fixture. Sources: `research/registry/catalog_audit_allow_list.yaml`, `tests/test_research_registry_fragments.py`
 - `RQ-BROWSER-001`: Browser test fixture. Sources: `research/registry/catalog_audit_allow_list.yaml`, `tests/browser/dashboard.spec.js`
@@ -55,8 +55,8 @@ The canonical ResearchRegistry remains authoritative. Historical/design referenc
 - `RQ-DUP-001`: Duplicate-registry test fixture. Sources: `research/registry/catalog_audit_allow_list.yaml`, `tests/test_research_registry_fragments.py`
 - `RQ-EXTRA-E01`: Registry-fragment test fixture. Sources: `research/registry/catalog_audit_allow_list.yaml`, `tests/test_research_registry_fragments.py`
 - `RQ-MISSING-001`: Catalog-audit negative test fixture. Sources: `research/registry/catalog_audit_allow_list.yaml`, `tests/test_research_catalog_audit.py`
-- `RQ-TEST-001`: Catalog-audit test fixture. Sources: `research/registry/catalog_audit_allow_list.yaml`, `tests/test_dashboard_batch_routes.py`, `tests/test_experiment_validity.py`, `tests/test_neural_symbiosis.py`, `tests/test_research_catalog_audit.py`, `tests/test_research_question_maturity.py`, `tests/test_research_report_generation.py`, `tests/test_review_inbox.py`
-- `RQ-TEST-002`: Generated evidence-matrix status-separation regression fixture. Sources: `research/registry/catalog_audit_allow_list.yaml`, `tests/test_publication_edition.py`, `tests/test_research_report_generation.py`, `tests/test_review_inbox.py`
+- `RQ-TEST-001`: Catalog-audit test fixture. Sources: `research/registry/catalog_audit_allow_list.yaml`, `tests/test_clean_template_export.py`, `tests/test_dashboard_batch_routes.py`, `tests/test_experiment_validity.py`, `tests/test_neural_symbiosis.py`, `tests/test_research_catalog_audit.py`, `tests/test_research_question_maturity.py`, `tests/test_research_report_generation.py`, `tests/test_review_inbox.py`
+- `RQ-TEST-002`: Generated evidence-matrix status-separation regression fixture. Sources: `research/registry/catalog_audit_allow_list.yaml`, `tests/test_clean_template_export.py`, `tests/test_publication_edition.py`, `tests/test_research_report_generation.py`, `tests/test_review_inbox.py`
 
 ## Code namespace selectors - not research entities
 
