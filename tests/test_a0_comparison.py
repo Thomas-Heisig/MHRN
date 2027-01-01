@@ -417,92 +417,67 @@ def test_exact_supervisor_and_windows_redirector(
         local._parent(tmp_path, identifier, seed)
 
 
-def test_monitor_atomic_replace_retries_only_windows_sharing_conflicts(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
-) -> None:
-    monitor = tmp_path / "active-arm.json"
-    old = {"arm_id": "previous", "state": "completed"}
-    new = {"arm_id": "next", "state": "running"}
-    local._active(monitor, old)
-    real_replace = local.os.replace
-    attempts = 0
-
-    def sharing_error(code: int) -> PermissionError:
-        exc = PermissionError("synthetic sharing conflict")
-        setattr(exc, "winerror", code)
-        return exc
-
-    def transient(source: Path, target: Path) -> None:
-        nonlocal attempts
-        attempts += 1
-        assert authority.read_object(target) == old
-        assert authority.read_object(source) == new
-        if attempts < 3:
-            raise sharing_error(5)
-        real_replace(source, target)
-
-    monkeypatch.setattr(local.os, "replace", transient)
-    monkeypatch.setattr(local.time, "sleep", lambda _: None)
-    local._active(monitor, new)
-    assert attempts == 3
-    assert authority.read_object(monitor) == new
-    assert not monitor.with_suffix(".tmp").exists()
-
-    attempts = 0
-
-    def persistent(source: Path, target: Path) -> None:
-        nonlocal attempts
-        attempts += 1
-        raise sharing_error(32)
-
-    monkeypatch.setattr(local.os, "replace", persistent)
-    with pytest.raises(PermissionError):
-        local._active(monitor, old)
-    assert attempts == 26
-    assert authority.read_object(monitor) == new
-    assert authority.read_object(monitor.with_suffix(".tmp")) == old
+def test_immutable_monitor_timeout_and_invalid_marker(tmp_path: Path) -> None:
+    arm = a0.Arm(1, 1, "native_cpu", "LIF", "fixture", (0,))
+    folder = local._arm_path(tmp_path, arm)
+    assert local._monitor_stop_reason(tmp_path, (arm,), 100.0) is None
+    folder.mkdir(parents=True)
+    # Brief absence during worker startup is not a corrupt monitor.
+    assert local._monitor_stop_reason(tmp_path, (arm,), 100.0) is None
+    local._monitor_start(folder, 100.0)
+    assert local._monitor_stop_reason(tmp_path, (arm,), 159.99) is None
+    assert local._monitor_stop_reason(tmp_path, (arm,), 160.0) == "arm_wall_timeout"
+    local._monitor_done(folder)
+    assert local._monitor_stop_reason(tmp_path, (arm,), 1000.0) is None
+    with pytest.raises(FileExistsError):
+        local._monitor_done(folder)
+    local._monitor_start(folder, 101.0)
+    with pytest.raises(ValueError, match="duplicate immutable start"):
+        local._monitor_stop_reason(tmp_path, (arm,), 1000.0)
+    malformed = a0.Arm(2, 1, "native_cpu", "LIF", "fixture", (0,))
+    invalid_dir = local._arm_path(tmp_path, malformed)
+    invalid_dir.mkdir()
+    (invalid_dir / local.MONITOR_DONE).mkdir()
+    with pytest.raises(ValueError, match="completion without start"):
+        local._monitor_stop_reason(tmp_path, (malformed,), 1000.0)
 
 
-@pytest.mark.skipif(sys.platform != "win32", reason="Windows file-sharing fixture")
-def test_monitor_atomic_replace_with_actual_windows_reader(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
-) -> None:
+def test_immutable_monitor_concurrent_552_marker_pairs(tmp_path: Path) -> None:
+    """Real concurrent directory operations, no reviewed science or arm retries."""
     import threading
+    import time
 
-    monitor = tmp_path / "active-arm.json"
-    local._active(monitor, {"arm_id": "previous"})
-    ready = threading.Event()
-    release = threading.Event()
-    closed = threading.Event()
-    conflicts: list[int | None] = []
-    real_replace = local.os.replace
+    for seed in range(6):
+        selected = tuple(
+            a0.Arm(seed * 92 + i + 1, seed, "native_cpu", "LIF", "fixture", (0,))
+            for i in range(92)
+        )
+        (tmp_path / f"seed-{seed}").mkdir()
+        done = threading.Event()
+        errors: list[BaseException] = []
 
-    def reader() -> None:
-        with monitor.open("rb") as handle:
-            assert handle.read()
-            ready.set()
-            assert release.wait(2)
-        closed.set()
+        def writer() -> None:
+            try:
+                for arm in selected:
+                    folder = local._arm_path(tmp_path, arm)
+                    folder.mkdir()
+                    local._monitor_start(folder, time.monotonic())
+                    local._monitor_done(folder)
+            except BaseException as exc:
+                errors.append(exc)
+            finally:
+                done.set()
 
-    def observed_replace(source: Path, target: Path) -> None:
+        worker = threading.Thread(target=writer)
+        worker.start()
         try:
-            real_replace(source, target)
-        except PermissionError as exc:
-            conflicts.append(getattr(exc, "winerror", None))
-            release.set()
-            assert closed.wait(2)
-            raise
-
-    monkeypatch.setattr(local.os, "replace", observed_replace)
-    worker = threading.Thread(target=reader)
-    worker.start()
-    try:
-        assert ready.wait(2)
-        local._active(monitor, {"arm_id": "next"})
-    finally:
-        release.set()
-        worker.join(timeout=2)
-    assert not worker.is_alive()
-    assert conflicts and all(code in (5, 32, 33) for code in conflicts)
-    assert authority.read_object(monitor) == {"arm_id": "next"}
-    assert not monitor.with_suffix(".tmp").exists()
+            while not done.is_set():
+                assert local._monitor_stop_reason(
+                    tmp_path, selected, time.monotonic()
+                ) is None
+                time.sleep(0.001)
+        finally:
+            worker.join(timeout=10)
+        assert not worker.is_alive() and not errors
+        assert local._monitor_stop_reason(tmp_path, selected, 1e15) is None
+        assert len(list((tmp_path / f"seed-{seed}").glob("*/monitor-completed"))) == 92

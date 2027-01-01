@@ -53,7 +53,8 @@ REQUIRED_NODES = (
     "tests/test_a0_comparison.py::test_synthetic_seed_worker_and_raw_readback",
     "tests/test_a0_comparison.py::test_raw_budget_and_alias_failure_remain_visible",
     "tests/test_a0_comparison.py::test_exact_supervisor_and_windows_redirector",
-    "tests/test_a0_comparison.py::test_monitor_atomic_replace_retries_only_windows_sharing_conflicts",
+    "tests/test_a0_comparison.py::test_immutable_monitor_timeout_and_invalid_marker",
+    "tests/test_a0_comparison.py::test_immutable_monitor_concurrent_552_marker_pairs",
 )
 
 
