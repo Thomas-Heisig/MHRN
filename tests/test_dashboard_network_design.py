@@ -17,6 +17,9 @@ def test_local_dashboard_network_design_and_real_trace() -> None:
         prefix = "/api/network-design/"
         status, cat = request_json(server, "GET", prefix + "catalog")
         assert status == 200 and "signal_gate" in cat["engines"]
+        status, benchmark = request_json(server, "GET", prefix + "benchmark/catalog")
+        assert status == 200 and not benchmark["launch_allowed"]
+        assert any(x["id"] == "brian2_cpu" and x["status"] == "measured_scoped" for x in benchmark["adapters"])
         status, catalog = request_json(server, "GET", prefix + "gate/catalog")
         assert status == 200 and not catalog["engineering_receipts"]["scientific_evidence"]
         for name, count in (("focused-110-example", 110), ("n2-14-example", 14)):

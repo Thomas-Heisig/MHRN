@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 from typing import Any
 
+from src.research.benchmark_exchange import capability_catalog
 from src.playground.network_configurator import configuration_catalog, validate_network_plan
 from src.playground.signal_gate_graph import (
     catalog, compile_graph, example_frame, example_graph, learning_example_frame,
@@ -18,6 +19,8 @@ PREFIX = "/api/network-design/"
 def get_design(operation: str) -> dict[str, Any] | None:
     if operation == "catalog":
         return configuration_catalog()
+    if operation == "benchmark/catalog":
+        return capability_catalog()
     if operation == "gate/catalog":
         return catalog()
     if operation == "gate/example":
