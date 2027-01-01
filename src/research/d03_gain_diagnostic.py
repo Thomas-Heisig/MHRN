@@ -109,24 +109,28 @@ def read_json(path: Path) -> dict[str, Any]:
     return cast(dict[str, Any], value)
 
 
-def rng(seed: int, stream: str) -> random.Random:
+def rng(seed: int, stream: str, namespace: str = SCHEMA) -> random.Random:
     return random.Random(
         int.from_bytes(
-            hashlib.sha256(f"{SCHEMA}:{seed}:{stream}".encode()).digest(), "big"
+            hashlib.sha256(f"{namespace}:{seed}:{stream}".encode()).digest(), "big"
         )
     )
 
 
-def roles(seed: int) -> tuple[list[int], tuple[int, int]]:
-    require(seed in SEEDS, "unregistered D03 seed")
+def roles(
+    seed: int, seed_scope: tuple[int, ...] = SEEDS, namespace: str = SCHEMA
+) -> tuple[list[int], tuple[int, int]]:
+    require(seed in seed_scope, "unregistered calibration seed")
     ordered = list(range(20))
-    rng(seed, "physical-roles").shuffle(ordered)
+    rng(seed, "physical-roles", namespace).shuffle(ordered)
     return ordered, ((0, 1) if seed % 2 else (1, 0))
 
 
-def calibration_plan(seed: int) -> EpisodePlan:
+def calibration_plan(
+    seed: int, seed_scope: tuple[int, ...] = SEEDS, namespace: str = SCHEMA
+) -> EpisodePlan:
     """New physical-role and waveform schedule, matched across two families."""
-    physical, outputs = roles(seed)
+    physical, outputs = roles(seed, seed_scope, namespace)
     families = (tuple(range(12)), tuple(range(8, 20)))
     episodes: list[Episode] = []
     splits: tuple[tuple[Partition, int, int], ...] = (
@@ -135,8 +139,11 @@ def calibration_plan(seed: int) -> EpisodePlan:
         ("holdout", 4, 6),
     )
     for partition, count, size in splits:
-        wave = rng(seed, f"{partition}:wave")
-        masks = (rng(seed, f"{partition}:mask0"), rng(seed, f"{partition}:mask1"))
+        wave = rng(seed, f"{partition}:wave", namespace)
+        masks = (
+            rng(seed, f"{partition}:mask0", namespace),
+            rng(seed, f"{partition}:mask1", namespace),
+        )
         used: list[set[tuple[int, ...]]] = [set(), set()]
         local: list[Episode] = []
         for index in range(count):
@@ -171,16 +178,18 @@ def calibration_plan(seed: int) -> EpisodePlan:
                         pulses,
                     )
                 )
-        rng(seed, f"{partition}:order").shuffle(local)
+        rng(seed, f"{partition}:order", namespace).shuffle(local)
         episodes.extend(local)
     result = EpisodePlan(seed, 20, 16, 7, 100.0, 1.0, tuple(episodes))
     result.validate()
     return result
 
 
-def measurement_control(seed: int) -> tuple[EpisodePlan, Weights]:
+def measurement_control(
+    seed: int, seed_scope: tuple[int, ...] = SEEDS, namespace: str = SCHEMA
+) -> tuple[EpisodePlan, Weights]:
     """Known prewired pattern is a measurement control, not a learned function."""
-    order, outputs = roles(seed)
+    order, outputs = roles(seed, seed_scope, namespace)
     groups = (order[:4], order[4:8])
     neutral = order[8:]
     episodes: list[Episode] = []
@@ -189,7 +198,12 @@ def measurement_control(seed: int) -> tuple[EpisodePlan, Weights]:
         for partition, tick, current, channels in (
             ("train", 1, 90.0, groups[family]),
             ("validation", 0, 100.0, groups[family]),
-            ("holdout", 0, 100.0, rng(seed, f"neutral:{family}").sample(neutral, 4)),
+            (
+                "holdout",
+                0,
+                100.0,
+                rng(seed, f"neutral:{family}", namespace).sample(neutral, 4),
+            ),
         ):
             episodes.append(
                 Episode(
