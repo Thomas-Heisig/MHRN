@@ -1,9 +1,19 @@
 """Checks for D03 prospective structure and synthetic decision boundaries."""
 
 import json
+from dataclasses import replace
+
+import pytest
 
 from src.research import d03_gain_diagnostic as d
-from src.research.generalization_episode_v2 import ARMS
+from src.research.gen001_v2_plan import frozen_config
+from src.research.generalization_episode_v2 import (
+    ARMS,
+    Episode,
+    EpisodePlan,
+    Pulse,
+    observe_episode,
+)
 
 
 def test_calibration_new_seeds_matched_disjoint_schedules() -> None:
@@ -88,3 +98,33 @@ def test_d03_decision_keeps_control_and_numeric_boundaries() -> None:
         row["multiple_outputs"] = 0
         row["no_output"] = 8
     assert d.analyze(rows, True)["result"] == "TESTED_RANGE_DID_NOT_RESCUE_ACTIVATION"
+
+
+def test_training_teacher_recount_distinct_from_inference() -> None:
+    # Tiny engineering fixture outside every experimental seed or schedule.
+    plan = EpisodePlan(
+        3,
+        4,
+        6,
+        3,
+        100.0,
+        1.0,
+        (
+            Episode("t0", "train", 0, (Pulse(0, 0, 100.0),)),
+            Episode("t1", "train", 1, (Pulse(0, 1, 100.0),)),
+            Episode("v0", "validation", 0, (Pulse(1, 0, 100.0),)),
+            Episode("v1", "validation", 1, (Pulse(1, 1, 100.0),)),
+            Episode("h0", "holdout", 0, (Pulse(0, 2, 100.0),)),
+            Episode("h1", "holdout", 1, (Pulse(0, 3, 100.0),)),
+        ),
+    )
+    cfg = frozen_config()
+    for arm in ARMS:
+        trained = observe_episode(
+            cfg, plan, plan.partition("train")[0], (0.05,) * 8, arm=arm
+        )
+        assert d.outcome(trained) == "training_teacher"
+        with pytest.raises(ValueError, match="recount differs"):
+            d.outcome(replace(trained, outcome="correct"))
+    probe = observe_episode(cfg, plan, plan.partition("holdout")[0], (0.05,) * 8)
+    assert d.outcome(probe) == "no_output"

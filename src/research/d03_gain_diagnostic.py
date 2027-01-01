@@ -58,6 +58,7 @@ TEST_NAMES = (
     "test_calibration_new_seeds_matched_disjoint_schedules",
     "test_fixed_gain_mapping_and_measurement_controls",
     "test_d03_decision_keeps_control_and_numeric_boundaries",
+    "test_training_teacher_recount_distinct_from_inference",
 )
 TRAIN_COUNT = 12 * 3 * 24
 EVAL_COUNT = 12 * 3 * len(GAINS) * 8
@@ -309,7 +310,8 @@ def freeze(junit: Path, commit: str, out: Path) -> str:
             "protocol": model,
             "protocol_sha256": digest(model),
             "verification": receipt,
-            "authorization_basis": "Owner instructed autonomous overnight work and explicit D03/I03 criteria; local one-use diagnostic only, AI-prepared prospective plan, no human prereg review, no prior GEN authorization reused",
+            "authorization_basis": "Owner instructed autonomous overnight work and explicit D03/I03 criteria; fresh one-use local diagnostic after documented technical validation defect; AI-prepared protocol, no human prereg review, no prior GEN or D03 authorization reused",
+            "previous_invalid_run": "EXP-LOCAL-D03-GAIN-20270101; 4 controls only; no primary outcomes; original frozen plan unchanged, separate new run identity",
         },
     )
     return file_hash(out)
@@ -319,7 +321,21 @@ def outcome(obs: EpisodeObservation) -> str:
     # Independent from saved outcome: reconstruct from actual native tick spike IDs.
     ids = {x: i for i, x in enumerate(obs.output_node_ids)}
     spikes = [ids[n] for tick in obs.trace for n in tick.observed_spikes if n in ids]
-    result = classify_response(obs.expected_output, spikes)
+    teachers = [tick for tick in obs.trace if tick.delivered_teacher is not None]
+    if teachers:
+        require(
+            len(teachers) == 1 and obs.partition == "train", "unexpected teacher event"
+        )
+        teacher = teachers[0]
+        require(
+            teacher.delivered_teacher is not None
+            and teacher.delivered_teacher[0] == obs.expected_output
+            and obs.output_node_ids[obs.expected_output] in teacher.observed_spikes,
+            "teacher did not evoke intended native output",
+        )
+        result = "training_teacher"
+    else:
+        result = classify_response(obs.expected_output, spikes)
     require(result == obs.outcome, "actual raw spike recount differs")
     return result
 
@@ -496,7 +512,7 @@ def run(frozen: Path, sha: str, output: Path) -> dict[str, Any]:
                         )
                         f.flush()
                         raise
-                    outcome(obs)
+                    # Preserve the actual full observation even if validation fails.
                     f.write(
                         json.dumps(
                             {
@@ -511,6 +527,8 @@ def run(frozen: Path, sha: str, output: Path) -> dict[str, Any]:
                         )
                         + "\n"
                     )
+                    f.flush()
+                    outcome(obs)
                     completed += 1
                     if completed % 20 == 0:
                         resource()
