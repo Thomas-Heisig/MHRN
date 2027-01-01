@@ -9,10 +9,10 @@
   - H-EVAL-007-A
   - H-EVAL-007-B
   evidence: []
-  status: open
+  status: in_progress
   answer:
-    current: null
-    confidence: none
-    limitations: Plan fachlich freigegeben; tatsächlicher Lauf verlangt separate einmalige lokale Quellen-/Umgebungsfreigabe. Keine automatische EVID und keine unabhängige Replikation.
+    current: 'V2-Diagnose stützt den begrenzten lokalen Einzelschrittvertrag und die numerische Verstärkungs-/Schwellwertdiagnose (H-EVAL-007-A/B). Der strikte freie Trajektorienvergleich bleibt bei alten gematchten Stimulushüllen 0/12 und bei neuen Hüllen 10/12, also nicht universell exakt.'
+    confidence: low
+    limitations: 'Der 1000-Tick-V1-Negativbefund bleibt gültig. Lokaler Befund in festgelegten Modellen, keine biologische oder allgemeine Framework-Gleichwertigkeit, menschliche Review offen. Quellen: research/reports/rq-bounded-answers-review-20270102/ANSWER-SOURCES.json.'
   created: '2027-01-01'
-  updated: '2027-01-01'
+  updated: '2027-01-02'

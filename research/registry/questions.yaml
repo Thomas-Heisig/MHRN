@@ -44,13 +44,13 @@
   hypotheses:
   - H-SNN-003-A
   evidence: []
-  status: open
+  status: in_progress
   answer:
-    current: null
-    confidence: none
-    limitations: null
+    current: 'Im geprüften CPU-Scope ja: V83 reproduzierte in 20/20 Seed-Paaren alle Spike- und Endzustandshashes über insgesamt 40.000 native Schritte. V80b stellte 12/12 Restore-Paare exakt wieder her. Technische Reproduzierbarkeit, keine allgemeine Laufzeit- oder CUDA-Garantie.'
+    confidence: medium
+    limitations: 'Historische EVID-01/03/.../15 stammen aus technischen Tests mit dirty Source ohne dokumentierten Human Review; bestehende Einträge bleiben unverändert. V79/V80/V83 wurden vom Autor eng technisch akzeptiert, keine neue wissenschaftliche EVID. Quellen: research/reports/rq-bounded-answers-review-20270102/ANSWER-SOURCES.json.'
   created: '2026-08-23'
-  updated: '2026-08-23'
+  updated: '2027-01-02'
 - id: RQ-SNN-003
   domain: Spiking Neural Networks
   question: Wie variiert die Propagation mit der Topologie?
@@ -285,13 +285,13 @@
   hypotheses:
   - H-5D-003-A
   evidence: []
-  status: open
+  status: in_progress
   answer:
-    current: null
-    confidence: none
-    limitations: null
+    current: 'Im V77-Aufbau ja, aber nicht als Vorteil: geometrisch erzeugte 5D-Graphen hatten bei 128/512 Neuronen geringere mittlere Strukturmodularität (0,525/0,582) als 2D (0,675/0,729), 3D und 4D, jedoch höhere Modularität als die getesteten Zufalls- und Shuffle-Graphen.'
+    confidence: medium
+    limitations: '192 Arme, gewählte Konstruktion, gematchte Grad-/Gewicht-/Delay-Budgets; kein Beleg funktioneller Überlegenheit oder generelle Widerlegung aller 5D-Geometrien. Autor akzeptierte begrenzte Interpretation, keine neue EVID. Quellen: research/reports/rq-bounded-answers-review-20270102/ANSWER-SOURCES.json.'
   created: '2026-08-23'
-  updated: '2026-08-23'
+  updated: '2027-01-02'
 - id: RQ-5D-004
   domain: 5D Topology
   question: Sind zusätzliche Dimensionen informationstragend oder lediglich zusätzliche
@@ -318,13 +318,13 @@
   hypotheses:
   - H-STOR-001-A
   evidence: []
-  status: open
+  status: in_progress
   answer:
-    current: null
-    confidence: none
-    limitations: null
+    current: 'Teilweise technisch belegt: Die historischen .b5d-Tests meldeten 15 bestanden und einen übersprungenen 50k-Test; V80b reproduzierte 12/12 Persistenz-/Restore-Paare bis 5.000 Neuronen/20.000 Synapsen exakt, auch mit nichtleeren Queues; fehlende Sidecars wurden abgewiesen.'
+    confidence: medium
+    limitations: 'Historische .b5d-Quelle war dirty. V80b belegt den getesteten Restore-Vertrag, nicht vollständige Speicherung aller zukünftigen Core-, EXIF-, PAN- oder CUDA-Zustände allein im .b5d-Format. Alte EVID bleiben unverändert; akzeptierte technische Interpretation, keine neue EVID. Quellen: research/reports/rq-bounded-answers-review-20270102/ANSWER-SOURCES.json.'
   created: '2026-08-23'
-  updated: '2026-08-23'
+  updated: '2027-01-02'
 - id: RQ-STORAGE-002
   domain: Storage
   question: Welche Informationen müssen gespeichert werden, damit ein Lauf kausal
@@ -660,14 +660,13 @@
   hypotheses:
   - H-5D-005-A
   evidence: []
-  status: open
+  status: in_progress
   answer:
-    current: null
-    confidence: none
-    limitations: Der erste operationalisierte Test hält die Graphstruktur bewusst
-      klein und identisch.
+    current: 'V77 lieferte für 48 Readressierungsvergleiche mit identischer Verdrahtung exakt gleiche Ergebnisse; bei unterschiedlich geometrisch erzeugter Verdrahtung änderte sich Strukturmodularität, aber 5D war 2D/3D/4D nicht überlegen. Bloße Koordinatendimension ist in diesem Aufbau kein nachgewiesener dynamischer Vorteil.'
+    confidence: medium
+    limitations: 'Nur 128/512 Neuronen und die gewählte Konstruktion; Robustheit und Lernleistung außerhalb dieser Messungen offen, keine neue EVID. Quellen: research/reports/rq-bounded-answers-review-20270102/ANSWER-SOURCES.json.'
   created: '2026-09-05'
-  updated: '2026-09-05'
+  updated: '2027-01-02'
 - id: RQ-REG-002
   domain: Closed-loop Regulation
   question: Verbessert aktive Regulation Stabilität und Recovery eines laufenden SNN
@@ -769,10 +768,10 @@
   hypotheses:
   - H-SNN-006-A
   evidence: []
-  status: open
+  status: in_progress
   answer:
-    current: null
-    confidence: none
-    limitations: null
+    current: 'Ja im registrierten Drei-Neuronen-Modell: unter konstantem Reiz erfüllten alle zehn Parameterrealisierungen die vorab definierten Stabilitätsgrenzen, ohne Reiz waren sie nach Einlauf inaktiv. 20 Läufe à 100.000 Ticks; alte und neue Stabilitätsentscheidungen 20/20 identisch, 19/20 numerisch.'
+    confidence: medium
+    limitations: 'Autor hat exakt diese begrenzte Interpretation akzeptiert. Keine Aussage zu selbstständiger Aktivität, autonomem Lernen, Biologie, externer Replikation oder neuer EVID. Quellen: research/reports/rq-bounded-answers-review-20270102/ANSWER-SOURCES.json.'
   created: '2026-09-16'
-  updated: '2026-09-16'
+  updated: '2027-01-02'

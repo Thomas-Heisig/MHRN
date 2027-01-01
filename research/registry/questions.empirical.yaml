@@ -25,13 +25,13 @@
   hypotheses:
   - H-EVAL-002-A
   evidence: []
-  status: open
+  status: in_progress
   answer:
-    current: null
-    confidence: none
-    limitations: Protocol/data availability does not mean accepted EVID.
+    current: 'Vorläufig positive begrenzte DATA-Antwort: Der isolierte CLI-Rerun vollendete 50/50 Arme auf zehn Seeds; Lernen 314/400 (78,5 %) versus je 200/400 (50 %) ohne Lernen, Sham, Gewichtsreset und Gewichts-Shuffle. Holm-p 0,0078125; alle Seeds verbesserten sich.'
+    confidence: low
+    limitations: 'Vorstrukturierte Populationen und bekannte Klassen, keine autonome Logik. Dashboard-Läufe wegen AI-Paketgrenze ungültig und unverändert erhalten. Klar begrenzter CLI-DATA-Befund; tatsächliche menschliche Review und EVID offen. Quellen: research/reports/rq-bounded-answers-review-20270102/ANSWER-SOURCES.json.'
   created: '2026-09-10'
-  updated: '2026-09-10'
+  updated: '2027-01-02'
 - id: RQ-EVAL-003
   domain: Empirical Evaluation
   question: Does native single-cell split-Euler dynamics agree with Brian2 under identical
@@ -42,13 +42,13 @@
   hypotheses:
   - H-EVAL-003-A
   evidence: []
-  status: open
+  status: in_progress
   answer:
-    current: null
-    confidence: none
-    limitations: Protocol/data availability does not mean accepted EVID.
+    current: 'Nein im historischen freien 1000-Tick-V1-Protokoll: alle drei isolierten CLI-Wiederholungen reproduzieren max. v-Abweichung 99,5811 und u-Abweichung 13,9960; je ein zusätzlicher nativer Spike gegenüber Brian2. Die exakten freien Trajektorien sind nicht konform.'
+    confidence: low
+    limitations: 'Kein allgemeines Scheitern des lokalen Schrittvertrags. Der neuere V2-Diagnoseversuch RQ-EVAL-007 ist separat und ändert die V1-Negativdaten nicht; Dashboard-Threadfehler bleibt getrennt. Keine neue EVID. Quellen: research/reports/rq-bounded-answers-review-20270102/ANSWER-SOURCES.json.'
   created: '2026-09-10'
-  updated: '2026-09-16'
+  updated: '2027-01-02'
 - id: RQ-EVAL-004
   domain: Empirical Evaluation
   question: What throughput and sampled process memory arise in short active four-outgoing-edge
@@ -97,8 +97,8 @@
   - EVID-2026-18
   status: inconclusive
   answer:
-    current: null
-    confidence: none
-    limitations: Model-specific DATA require human review before EVID promotion; changing neuron_model changes the treatment and must be recorded in the execution contract.
+    current: 'Der historische EVID-2026-18-Review stützt den eng begrenzten V2-Einzelschritt-/Refractory-Vertrag für Izhikevich-2003, lif-current-v1 und das gemappte Refractory-Modell; alle H-EVAL-006 A/B/C Endpunkte auf den drei Seeds 22001–22003 bestanden.'
+    confidence: medium
+    limitations: 'Originaldaten-Hash wiederhergestellt und Autorentscheidung zur Provenienz dokumentiert, aber keine neue wissenschaftliche Entscheidung. Historische EVID-18-Scope bleibt, derzeitiger Claim-Gesamtstatus inconclusive unverändert: keine universelle Langzeitidentität oder unabhängige Replikation. Quellen: research/reports/rq-bounded-answers-review-20270102/ANSWER-SOURCES.json.'
   created: '2026-09-16'
-  updated: '2026-09-16'
+  updated: '2027-01-02'

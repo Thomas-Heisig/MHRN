@@ -1,0 +1,240 @@
+{
+  "schema_version": 1,
+  "kind": "BOUNDED_RQ_ANSWER_SYNTHESIS_NOT_NEW_EVID",
+  "source_commit_before_answers": "3cbaac4bf54f129051d27878f4b210e3a5d6f8d5",
+  "answers": [
+    {
+      "rq": "RQ-DET-001",
+      "file": "questions.yaml",
+      "confidence": "medium",
+      "status": "in_progress",
+      "basis": "owner_accepted_bounded_technical_interpretation",
+      "answer": "Im geprüften CPU-Scope ja: V83 reproduzierte in 20/20 Seed-Paaren alle Spike- und Endzustandshashes über insgesamt 40.000 native Schritte. V80b stellte 12/12 Restore-Paare exakt wieder her. Technische Reproduzierbarkeit, keine allgemeine Laufzeit- oder CUDA-Garantie.",
+      "limit": "Historische EVID-01/03/.../15 stammen aus technischen Tests mit dirty Source ohne dokumentierten Human Review; bestehende Einträge bleiben unverändert. V79/V80/V83 wurden vom Autor eng technisch akzeptiert, keine neue wissenschaftliche EVID.",
+      "source_files": [
+        {
+          "path": "research/experiments/EXP-DET-0001/manifest.json",
+          "sha256": "c5f86d81dad075c8d372eda140387927df1833651740193203f6e4ea419545a6"
+        },
+        {
+          "path": "research/generated/data/DATA-2026-18.json",
+          "sha256": "b4d1879629d6762cb27ec941bf8a35ab9595903f28f3c4816c56b8b21dd026de"
+        },
+        {
+          "path": "research/reports/human-review-20270101/REVIEW-CAND-V79-V80-V83.json",
+          "sha256": "095dc4db3ce2cfab0c4c1468607c6d92cd27eb7c742699a359be232a491a9cff"
+        },
+        {
+          "path": "research/reports/human-review-20270101/REVIEW-CAND-V79-V80-V83.json.owner-interpretation.json",
+          "sha256": "7e383428e8e0402a92e21ceb33238ad0b61d3978e67b8b3672df6295d17ced1e"
+        },
+        {
+          "path": "research/reports/human-review-20270101/V79-V80B-V83-ORIGINAL-ARCHIVE-TECHNICAL-RECONCILIATION-20270101.json",
+          "sha256": "8bbca91aafb52f947972eff8906c0a36c707a481499aac361677a4a0ad3dc3ab"
+        }
+      ]
+    },
+    {
+      "rq": "RQ-STORAGE-001",
+      "file": "questions.yaml",
+      "confidence": "medium",
+      "status": "in_progress",
+      "basis": "owner_accepted_bounded_technical_interpretation",
+      "answer": "Teilweise technisch belegt: Die historischen .b5d-Tests meldeten 15 bestanden und einen übersprungenen 50k-Test; V80b reproduzierte 12/12 Persistenz-/Restore-Paare bis 5.000 Neuronen/20.000 Synapsen exakt, auch mit nichtleeren Queues; fehlende Sidecars wurden abgewiesen.",
+      "limit": "Historische .b5d-Quelle war dirty. V80b belegt den getesteten Restore-Vertrag, nicht vollständige Speicherung aller zukünftigen Core-, EXIF-, PAN- oder CUDA-Zustände allein im .b5d-Format. Alte EVID bleiben unverändert; akzeptierte technische Interpretation, keine neue EVID.",
+      "source_files": [
+        {
+          "path": "research/experiments/EXP-STOR-0001/manifest.json",
+          "sha256": "cb8b6190e36d3793f72fd2e16a4404e3739508b5ee803cc8ed7929efeb565b40"
+        },
+        {
+          "path": "research/generated/data/DATA-2026-16.json",
+          "sha256": "3d1d7f43d6aac28e4297148f8cb5b0539b5c9e9bd1a8b5f97bedce1be7e3569d"
+        },
+        {
+          "path": "research/reports/human-review-20270101/REVIEW-CAND-V79-V80-V83.json.owner-interpretation.json",
+          "sha256": "7e383428e8e0402a92e21ceb33238ad0b61d3978e67b8b3672df6295d17ced1e"
+        },
+        {
+          "path": "research/reports/human-review-20270101/V79-V80B-V83-ORIGINAL-ARCHIVE-TECHNICAL-RECONCILIATION-20270101.json",
+          "sha256": "8bbca91aafb52f947972eff8906c0a36c707a481499aac361677a4a0ad3dc3ab"
+        }
+      ]
+    },
+    {
+      "rq": "RQ-5D-003",
+      "file": "questions.yaml",
+      "confidence": "medium",
+      "status": "in_progress",
+      "basis": "owner_accepted_bounded_negative_interpretation",
+      "answer": "Im V77-Aufbau ja, aber nicht als Vorteil: geometrisch erzeugte 5D-Graphen hatten bei 128/512 Neuronen geringere mittlere Strukturmodularität (0,525/0,582) als 2D (0,675/0,729), 3D und 4D, jedoch höhere Modularität als die getesteten Zufalls- und Shuffle-Graphen.",
+      "limit": "192 Arme, gewählte Konstruktion, gematchte Grad-/Gewicht-/Delay-Budgets; kein Beleg funktioneller Überlegenheit oder generelle Widerlegung aller 5D-Geometrien. Autor akzeptierte begrenzte Interpretation, keine neue EVID.",
+      "source_files": [
+        {
+          "path": "research/reports/human-review-20270101/REVIEW-CAND-V77.json",
+          "sha256": "d6c594261893ed57b84e3d682583f450621344306c9648c03fa4df196a5cafb6"
+        },
+        {
+          "path": "research/reports/human-review-20270101/REVIEW-CAND-V77.json.owner-interpretation.json",
+          "sha256": "c8281fe266a8173881acb0fb9fa6e7ffc11745de82a8ecb9d47e5d1d96a6b845"
+        },
+        {
+          "path": "research/reports/human-review-20270101/V77-ORIGINAL-ARCHIVE-TECHNICAL-RECONCILIATION-20270101.json",
+          "sha256": "6b44afca28b7ebac2fe2b59260549dffe0985ae6ff5f07cf0999c04b6f867832"
+        }
+      ]
+    },
+    {
+      "rq": "RQ-5D-005",
+      "file": "questions.yaml",
+      "confidence": "medium",
+      "status": "in_progress",
+      "basis": "owner_accepted_bounded_negative_interpretation",
+      "answer": "V77 lieferte für 48 Readressierungsvergleiche mit identischer Verdrahtung exakt gleiche Ergebnisse; bei unterschiedlich geometrisch erzeugter Verdrahtung änderte sich Strukturmodularität, aber 5D war 2D/3D/4D nicht überlegen. Bloße Koordinatendimension ist in diesem Aufbau kein nachgewiesener dynamischer Vorteil.",
+      "limit": "Nur 128/512 Neuronen und die gewählte Konstruktion; Robustheit und Lernleistung außerhalb dieser Messungen offen, keine neue EVID.",
+      "source_files": [
+        {
+          "path": "research/reports/human-review-20270101/REVIEW-CAND-V77.json",
+          "sha256": "d6c594261893ed57b84e3d682583f450621344306c9648c03fa4df196a5cafb6"
+        },
+        {
+          "path": "research/reports/human-review-20270101/REVIEW-CAND-V77.json.owner-interpretation.json",
+          "sha256": "c8281fe266a8173881acb0fb9fa6e7ffc11745de82a8ecb9d47e5d1d96a6b845"
+        },
+        {
+          "path": "research/reports/human-review-20270101/V77-ORIGINAL-ARCHIVE-TECHNICAL-RECONCILIATION-20270101.json",
+          "sha256": "6b44afca28b7ebac2fe2b59260549dffe0985ae6ff5f07cf0999c04b6f867832"
+        }
+      ]
+    },
+    {
+      "rq": "RQ-EVAL-002",
+      "file": "questions.empirical.yaml",
+      "confidence": "low",
+      "status": "in_progress",
+      "basis": "ai_verified_data_human_review_pending",
+      "answer": "Vorläufig positive begrenzte DATA-Antwort: Der isolierte CLI-Rerun vollendete 50/50 Arme auf zehn Seeds; Lernen 314/400 (78,5 %) versus je 200/400 (50 %) ohne Lernen, Sham, Gewichtsreset und Gewichts-Shuffle. Holm-p 0,0078125; alle Seeds verbesserten sich.",
+      "limit": "Vorstrukturierte Populationen und bekannte Klassen, keine autonome Logik. Dashboard-Läufe wegen AI-Paketgrenze ungültig und unverändert erhalten. Klar begrenzter CLI-DATA-Befund; tatsächliche menschliche Review und EVID offen.",
+      "source_files": [
+        {
+          "path": "research/reports/cloud-import-20270101/LOCAL-EVAL002-CLI-20270101-TECHNICAL-REVIEW.md",
+          "sha256": "fc371cc37ff4f4583063690ef642cf7d37e115419506408ff477bd9114aeb85b"
+        },
+        {
+          "path": "research/reports/cloud-import-20270101/LOCAL-EVAL002-CLI-20270101-TECHNICAL-REVIEW.json",
+          "sha256": "4e112d8c1d6fddccc3afd32add6b832bf26f090cc8ee5430d29b61359ee95fe9"
+        },
+        {
+          "path": "research/experiments/EXP-LOCAL-EVAL002-20270101/manifest.json",
+          "sha256": "85f93996c2cfe2423417bb8298e96f4fe35dd02c5785b6ff92484ab4489ce6dc"
+        }
+      ]
+    },
+    {
+      "rq": "RQ-EVAL-003",
+      "file": "questions.empirical.yaml",
+      "confidence": "low",
+      "status": "in_progress",
+      "basis": "ai_verified_reproduced_negative_data",
+      "answer": "Nein im historischen freien 1000-Tick-V1-Protokoll: alle drei isolierten CLI-Wiederholungen reproduzieren max. v-Abweichung 99,5811 und u-Abweichung 13,9960; je ein zusätzlicher nativer Spike gegenüber Brian2. Die exakten freien Trajektorien sind nicht konform.",
+      "limit": "Kein allgemeines Scheitern des lokalen Schrittvertrags. Der neuere V2-Diagnoseversuch RQ-EVAL-007 ist separat und ändert die V1-Negativdaten nicht; Dashboard-Threadfehler bleibt getrennt. Keine neue EVID.",
+      "source_files": [
+        {
+          "path": "research/reports/cloud-import-20270101/LOCAL-EVAL003-TECHNICAL-REVIEW.md",
+          "sha256": "467bbb0e8745090f343da15ed9371f458481b07d1b39a130d7cf46d25000da95"
+        },
+        {
+          "path": "research/reports/cloud-import-20270101/LOCAL-EVAL003-CLI-20270101-TECHNICAL-REVIEW.md",
+          "sha256": "a27f58d6857a6a3ebc54e0986bcec996ef2fab2626df9493476458c5bfcd27b8"
+        },
+        {
+          "path": "research/reports/cloud-import-20270101/LOCAL-EVAL003-CLI-20270101-TECHNICAL-REVIEW.json",
+          "sha256": "891660c0ec1faee04ae78865bd6895f15b152ee7804209c4d867a4d623b77290"
+        }
+      ]
+    },
+    {
+      "rq": "RQ-EVAL-007",
+      "file": "questions.eval003-precision-v2.yaml",
+      "confidence": "low",
+      "status": "in_progress",
+      "basis": "ai_verified_data_human_review_pending",
+      "answer": "V2-Diagnose stützt den begrenzten lokalen Einzelschrittvertrag und die numerische Verstärkungs-/Schwellwertdiagnose (H-EVAL-007-A/B). Der strikte freie Trajektorienvergleich bleibt bei alten gematchten Stimulushüllen 0/12 und bei neuen Hüllen 10/12, also nicht universell exakt.",
+      "limit": "Der 1000-Tick-V1-Negativbefund bleibt gültig. Lokaler Befund in festgelegten Modellen, keine biologische oder allgemeine Framework-Gleichwertigkeit, menschliche Review offen.",
+      "source_files": [
+        {
+          "path": "research/experiments/EXP-LOCAL-EVAL003-V2-20270101/manifest.json",
+          "sha256": "db49486b5b48b8804df3d9d933bd0fe96ab4157fe8cb6e4753027ab43ea29736"
+        },
+        {
+          "path": "research/experiments/EXP-LOCAL-EVAL003-V2-20270101/report.md",
+          "sha256": "cdfc503e044043cb6030b7775c21867ff97e9bb80e9e856943360ae212a555f2"
+        },
+        {
+          "path": "research/experiments/EXP-LOCAL-EVAL003-V2-20270101/analysis/statistics.json",
+          "sha256": "cfdf898288f35f87f8ba94cff20e34f79149fa94dda92f4407d8d533c0ef3515"
+        }
+      ]
+    },
+    {
+      "rq": "RQ-SNN-006",
+      "file": "questions.yaml",
+      "confidence": "medium",
+      "status": "in_progress",
+      "basis": "owner_accepted_bounded_data_interpretation",
+      "answer": "Ja im registrierten Drei-Neuronen-Modell: unter konstantem Reiz erfüllten alle zehn Parameterrealisierungen die vorab definierten Stabilitätsgrenzen, ohne Reiz waren sie nach Einlauf inaktiv. 20 Läufe à 100.000 Ticks; alte und neue Stabilitätsentscheidungen 20/20 identisch, 19/20 numerisch.",
+      "limit": "Autor hat exakt diese begrenzte Interpretation akzeptiert. Keine Aussage zu selbstständiger Aktivität, autonomem Lernen, Biologie, externer Replikation oder neuer EVID.",
+      "source_files": [
+        {
+          "path": "research/experiments/EXP-LOCAL-SNN006-V2-20270101/report.md",
+          "sha256": "8468c7273eebf82f98633cfde0c644857ba64a4cd6bdbd522438054e1ba1126b"
+        },
+        {
+          "path": "research/experiments/EXP-LOCAL-SNN006-V2-20270101/analysis/statistics.json",
+          "sha256": "389062e7abd980c205f78012e091da08da701f6e653f8a65455f5b4ffdb77ce0"
+        },
+        {
+          "path": "research/experiments/EXP-LOCAL-SNN006-V2-20270101/owner-interpretation-local.json",
+          "sha256": "1a591ee4dc23e6f4b77c1955ed80eb8bca98f7270620b854f10c3e79eb3db1be"
+        }
+      ]
+    },
+    {
+      "rq": "RQ-EVAL-006",
+      "file": "questions.empirical.yaml",
+      "confidence": "medium",
+      "status": null,
+      "basis": "historical_evid18_original_human_review_preserved",
+      "answer": "Der historische EVID-2026-18-Review stützt den eng begrenzten V2-Einzelschritt-/Refractory-Vertrag für Izhikevich-2003, lif-current-v1 und das gemappte Refractory-Modell; alle H-EVAL-006 A/B/C Endpunkte auf den drei Seeds 22001–22003 bestanden.",
+      "limit": "Originaldaten-Hash wiederhergestellt und Autorentscheidung zur Provenienz dokumentiert, aber keine neue wissenschaftliche Entscheidung. Historische EVID-18-Scope bleibt, derzeitiger Claim-Gesamtstatus inconclusive unverändert: keine universelle Langzeitidentität oder unabhängige Replikation.",
+      "source_files": [
+        {
+          "path": "research/registry/evidence/EVID-2026-18.json",
+          "sha256": "0c2663200975f74fee9012408a77beaea0e9bdb73bfac355eb7988ff1dc92ab5"
+        },
+        {
+          "path": "research/experiments/EXP-STAGE0-20260918-MODEL-CONFORMANCE-V2-PROMO-R1/manifest.json",
+          "sha256": "17b32e4978512e6774a7e91739a2e9722d9aa8b2e5a313dd458ac7812f7e30b9"
+        },
+        {
+          "path": "research/experiments/EXP-STAGE0-20260918-MODEL-CONFORMANCE-V2-PROMO-R1/DATA/confirmatory_result.json",
+          "sha256": "06f5e550685c2c4dba351f9d79f29df13883dceae492a8ad3c1f3df55ddbf241"
+        },
+        {
+          "path": "research/experiments/EXP-STAGE0-20260918-MODEL-CONFORMANCE-V2-PROMO-R1/human_review.json",
+          "sha256": "39eaef6abc44615b7ea240e42401756e519c08fe40d9f19c4351b419a404a474"
+        },
+        {
+          "path": "research/experiments/EXP-STAGE0-20260918-MODEL-CONFORMANCE-V2-PROMO-R1/EVIDENCE_PROMOTION_STATUS.json",
+          "sha256": "d3a9f4789072ebc7cf08605b6338c132b0a28ca6f3e2c8b45c937ba902cec538"
+        },
+        {
+          "path": "research/reports/human-review-20270101/EVID18-RECOVERY-SOURCE-BRIDGE-20270101.json",
+          "sha256": "432801e51101346dd7ef6cb505fd94430b34c4cb8ec19ae32f02b38a59fc4798"
+        }
+      ]
+    }
+  ],
+  "evidence_promoted": false,
+  "scope": "AI synthesis of actual sources and prior explicit owner scope decisions; no invented human review, no new evidence IDs."
+}
