@@ -947,6 +947,69 @@
       "citation": "cite_old_git_parent_and_recovered_manifest_digest",
       "evidence_role": "provenance_bridge_not_new_DATA_or_EVID",
       "rationale": "Retains historical immutable packet hashes while reconciling separately owner-approved exact original restoration. No retroactive review or evidence."
+    },
+    "research/CONTINUOUS-DYNAMICS-AND-BOOK-2027-01-01.md": {
+      "kind": "research_roadmap",
+      "status": "current_wip",
+      "authority": "planning_status",
+      "mutability": "editable_with_review",
+      "citation": "cite_revision_and_underlying_sources",
+      "evidence_role": "planning_only",
+      "rationale": "Prospective documented research/engineering plan; does not promote DATA or EVID."
+    },
+    "research/PUBLICATION-ROADMAP-2027-01-01.md": {
+      "kind": "research_roadmap",
+      "status": "current_wip",
+      "authority": "planning_status",
+      "mutability": "editable_with_review",
+      "citation": "cite_revision_and_underlying_sources",
+      "evidence_role": "planning_only",
+      "rationale": "Prospective documented research/engineering plan; does not promote DATA or EVID."
+    },
+    "research/EXTERNAL-BENCHMARKS-2027-01-01.md": {
+      "kind": "research_roadmap",
+      "status": "current_wip",
+      "authority": "planning_status",
+      "mutability": "editable_with_review",
+      "citation": "cite_revision_and_underlying_sources",
+      "evidence_role": "planning_only",
+      "rationale": "Prospective documented research/engineering plan; does not promote DATA or EVID."
+    },
+    "research/SIMULATOR-INTEROPERABILITY-2027-01-01.md": {
+      "kind": "research_roadmap",
+      "status": "current_wip",
+      "authority": "planning_status",
+      "mutability": "editable_with_review",
+      "citation": "cite_revision_and_underlying_sources",
+      "evidence_role": "planning_only",
+      "rationale": "Prospective documented research/engineering plan; does not promote DATA or EVID."
+    },
+    "research/CRITICAL-IMPROVEMENT-GATE-2027-01-01.md": {
+      "kind": "research_roadmap",
+      "status": "current_wip",
+      "authority": "planning_status",
+      "mutability": "editable_with_review",
+      "citation": "cite_revision_and_underlying_sources",
+      "evidence_role": "planning_only",
+      "rationale": "Prospective documented research/engineering plan; does not promote DATA or EVID."
+    },
+    "docs/08-roadmap/MHRN-VERBESSERUNGSKATALOG-2027-01-01.md": {
+      "kind": "research_roadmap",
+      "status": "current_wip",
+      "authority": "planning_status",
+      "mutability": "editable_with_review",
+      "citation": "cite_revision_and_underlying_sources",
+      "evidence_role": "planning_only",
+      "rationale": "Prospective documented research/engineering plan; does not promote DATA or EVID."
+    },
+    "docs/08-roadmap/MHRN-UMSETZUNGSPLAN-2027-01-01.md": {
+      "kind": "implementation_plan",
+      "status": "current_wip",
+      "authority": "planning_status",
+      "mutability": "editable_with_review",
+      "citation": "cite_revision_and_backlog_ID",
+      "evidence_role": "planning_only",
+      "rationale": "Prospective Definition of Done, dependencies, estimates and release stages; no DATA/EVID promotion."
     }
   }
 }

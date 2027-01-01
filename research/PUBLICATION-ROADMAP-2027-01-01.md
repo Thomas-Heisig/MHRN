@@ -31,3 +31,15 @@ Literatur: [RELATED_WORK](RELATED_WORK.md), [LUT und Plastizität](literature/LU
 ## Gesamtwerk und R10
 
 [Kontinuierliche Dynamik, neue Forschungsfragen und Buchstruktur](CONTINUOUS-DYNAMICS-AND-BOOK-2027-01-01.md). Das Gesamtwerk wird modular gegliedert; Fachartikel entstehen anschließend aus belegten Teilresultaten.
+
+## Externe Benchmarks und Kooperation
+
+[Vergleichsregister und R11-Benchmark-Gate](EXTERNAL-BENCHMARKS-2027-01-01.md): faire Reproduktion, anschließende gemeinsame Messungen, Kontakt zu Forschenden erst nach Ergebnisprüfung.
+
+## Simulator-Interoperabilität
+
+[MHRN als offenes Simulations- und Benchmarklabor, R12](SIMULATOR-INTEROPERABILITY-2027-01-01.md): vollständiges Funktionsinventar, Adapter, Backend-Parität, offene Exportformate und unabhängige Auswertbarkeit.
+
+## Kritische Verbesserungsprioritäten
+
+[Funktionsnachweis, CUDA-Parität, Ablation und externe Replikation](CRITICAL-IMPROVEMENT-GATE-2027-01-01.md). Ziel ist Fortschritt anhand von Ergebnissen, nicht mehr Prozess. Vorhandene negative und invalide Befunde unverändert erhalten.

@@ -1,0 +1,162 @@
+# MHRN – Umsetzungs- und Abnahmeplan
+Revision 01.01.2027, 22:07 MEZ. Ergänzt den unveränderten Verbesserungskatalog um konkrete Definition of Done je Position. Alle 79 Positionen bleiben offen, sofern Abnahmebeleg nicht vorliegt. Aufwand in **Personentagen als grobe Planungsspanne**, keine Zusage; empirische Unsicherheit, unabhängige Review- und GPU-Wartezeiten nicht enthalten. Vor Umsetzung konkrete Teilaufgaben und Arbeitsaufwand anhand vorhandener Implementierung neu schätzen.
+
+Rollen: **E** Engineering (Dot/Thomas, lokale Implementierung); **S** wissenschaftliche Planung/Auswertung (Dot unterstützt, Thomas entscheidet); **H** Hardware/Run-Betrieb (lokaler PC, Thomas autorisiert); **T** Thomas als Autor/Release Owner; **X** unabhängige externe Forschende, nicht bereits beauftragt. Keine Annahme mehrerer verfügbarer Vollzeitentwickler.
+
+## Gemeinsame Definition of Done und Stop-Regeln für jedes Item
+- Beleg: Arbeits-ID, Source SHA, tatsächlicher Test/Artefakt, Reproduktionsweg, dokumentierte Einschränkung, Status und Review. Implementierung ≠ Softwaretest ≠ DATA ≠ EVID. Neuer Versuch vorab eingefroren; kein Erfolgskriterium nach Dateneinsicht verschieben.
+- Blockiert bei fehlendem Input, nicht vorhandenem Backend, Berechtigung, ungeklärter Lizenz, Gate rot, nicht prüfbarer Messkette oder nicht passender Hardware. Kein Testfail als "erledigt" verbuchen. Stop bei Ressourcenlimit, invalidem Lauf, Sicherheitsabweichung oder ungeklärter Paritätsabweichung. Nach zwei diagnostisch erfolglosen Implementierungsansätzen Review der Hypothese/Ressourcen; fehlende externe Hilfe als Blocker statt endloser Wiederholung. Gute negative DATA sind *erledigte Messung*, nicht erfüllter positiver Claim.
+- Abhängigkeit ist sachliche Reihenfolge, keine künstliche Sperre für parallele Dokumentation. Bereiche können vorbereitet werden, aber kein neuer Vergleichslauf vor integrierter/prüfbarer Oberfläche/Backend. RQ/H/Claim-Status separat.
+- C03 User-Schwellen genau übernehmen: 110-Gate-Beispiel muss auf ursprünglicher fixierter Spezifikation nachgewiesen werden; aktuelle erweiterte 149/181-Varianten separately. Gleitkomma-Bitparität nur bei demselben arithmetischen Vertrag, sonst gesonderte vorab deklarierte numerische Referenz (kein Ersetzen der exact requirement). D01 Learning-Off-Schwellwert strenger als balanced chance; keine nachträgliche Lockerung. D03 GEN001-V2 ist eigener negativer DATA-Befund; EVID17 wurde wegen EXP-STDP-0001 zurückgezogen und bleibt retired, nicht GEN001-ID.
+
+## Individuelle Abnahme, Aufwand und Abhängigkeiten
+
+### P0 A – Release- und Integrationssicherheit
+
+| ID | Abhängigkeiten | PT | Rolle | Abnahme / messbares Ergebnis |
+|---|---|---:|---|---|
+| A01 | – | 0.5–2 | E | Alle vier bekannten Regressionen repariert; vollständige lokale Suite und neuer CI-Run ohne unerklärte Fehler, Skips begründet. |
+| A02 | A01 | 1–3 | E/S | Generierte Edition reproduzierbar aus Quellen; --write/--check, Referenzledger, Links, eingefrorene Editionen unverändert. |
+| A03 | A02 | 0.5–1 | E/S | Strict governance audit PASS; alle neuen Dateien klassifiziert, DATA/EVID unverändert. |
+| A04 | A01–A03 | 2–5 | E | Alle verpflichtenden Checks, Python-Matrix und Browser-/Security-Protokoll am exakt selben SHA grün. |
+| A05 | A04 | 2–5 | E | Merge-Diff mit vollständiger Dateiliste, keine nicht autorisierten Löschungen, Core/Research-Bestand verifiziert. |
+| A06 | A05 | 1–3 | E/T | Reproduzierbare Clean-/Research-Builds, Release-ID/Hashes, Restore-/Rollback-Test und getrennte DATA-Pakete; Freigabe durch T. |
+
+### P0 B – Zentrale Oberfläche und tatsächliche Signalhierarchie
+
+| ID | Abhängigkeiten | PT | Rolle | Abnahme / messbares Ergebnis |
+|---|---|---:|---|---|
+| B01 | A01 | 2–5 | E | Alle Core/Playground/Alt-Routen und Konfigurationen im maschinenlesbaren Register; kein unbekannter Eintrag, Status + Quelle je Element. |
+| B02 | B01,C01 | 3–8 | E | Gemeinsame schema-validierte API; alle verfügbaren Parameter an genau einer Stelle editierbar, Roundtrip ohne Verlust, ungültige Kombinationen abgelehnt. |
+| B03 | B02,C03 | 5–12 | E | Reale Graph-Kanten/Einheiten/Parameter stimmen mit Compiler-Receipt überein; sichtbare Trace-Werte aus tatsächlichen Signalen; Änderungs-Roundtrip. |
+| B04 | B01 | 3–6 | E | Alle vorhandenen Funktionen erreichbar; Desktop/Tablet/Mobile Navigation, Tastatur, keine verwaiste Route, Migrationstest. |
+| B05 | B04 | 2–5 | E/T | Einsteiger durchläuft Tutorial ohne Vorkenntnis, Profi-Funktionen bleiben erreichbar; echte Datenanimation auch bei leerem Zustand korrekt. |
+| B06 | I01,I06 | 2–5 | E/S | Karten für alle RQ mit Quelle/Status/Antwort/Grenze; kein falscher EVID-Verweis, alle Links/Filter geprüft. |
+| B07 | G02 | 2–5 | E | CPU/RAM/GPU/VRAM/SSD-Ausgabe mit Messzeit/Einheiten, Null/Unavailable statt Fake; unabhängige OS-Abgleichsfixture. |
+| B08 | B04,H06 | 1–3 | E | Links zu tatsächlichen Profilen und Git geprüft; Benchmark-Export und Vergleichsrouten per Browser-Test nutzbar. |
+
+### P0 C – Gate-Compiler, CPU/CUDA und Zustand
+
+| ID | Abhängigkeiten | PT | Rolle | Abnahme / messbares Ergebnis |
+|---|---|---:|---|---|
+| C01 | A01 | 5–12 | E | Gemeinsame versionierte Backend-/Zustandsschnittstelle mit fail-closed Vertrag, unabhängige CPU/CUDA-Adaptertests. |
+| C02 | C01 | 3–7 | E | Jeder deklarierte Gate-Typ hat dokumentierte Ein-/Ausgänge, Datentyp, Rundung, Fehlersemantik, Referenz oder explizit unsupported; keine Schein-Unterstützung. |
+| C03 | C01,C02 | 5–15 | E/H | G_ADD 1.000 CPU/GPU-Läufe bit-exakt 0 Abweichungen; eingefrorene N2-14-Gate-Sequenz 100/100, eingefrorener 110-Gate-5-Neuronen-Cluster 100/100; Test/Hash/Commit/CPU-Rohoutput committed. Bei 149/181-Gate-Variante eigene Kennung und zusätzliche Parität; nicht als 110 zählen. Engineering Verification, nicht DATA/EVID. |
+| C04 | C03,B02 | 5–12 | E/H | Zentrale Konfiguration löst tatsächlich native Runtime-Ausführung aus; Signal-/State-Trace deckt konfigurierte Operationen; Backend-Vertragsfixtures grün. |
+| C05 | C01 | 5–15 | E/S | Alle Lern-/Synapsenregeln besitzen versionierte Semantik, Reihenfolge und Grenztests; CPU/CUDA gleich bzw. vorab numerisch begrenzte Abweichung. |
+| C06 | C01,C05 | 4–10 | E | Checkpoint/RNG/Queues/Lernen/Metadaten unverändert; Restore-Suffix-Trace und State-Digest in mehreren Modellfamilien; Datenverlusttest. |
+| C07 | C01,C06 | 4–10 | E | Strukturmutation ausschließlich über kanonische Barriere, Journal + Undo; reproduzierbarer CSR-Rebuild und Trace nach Resume. |
+| C08 | C03,C06,C07 | 5–15 | E/H | FE1–3 vorab definierte physische Daten-/Zeit-/I/O-Parität; lokale RTX3060-Messung mit Rohdaten, keine CPU-Ersatzbehauptung. |
+
+### P0 D – Echte neuronale Lernfunktion
+
+| ID | Abhängigkeiten | PT | Rolle | Abnahme / messbares Ergebnis |
+|---|---|---:|---|---|
+| D01 | C01,C04,C05,I03 | 5–15 | E/S/H | XOR >90% pro ≥3 Seeds, Learning-Off <50% auf allen Seeds, AND/OR >90%, Random-Labels <60%, alle Seeds/Kontrollen/Fehlerfälle vollständig. DATA erst nach formalem Lauf; EVID nach Review. Balanced chance=50%; strenge <50%-Regel bleibt bis vorab begründeter Revision unverändert. |
+| D02 | D01,E02,E03 | 4–12 | E/S | Gleiche vorher definierte Teilmuster-, Overlap- und Sequenz-Splits; 25/50/75% + Controls, Recall/Mehrfachausgaben/Abstention, Holdout getrennt. |
+| D03 | D01,I03 | 3–8 | E/S | Positivkontrolle erkennt bekanntes Muster, Zufallsmuster nicht erkannt, Learning-Off kein Effekt, mindestens eine Ursache für 0/480 prospektiv widerlegt oder gestützt. Neues DATA; alter GEN001-V2 unverändert. EVID17 gehört separat zurückgezogenem EXP-STDP-0001, nicht GEN001. |
+| D04 | D01,I03,H01 | 5–20 | E/S/H | Mindestens ein etabliertes Task mit gepinntem Dataset/Split, Baselines, Seeds, Lernbudget, primärem Effekt und Falsifikationsschwelle; vollständiges Resultat auch bei Scheitern. Keine garantierte Überlegenheit. |
+| D05 | C03,C05,B02 | 5–15 | E/S/H | Präregistrierte matched Comparisons über relevante Modell-/Feedbackkombinationen; fair gleiche Budgets und Seeds, Analyse pro Familie. |
+| D06 | D01,D02,I03 | 4–10 | E/S | Native Updates und Datenherkunft nachweisbar; Holdout und Leakage-Prüfung, Fehler-/Credit-Regel- und Forgetting-Ablation, Konfidenzintervalle. |
+| D07 | D04,D05,G05,I03 | 3–10 | E/S/H | Auswahl nur vorab definiert auf Validation; Kandidat/Config/Seed frozen, Ressourcenpreflight und einmaliger Holdout; alle Arm-Ergebnisse gesichert. |
+
+### P0 E – Fuzzy-LUT, Komposition und graduelle Dynamik
+
+| ID | Abhängigkeiten | PT | Rolle | Abnahme / messbares Ergebnis |
+|---|---|---:|---|---|
+| E01 | C02,C04 | 3–8 | E | Analogwerttabelle und Interpolation, Membership/Spike/Probability klar getrennt; Grenzwerte und Roundtrip, CPU-Referenz und native Signalspur. |
+| E02 | C05,E01 | 5–15 | E/S | TP/TN/FP/FN je korrekt wirkender Update-Trace inklusive negativen Credits, Confidence/Width separat, No-Learning/Random-Kontrollen und Freeze-Resume. |
+| E03 | E02,C07 | 5–15 | E/S | Neue Muster erzeugen nachvollziehbar eigene Referenzen, Wiederholung triggert dokumentierte Promotion; Pruning/Retention/Novelty-Controls. |
+| E04 | E03,C06 | 5–12 | E | Einmal gespeicherte Identität per Referenz-DAG, Versions-/GC-Integrität; Restore identisch; einschließlich Index-/Metadatenkosten messen. |
+| E05 | E01,E03 | 3–8 | E/S | OOD-/Extrapolation mit Holdout, Reliability/Abstention/Kalibrierung, omission/censor getrennt; keine Label-Leckage. |
+| E06 | E01,C04 | 4–10 | E/S | Gain-only/threshold-only/neutral getrennt, bounded clamp; Referenzformel/Signalspuren, klare Einheiten und dokumentierte Wirkung. |
+| E07 | C03,E06,G06 | 5–12 | E/S/H | Seeded stochastic/dt- und Präzisionsleiter gegen analytische/Independent Referenz, Spike-Time/Misses und Spannungsfehler getrennt; keine ausgelassenen kausalen Ticks. |
+
+### P1 F – Biophysik und neuronale Architektur
+
+| ID | Abhängigkeiten | PT | Rolle | Abnahme / messbares Ergebnis |
+|---|---|---:|---|---|
+| F01 | D01,I03 | 5–15 | S/E | Intrinsische vs. externe Reize, Einzel-/Nachbaraktivierung getrennt in vorab definierten Simulationsarmen; Vermehrung/Selbsterhaltung mit gemessenen Kontrollen, keine biologische Generalisierung. |
+| F02 | C05,E06 | 5–15 | E/S | Jeder optionale Mechanismus einzeln aus/an mit neutral baseline, messbare Updatewirkung, Kombination mit dokumentierter Reihenfolge. |
+| F03 | C01,H03 | 7–20 | E/S | Mindestens je ein bestätigtes Punkt-/Mehrkompartiment-/elektrisches Modell; unabhängige numerische Referenz, Einheiten/Continuous-vs-Event-Vertrag. |
+| F04 | C05,C08 | 5–15 | E/H | PAN/Feedback-Semantik eingefroren und echter off/on/open-loop/closed-loop Vergleich, native/Playground-Parität. |
+| F05 | D05,I03 | 4–12 | S/E | Kontrollierte matched wiring/dimension arms, gleiche Größe/Kanten/Seed; gemessene Topologiemetriken mit Unsicherheit, keine 5D-Behauptung ohne Vorteil. |
+| F06 | E07,H05 | 5–15 | E/S | Reale Daten und Reiz-/Störungsdaten getrennt, feste Seeds/Verteilungen, Recovery/Funktionsverlust und Konfidenz ausgewertet. |
+| F07 | C07,F02 | 6–18 | E/S | Jede strukturelle Regel explizit aktiviert/neutral, adversariale Grenzfälle und Restore, Stabilität und Ressourcenmetriken. |
+
+### P1 G – Skalierung, Timing und Speicherhierarchie
+
+| ID | Abhängigkeiten | PT | Rolle | Abnahme / messbares Ergebnis |
+|---|---|---:|---|---|
+| G01 | C03,G02 | 3–8 | E/H | Vorab definierte Ausführungseinheit und repräsentativer Workload; p50/p95/p99/max, 20-ms-Misses und reale Updates; Zielerreichung separat. |
+| G02 | C06 | 2–5 | E/H | Vollständige State/Kanten/Queue/History/Index-Bytes und OS Peak RSS/VRAM/SSD-I/O mit Timestamp und unabhängiger Messung. |
+| G03 | G02,C06 | 7–20 | E/H | Working-set VRAM/RAM/SSD gegen Vollspeicher/LRU, wiederhergestellte seltene Ereignisse identisch bzw. vertragstolerant, alle Kosten. |
+| G04 | G02,G03 | 2–5 | E/H | Speicherkapazitätsreport mit gespeicherten vs aktiv simulierten Neuronen/Kanten und Messgrenzen, keine hypothetischen Milliarden als erreicht. |
+| G05 | C08,G01,G03 | 5–15 | E/H | Vorab freigegebene Größenleiter mit stop on limit, exakt protokollierte Schritte, Kontrollen und Ressourcen; keine erfundene 100k/10M-Messung. |
+| G06 | C01,C06 | 4–12 | E | FAST/MEDIUM/SLOW, deterministische tick-basierte Reproduzierbarkeit, no unintended event skipping, parameter/catch-up fixtures. |
+| G07 | G01,G05 | 4–12 | E/H | Gleiche Aufgabenqualität und Budget; echte Energie falls messbar, analytische Schätzung separat; compile/warmup/run und single vs multi GPU getrennt. |
+
+### P1 H – Fremdsimulatoren und gemeinsame Benchmarkplattform
+
+| ID | Abhängigkeiten | PT | Rolle | Abnahme / messbares Ergebnis |
+|---|---|---:|---|---|
+| H01 | B01,C01 | 4–10 | E | Versionsfixierter Capability-Manifest je Backend, Parameter-, Einheiten-, Solver-, Delay-/RNG-Mappings und unsupported-Liste; keine ungetesteten Support-Badges. |
+| H02 | H01 | 4–10 | E/H | Bestehende Brian2-Protokolle wiederverwenden, frischer tatsächlich ausgeführter LIF/HH/f-I/Netz/STDP-Referenzrun mit Trace/Einheiten und Repro-Paket. |
+| H03 | H01,H02 | 15–45 | E/H | Je Backend eigenständig versionierter installierbarer Adapter, tatsächliche Referenzfixture, Paritätsbericht und eindeutige unsupported-Funktionen; keine pauschale Vollabnahme. |
+| H04 | H01,H06 | 10–35 | E/S | Je genannter Vergleichskandidat Quelle/Version/Lizenz/Originaltask oder dokumentierter Blocker; echte benutzbare Referenzadapter soweit verfügbar, kein eigenes Resultat aus Fremdzahlen. |
+| H05 | H02,I03 | 5–15 | E/S | STEP/TEMPO kompatible definierte Aufgaben, vorab festgelegte Controls und identischer Budgetrahmen; timing-destroyed und count-baseline, Rohmessungen. |
+| H06 | C06,H01 | 4–10 | E | Versioniertes Manifest/Trace-/JSONL-/CSV-Schema inklusive Quellen/Units/IDs/Hash; unabhängiger Parser roundtrip und beschädigte Daten abgelehnt. |
+| H07 | H06 | 3–8 | E | Isolation/CLI/API, verifizierter Resource-Limit- und No-Secret-Export-Test; fremde Engine eindeutig markiert; keine ungeprüfte Installation. |
+| H08 | H03,H04,H05,H07 | 5–15 | E/S/H | Originalreproduktion belegt vor matched Tests; vergleichbare Daten/Seeds/Hardware, Uncertainty/Toleranzen, öffentlich auswertbares Paket nach Freigabe. |
+
+### P1 I – Experiment-Katalog, Evidenz und methodische Priorisierung
+
+| ID | Abhängigkeiten | PT | Rolle | Abnahme / messbares Ergebnis |
+|---|---|---:|---|---|
+| I01 | – | 3–8 | S/E | Kompletter Registry-/Archiv-Abgleich, eindeutige IDs und Lauf-/Audit-/Blocked-Status; keine Doppelsummierung. |
+| I02 | I01,A04 | 10–35 | E/S/H | Je wirklich fehlender lauffähiger Adapter/Protokoll erst Freeze und Gate, dann lokaler Run mit Originalbeleg; fehlende Implementierung dokumentiert. |
+| I03 | – | 1–4 | S/T | Vor jedem Lauf Datum+Commit, Hypothesen-Falsifikationsschwelle, statistische Einheit, Multiplicity, Ausschlüsse, Stopp, Daten/Codehash, Holdout fixiert; prereg validation, keine Änderung nach Einsicht ohne neue Version. |
+| I04 | I03 | 2–5 | S/E | Positiv-/Negativ-/Null-/Shuffle-Kontrollen vorab definiert und instrumentiert; fail-closed invalid bei defekter Positivkontrolle. |
+| I05 | D04,E02,F02,H05,I03 | 5–15 | S/E/H | A–F Ablation vorab gefroren; gleiches Budget, alle Ergebnisse inkl. null/negativ; kein nachträgliches Schwellenverschieben. |
+| I06 | I01,I02 | 5–15 | S/T | Alle RQ erhalten Antwort/Beleg/Scope oder begründet offen; verlinkte Originalbelege und kein mündlich erfundenes Ergebnis. |
+| I07 | I06 | 3–8 | S/T | Review-Entscheidung pro Run, Menschen- vs KI-Urteil, 19 bestehende/retired 17 unverändert; nur korrekte EVID-Promotion. |
+| I08 | I07,H08 | 4–12 | S/T/X | Mindestens positive und negative Replikationspakete unabhängig installierbar; externe Replikation ausdrücklich durch X mit eigenen Logs, kein garantierter Termin. |
+
+### P2 J – Embodiment, funktionales Denken und Selbstmodell
+
+| ID | Abhängigkeiten | PT | Rolle | Abnahme / messbares Ergebnis |
+|---|---|---:|---|---|
+| J01 | C08,F04 | 5–15 | E/S | Read-only isolierter neuraler Internet-/Sensoradapter, eindeutiger Datenkanal und Einheiten, kein Netzschreibrecht, Safety-Gate geprüft. |
+| J02 | C06,G06 | 7–20 | E/S | Efference/Prediction/ObservedEffect getrennte Records; Self/External/Mixed/Uncertain/NoEffect Fixtures und Observer-Off Parität. |
+| J03 | J02,D06 | 8–25 | S/E | Je Memory/World/Self/Counterfactual/Confidence/Reflection explizites Task- und matched Ablationsergebnis; LLM-off Kontrolle. |
+| J04 | F04,J01 | 6–20 | E/S | Körper-/Sensor-/Aktor-Kontrakt, simulierte Umgebungsbelege und klare Safety/Privacy-Boundary; keine reale unkontrollierte Aktuation. |
+| J05 | J02,J03,I03 | 10–30 | S/T | T1–T6 einzeln operationalisiert, vorab Falsifikation, matched nichtrekursiver Control, Holdout/Generalisierung; kein automatischer Bewusstseinsclaim. |
+| J06 | J01–J05,G05 | 10–30 | S/E/H | Lange Lauf- und verteilte Systemtests mit eindeutiger Identitäts-/Memory-Provenienz; Ressourcenpräflight und Safety, vorab Stopp. |
+
+### P2 K – Wissenschaftliches Gesamtwerk und Veröffentlichung
+
+| ID | Abhängigkeiten | PT | Rolle | Abnahme / messbares Ergebnis |
+|---|---|---:|---|---|
+| K01 | A02,I06 | 10–30 | S/T | Alle vorhandenen Stränge in modularem Buchinventar zugeordnet; sprachliche Revision, Querverweise und vollständige Lesepfade; generierte Prüfung grün. |
+| K02 | K01,I07 | 5–15 | S/E | Abbildungen aus tatsächlichen Daten oder eindeutig konzeptuell, alle RQ/Claims/Quellen/Run-IDs verknüpft; keine verlorenen Abschnitte. |
+| K03 | I03,H04 | 5–15 | S/T | Recherchestrategie, Suchdatum/Ein-/Ausschluss, DOI, Autor, Edition, überprüfter Umfang; Neuheitsclaim gegen Gegenliteratur prüfen. |
+| K04 | A06,I07 | 3–10 | T/S | Korrekte Research-Profile/ORCID/Software- und Dataset-DOIs, tatsächliche Links/Metadaten, keine namensgleiche falsche Zuordnung; Freigabe vor Veröffentlichung. |
+| K05 | A06,H08,I08 | 5–15 | E/S/T/X | Clean/Repro-Demo dokumentiert, unabhängiger Install/Run möglich; Kontaktentwürfe mit geprüftem Adressat, nur nach Freigabe. |
+| K06 | K02,K03,I07 | 3–9 | S/T | Jan-6/13/20/26 Checkpoints, nur bei fachlich neuem überprüften Resultat go; Deadline/Einreichungsbedingungen separat verifizieren. |
+| K07 | K01–K06 | 6–20 | T/S/X | Modulare Monographie plus fokussierte Papers mit geprüften Claims und Ergebnisgrenzen; externe Freigabe/Submission, keine behauptete Peer-Review. |
+
+## Aufwand und gestaffelte Releasegrenzen
+
+Summierte Brutto-Schätzung der 79 Positionen: **352–1025 Personentage**. Enthält Überschneidungen und mögliche wiederverwendbare Vorarbeiten; nicht mit Kalenderdauer verwechseln. Einzelentwickler plus KI-Unterstützung sind keine parallel arbeitenden Vollzeitteams. Nach dem ersten Integrationszyklus IST-Aufwand und Abhängigkeiten neu quantifizieren.
+
+| Etappe | Planungsfenster (relativ, nicht zugesagt) | Abnahme & Grenze |
+|---|---|---|
+| Nacht / Woche 1 bis 2 | Stabilisierung P0-A, B-Grundstruktur, C-Vertragsinventar, I03/I04 | Grüne lokale Regression und anschließend echte CI, korrekter Dokumentationsbuild, keine Datenmutation; neuer **Engineering-Kandidat**, keine Lern- oder CUDA-Behauptung. |
+| Woche 3–6 | C01–C04 und B-Integrationen, E01, H01/H02-Adapter | C03 exakt (oder explizit blockiert), echte native UI/Config/Trace, Brian2-Referenz, Freigabe nur tatsächlicher Fähigkeiten. |
+| Woche 7–12 | C05–C08, E02–E07, D01/D03 | Versionsgebundener Lern- und Checkpointvertrag, funktionaler XOR-Nachweis oder ehrlich negativer DATA; keine positive Release-Zusage aufgrund Zeitschätzung. |
+| Woche 13–20 | D02/D04–D07, F/G, H03–H08 und I-Experimente | Matched Benchmarks, skalierungsfähige native Laufzeit, sechs-armige Ablation und echte Ressourcenmessung. Freigabe eines **wissenschaftlich ausgewiesenen Kandidaten** nur mit Claims/EVID-Grenzen. |
+| Woche 21+ | restliche Architektur-/Simulator-Funktionen, RQ, J und K | Unabhängige Replikation soweit erhältlich, vollständiges Buch/Artikel/Demos, separate Publikationsentscheidung. Unvollständige Bereiche in Roadmap ausweisen. |
+
+**Release B0**: stabiler Engineering-Build, kein wissenschaftlicher "Durchbruch". **B1**: reale Gate-/Sequenz-/Cluster-Parität mit Bedienintegration und reproduzierbarem Minimalmodell. **B2**: kontrollierter Lernnachweis, Benchmarks und Ablation. **B3**: externe Replikationspakete/Gesamtwerk, öffentlich nur nach Autor-Freigabe. Releaseversionen werden nicht ohne tatsächlichen Gate-Stand festgelegt.
+
+Jede Woche Status je ID: open/in progress/blocked/engineering verified/DATA reviewed/EVID accepted/abandoned with reason. Abbruch bei Blocker statt künstlich positiver Darstellung. Keine 36 P0-Positionen parallel auf Kosten realer Ergebnisse.

@@ -6427,7 +6427,7 @@ def _serve_until_interrupt(server: DashboardServer) -> None:
             signal.signal(signum, signal_handler)
         server.serve_forever(poll_interval=0.25)
     except KeyboardInterrupt:
-        print("\n⏹️ Dashboard stopped.")
+        print("\nDashboard stopped.")
     finally:
         for signum, previous in previous_handlers.items():
             signal.signal(signum, previous)
