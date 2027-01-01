@@ -3471,3 +3471,7 @@ stärkere Aussage tragen.
 [Alle Forschungsfragen und Hypothesen](RESEARCH_REGISTER.md) · [Quellenindex](SOURCE_INDEX.md) · [Semantische Corpus-Integration](CONTENT_INTEGRATION.md) · [Ungekürzter Quellenband 1.7](LEGACY_V17.md) · [Weitere Vorarbeiten](PRIOR_WORK_MAP.md) · [Literatur](REFERENCES.md) · [Prüfmanifest](manifest.json).
 
 Die Quellenbestandsaufnahme belegt referenzierte Datei-Erhaltung am angegebenen Commit, nicht die vollständige semantische Erfassung jeder Idee. Die außerhalb des Repositories rekonstruierte Vorgeschichte ist ausdrücklich unvollständig.
+
+## Ergänzende Literatur und Gegenpositionen (01.01.2027, Arbeitsnachtrag)
+
+Ein [quellengeprüfter Literatur-Nachtrag](../../literature/LUT-PLASTICITY-COMPILERS-2027-01-01.md) ordnet zeitkodierte LUTs (Izhikevich 2025; Liang et al. 2022), anti-Hebbsche Stabilisierung und SAL (Baron et al. 2026; Gierlich et al. 2026), hierarchische Sequenzkomposition (Maes et al. 2021), präzisionsspezifische Compiler-Parität (García Gener und Rollón de Pinedo 2026), alternatives lokales Lernen (Wang et al. 2026; Kubo 2026; Nallani und Shah 2026) und Continual Learning (Hajizada et al. 2026) ein. Die dort aufgeführten Primärquellen, Einschränkungen und Gegenhypothesen sind Teil der Arbeitsfassung, nicht Teil der eingefrorenen empirischen Baseline.

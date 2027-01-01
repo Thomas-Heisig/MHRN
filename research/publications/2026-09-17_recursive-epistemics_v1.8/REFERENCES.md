@@ -249,3 +249,7 @@ Stimberg, M., Brette, R., & Goodman, D. F. M. (2019). Brian 2, an intuitive and 
 Quellentyp: Primärliteratur / Forschungssoftware-Methode  
 Originalquelle: https://elifesciences.org/articles/47314  
 Prüfumfang: primary_text_checked; geprüft am 2026-09-27. Primary eLife article checked for bibliographic metadata and Brian 2 method description. The current CeCILL 2.1 software-license notice is verified separately against the upstream Brian2 LICENSE and recorded in THIRD_PARTY_NOTICES.md. This citation supports attribution/description of Brian 2, not MHRN efficacy claims.
+
+## Ergänzende Literatur und Gegenpositionen (01.01.2027, Arbeitsnachtrag)
+
+Ein [quellengeprüfter Literatur-Nachtrag](../../literature/LUT-PLASTICITY-COMPILERS-2027-01-01.md) ordnet zeitkodierte LUTs (Izhikevich 2025; Liang et al. 2022), anti-Hebbsche Stabilisierung und SAL (Baron et al. 2026; Gierlich et al. 2026), hierarchische Sequenzkomposition (Maes et al. 2021), präzisionsspezifische Compiler-Parität (García Gener und Rollón de Pinedo 2026), alternatives lokales Lernen (Wang et al. 2026; Kubo 2026; Nallani und Shah 2026) und Continual Learning (Hajizada et al. 2026) ein. Die dort aufgeführten Primärquellen, Einschränkungen und Gegenhypothesen sind Teil der Arbeitsfassung, nicht Teil der eingefrorenen empirischen Baseline.
