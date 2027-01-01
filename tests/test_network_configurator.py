@@ -64,3 +64,11 @@ def test_existing_biophysical_and_new_extensions_in_central_plan():
     plan["components"]["astrocyte"]["invented"] = 1
     with pytest.raises(ValueError):
         validate_network_plan(plan)
+
+def test_gate_graph_as_central_network_region():
+    from src.playground.signal_gate_graph import example_graph
+    from src.playground.network_configurator import validate_network_plan
+    graph=example_graph()
+    r=validate_network_plan({"regions":[{"id":"gate_cluster","engine":"signal_gate","settings":graph}], "connections":[]})
+    assert r["regions"]["gate_cluster"]["effective"]==graph
+    assert not r["execution_allowed"]

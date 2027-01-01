@@ -28,7 +28,7 @@ from src.playground.models import PlaygroundConfig
 from src.playground.service import catalog as playground_catalog
 from .fuzzy_lut_config import FuzzyLUTConfig, configuration_schema
 from .extended_biophysics import extension_config_contract, resolve_extensions
-from .signal_gate_graph import catalog as signal_gate_catalog
+from .signal_gate_graph import catalog as signal_gate_catalog, compile_graph, example_graph
 from src.core.biophysical_factory import BiophysicalNeuronConfig
 from src.core.compartment_neuron import CompartmentConfig
 from src.core.glia.astrocyte import AstrocyteConfig
@@ -218,6 +218,11 @@ def configuration_catalog() -> dict[str, Any]:
                 },
                 "execution_status": "LOCAL_REFERENCE_ONLY",
             },
+            "signal_gate": {
+                "authority": "signal_gate_graph.compile_graph",
+                "defaults": example_graph(),
+                "execution_status": "CPU_REFERENCE_ONLY",
+            },
             "fuzzy_lut": {
                 "authority": "FuzzyLUTConfig.from_mapping",
                 "schema": configuration_schema(),
@@ -229,7 +234,7 @@ def configuration_catalog() -> dict[str, Any]:
         "experimental_extension_contract": extension_config_contract(),
         "signal_gate_contract": signal_gate_catalog(),
         "network_plan": {
-            "regions": {"id": "unique name", "engine": ["core", "playground", "binary_lut", "fuzzy_lut"],
+            "regions": {"id": "unique name", "engine": ["core", "playground", "binary_lut", "fuzzy_lut", "signal_gate"],
                         "settings": "engine-specific validated object"},
             "connections": {"source": "region id", "target": "region id",
                             "rule": ["random", "one_to_one", "all_to_all", "explicit"],
@@ -294,6 +299,10 @@ def validate_profile(engine: str, settings: dict[str, Any]) -> dict[str, Any]:
         resolved = {key: getattr(instance, key) for key in (
             "input_bits", "projection", "on_threshold", "off_threshold"
         )}
+    elif engine == "signal_gate":
+        gate_receipt = compile_graph(settings)
+        resolved = gate_receipt["config"]
+        inactive["mixed_runtime"] = "CPU gate reference only; native connections need adapter"
     elif engine == "fuzzy_lut":
         cfg = FuzzyLUTConfig.from_mapping(settings)
         resolved = cfg.settings()
