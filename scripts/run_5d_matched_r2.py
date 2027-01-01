@@ -3,7 +3,7 @@
 
 Default mode runs synthetic integrity fixtures only. Evaluation seeds
 96001-96030 require a matching freeze artifact and a separate authorization
-artifact. Neither DATA nor execution authorization is created by this script.
+artifact. The default does not run evaluation or write canonical DATA.
 """
 
 from __future__ import annotations
@@ -17,6 +17,7 @@ import platform
 import random
 import subprocess
 import sys
+from datetime import datetime
 from pathlib import Path
 from typing import Any
 
@@ -218,7 +219,7 @@ def load_freeze() -> dict[str, Any]:
     return freeze
 
 
-def run_evaluation() -> dict[str, Any]:
+def run_evaluation(output: Path | None = None) -> dict[str, Any]:
     load_freeze()
     if not AUTHORIZATION.is_file():
         raise RuntimeError("separate R2 execution authorization is missing")
@@ -229,19 +230,42 @@ def run_evaluation() -> dict[str, Any]:
         raise RuntimeError("R2 execution is not authorized")
     if authorization.get("freeze_sha256") != sha256(FREEZE):
         raise RuntimeError("R2 authorization does not bind the frozen package")
-    raise RuntimeError(
-        "R2 evaluation execution is intentionally not implemented without "
-        "an authorized campaign runner"
-    )
+    if output is None:
+        raise RuntimeError("an explicit external output directory is required")
+    if str(output.resolve()) != authorization.get("output_directory"):
+        raise RuntimeError("R2 authorization does not bind the output directory")
+    if not authorization.get("authorized_by") or not authorization.get("authorized_at"):
+        raise RuntimeError("R2 execution requires dated named human authorization")
+    try:
+        timestamp = datetime.fromisoformat(authorization["authorized_at"])
+    except (ValueError, TypeError) as exc:
+        raise RuntimeError("R2 authorization date is invalid") from exc
+    if timestamp.tzinfo is None:
+        raise RuntimeError("R2 authorization date requires timezone")
+    if str(ROOT) == str(output.resolve()) or ROOT in output.resolve().parents:
+        raise RuntimeError("R2 execution must use an external output directory")
+    if git("status", "--porcelain"):
+        raise RuntimeError("R2 evaluation requires a clean source tree")
+    # Imports are deferred so preflight never imports the simulation runtime.
+    if str(ROOT) not in sys.path:
+        sys.path.insert(0, str(ROOT))
+    from scripts.matched_5d_campaign import run_campaign
+
+    return run_campaign(output, freeze=load_freeze(), authorization=authorization)
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--execute", action="store_true")
     parser.add_argument("--output", type=Path)
+    parser.add_argument("--campaign-dir", type=Path)
     args = parser.parse_args()
+    if args.execute and args.output:
+        parser.error("--execute writes only to the authorized --campaign-dir")
     try:
-        report = run_evaluation() if args.execute else validate_preflight()
+        report = (
+            run_evaluation(args.campaign_dir) if args.execute else validate_preflight()
+        )
     except (json.JSONDecodeError, OSError, RuntimeError, ValueError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1

@@ -1,3 +1,4 @@
+import { visiblePoll } from "../core/polling-governor.js";
 "use strict";
 import { apiGet } from "../core/api.js";
 
@@ -129,9 +130,10 @@ function escapeHtml(s) {
   return div.innerHTML;
 }
 
+const visibleRefresh = visiblePoll(refresh, "#mhrn-system-info");
 export function initSystemInfo() {
   ensurePanel();
-  refresh();
+  visibleRefresh();
   if (refreshTimer) clearInterval(refreshTimer);
-  refreshTimer = setInterval(refresh, 5000);
+  refreshTimer = setInterval(visibleRefresh, 5000);
 }

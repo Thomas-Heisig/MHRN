@@ -5,6 +5,11 @@ import { initGuidedWorkspace } from "./playground-workspace.js";
 import { getLanguage } from "../core/i18n.js?v=i18n-fix-20260920b";
 
 let lastResult = null;
+let frozenReference = null;
+let liveSessionMode = "neural";
+let liveSessionConfig = null;
+let lastLiveFrame = null;
+let sessionPage = 1;
 let catalogState = null;
 let cudaRuntimeStatus = null;
 let liveSessionId = null;
@@ -388,7 +393,7 @@ function buildPanels(root) {
         </article>
       </div>
       <div class="playground-actions"><button type="button" class="primary" id="pg-run">▶ Versuch starten</button><button type="button" id="pg-robustness">Robustheitskontrollen</button><button type="button" id="pg-reset">Standardwerte</button></div>
-      <article class="playground-card playground-live-launcher" id="pg-pan-live-monitor"><h3>17 · PAN Live Monitor</h3><p>Die laufende PAN-Session mit Start/Pause, Input, Sandbox-Männchen und allen Live-Grafiken im Monitor-Popup.</p><div class="playground-actions"><button type="button" class="primary" id="pg-live-open">Live Monitor öffnen</button><button type="button" id="pg-live-clear">Temporäre Sessions löschen</button></div><pre id="pg-live-state">Keine Live-Session geöffnet.</pre></article>
+      <article class="playground-card playground-live-launcher" id="pg-pan-live-monitor"><h3>17 · PAN Live Monitor</h3><p>Die laufende PAN-Session mit Start/Pause, Input, Sandbox-Männchen und allen Live-Grafiken im Monitor-Popup.</p><div class="playground-actions"><button type="button" class="primary" id="pg-live-open">Live Monitor öffnen</button><button type="button" id="pg-live-clear">Alle Live-Sessions beenden</button></div><pre id="pg-live-state">Keine Live-Session geöffnet.</pre></article>
       <article class="playground-card" id="pg-cuda-controls"><h3>18 · CUDA & Parität</h3>
         <div class="playground-grid">
           <label>Target SM<input id="pg-cuda-target-sm" value="sm_86"></label>
@@ -398,7 +403,7 @@ function buildPanels(root) {
           <label>Device<input id="pg-cuda-device" type="number" min="0" value="0"></label>
           <label>RNG Samples<input id="pg-cuda-rng-samples" type="number" min="1" max="4096" value="1000"></label>
           <label><span><input id="pg-freeze-actions" type="checkbox"> Actions einfrieren</span></label>
-          <label><span><input id="pg-freeze-rewards" type="checkbox"> Rewards einfrieren</span></label>
+          <label><span><input id="pg-freeze-rewards" type="checkbox"> Rewards einfrieren</span></label><small id="pg-frozen-reference">Keine Action-/Reward-Referenz geladen.</small>
           <label>Referenz-Commit<input id="pg-parity-reference-commit" placeholder="Git SHA"></label>
         </div>
         <div class="playground-actions">
@@ -678,7 +683,7 @@ function formPayload() {
     action_coupling_strength: Number(byId("pg-action-coupling").value),
     action_noise: Number(byId("pg-action-noise").value),
     freeze_actions: byId("pg-freeze-actions")?.checked||false,
-    frozen_action_sequence: lastResult?.closed_loop?.action_history||[],
+    frozen_action_sequence: frozenReference?.actions||[],
     reward_signal_enabled: byId("pg-reward-enabled").checked,
     reward_magnitude: Number(byId("pg-reward-magnitude").value),
     reward_delay_ticks: Number(byId("pg-reward-delay").value),
@@ -687,7 +692,7 @@ function formPayload() {
     reward_decay: Number(byId("pg-reward-decay").value),
     reward_channel: Number(byId("pg-reward-channel").value),
     freeze_rewards: byId("pg-freeze-rewards")?.checked||false,
-    frozen_reward_sequence: lastResult?.closed_loop?.reward_history||[],
+    frozen_reward_sequence: frozenReference?.rewards||[],
     parity_reference_source: "CPU_PYTHON_PLAYGROUND",
     parity_reference_commit: byId("pg-parity-reference-commit")?.value?.trim()||"",
     target_cue_control: byId("pg-target-cue-control").value,
@@ -760,9 +765,13 @@ function drawDegree(result){
   const hist=result.analysis?.network?.degree_histogram||{};const pairs=Object.entries(hist).sort((a,b)=>Number(a[0])-Number(b[0]));drawSeries("pg-degree-canvas",pairs.map(([,count])=>Number(count)));
 }
 
+function updateFrozenReferenceLabel(){const node=byId("pg-frozen-reference");if(node)node.textContent=frozenReference?`Referenz: ${frozenReference.source||"—"} · ${frozenReference.actions.length} Aktionen · ${frozenReference.rewards.length} Rewards`:"Keine Action-/Reward-Referenz geladen.";}
 function renderResult(result){
-  lastResult=result;const m=result.metrics||{},a=result.analysis||{},net=a.network||{},dim=a.dimensionality||{};
-  const values=[["Class",result.manifest?.class||"—"],["Spikes",m.total_spikes??"—"],["Mean Hz",Number(m.mean_rate_hz||0).toFixed(2)],["Active",Number(m.active_fraction||0).toLocaleString(undefined,{style:"percent",maximumFractionDigits:1})],["Neuronen",result.topology?.neuron_count??"—"],["Kanten",result.topology?.edge_count??"—"],["Dimensionen",result.topology?.dimensions??"—"],["Eff. Dim.",Number(dim.effective_dimensionality||0).toFixed(2)]];
+  lastResult=result;
+  frozenReference={source:result.session_id,actions:result.closed_loop?.action_history||[],rewards:result.closed_loop?.reward_history||[]};
+  updateFrozenReferenceLabel();
+  const m=result.metrics||{},a=result.analysis||{},net=a.network||{},dim=a.dimensionality||{};
+  const values=[["Class",result.manifest?.class||"—"],["Spikes",m.total_spikes??"—"],["Mean Hz",Number.isFinite(m.mean_rate_hz)?m.mean_rate_hz.toFixed(2):"—"],["Active",Number.isFinite(m.active_fraction)?m.active_fraction.toLocaleString(undefined,{style:"percent",maximumFractionDigits:1}):"—"],["Neuronen",result.topology?.neuron_count??"—"],["Kanten",result.topology?.edge_count??"—"],["Dimensionen",result.topology?.dimensions??"—"],["Eff. Dim.",Number.isFinite(dim.effective_dimensionality)?dim.effective_dimensionality.toFixed(2):"—"]];
   byId("pg-metrics").innerHTML=values.map(([k,v])=>`<div class="playground-metric"><span>${k}</span><strong>${v}</strong></div>`).join("");
   byId("pg-analysis-spike").textContent=JSON.stringify(a.spike_time||{},null,2);
   byId("pg-analysis-network").textContent=JSON.stringify({network:net,dimensionality:dim,ensemble:result.ensemble||null,pan:result.pan||null,closed_loop:result.closed_loop||null,heterogeneity:result.heterogeneity||null,temporal_dynamics:result.temporal_dynamics||null,geometry:result.geometry||null,gates:result.gates||null,clock:result.clock||null,execution:result.execution||null,growth:result.growth||null,storage:result.storage||null},null,2);
@@ -819,7 +828,7 @@ function refreshLiveZoom(){
 function ensureLiveMonitor(){
   let dialog=byId("pg-live-monitor");if(dialog)return dialog;
   dialog=document.createElement("dialog");dialog.id="pg-live-monitor";dialog.className="pg-live-monitor";
-  dialog.innerHTML=`<header><div><span class="workspace-kicker">PAN LIVE MONITOR</span><h2>Live-Session</h2><p id="pg-live-monitor-status">Bereit</p></div><button type="button" class="pg-live-monitor-close" aria-label="Monitor schließen">×</button></header><div class="pg-live-monitor-body"><div class="pg-live-monitor-metrics"><div class="pg-live-monitor-metric"><span>Tick</span><strong id="pg-live-monitor-tick">0</strong></div><div class="pg-live-monitor-metric"><span>Spikes</span><strong id="pg-live-monitor-spikes">0</strong></div><div class="pg-live-monitor-metric"><span>Aktion</span><strong id="pg-live-monitor-action">—</strong></div><div class="pg-live-monitor-metric"><span>Reward</span><strong id="pg-live-monitor-reward">0</strong></div><div class="pg-live-monitor-metric"><span>Engine</span><strong id="pg-live-monitor-engine">—</strong></div></div><div class="pg-live-monitor-visuals"><button class="pg-live-monitor-tile" data-pg-live-expand="reset"><span>Reset</span><canvas id="pg-live-tile-reset" width="220" height="120"></canvas></button><button class="pg-live-monitor-tile" data-pg-live-expand="figure"><span>PAN-Männchen</span><canvas id="pg-live-tile-figure" width="220" height="120"></canvas></button><button class="pg-live-monitor-tile" data-pg-live-expand="raster"><span>Spike Raster</span><canvas id="pg-live-tile-raster" width="220" height="120"></canvas></button><button class="pg-live-monitor-tile" data-pg-live-expand="rate"><span>Populationsrate</span><canvas id="pg-live-tile-rate" width="220" height="120"></canvas></button><button class="pg-live-monitor-tile" data-pg-live-expand="topology"><span>Topologie · live</span><canvas id="pg-live-tile-topology" width="220" height="120"></canvas></button><button class="pg-live-monitor-tile" data-pg-live-expand="input"><span>Input</span><canvas id="pg-live-tile-input" width="220" height="120"></canvas></button><button class="pg-live-monitor-tile" data-pg-live-expand="output"><span>Output</span><canvas id="pg-live-tile-output" width="220" height="120"></canvas></button><button class="pg-live-monitor-tile" data-pg-live-expand="membrane"><span>Membranpotential</span><canvas id="pg-live-tile-membrane" width="220" height="120"></canvas></button><button class="pg-live-monitor-tile" data-pg-live-expand="spectrum"><span>Spectrum</span><canvas id="pg-live-tile-spectrum" width="220" height="120"></canvas></button><button class="pg-live-monitor-tile" data-pg-live-expand="degree"><span>Degree</span><canvas id="pg-live-tile-degree" width="220" height="120"></canvas></button></div><div class="pg-live-monitor-grid"><section class="pg-live-monitor-panel"><h3>Aktivität / Spike-Verlauf</h3><canvas id="pg-live-monitor-chart" width="760" height="260"></canvas></section><section class="pg-live-monitor-panel"><h3>Parameter</h3><pre id="pg-live-monitor-params" class="pg-live-monitor-params">—</pre></section><section class="pg-live-monitor-panel"><h3>Session</h3><pre id="pg-live-monitor-state" class="pg-live-monitor-params">—</pre></section></div><div class="pg-live-monitor-actions"><button type="button" id="pg-live-monitor-start" class="pg-monitor-primary">Start</button><button type="button" id="pg-live-monitor-pause">Pause</button><button type="button" id="pg-live-monitor-step">+32 Ticks</button><button type="button" id="pg-live-monitor-input">Input</button><button type="button" id="pg-live-monitor-stop">Stop</button><button type="button" id="pg-live-monitor-reset">Reset Ansicht</button></div></div>`;
+  dialog.innerHTML=`<header><div><span class="workspace-kicker">PAN LIVE MONITOR</span><h2>Live-Session</h2><p id="pg-live-monitor-status">Bereit</p></div><button type="button" class="pg-live-monitor-close" aria-label="Monitor schließen">×</button></header><div class="pg-live-monitor-body"><div class="pg-live-monitor-metrics"><div class="pg-live-monitor-metric"><span>Tick</span><strong id="pg-live-monitor-tick">0</strong></div><div class="pg-live-monitor-metric"><span>Spikes</span><strong id="pg-live-monitor-spikes">0</strong></div><div class="pg-live-monitor-metric"><span>Aktion</span><strong id="pg-live-monitor-action">—</strong></div><div class="pg-live-monitor-metric"><span>Reward</span><strong id="pg-live-monitor-reward">0</strong></div><div class="pg-live-monitor-metric"><span>Engine</span><strong id="pg-live-monitor-engine">—</strong></div></div><div class="pg-live-monitor-visuals"><button class="pg-live-monitor-tile" data-pg-live-expand="reset"><span>Reset</span><canvas id="pg-live-tile-reset" width="220" height="120"></canvas></button><button class="pg-live-monitor-tile" data-pg-live-expand="figure"><span>PAN-Männchen</span><canvas id="pg-live-tile-figure" width="220" height="120"></canvas></button><button class="pg-live-monitor-tile" data-pg-live-expand="raster"><span>Spike Raster</span><canvas id="pg-live-tile-raster" width="220" height="120"></canvas></button><button class="pg-live-monitor-tile" data-pg-live-expand="rate"><span>Kumulative Spikes</span><canvas id="pg-live-tile-rate" width="220" height="120"></canvas></button><button class="pg-live-monitor-tile" data-pg-live-expand="topology"><span>Referenz-Topologie · Startgraph</span><canvas id="pg-live-tile-topology" width="220" height="120"></canvas></button><button class="pg-live-monitor-tile" data-pg-live-expand="input"><span>Input</span><canvas id="pg-live-tile-input" width="220" height="120"></canvas></button><button class="pg-live-monitor-tile" data-pg-live-expand="output"><span>Output</span><canvas id="pg-live-tile-output" width="220" height="120"></canvas></button><button class="pg-live-monitor-tile" data-pg-live-expand="membrane"><span>Membranpotential</span><canvas id="pg-live-tile-membrane" width="220" height="120"></canvas></button><button class="pg-live-monitor-tile" data-pg-live-expand="spectrum"><span>Spektrum (Live nicht gemessen)</span><canvas id="pg-live-tile-spectrum" width="220" height="120"></canvas></button><button class="pg-live-monitor-tile" data-pg-live-expand="degree"><span>Grad pro Neuron</span><canvas id="pg-live-tile-degree" width="220" height="120"></canvas></button></div><div class="pg-live-monitor-grid"><section class="pg-live-monitor-panel"><h3>Aktivität / Spike-Verlauf</h3><canvas id="pg-live-monitor-chart" width="760" height="260"></canvas></section><section class="pg-live-monitor-panel"><h3>Parameter</h3><pre id="pg-live-monitor-params" class="pg-live-monitor-params">—</pre></section><section class="pg-live-monitor-panel"><h3>Session</h3><pre id="pg-live-monitor-state" class="pg-live-monitor-params">—</pre></section></div><div class="pg-live-monitor-actions"><button type="button" id="pg-live-monitor-start" class="pg-monitor-primary">Start</button><button type="button" id="pg-live-monitor-pause">Pause</button><button type="button" id="pg-live-monitor-step">+32 Ticks</button><button type="button" id="pg-live-monitor-input">Input</button><button type="button" id="pg-live-monitor-stop">Stop</button><button type="button" id="pg-live-monitor-reset">Reset Ansicht</button></div></div>`;
   document.body.append(dialog);prepareLiveTileCanvases(dialog);
   const actions=dialog.querySelector(".pg-live-monitor-actions");if(actions&&!byId("pg-live-update-factor")){const scale=document.createElement("label");scale.className="pg-live-update-scale";scale.innerHTML='<span>UI-Update</span><select id="pg-live-update-factor" aria-label="Simulation steps per UI update"><option value="1">1x</option><option value="5">5x</option><option value="10">10x</option><option value="25">25x</option><option value="50">50x</option><option value="100">100x</option></select>';actions.prepend(scale);scale.querySelector("select").addEventListener("change",event=>{liveUpdateFactor=Math.max(1,Number(event.target.value)||1);updateLiveZoomState();});}
   dialog.querySelector(".pg-live-monitor-close").addEventListener("click",()=>dialog.close());
@@ -840,7 +849,7 @@ function drawLiveMonitorChart(){
   const max=Math.max(1,...liveMonitorHistory.map(item=>item.spikes));liveMonitorHistory.forEach((item,index)=>{const x=10+index/Math.max(1,liveMonitorHistory.length-1)*(canvas.width-20);const y=canvas.height-10-(item.spikes/max)*(canvas.height-20);if(index===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);});ctx.stroke();
 }
 
-const LIVE_TILE_TITLES={reset:"Live-Ansicht zurückgesetzt",figure:"PAN-Männchen",raster:"Spike Raster",rate:"Populationsrate",topology:"Topologie",input:"Input-Kanäle",output:"Output-Aktionen",membrane:"Membranpotential",spectrum:"Spectrum",degree:"Degree-Verteilung"};
+const LIVE_TILE_TITLES={reset:"Live-Ansicht zurückgesetzt",figure:"PAN-Männchen",raster:"Spike Raster",rate:"Kumulative Spikes",topology:"Topologie",input:"Input-Kanäle",output:"Output-Aktionen",membrane:"Membranpotential",spectrum:"Spektrum · Live nicht gemessen",degree:"Grad pro Neuron"};
 function ensureLiveZoom(){
   if(byId("pg-live-zoom"))return;
   const dialog=document.createElement("dialog");dialog.id="pg-live-zoom";dialog.className="pg-live-zoom";dialog.innerHTML=`<header><div><span class="workspace-kicker">LIVE DETAIL VIEW</span><strong id="pg-live-zoom-title">Live-Grafik</strong><p id="pg-live-zoom-state">Bereit</p></div><button type="button" id="pg-live-zoom-close" aria-label="Grafik schließen">×</button></header><div class="pg-live-zoom-toolbar"><button type="button" id="pg-live-zoom-start">Start</button><button type="button" id="pg-live-zoom-pause">Pause</button><button type="button" id="pg-live-zoom-step">Schritt</button><button type="button" id="pg-live-zoom-input">Input senden</button><button type="button" id="pg-live-zoom-reset">Reset</button><button type="button" id="pg-live-zoom-stop">Stop</button></div><div class="pg-live-zoom-stage"><canvas id="pg-live-zoom-canvas" width="1600" height="900"></canvas></div>`;document.body.append(dialog);dialog.querySelector("#pg-live-zoom-close").addEventListener("click",()=>{liveZoomKind=null;dialog.close();});dialog.querySelector("#pg-live-zoom-start").addEventListener("click",()=>startLiveLoop().catch(error=>updateLiveZoomState(error.message)));dialog.querySelector("#pg-live-zoom-pause").addEventListener("click",()=>{stopLiveLoop();updateLiveZoomState("Pausiert");});dialog.querySelector("#pg-live-zoom-step").addEventListener("click",()=>stepLiveSession().catch(error=>updateLiveZoomState(error.message)));dialog.querySelector("#pg-live-zoom-input").addEventListener("click",()=>injectLiveInput().catch(error=>updateLiveZoomState(error.message)));dialog.querySelector("#pg-live-zoom-reset").addEventListener("click",()=>{resetForm();liveMonitorHistory=[];drawLiveMonitorVisuals({});updateLiveZoomState("Ansicht zurückgesetzt");});dialog.querySelector("#pg-live-zoom-stop").addEventListener("click",()=>stopLiveSession().catch(error=>updateLiveZoomState(error.message)));dialog.addEventListener("close",()=>{liveZoomKind=null;});window.addEventListener("resize",refreshLiveZoom);
@@ -855,14 +864,14 @@ function openLiveZoom(kind){
   ensureLiveZoom();ensureLiveZoomScaleControl();const dialog=byId("pg-live-zoom"),source=byId(`pg-live-tile-${kind}`);if(!dialog||!source)return;liveZoomKind=kind;byId("pg-live-zoom-title").textContent=LIVE_TILE_TITLES[kind]||kind;dialog.showModal();resizeLiveZoomCanvas();refreshLiveZoom();updateLiveZoomState();
 }
 function drawTileSeries(id,values,color){
-  const canvas=byId(id),ctx=canvas?.getContext("2d");if(!canvas||!ctx)return;ctx.clearRect(0,0,canvas.width,canvas.height);ctx.strokeStyle=color||getComputedStyle(document.body).getPropertyValue("--accent")||"#b23a1a";ctx.lineWidth=2;ctx.beginPath();const data=values.length?values:[0];const max=Math.max(1,...data);data.forEach((value,index)=>{const x=5+index/Math.max(1,data.length-1)*(canvas.width-10);const y=canvas.height-5-(Number(value)||0)/max*(canvas.height-10);if(index===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);});ctx.stroke();
+  const canvas=byId(id),ctx=canvas?.getContext("2d");if(!canvas||!ctx)return;ctx.clearRect(0,0,canvas.width,canvas.height);ctx.strokeStyle=color||getComputedStyle(document.body).getPropertyValue("--accent")||"#b23a1a";ctx.lineWidth=2;ctx.beginPath();if(!values.length)return;const data=values;const max=Math.max(1,...data);data.forEach((value,index)=>{const x=5+index/Math.max(1,data.length-1)*(canvas.width-10);const y=canvas.height-5-(Number(value)||0)/max*(canvas.height-10);if(index===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);});ctx.stroke();
 }
 function drawLiveMonitorVisuals(payload={}){
   const reset=byId("pg-live-tile-reset"),resetCtx=reset?.getContext("2d");if(reset&&resetCtx){resetCtx.clearRect(0,0,reset.width,reset.height);resetCtx.strokeStyle=getComputedStyle(document.body).getPropertyValue("--accent")||"#b23a1a";resetCtx.lineWidth=6;resetCtx.beginPath();resetCtx.arc(reset.width/2,reset.height/2,28,.5,Math.PI*1.85);resetCtx.stroke();resetCtx.beginPath();resetCtx.moveTo(160,35);resetCtx.lineTo(190,35);resetCtx.lineTo(177,58);resetCtx.stroke();}
-  const spikes=Array.isArray(payload.recent_spikes)?payload.recent_spikes:[];const counts=Array.isArray(payload.output_counts)?payload.output_counts:[];const degrees=Array.isArray(payload.degree_values)?payload.degree_values:counts;const history=liveMonitorHistory.map(item=>item.spikes);drawTileSeries("pg-live-tile-rate",history);drawTileSeries("pg-live-tile-spectrum",history.map((value,index)=>Math.abs(Math.sin(index*.45))*value));drawTileSeries("pg-live-tile-degree",degrees.length?degrees:[0],getComputedStyle(document.body).getPropertyValue("--indigo")||"#2f4a7a");
-  const raster=byId("pg-live-tile-raster"),rasterCtx=raster?.getContext("2d");if(raster&&rasterCtx){rasterCtx.clearRect(0,0,raster.width,raster.height);rasterCtx.fillStyle=getComputedStyle(document.body).getPropertyValue("--accent")||"#b23a1a";spikes.slice(-160).forEach(item=>{rasterCtx.fillRect((Number(item.tick)||0)%100/100*raster.width,(Number(item.neuron_id)||0)%128/128*raster.height,2,2);});}
-  const membrane=byId("pg-live-tile-membrane"),mctx=membrane?.getContext("2d");if(membrane&&mctx){mctx.clearRect(0,0,membrane.width,membrane.height);mctx.strokeStyle=getComputedStyle(document.body).getPropertyValue("--moss")||"#2f5d47";mctx.lineWidth=2;const mean=Number(payload.mean_v??-65),min=Number(payload.min_v??-70),max=Number(payload.max_v??30);const y=membrane.height-5-(mean-min)/Math.max(1,max-min)*(membrane.height-10);mctx.beginPath();mctx.moveTo(5,y);mctx.lineTo(membrane.width-5,y);mctx.stroke();}
-  const inputValues=[Number(payload.input_active_neurons||0),Number(payload.input_peak||0)];drawTileSeries("pg-live-tile-input",inputValues,getComputedStyle(document.body).getPropertyValue("--accent")||"#b23a1a");drawTileSeries("pg-live-tile-output",counts.length?counts:[0],getComputedStyle(document.body).getPropertyValue("--moss")||"#2f5d47");
+  const spikes=Array.isArray(payload.recent_spikes)?payload.recent_spikes:[];const counts=Array.isArray(payload.output_counts)?payload.output_counts:[];const degrees=Array.isArray(payload.degree_values)?payload.degree_values:[];const history=liveMonitorHistory.map(item=>item.spikes);drawTileSeries("pg-live-tile-rate",history);drawTileSeries("pg-live-tile-spectrum",[]);drawTileSeries("pg-live-tile-degree",degrees,getComputedStyle(document.body).getPropertyValue("--indigo")||"#2f4a7a");
+  const raster=byId("pg-live-tile-raster"),rasterCtx=raster?.getContext("2d");if(raster&&rasterCtx){rasterCtx.clearRect(0,0,raster.width,raster.height);rasterCtx.fillStyle=getComputedStyle(document.body).getPropertyValue("--accent")||"#b23a1a";const sample=spikes.slice(-160).filter(item=>Number.isFinite(item.tick)&&Number.isFinite(item.neuron_id));if(sample.length){const t0=Math.min(...sample.map(item=>item.tick)),t1=Math.max(...sample.map(item=>item.tick)),n1=Math.max(1,...sample.map(item=>item.neuron_id));sample.forEach(item=>rasterCtx.fillRect((item.tick-t0)/Math.max(1,t1-t0)*(raster.width-2),item.neuron_id/n1*(raster.height-2),2,2));}}
+  const membrane=byId("pg-live-tile-membrane"),mctx=membrane?.getContext("2d");if(membrane&&mctx){mctx.clearRect(0,0,membrane.width,membrane.height);mctx.strokeStyle=getComputedStyle(document.body).getPropertyValue("--moss")||"#2f5d47";mctx.lineWidth=2;const {mean_v:mean,min_v:min,max_v:max}=payload;if([mean,min,max].every(Number.isFinite)){const y=membrane.height-5-(mean-min)/Math.max(1,max-min)*(membrane.height-10);mctx.beginPath();mctx.moveTo(5,y);mctx.lineTo(membrane.width-5,y);mctx.stroke();}}
+  const inputValues=[payload.input_active_neurons,payload.input_peak].filter(Number.isFinite);drawTileSeries("pg-live-tile-input",inputValues,getComputedStyle(document.body).getPropertyValue("--accent")||"#b23a1a");drawTileSeries("pg-live-tile-output",counts,getComputedStyle(document.body).getPropertyValue("--moss")||"#2f5d47");
   if(payload.topology)liveMonitorTopology=payload.topology;const topology=byId("pg-live-tile-topology"),tctx=topology?.getContext("2d"),topologyData=payload.topology||liveMonitorTopology; if(topology&&tctx){tctx.clearRect(0,0,topology.width,topology.height);const coords=topologyData?.coordinates||[],edges=topologyData?.edges||[];if(coords.length){const xs=coords.map(point=>Number(point[0]||0)),ys=coords.map(point=>Number(point[1]??point[2]??0)),minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys),scaleX=value=>(value-minX)/Math.max(1e-9,maxX-minX)*(topology.width-12)+6,scaleY=value=>(value-minY)/Math.max(1e-9,maxY-minY)*(topology.height-12)+6;tctx.strokeStyle=getComputedStyle(document.body).getPropertyValue("--rule-3")||"#777";tctx.globalAlpha=.25;edges.slice(0,600).forEach(edge=>{const source=coords[edge[0]],target=coords[edge[1]];if(!source||!target)return;tctx.beginPath();tctx.moveTo(scaleX(Number(source[0]||0)),scaleY(Number(source[1]??source[2]??0)));tctx.lineTo(scaleX(Number(target[0]||0)),scaleY(Number(target[1]??target[2]??0)));tctx.stroke();});tctx.globalAlpha=.9;tctx.fillStyle=getComputedStyle(document.body).getPropertyValue("--indigo")||"#2f4a7a";coords.forEach(point=>tctx.fillRect(scaleX(Number(point[0]||0))-1,scaleY(Number(point[1]??point[2]??0))-1,3,3));}}
   if(payload.world)liveMonitorWorld=payload.world;drawLiveMonitorFigure(liveMonitorWorld,"pg-live-tile-figure");refreshLiveZoom();
 }
@@ -873,35 +882,53 @@ function drawLiveMonitorFigure(world,targetId="pg-live-tile-figure"){
 }
 
 function updateLiveMonitor(payload={}){
-  const state=payload.state||payload;const tick=Number(state.tick??payload.tick??0);const spikes=Number(state.total_spikes??payload.total_spikes??0);const actions=payload.actions||state.actions||[];const rewards=payload.rewards||state.rewards||[];
-  if(Number.isFinite(spikes)){liveMonitorHistory.push({tick,spikes});if(liveMonitorHistory.length>120)liveMonitorHistory.shift();}
-  const set=(id,value)=>{const node=byId(id);if(node)node.textContent=String(value);};set("pg-live-monitor-tick",tick);set("pg-live-monitor-spikes",spikes);set("pg-live-monitor-action",actions.length?actions[actions.length-1]:"—");set("pg-live-monitor-reward",rewards.length?Number(rewards[rewards.length-1]).toFixed(3):"0");set("pg-live-monitor-engine",state.execution?.current_engine||payload.execution?.current_engine||"—");set("pg-live-monitor-status",payload.error||((liveMonitorPaused||!liveLoopTimer)?"Pausiert":"Läuft"));
-  const params={session_id:liveSessionId,tick,posture_score:payload.posture_score??payload.world?.posture_score??null,reward:payload.reward??null,reward_events:payload.reward_events||[],terminal:payload.terminal||null,pan_bias_current:byId("pg-pan-bias-current")?.value,feedback_gain:byId("pg-pan-feedback-gain")?.value,learning_rate:byId("pg-behavior-lr")?.value,epsilon:byId("pg-behavior-epsilon")?.value,edge_budget:byId("pg-edges")?.value};const paramsNode=byId("pg-live-monitor-params");if(paramsNode)paramsNode.textContent=JSON.stringify(params,null,2);const stateNode=byId("pg-live-monitor-state");if(stateNode)stateNode.textContent=JSON.stringify({state_digest:state.state_digest||payload.state_digest||null,input_queue_depth:state.input_queue_depth??payload.input_queue_depth??0,learning:state.learning||payload.learning||null},null,2);pendingLivePayload=payload;if(!liveVisualFrame){liveVisualFrame=requestAnimationFrame(()=>{liveVisualFrame=0;const nextPayload=pendingLivePayload||{};pendingLivePayload=null;drawLiveMonitorChart();drawLiveMonitorVisuals(nextPayload);drawLiveMonitorFigure(nextPayload.world||(nextPayload.state||{}).world||null);});}updateLiveZoomState(payload.error);
+  const reported=payload.state||payload;
+  const measured=Number.isFinite(reported.tick)&&Number.isFinite(reported.total_spikes);
+  if(measured){
+    if(lastLiveFrame===null||reported.tick!==lastLiveFrame.tick){liveMonitorHistory.push({tick:reported.tick,spikes:reported.total_spikes});if(liveMonitorHistory.length>120)liveMonitorHistory.shift();}
+    lastLiveFrame={...reported,...payload,state:undefined,tick:reported.tick,total_spikes:reported.total_spikes};
+  }
+  const state=lastLiveFrame||{};
+  const actions=state.actions||[],rewards=state.rewards||[];
+  const set=(id,value)=>{const node=byId(id);if(node)node.textContent=String(value??"—");};
+  set("pg-live-monitor-tick",state.tick);set("pg-live-monitor-spikes",state.total_spikes);set("pg-live-monitor-action",actions.length?actions[actions.length-1]:null);
+  set("pg-live-monitor-reward",Number.isFinite(state.reward)?state.reward.toFixed(3):(rewards.length&&Number.isFinite(rewards[rewards.length-1])?rewards[rewards.length-1].toFixed(3):null));
+  set("pg-live-monitor-engine",state.execution?.current_engine);set("pg-live-monitor-status",payload.error||((liveMonitorPaused||!liveLoopTimer)?"Pausiert":"Läuft")+" · "+(liveSessionMode==="embodied"?"Körper + Netz":"Nur Netz"));
+  const stepButton=byId("pg-live-monitor-step");if(stepButton)stepButton.textContent="+"+(liveSessionMode==="embodied"?Math.min(64,Math.max(8,8*currentLiveUpdateFactor())):Math.min(4096,32*currentLiveUpdateFactor()))+" Ticks";
+  const config=liveSessionConfig||{};
+  const params={session_id:liveSessionId,tick:state.tick??null,posture_score:state.posture_score??state.world?.posture_score??null,reward:state.reward??null,reward_events:state.reward_events||[],terminal:state.terminal||null,pan_bias_current:config.pan_bias_current??null,feedback_gain:config.pan_feedback_gain??null,learning_rate:config.behavior_learning_rate??null,epsilon:config.behavior_epsilon??null,edge_budget:config.edge_budget??null};
+  const paramsNode=byId("pg-live-monitor-params");if(paramsNode)paramsNode.textContent=JSON.stringify(params,null,2);
+  const stateNode=byId("pg-live-monitor-state");if(stateNode)stateNode.textContent=JSON.stringify({state_digest:state.state_digest??null,input_queue_depth:state.input_queue_depth??null,learning:state.learning??null},null,2);
+  pendingLivePayload=state;if(!liveVisualFrame){liveVisualFrame=requestAnimationFrame(()=>{liveVisualFrame=0;const nextPayload=pendingLivePayload||{};pendingLivePayload=null;drawLiveMonitorChart();drawLiveMonitorVisuals(nextPayload);drawLiveMonitorFigure(nextPayload.world||null);});}updateLiveZoomState(payload.error);
 }
 
-async function createLiveSession(canRecover=true){
+async function createLiveSession(){
   const payload={...formPayload(),neuron_model:"pan_adex_5d",pan_enabled:true,thalamic_relay_threshold:0,pan_bias_current:Number(byId("pg-pan-bias-current").value),behavior_target_mode:byId("pg-behavior-target-mode").value};
   try{
-    const result=await apiPost("/api/playground/live/create",payload);liveSessionId=result.session_id;liveMonitorHistory=[];liveMonitorWorld=null;liveMonitorTopology=null;liveTopologyRefreshCounter=0;const monitor=ensureLiveMonitor();if(!monitor.open)monitor.showModal();byId("pg-live-state").textContent=JSON.stringify(result,null,2);updateLiveMonitor(result.state||result);
+    const result=await apiPost("/api/playground/live/create",payload);liveSessionId=result.session_id;liveSessionMode=result.live_mode||(payload.sandbox_enabled?"embodied":"neural");liveSessionConfig=result.config||payload;lastLiveFrame=null;liveMonitorHistory=[];liveMonitorWorld=null;liveMonitorTopology=null;liveTopologyRefreshCounter=0;const monitor=ensureLiveMonitor();if(!monitor.open)monitor.showModal();byId("pg-live-state").textContent=JSON.stringify(result,null,2);updateLiveMonitor(result.state||result);
   }catch(error){
-    if(canRecover&&/maximum live Playground sessions reached/i.test(String(error.message||error))){await clearLiveSessions();return createLiveSession(false);}
+    if(/maximum live Playground sessions reached/i.test(String(error.message||error)))throw new Error("Maximale Live-Sessions erreicht. Bestehende Sessions bleiben erhalten; beenden Sie sie bei Bedarf ausdrücklich.");
     throw error;
   }
 }
+
 async function openLiveMonitor(){
   if(liveSessionId){const monitor=ensureLiveMonitor();if(!monitor.open)monitor.showModal();return;}
   await createLiveSession();
 }
 async function clearLiveSessions(){
+  if(!window.confirm("Alle Live-Sessions ausdrücklich beenden? Gespeicherte Historie bleibt unverändert."))return;
   stopLiveLoop();
   let result;
   try{result=await apiPost("/api/playground/live/stop-all",{});}catch{
     const listing=await apiGet("/api/playground/live");
     const sessions=Array.isArray(listing?.sessions)?listing.sessions:[];
-    await Promise.all(sessions.map(session=>apiPost(`/api/playground/live/${encodeURIComponent(session.session_id)}/stop`,{}).catch(()=>null)));
-    result={classification:"PLAYGROUND_LIVE_SESSIONS_CLEARED",scientific_evidence:false,cleared:sessions.length,compatibility_cleanup:true};
+    const outcomes=await Promise.allSettled(sessions.map(session=>apiPost(`/api/playground/live/${encodeURIComponent(session.session_id)}/stop`,{})));
+    const cleared=outcomes.filter(item=>item.status==="fulfilled").length;
+    if(cleared!==sessions.length)throw new Error(`${cleared} von ${sessions.length} Sessions beendet. Übrige Sessions bleiben erhalten.`);
+    result={classification:"PLAYGROUND_LIVE_SESSIONS_CLEARED",scientific_evidence:false,cleared,compatibility_cleanup:true};
   }
-  liveSessionId=null;liveMonitorWorld=null;liveMonitorTopology=null;liveTopologyRefreshCounter=0;liveMonitorHistory=[];
+  liveSessionId=null;lastLiveFrame=null;liveSessionConfig=null;liveMonitorWorld=null;liveMonitorTopology=null;liveTopologyRefreshCounter=0;liveMonitorHistory=[];
   byId("pg-live-state").textContent=JSON.stringify(result,null,2);
   const monitor=byId("pg-live-monitor");if(monitor?.open)monitor.close();
 }
@@ -910,8 +937,16 @@ async function stepLiveSession(){
   if(liveStepBusy)return null;
   liveStepBusy=true;
   try{
-    const factor=currentLiveUpdateFactor();const includeTopology=liveMonitorTopology===null||liveTopologyRefreshCounter++%10===0;const result=await apiPost(`/api/playground/live/${encodeURIComponent(liveSessionId)}/step`,{ticks:Math.min(4096,32*factor),include_topology:includeTopology});
-    try{const sandbox=await apiPost(`/api/playground/live/${encodeURIComponent(liveSessionId)}/sandbox`,{ticks:Math.min(64,Math.max(8,8*factor))});result.world=sandbox.world;liveMonitorWorld=sandbox.world;}catch{}
+    const sessionId=liveSessionId,factor=currentLiveUpdateFactor();const includeTopology=liveMonitorTopology===null||liveTopologyRefreshCounter++%10===0;
+    let result;
+    if(liveSessionMode==="embodied"){
+      const sandbox=await apiPost(`/api/playground/live/${encodeURIComponent(sessionId)}/sandbox`,{ticks:Math.min(64,Math.max(8,8*factor)),include_topology:includeTopology});
+      if(!sandbox.pan||!Number.isFinite(sandbox.pan.tick))throw new Error("Körper-Lauf lieferte keinen konsistenten Neuralzustand.");
+      result={...sandbox.pan,session_id:sessionId,world:sandbox.world,posture_score:sandbox.posture_score,reward:sandbox.reward,reward_events:sandbox.reward_events,terminal:sandbox.terminal};
+    }else{
+      result=await apiPost(`/api/playground/live/${encodeURIComponent(sessionId)}/step`,{ticks:Math.min(4096,32*factor),include_topology:includeTopology});
+    }
+    if(liveSessionId!==sessionId)return null;
     byId("pg-live-state").textContent=JSON.stringify(result,null,2);updateLiveMonitor(result);return result;
   } finally {liveStepBusy=false;}
 }
@@ -932,8 +967,8 @@ async function injectLiveInput(){
   const result=await apiPost(`/api/playground/live/${encodeURIComponent(liveSessionId)}/input`,{values,duration_ticks:16,gain:25});byId("pg-live-state").textContent=JSON.stringify(result,null,2);updateLiveMonitor(result);
 }
 async function stepLiveSandbox(){
-  if(!liveSessionId)throw new Error("Zuerst Live-Session starten.");
-  const result=await apiPost(`/api/playground/live/${encodeURIComponent(liveSessionId)}/sandbox`,{ticks:8});liveMonitorWorld=result.world||null;byId("pg-live-state").textContent=JSON.stringify(result,null,2);drawLiveSandbox(result.world);updateLiveMonitor(result);
+  if(liveSessionMode!=="embodied")throw new Error("Körperkopplung muss beim Start der Live-Session gewählt werden.");
+  return stepLiveSession();
 }
 async function stopLiveSession(){
   stopLiveLoop();
@@ -1002,12 +1037,8 @@ async function checkCpuDeterminism(){
     gpu_execution_status:catalogState?.pan?.cuda_backend_status||"UNKNOWN",
   },null,2);
   if(result.passed&&result.reference){
-    lastResult=lastResult||{};
-    lastResult.closed_loop={
-      ...(lastResult.closed_loop||{}),
-      action_history:result.reference.action_sequence||[],
-      reward_history:result.reference.reward_sequence||[],
-    };
+    frozenReference={source:"CPU determinism reference · seed "+result.reference.seed,actions:result.reference.action_sequence||[],rewards:result.reference.reward_sequence||[]};
+    updateFrozenReferenceLabel();
   }
   return result;
 }
@@ -1328,10 +1359,24 @@ function resetForm(){
   updateDefaultHints();
 }
 
-async function refreshSessions(){
+async function refreshSessions(page=sessionPage){
   const root=byId("pg-session-list");if(!root)return;
-  try{const data=await apiGet("/api/playground/sessions"),sessions=data.sessions||[];root.innerHTML=sessions.length?sessions.map(s=>`<article class="playground-session"><div><strong>${s.name||s.session_id}</strong><small>${s.session_id} · ${s.created_at||""} · ${s.class||"—"}</small></div><button type="button" data-pg-replay="${s.session_id}">Replay</button></article>`).join(""):"<p>Noch keine lokal gespeicherten Labor-Sessions.</p>";root.querySelectorAll("[data-pg-replay]").forEach(button=>button.addEventListener("click",async()=>{try{const result=await apiGet(`/api/playground/sessions/${encodeURIComponent(button.dataset.pgReplay)}`);renderResult(result);window.MHRNWorkspaceArchitecture?.selectRoute?.("playground","run");}catch(error){root.textContent=`Replay fehlgeschlagen: ${error.message}`;}}));}
-  catch(error){root.textContent=`Sessions nicht verfügbar: ${error.message}`;}
+  try{
+    const data=await apiGet(`/api/playground/sessions?page=${encodeURIComponent(page)}&limit=100`),sessions=data.sessions||[],pagination=data.pagination||{page:1,pages:1,total:sessions.length};
+    sessionPage=pagination.page;root.replaceChildren();
+    const policy=document.createElement("p");policy.className="pg-neutral-note";policy.textContent=data.retention?.auto_delete===false?`Aktiv: ${data.retention.active_days} Tage / ${data.retention.active_max_files} Dateien · danach Archiv, keine automatische Löschung. ${pagination.total} Einträge.`:"Aufbewahrungsregeln des Servers nicht verfügbar.";root.append(policy);
+    if(!sessions.length){const empty=document.createElement("p");empty.textContent="Keine Sessions auf dieser Seite.";root.append(empty);}
+    for(const entry of sessions){
+      const article=document.createElement("article");article.className="playground-session";
+      const details=document.createElement("div"),name=document.createElement("strong"),small=document.createElement("small"),button=document.createElement("button");
+      name.textContent=String(entry.name||entry.session_id||"Unbekannt");small.textContent=[entry.session_id,entry.created_at,entry.class,entry.storage==="archive"?"Archiv":"Aktiv",entry.run_status==="completed"?"Abgeschlossen":"Status nicht dokumentiert"].filter(Boolean).join(" · ");
+      button.type="button";button.textContent=entry.readable===false?"Nicht lesbar":"Replay";button.disabled=entry.readable===false;button.dataset.pgReplay=String(entry.session_id||"");
+      details.append(name,small);article.append(details,button);root.append(article);
+      button.addEventListener("click",async()=>{try{const result=await apiGet(`/api/playground/sessions/${encodeURIComponent(button.dataset.pgReplay)}`);renderResult(result);window.MHRNWorkspaceArchitecture?.selectRoute?.("playground","run");}catch(error){policy.textContent=`Replay fehlgeschlagen: ${error.message}`;}});
+    }
+    const nav=document.createElement("nav");nav.setAttribute("aria-label","Session-Seiten");const previous=document.createElement("button"),next=document.createElement("button"),label=document.createElement("span");
+    previous.type=next.type="button";previous.textContent="Zurück";next.textContent="Weiter";previous.disabled=sessionPage<=1;next.disabled=sessionPage>=pagination.pages;label.textContent=` Seite ${sessionPage} / ${pagination.pages} `;previous.onclick=()=>refreshSessions(sessionPage-1);next.onclick=()=>refreshSessions(sessionPage+1);nav.append(previous,label,next);root.append(nav);
+  }catch(error){root.textContent=`Sessions nicht verfügbar: ${error.message}`;}
 }
 
 function ensureCatalogInfoDialog(){
@@ -1483,5 +1528,5 @@ export async function initPlayground(){
   await refreshSessions();
   try{await refreshNightStatus();}catch{ /* night manager is optional during partial deployments */ }
   try{await refreshCudaStatus();}catch{ /* CUDA toolkit/driver is optional */ }
-  window.MHRNPlayground={run:runSession,runRobustness,checkCpuDeterminism,compileCudaGates,refreshCudaStatus,runCudaPreflight,runCudaHardwareSmoke,runCudaRngParity,refreshSessions,refreshIntegrationCatalog,transferIntegrationElement,get catalog(){return catalogState;},get lastResult(){return lastResult;}};
+  window.MHRNPlayground={run:runSession,runRobustness,checkCpuDeterminism,compileCudaGates,refreshCudaStatus,runCudaPreflight,runCudaHardwareSmoke,runCudaRngParity,refreshSessions,refreshIntegrationCatalog,transferIntegrationElement,get catalog(){return catalogState;},get lastResult(){return lastResult;},get frozenReference(){return frozenReference;}};
 }

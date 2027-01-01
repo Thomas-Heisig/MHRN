@@ -1,3 +1,4 @@
+import { visiblePoll } from "./frontend/core/polling-governor.js";
 "use strict";
 
 const POLL_MS = 5000;
@@ -307,6 +308,7 @@ async function readJson(url) {
   return response.json();
 }
 
+const visibleOwnedPoll = visiblePoll(refresh, "#real-body-shell");
 async function refresh() {
   const shell = byId("real-body-shell");
   if (!shell) return;
@@ -331,8 +333,8 @@ function init() {
   addStylesheet();
   createShell();
   if (!byId("real-body-shell")) return;
-  refresh();
-  window.setInterval(refresh, POLL_MS);
+  visibleOwnedPoll();
+  window.setInterval(visibleOwnedPoll, POLL_MS);
   window.addEventListener("resize", drawLinks, { passive: true });
   new MutationObserver(drawLinks).observe(document.body, {
     attributes: true,

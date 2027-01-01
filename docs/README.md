@@ -21,6 +21,10 @@ Wenn Dokumente widersprechen, gilt:
 
 `test passed != experiment DATA != accepted EVID != interpretation`.
 
+## Zusätzliche redaktionelle Leseführung (Entwurf)
+
+[Lesepfade, sprachlich revidiertes Manuskript, vollständiges Themenregister und Abschnittsnachweis](../research/publications/2026-12-30_mhrn-reader-revision/README.md) mit [gesondertem Beobachtungsnachtrag vom 01.01.2027](../research/publications/2026-12-30_mhrn-reader-revision/NACHTRAG_2027-01-01.md). Kein Ersatz der aktuellen Edition; historische V38-Zahlen, neue Beobachtungen und Software-Freigaben werden getrennt.
+
 ## Aktuelle wissenschaftliche Fassung
 
 - [Publication Current Pointer](../research/publications/CURRENT.md)
