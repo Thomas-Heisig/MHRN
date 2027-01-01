@@ -23,21 +23,21 @@ test('short reviewed and unknown answers wrap on mobile without changing outcome
     const {ExperimentWorkflowPanel} = await import('/experiment-workflow.js');
     const panel = Object.create(ExperimentWorkflowPanel.prototype);
     Object.assign(panel, {elements:{}, hypotheses:[], protocols:[], questions:[
-      {id:'RQ-TEST-1', label:'Testfrage körperlich klar eingegrenzt', answer_summary:'Im eingefrorenen Sechs-Neuronen-Test gab es ein Signal. Keine Aussage zu Lernen oder verallgemeinerter Kognition.', answer_state:'bounded_reviewed',answer_outcome:'supports',answer_evidence_ids:['EVID-TEST-1'],answer_independent_authorship_replication:false,answer_replication_class:'INTERNAL_PROMOTION_REPLICATION',evidence_status:'review_required',experiment_progress:'data_available',experiment_counts:{completed:1}},
-      {id:'RQ-TEST-2', label:'Frage ohne Prüfung', answer_summary:'Noch keine belastbare Antwort',answer_state:'unknown',answer_measurement_status:'Messdaten liegen vor (Dateihash geprüft); fachliche Auswertung/Review offen'},
-      {id:'RQ-TEST-3', label:'Negatives Testresultat', answer_summary:'Begrenzte Antwort im Test',answer_state:'bounded_reviewed',answer_outcome:'refutes',answer_evidence_ids:['EVID-TEST-3'],answer_independent_authorship_replication:false},
+      {id:'RQ-TEST-001', label:'Testfrage körperlich klar eingegrenzt', answer_summary:'Im eingefrorenen Sechs-Neuronen-Test gab es ein Signal. Keine Aussage zu Lernen oder verallgemeinerter Kognition.', answer_state:'bounded_reviewed',answer_outcome:'supports',answer_evidence_ids:['EVID-TEST-1'],answer_independent_authorship_replication:false,answer_replication_class:'INTERNAL_PROMOTION_REPLICATION',evidence_status:'review_required',experiment_progress:'data_available',experiment_counts:{completed:1}},
+      {id:'RQ-TEST-002', label:'Frage ohne Prüfung', answer_summary:'Noch keine belastbare Antwort',answer_state:'unknown',answer_measurement_status:'Messdaten liegen vor (Dateihash geprüft); fachliche Auswertung/Review offen'},
+      {id:'RQ-BROWSER-001', label:'Negatives Testresultat', answer_summary:'Begrenzte Antwort im Test',answer_state:'bounded_reviewed',answer_outcome:'refutes',answer_evidence_ids:['EVID-TEST-3'],answer_independent_authorship_replication:false},
     ]});
     panel._renderResearchCatalog();
   });
-  const first=page.locator('[data-rq-id="RQ-TEST-1"]');
+  const first=page.locator('[data-rq-id="RQ-TEST-001"]');
   await expect(first).toContainText('Sechs-Neuronen-Test');
   await expect(first).toContainText('EVID-TEST-1');
   await expect(first).toContainText('nicht unabhängig repliziert');
   await expect(first).toContainText('EVID verknüpft');
   await expect(first).not.toContainText('review_required');
-  const second=page.locator('[data-rq-id="RQ-TEST-2"]');
+  const second=page.locator('[data-rq-id="RQ-TEST-002"]');
   await expect(second).toContainText('Noch keine belastbare Antwort');
   await expect(second).toContainText('fachliche Auswertung/Review offen');
-  await expect(page.locator('[data-rq-id="RQ-TEST-3"]')).toContainText('Widerlegt');
+  await expect(page.locator('[data-rq-id="RQ-BROWSER-001"]')).toContainText('Widerlegt');
   expect(await page.evaluate(() => [...document.querySelectorAll('.research-rq-answer')].every(el => el.scrollWidth <= el.clientWidth + 1 && el.getBoundingClientRect().right <= innerWidth))).toBe(true);
 });
