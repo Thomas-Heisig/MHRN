@@ -313,7 +313,7 @@ class ConnectionManager(BaseConnectionManager):
     def to_json(
         self, *, refresh: bool = False, background_refresh: bool = False
     ) -> dict[str, JSONValue]:
-        connections = self.snapshot(
+        connections, discovery = self.snapshot_with_status(
             refresh=refresh, background_refresh=background_refresh
         )
         dynamic_families = {
@@ -337,7 +337,7 @@ class ConnectionManager(BaseConnectionManager):
             "active": sum(item.active for item in visible),
             "connections": [item.to_json() for item in visible],
             "host": dict(host_system_readings(sample_tick)),
-            "discovery": self.discovery_status(),
+            "discovery": discovery,
             "body_contract": {
                 "observed_only": True,
                 "missing_values_are_unknown": True,

@@ -251,6 +251,7 @@ class ConnectionManager:
         }
         self._cache_seconds = cache_seconds
         self._last_discovery = 0.0
+        self._last_discovery_attempt = 0.0
         self._discovery_lock = threading.Lock()
         self._discovery_in_progress = False
         self._background_worker_active = False
@@ -270,10 +271,13 @@ class ConnectionManager:
             with self._lock:
                 if (
                     not refresh
-                    and time.monotonic() - self._last_discovery < self._cache_seconds
+                    and self._last_discovery_attempt != 0.0
+                    and time.monotonic() - self._last_discovery_attempt
+                    < self._cache_seconds
                 ):
                     return
                 self._discovery_in_progress = True
+                self._last_discovery_attempt = time.monotonic()
             try:
                 self._discover_local_resources()
             except Exception as exc:
@@ -314,16 +318,26 @@ class ConnectionManager:
             if (
                 not self._background_worker_active
                 and not self._discovery_in_progress
-                and time.monotonic() - self._last_discovery >= self._cache_seconds
+                and (
+                    self._last_discovery_attempt == 0.0
+                    or time.monotonic() - self._last_discovery_attempt
+                    >= self._cache_seconds
+                )
             ):
                 self._background_worker_active = True
                 start = True
         if start:
-            threading.Thread(
-                target=self._background_refresh,
-                name="mhrn-connection-discovery",
-                daemon=True,
-            ).start()
+            try:
+                threading.Thread(
+                    target=self._background_refresh,
+                    name="mhrn-connection-discovery",
+                    daemon=True,
+                ).start()
+            except RuntimeError as exc:
+                with self._lock:
+                    self._background_worker_active = False
+                    self._last_discovery_attempt = time.monotonic()
+                    self._last_discovery_error = type(exc).__name__
         return current
 
     def discovery_status(self) -> dict[str, JSONValue]:
@@ -339,11 +353,21 @@ class ConnectionManager:
                 "availability_is_not_authorization": True,
             }
 
+    def snapshot_with_status(
+        self, *, refresh: bool = False, background_refresh: bool = False
+    ) -> tuple[tuple[ConnectionDescriptor, ...], dict[str, JSONValue]]:
+        self.snapshot(refresh=refresh, background_refresh=background_refresh)
+        with self._lock:
+            return (
+                tuple(self._connections[key] for key in sorted(self._connections)),
+                self.discovery_status(),
+            )
+
     def to_json(
         self, *, refresh: bool = False, background_refresh: bool = False
     ) -> dict[str, JSONValue]:
         """Return catalog entries and summary counts for the dashboard."""
-        connections = self.snapshot(
+        connections, discovery = self.snapshot_with_status(
             refresh=refresh, background_refresh=background_refresh
         )
         return {
@@ -352,7 +376,7 @@ class ConnectionManager:
             "authorized": sum(item.authorized for item in connections),
             "active": sum(item.active for item in connections),
             "connections": [item.to_json() for item in connections],
-            "discovery": self.discovery_status(),
+            "discovery": discovery,
         }
 
     def get(self, connection_id: str) -> ConnectionDescriptor | None:
