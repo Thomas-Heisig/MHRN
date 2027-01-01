@@ -27,6 +27,7 @@ from src.core.neuron_models import MODEL_REGISTRY
 from src.playground.models import PlaygroundConfig
 from src.playground.service import catalog as playground_catalog
 from .fuzzy_lut_config import FuzzyLUTConfig, configuration_schema
+from .recurrent_preview import recurrent_catalog, resolve_recurrent
 from .extended_biophysics import extension_config_contract, resolve_extensions
 from .signal_gate_graph import catalog as signal_gate_catalog, compile_graph, example_graph
 from src.core.biophysical_factory import BiophysicalNeuronConfig
@@ -208,6 +209,7 @@ def configuration_catalog() -> dict[str, Any]:
                 "fields": pg_fields,
                 "registries": pg,
             },
+            "native_recurrent": recurrent_catalog(),
             "binary_lut": {
                 "authority": "ConfidenceLUT",
                 "fields": {
@@ -234,7 +236,7 @@ def configuration_catalog() -> dict[str, Any]:
         "experimental_extension_contract": extension_config_contract(),
         "signal_gate_contract": signal_gate_catalog(),
         "network_plan": {
-            "regions": {"id": "unique name", "engine": ["core", "playground", "binary_lut", "fuzzy_lut", "signal_gate"],
+            "regions": {"id": "unique name", "engine": ["core", "playground", "binary_lut", "fuzzy_lut", "signal_gate", "native_recurrent"],
                         "settings": "engine-specific validated object"},
             "connections": {"source": "region id", "target": "region id",
                             "rule": ["random", "one_to_one", "all_to_all", "explicit"],
@@ -288,6 +290,9 @@ def validate_profile(engine: str, settings: dict[str, Any]) -> dict[str, Any]:
                 unresolved.append(f"{field}: catalog-only, no execution adapter")
         if instance.neuron_backend != "cpu":
             unresolved.append("neuron_backend: hardware and parity preflight required")
+    elif engine == "native_recurrent":
+        resolved = resolve_recurrent(settings)
+        inactive["mixed_runtime"] = "bounded independent recurrent preview only"
     elif engine == "binary_lut":
         from .lut_reference import ConfidenceLUT
         if set(settings) - {"input_bits", "projection", "on_threshold", "off_threshold"}:
@@ -386,12 +391,20 @@ def validate_network_plan(plan: dict[str, Any]) -> dict[str, Any]:
         elif "edges" in edge:
             raise ValueError("explicit edge list is inapplicable to this rule")
         links.append(edge)
+    preview_allowed = (
+        len(regions) == 1 and not links and not components and not extensions
+        and all(profile["engine"] == "native_recurrent"
+                and not profile.get("components") and not profile.get("extensions")
+                and not profile["unresolved"] for profile in regions.values())
+    )
     return {
         "schema_version": 1, "regions": regions, "connections": links,
+        "local_preview_allowed": preview_allowed,
         "components": components, "extensions": extensions,
         "plan_sha256": _hash({"regions": regions, "connections": links,
                               "components": components, "extensions": extensions}),
-        "status": "MIXED_ENGINE_DESIGN_ONLY", "execution_allowed": False,
+        "status": ("VALIDATED_RECURRENT_PREVIEW" if preview_allowed else "MIXED_ENGINE_DESIGN_ONLY"),
+        "execution_allowed": False,
         "scientific_evidence": False,
     }
 

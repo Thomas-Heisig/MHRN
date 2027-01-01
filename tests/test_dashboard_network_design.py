@@ -5,6 +5,7 @@ from threading import Thread
 
 from src.dashboard.server import DashboardServer
 from src.dashboard.state import DashboardStateStore
+from src.playground.recurrent_preview import example_settings
 from tests.dashboard_http import request_json
 
 
@@ -55,6 +56,39 @@ def test_local_dashboard_network_design_and_real_trace() -> None:
             assert conn.getresponse().status == 403
         finally:
             conn.close()
+    finally:
+        server.shutdown()
+        server.server_close()
+        worker.join(timeout=5)
+
+def test_recurrent_design_http_contract_and_active_session_guard():
+    store = DashboardStateStore()
+    server = DashboardServer(("127.0.0.1", 0), store, None, None)
+    worker = Thread(target=server.serve_forever, daemon=True)
+    worker.start()
+    try:
+        prefix = "/api/network-design/"
+        status, cat = request_json(server, "GET", prefix + "catalog")
+        assert status == 200 and "native_recurrent" in cat["engines"]
+        plan = {"regions": [{"id": "test", "engine": "native_recurrent",
+                             "settings": example_settings()}], "connections": []}
+        status, receipt = request_json(server, "POST", prefix + "validate", plan)
+        assert status == 200 and receipt["local_preview_allowed"]
+        body = {"plan": plan, "plan_sha256": receipt["plan_sha256"]}
+        status, result = request_json(server, "POST", prefix + "recurrent/trace", body)
+        assert status == 200 and result["spike_count"] == 2
+        assert result["plan_sha256"] == body["plan_sha256"]
+        assert not result["scientific_evidence"]
+        assert store.snapshot().experiment_state.active_session is None
+        status, result = request_json(server, "POST", prefix + "recurrent/trace",
+                                      {**body, "plan_sha256": "0"*64})
+        assert status == 400
+        status, result = request_json(server, "POST", "/api/experiment/session/start",
+                                      {"session_id": "test-only", "mode": "experiment"})
+        assert status == 200
+        status, _ = request_json(server, "POST", prefix + "recurrent/trace", body)
+        assert status == 409
+        assert store.snapshot().experiment_state.active_session.session_id == "test-only"
     finally:
         server.shutdown()
         server.server_close()

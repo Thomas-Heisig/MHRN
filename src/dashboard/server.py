@@ -964,7 +964,7 @@ class DashboardRequestHandler(BaseHTTPRequestHandler):
                     self._send_api_not_found(path)
                     return
                 operation = path.removeprefix(NETWORK_DESIGN_PREFIX)
-                if operation == "gate/trace" and self.dashboard_server.dashboard_state.snapshot().experiment_state.active_session is not None:
+                if operation in {"gate/trace", "recurrent/trace"} and self.dashboard_server.dashboard_state.snapshot().experiment_state.active_session is not None:
                     self._send_json({"error": "Active experiment session; trace paused"}, HTTPStatus.CONFLICT)
                     return
                 body_design = self._read_json_object()

@@ -6,6 +6,7 @@ import json
 from typing import Any
 
 from src.research.benchmark_exchange import capability_catalog
+from src.playground.recurrent_preview import run_recurrent
 from src.playground.network_configurator import configuration_catalog, validate_network_plan
 from src.playground.signal_gate_graph import (
     catalog, compile_graph, example_frame, example_graph, learning_example_frame,
@@ -40,6 +41,18 @@ def post_design(operation: str, body: dict[str, Any]) -> dict[str, Any] | None:
         return validate_network_plan(body)
     if operation == "gate/compile":
         return compile_graph(body)
+    if operation == "recurrent/trace":
+        if set(body) != {"plan", "plan_sha256"}:
+            raise ValueError("recurrent trace requires validated plan and hash")
+        receipt = validate_network_plan(body["plan"])
+        if receipt["plan_sha256"] != body["plan_sha256"]:
+            raise ValueError("recurrent preview plan hash mismatch; validate again")
+        if not receipt["local_preview_allowed"]:
+            raise ValueError("recurrent preview requires a single isolated recurrent region")
+        profile = next(iter(receipt["regions"].values()))
+        result = run_recurrent(profile["effective"])
+        result["plan_sha256"] = receipt["plan_sha256"]
+        return result
     if operation != "gate/trace":
         return None
     if set(body) != {"graph", "frames"}:

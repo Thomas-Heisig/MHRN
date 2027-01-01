@@ -8,8 +8,9 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 from src.research.benchmark_exchange import capability_catalog
+from src.dashboard.network_design_api import post_design
 from src.playground.network_configurator import configuration_catalog, validate_network_plan
-from src.playground.signal_gate_graph import focused_cluster_example, active_n2_example, catalog as gate_catalog, compile_graph, example_graph, example_frame, run_reference, learning_example_graph, learning_example_frame, threshold_example_graph, threshold_example_frame
+from src.playground.signal_gate_graph import focused_cluster_example, active_n2_example, catalog as gate_catalog, compile_graph, example_graph, example_frame, learning_example_graph, learning_example_frame, threshold_example_graph, threshold_example_frame
 
 ROOT = Path(__file__).resolve().parents[1]
 HTML = ROOT / "src/dashboard/static/network-configurator-preview.html"
@@ -65,7 +66,7 @@ class PreviewHandler(BaseHTTPRequestHandler):
     def do_POST(self) -> None:
         if not self._local():
             return self._json(403, {"error": "loopback only"})
-        if self.path not in ("/api/network-design/validate", "/api/network-design/gate/compile", "/api/network-design/gate/trace"):
+        if self.path not in ("/api/network-design/validate", "/api/network-design/gate/compile", "/api/network-design/gate/trace", "/api/network-design/recurrent/trace"):
             return self._json(404, {"error": "no execution endpoint"})
         try:
             length = int(self.headers.get("Content-Length", "0"))
@@ -74,8 +75,8 @@ class PreviewHandler(BaseHTTPRequestHandler):
             plan = json.loads(self.rfile.read(length))
             if self.path == "/api/network-design/gate/compile":
                 receipt = compile_graph(plan)
-            elif self.path == "/api/network-design/gate/trace":
-                receipt = run_reference(plan["graph"], plan["frames"])
+            elif self.path in ("/api/network-design/gate/trace", "/api/network-design/recurrent/trace"):
+                receipt = post_design(self.path.removeprefix("/api/network-design/"), plan)
             else:
                 receipt = validate_network_plan(plan)
         except (ValueError, KeyError, TypeError, OverflowError) as exc:
