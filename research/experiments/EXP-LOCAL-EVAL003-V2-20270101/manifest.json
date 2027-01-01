@@ -1,0 +1,235 @@
+{
+  "experiment_id": "EXP-LOCAL-EVAL003-V2-20270101",
+  "experiment_status": "completed",
+  "ai_exposure": "none",
+  "ai_reproducibility": "R0",
+  "ai_protocol": {
+    "version": 1,
+    "bump_reason": "initial registration"
+  },
+  "causal_taint": "PURE",
+  "ai_interactions": [],
+  "causal_card": {
+    "classification": "PURE",
+    "interaction_ids": [],
+    "roles": []
+  },
+  "timestamp": "2027-01-01T14:22:43.824827",
+  "created_at": "2027-01-01T13:22:43.824837+00:00",
+  "git": {
+    "commit": "a83b5343be5d8e0d5f9031b91219eeacc371ab0d",
+    "dirty": false,
+    "branch": "research"
+  },
+  "software": {
+    "python": "3.13.14",
+    "os": "Windows 11",
+    "brain5d_version": "0.7.0a1"
+  },
+  "simulation": {
+    "protocol": "brian2_precision_diagnostic_v2",
+    "seeds": [
+      930301,
+      930302,
+      930303,
+      930304,
+      930305,
+      930306,
+      930307,
+      930308,
+      930309,
+      930310,
+      930311,
+      930312
+    ],
+    "ticks": 1000,
+    "cells": 5,
+    "local_states_per_seed": 64
+  },
+  "artifacts": {
+    "workflow": "workflow.json",
+    "configuration": "neuron-config.json",
+    "preregistration": "preregistration.json",
+    "source_environment": "execution/source-environment.json",
+    "supervisor_local_common_state": "execution/local_common_state/supervisor.json",
+    "stage_local_common_state": "execution/local_common_state/stage-receipt.json",
+    "supervisor_free_matched_legacy_envelope": "execution/free_matched_legacy_envelope/supervisor.json",
+    "stage_free_matched_legacy_envelope": "execution/free_matched_legacy_envelope/stage-receipt.json",
+    "supervisor_free_seeded_envelope": "execution/free_seeded_envelope/supervisor.json",
+    "stage_free_seeded_envelope": "execution/free_seeded_envelope/stage-receipt.json",
+    "supervisor_common_predecessor_replay": "execution/common_predecessor_replay/supervisor.json",
+    "stage_common_predecessor_replay": "execution/common_predecessor_replay/stage-receipt.json",
+    "supervisor_native_self_repeat": "execution/native_self_repeat/supervisor.json",
+    "stage_native_self_repeat": "execution/native_self_repeat/stage-receipt.json",
+    "supervisor_ordered_scalar_control": "execution/ordered_scalar_control/supervisor.json",
+    "stage_ordered_scalar_control": "execution/ordered_scalar_control/stage-receipt.json",
+    "supervisor_phase_shift_negative_control": "execution/phase_shift_negative_control/supervisor.json",
+    "stage_phase_shift_negative_control": "execution/phase_shift_negative_control/stage-receipt.json",
+    "data_index": "DATA/raw_index.json",
+    "statistics": "analysis/statistics.json",
+    "report": "report.md",
+    "summary": "summary.md",
+    "review": "review_request.json"
+  },
+  "research_questions": [
+    "RQ-EVAL-007"
+  ],
+  "hypotheses": [
+    "H-EVAL-007-A",
+    "H-EVAL-007-B"
+  ],
+  "config": {
+    "path": "neuron-config.json",
+    "sha256": "dc2576177c5699a4f40ab8e375eed7420c36205a4f424f399ce87d8deafd236d"
+  },
+  "validity": {
+    "valid": true,
+    "reason": null,
+    "runtime_error_count": 0,
+    "fatal_error_count": 0
+  },
+  "runtime_errors": [],
+  "research_run_mode": "EXPLORATORY",
+  "data_partitions": [],
+  "network_mode": "OFFLINE",
+  "scientific_evidence": false,
+  "automatic_evidence_promotion": false,
+  "independent_authorship_replication": false,
+  "execution_semantics": {
+    "kind": "functional_experiment",
+    "snn_involved": true,
+    "direct_test_of_hypothesis": true,
+    "scientific_evidence": false,
+    "automatic_evidence_promotion": false,
+    "claim_scope": "local Izhikevich precision and bounded diagnostic; no generalized conformance"
+  },
+  "approved_plan_sha256": "709fe3a596945548b5652c601262a0e7e1cff99ab13a298739da5e3f682c118a",
+  "preregistration_sha256": "05bb09bc85642a6112a3995a9848f77791b743a7da3dcfe1661af17dc25a3414",
+  "local_authorization_receipt_sha256": "793ed2c2c27da84e4dfcd6388d076fa327a1f4eb8bbf0522e30f6c6095e8ed88",
+  "local_authorization_consumption_sha256": "c69583fa7ac091246db42a44bd51af4a431b0151a7dfc95524a4b7062e11707c",
+  "original_V1_disposition": "PRESERVED_NEGATIVE_UNCHANGED",
+  "human_review_required": true,
+  "condition_progress": {
+    "completed": 7,
+    "declared": 7,
+    "last_stage": "phase_shift_negative_control"
+  },
+  "provenance_digests": {
+    "code": "14e4acc63ada3eefbd47fddc2bd03b64d992187c0ef78185f1fc09726bb81a37",
+    "config": "dc2576177c5699a4f40ab8e375eed7420c36205a4f424f399ce87d8deafd236d",
+    "prompt": "48fed15e3886df260908cf99bf805927aaa77cc1fc1aee8ade0c5329cb69ec7e",
+    "data": "026bd08e645f386d1d4581ea726b6e5a036a1b5fb144b75ad6dbbdc3f0e40b3f"
+  },
+  "source_freeze_sha": "3926278d8ee3a42318cdb3df454ab0c70c3eb1ea4002f39f22bf093a925dade3",
+  "results": {
+    "status": "COMPLETE_BOUNDED_DIAGNOSTIC_REVIEW_PENDING",
+    "protocol": "brian2_precision_diagnostic_v2",
+    "run_count": 132,
+    "hypothesis_results": {
+      "H-EVAL-007-A": {
+        "decision": "SUPPORTS_BOUNDED_LOCAL_CONFORMANCE",
+        "rows": 12,
+        "states_per_seed": 64
+      },
+      "H-EVAL-007-B": {
+        "decision": "SUPPORTS_BOUNDED_DIAGNOSIS",
+        "same_predecessor_replay_supported": true,
+        "engineering_controls_pass": true,
+        "free_threshold_reset_contract_pass": true,
+        "observed_accumulation_pattern": true
+      },
+      "strict_free_envelopes": {
+        "free_matched_legacy_envelope": {
+          "passes": 0,
+          "declared_seeds": 12,
+          "criterion": "exact spike event sequence AND post-state max |v|,|u| error <= 1e-8"
+        },
+        "free_seeded_envelope": {
+          "passes": 10,
+          "declared_seeds": 12,
+          "criterion": "exact spike event sequence AND post-state max |v|,|u| error <= 1e-8"
+        }
+      },
+      "original_V1": "PRESERVED_NEGATIVE_UNCHANGED",
+      "scientific_evidence": false,
+      "independent_authorship_replication": false
+    },
+    "original_V1_disposition": "PRESERVED_NEGATIVE_UNCHANGED",
+    "scientific_evidence": false,
+    "automatic_evidence_promotion": false
+  },
+  "resource_observation": {
+    "schema_version": 1,
+    "status": "supervised_condition_samples",
+    "conditions": {
+      "local_common_state": {
+        "status": "completed",
+        "reason": "exit_zero",
+        "returncode": 0,
+        "elapsed_seconds": 7.369457099999636,
+        "peak_sampled_rss": 196055040,
+        "scientific_evidence": false,
+        "cpu_only": true
+      },
+      "free_matched_legacy_envelope": {
+        "status": "completed",
+        "reason": "exit_zero",
+        "returncode": 0,
+        "elapsed_seconds": 5.196808000000601,
+        "peak_sampled_rss": 202788864,
+        "scientific_evidence": false,
+        "cpu_only": true
+      },
+      "free_seeded_envelope": {
+        "status": "completed",
+        "reason": "exit_zero",
+        "returncode": 0,
+        "elapsed_seconds": 5.483799999999974,
+        "peak_sampled_rss": 202907648,
+        "scientific_evidence": false,
+        "cpu_only": true
+      },
+      "common_predecessor_replay": {
+        "status": "completed",
+        "reason": "exit_zero",
+        "returncode": 0,
+        "elapsed_seconds": 10.431789000000208,
+        "peak_sampled_rss": 214089728,
+        "scientific_evidence": false,
+        "cpu_only": true
+      },
+      "native_self_repeat": {
+        "status": "completed",
+        "reason": "exit_zero",
+        "returncode": 0,
+        "elapsed_seconds": 4.2722054999994725,
+        "peak_sampled_rss": 205750272,
+        "scientific_evidence": false,
+        "cpu_only": true
+      },
+      "ordered_scalar_control": {
+        "status": "completed",
+        "reason": "exit_zero",
+        "returncode": 0,
+        "elapsed_seconds": 3.956065000000308,
+        "peak_sampled_rss": 205205504,
+        "scientific_evidence": false,
+        "cpu_only": true
+      },
+      "phase_shift_negative_control": {
+        "status": "completed",
+        "reason": "exit_zero",
+        "returncode": 0,
+        "elapsed_seconds": 3.5273266000003787,
+        "peak_sampled_rss": 202551296,
+        "scientific_evidence": false,
+        "cpu_only": true
+      }
+    },
+    "scope": "owned CPU worker process tree sampled RSS and wall time only",
+    "scientific_evidence": false
+  },
+  "runtime": {
+    "duration_seconds": 48.30030280000028
+  }
+}

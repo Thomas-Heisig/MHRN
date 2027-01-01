@@ -1,0 +1,185 @@
+{
+  "schema_version": "1.0",
+  "preregistration_id": "PREREG-EVAL003-PRECISION-DIAGNOSTIC-V2",
+  "protocol_id": "brian2_precision_diagnostic_v2",
+  "research_question": "RQ-EVAL-007",
+  "hypothesis": "H-EVAL-007-A",
+  "additional_hypotheses": [
+    "H-EVAL-007-B"
+  ],
+  "mode": "EXPLORATORY",
+  "approved_report_sha256": "709fe3a596945548b5652c601262a0e7e1cff99ab13a298739da5e3f682c118a",
+  "original_v1": {
+    "protocol": "brian2_single_neuron_v1",
+    "question": "RQ-EVAL-003",
+    "hypothesis": "H-EVAL-003-A",
+    "disposition": "NEGATIVE_RETAINED_OWNER_REJECTED_RECHECK_REQUESTED",
+    "threshold": 1e-08,
+    "exact_spikes_required": true,
+    "not_modified": true
+  },
+  "primary_outcomes": [
+    "H-EVAL-007-A_local_common_state_all_12x64_exact_spike_decisions_and_pre_post_v_u_errors_lte_1e-8_actual_native_step_checked",
+    "H-EVAL-007-B_diagnostic_local_replay_native_self_repeat_ordered_scalar_phase_controls_and_observed_accumulation_not_long_horizon_success",
+    "legacy_and_fully_seeded_free_strict_1e-8_exact_event_sequence_separately"
+  ],
+  "secondary_outcomes": [
+    "first_error_nonzero_gt_1e-8_first_spike_difference",
+    "per_seed_cell_absolute_errors_quantiles_spike_counts_ordinal_timing_offsets_unpaired_extras",
+    "threshold_margins_and_actual_sampled_resources"
+  ],
+  "conditions": [
+    {
+      "id": "local_common_state",
+      "role": "treatment",
+      "states_per_seed": 64,
+      "fixed_states": [
+        [
+          -65,
+          -13,
+          0
+        ],
+        [
+          -65,
+          -13,
+          10
+        ],
+        [
+          -65,
+          -13,
+          50
+        ],
+        [
+          -40,
+          -10,
+          20
+        ],
+        [
+          25,
+          -5,
+          20
+        ],
+        [
+          29.9,
+          -5,
+          20
+        ]
+      ],
+      "remaining_states": 58,
+      "rng": "random.Random(seed); uniform v[-80,29.9], u[-25,20], I[-10,80], in that order"
+    },
+    {
+      "id": "free_matched_legacy_envelope",
+      "role": "treatment",
+      "cells": 5,
+      "ticks": 1000,
+      "rng": "tick-major fixed [2,5,10,20,Random(seed).choice((0,10,50))]; first four deterministic strata, count once"
+    },
+    {
+      "id": "free_seeded_envelope",
+      "role": "treatment",
+      "cells": 5,
+      "ticks": 1000,
+      "rng": "Random(seed).choice((0,2,5,10,20,50)) in tick-major cell-major order, shared exact matrix"
+    },
+    {
+      "id": "common_predecessor_replay",
+      "role": "matched diagnostic",
+      "budget": "All 2x12x5x1000 recorded native predecessors/inputs; no subsampling; one transition each"
+    },
+    {
+      "id": "native_self_repeat",
+      "role": "paired engineering control",
+      "budget": "Exact repeat of both 12x5x1000 native envelopes"
+    },
+    {
+      "id": "ordered_scalar_control",
+      "role": "independent ordered scalar implementation engineering control",
+      "budget": "Both 12x5x1000 envelopes; no native helper invocation; not external reference"
+    },
+    {
+      "id": "phase_shift_negative_control",
+      "role": "instrumentation negative control",
+      "budget": "Both envelopes: fixed +1 tick shift of existing post trace over overlapping indices; phase guard flags it; never acceptance substitute"
+    },
+    {
+      "id": "threshold_edge_control",
+      "role": "static engineering semantic control",
+      "values": "30.0 and math.nextafter(30.0, ±infinity); threshold/reset check; not independent scientific outcome"
+    }
+  ],
+  "seed_strategy": {
+    "minimum_independent_seeds": 12,
+    "seeds": [
+      930301,
+      930302,
+      930303,
+      930304,
+      930305,
+      930306,
+      930307,
+      930308,
+      930309,
+      930310,
+      930311,
+      930312
+    ],
+    "rule": "Exact 12 fresh seed IDs; disjoint from EVAL003/006 original/diagnostic/promotion. Verify entire prereg catalog before freeze. No replacement after first execution. Fixed deterministic cells/examples not independent seeds."
+  },
+  "model": {
+    "id": "izhikevich-2003",
+    "dt_ms": 1.0,
+    "a": 0.02,
+    "b": 0.2,
+    "c": -65.0,
+    "d": 8.0,
+    "initial_v": -65.0,
+    "initial_u": -13.0,
+    "izhikevich_threshold": 30.0,
+    "refractory_ticks": 0,
+    "secondary_mechanisms_disabled": [
+      "threshold_adaptation",
+      "energy_dynamics",
+      "traces",
+      "homeostasis"
+    ],
+    "numeric_variables": "dimensionless model variables with 1-ms discrete clock; no physical voltage/current claim",
+    "data_type": "IEEE754 binary64"
+  },
+  "reference": {
+    "framework": "Brian2",
+    "version": "2.10.1",
+    "backend": "numpy",
+    "clock_ms": 1.0,
+    "capture": "actual generated code before first groups update, scheduling, dtype, pre-reset thresholds and end phase, consumed I, time indices, environment"
+  },
+  "acceptance": {
+    "absolute_tolerance": 1e-08,
+    "exact_spike_events": true,
+    "H-EVAL-007-A": "All 12x64 local samples complete, exact spike decisions, all pre/post v/u errors <=1e-8, actual native step matches declared helper threshold/reset.",
+    "H-EVAL-007-B": "Self-repeat exact, ordered scalar and phase controls, local same-predecessor replay exact spikes and errors <=1e-8, timing/unit/shape checks, observed initial smaller residuals followed by divergence. No divergence in both fresh envelopes => inconclusive. Systematic local or phase discrepancy => no support. No auto evidence.",
+    "free": "Separate strict max v/u<=1e-8 and exact event sequence for each full free trajectory; no relaxation or control substitution."
+  },
+  "stopping_rule": "One authorized attempt only, Thomas-PC clean isolated main-thread CPU workers. Each declared condition <=1800 wall seconds, owned worker tree RSS<=8 GiB, host available RAM>=4 GiB, free disk>=4 GiB. Resource breach, nonfinite, inconsistent/incomplete source, data, schedule, environment or transport: stop and retain failed/invalid attempt; never retry automatically. Complete finite disagreement is a valid negative, not invalid execution.",
+  "inclusion_criteria": [
+    "Exact local one-use source/environment/plan and experiment ID authorization after healthy gates and idle PC",
+    "Clean exact git source commit and frozen prereg/config/worker/callable/inputs/environment hashes",
+    "All declared conditions and seeds, exact consumed input and zero-based interval mapping, complete finite raw pre/post traces and events"
+  ],
+  "exclusion_criteria": [
+    "No adaptive retries, selective subsampling, seed replacement, threshold relaxation, result-based exclusions or old artifact overwrites; near-threshold differences retained"
+  ],
+  "analysis_plan": {
+    "inference_policy": "Scoped diagnostic and descriptive per seed/cell only. No inferential p-values; fixed repeated controls are not independent replicates. No generalized learning, precision, biological, physical-unit, performance, 5D or independent authorship claims.",
+    "verification": "Data-only reducer rechecks raw events, drift/max errors, controls and endpoint classification. Do not equate transport completion with supported hypothesis."
+  },
+  "freeze": {
+    "status": "REVIEW_READY",
+    "immutable_after_first_run": true,
+    "human_review_required": true,
+    "plan_owner_approved": true,
+    "execution_authority": "Local one-use exact source/environment receipt not yet issued; no auto-launch"
+  },
+  "automatic_evidence_promotion": false,
+  "independent_authorship_replication": false
+}
