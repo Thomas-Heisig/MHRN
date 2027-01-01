@@ -752,7 +752,40 @@ class ExperimentWorkflowService:
             # Legacy science-suite protocols are not operational registry entries.
             # Their runner signature is the only authoritative call contract.
             tick_aware = runner_accepts_ticks
-        if tick_aware:
+        brian2_paths: list[Path] = []
+        brian2_receipt: dict[str, Any] | None = None
+        if runner_name == "run_eval_brian2":
+            # Brian2 registers a SIGINT handler during import. It must not be
+            # imported in this dashboard background thread; preserve the exact
+            # existing scientific runner in a dedicated main-thread process.
+            from src.research.brian2_worker import (
+                RECEIPT_NAME,
+                REQUEST_NAME,
+                RESPONSE_NAME,
+                run_brian2_child,
+            )
+
+            try:
+                runs, brian2_receipt = run_brian2_child(
+                    output_dir, config_path, config_digest, effective_seeds
+                )
+            finally:
+                # Record diagnostic transport artifacts even when the child
+                # fails before the normal DATA preparation step. The outer
+                # run_science failure path retains this durable manifest.
+                for artifact, filename in (
+                    ("brian2_worker_request", REQUEST_NAME),
+                    ("brian2_worker_response", RESPONSE_NAME),
+                    ("brian2_worker_receipt", RECEIPT_NAME),
+                ):
+                    path = output_dir / "execution" / filename
+                    if path.is_file():
+                        brian2_paths.append(path)
+                        recorder.record_artifact(
+                            artifact, path.relative_to(output_dir).as_posix()
+                        )
+                recorder.save()
+        elif tick_aware:
             runs = runner(config, seeds=effective_seeds, ticks=workflow.ticks)
         else:
             runs = runner(config, seeds=effective_seeds)
@@ -931,7 +964,11 @@ class ExperimentWorkflowService:
             encoding="utf-8",
         )
         recorder.record_provenance_digests(
-            code_digest=_sha256_file(Path(experiment_suite.__file__)),
+            code_digest=(
+                str(brian2_receipt["source_sha256"])
+                if brian2_receipt is not None
+                else _sha256_file(Path(experiment_suite.__file__))
+            ),
             config_digest=config_digest,
             prompt_digest=hashlib.sha256(b"NO_PROMPT").hexdigest(),
             data_digest=_sha256_files(
@@ -941,6 +978,7 @@ class ExperimentWorkflowService:
                     data_v2.ai_packet_path,
                     data_v2.ai_packet_digest_path,
                     *trace_paths,
+                    *brian2_paths,
                     *([gateway_state_path] if gateway_state_path is not None else []),
                 ],
                 output_dir,
@@ -1001,6 +1039,8 @@ class ExperimentWorkflowService:
             "source_summary_bytecode_sha256": summary_source_digest,
             "source_runtime_consistency": "MATCH",
         }
+        if brian2_receipt is not None:
+            manifest["execution_contract"]["brian2_worker"] = brian2_receipt
         if connectome_sources:
             manifest["execution_contract"]["connectome_sources"] = {
                 Path(path)

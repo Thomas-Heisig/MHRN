@@ -80,7 +80,7 @@ def test_pipeline_writes_three_aiars_and_canonical_airr(tmp_path: Path) -> None:
     report_dir = tmp_path / "experiments" / "EXP-AIR-0001" / "reports"
     saved = json.loads((report_dir / f"{report.report_id}.json").read_text())
 
-    assert report.report_id == "AIRR-2026-0001"
+    assert report.report_id == f"AIRR-{report.generated_at[:4]}-0001"
     assert len(report.analysis_ids) == 3
     assert saved["ai_generated"] is True
     assert saved["scientific_evidence"] is False
@@ -119,7 +119,8 @@ def test_pipeline_force_rerun_appends_schema_conforming_roles(tmp_path: Path) ->
         "EXP-AIR-0001", _backend, supersedes=first.report_id, force=True
     )
 
-    assert second.report_id == "AIRR-2026-0002"
+    sequence = "0002" if second.generated_at[:4] == first.generated_at[:4] else "0001"
+    assert second.report_id == f"AIRR-{second.generated_at[:4]}-{sequence}"
     assert second.supersedes == first.report_id
     assert second.scientific_evidence is False
     analysis_ids = set(second.analysis_ids)
