@@ -468,6 +468,7 @@ def main() -> int:
         storage_telemetry: dict[str, Any],
         self_org_stats: dict[str, Any],
         status: str,
+        observation_controller: object | None = None,
     ) -> None:
         """Build and publish a DashboardSnapshot from live runtime data."""
         from src.dashboard.health_builder import enrich_snapshot
@@ -481,6 +482,7 @@ def main() -> int:
             StorageMetrics,
             SystemMetrics,
         )
+        from src.dashboard.observation_identity import native_observation_generation
 
         learning_stats = learning.stats if learning is not None else None
         homeo_stats = homeostasis.stats if homeostasis is not None else None
@@ -587,6 +589,9 @@ def main() -> int:
                 mean_path_length=0.0,
             ),
             runtime={
+                "observation_generation": native_observation_generation(
+                    observation_controller, network
+                ),
                 "config_path": str(config_dict.get("_path", "")),
                 "config_sha256": str(config_dict.get("_sha256", "")),
                 "state_publish_interval_ticks": int(
@@ -689,6 +694,7 @@ def main() -> int:
                         storage_telemetry=_storage_telemetry,
                         self_org_stats=_self_org_stats_func(),
                         status="running",
+                        observation_controller=controller,
                     )
                 except Exception:
                     pass  # Dashboard publishing must never break simulation
@@ -1085,6 +1091,7 @@ def main() -> int:
                 storage_telemetry=_storage_telemetry,
                 self_org_stats=_self_org_stats_func(),
                 status="idle",
+                observation_controller=controller,
             )
             print("✅ Initial dashboard state published (Tick 0)")
 

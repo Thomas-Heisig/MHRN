@@ -125,6 +125,10 @@ from .models import (
     PendingParameterChange,
 )
 from .network_inspector import NetworkInspector
+from .observation_identity import (
+    invalidate_observation_generation,
+    native_observation_generation,
+)
 from .operator_bridge import OperatorBridge
 from .playground_api import (
     PlaygroundBusyError,
@@ -317,6 +321,33 @@ class DashboardRequestHandler(BaseHTTPRequestHandler):
 
         return bridge
 
+    def _observed_status_payload(self) -> dict[str, JSONValue]:
+        """Bind only source-stamped snapshots to the current native generation."""
+        server = self.dashboard_server
+        snapshot = server.dashboard_state.snapshot()
+        payload = snapshot.to_json()
+        runtime = dict(snapshot.runtime)
+        bridge = server.structural_bridge
+        controller = getattr(bridge, "controller", None)
+        network = getattr(controller, "network", None)
+        current = native_observation_generation(controller, network)
+        published = runtime.get("observation_generation")
+        # The snapshot producer must stamp its own actual source network. A
+        # controller-side token by itself cannot validate an older publication.
+        matched = current is not None and current == published
+        state = getattr(controller, "state", None) if matched else None
+        # Invalidate if replacement occurred while reading the controller state.
+        if matched and native_observation_generation(controller, network) != current:
+            matched = False
+        runtime["observation_generation"] = current if matched else None
+        runtime["observation_controller_state"] = (
+            str(getattr(state, "value", state))
+            if matched and state is not None
+            else None
+        )
+        payload["runtime"] = runtime
+        return payload
+
     # ========================================================================
     # GET
     # ========================================================================
@@ -387,12 +418,8 @@ class DashboardRequestHandler(BaseHTTPRequestHandler):
             # Dashboard state
             # ----------------------------------------------------------------
 
-            if path == "/api/status":
-                self._send_json(server.dashboard_state.snapshot().to_json())
-                return
-
-            if path == "/api/state":
-                self._send_json(server.dashboard_state.snapshot().to_json())
+            if path in {"/api/status", "/api/state"}:
+                self._send_json(self._observed_status_payload())
                 return
 
             if path == "/api/config":
@@ -1846,6 +1873,7 @@ class DashboardRequestHandler(BaseHTTPRequestHandler):
                         binding_map.get("create_learning_engine") is True
                     ),
                 )
+                invalidate_observation_generation(controller)
                 controller.network = restored.network
                 if hasattr(controller, "homeostasis"):
                     controller.homeostasis = restored.homeostasis_engine
@@ -3463,6 +3491,7 @@ class DashboardRequestHandler(BaseHTTPRequestHandler):
             telemetry.accumulator if telemetry is not None else None
         )
 
+        generation = native_observation_generation(bridge.controller, network)
         try:
             data = compute_io_flow(network, acc)
         except Exception as exc:
@@ -3472,7 +3501,19 @@ class DashboardRequestHandler(BaseHTTPRequestHandler):
             )
             return
 
-        self._send_json(data.to_json())
+        payload = data.to_json()
+        state = getattr(bridge.controller, "state", None)
+        matched = (
+            generation is not None
+            and native_observation_generation(bridge.controller, network) == generation
+        )
+        payload["observation_generation"] = generation if matched else None
+        payload["observation_controller_state"] = (
+            str(getattr(state, "value", state))
+            if matched and state is not None
+            else None
+        )
+        self._send_json(payload)
 
     # ========================================================================
     # Live Population Overview
