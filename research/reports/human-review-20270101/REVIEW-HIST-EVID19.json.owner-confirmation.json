@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "record_type": "owner_confirmation_of_existing_bounded_interpretation",
+  "artifact_path": "reports/human-review-20270101/REVIEW-HIST-EVID19.json",
+  "artifact_content_digest": "e7bd755a5d212880b2ca50c3638549d9b701dbf1b32842209cf3abf83fd2bba8",
+  "decision_literal": "Bestehende begrenzte Interpretation bestätigen",
+  "decision_source": {
+    "channel": "private owner confirmation",
+    "timestamp": "2027-01-01T12:20:18+01:00",
+    "source_confirmation_sha256": "6eaf6f0bc298027db0ca62e576af91db7cdfb0a68d89152c2c28105d773167ea",
+    "fingerprint_scope": "SHA-256 of canonical private source record, literal decision and original reviewed packet SHA; private locators are omitted. Not a digital signature."
+  },
+  "acknowledged_by": "Thomas Heisig",
+  "acknowledged_at": "2027-01-01T11:20:18+00:00",
+  "scope": "Confirmation of earlier bounded human interpretation only: 120 rows, 20 seeds, six matched topology arms, 64 neurons, 246 edges; 7/10 primary comparisons significant and 3 null findings; no 5D advantage. No new or broader claim.",
+  "prior_review_path": "research/experiments/EXP-S1-TOPO-PROMO-R1-20260927/human_review.json",
+  "prior_review_sha256": "e3b92e97ed4b5c1c774fe8f750795e3861e51dd4a2d8e89b9d90f1aa1b92a089",
+  "prior_review_unchanged": true,
+  "prior_evidence_id": "EVID-2026-19",
+  "new_scientific_interpretation_decision": false,
+  "canonical_experiment_review": false,
+  "recorded_by": "AI assistant on explicit instruction of the owner; transcription, not reviewer authorship",
+  "independent_external_review": false,
+  "scientific_evidence_promotion": false,
+  "new_evidence": false,
+  "automatic_evid_promotion": false,
+  "signature": null,
+  "public_projection": {
+    "private_original_record_sha256": "8e71d0b23194f3c461d06ae1ddc0ed359fd890440c30ef93e15435ed7d2515a9",
+    "private_original_packet_sha256": "e7bd755a5d212880b2ca50c3638549d9b701dbf1b32842209cf3abf83fd2bba8",
+    "redaction_scope": "Private conversation locators omitted; literal, date, stated scope, reviewer and scientific boundaries retained. Fingerprint binds the private source confirmation; no new signature or owner decision."
+  }
+}

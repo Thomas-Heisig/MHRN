@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "packet_id": "REVIEW-HIST-EVID19",
+  "title": "Existing bounded prior human decision EVID19",
+  "source_commit": "3533c5271d30d62b0a3a676b12a6b52f45dc7714",
+  "rank": 0,
+  "human_review_status": "PENDING",
+  "human_review_required": true,
+  "scientific_evidence": false,
+  "automatic_evid_promotion": false,
+  "independent_external_review": false,
+  "prepared_by": "AI technical review",
+  "recommendation": "maintain historical internal scope",
+  "existing_review_target": "research/experiments/EXP-S1-TOPO-PROMO-R1-20260927/review_request.json",
+  "source_files": [
+    {
+      "path": "research/experiments/EXP-S1-TOPO-PROMO-R1-20260927/manifest.json",
+      "sha256": "7f9e02560e45c647f3d17d15688bd0ad99545398a3c20a9902180a39274bf699"
+    },
+    {
+      "path": "research/experiments/EXP-S1-TOPO-PROMO-R1-20260927/human_review.json",
+      "sha256": "e3b92e97ed4b5c1c774fe8f750795e3861e51dd4a2d8e89b9d90f1aa1b92a089"
+    },
+    {
+      "path": "research/experiments/EXP-S1-TOPO-PROMO-R1-20260927/data/evaluation.json",
+      "sha256": "d131e0350f6097bc9467cc975ef83a86afad160cd56beb2c5bec584f0ce3465b"
+    },
+    {
+      "path": "research/experiments/EXP-S1-TOPO-PROMO-R1-20260927/analysis/statistics.json",
+      "sha256": "c3bd1830573adef5c843ce8ee17ef108296a7dbbf52d9db5e0d1bd6493fae6fe"
+    },
+    {
+      "path": "research/experiments/EXP-S1-TOPO-PROMO-R1-20260927/review_request.json.review.json",
+      "sha256": "0582592182ddc91f72b44f82234988a489942b35b8a4e429279c5f41f956c590"
+    }
+  ],
+  "observations": {
+    "distinct_grid": 120,
+    "independent_seed_groups": 20,
+    "prior_named_human_review": true,
+    "exact_data_hash_verified": true,
+    "raw_reanalysis": "10/10 primary paired sign p and median deltas equal; 7/10 significant, 3 nulls"
+  },
+  "limitations": [
+    "64 neurons 246 edges; no 5D superiority",
+    "Same research authors, no independent external replication"
+  ],
+  "human_decision_question": "Retain existing narrowly worded prior human-reviewed claim, preserve null results and do not broaden?",
+  "human_decision": null
+}

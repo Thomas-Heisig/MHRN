@@ -365,3 +365,24 @@ def test_actual_scientific_progress_export_preserves_stage_rubric_only():
         )
     assert "EVID-20" not in json.dumps(clean)
     assert "research/experiments/" not in json.dumps(clean)
+
+
+def test_prospective_precision_design_is_retained_without_inherited_owner_approval():
+    from pathlib import Path
+
+    source = Path(__file__).resolve().parents[1]
+    path = "research/preregistrations/operational/brian2_precision_diagnostic_v2.json"
+    original = json.loads((source / path).read_bytes())
+    cleaned = json.loads(reset_preregistration(path, (source / path).read_bytes()))
+    assert original["freeze"]["plan_owner_approved"] is True
+    assert cleaned["freeze"]["plan_owner_approved"] is False
+    original["freeze"]["plan_owner_approved"] = False
+    assert (
+        cleaned == original
+    )  # No scientific design, seed, condition or scope modification.
+    for prefix in ("questions", "hypotheses"):
+        assert (
+            action_for(f"research/registry/{prefix}.eval003-precision-v2.yaml")
+            == "reset_registry"
+        )
+    assert action_for("research/registry/questions.unreviewed-123.yaml") is None

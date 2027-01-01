@@ -1,17 +1,17 @@
 {
   "schema_version": 2,
-  "version": "0.6.0-alpha.10",
-  "pep440": "0.6.0a10",
+  "version": "0.7.0-alpha.1",
+  "pep440": "0.7.0a1",
   "status": "release_candidate",
-  "title": "MHRN v0.6.0-alpha.10 – Model Lab and Governed Research Workflow",
-  "parent": "v0.6.0-alpha.9",
-  "gate": "pending_exact_integrated_ci_and_review",
+  "title": "MHRN v0.7.0-alpha.1 – Guided Research Workspace and Precision Diagnostics",
+  "parent": "v0.6.0-alpha.10",
+  "gate": "pending",
   "as_of": "2027-01-01",
-  "milestone_status": "alpha10_scoped_source_release_candidate_pending",
+  "milestone_status": "alpha7_1_scoped_source_release_candidate_pending_verification",
   "release_blockers": 2,
   "release_blocker_details": [
-    "Complete exact cumulative source CI and source-bound verification including security and browser contracts.",
-    "Maintainer release freeze approval and exact Main/release gate validation."
+    "Verify actual Alpha.10 Main publication and tag before grafting this candidate onto the published predecessor.",
+    "Complete exact next-source Develop and Main CI, trusted verification refresh and independently verify the Clean export; obtain release authorization. Unrestricted distribution remains blocked separately."
   ],
   "scope": [
     "release-only main with develop as canonical integration branch",
@@ -19,10 +19,13 @@
     "Scoped source/native-installer pre-release only; exact Pillow backport and existing distribution restriction unchanged",
     "Native associative-model practice, protected candidate adapters, experiment transport and restricted engineering reference",
     "Labor, dashboard, publication reading and preserved existing functional routes",
-    "Historical source, DATA, EVID and scientific authorization boundaries unchanged"
+    "Historical source, DATA, EVID and scientific authorization boundaries unchanged",
+    "Optional task-oriented navigation, read-only verified research-network and Git links, source-bound component status, scoped question answers and distinct report review display",
+    "Validation-only restricted model description and units contract, bounded optional resource observation, prospective EVAL003-V2 precision diagnostic with one-use local authorization"
   ],
   "completed": [
-    "Candidate components reviewed and staged; only exact integrated CI may certify the new release source.",
+    "Reviewed optional code changes grafted privately on exact verified Alpha.10 code candidate 14fca5de113b6f1ffdb17ea8017f1d061910b5fe. This is not a publication or source verification of the new version.",
+    "Existing Alpha.10 verification receipts retained byte-identically as historical records for their own source; they are not current Alpha.1 verification.",
     "Existing published Alpha.9 release, DOI and publication records remain historical and unchanged."
   ],
   "open": [
@@ -39,7 +42,9 @@
     "Complete genuinely independent scientific replication and review, separate immutable experiment DOI deposits, and scoped software publication follow-up tracked in docs/08-roadmap/TODO.md",
     "Complete remaining local catalog prerequisites, protected adapter scientific approval and external connectivity references.",
     "Assess native supervised association generalization, interference and autonomous Boolean learning prospectively.",
-    "Expand restricted reference and native plastic/sparse comparisons on authorized host; retain negative conformance."
+    "Expand restricted reference and native plastic/sparse comparisons on authorized host; retain negative conformance.",
+    "Obtain source-specific one-use authorization on the owner computer before any formal EVAL003-V2 precision diagnostic; no new run or scientific result is claimed.",
+    "Complete current exact source verification and preserve separate Research and Clean release boundaries."
   ],
   "scientific_maturity": {
     "separate_from_engineering": true,
@@ -57,16 +62,16 @@
     "novelty_claim": "requires_prior_art_review"
   },
   "research_boundary": "Engineering implementation, technical verification, UI/API availability and DATA collection are not equivalent to scientific EVID. Scientific maturity is tracked independently through registered questions, frozen protocols, source-bound DATA, human-reviewed EVID, independent replication and attribution. No stage score establishes AGI, consciousness, sentience or biological equivalence.",
-  "note": "Unpublished cumulative preparation. No new DOI, source freeze, scientific EVID, release CI or independent replication is claimed. Parent Alpha.9 remains the latest published version.",
-  "target_tag": "v0.6.0-alpha.10",
+  "note": "Private development candidate only. Alpha.10 predecessor candidate is verified for its scoped source, but actual predecessor publication must be independently established before final graft. This new source has no current trusted CI receipt or tag, release or DOI. Unrestricted distribution is not authorized, and scientific EVID and independent replication boundaries remain unchanged.",
+  "target_tag": "v0.7.0-alpha.1",
   "publish_requested": false,
   "release_type": "pre-release",
   "development_state": {
     "status": "release_candidate",
-    "engineering": "integration_staging",
+    "engineering": "private_consolidation_pending_current_source_verification",
     "integration_branch": "develop",
-    "release_branch": "release/v0.6.0-alpha.10",
-    "summary": "Private scoped build and exact source verification are prerequisites; no public distribution authorized.",
+    "release_branch": "release/v0.7.0-alpha.1",
+    "summary": "Optional engineering features and prospective protocol integration await exact current-source CI and trusted fresh verification; predecessor verification receipts do not validate this changed source.",
     "source_freeze_commit": null,
     "tested_tree_digest": null,
     "verified_develop_ci_run": null,
@@ -75,7 +80,15 @@
     "global_release_readiness": "not_ready",
     "release_pr": null,
     "post_merge_ci_run": null,
-    "tag_commit": null
+    "tag_commit": null,
+    "predecessor_candidate": {
+      "commit": "14fca5de113b6f1ffdb17ea8017f1d061910b5fe",
+      "tree": "0d89e6e42695657db803bfcd86f6f5a5951552b7",
+      "source_freeze_commit": "17c3dea2ee28c5c620a272dcb45f2d4e8eddd3ab",
+      "verified_develop_ci_run": 53131142138,
+      "verification_refresh_run": 53133531393,
+      "publication": "not_verified_in_this_candidate"
+    }
   },
   "scientific_state": {
     "status": "active_research_not_scientifically_complete",

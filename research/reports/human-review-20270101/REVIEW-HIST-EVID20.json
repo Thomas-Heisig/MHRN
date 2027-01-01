@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "packet_id": "REVIEW-HIST-EVID20",
+  "title": "Existing bounded prior human decision EVID20",
+  "source_commit": "3533c5271d30d62b0a3a676b12a6b52f45dc7714",
+  "rank": 0,
+  "human_review_status": "PENDING",
+  "human_review_required": true,
+  "scientific_evidence": false,
+  "automatic_evid_promotion": false,
+  "independent_external_review": false,
+  "prepared_by": "AI technical review",
+  "recommendation": "maintain historical internal scope",
+  "existing_review_target": "research/experiments/EXP-S1-TEMP-PROMO-R1-20260927/review_request.json",
+  "source_files": [
+    {
+      "path": "research/experiments/EXP-S1-TEMP-PROMO-R1-20260927/manifest.json",
+      "sha256": "ae467231a234f43df21041409ae4280326b38170084fa993cf58920481e7a9a6"
+    },
+    {
+      "path": "research/experiments/EXP-S1-TEMP-PROMO-R1-20260927/human_review.json",
+      "sha256": "22ee0879023c173a78509564978d888994f5c17ef780334c9143eb993ce3f317"
+    },
+    {
+      "path": "research/experiments/EXP-S1-TEMP-PROMO-R1-20260927/data/evaluation.json",
+      "sha256": "adf3e2755d9598a0202021cee1d67b52953fdc270690504b5b5442160f5dc41c"
+    },
+    {
+      "path": "research/experiments/EXP-S1-TEMP-PROMO-R1-20260927/analysis/statistics.json",
+      "sha256": "c40458eb5ba19803e8fb0365880058a528caa74c3c5527e21fe1d0d2844b5ecc"
+    },
+    {
+      "path": "research/experiments/EXP-S1-TEMP-PROMO-R1-20260927/review_request.json.review.json",
+      "sha256": "9d75990876a816db1543cde9411cf628b296e78b3454d3b83a75d9614dee6499"
+    }
+  ],
+  "observations": {
+    "distinct_grid": 120,
+    "independent_seed_groups": 20,
+    "prior_named_human_review": true,
+    "exact_data_hash_verified": true,
+    "raw_reanalysis": "intact forward/reverse 40/40 and destroyed 0/40; separate simultaneous control; matched charge/current/weight; exact sign p=2/2^20"
+  },
+  "limitations": [
+    "6 neurons 4 edges; designed channel identity discrimination not learning or general memory",
+    "Same research authors, no independent external replication"
+  ],
+  "human_decision_question": "Retain existing narrowly worded prior human-reviewed claim, preserve null results and do not broaden?",
+  "human_decision": null
+}

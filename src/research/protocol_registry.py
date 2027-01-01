@@ -70,6 +70,7 @@ OPERATIONAL_RUNNERS.update(
         "dimensional_connectivity_v1": "run_eval_dimensional",
         "native_association_holdout_v1": "run_eval_association",
         "brian2_single_neuron_v1": "run_eval_brian2",
+        "brian2_precision_diagnostic_v2": "run_eval_brian2_precision_v2",
         "active_scaling_v1": "run_eval_scaling",
         "active_scaling_v2": "run_eval_scaling_v2",
     }
@@ -416,6 +417,14 @@ def protocol_catalog(research_root: Path) -> list[dict[str, Any]]:
                 "freeze": prereg.get("freeze", {}),
                 "execution_kind": protocol.get("execution_kind"),
                 "adapter_validated": protocol.get("adapter_validated", False),
+                **(
+                    {
+                        "local_authorization_required": True,
+                        "execution_status": protocol.get("execution_status"),
+                    }
+                    if protocol.get("local_authorization_required") is True
+                    else {}
+                ),
                 "snn_involved": protocol.get("snn_involved"),
                 "direct_test_of_hypothesis": protocol.get(
                     "direct_test_of_hypothesis", False

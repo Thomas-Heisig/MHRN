@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "packet_id": "REVIEW-CAND-EVAL002",
+  "title": "Supervised native association held-out recall",
+  "source_commit": "3533c5271d30d62b0a3a676b12a6b52f45dc7714",
+  "rank": 1,
+  "human_review_status": "PENDING",
+  "human_review_required": true,
+  "scientific_evidence": false,
+  "automatic_evid_promotion": false,
+  "independent_external_review": false,
+  "prepared_by": "AI technical review",
+  "recommendation": "bounded positive exploratory finding",
+  "existing_review_target": null,
+  "source_files": [
+    {
+      "path": "research/experiments/EXP-LOCAL-EVAL002-CLI-20270101/001-native_association_holdout_v1/manifest.json",
+      "sha256": "0ed2c9e8c2b1c6ee2cbf6b2507f6fa06b1a424f6ea3cb15683287bc5d238e15f"
+    },
+    {
+      "path": "research/experiments/EXP-LOCAL-EVAL002-CLI-20270101/001-native_association_holdout_v1/receipt.json",
+      "sha256": "23bd184207645da368a1be4ead84ae1e650b6598d7fcff3456c2fd19127ca6b3"
+    },
+    {
+      "path": "research/experiments/EXP-LOCAL-EVAL002-CLI-20270101/001-native_association_holdout_v1/selection.json",
+      "sha256": "9ddffb4c34d9deced81e6a891b08741bc942c2930ab83e555121fbe666d20675"
+    },
+    {
+      "path": "research/experiments/EXP-LOCAL-EVAL002-CLI-20270101/001-native_association_holdout_v1/runs.json.gz",
+      "sha256": "91ac963bb41a5c94bc3ea58a9f8b7d7bc66ad5a91d84d9c9882d4528ad4bfeb8"
+    },
+    {
+      "path": "research/reports/cloud-import-20270101/LOCAL-EVAL002-CLI-20270101-TECHNICAL-REVIEW.json",
+      "sha256": "4e112d8c1d6fddccc3afd32add6b832bf26f090cc8ee5430d29b61359ee95fe9"
+    }
+  ],
+  "observations": {
+    "rows": 50,
+    "seeds": [
+      20001,
+      20002,
+      20003,
+      20004,
+      20005,
+      20006,
+      20007,
+      20008,
+      20009,
+      20010
+    ],
+    "conditions": {
+      "learning_on": {
+        "trials": 400,
+        "correct": 314,
+        "positive": 200,
+        "true_positive": 114,
+        "false_positive": 0
+      },
+      "learning_off": {
+        "trials": 400,
+        "correct": 200,
+        "positive": 200,
+        "true_positive": 0,
+        "false_positive": 0
+      },
+      "sham_replay": {
+        "trials": 400,
+        "correct": 200,
+        "positive": 200,
+        "true_positive": 0,
+        "false_positive": 0
+      },
+      "weight_reset": {
+        "trials": 400,
+        "correct": 200,
+        "positive": 200,
+        "true_positive": 0,
+        "false_positive": 0
+      },
+      "weight_shuffle": {
+        "trials": 400,
+        "correct": 200,
+        "positive": 200,
+        "true_positive": 0,
+        "false_positive": 0
+      }
+    },
+    "paired": {
+      "learning_off": {
+        "mean_paired_difference": 0.285,
+        "exact_two_sided_sign_p": 0.001953125,
+        "holm_p": 0.0078125
+      },
+      "sham_replay": {
+        "mean_paired_difference": 0.285,
+        "exact_two_sided_sign_p": 0.001953125,
+        "holm_p": 0.0078125
+      },
+      "weight_reset": {
+        "mean_paired_difference": 0.285,
+        "exact_two_sided_sign_p": 0.001953125,
+        "holm_p": 0.0078125
+      },
+      "weight_shuffle": {
+        "mean_paired_difference": 0.285,
+        "exact_two_sided_sign_p": 0.001953125,
+        "holm_p": 0.0078125
+      }
+    },
+    "all_seed_matched_input": true,
+    "all_test_weights_unchanged": true
+  },
+  "limitations": [
+    "external supervised teacher during acquisition; designed inputs",
+    "No independent seed replication; same historical seeds; no autonomous Boolean gate",
+    "43% positives missed; silent controls are balanced 50%",
+    "Exploratory; no automatic evidence"
+  ],
+  "human_decision_question": "Accept bounded learning-induced held-out association as exploratory support, or request separate preregistered independent-seed comparison with conventional baseline before EVID?",
+  "human_decision": null
+}

@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "packet_id": "REVIEW-HIST-EVID18",
+  "title": "Historical EVID18 data byte recovery",
+  "source_commit": "3533c5271d30d62b0a3a676b12a6b52f45dc7714",
+  "rank": 0,
+  "human_review_status": "PENDING",
+  "human_review_required": true,
+  "scientific_evidence": false,
+  "automatic_evid_promotion": false,
+  "independent_external_review": false,
+  "prepared_by": "AI technical review",
+  "recommendation": "preserve existing scope; reconcile exact historical bytes before new reaffirmation",
+  "existing_review_target": "research/experiments/EXP-STAGE0-20260918-MODEL-CONFORMANCE-V2-PROMO-R1/review_request.json",
+  "source_files": [
+    {
+      "path": "research/experiments/EXP-STAGE0-20260918-MODEL-CONFORMANCE-V2-PROMO-R1/manifest.json",
+      "sha256": "17b32e4978512e6774a7e91739a2e9722d9aa8b2e5a313dd458ac7812f7e30b9"
+    },
+    {
+      "path": "research/experiments/EXP-STAGE0-20260918-MODEL-CONFORMANCE-V2-PROMO-R1/human_review.json",
+      "sha256": "39eaef6abc44615b7ea240e42401756e519c08fe40d9f19c4351b419a404a474"
+    },
+    {
+      "path": "research/experiments/EXP-STAGE0-20260918-MODEL-CONFORMANCE-V2-PROMO-R1/DATA/confirmatory_result.json",
+      "sha256": "f6b5aff5e029955e3bb73412492d400c8f0c6ddb675f3f639719d0d4004e7732"
+    },
+    {
+      "path": "research/experiments/EXP-STAGE0-20260918-MODEL-CONFORMANCE-V2-PROMO-R1/review_request.json.review.json",
+      "sha256": "e4e174dbef862b2dd62ef6652b2792dfb7665391554ff15ebcb053d0b6d4feef"
+    }
+  ],
+  "observations": {
+    "current_sha256": "f6b5aff5e029955e3bb73412492d400c8f0c6ddb675f3f639719d0d4004e7732",
+    "recovered_historical_sha256": "06f5e550685c2c4dba351f9d79f29df13883dceae492a8ad3c1f3df55ddbf241",
+    "semantic_json_equal": true,
+    "original_ci_zip": "artifact 10561591190 HTTP404; run artifact list empty",
+    "prior_named_human_review": true
+  },
+  "limitations": [
+    "Existing EVID18 prior Thomas decision scoped V2, no external independence",
+    "Alpha9 recovered ZIP contains byte-identical original plus separate engineering repeat of 15 aggregates; no new evidence",
+    "Active older Main historical schema distinct; no active overwrite"
+  ],
+  "human_decision_question": "Approve provenance reconciliation preserving historical record and prior limited decision? No new evidence promotion.",
+  "human_decision": null,
+  "public_projection": {
+    "type": "privacy_redacted_rendering_of_immutable_reviewed_packet",
+    "private_original_packet_sha256": "f4cadb1b3e933339eb67c3d237600add766a4c12e5943cfedb1566483fd2203c",
+    "redaction_scope": "Omitted private archive locator only; all scientific observations, limits, original file SHA and scope unchanged. This rendering was not separately reviewed by the owner; original exact reviewed packet is retained privately."
+  }
+}

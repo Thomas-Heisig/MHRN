@@ -1,0 +1,24 @@
+{
+  "format": "mhrn.model-description",
+  "schema_version": 1,
+  "model_id": "declarative-lif-example",
+  "version": "1.0.0",
+  "execution_policy": "validation-only",
+  "time_unit": "ms",
+  "states": [
+    {"name":"v", "unit":"mV", "initial":-65, "min":-120, "max":100}
+  ],
+  "parameters": [
+    {"name":"rest", "unit":"mV", "value":-65, "min":-100, "max":-20},
+    {"name":"resistance", "unit":"MOhm", "value":100, "min":1, "max":1000},
+    {"name":"tau", "unit":"ms", "value":20, "min":1, "max":1000}
+  ],
+  "inputs": [{"name":"current", "unit":"nA", "min":-10, "max":10}],
+  "equations": [
+    {"kind":"derivative", "target":"v", "expression": {
+      "op":"div",
+      "left":{"op":"add", "left":{"op":"sub", "left":{"op":"ref", "name":"rest"}, "right":{"op":"ref", "name":"v"}}, "right":{"op":"mul", "left":{"op":"ref", "name":"resistance"}, "right":{"op":"ref", "name":"current"}}},
+      "right":{"op":"ref", "name":"tau"}
+    }}
+  ]
+}

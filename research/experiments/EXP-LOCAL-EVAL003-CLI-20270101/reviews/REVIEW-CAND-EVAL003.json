@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "packet_id": "REVIEW-CAND-EVAL003",
+  "title": "Matched Brian2 split-Euler conformance",
+  "source_commit": "3533c5271d30d62b0a3a676b12a6b52f45dc7714",
+  "rank": 3,
+  "human_review_status": "PENDING",
+  "human_review_required": true,
+  "scientific_evidence": false,
+  "automatic_evid_promotion": false,
+  "independent_external_review": false,
+  "prepared_by": "AI technical review",
+  "recommendation": "negative result under this registered comparison",
+  "existing_review_target": null,
+  "source_files": [
+    {
+      "path": "research/experiments/EXP-LOCAL-EVAL003-CLI-20270101/001-brian2_single_neuron_v1/manifest.json",
+      "sha256": "51bb53e80973e88b99b593c5fbe859276cef0b6b382fb5359a878a068fd5f528"
+    },
+    {
+      "path": "research/experiments/EXP-LOCAL-EVAL003-CLI-20270101/001-brian2_single_neuron_v1/receipt.json",
+      "sha256": "d67ce660c0bb61378034c3d7ef1891c3baa9b9137d8a19771f2916dab27fc5e8"
+    },
+    {
+      "path": "research/experiments/EXP-LOCAL-EVAL003-CLI-20270101/001-brian2_single_neuron_v1/selection.json",
+      "sha256": "8937a80c78b7d681c1e6cf4b26b8877f91a5af833f503147fa87e22cc0d4b8d3"
+    },
+    {
+      "path": "research/experiments/EXP-LOCAL-EVAL003-CLI-20270101/001-brian2_single_neuron_v1/runs.json.gz",
+      "sha256": "d80c76307047f2cf6f67e3100e97e58b61d51da6b0a6c0b4d0343f3b48ce85f3"
+    },
+    {
+      "path": "research/reports/cloud-import-20270101/LOCAL-EVAL003-CLI-20270101-TECHNICAL-REVIEW.json",
+      "sha256": "891660c0ec1faee04ae78865bd6895f15b152ee7804209c4d867a4d623b77290"
+    }
+  ],
+  "observations": {
+    "rows": 3,
+    "seeds": [
+      20001,
+      20002,
+      20003
+    ],
+    "max_abs_v": 99.58106769895082,
+    "max_abs_u": 13.995956927875636,
+    "spike_sequences_equal": [
+      false,
+      false,
+      false
+    ],
+    "conformance": [
+      false,
+      false,
+      false
+    ]
+  },
+  "limitations": [
+    "No universal model disproof; specific numerical semantics and reference",
+    "Same historical seeds, valid repeat not independent",
+    "Not EVAL006 local transition claim"
+  ],
+  "human_decision_question": "Accept scoped non-conformance as a valid negative result and require fixed source-bound numerical semantics before new comparison?",
+  "human_decision": null
+}

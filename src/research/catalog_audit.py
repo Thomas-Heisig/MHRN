@@ -13,8 +13,11 @@ from pathlib import Path
 
 from .registry import ResearchRegistry
 
-RQ_PATTERN = re.compile(r"\bRQ-[A-Z0-9]+(?:-[A-Z0-9]+)+\b")
-H_PATTERN = re.compile(r"\bH-[A-Z0-9]+(?:-[A-Z0-9]+)+\b")
+# A registered token can prefix an underscore-delimited preregistered
+# endpoint label. A plain word boundary backtracks and falsely truncates
+# the registered identifier at its last hyphen.
+RQ_PATTERN = re.compile(r"\bRQ-[A-Z0-9]+(?:-[A-Z0-9]+)+(?:\b|(?=_))")
+H_PATTERN = re.compile(r"\bH-[A-Z0-9]+(?:-[A-Z0-9]+)+(?:\b|(?=_))")
 _TEXT_SUFFIXES = {
     ".md",
     ".txt",

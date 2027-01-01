@@ -4,6 +4,9 @@
 
 > **Redaktionelle Einordnung 01.01.2027:** Die V38-Zahlen und die nachfolgenden Entwicklungsprioritäten sind der dokumentierte Stand vom 30.12.2026, keine aktuellen Live-Zähler. Neuere begrenzte Beobachtungen und weiterhin offene Grenzen stehen im [gesonderten Nachtrag vom 1. Januar](NACHTRAG_2027-01-01.md). Offizielle Edition 1.8 WIP und Frozen 1.5 bleiben unverändert.
 
+> **Wissenschaftlicher Review-Nachtrag 01.01.2027:** [Forschungssynthese, neun menschliche Entscheidungsereignisse zu acht Paketen und nächste Prüfungen](REVIEW_UND_FORSCHUNGSSYNTHESE_2027-01-01.md). Keine neue EVID-Promotion oder Veröffentlichung.
+
+
 Thomas Heisig (Autor der Ausgangsarbeit). KI-assistierte redaktionelle Neubearbeitung, fachliche Abnahme durch den Autor ausstehend. Stand des eingesehenen öffentlichen Integrationszweigs: `a72c38c984a7e1309599dddaa81b0df82d048b3b`. Die [aktuelle Edition 1.8](../CURRENT.md), ihre empirische Baseline 1.5 und die [Revisionsstufe vom 29. Dezember](../2026-12-29_recursive-epistemics_revision-candidate/README.md) bleiben unverändert. Dies ist ein prüfbarer Textentwurf, keine neue veröffentlichte Edition, kein wissenschaftlicher Lauf, kein Peer Review und keine Evidenzentscheidung.
 
 [Leseführung und Gesamtüberblick](README.md) · [Themen und sämtliche RQs/H/Claims](THEMENREGISTER.md) · [Abschnittsnachweis der 340 Originalüberschriften](KAPITELNACHWEIS.md) · [Begriffe und Instrumente](GLOSSAR.md) · [Wissenschaftliche Befunde und Grenzen](BEFUNDE.md)

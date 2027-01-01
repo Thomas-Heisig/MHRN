@@ -1,0 +1,23 @@
+{
+  "protocols": [
+    {
+      "id": "brian2_precision_diagnostic_v2",
+      "research_question": "RQ-EVAL-007",
+      "hypothesis": "H-EVAL-007-A",
+      "additional_hypotheses": ["H-EVAL-007-B"],
+      "preregistration": "preregistrations/operational/brian2_precision_diagnostic_v2.json",
+      "default_ticks": 1000,
+      "tick_aware": false,
+      "adapter_validated": false,
+      "execution_kind": "functional_experiment",
+      "local_authorization_required": true,
+      "execution_status": "REVIEW_READY_LOCAL_SOURCE_ENVIRONMENT_AUTHORIZATION_REQUIRED",
+      "treatments": ["local_common_state", "free_matched_legacy_envelope", "free_seeded_envelope", "common_predecessor_replay"],
+      "controls": ["native_self_repeat", "ordered_scalar_control", "phase_shift_negative_control", "threshold_edge_control"],
+      "snn_involved": true,
+      "direct_test_of_hypothesis": true,
+      "scientific_evidence": false,
+      "automatic_evidence_promotion": false
+    }
+  ]
+}

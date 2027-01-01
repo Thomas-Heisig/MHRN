@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "packet_id": "REVIEW-CAND-V82B-V84",
+  "title": "Native supervised association and overlap bound",
+  "source_commit": "3533c5271d30d62b0a3a676b12a6b52f45dc7714",
+  "rank": 2,
+  "human_review_status": "PENDING",
+  "human_review_required": true,
+  "scientific_evidence": false,
+  "automatic_evid_promotion": false,
+  "independent_external_review": false,
+  "prepared_by": "AI technical review",
+  "recommendation": "positive narrow result paired with strong negative boundary",
+  "existing_review_target": null,
+  "source_files": [
+    {
+      "path": "research/reports/cloud-import-20270101/LOCAL-V82B-20270101-COMPARISON.json",
+      "sha256": "15d1db915b83427491c9801d83ffdcdc9802700ff660881cc77e93879e7ae6a3"
+    },
+    {
+      "path": "research/reports/cloud-import-20270101/LOCAL-V82B-20270101-REVIEW.md",
+      "sha256": "10a30586a62f1dc0b7dfa1acb4e7523fe1b238809f995135b9b007482807fc17"
+    },
+    {
+      "path": "research/reports/cloud-import-20270101/LOCAL-V84-20270101-COMPARISON.json",
+      "sha256": "90dc949bd50626796cb92206675e7fce3c0696516443bc5c37f90816ce502e4c"
+    },
+    {
+      "path": "research/reports/cloud-import-20270101/LOCAL-V84-REVIEWER-RESULT-CARD-20270101.md",
+      "sha256": "730f09041ce5a2960303351722633639bdcca08bfec28de174c88ad06567b076"
+    }
+  ],
+  "observations": {
+    "v82b": "12 seed groups; 48/48 complete, 240/240 heldout masked; five comparisons Holm p=.00244140625; no-learning/sham/initial silent; wrong weight permutation",
+    "v84": "25% overlap 240/240 masked, 48/48 full; 50% 0/240 masked, 0/48 full due multiple outputs; report posthoc unique template max all864"
+  },
+  "limitations": [
+    "Local vs cloud duplicate protocol with same seeds; no independent replication",
+    "Raw exact original/replica file bytes reported by committed comparisons but not independently readable in this checkout; validate local originals before human acceptance",
+    "Designed classes, labelled training, no unknown classes or autonomous Boolean learning",
+    "Conventional baseline can distinguish 50% overlap post hoc; native architecture limitation"
+  ],
+  "human_decision_question": "Do the observed positive 0/25% operating envelope and failure at 50% warrant a new preregistered inhibitory competition/model experiment, without extrapolating or promoting the existing result?",
+  "human_decision": null
+}

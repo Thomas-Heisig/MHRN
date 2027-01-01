@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "record_type": "owner_sighting_acknowledgement",
+  "artifact_path": "reports/human-review-20270101/REVIEW-CAND-V82B-V84.json",
+  "artifact_content_digest": "6d964fbe6cf068d774f35211fd1fc8b30a8455b9659f948f7227517526998d81",
+  "sighting_status": "ACKNOWLEDGED",
+  "acknowledged_by": "Thomas Heisig",
+  "acknowledged_at": "2027-01-01T11:15:32+00:00",
+  "decision_literal": "Nur menschlich gesichtet",
+  "decision_source": {
+    "channel": "private owner confirmation",
+    "timestamp": "2027-01-01T12:15:32+01:00",
+    "source_confirmation_sha256": "c2edb02501b1852e78b2d16ac2a5d5a2901967838429e997757a2559878edef5",
+    "fingerprint_scope": "SHA-256 of canonical private source record, literal decision and original reviewed packet SHA; private locators are omitted. Not a digital signature."
+  },
+  "recorded_by": "AI assistant on explicit instruction of the owner; transcription, not reviewer authorship",
+  "scientific_interpretation_decision": null,
+  "scientific_review_pending": true,
+  "human_review_completed_for_this_interpretation": false,
+  "scientific_evidence": false,
+  "automatic_evid_promotion": false,
+  "independent_external_review": false,
+  "signature": null,
+  "public_projection": {
+    "private_original_record_sha256": "76d348b61024adf6a9aba0bf1269f9f1549c38c852e84453714e2d5a64fecd82",
+    "private_original_packet_sha256": "6d964fbe6cf068d774f35211fd1fc8b30a8455b9659f948f7227517526998d81",
+    "redaction_scope": "Private conversation locators omitted; literal, date, stated scope, reviewer and scientific boundaries retained. Fingerprint binds the private source confirmation; no new signature or owner decision."
+  }
+}

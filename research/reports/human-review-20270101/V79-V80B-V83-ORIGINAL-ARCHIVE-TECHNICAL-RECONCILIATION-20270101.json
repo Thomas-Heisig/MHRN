@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "record_type": "read_only_original_archive_verification",
+  "scientific_evidence": false,
+  "automatic_evid_promotion": false,
+  "independent_external_review": false,
+  "new_experiment_run": false,
+  "scope": "Technical CPU scaling and persistence/self-parity only; no CUDA, intelligence, independent replication or autonomous learning",
+  "verification": [
+    {
+      "study": "V79",
+      "original_zip_sha256": "7ad1300b29655b5739d1fcf09ed0249b4735cafe092c71c28c58a916b5d06699",
+      "internal_member_digests_verified": 22,
+      "raw_runs_verified": 9,
+      "native_steps": 288,
+      "neuron_updates": 14880000,
+      "max_neurons": 100000,
+      "max_synapses": 400000,
+      "scope_tolerances_pass": 6
+    },
+    {
+      "study": "V80",
+      "original_zip_sha256": "8573e1733fcf0a9720b0b481b5e120ecb92602ac7cee513d6d597ab3d9e92e0e",
+      "internal_member_digests_verified": 206,
+      "exact_restore_pairs": 12,
+      "native_returns": 2304,
+      "individual_file_receipts_verified": 144,
+      "max_neurons": 5000,
+      "max_synapses": 20000,
+      "all_missing_sidecar_rejected": true,
+      "nonempty_queue_pairs": 12
+    },
+    {
+      "study": "V83",
+      "original_zip_sha256": "cad2ff71664421b816eb6822f777cd3ffdb07b41a1fbf7467e0f667ce47bcdf1",
+      "internal_member_digests_verified": 39,
+      "exact_cpu_pairs": 20,
+      "native_steps": 40000,
+      "all_per_tick_spike_hashes_and_final_state_hashes_verified": true
+    }
+  ],
+  "public_projection": {
+    "private_original_record_sha256": "b01fb4fdf8afe1c6812bcf6b176054cc6511cb64477abee070641a8b4185b9fc",
+    "redaction_scope": "Only private archive locator(s) omitted. Content SHA-256, audit results and scientific scope unchanged."
+  }
+}

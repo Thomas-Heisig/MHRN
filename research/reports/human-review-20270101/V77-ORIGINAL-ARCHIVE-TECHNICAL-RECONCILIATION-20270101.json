@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "record_type": "read_only_original_archive_verification",
+  "study": "V77",
+  "original_archive_sha256": "22c957e7406cabf7a017545471e39df47d5391491c0dcda4abc964654a41690b",
+  "verified_internal_members": 206,
+  "verified_raw_arms": 192,
+  "native_steps": 12288,
+  "equal_wiring_exact_address_pairs": 48,
+  "matched_out_degree": 8,
+  "matched_weight": 20,
+  "matched_per_source_delays": [
+    1,
+    1,
+    2,
+    2,
+    3,
+    3,
+    4,
+    4
+  ],
+  "all_stimulus_matched": true,
+  "modularity_recomputed_from_edges_and_partitions": true,
+  "all_10_pairwise_raw_sign_flip_p_and_means_reproduced": true,
+  "mean_modularity": {
+    "128:geometry_2d": 0.6747243404388428,
+    "128:geometry_3d": 0.6139514048894247,
+    "128:geometry_4d": 0.5810604890187582,
+    "128:geometry_5d": 0.5252480109532675,
+    "128:random_graph": 0.18118703365325928,
+    "128:degree_preserving_shuffle": 0.1885372797648112,
+    "128:fixed5_on_2d": 0.5252480109532675,
+    "128:fixed5_on_permuted5d": 0.5252480109532675,
+    "512:geometry_2d": 0.7289334957798322,
+    "512:geometry_3d": 0.6660580237706503,
+    "512:geometry_4d": 0.6230639790495237,
+    "512:geometry_5d": 0.5821892296274503,
+    "512:random_graph": 0.19164396077394485,
+    "512:degree_preserving_shuffle": 0.19268565624952316,
+    "512:fixed5_on_2d": 0.5821892296274503,
+    "512:fixed5_on_permuted5d": 0.5821892296274503
+  },
+  "comparisons": [
+    {
+      "size": 128,
+      "control": "geometry_2d",
+      "mean_difference": -0.14947632948557535,
+      "exact_sign_flip_p": 0.00048828125
+    },
+    {
+      "size": 128,
+      "control": "geometry_3d",
+      "mean_difference": -0.08870339393615723,
+      "exact_sign_flip_p": 0.00048828125
+    },
+    {
+      "size": 128,
+      "control": "geometry_4d",
+      "mean_difference": -0.05581247806549072,
+      "exact_sign_flip_p": 0.00048828125
+    },
+    {
+      "size": 128,
+      "control": "random_graph",
+      "mean_difference": 0.3440609773000081,
+      "exact_sign_flip_p": 0.00048828125
+    },
+    {
+      "size": 128,
+      "control": "degree_preserving_shuffle",
+      "mean_difference": 0.33671073118845624,
+      "exact_sign_flip_p": 0.00048828125
+    },
+    {
+      "size": 512,
+      "control": "geometry_2d",
+      "mean_difference": -0.1467442661523819,
+      "exact_sign_flip_p": 0.00048828125
+    },
+    {
+      "size": 512,
+      "control": "geometry_3d",
+      "mean_difference": -0.08386879414319992,
+      "exact_sign_flip_p": 0.00048828125
+    },
+    {
+      "size": 512,
+      "control": "geometry_4d",
+      "mean_difference": -0.040874749422073364,
+      "exact_sign_flip_p": 0.00048828125
+    },
+    {
+      "size": 512,
+      "control": "random_graph",
+      "mean_difference": 0.39054526885350543,
+      "exact_sign_flip_p": 0.00048828125
+    },
+    {
+      "size": 512,
+      "control": "degree_preserving_shuffle",
+      "mean_difference": 0.3895035733779271,
+      "exact_sign_flip_p": 0.00048828125
+    }
+  ],
+  "scope": "Exploratory 128/512-neuron geometric construction; not general refutation of 5D; no independent replication, no new scientific run.",
+  "scientific_evidence": false,
+  "automatic_evid_promotion": false,
+  "independent_external_review": false,
+  "public_projection": {
+    "private_original_record_sha256": "792e91a75605845636d140a707f10e0c99d50ef84b6588c514e02351099ba583",
+    "redaction_scope": "Only private archive locator(s) omitted. Content SHA-256, audit results and scientific scope unchanged."
+  }
+}

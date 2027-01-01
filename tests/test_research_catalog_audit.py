@@ -71,3 +71,28 @@ def test_materialized_document_inventories_are_not_citation_sources(
     assert [r.path for r in audit.hypothesis_references] == [
         "research/notes/RESEARCH_CATALOG.json"
     ]
+
+
+def test_underscore_endpoint_labels_preserve_complete_registry_ids(
+    tmp_path: Path,
+) -> None:
+    registry_dir = tmp_path / "research" / "registry"
+    _write(
+        registry_dir / "questions.yaml",
+        "- id: RQ-TEST-001\n  domain: Test\n  question: Registered?\n  relevance: test\n  hypotheses: [H-TEST-001-A]\n  status: open\n",
+    )
+    _write(
+        registry_dir / "hypotheses.yaml",
+        "- id: H-TEST-001-A\n  research_question: RQ-TEST-001\n  hypothesis: Registered hypothesis\n",
+    )
+    _write(
+        tmp_path / "research" / "protocols" / "fixture.json",
+        '{"endpoints": ["H-TEST-001-A_local_replay", "RQ-TEST-001_scope", "H-MISSING-001_unregistered"]}',
+    )
+    audit = audit_research_catalog(tmp_path)
+    assert audit.missing_questions == ()
+    assert audit.missing_hypotheses == ("H-MISSING-001",)
+    assert {r.identifier for r in audit.hypothesis_references} == {
+        "H-TEST-001-A",
+        "H-MISSING-001",
+    }

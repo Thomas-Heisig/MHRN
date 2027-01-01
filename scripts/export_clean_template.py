@@ -105,7 +105,11 @@ DANGEROUS_SUFFIXES = {
     ".gz",
     ".whl",
 }
-REGISTRY = re.compile(r"research/registry/(questions|hypotheses)(?:\.[a-z_]+)?\.yaml")
+# The exact prospective V2 definition suffix is allowed, not arbitrary
+# numeric/hyphenated research reports or historical response collections.
+REGISTRY = re.compile(
+    r"research/registry/(questions|hypotheses)(?:\.(?:[a-z_]+|eval003-precision-v2))?\.yaml"
+)
 SOURCE_REGISTRY = re.compile(r"research/registry/sources(?:\.[a-z_]+)?\.yaml")
 
 
@@ -379,6 +383,7 @@ def reset_preregistration(path: str, data: bytes) -> bytes:
             for key, child in list(fields.items()):
                 if key in {
                     "execution_authorized",
+                    "plan_owner_approved",
                     "scientific_evidence",
                     "automatic_evidence_promotion",
                 }:
@@ -439,6 +444,7 @@ def reset_preregistration(path: str, data: bytes) -> bytes:
         elif before != after:
             authority = path_parts[-1] in {
                 "execution_authorized",
+                "plan_owner_approved",
                 "scientific_evidence",
                 "automatic_evidence_promotion",
             } or path_parts[-2:] == ("execution", "authorized")

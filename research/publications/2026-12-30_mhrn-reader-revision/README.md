@@ -4,6 +4,9 @@
 
 > **Redaktionelle Einordnung 01.01.2027:** Die V38-Zahlen und die nachfolgenden Entwicklungsprioritäten sind der dokumentierte Stand vom 30.12.2026, keine aktuellen Live-Zähler. Neuere begrenzte Beobachtungen und weiterhin offene Grenzen stehen im [gesonderten Nachtrag vom 1. Januar](NACHTRAG_2027-01-01.md). Offizielle Edition 1.8 WIP und Frozen 1.5 bleiben unverändert.
 
+> **Wissenschaftlicher Review-Nachtrag 01.01.2027:** [Forschungssynthese, neun menschliche Entscheidungsereignisse zu acht Paketen und nächste Prüfungen](REVIEW_UND_FORSCHUNGSSYNTHESE_2027-01-01.md). Keine neue EVID-Promotion oder Veröffentlichung.
+
+
 Eine Forschungsarbeit, zwei Hauptgegenstände: MHRN erforscht lernende spikende neuronale Systeme und die Bedingungen, unter denen überprüfbare Erkenntnisse über ein solches System entstehen. Die Software liefert Instrumente hierfür; ein bestandener Softwaretest ist keine wissenschaftliche Bestätigung einer Hypothese.
 
 Diese neue Leseführung verbindet die vollständige historische Arbeit, die sprachlich überarbeitete zusammenhängende Lesefassung, die Themen, wissenschaftliche Nebenstränge und die aktuelle technische Dokumentation. Der offizielle [Publikationspointer](../CURRENT.md) bleibt **Recursive Epistemics 1.8 WIP**; die [Frozen Baseline 1.5](../FROZEN_V1.5.md) und die frühere [Revisionsstufe vom 29. Dezember](../2026-12-29_recursive-epistemics_revision-candidate/README.md) bleiben erhalten. Diese Arbeitsrevision ist nicht veröffentlicht, nicht extern begutachtet und autorisiert keine neue Versuchsausführung.

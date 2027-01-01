@@ -722,6 +722,231 @@
       "citation": "cite_original_source_and_unapproved_revision_as_draft_only",
       "evidence_role": "interpretation_and_proposal_not_DATA_or_EVID",
       "rationale": "Separate dated editorial reader draft and a contextual observation note; official Edition 1.8 pointers, evidence, registry and historical data remain unchanged. No execution authorization, publication acceptance or automatic evidence promotion."
+    },
+    "research/reports/human-review-20270101": {
+      "kind": "owner_review_bundle_record",
+      "status": "experimental",
+      "authority": "owner_interpretation_or_provenance_record",
+      "mutability": "append_only_or_immutable_after_completion",
+      "citation": "cite_exact_packet_hash_and_owner_decision_event",
+      "evidence_role": "scoped_review_or_provenance_not_accepted_evidence",
+      "rationale": "Exact bound owner decisions about specific interpretation packets, separate sighting and provenance events; not independent external review, not new EVID, not a fabricated experiment. Public-safe projections omit private locator metadata, preserve original digest and literal/date/scope, and do not claim cryptographic signature."
+    },
+    "research/reports/human-review-20270101/REVIEW-CAND-V77.json": {
+      "kind": "ai_prepared_owner_review_packet",
+      "status": "experimental",
+      "authority": "interpretation_packet_not_human_decision",
+      "mutability": "append_only_or_immutable_after_completion",
+      "citation": "cite_exact_packet_and_underlying_artifact_digests",
+      "evidence_role": "interpretation_proposal_not_EVID_by_itself",
+      "rationale": "Original pending packet preserved; actual human response is separately bound."
+    },
+    "research/reports/human-review-20270101/REVIEW-CAND-V77.json.owner-interpretation.json": {
+      "kind": "report_level_owner_interpretation",
+      "status": "experimental",
+      "authority": "owner_scoped_interpretation_decision",
+      "mutability": "append_only_or_immutable_after_completion",
+      "citation": "cite_owner_event_and_exact_report_digest",
+      "evidence_role": "owner_interpretation_not_accepted_evidence",
+      "rationale": "Human acceptance of bounded report interpretation; not canonical experiment promotion or external replication. Public source confirmation fingerprint is a digest of original private record, not a signature."
+    },
+    "research/reports/human-review-20270101/REVIEW-CAND-V79-V80-V83.json": {
+      "kind": "ai_prepared_owner_review_packet",
+      "status": "experimental",
+      "authority": "interpretation_packet_not_human_decision",
+      "mutability": "append_only_or_immutable_after_completion",
+      "citation": "cite_exact_packet_and_underlying_artifact_digests",
+      "evidence_role": "interpretation_proposal_not_EVID_by_itself",
+      "rationale": "Original pending packet preserved; actual human response is separately bound."
+    },
+    "research/reports/human-review-20270101/REVIEW-CAND-V79-V80-V83.json.owner-interpretation.json": {
+      "kind": "report_level_owner_interpretation",
+      "status": "experimental",
+      "authority": "owner_scoped_interpretation_decision",
+      "mutability": "append_only_or_immutable_after_completion",
+      "citation": "cite_owner_event_and_exact_report_digest",
+      "evidence_role": "owner_interpretation_not_accepted_evidence",
+      "rationale": "Human acceptance of bounded report interpretation; not canonical experiment promotion or external replication. Public source confirmation fingerprint is a digest of original private record, not a signature."
+    },
+    "research/reports/human-review-20270101/REVIEW-CAND-V82B-V84.json": {
+      "kind": "ai_prepared_owner_review_packet",
+      "status": "experimental",
+      "authority": "interpretation_packet_not_human_decision",
+      "mutability": "append_only_or_immutable_after_completion",
+      "citation": "cite_exact_packet_and_underlying_artifact_digests",
+      "evidence_role": "interpretation_proposal_not_EVID_by_itself",
+      "rationale": "Original pending packet preserved; actual human response is separately bound."
+    },
+    "research/reports/human-review-20270101/REVIEW-CAND-V82B-V84.json.owner-interpretation.json": {
+      "kind": "report_level_owner_interpretation",
+      "status": "experimental",
+      "authority": "owner_scoped_interpretation_decision",
+      "mutability": "append_only_or_immutable_after_completion",
+      "citation": "cite_owner_event_and_exact_report_digest",
+      "evidence_role": "owner_interpretation_not_accepted_evidence",
+      "rationale": "Human acceptance of bounded report interpretation; not canonical experiment promotion or external replication. Public source confirmation fingerprint is a digest of original private record, not a signature."
+    },
+    "research/reports/human-review-20270101/REVIEW-CAND-V82B-V84.json.owner-sighting.json": {
+      "kind": "owner_sighting_acknowledgement",
+      "status": "historical",
+      "authority": "owner_acknowledgement_record",
+      "mutability": "append_only_or_immutable_after_completion",
+      "citation": "cite_owner_sighting_event_and_packet_digest",
+      "evidence_role": "sighting_only_not_interpretation_acceptance_or_EVID",
+      "rationale": "Original sighting preserved as historical event; later explicit decision is a separate document, not a retroactive change. Public source confirmation fingerprint is a digest of original private record, not a signature."
+    },
+    "research/reports/human-review-20270101/REVIEW-HIST-EVID18.json": {
+      "kind": "privacy_redacted_review_packet_projection",
+      "status": "experimental",
+      "authority": "derived_rendering_of_immutable_reviewed_packet",
+      "mutability": "append_only_or_immutable_after_completion",
+      "citation": "cite_public_projection_digest_and_private_original_digest",
+      "evidence_role": "public_interpretation_projection_not_new_review_or_EVID",
+      "rationale": "Public-safe rendering omits only a private archive locator; original reviewed bytes preserved privately and original SHA explicitly bound. Not a new owner decision or evidence."
+    },
+    "research/reports/human-review-20270101/REVIEW-HIST-EVID18.json.owner-provenance.json": {
+      "kind": "owner_provenance_attestation",
+      "status": "experimental",
+      "authority": "historical_recovery_confirmation",
+      "mutability": "append_only_or_immutable_after_completion",
+      "citation": "cite_owner_event_exact_manifest_and_recovered_digest",
+      "evidence_role": "provenance_confirmation_not_new_scientific_review_or_EVID",
+      "rationale": "Separate historical byte-recovery confirmation; prior bounded interpretation unchanged. Public source confirmation fingerprint is a digest of original private record, not a signature."
+    },
+    "research/reports/human-review-20270101/REVIEW-HIST-EVID19.json": {
+      "kind": "ai_prepared_owner_review_packet",
+      "status": "experimental",
+      "authority": "interpretation_packet_not_human_decision",
+      "mutability": "append_only_or_immutable_after_completion",
+      "citation": "cite_exact_packet_and_underlying_artifact_digests",
+      "evidence_role": "interpretation_proposal_not_EVID_by_itself",
+      "rationale": "Original pending packet preserved; actual human response is separately bound."
+    },
+    "research/reports/human-review-20270101/REVIEW-HIST-EVID19.json.owner-confirmation.json": {
+      "kind": "historical_interpretation_confirmation",
+      "status": "experimental",
+      "authority": "owner_confirmation_of_prior_scoped_review",
+      "mutability": "append_only_or_immutable_after_completion",
+      "citation": "cite_historical_review_digest_and_owner_event",
+      "evidence_role": "prior_review_confirmation_not_new_EVID",
+      "rationale": "Does not supersede prior review or create a new scientific claim. Public source confirmation fingerprint is a digest of original private record, not a signature."
+    },
+    "research/reports/human-review-20270101/REVIEW-HIST-EVID20.json": {
+      "kind": "ai_prepared_owner_review_packet",
+      "status": "experimental",
+      "authority": "interpretation_packet_not_human_decision",
+      "mutability": "append_only_or_immutable_after_completion",
+      "citation": "cite_exact_packet_and_underlying_artifact_digests",
+      "evidence_role": "interpretation_proposal_not_EVID_by_itself",
+      "rationale": "Original pending packet preserved; actual human response is separately bound."
+    },
+    "research/reports/human-review-20270101/REVIEW-HIST-EVID20.json.owner-confirmation.json": {
+      "kind": "historical_interpretation_confirmation",
+      "status": "experimental",
+      "authority": "owner_confirmation_of_prior_scoped_review",
+      "mutability": "append_only_or_immutable_after_completion",
+      "citation": "cite_historical_review_digest_and_owner_event",
+      "evidence_role": "prior_review_confirmation_not_new_EVID",
+      "rationale": "Does not supersede prior review or create a new scientific claim. Public source confirmation fingerprint is a digest of original private record, not a signature."
+    },
+    "research/reports/human-review-20270101/V77-ORIGINAL-ARCHIVE-TECHNICAL-RECONCILIATION-20270101.json": {
+      "kind": "read_only_technical_reconciliation",
+      "status": "experimental",
+      "authority": "technical_review_record",
+      "mutability": "append_only_or_immutable_after_completion",
+      "citation": "cite_exact_original_archive_and_audit_digest",
+      "evidence_role": "technical_audit_not_new_DATA_or_EVID",
+      "rationale": "Checks existing archive bytes and derived observations; no simulation or independent replication performed."
+    },
+    "research/reports/human-review-20270101/V79-V80B-V83-ORIGINAL-ARCHIVE-TECHNICAL-RECONCILIATION-20270101.json": {
+      "kind": "read_only_technical_reconciliation",
+      "status": "experimental",
+      "authority": "technical_review_record",
+      "mutability": "append_only_or_immutable_after_completion",
+      "citation": "cite_exact_original_archive_and_audit_digest",
+      "evidence_role": "technical_audit_not_new_DATA_or_EVID",
+      "rationale": "Checks existing archive bytes and derived observations; no simulation or independent replication performed."
+    },
+    "research/reports/human-review-20270101/V82B-V84-ORIGINAL-ARCHIVE-TECHNICAL-RECONCILIATION-20270101.json": {
+      "kind": "read_only_technical_reconciliation",
+      "status": "experimental",
+      "authority": "technical_review_record",
+      "mutability": "append_only_or_immutable_after_completion",
+      "citation": "cite_exact_original_archive_and_audit_digest",
+      "evidence_role": "technical_audit_not_new_DATA_or_EVID",
+      "rationale": "Checks existing archive bytes and derived observations; no simulation or independent replication performed."
+    },
+    "research/experiments/EXP-LOCAL-EVAL002-CLI-20270101/reviews": {
+      "kind": "experiment_interpretation_review_packet",
+      "status": "experimental",
+      "authority": "experiment_scoped_interpretation_record",
+      "mutability": "append_only_or_immutable_after_completion",
+      "citation": "cite_experiment_id_packet_hash_and_owner_decision",
+      "evidence_role": "interpretation_review_state_not_accepted_evidence",
+      "rationale": "Original pending interpretation packet and explicit digest-bound owner response, separate from scientific EVID."
+    },
+    "research/experiments/EXP-LOCAL-EVAL002-CLI-20270101/reviews/REVIEW-CAND-EVAL002.json.review.json": {
+      "kind": "owner_experiment_artifact_interpretation_review",
+      "status": "experimental",
+      "authority": "owner_scoped_interpretation_decision",
+      "mutability": "append_only_or_immutable_after_completion",
+      "citation": "cite_exact_packet_digest_and_owner_event",
+      "evidence_role": "artifact_interpretation_review_not_accepted_evidence",
+      "rationale": "Canonical artifact-level interpretation decision; no automatic evidence promotion and no independent external review."
+    },
+    "research/experiments/EXP-LOCAL-EVAL003-CLI-20270101/reviews": {
+      "kind": "experiment_interpretation_review_packet",
+      "status": "experimental",
+      "authority": "experiment_scoped_interpretation_record",
+      "mutability": "append_only_or_immutable_after_completion",
+      "citation": "cite_experiment_id_packet_hash_and_owner_decision",
+      "evidence_role": "interpretation_review_state_not_accepted_evidence",
+      "rationale": "Original pending interpretation packet and explicit digest-bound owner response, separate from scientific EVID."
+    },
+    "research/experiments/EXP-LOCAL-EVAL003-CLI-20270101/reviews/REVIEW-CAND-EVAL003.json.review.json": {
+      "kind": "owner_experiment_artifact_interpretation_review",
+      "status": "experimental",
+      "authority": "owner_scoped_interpretation_decision",
+      "mutability": "append_only_or_immutable_after_completion",
+      "citation": "cite_exact_packet_digest_and_owner_event",
+      "evidence_role": "artifact_interpretation_review_not_accepted_evidence",
+      "rationale": "Canonical artifact-level interpretation decision; no automatic evidence promotion and no independent external review."
+    },
+    "research/notes/2027-01-01_eval003_precision_diagnosis": {
+      "kind": "approved_prospective_plan_and_retrospective_diagnostic",
+      "status": "experimental",
+      "authority": "read_only_diagnostic_and_prospective_approval_record",
+      "mutability": "append_only_or_immutable_after_completion",
+      "citation": "cite_exact_approved_plan_and_original_raw_digest",
+      "evidence_role": "diagnostic_or_planning_only_not_new_DATA_or_EVID",
+      "rationale": "Exact source documents of owner-approved prospective EVAL003-V2 plan and read-only diagnosis of earlier recorded negative data; no new run, no scientific evidence promotion and no release authorization."
+    },
+    "research/notes/2027-01-01_eval003_precision_diagnosis/audit_archived_eval003.py": {
+      "kind": "read_only_retrospective_audit_script",
+      "status": "experimental",
+      "authority": "technical_review_method",
+      "mutability": "immutable_after_review",
+      "citation": "cite_exact_script_digest_and_original_raw_digest",
+      "evidence_role": "retrospective_audit_method_not_new_DATA_or_EVID",
+      "rationale": "Pure read-only archived observations check; not a new experiment or automatically executable protocol."
+    },
+    "research/reports/EVID18-ORIGINAL-DATA-BYTE-RECOVERY-20270101.json": {
+      "kind": "historical_data_exact_byte_reconciliation",
+      "status": "experimental",
+      "authority": "historical_provenance_recovery_record",
+      "mutability": "append_only_or_immutable_after_completion",
+      "citation": "cite_original_manifest_and_recovered_digest",
+      "evidence_role": "provenance_confirmation_not_new_DATA_or_EVID",
+      "rationale": "Exact historical data-byte recovery preserves original semantic result and prior review. No experiment, new EVID or independent replication."
+    },
+    "research/reports/human-review-20270101/EVID18-RECOVERY-SOURCE-BRIDGE-20270101.json": {
+      "kind": "historical_review_packet_source_bridge",
+      "status": "experimental",
+      "authority": "historical_packet_provenance_bridge",
+      "mutability": "append_only_or_immutable_after_completion",
+      "citation": "cite_old_git_parent_and_recovered_manifest_digest",
+      "evidence_role": "provenance_bridge_not_new_DATA_or_EVID",
+      "rationale": "Retains historical immutable packet hashes while reconciling separately owner-approved exact original restoration. No retroactive review or evidence."
     }
   }
 }
