@@ -1,0 +1,76 @@
+{
+  "experiment_id": "EXP-LOCAL-EMB1000-20270101-006",
+  "experiment_status": "completed",
+  "ai_exposure": "none",
+  "ai_reproducibility": "R0",
+  "ai_protocol": {
+    "version": 1,
+    "bump_reason": "initial registration"
+  },
+  "causal_taint": "PURE",
+  "ai_interactions": [],
+  "causal_card": {
+    "classification": "PURE",
+    "interaction_ids": [],
+    "roles": []
+  },
+  "timestamp": "2027-01-01T14:29:39.833640",
+  "created_at": "2027-01-01T13:29:39.833666+00:00",
+  "git": {
+    "commit": "a83b5343be5d8e0d5f9031b91219eeacc371ab0d",
+    "dirty": false,
+    "branch": "HEAD"
+  },
+  "software": {
+    "python": "3.13.14",
+    "os": "Windows 11",
+    "brain5d_version": "0.7.0a1"
+  },
+  "simulation": {
+    "seeds": [
+      101,
+      102,
+      103
+    ],
+    "ticks": 1000
+  },
+  "artifacts": {
+    "raw_runs": "runs.json.gz"
+  },
+  "research_questions": [
+    "RQ-TIME-002"
+  ],
+  "hypotheses": [
+    "H-TIME-002-A"
+  ],
+  "config": {
+    "path": "configs/learning_experiment.yaml",
+    "sha256": "6f6cd457caf6216c286fee47ef03b529a0b496ed2dd53ee96b85d3b51e7b3a1c"
+  },
+  "validity": {
+    "valid": true,
+    "reason": null,
+    "runtime_error_count": 0,
+    "fatal_error_count": 0
+  },
+  "runtime_errors": [],
+  "research_run_mode": "EXPLORATORY",
+  "data_partitions": [],
+  "network_mode": "OFFLINE",
+  "provenance_digests": {
+    "code": "bc42e5ae2147ca080aef9ba26207ca3eeb7a0a3d9db3cf2c0dd8e2973bc713dd",
+    "config": "6f6cd457caf6216c286fee47ef03b529a0b496ed2dd53ee96b85d3b51e7b3a1c",
+    "prompt": "9aade1ef66a6c8b5bd1ceb86129cbd635d801b4040f0db9b985f64f35ee3b98e",
+    "data": "ceadfd98f0d864f9c76bfc1c206de55246a4d54a7a666d77192389d6ecaa16fa"
+  },
+  "source_freeze_sha": "fa074807fc74730c2b6a277f8741678eb73bd4ce74b1b00ab90fd4cba0c59484",
+  "results": {
+    "protocol": "embodied_timing_v1",
+    "run_count": 21,
+    "execution_status": "completed",
+    "ai_assisted_design": true,
+    "runtime_ai_calls": 0,
+    "pre_execution_source_digest": "bc42e5ae2147ca080aef9ba26207ca3eeb7a0a3d9db3cf2c0dd8e2973bc713dd",
+    "accepted_evidence": false
+  }
+}

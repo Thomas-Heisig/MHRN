@@ -1,0 +1,1 @@
+{"cpu_only": true, "elapsed_seconds": 1.1099637999996048, "peak_sampled_rss": 100892672, "protocol": "embodied_closed_loop_v1", "reason": "exit_zero", "returncode": 0, "scientific_evidence": false, "status": "completed"}
