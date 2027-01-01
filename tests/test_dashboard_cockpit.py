@@ -103,3 +103,46 @@ assert.equal(unchanged.release_readiness.overall, "not_ready");
         capture_output=True,
         text=True,
     )
+
+
+def test_capability_taxonomy_has_explicit_science_and_storage_homes() -> None:
+    source = (STATIC / "cockpit-navigation.js").read_text(encoding="utf-8")
+    groups = json.loads(source.split("Object.freeze(", 1)[1].split(");", 1)[0])
+    assert [g["id"] for g in groups] == [
+        "cockpit",
+        "simulation",
+        "being",
+        "research",
+        "review",
+        "playground",
+        "system",
+    ]
+    assert all("number" not in g for g in groups)
+    homes = {
+        key: group["id"]
+        for group in groups
+        for _, keys in group["sections"]
+        for key in keys
+    }
+    assert homes["old/science-cellmodel"] == "simulation"
+    assert homes["old/wesen-cognition"] == "being"
+    assert homes["old/dashboard-snapshot"] == homes["old/wesen-profile"] == "system"
+    assert homes["science/experiments"] == "research"
+    assert homes["review/inbox"] == "review"
+    assert homes["playground/pan"] == "playground"
+    quick = (STATIC / "quick-navigation.js").read_text(encoding="utf-8")
+    assert "COCKPIT_LAYOUT.map" in quick
+    css = (STATIC / "styles/mhrn.css").read_text(encoding="utf-8")
+    for token in (
+        "--ev-live",
+        "--ev-stale",
+        "--ev-unknown",
+        "--ev-not-evid",
+        "--ev-negative",
+        "--ev-gate-pass",
+    ):
+        assert token in css
+    assert "prefers-reduced-motion" in css and "focus-visible" in css
+    status = (STATIC / "components/capability-status.js").read_text(encoding="utf-8")
+    assert "apiPost" not in status and 'method: "POST"' not in status
+    assert "ciPresentation(gate)" in status

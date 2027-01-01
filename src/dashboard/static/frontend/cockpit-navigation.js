@@ -2,19 +2,19 @@
 export const COCKPIT_LAYOUT = Object.freeze([
   {
     "id": "cockpit",
-    "number": "01",
-    "label": "Cockpit",
-    "subtitle": "Übersicht & nächste Schritte",
+    "label": "Lagebild",
+    "labelEn": "Situation overview",
+    "subtitle": "Systemstatus & nächste Schritte",
     "default": "dashboard/overview",
     "sections": [
       [
-        "Übersicht",
+        "Lagebild",
         [
           "dashboard/overview"
         ]
       ],
       [
-        "Ansichten & Werkzeuge",
+        "Funktionsübersicht",
         [
           "old/overview"
         ]
@@ -22,71 +22,25 @@ export const COCKPIT_LAYOUT = Object.freeze([
     ]
   },
   {
-    "id": "system",
-    "number": "02",
-    "label": "System & Steuerung",
-    "subtitle": "Betrieb, Konfiguration",
-    "default": "control/overview",
+    "id": "simulation",
+    "label": "Simulation & Lernen",
+    "labelEn": "Simulation & learning",
+    "subtitle": "Neuronen, Dynamik, Plastizität",
+    "default": "old/science-network",
     "sections": [
-      [
-        "Betrieb",
-        [
-          "control/overview",
-          "dashboard/sysinfo",
-          "old/dashboard-vitals",
-          "control/console",
-          "old/control-runtime",
-          "old/dashboard-snapshot"
-        ]
-      ],
-      [
-        "Einstellungen",
-        [
-          "settings/overview",
-          "settings/appearance",
-          "settings/ai",
-          "settings/integrations",
-          "settings/boundaries",
-          "settings/network"
-        ]
-      ],
-      [
-        "Parameter & Freigaben",
-        [
-          "settings/parameters",
-          "old/control-snn",
-          "old/control-recurrent"
-        ]
-      ]
-    ]
-  },
-  {
-    "id": "being",
-    "number": "03",
-    "label": "Wesen & Netzwerk",
-    "subtitle": "Körper, Neuronen, Lernen",
-    "default": "wesen/overview",
-    "sections": [
-      [
-        "Körper & Embodiment",
-        [
-          "wesen/overview",
-          "old/wesen-live",
-          "old/wesen-anatomy",
-          "old/wesen-connections",
-          "old/wesen-pipeline",
-          "old/wesen-clock",
-          "old/wesen-self",
-          "old/dashboard-organs"
-        ]
-      ],
       [
         "Netzwerk & Dynamik",
         [
           "old/science-network",
-          "old/science-cellmodel",
           "old/science-dynamics",
           "old/science-inspect",
+          "old/dashboard-vitals"
+        ]
+      ],
+      [
+        "Zellmodelle & SNN",
+        [
+          "old/science-cellmodel",
           "old/science-snn",
           "old/science-recurrent",
           "old/wesen-neuron",
@@ -95,108 +49,75 @@ export const COCKPIT_LAYOUT = Object.freeze([
         ]
       ],
       [
-        "Gedächtnis, Kognition & Struktur",
+        "Plastizität & Struktur",
         [
-          "old/dashboard-memory",
           "old/dashboard-structure",
           "control/structural",
-          "old/wesen-cognition",
-          "old/wesen-profile"
+          "old/control-snn",
+          "old/control-recurrent"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "being",
+    "label": "Körper & Umwelt",
+    "labelEn": "Body & environment",
+    "subtitle": "Sensorik, I/O, Kognition mit Status",
+    "default": "wesen/overview",
+    "sections": [
+      [
+        "Körper & Beobachtung",
+        [
+          "wesen/overview",
+          "old/wesen-live",
+          "old/wesen-anatomy",
+          "old/wesen-clock"
         ]
       ],
       [
-        "Symbiosis & Gateways",
+        "Sensoren & Signalkanäle",
         [
+          "old/wesen-connections",
+          "old/wesen-pipeline",
           "old/wesen-symbiosis",
           "old/wesen-gateways"
+        ]
+      ],
+      [
+        "Kognition & Selbstmodell",
+        [
+          "old/wesen-self",
+          "old/wesen-cognition"
         ]
       ]
     ]
   },
   {
     "id": "research",
-    "number": "04",
-    "label": "Forschung & Evidenz",
-    "subtitle": "Fragen, Experimente, DATA",
+    "label": "Forschung",
+    "labelEn": "Research",
+    "subtitle": "Fragen, Protokolle, Läufe, Daten",
     "default": "science/overview",
     "sections": [
       [
-        "Forschungsstand",
+        "Fragen & Protokolle",
         [
           "science/overview",
-          "old/science-registry",
-          "release/science"
+          "old/science-registry"
         ]
       ],
       [
-        "Messung & Analyse",
+        "Läufe & Evidenz",
         [
+          "science/experiments",
+          "old/control-experiments",
           "science/observatory",
           "old/science-data"
         ]
       ],
       [
-        "Experimente",
-        [
-          "science/experiments",
-          "old/control-experiments"
-        ]
-      ]
-    ]
-  },
-  {
-    "id": "review",
-    "number": "05",
-    "label": "Review & Ethik",
-    "subtitle": "Menschen, Methoden, Grenzen",
-    "default": "review/overview",
-    "sections": [
-      [
-        "Entscheidungen",
-        [
-          "review/overview",
-          "review/inbox",
-          "review/ai"
-        ]
-      ],
-      [
-        "Externe Prüfung & Ethik",
-        [
-          "review/external",
-          "review/portal",
-          "review/method"
-        ]
-      ]
-    ]
-  },
-  {
-    "id": "development",
-    "number": "06",
-    "label": "Entwicklung & Dokumente",
-    "subtitle": "Release, Dateien, Publikation",
-    "default": "release/overview",
-    "sections": [
-      [
-        "Entwicklung & Gate",
-        [
-          "release/overview",
-          "release/gate",
-          "release/releases",
-          "release/preview",
-          "release/timeline",
-          "release/development",
-          "release/documents"
-        ]
-      ],
-      [
-        "Dateien & Dokumente",
-        [
-          "files/overview",
-          "files/browse"
-        ]
-      ],
-      [
-        "Publikation & Open Science",
+        "Wissenschaftliche Arbeit",
         [
           "release/publication",
           "publication/overview",
@@ -209,10 +130,43 @@ export const COCKPIT_LAYOUT = Object.freeze([
     ]
   },
   {
+    "id": "review",
+    "label": "Prüfung & Grenzen",
+    "labelEn": "Verification & boundaries",
+    "subtitle": "Review, Gates, negative Befunde",
+    "default": "review/overview",
+    "sections": [
+      [
+        "Methoden & Entscheidungen",
+        [
+          "review/overview",
+          "review/inbox",
+          "review/ai",
+          "review/method"
+        ]
+      ],
+      [
+        "Externe Prüfung",
+        [
+          "review/external",
+          "review/portal"
+        ]
+      ],
+      [
+        "Gates & Freigabestatus",
+        [
+          "release/overview",
+          "release/gate",
+          "release/science"
+        ]
+      ]
+    ]
+  },
+  {
     "id": "playground",
-    "number": "07",
-    "label": "Experimentierlabor",
-    "subtitle": "Modelle, Rückkopplung, Testläufe",
+    "label": "Werkstatt",
+    "labelEn": "Workshop",
+    "subtitle": "Explorativ · Modelle, PAN, CUDA",
     "default": "playground/overview",
     "sections": [
       [
@@ -224,7 +178,7 @@ export const COCKPIT_LAYOUT = Object.freeze([
         ]
       ],
       [
-        "PAN, Rückkopplung & Rechenbackend",
+        "PAN, Feedback & Rechenbackend",
         [
           "playground/pan",
           "playground/cuda",
@@ -236,6 +190,57 @@ export const COCKPIT_LAYOUT = Object.freeze([
         [
           "playground/run",
           "playground/sessions"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "system",
+    "label": "Betrieb & Bestand",
+    "labelEn": "Operations & assets",
+    "subtitle": "Steuerung, Speicher, Profile, Dateien",
+    "default": "control/overview",
+    "sections": [
+      [
+        "Betrieb & Konsole",
+        [
+          "control/overview",
+          "control/console",
+          "old/control-runtime",
+          "dashboard/sysinfo",
+          "old/dashboard-organs"
+        ]
+      ],
+      [
+        "Speicher & Profile",
+        [
+          "old/dashboard-snapshot",
+          "old/dashboard-memory",
+          "old/wesen-profile"
+        ]
+      ],
+      [
+        "Einstellungen",
+        [
+          "settings/overview",
+          "settings/appearance",
+          "settings/ai",
+          "settings/integrations",
+          "settings/boundaries",
+          "settings/network",
+          "settings/parameters"
+        ]
+      ],
+      [
+        "Dateien & Entwicklung",
+        [
+          "files/overview",
+          "files/browse",
+          "release/releases",
+          "release/preview",
+          "release/timeline",
+          "release/development",
+          "release/documents"
         ]
       ]
     ]
@@ -276,7 +281,7 @@ export function buildCockpitRegistry(areas) {
   // Fail closed on authority, but keep any newly registered view discoverable.
   // CI requires this fallback to remain empty: new modules need a reviewed home.
   const unmapped = [...all.keys()].filter((key) => !used.has(key));
-  unmapped.forEach((key) => entries.push({ ...all.get(key), key, group: "development", groupLabel: "Entwicklung & Dokumente", section: "Noch nicht eingeordnet" }));
+  unmapped.forEach((key) => entries.push({ ...all.get(key), key, group: "system", groupLabel: "Betrieb & Bestand", section: "Noch nicht eingeordnet" }));
   return { entries, unmapped, groups: COCKPIT_LAYOUT };
 }
 

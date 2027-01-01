@@ -132,6 +132,7 @@ from .observation_identity import (
     invalidate_observation_generation,
     native_observation_generation,
 )
+from .openapi_contract import build_openapi_contract
 from .operator_bridge import OperatorBridge
 from .playground_api import (
     PlaygroundBusyError,
@@ -394,6 +395,10 @@ class DashboardRequestHandler(BaseHTTPRequestHandler):
             # ----------------------------------------------------------------
             # Playground API — non-canonical, non-evidential
             # ----------------------------------------------------------------
+
+            if path in {"/openapi.json", "/api/openapi.json"}:
+                self._send_json(build_openapi_contract())
+                return
 
             if path.startswith("/api/model-lab/"):
                 if not self._model_lab_local_only():
