@@ -8,9 +8,8 @@
   "gate": "pending",
   "as_of": "2027-01-01",
   "milestone_status": "alpha7_1_scoped_source_release_candidate_pending_verification",
-  "release_blockers": 2,
+  "release_blockers": 1,
   "release_blocker_details": [
-    "Verify actual Alpha.10 Main publication and tag before grafting this candidate onto the published predecessor.",
     "Complete exact next-source Develop and Main CI, trusted verification refresh and independently verify the Clean export; obtain release authorization. Unrestricted distribution remains blocked separately."
   ],
   "scope": [
@@ -24,9 +23,10 @@
     "Validation-only restricted model description and units contract, bounded optional resource observation, prospective EVAL003-V2 precision diagnostic with one-use local authorization"
   ],
   "completed": [
-    "Reviewed optional code changes grafted privately on exact verified Alpha.10 code candidate 14fca5de113b6f1ffdb17ea8017f1d061910b5fe. This is not a publication or source verification of the new version.",
+    "Reviewed optional code changes grafted privately on exact verified Alpha.10 code candidate 14fca5de113b6f1ffdb17ea8017f1d061910b5fe. The published predecessor tag matches the exact merged Main ancestor; this is not source verification of the new version.",
     "Existing Alpha.10 verification receipts retained byte-identically as historical records for their own source; they are not current Alpha.1 verification.",
-    "Existing published Alpha.9 release, DOI and publication records remain historical and unchanged."
+    "Existing published Alpha.9 release, DOI and publication records remain historical and unchanged.",
+    "Actual Alpha.10 Main/tag 9411537c, post-merge CI 53136502448, GitHub prerelease and version DOI 10.5281/zenodo.25866616 verified independently."
   ],
   "open": [
     "complete remaining Human Reviews including EXP-GEN-0041 and EXP-S6-SEM-CL-003 without automatic EVID promotion",
@@ -62,7 +62,7 @@
     "novelty_claim": "requires_prior_art_review"
   },
   "research_boundary": "Engineering implementation, technical verification, UI/API availability and DATA collection are not equivalent to scientific EVID. Scientific maturity is tracked independently through registered questions, frozen protocols, source-bound DATA, human-reviewed EVID, independent replication and attribution. No stage score establishes AGI, consciousness, sentience or biological equivalence.",
-  "note": "Private development candidate only. Alpha.10 predecessor candidate is verified for its scoped source, but actual predecessor publication must be independently established before final graft. This new source has no current trusted CI receipt or tag, release or DOI. Unrestricted distribution is not authorized, and scientific EVID and independent replication boundaries remain unchanged.",
+  "note": "Unpublished development candidate. Alpha.10 predecessor publication/tag and DOI are verified. This new source has no current trusted source-bound verification receipt or tag/release/DOI. Unrestricted distribution is not authorized, and scientific EVID and independent replication boundaries remain unchanged.",
   "target_tag": "v0.7.0-alpha.1",
   "publish_requested": false,
   "release_type": "pre-release",
@@ -87,7 +87,11 @@
       "source_freeze_commit": "17c3dea2ee28c5c620a272dcb45f2d4e8eddd3ab",
       "verified_develop_ci_run": 53131142138,
       "verification_refresh_run": 53133531393,
-      "publication": "not_verified_in_this_candidate"
+      "publication": "published_verified",
+      "tag_commit": "9411537cb83c67419003620b800a8afca039dc2c",
+      "tag": "v0.6.0-alpha.10",
+      "doi": "10.5281/zenodo.25866616",
+      "post_merge_ci_run": 53136502448
     }
   },
   "scientific_state": {
@@ -114,10 +118,10 @@
     "orcid": "0009-0002-9589-1872",
     "release_type": "pre-release",
     "previous_verified_release": {
-      "tag": "v0.6.0-alpha.9",
-      "doi": "10.5281/zenodo.25792552",
-      "source_freeze_commit": "cfa75d5150309a6ddc82463ab3d9275d1241f11e",
-      "tag_commit": "cd2f242636b85256c2de35467c7a684fa70f7309"
+      "tag": "v0.6.0-alpha.10",
+      "doi": "10.5281/zenodo.25866616",
+      "source_freeze_commit": "17c3dea2ee28c5c620a272dcb45f2d4e8eddd3ab",
+      "tag_commit": "9411537cb83c67419003620b800a8afca039dc2c"
     }
   },
   "date": "2027-01-01",

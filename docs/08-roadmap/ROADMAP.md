@@ -2,10 +2,10 @@
 
 **Canonical roadmap for active `develop`; `main` is release-only**  
 **Baseline:** `mhrn-core 0.7.0a1` (private development candidate, not released)
-**Published baseline:** `mhrn-core 0.6.0a9`
+**Published baseline:** `mhrn-core 0.6.0a10`
 **Updated:** 2027-01-01
 
-**0.7 Alpha.1 candidate:** guided workspace, research network/Git links, honest catalog and owner-decision display, model units, bounded resource observation and prospective precision diagnostics are privately consolidated. Publication of verified Alpha.10 and fresh current-source CI/verification remain separate gates. No formal new experiment or EVID is implied.
+**0.7 Alpha.1 candidate:** guided workspace, research network/Git links, honest catalog and owner-decision display, model units, bounded resource observation and prospective precision diagnostics are privately consolidated. Alpha.10 predecessor publication is verified; fresh current-source CI/verification remains a separate gate. No formal new experiment or EVID is implied.
 
 **Status correction:** the 2026-12-29 hardware acceptance documents bounded
 RTX 3060 engineering passes. They do not update the 2026-10-17 Alpha.8 release

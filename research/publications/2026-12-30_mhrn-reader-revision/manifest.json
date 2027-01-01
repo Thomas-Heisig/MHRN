@@ -31,7 +31,7 @@
     "prior_revision_output_files": 24
   },
   "entry_point_sha256": {
-    "README.md": "d7265c2a006fe038636c19cf8eb8f18a9490fa7af7eddf23946e3fb7ada30743",
+    "README.md": "10e8d46406df2ff1e790ee458b49bf9964b528048cd006a3fff1dba0a5329182",
     "docs/README.md": "7a4f340085ad84975e989089a3dcd8404ac9b4bdf86123f434906b376d05238a",
     "research/README.md": "00fe787b48446fb0bd885e400275a28a7576cad0c4927c3cc22720a338afd786",
     "research/publications/README.md": "2c06a86e34e585d41d88e342c28b0d9a6a95645031f6fbf6f68000ec59533f0a"
@@ -221,6 +221,13 @@
       "public_EVID18_packet_sha256": "e49a2646260605ef3cb27be4c9ef9e10685de21721b1afc4f446fdae2650adb0",
       "private_original_packet_preserved": true,
       "new_evidence": 0
+    },
+    "release_predecessor_navigation_update": {
+      "previous_reader_manifest_sha256": "a8c504608178f3538ce05cb85258c7375652f13269f7c55c15ee96267771cefc",
+      "previous_root_readme_sha256": "d7265c2a006fe038636c19cf8eb8f18a9490fa7af7eddf23946e3fb7ada30743",
+      "source_code_candidate": "7469fca6afe29304d0223685a272dd9eb82bffa4",
+      "source_code_tree": "e7721cd3a4964e9b491710606d9ecead3a22cbfe",
+      "scope": "Refresh current navigation receipt for exact Alpha10 published predecessor record; no change to scientific DATA, reviewed packets, EVID, or manuscript."
     }
   }
 }

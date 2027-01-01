@@ -18,17 +18,17 @@ test('actual public register is loaded on demand, private fields absent, no oper
   expect(hits).toHaveLength(0);
   await page.locator('[data-quick-page="networks"]').click();
   const panel=page.locator(selector);
-  await expect(panel).toContainText('0.6.0-alpha.9');
-  await expect(panel).toContainText('25792552');
+  await expect(panel).toContainText('0.6.0-alpha.10');
+  await expect(panel).toContainText('25866616');
   await expect(panel).toContainText('paused');
   await expect(panel).toContainText('Current session: not checked');
   await expect(panel.locator('a[href="https://orcid.org/0009-0002-9589-1872"]')).toHaveCount(2);
   await expect(panel.locator('a[href="https://github.com/Thomas-Heisig/MHRN/pulls"]')).toBeVisible();
   await expect(panel.locator('a[href="https://neurostars.org/u/thomasheisig/summary"]')).toHaveCount(2);
-  await expect(panel.locator('a[href="https://doi.org/10.5281/zenodo.25792552"]').first()).toHaveAttribute('rel','noopener noreferrer');
+  await expect(panel.locator('a[href="https://doi.org/10.5281/zenodo.25866616"]').first()).toHaveAttribute('rel','noopener noreferrer');
   const data=await (await request.get(BASE+endpoint.slice(1))).json();
   expect(data.read_only).toBe(true);
-  expect(data.networks).toHaveLength(24);expect(data.citable_objects).toHaveLength(6);
+  expect(data.networks).toHaveLength(24);expect(data.citable_objects).toHaveLength(7);
   expect(JSON.stringify(data)).not.toContain('HF_TOKEN');
   expect(JSON.stringify(data)).not.toContain('account_action_required');
   expect((await request.get(BASE+endpoint.slice(1)+'?path=../../secret')).status()).toBe(404);
@@ -72,7 +72,7 @@ test('local source receipt is separate from archived registry SHA and expires wi
   await page.locator('#mhrn-quick-access').click();
   await page.locator('[data-quick-page="networks"]').click();
   const panel=page.locator(selector);
-  await expect(panel).toContainText('0.6.0-alpha.9');
+  await expect(panel).toContainText('0.6.0-alpha.10');
   const result=await page.evaluate(()=>{
     const source=document.querySelector('.quick-network-source');
     const fresh={source:'live_backend',source_freeze:{current_commit:'a'.repeat(40)}};
@@ -85,7 +85,7 @@ test('local source receipt is separate from archived registry SHA and expires wi
     return {live,focused,stale:source.innerText};
   });
   expect(result.live).toContain('a'.repeat(40));
-  expect(result.live).not.toContain('cd2f242636b85256c2de35467c7a684fa70f7309');
+  expect(result.live).not.toContain('9411537cb83c67419003620b800a8afca039dc2c');
   expect(result.focused).toBe(true);
   expect(result.stale).toContain('No fresh local source receipt');
   expect(result.stale).not.toContain('a'.repeat(40));
