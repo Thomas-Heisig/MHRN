@@ -156,7 +156,9 @@ def _install_fixture(root: Path, monkeypatch: pytest.MonkeyPatch) -> list[int]:
     monkeypatch.setattr(execution, "reduce_seed_events", mock_reduce)
     monkeypatch.setattr(execution, "aggregate_seed_reports", aggregate)
 
-    def supervisor_parent(_root: Path, _identifier: str) -> None:
+    def supervisor_parent(
+        _root: Path, _identifier: str, _seed: int, _owner_pid: int
+    ) -> None:
         return None
 
     monkeypatch.setattr(local, "_parent_is_supervisor", supervisor_parent)
@@ -242,3 +244,171 @@ def test_complete_fixed_sequence_synthetic_not_evidence(
     assert result["independent_authorship_replication"] is False
     assert result["invalid_seeds"] == {}
     assert result["not_run_seeds"] == []
+
+
+def test_actual_supervisor_process_chain(tmp_path: Path) -> None:
+    """Real process ancestry through the production resource supervisor only.
+
+    This disposable CLI has the exact expected argv shape and invokes only the
+    ancestry validator, never _worker, owner authority or a numerical engine.
+    On Windows the installed venv creates the real redirector if applicable.
+    """
+    import json
+    import os
+    import subprocess
+    import sys
+
+    source = local._ROOT
+    # The disposable harness uses the pytest environment's installed modules.
+    # The real production command is still isolated and unchanged.
+    fixture_import_paths = [
+        entry for entry in sys.path if entry and Path(entry).is_dir()
+    ]
+    for scenario in ("valid", "wrong_owner", "wrong_worker_seed"):
+        folder = tmp_path / scenario
+        script = folder / "src/research/gen001_v2_local.py"
+        script.parent.mkdir(parents=True)
+        script.write_text(
+            f"""import json, os, sys
+from pathlib import Path
+sys.path.extend({fixture_import_paths!r})
+sys.path.insert(0, {str(source)!r})
+from src.research import gen001_v2_local as local
+from src.research.engineering_supervisor import supervise_cpu_child
+import psutil
+root = Path(__file__).resolve().parents[2]
+identifier = {EXPERIMENT!r}
+scenario = {scenario!r}
+seed = 95101
+if sys.argv[1] == "run":
+    owner = os.getpid() + (1 if scenario == "wrong_owner" else 0)
+    (root / "marker.txt").write_text(str(owner))
+    result = supervise_cpu_child(
+        [sys.executable, "-I", "-B", str(Path(__file__)), "_worker", identifier, str(seed)],
+        cwd=root, log_path=root / "worker.log", environment=dict(os.environ),
+        timeout_seconds=30, max_rss_bytes=1024**3,
+        min_free_ram_bytes=1, min_free_disk_bytes=1)
+    print(json.dumps(result))
+else:
+    worker = psutil.Process()
+    ancestry = []
+    parent = worker.parent()
+    while parent is not None and len(ancestry) < 2:
+        ancestry.append({{"pid": parent.pid, "exe": parent.exe(), "cmd": parent.cmdline()}})
+        parent = parent.parent()
+    print(json.dumps({{"worker_pid": worker.pid, "worker_exe": worker.exe(), "ancestry": ancestry}}), flush=True)
+    try:
+        local._parent_is_supervisor(root, identifier, seed + (1 if scenario == "wrong_worker_seed" else 0), int((root / "marker.txt").read_text()))
+    except ValueError as exc:
+        print(json.dumps({{"exception": type(exc).__name__, "reason": str(exc)}}), flush=True)
+        raise SystemExit(23)
+    print("ENGINEERING_ANCESTRY_OK", flush=True)
+""",
+            encoding="utf-8",
+        )
+        result = subprocess.run(
+            [sys.executable, "-I", "-B", str(script), "run", EXPERIMENT],
+            cwd=folder,
+            env=dict(os.environ),
+            capture_output=True,
+            text=True,
+            timeout=45,
+            check=False,
+        )
+        assert result.returncode == 0, result.stderr
+        report = json.loads(result.stdout)
+        log = (folder / "worker.log").read_text(encoding="utf-8")
+        assert report["scientific_evidence"] is False
+        assert report["cpu_only"] is True
+        assert report["peak_sampled_rss"] > 0
+        if scenario == "valid":
+            assert report["status"] == "completed", log
+            assert report["returncode"] == 0
+            assert "ENGINEERING_ANCESTRY_OK" in log
+            ancestor = json.loads(log.splitlines()[0])
+            owner_pid = int((folder / "marker.txt").read_text())
+            assert owner_pid in [entry["pid"] for entry in ancestor["ancestry"]]
+        else:
+            assert report["status"] == "failed", log
+            assert report["returncode"] == 23
+            assert "ENGINEERING_ANCESTRY_OK" not in log
+            refusal = json.loads(log.splitlines()[-1])
+            assert refusal == {
+                "exception": "ValueError",
+                "reason": (
+                    "worker lacks fixed local campaign supervisor parent or marker owner"
+                    if scenario == "wrong_owner"
+                    else "worker argv/cwd does not match fixed local command"
+                ),
+            }
+
+
+def test_exact_venv_redirector_guard(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Reject wrong executable, args, working directory, owner and extra hops."""
+    import sys
+
+    launcher = tmp_path / "venv/python.exe"
+    base = tmp_path / "base/python3.13.exe"
+    script = tmp_path / "src/research/gen001_v2_local.py"
+    preamble = [str(launcher), "-I", "-B", str(script)]
+    supervisor_cmd = [*preamble, "run", EXPERIMENT]
+    worker_cmd = [*preamble, "_worker", EXPERIMENT, "95101"]
+
+    class Process:
+        def __init__(
+            self,
+            pid: int,
+            argv: list[str],
+            executable: Path,
+            parent: Process | None = None,
+        ):
+            self.pid = pid
+            self.argv = argv
+            self.executable = executable
+            self.ancestor = parent
+            self.working_dir = tmp_path
+
+        def cmdline(self) -> list[str]:
+            return self.argv
+
+        def exe(self) -> str:
+            return str(self.executable)
+
+        def cwd(self) -> str:
+            return str(self.working_dir)
+
+        def parent(self) -> Process | None:
+            return self.ancestor
+
+    supervisor = Process(10, supervisor_cmd, base)
+    redirect = Process(11, worker_cmd, launcher, supervisor)
+    worker = Process(12, worker_cmd, base, redirect)
+    monkeypatch.setattr(sys, "executable", str(launcher))
+    monkeypatch.setattr(sys, "platform", "win32")
+    monkeypatch.setattr(local.psutil, "Process", lambda: worker)
+    local._parent_is_supervisor(tmp_path, EXPERIMENT, 95101, 10)
+    with pytest.raises(ValueError, match="marker owner"):
+        local._parent_is_supervisor(tmp_path, EXPERIMENT, 95101, 11)
+    redirect.executable = base
+    with pytest.raises(ValueError, match="redirector"):
+        local._parent_is_supervisor(tmp_path, EXPERIMENT, 95101, 10)
+    redirect.executable = launcher
+    redirect.argv = [*worker_cmd[:-1], "95102"]
+    with pytest.raises(ValueError, match="redirector"):
+        local._parent_is_supervisor(tmp_path, EXPERIMENT, 95101, 10)
+    redirect.argv = worker_cmd
+    redirect.working_dir = tmp_path / "wrong"
+    with pytest.raises(ValueError, match="redirector"):
+        local._parent_is_supervisor(tmp_path, EXPERIMENT, 95101, 10)
+    redirect.working_dir = tmp_path
+    redirect.ancestor = Process(13, worker_cmd, launcher, supervisor)
+    with pytest.raises(ValueError, match="marker owner"):
+        local._parent_is_supervisor(tmp_path, EXPERIMENT, 95101, 10)
+    redirect.ancestor = supervisor
+    monkeypatch.setattr(sys, "platform", "linux")
+    with pytest.raises(ValueError, match="redirector"):
+        local._parent_is_supervisor(tmp_path, EXPERIMENT, 95101, 10)
+    worker.ancestor = supervisor
+    local._parent_is_supervisor(tmp_path, EXPERIMENT, 95101, 10)
