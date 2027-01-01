@@ -8,6 +8,7 @@ import json
 import os
 import re
 import subprocess
+from contextlib import nullcontext
 from dataclasses import asdict, dataclass, replace
 from datetime import datetime, timezone
 from pathlib import Path
@@ -44,6 +45,11 @@ from src.research.connectome_governance import (
     guard_connectome_launch,
 )
 from src.research.data_v2 import prepare_research_data_v2
+from src.research.eval003_precision_contract import PROTOCOL as EVAL003_V2_PROTOCOL
+from src.research.eval003_precision_contract import QUESTION as EVAL003_V2_QUESTION
+from src.research.eval003_precision_contract import (
+    validate_budget as validate_eval003_v2_budget,
+)
 from src.research.experiment_recorder import ExperimentRecorder
 from src.research.experiment_summary import (
     write_detailed_experiment_summary,
@@ -60,6 +66,7 @@ from src.research.registry import REPO_ROOT, ResearchRegistry
 from src.research_assistant.airr import AIRRPipeline
 from src.research_assistant.assistant import AnalysisBackend
 
+from .experiment_resources import ExperimentResourceMonitor, workload_observation
 from .models import JSONValue
 
 
@@ -131,7 +138,9 @@ class ExperimentWorkflowService:
         self,
         research_root: Path,
         ai_backend: AnalysisBackend | None = None,
+        resource_monitor: ExperimentResourceMonitor | None = None,
     ) -> None:
+        self._resource_monitor = resource_monitor
         self._research_root = research_root
         self._ai_backend = ai_backend
 
@@ -141,6 +150,12 @@ class ExperimentWorkflowService:
         questions = question_facets(self._research_root, registry)
         operational = protocol_catalog(self._research_root)
         for protocol in operational:
+            if protocol.get("local_authorization_required") is True:
+                protocol["batch_governance_eligible"] = False
+                protocol["batch_governance_reason"] = (
+                    "Einmalige lokale Quellen-/Umgebungsfreigabe und Einzelstart erforderlich; kein Gruppenlauf."
+                )
+                continue
             try:
                 guard_cognition_launch(
                     self._research_root,
@@ -378,6 +393,10 @@ class ExperimentWorkflowService:
         if not all(isinstance(item, str) and item for item in selection_items):
             raise WorkflowValidationError("Protocols must be non-empty IDs.")
         protocol_ids = cast(list[str], selection_items)
+        if EVAL003_V2_PROTOCOL in protocol_ids:
+            raise WorkflowValidationError(
+                "EVAL003 V2 requires independently authorized local single-run execution; no batch."
+            )
         if len(set(protocol_ids)) != len(protocol_ids):
             raise WorkflowValidationError("Duplicate protocol IDs are not allowed.")
         catalog = {
@@ -489,6 +508,7 @@ class ExperimentWorkflowService:
                     "notes": str(body.get("notes") or ""),
                     "lineage": lineage.get(protocol),
                     "source_commit": authorization["source_commit"],
+                    "resource_monitoring": body.get("resource_monitoring") is True,
                 }
             )
         if declared_work > BATCH_MAX_DECLARED_WORK:
@@ -602,6 +622,23 @@ class ExperimentWorkflowService:
         """Execute the RQ-compatible science runner and persist complete artifacts."""
         science_body = dict(body)
         science_body.setdefault("protocol", "science_suite_v1")
+        if science_body["protocol"] == EVAL003_V2_PROTOCOL:
+            from src.research.eval003_precision_workflow import run_registered_precision
+
+            workflow = self._validate(science_body)
+            if seeds is not None and seeds != workflow.seeds:
+                raise WorkflowValidationError("EVAL003 V2 forbids seed overrides")
+            try:
+                return run_registered_precision(
+                    self._research_root,
+                    workflow.experiment_id,
+                    workflow.seeds,
+                    workflow.ticks,
+                    workflow.question_id,
+                    workflow.hypothesis_id,
+                )
+            except ValueError as exc:
+                raise WorkflowValidationError(str(exc)) from exc
         experiment_id = _validate_experiment_identifier(
             str(science_body.get("experiment_id") or self._next_experiment_id())
         )
@@ -754,41 +791,74 @@ class ExperimentWorkflowService:
             tick_aware = runner_accepts_ticks
         brian2_paths: list[Path] = []
         brian2_receipt: dict[str, Any] | None = None
-        if runner_name == "run_eval_brian2":
-            # Brian2 registers a SIGINT handler during import. It must not be
-            # imported in this dashboard background thread; preserve the exact
-            # existing scientific runner in a dedicated main-thread process.
-            from src.research.brian2_worker import (
-                RECEIPT_NAME,
-                REQUEST_NAME,
-                RESPONSE_NAME,
-                run_brian2_child,
-            )
-
+        monitor = (
+            self._resource_monitor
+            if science_body.get("resource_monitoring") is True
+            else None
+        )
+        runner_started = perf_counter()
+        with (
+            monitor.observe(workflow.experiment_id)
+            if monitor is not None
+            else nullcontext(None)
+        ) as resource_session:
             try:
-                runs, brian2_receipt = run_brian2_child(
-                    output_dir, config_path, config_digest, effective_seeds
-                )
-            finally:
-                # Record diagnostic transport artifacts even when the child
-                # fails before the normal DATA preparation step. The outer
-                # run_science failure path retains this durable manifest.
-                for artifact, filename in (
-                    ("brian2_worker_request", REQUEST_NAME),
-                    ("brian2_worker_response", RESPONSE_NAME),
-                    ("brian2_worker_receipt", RECEIPT_NAME),
-                ):
-                    worker_path = output_dir / "execution" / filename
-                    if worker_path.is_file():
-                        brian2_paths.append(worker_path)
-                        recorder.record_artifact(
-                            artifact, worker_path.relative_to(output_dir).as_posix()
+                if runner_name == "run_eval_brian2":
+                    # Brian2 registers a SIGINT handler during import. It must not be
+                    # imported in this dashboard background thread; preserve the exact
+                    # existing scientific runner in a dedicated main-thread process.
+                    from src.research.brian2_worker import (
+                        RECEIPT_NAME,
+                        REQUEST_NAME,
+                        RESPONSE_NAME,
+                        run_brian2_child,
+                    )
+
+                    try:
+                        runs, brian2_receipt = run_brian2_child(
+                            output_dir, config_path, config_digest, effective_seeds
                         )
-                recorder.save()
-        elif tick_aware:
-            runs = runner(config, seeds=effective_seeds, ticks=workflow.ticks)
-        else:
-            runs = runner(config, seeds=effective_seeds)
+                    finally:
+                        # Record diagnostic transport artifacts even when the child
+                        # fails before the normal DATA preparation step. The outer
+                        # run_science failure path retains this durable manifest.
+                        for artifact, filename in (
+                            ("brian2_worker_request", REQUEST_NAME),
+                            ("brian2_worker_response", RESPONSE_NAME),
+                            ("brian2_worker_receipt", RECEIPT_NAME),
+                        ):
+                            worker_path = output_dir / "execution" / filename
+                            if worker_path.is_file():
+                                brian2_paths.append(worker_path)
+                                recorder.record_artifact(
+                                    artifact,
+                                    worker_path.relative_to(output_dir).as_posix(),
+                                )
+                        recorder.save()
+                elif tick_aware:
+                    runs = runner(config, seeds=effective_seeds, ticks=workflow.ticks)
+                else:
+                    runs = runner(config, seeds=effective_seeds)
+            finally:
+                if monitor is not None:
+                    recorder.manifest["resource_observation"] = (
+                        resource_session.finish()
+                        if resource_session is not None
+                        else {
+                            "schema_version": 1,
+                            "experiment_id": workflow.experiment_id,
+                            "status": "unavailable_or_already_sampling",
+                            "scientific_evidence": False,
+                        }
+                    )
+        if monitor is not None:
+            measured_workload = workload_observation(
+                [run.metrics for run in runs], perf_counter() - runner_started
+            )
+            cast(dict[str, Any], recorder.manifest["resource_observation"])[
+                "workload"
+            ] = measured_workload
+            monitor.publish_workload(workflow.experiment_id, measured_workload)
         for path, observation in connectome_sources.items():
             if (
                 _sha256_file(Path(path))
@@ -1399,8 +1469,29 @@ class ExperimentWorkflowService:
         data_path.parent.mkdir(parents=True, exist_ok=True)
 
         started = perf_counter()
+        monitor = (
+            self._resource_monitor if body.get("resource_monitoring") is True else None
+        )
         try:
-            run_ticks(workflow.ticks)
+            with (
+                monitor.observe(workflow.experiment_id)
+                if monitor is not None
+                else nullcontext(None)
+            ) as resource_session:
+                try:
+                    run_ticks(workflow.ticks)
+                finally:
+                    if monitor is not None:
+                        recorder.manifest["resource_observation"] = (
+                            resource_session.finish()
+                            if resource_session is not None
+                            else {
+                                "schema_version": 1,
+                                "experiment_id": workflow.experiment_id,
+                                "status": "unavailable_or_already_sampling",
+                                "scientific_evidence": False,
+                            }
+                        )
         except Exception as exc:
             recorder.record_runtime_error(
                 tick=before["tick"],
@@ -1415,6 +1506,14 @@ class ExperimentWorkflowService:
         runtime = after()
         duration = perf_counter() - started
         observed_ticks = runtime["tick"] - before["tick"]
+        if monitor is not None:
+            measured_workload = workload_observation(
+                [{"ticks_executed": observed_ticks}], duration
+            )
+            cast(dict[str, Any], recorder.manifest["resource_observation"])[
+                "workload"
+            ] = measured_workload
+            monitor.publish_workload(workflow.experiment_id, measured_workload)
         if observed_ticks < workflow.ticks:
             recorder.record_runtime_error(
                 tick=runtime["tick"],
@@ -1515,6 +1614,15 @@ class ExperimentWorkflowService:
         seeds = self._parse_seeds(body.get("seeds"))
         question_id = required("question_id")
         hypothesis_id = required("hypothesis_id")
+        if question_id == EVAL003_V2_QUESTION and protocol != EVAL003_V2_PROTOCOL:
+            raise WorkflowValidationError(
+                "RQ-EVAL-007 requires the registered local EVAL003 V2 protocol, not a generic runtime substitute"
+            )
+        if protocol == EVAL003_V2_PROTOCOL:
+            try:
+                validate_eval003_v2_budget(seeds, ticks)
+            except ValueError as exc:
+                raise WorkflowValidationError(str(exc)) from exc
         try:
             guard_cognition_launch(self._research_root, question_id, protocol)
             guard_connectome_launch(

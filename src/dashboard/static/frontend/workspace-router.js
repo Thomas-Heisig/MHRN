@@ -2,6 +2,7 @@
 
 import { COCKPIT_LAYOUT, buildCockpitRegistry, routeHash, parseRouteHash } from "./cockpit-navigation.js";
 import { initBeginnerMode } from "./beginner-mode.js";
+import { renderReportOwnerDecisions } from "./report-owner-decisions.js";
 import { initCockpitOverview, cockpitQuestionEntries, focusCockpitQuestion } from "./cockpit-overview.js";
 
 const STORAGE_KEY = "mhrn-workspace-router-v1";
@@ -292,7 +293,7 @@ function ensureGeneratedWorkspaces() {
   const review = createGeneratedWorkspace("review", "Review", "HUMAN REVIEW");
   if (review && !byId("review-content")) review.insertAdjacentHTML("beforeend", `
     <div id="review-content" class="mhrn-generated-panels">
-      <section data-generated-panel="inbox"><header><h3>Review Inbox</h3><div><span>offen <strong id="review-open-count">—</strong></span><span>abgeschlossen <strong id="review-completed-count">—</strong></span></div></header><div id="review-inbox-list">lade …</div></section>
+      <section data-generated-panel="inbox"><header><h3>Review Inbox</h3><div><span>offen <strong id="review-open-count">—</strong></span><span>abgeschlossen <strong id="review-completed-count">—</strong></span></div></header><div id="review-inbox-list">lade …</div><section id="report-owner-decisions" aria-label="Eigentümerentscheidungen zu Berichten" style="overflow-wrap:anywhere"></section></section>
       <section data-generated-panel="ai"><div id="review-ai-tools-mount"></div></section>
       <section data-generated-panel="external"><div id="review-external-mount"></div></section>
       <section data-generated-panel="portal" id="mhrn-review-share" hidden style="display:none"><div><span class="workspace-kicker">EXTERNAL REVIEW</span><strong>Probanden- und Prüferansicht</strong><small>Direkter Link; private Antwortdaten und Prüferidentitäten bleiben außerhalb des Research-AI-Kontexts.</small></div><code id="mhrn-review-url"></code><div class="mhrn-action-row"><button type="button" id="review-copy-link">Link kopieren</button><a class="button-like" href="/review" target="_blank" rel="noopener">/review öffnen</a></div></section>
@@ -858,6 +859,7 @@ async function refreshReview() {
   if (currentArea !== "review") return;
   try {
     const inbox = await readJson("/api/research/reviews");
+    renderReportOwnerDecisions(byId("report-owner-decisions"), inbox.report_owner_decisions);
     byId("review-open-count").textContent = String(inbox.open ?? 0);
     byId("review-completed-count").textContent = String(inbox.completed ?? 0);
     const list = byId("review-inbox-list");
@@ -873,6 +875,7 @@ async function refreshReview() {
       if (card && item) submitReview(item, card, button);
     }));
   } catch (error) {
+    renderReportOwnerDecisions(byId("report-owner-decisions"), null);
     if (byId("review-inbox-list")) byId("review-inbox-list").textContent = `Nicht verfügbar: ${error.message}`;
   }
 }

@@ -2,8 +2,8 @@
   "status": "clean",
   "audit": {
     "clean": false,
-    "question_reference_count": 6109,
-    "hypothesis_reference_count": 4592,
+    "question_reference_count": 6133,
+    "hypothesis_reference_count": 4609,
     "missing_questions": [
       "RQ-AI-DESIGN-001",
       "RQ-AI-EFF-001",
@@ -485,6 +485,7 @@
       "reason": "Browser test fixture.",
       "references": [
         "research/registry/catalog_audit_allow_list.yaml",
+        "tests/browser/catalog-answers.spec.js",
         "tests/browser/dashboard.spec.js"
       ]
     },
@@ -527,6 +528,7 @@
       "reason": "Catalog-audit test fixture.",
       "references": [
         "research/registry/catalog_audit_allow_list.yaml",
+        "tests/browser/catalog-answers.spec.js",
         "tests/test_clean_template_export.py",
         "tests/test_dashboard_batch_routes.py",
         "tests/test_experiment_validity.py",
@@ -541,6 +543,7 @@
       "reason": "Generated evidence-matrix status-separation regression fixture.",
       "references": [
         "research/registry/catalog_audit_allow_list.yaml",
+        "tests/browser/catalog-answers.spec.js",
         "tests/test_clean_template_export.py",
         "tests/test_publication_edition.py",
         "tests/test_research_report_generation.py",

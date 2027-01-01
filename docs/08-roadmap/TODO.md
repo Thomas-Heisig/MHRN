@@ -1,12 +1,13 @@
 # MHRN Current TODO
 
 **Canonical active TODO for `develop`; `main` is release-only**
-**Baseline:** `mhrn-core 0.6.0a10` (development candidate, not released)
-**Published baseline:** `mhrn-core 0.6.0a9`
+**Baseline:** `mhrn-core 0.7.0a1` (private development candidate, not released)
+**Published baseline:** `mhrn-core 0.6.0a10`
 **Status review:** 2027-01-01
 **Alpha.8 release-blocking backlog:** **0** (historical release baseline)
 **Alpha.9 scoped release-blocking backlog:** **0** (published scoped pre-release; unrestricted global distribution remains blocked)
-**Alpha.10 candidate:** exact cumulative CI/source verification and maintainer release gating pending; not unrestricted distribution.
+**Alpha.10 predecessor:** released scoped source/native-installer prerelease; exact Main/tag, CI and DataCite software DOI verified.
+**0.7 Alpha.1 candidate:** reviewed optional code grafted; exact current-source QA and trusted refreshed CI receipts pending. Not unrestricted distribution.
 
 Status markers distinguish implementation work from scientific conclusions:
 
@@ -20,6 +21,14 @@ Fully completed groups are retained in the
 [historical completion archive](../07-changelog/2026-12-29_TODO_COMPLETED.md);
 mixed groups below retain their completed milestones for context. Archiving
 does not complete follow-on research, human review or production gates.
+
+## Next release candidate integration
+
+- [x] Optional accessible workspace navigation, read-only network/Git links, component status, research answer/review separation and restricted model/units validation contract integrated in private candidate.
+- [x] Optional bounded resource observation and prospective EVAL003-V2 runner/authority contract integrated; historical results unchanged.
+- [x] Verify predecessor publication and graft onto exact tagged Main.
+- [ ] Complete next-source CI and trusted verification refresh, rebind Clean export, and obtain release approval.
+- [ ] Owner-PC source-specific one-use authorization and actual formal EVAL003-V2 execution; no result or EVID claimed.
 
 ## Current actionable engineering priorities
 

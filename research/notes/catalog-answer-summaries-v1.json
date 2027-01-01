@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "purpose": "Curated read-only display summaries of explicitly reviewed, source-checked evidence. Not new reviews or promotion decisions.",
+  "answers": [
+    {
+      "question_id": "RQ-TEMP-002",
+      "hypothesis_id": "H-TEMP-002-A",
+      "claim_id": "CLAIM-S1-TEMP-001",
+      "evidence_id": "EVID-2026-20",
+      "experiment_id": "EXP-S1-TEMP-PROMO-R1-20260927",
+      "outcome": "supports",
+      "answer_summary": "Im eingefrorenen Sechs-Neuronen-Test waren Vorwärts-/Rückwärtsfolgen bei unterscheidbaren Kanälen korrekt decodierbar; die Identitätskontrolle beseitigte das Signal. Simultanität war eine separate Kontrolle. Perfekte Werte begrenzen die Aussagekraft; kein Lernen, kein allgemeines Zeitverständnis.",
+      "sha256": {
+        "evidence": "2e805d440e3c2f638ae79c69f0dec3a22768c866533f8dc6cca78a91c8968cc8",
+        "manifest": "ae467231a234f43df21041409ae4280326b38170084fa993cf58920481e7a9a6",
+        "human_review": "22ee0879023c173a78509564978d888994f5c17ef780334c9143eb993ce3f317",
+        "evaluation": "adf3e2755d9598a0202021cee1d67b52953fdc270690504b5b5442160f5dc41c",
+        "statistics": "c40458eb5ba19803e8fb0365880058a528caa74c3c5527e21fe1d0d2844b5ecc",
+        "promotion": "485a51c7f1b0db55e44bc63234253df060f9358d26c14d349a4753e4faf2e5c4"
+      }
+    },
+    {
+      "question_id": "RQ-SNN-003",
+      "hypothesis_id": "H-SNN-003-B",
+      "claim_id": "CLAIM-S1-TOPO-001",
+      "evidence_id": "EVID-2026-19",
+      "experiment_id": "EXP-S1-TOPO-PROMO-R1-20260927",
+      "outcome": "supports",
+      "answer_summary": "Im kontrollierten 64-Neuronen-/246-Kanten-Netz beeinflusste die Topologie die Ausbreitungsmetriken reproduzierbar (20 Seeds; 7/10 primäre Vergleiche stützten die Vorhersage, 3 Latenzvergleiche nicht). Kein belegter 5D-Vorteil; keine Aussage über größere Netze oder Lernen.",
+      "sha256": {
+        "evidence": "6aaff7b749abc20bd1f819522a0dfe8129ff21871965255578c8a538939af913",
+        "manifest": "7f9e02560e45c647f3d17d15688bd0ad99545398a3c20a9902180a39274bf699",
+        "human_review": "e3b92e97ed4b5c1c774fe8f750795e3861e51dd4a2d8e89b9d90f1aa1b92a089",
+        "evaluation": "d131e0350f6097bc9467cc975ef83a86afad160cd56beb2c5bec584f0ce3465b",
+        "statistics": "c3bd1830573adef5c843ce8ee17ef108296a7dbbf52d9db5e0d1bd6493fae6fe",
+        "promotion": "3b76759e2694e845d2d8518acf091dbeaa9b8e8e90e686aeb59ffee88873a7b7"
+      }
+    }
+  ]
+}
