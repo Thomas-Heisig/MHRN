@@ -1,0 +1,200 @@
+{
+  "counts": {
+    "baseline|baseline|validation|native_input_spikes": 840,
+    "baseline|baseline|validation|native_output_spikes": 0,
+    "baseline|baseline|validation|delivered_input_events": 840,
+    "baseline|baseline|validation|episodes": 120,
+    "baseline|baseline|validation|episodes_with_input_spikes": 120,
+    "baseline|baseline|holdout|native_input_spikes": 2880,
+    "baseline|baseline|holdout|native_output_spikes": 0,
+    "baseline|baseline|holdout|delivered_input_events": 2880,
+    "baseline|baseline|holdout|episodes": 480,
+    "baseline|baseline|holdout|episodes_with_input_spikes": 480,
+    "training|learning_on|train|native_input_spikes": 3840,
+    "training|learning_on|train|native_output_spikes": 480,
+    "training|learning_on|train|delivered_input_events": 3840,
+    "training|learning_on|train|episodes": 480,
+    "training|learning_on|train|episodes_with_input_spikes": 480,
+    "training|learning_on|train|changed_weight_coordinates": 3840,
+    "evaluated|learning_on|validation|native_input_spikes": 840,
+    "evaluated|learning_on|validation|native_output_spikes": 0,
+    "evaluated|learning_on|validation|delivered_input_events": 840,
+    "evaluated|learning_on|validation|episodes": 120,
+    "evaluated|learning_on|validation|episodes_with_input_spikes": 120,
+    "evaluated|learning_on|holdout|native_input_spikes": 2880,
+    "evaluated|learning_on|holdout|native_output_spikes": 0,
+    "evaluated|learning_on|holdout|delivered_input_events": 2880,
+    "evaluated|learning_on|holdout|episodes": 480,
+    "evaluated|learning_on|holdout|episodes_with_input_spikes": 480,
+    "diagnostic|learning_on|train|native_input_spikes": 160,
+    "diagnostic|learning_on|train|native_output_spikes": 0,
+    "diagnostic|learning_on|train|delivered_input_events": 160,
+    "diagnostic|learning_on|train|episodes": 20,
+    "diagnostic|learning_on|train|episodes_with_input_spikes": 20,
+    "training|learning_off|train|native_input_spikes": 3840,
+    "training|learning_off|train|native_output_spikes": 480,
+    "training|learning_off|train|delivered_input_events": 3840,
+    "training|learning_off|train|episodes": 480,
+    "training|learning_off|train|episodes_with_input_spikes": 480,
+    "evaluated|learning_off|validation|native_input_spikes": 840,
+    "evaluated|learning_off|validation|native_output_spikes": 0,
+    "evaluated|learning_off|validation|delivered_input_events": 840,
+    "evaluated|learning_off|validation|episodes": 120,
+    "evaluated|learning_off|validation|episodes_with_input_spikes": 120,
+    "evaluated|learning_off|holdout|native_input_spikes": 2880,
+    "evaluated|learning_off|holdout|native_output_spikes": 0,
+    "evaluated|learning_off|holdout|delivered_input_events": 2880,
+    "evaluated|learning_off|holdout|episodes": 480,
+    "evaluated|learning_off|holdout|episodes_with_input_spikes": 480,
+    "diagnostic|learning_off|train|native_input_spikes": 160,
+    "diagnostic|learning_off|train|native_output_spikes": 0,
+    "diagnostic|learning_off|train|delivered_input_events": 160,
+    "diagnostic|learning_off|train|episodes": 20,
+    "diagnostic|learning_off|train|episodes_with_input_spikes": 20,
+    "training|sham_replay|train|native_input_spikes": 3840,
+    "training|sham_replay|train|native_output_spikes": 480,
+    "training|sham_replay|train|delivered_input_events": 3840,
+    "training|sham_replay|train|episodes": 480,
+    "training|sham_replay|train|episodes_with_input_spikes": 480,
+    "evaluated|sham_replay|validation|native_input_spikes": 840,
+    "evaluated|sham_replay|validation|native_output_spikes": 0,
+    "evaluated|sham_replay|validation|delivered_input_events": 840,
+    "evaluated|sham_replay|validation|episodes": 120,
+    "evaluated|sham_replay|validation|episodes_with_input_spikes": 120,
+    "evaluated|sham_replay|holdout|native_input_spikes": 2880,
+    "evaluated|sham_replay|holdout|native_output_spikes": 0,
+    "evaluated|sham_replay|holdout|delivered_input_events": 2880,
+    "evaluated|sham_replay|holdout|episodes": 480,
+    "evaluated|sham_replay|holdout|episodes_with_input_spikes": 480,
+    "diagnostic|sham_replay|train|native_input_spikes": 160,
+    "diagnostic|sham_replay|train|native_output_spikes": 0,
+    "diagnostic|sham_replay|train|delivered_input_events": 160,
+    "diagnostic|sham_replay|train|episodes": 20,
+    "diagnostic|sham_replay|train|episodes_with_input_spikes": 20
+  },
+  "evaluation_voltage_exact_baseline_counts": {
+    "learning_on|eval_exact_baseline_voltage": 0,
+    "learning_off|eval_exact_baseline_voltage": 600,
+    "sham_replay|eval_exact_baseline_voltage": 600
+  },
+  "maximum_eval_voltage_difference_vs_baseline": {
+    "learning_on": 1.453228107533704,
+    "learning_off": 0.0,
+    "sham_replay": 0.0
+  },
+  "learning_on_holdout_ranges": {
+    "native_input_spikes_per_holdout": {
+      "min": 6,
+      "max": 6,
+      "mean": 6.0
+    },
+    "delivered_events_per_holdout": {
+      "min": 6,
+      "max": 6,
+      "mean": 6.0
+    },
+    "target_voltage_min": {
+      "min": -71.33177209325483,
+      "max": -71.25680411860655,
+      "mean": -71.30285419703884
+    },
+    "target_voltage_max": {
+      "min": -67.80499999999999,
+      "max": -67.80499999999999,
+      "mean": -67.80499999999999
+    }
+  },
+  "example": {
+    "seed": "seed-95101",
+    "episode_id": "holdout-0-2",
+    "scale": 1.0,
+    "input_spikes_by_tick": [
+      3,
+      2,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "target_voltages": [
+      [
+        -67.80499999999999,
+        -67.80499999999999
+      ],
+      [
+        -68.87276135426315,
+        -69.23658126891712
+      ],
+      [
+        -69.75016039400268,
+        -70.07062918956221
+      ],
+      [
+        -70.35868765645407,
+        -70.79651253891303
+      ],
+      [
+        -70.95804028071164,
+        -71.15159669572296
+      ],
+      [
+        -71.20721186088065,
+        -71.28616739178972
+      ],
+      [
+        -71.29493927245733,
+        -71.32386033932534
+      ],
+      [
+        -71.31300088883688,
+        -71.32074949077926
+      ],
+      [
+        -71.30198443603008,
+        -71.300916581329
+      ],
+      [
+        -71.27916835319964,
+        -71.2744906932782
+      ],
+      [
+        -71.25180567211696,
+        -71.24570220981549
+      ],
+      [
+        -71.2229270608422,
+        -71.21631351087748
+      ],
+      [
+        -71.19379601086443,
+        -71.18705633455917
+      ],
+      [
+        -71.16493659927539,
+        -71.15823136988698
+      ],
+      [
+        -71.13656286518977,
+        -71.12995852772485
+      ],
+      [
+        -71.10875847158657,
+        -71.10228167853865
+      ]
+    ],
+    "weights_before_minmax": [
+      0.05,
+      0.502462679981815
+    ]
+  }
+}
