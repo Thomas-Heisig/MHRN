@@ -460,7 +460,7 @@ def efference_candidate(seed: int, plan: BodyPlan, condition: str) -> dict[str, 
     hx, hy = _prediction_rows(holdout["trace"], condition, seed ^ 123)
     coefficients = np.linalg.lstsq(x, y, rcond=None)[0]
     prediction = hx @ coefficients
-    mse = cast(np.float64, np.mean((prediction - hy) ** 2))
+    mse = np.mean((prediction - hy) ** 2, dtype=np.float64)
     return {
         "holdout_prediction_rmse_rad": math.sqrt(float(mse)),
         "coefficients": coefficients.tolist(),
