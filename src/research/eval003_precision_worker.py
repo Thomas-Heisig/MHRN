@@ -11,7 +11,7 @@ import argparse
 import json
 import sys
 from pathlib import Path
-from typing import Any, cast
+from typing import Any, Callable, cast
 
 # Isolated invocation `python -I -B <exact checkout>/src/research/...py ...`.
 _ROOT = Path(__file__).resolve().parents[2]
@@ -85,7 +85,7 @@ def _callable_receipts() -> dict[str, Any]:
         threshold_edge_fixture,
     )
 
-    callables = {
+    callables: dict[str, Callable[..., object]] = {
         "Neuron.step": Neuron.step,
         "integrate_membrane": integrate_membrane,
         "apply_spike_reset": apply_spike_reset,

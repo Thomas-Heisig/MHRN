@@ -154,7 +154,7 @@ def check_seed_collisions(root: Path) -> None:
                     "seed_list",
                 ) and isinstance(sub, list):
                     found.update(x for x in cast(list[object], sub) if type(x) is int)
-                found.update(scan(cast(object, sub)))
+                found.update(scan(sub))
         elif isinstance(value, list):
             for sub in cast(list[object], value):
                 found.update(scan(sub))

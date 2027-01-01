@@ -385,10 +385,10 @@ def run_registered_precision(
             recorder.save()
         _check_sources(root, authorization)
         # Independent reducer performs no simulator calls.
-        result = reduce_observations(
+        analysis_result = reduce_observations(
             execution, files, code, experiment_id, authorization["neuron_config_sha256"]
         )
-        write_json(analysis / "statistics.json", result)
+        write_json(analysis / "statistics.json", analysis_result)
         write_json(
             data / "raw_index.json",
             {
@@ -422,7 +422,7 @@ def run_registered_precision(
             status="COMPLETE_BOUNDED_DIAGNOSTIC_REVIEW_PENDING",
             protocol=PROTOCOL,
             run_count=len(files),
-            hypothesis_results=result["results"],
+            hypothesis_results=analysis_result["results"],
             original_V1_disposition="PRESERVED_NEGATIVE_UNCHANGED",
             scientific_evidence=False,
             automatic_evidence_promotion=False,
@@ -453,7 +453,7 @@ def run_registered_precision(
             ],
         }
         write_json(output / "review_request.json", review)
-        results = result["results"]
+        results = analysis_result["results"]
         text = f"# {experiment_id}: EVAL003-V2 numerical precision diagnosis\n\n- H-EVAL-007-A: {results[HYPOTHESES[0]]['decision']}\n- H-EVAL-007-B: {results[HYPOTHESES[1]]['decision']}\n- Free-running strict criterion: {json.dumps(results['strict_free_envelopes'],ensure_ascii=False)}\n- Original EVAL003-V1 remains rejected / negative.\n- No automatic EVID, no independent replication, no biological or generalized learning claim. Human review remains PENDING.\n\nRaw per-condition files and generated code: `DATA/raw_index.json`. Data-only reducer: `analysis/statistics.json`. Exact approved plan and source/environment receipts retained.\n"
         for file in (output / "report.md", output / "summary.md"):
             with file.open("x", encoding="utf-8") as out:
