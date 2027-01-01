@@ -704,6 +704,15 @@
       "citation": "cite_original_source_and_unapproved_revision_as_draft_only",
       "evidence_role": "interpretation_and_proposal_not_DATA_or_EVID",
       "rationale": "Separate editorial reading revision; original active Edition 1.8, evidence, registry and publication pointer remain unchanged. No execution authorization, publication acceptance or automatic evidence promotion."
+    },
+    "research/publications/2026-12-30_mhrn-reader-revision": {
+      "kind": "publication_revision_candidate",
+      "status": "current_wip",
+      "authority": "editorial_draft_not_current_publication",
+      "mutability": "editable_with_human_review",
+      "citation": "cite_original_source_and_unapproved_revision_as_draft_only",
+      "evidence_role": "interpretation_and_proposal_not_DATA_or_EVID",
+      "rationale": "Separate dated editorial reader draft and a contextual observation note; official Edition 1.8 pointers, evidence, registry and historical data remain unchanged. No execution authorization, publication acceptance or automatic evidence promotion."
     }
   }
 }

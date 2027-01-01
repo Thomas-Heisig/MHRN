@@ -26,6 +26,7 @@ def main() -> None:
     from src.dashboard.docs_source import create_docs_source
     from src.dashboard.live_projection import TelemetryFrameStore
     from src.dashboard.models import SystemMetrics
+    from src.dashboard.observation_identity import native_observation_generation
     from src.dashboard.operator_bridge import OperatorBridge
     from src.dashboard.research_source import ResearchSource
     from src.dashboard.server import DashboardRequestHandler, DashboardServer
@@ -101,7 +102,12 @@ def main() -> None:
                     synapses=network.synapse_count,
                     spikes_total=network.total_spikes,
                     spikes_last_tick=result.spikes_this_tick,
-                )
+                ),
+                runtime={
+                    "observation_generation": native_observation_generation(
+                        controller, network
+                    ),
+                },
             )
             frames.prime(network)
 

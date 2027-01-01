@@ -1,6 +1,6 @@
 # MHRN Open Questions
 
-*Generiert am 2026-12-30*
+*Generiert am 2027-01-01*
 
 Die folgenden Forschungsfragen sind noch offen und warten auf experimentelle Evidenz.
 

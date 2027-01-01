@@ -31,6 +31,7 @@ from __future__ import annotations
 import argparse
 import base64
 import datetime
+import ipaddress
 import json
 import math
 import os
@@ -116,6 +117,7 @@ from .live_projection import (
     compute_rate_histogram,
     compute_spike_raster,
 )
+from .model_lab_api import ModelLabService
 from .models import (
     ExperimentSession,
     JSONScalar,
@@ -125,6 +127,10 @@ from .models import (
     PendingParameterChange,
 )
 from .network_inspector import NetworkInspector
+from .observation_identity import (
+    invalidate_observation_generation,
+    native_observation_generation,
+)
 from .operator_bridge import OperatorBridge
 from .playground_api import (
     PlaygroundBusyError,
@@ -232,6 +238,7 @@ class DashboardServer(ThreadingHTTPServer):
         super().__init__(address, DashboardRequestHandler)
 
         self.dashboard_state = state
+        self.model_lab = ModelLabService()
         self.heatmap_source = heatmaps
         self.structural_bridge = structural_bridge
         self.docs_source = docs_source
@@ -317,6 +324,60 @@ class DashboardRequestHandler(BaseHTTPRequestHandler):
 
         return bridge
 
+    def _model_lab_local_only(self) -> bool:
+        """Reject non-loopback, DNS-rebinding and cross-origin model requests."""
+        try:
+            if not ipaddress.ip_address(self.client_address[0]).is_loopback:
+                return False
+            host = self.headers.get("Host", "")
+            target = urlparse(f"http://{host}")
+            if (
+                target.hostname not in {"localhost", "127.0.0.1", "::1"}
+                or target.port != self.dashboard_server.server_address[1]
+                or target.path
+                or target.params
+                or target.query
+                or target.fragment
+                or target.username is not None
+            ):
+                return False
+            origin = self.headers.get("Origin")
+            if origin is not None and origin != f"http://{host}":
+                return False
+            return self.headers.get("Sec-Fetch-Site", "same-origin") in {
+                "same-origin",
+                "none",
+            }
+        except ValueError:
+            return False
+
+    def _observed_status_payload(self) -> dict[str, JSONValue]:
+        """Bind only source-stamped snapshots to the current native generation."""
+        server = self.dashboard_server
+        snapshot = server.dashboard_state.snapshot()
+        payload = snapshot.to_json()
+        runtime = dict(snapshot.runtime)
+        bridge = server.structural_bridge
+        controller = getattr(bridge, "controller", None)
+        network = getattr(controller, "network", None)
+        current = native_observation_generation(controller, network)
+        published = runtime.get("observation_generation")
+        # The snapshot producer must stamp its own actual source network. A
+        # controller-side token by itself cannot validate an older publication.
+        matched = current is not None and current == published
+        state = getattr(controller, "state", None) if matched else None
+        # Invalidate if replacement occurred while reading the controller state.
+        if matched and native_observation_generation(controller, network) != current:
+            matched = False
+        runtime["observation_generation"] = current if matched else None
+        runtime["observation_controller_state"] = (
+            str(getattr(state, "value", state))
+            if matched and state is not None
+            else None
+        )
+        payload["runtime"] = runtime
+        return payload
+
     # ========================================================================
     # GET
     # ========================================================================
@@ -332,8 +393,21 @@ class DashboardRequestHandler(BaseHTTPRequestHandler):
             # Playground API — non-canonical, non-evidential
             # ----------------------------------------------------------------
 
+            if path.startswith("/api/model-lab/"):
+                if not self._model_lab_local_only():
+                    self._send_json(
+                        {"error": "Model lab is local-only"}, HTTPStatus.FORBIDDEN
+                    )
+                elif path == "/api/model-lab/status" and not query:
+                    self._send_json(
+                        cast(Mapping[str, JSONValue], server.model_lab.status())
+                    )
+                else:
+                    self._send_api_not_found(path)
+                return
+
             if path.startswith("/api/playground/"):
-                payload = get_playground(path)
+                payload = get_playground(path, query)
                 if payload is None:
                     self._send_api_not_found(path)
                 else:
@@ -387,12 +461,8 @@ class DashboardRequestHandler(BaseHTTPRequestHandler):
             # Dashboard state
             # ----------------------------------------------------------------
 
-            if path == "/api/status":
-                self._send_json(server.dashboard_state.snapshot().to_json())
-                return
-
-            if path == "/api/state":
-                self._send_json(server.dashboard_state.snapshot().to_json())
+            if path in {"/api/status", "/api/state"}:
+                self._send_json(self._observed_status_payload())
                 return
 
             if path == "/api/config":
@@ -856,6 +926,47 @@ class DashboardRequestHandler(BaseHTTPRequestHandler):
             # ----------------------------------------------------------------
             # Playground API — non-canonical, non-evidential
             # ----------------------------------------------------------------
+
+            if path.startswith("/api/model-lab/"):
+                if not self._model_lab_local_only():
+                    self._send_json(
+                        {"error": "Model lab is local-only"}, HTTPStatus.FORBIDDEN
+                    )
+                    return
+                if parsed.query or path.removeprefix("/api/model-lab/") not in {
+                    "practice/new",
+                    "practice/train",
+                    "practice/predict",
+                    "practice/close",
+                    "practice/save",
+                    "practice/load",
+                    "practice/reset",
+                    "reference/predict",
+                }:
+                    self._send_api_not_found(path)
+                    return
+                if int(self.headers.get("Content-Length", "0")) > 8192:
+                    self._send_json(
+                        {"error": "Model lab request too large"},
+                        HTTPStatus.REQUEST_ENTITY_TOO_LARGE,
+                    )
+                    return
+                if (
+                    path != "/api/model-lab/practice/close"
+                    and self.dashboard_server.dashboard_state.snapshot().experiment_state.active_session
+                    is not None
+                ):
+                    self._send_json(
+                        {"error": "Active experiment session; pause model practice"},
+                        HTTPStatus.CONFLICT,
+                    )
+                    return
+                body = self._read_json_object()
+                model_lab_result = self.dashboard_server.model_lab.post(
+                    path.removeprefix("/api/model-lab/"), body
+                )
+                self._send_json(cast(Mapping[str, JSONValue], model_lab_result))
+                return
 
             if path.startswith("/api/playground/"):
                 body = self._read_json_object()
@@ -1846,6 +1957,7 @@ class DashboardRequestHandler(BaseHTTPRequestHandler):
                         binding_map.get("create_learning_engine") is True
                     ),
                 )
+                invalidate_observation_generation(controller)
                 controller.network = restored.network
                 if hasattr(controller, "homeostasis"):
                     controller.homeostasis = restored.homeostasis_engine
@@ -3463,6 +3575,7 @@ class DashboardRequestHandler(BaseHTTPRequestHandler):
             telemetry.accumulator if telemetry is not None else None
         )
 
+        generation = native_observation_generation(bridge.controller, network)
         try:
             data = compute_io_flow(network, acc)
         except Exception as exc:
@@ -3472,7 +3585,19 @@ class DashboardRequestHandler(BaseHTTPRequestHandler):
             )
             return
 
-        self._send_json(data.to_json())
+        payload = data.to_json()
+        state = getattr(bridge.controller, "state", None)
+        matched = (
+            generation is not None
+            and native_observation_generation(bridge.controller, network) == generation
+        )
+        payload["observation_generation"] = generation if matched else None
+        payload["observation_controller_state"] = (
+            str(getattr(state, "value", state))
+            if matched and state is not None
+            else None
+        )
+        self._send_json(payload)
 
     # ========================================================================
     # Live Population Overview

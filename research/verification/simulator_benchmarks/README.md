@@ -81,3 +81,57 @@ freeze.
 
 None of these runs compares frameworks or creates scientific DATA or EVID. The larger
 sparse tiers and a matched general Brian 2 adapter are not run by this command.
+
+## Restricted recurrent Synapses candidate (2027-01-01)
+
+The opt-in `scripts.benchmark_restricted_brian2_recurrent` module adds a separate
+fixed four-cell, four-edge, twelve-tick non-plastic engineering fixture. The
+existing Stage-1 and early-suite manifest bytes are unchanged. The new fixture
+has a locked canonical digest, explicit Izhikevich split-Euler/threshold/reset
+order and dimensionless current/state mappings, no random graph/input,
+1-ms ticks, and only the fixed integer 1/2-tick delays. Unlike the earlier
+host-managed delay probe it uses actual Brian 2 `Synapses`: an event with
+MHRN delay `d` is scheduled at Brian's synapses phase after `d-1` ticks, then
+consumed before integration in the next start phase. Exact labeled spikes,
+equal delivery counts, nonempty activity and all four finite state arrays must
+pass at the fixed 1e-12 tolerance. A changed fixture, missing/incompatible Brian
+2 version, incomplete observations, divergence or runtime failure cannot pass.
+
+```text
+python -m scripts.benchmark_restricted_brian2_recurrent --execute --output new-engineering-receipt.json
+```
+
+The reference requires Brian 2 2.10.1 in a dedicated main thread. The report
+retains raw traces and measured build, initialization, zero-duration-run codegen
+preparation, simulation/monitoring and Python allocation peak. Native codegen is
+unavailable (`null`); the native simulation time includes capture. Neither is
+an apples-to-apples speed claim. In a disposable engineering-only fixture test
+both adapters passed the 12-tick comparator; this is neither a scientific rerun
+nor independent replication or evidence. No general plasticity or arbitrary
+model interface is claimed.
+
+## Explicit sparse tier runner
+
+The new runner uses the unchanged early-suite manifest and verifies the existing
+mapping and selected fixture hashes. It defaults to preflight and accepts only
+one listed tier (5k/25k/100k) and its fixed seed, ticks, connectivity. The memory
+estimate reuses the conservative object graph estimate, adds a 25% margin and
+checks a separate 2-GiB available RAM reserve. The estimate is not an OS allocation
+limit; keep the local machine monitored, and no scientific work is scheduled by
+this engineering command. Output is exclusive; existing receipts cannot be overwritten.
+
+```text
+python -m scripts.run_sparse_simulator_benchmark --tier 5000 --output new-preflight.json
+python -m scripts.run_sparse_simulator_benchmark --tier 5000 --memory-budget-mib 2048 --execute --output new-engineering-result.json
+```
+
+No tier above the existing manifest limit is permitted, and no sparse-tier
+measurements were run on the cloud for this candidate. Actual local execution
+and review remain separate.
+
+Native plastic benchmark reports now additionally distinguish network build,
+topology/learning/diagnostic initialization, simulation including capture,
+and setup-only Python allocation peak; legacy metric values and schema remain
+available. The setup peak excludes subsequent diagnostic initialization and
+simulation, and is not OS RSS. Comparable runtime memory and wider native
+reference measurements remain open.

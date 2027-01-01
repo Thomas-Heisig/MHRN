@@ -1,3 +1,4 @@
+import { visiblePoll } from "../core/polling-governor.js";
 "use strict";
 import { apiGet, apiPost } from "../core/api.js";
 
@@ -48,4 +49,5 @@ async function inject(event) {
     await refresh();
   }
 }
-export function initRuntimeIO() { ensurePanel(); refresh(); if (refreshTimer) clearInterval(refreshTimer); refreshTimer = setInterval(refresh, 3000); }
+const visibleRefresh = visiblePoll(refresh, "#mhrn-runtime-io");
+export function initRuntimeIO() { ensurePanel(); visibleRefresh(); if (refreshTimer) clearInterval(refreshTimer); refreshTimer = setInterval(visibleRefresh, 3000); }

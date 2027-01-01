@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.6.0-alpha.10 (unpublished scoped release candidate) - 2027-01-01
+
+- Add optional native associative model blocks with traceable checkpoints and a combined Model Lab/registered experiment workflow; preserve Labor and Playground functionality and separate frozen demonstration from scientific experimentation.
+- Prepare six candidate reference/embodiment adapters without activating their protected protocols, and correct EVAL packet overflow and Brian2 background-thread execution without changing observations or the established negative numerical conformance result.
+- Add restricted four-cell native Brian2 `Synapses` engineering comparator; explicit memory-guarded sparse workload selection and clearer native plastic performance phases. Keep existing Stage-1 manifests and historical receipts unchanged.
+- Fix publication preview coupling to directory refresh, distinguish source-bound CI from raw Git HEAD, and correct Hugging Face workflow summary rendering. The reviewed remote-only stale Space entries are not deleted.
+- Preserve Playground historical sessions and trace-derived completed body replay, add genuine source-stamped bilingual Beginner mode and measured flow, and govern automatic polling by actual route visibility with one shared visible footer/Beginner/expert IO stream. Active jobs/actions retain their normal request path.
+- Recover the intended R2 output-inventory and autonomous scalar scoring drafts as prospective engineering tools only, and the historical reader revision with navigable topic index and a separate dated campaign update. No executable R2 freeze, automatic logical-gate claim, or historic review status is manufactured.
+- Preserve the exact temporary native Pillow lock, scoped Linux/Windows CPython 3.13 source/native-installer distribution, and prohibition on public unrestricted wheel release. All new integrated source verification and release decisions remain pending.
+
+### Reported local research observations (not release validation or new EVID)
+
+- Thomas-PC campaign: 92/110 distinct locally valid protocol IDs (44 functional/technical protocols, 1,259 arms; 48 audit-only protocols, 342 rows), 18 prerequisites remain. Separate baseline engineering diagnostic completed 60/60; not an additional 60 protocol IDs. Previous scoped archive coverage 123/419, 57/127 research questions partially measured, PAN 0/2 formal, Proof 9/9 scoped. No new EVID or independent human review.
+- Native supervised association V82b: 240/240 held-out masked probes. V84 same-team local replay: 240/240 at 25% overlap; 0/240 at 50% overlap (multiple outputs despite distinct analytic inputs). This is a promising bounded learning direction and a clear interference limit, not autonomous Boolean learning.
+- EVAL-002: 314/400 = 78.5% versus 200/400 = 50% for each of four controls, 10/10 paired seeds positive, Holm-adjusted p = 0.0078125. EVAL-003: all three seeds produced valid negative conformance observations; Brian2 and native spike sequences differ. No framework equivalence or 5D advantage established.
+- The local frozen Model Lab worker reproduced all 24 archived cues (4 complete and 20 holdout) with exact native output/tick traces: engineering reproduction of an existing demonstration, not a new science run or teacher-free learning result.
+
+
 ## 0.6.0-alpha.9 (release candidate) - 2026-12-30
 
 - Verified exact Develop source-bound CI (52743454679) and official Verification Refresh (52745612768): gates A22/B24/C17, 2459 Python checks passed, 69 skips, zero failures; global ordinary distribution readiness remains explicitly blocked.

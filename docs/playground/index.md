@@ -92,8 +92,7 @@ Core configuration limits: 1,024 neurons, 20,000 edges, 2,048 ticks,
 Dashboard API limits: two concurrent simulation requests and 20 run/robustness
 requests per 60-second window.
 
-Session persistence: 50 MiB per JSON session, 30-day retention, maximum 200
-session files. Session cleanup is confined to `playground_sessions/`.
+Session persistence: 50 MiB per JSON session. The active tier is 30 days / 200 files; eligible sessions are moved byte-identically into `playground_sessions/archived/` only on successful new persistence. No automatic deletion; listing/replaying is read-only and both tiers are paginated. Failed archival preserves the active artifact. Ensemble sessions are published after every requested seed completes, with compact member records and the primary trajectory. The compact records explicitly identify the primary retained raw trajectory and subsequent summary-only members. Archives retain bytes and original names; a conflicting destination or unavailable hard-link filesystem operation never removes the original. New session publication requires an atomic same-directory hard link and fails rather than reverting to an unsafe overwrite. The live monitor runs either a network-only chunk or a body-coupled chunk, not both; its live spectrum is marked unmeasured, while the completed-run measured spectrum remains available.
 
 ## Interfaces
 
