@@ -144,11 +144,13 @@ export function initModelLab(host) {
     finally {busy = false;updateButtons();}
   }
   host.addEventListener("click", event => {
-    const button = event.target.closest("button"); if (!button || busy) return;
+    const button = event.target.closest("button"); if (!button) return;
     const name = button.dataset.mlAction;
+    // Purely presentational palette remains usable during a pending status request.
+    if (name === "palette") { setPalette(document.body.dataset.labPalette !== "teal"); return; }
+    if (busy) return;
     try {
-      if (name === "palette") setPalette(document.body.dataset.labPalette !== "teal");
-      else if (button.dataset.mlNeuron !== undefined) { const i = Number(button.dataset.mlNeuron); for (const cell of $$("[data-ml-neuron]")) cell.tabIndex = cell === button ? 0 : -1; mask.has(i)?mask.delete(i):mask.add(i);renderMask(); }
+      if (button.dataset.mlNeuron !== undefined) { const i = Number(button.dataset.mlNeuron); for (const cell of $$("[data-ml-neuron]")) cell.tabIndex = cell === button ? 0 : -1; mask.has(i)?mask.delete(i):mask.add(i);renderMask(); }
       else if (button.dataset.mlGroup !== undefined) {mask = new Set(range(48, Number(button.dataset.mlGroup)*48));renderMask();}
       else if (button.dataset.mlPattern !== undefined) {mask = new Set(reference.training_patterns[Number(button.dataset.mlPattern)]);renderMask();}
       else if (name === "clear") {mask.clear();renderMask();}

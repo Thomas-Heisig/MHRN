@@ -193,6 +193,10 @@ class ResourceSession:
         )
         self._worker.start()
 
+    def _finished_locked(self) -> bool:
+        # Call under _lock: another thread may finish between host and GPU probes.
+        return self._ending is not None
+
     def _sample_loop(self) -> None:
         gpu_due = self._started + _SAMPLE_SECONDS
         previous_cpu: tuple[float, float] | None = None
@@ -220,7 +224,7 @@ class ResourceSession:
                 previous_cpu = None
             now = datetime.now(timezone.utc).isoformat()
             with self._lock:
-                if self._ending is not None:
+                if self._finished_locked():
                     return
                 self._samples += 1
                 self._latest = {
@@ -244,7 +248,7 @@ class ResourceSession:
                 except Exception:
                     devices = None
                 with self._lock:
-                    if self._ending is not None:
+                    if self._finished_locked():
                         return
                     self._gpu_latest = devices
                     self._gpu_at = datetime.now(timezone.utc).isoformat()

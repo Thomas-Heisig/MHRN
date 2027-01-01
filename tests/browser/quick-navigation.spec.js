@@ -94,8 +94,9 @@ test('component view reuses observed backend receipts, separates fields, and fai
   expect(result.unavailable).toContain('Unknown');expect(result.unavailable).not.toContain('Fixture criterion');
   await page.evaluate(()=>window.dispatchEvent(new CustomEvent('mhrn:global-status',{detail:{integration:null,gateObservedAt:Date.now()-29900,gate:{source:'live_backend',scientific_gate:{overall:'pending',live_runtime:[{key:'runtime',name:'Aged fixture',live_status:'active'}]}}}})));
   await expect(dialog(page).locator('[data-quick-status-results]')).not.toContainText('Aged fixture');
-  await expect(dialog(page).locator('[data-quick-status-route="science/overview"]')).toBeVisible();
-  await dialog(page).locator('[data-quick-status-route="science/overview"]').last().click();
+  const evidenceLink=dialog(page).locator('[data-quick-status-focus="evidence-boundary"]');
+  await expect(evidenceLink).toBeVisible();
+  await evidenceLink.click();
   await expect(page).toHaveURL(/#mhrn\/science\/overview$/);
   expect(writes).toEqual([]);
 });
@@ -113,9 +114,15 @@ test('quick access inherits normal light/dark and reversible Labor teal preview'
   expect(light).not.toEqual(dark);
   await page.keyboard.press('Escape');
   await open(page);await group(page,'labor').click();await route(page,'science/experiments').click();
-  await page.locator('[data-lab-mode="model"]').click();
-  await page.locator('[data-ml-action="palette"]').click();
-  await expect(page.locator('body')).toHaveAttribute('data-lab-palette','teal');
+  // Delay the actual read-only status request; palette must not depend on it.
+  let proceed;
+  const waitForRead=new Promise(resolve=>{proceed=resolve;});
+  await page.route('**/api/model-lab/status',async route=>{await waitForRead;await route.continue();});
+  try {
+    await page.locator('[data-lab-mode="model"]').click();
+    await page.locator('[data-ml-action="palette"]').click();
+    await expect(page.locator('body')).toHaveAttribute('data-lab-palette','teal');
+  } finally { proceed(); }
   await open(page);
   const teal=await dialog(page).evaluate(el=>getComputedStyle(el).backgroundColor);
   expect(teal).not.toEqual(light);

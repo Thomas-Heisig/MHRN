@@ -6,7 +6,7 @@ import json
 import time
 from http.client import HTTPConnection
 from pathlib import Path
-from threading import Thread
+from threading import Event, Thread
 from types import SimpleNamespace
 from typing import Any, cast
 
@@ -109,6 +109,39 @@ def test_sampled_peaks_gpu_and_single_observer(monkeypatch: pytest.MonkeyPatch) 
     count = len(calls)
     time.sleep(0.06)
     assert len(calls) == count  # no background polling outside an opted-in experiment
+
+
+def test_finish_during_gpu_probe_rejects_late_updates(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setattr(resources, "_SAMPLE_SECONDS", 0.02)
+    entered, release, completed = Event(), Event(), Event()
+
+    def host(_warm: bool) -> dict[str, Any]:
+        return {"host_cpu_percent": 0.0}
+
+    def gpu() -> list[dict[str, Any]]:
+        entered.set()
+        try:
+            assert release.wait(5)
+            return [{"physical_index": "0", "vram_used_bytes": 99}]
+        finally:
+            completed.set()
+
+    monitor = ExperimentResourceMonitor(host, gpu)
+    try:
+        with monitor.observe("EXP-FIXTURE") as session:
+            assert session is not None
+            assert entered.wait(5)
+        frozen = session.snapshot()
+        assert frozen["status"] == "completed_sampling"
+        assert frozen["gpu"]["devices"] is None
+    finally:
+        release.set()
+    assert completed.wait(5)
+    # A stop during the provider call must not change the final snapshot.
+    session._worker.join(5)  # pyright: ignore[reportPrivateUsage]
+    assert session.snapshot() == frozen
 
 
 def test_provider_error_does_not_invent_zero(monkeypatch: pytest.MonkeyPatch) -> None:
