@@ -12,19 +12,33 @@ function escapeHtml(value) {
   return div.innerHTML;
 }
 
+const FACET_LABELS = Object.freeze({
+  evidence_status: { review_required: "EVID verknüpft", none: "Kein EVID-Eintrag verknüpft" },
+  experiment_progress: { data_available: "Abgeschlossene Laufdatensätze", running: "Laufend", incomplete: "Nicht abgeschlossen", not_run: "Keine Laufdatensätze" },
+});
+const facetLabel = (field, value) => FACET_LABELS[field]?.[value] || value || "Unbekannt";
+const decisionLabel = (decision) => ({supports: "Unterstützt", refutes: "Widerlegt", inconclusive: "Nicht eindeutig"})[decision] || "Nicht dokumentiert";
+const independenceLabel = (value) => value === true ? "Ja (dokumentiert)" : value === false ? "Nein (dokumentiert)" : "Nicht dokumentiert";
+function completedValidity(question) {
+  const counts = question.completed_manifest_validity_counts;
+  if (!counts) return "Nicht dokumentiert";
+  return `${counts.valid_reported} laut Manifest gültig · ${counts.invalid} ungültig · ${counts.unknown} unbekannt`;
+}
 function renderRunStatus(counts = {}) {
   const completed = Number(counts.completed || 0);
   const failed = Number(counts.failed || 0);
+  const invalid = Number(counts.invalid || 0);
   const running = Number(counts.running || 0);
-  const total = completed + failed + running + Number(counts.not_started || 0);
+  const total = Object.values(counts).reduce((sum, value) => sum + (Number.isSafeInteger(value) && value >= 0 ? value : 0), 0);
   if (!total) {
-    return '<span class="experiment-run-status is-empty" title="Noch nicht ausgeführt" aria-label="Noch nicht ausgeführt">— keine Läufe</span>';
+    return '<span class="experiment-run-status is-empty" title="Keine Laufdatensätze" aria-label="Keine Laufdatensätze">— keine Läufe</span>';
   }
   const parts = [];
-  if (completed) parts.push(`<span class="experiment-run-status is-complete" title="${completed} technisch abgeschlossen; kein Evidenzurteil" aria-label="${completed} technisch abgeschlossen; kein Evidenzurteil">✓✓ ${completed}</span>`);
+  if (completed) parts.push(`<span class="experiment-run-status" title="${completed} Manifest-Status abgeschlossen; Gültigkeit und Evidenz separat" aria-label="${completed} Manifest-Status abgeschlossen; Gültigkeit und Evidenz separat">■ ${completed}</span>`);
   if (failed) parts.push(`<span class="experiment-run-status is-failed" title="${failed} fehlgeschlagen" aria-label="${failed} fehlgeschlagen">✕ ${failed}</span>`);
+  if (invalid) parts.push(`<span class="experiment-run-status is-failed" title="${invalid} ungültig" aria-label="${invalid} ungültig">! ${invalid}</span>`);
   if (running) parts.push(`<span class="experiment-run-status is-running" title="${running} läuft gerade" aria-label="${running} läuft gerade">◷ ${running}</span>`);
-  return `<span class="experiment-run-summary" title="${total} Experimentläufe">${parts.join(" ")}<small>${total} Läufe</small></span>`;
+  return `<span class="experiment-run-summary" title="${total} Experimentlaufdatensätze">${parts.join(" ")}<small>${total} Laufdatensätze</small></span>`;
 }
 
 const PROFILE_LABELS = Object.freeze({
@@ -110,7 +124,7 @@ export class ExperimentWorkflowPanel extends BaseExperimentWorkflowPanel {
         <div class="research-gateway-report-row"><small id="workflow-gateway-message">Produktive Gateway-Plastizitaet bleibt gesperrt. Erst Aktivierung und danach Berichtserzeugung sind moeglich.</small><button id="workflow-gateway-report" type="button" disabled>Bericht erzeugen</button></div>
       </section>`;
     host.insertAdjacentElement("beforebegin", catalog);
-    for (const [field, label] of Object.entries({domain: "Domain", status: "Status", evidence_status: "Evidenzpruefung", experiment_progress: "Versuchsfortschritt"})) {
+    for (const [field, label] of Object.entries({domain: "Domain", status: "Status", evidence_status: "EVID-Verknüpfung", experiment_progress: "Versuchsfortschritt"})) {
       const wrapper = document.createElement("label");
       wrapper.textContent = label;
       const select = document.createElement("select");
@@ -355,7 +369,7 @@ export class ExperimentWorkflowPanel extends BaseExperimentWorkflowPanel {
       const options = Array.isArray(configured)
         ? configured
         : [...new Set(this.questions.map((item) => item[field]).filter(Boolean))].sort();
-      select.replaceChildren(new Option("Alle", ""), ...options.map((item) => new Option(item, item)));
+      select.replaceChildren(new Option("Alle", ""), ...options.map((item) => new Option(facetLabel(field, item), item)));
       select.value = options.includes(value) ? value : "";
     }
     const visible = this.questions.filter((question) => {
@@ -385,8 +399,8 @@ export class ExperimentWorkflowPanel extends BaseExperimentWorkflowPanel {
           <span class="research-rq-question">${escapeHtml(question.label)}</span>
           <span class="research-rq-facts">
             <span><small>Domain</small><strong>${escapeHtml(question.domain || "—")}</strong></span>
-            <span><small>Evidenz</small><strong>${escapeHtml(question.evidence_status || "none")}</strong></span>
-            <span><small>Fortschritt</small><strong>${escapeHtml(question.experiment_progress || "not_run")}</strong></span>
+            <span><small>Evidenz</small><strong>${escapeHtml(facetLabel("evidence_status", question.evidence_status))}</strong></span>
+            <span><small>Fortschritt</small><strong>${escapeHtml(facetLabel("experiment_progress", question.experiment_progress))}</strong></span>
             <span><small>Ausführung</small><strong>${escapeHtml(question.execution_status || (operational ? "Research Contract" : "exploratory"))}</strong></span>
           </span>
           <span class="research-rq-hypothesis-block"><small>Hypothesen</small>${hypothesisRows}</span>
@@ -428,9 +442,11 @@ export class ExperimentWorkflowPanel extends BaseExperimentWorkflowPanel {
       ["Operational", question.operational === true ? "ja" : "nein"],
       ["Workflow auswählbar", question.workflow_selectable === false ? "nein" : "ja"],
       ["Ausführungsstatus", question.execution_status],
-      ["Evidenzstatus", question.evidence_status],
+      ["EVID-Verknüpfung", facetLabel("evidence_status", question.evidence_status)],
       ["Evidenz-IDs", question.evidence_ids],
-      ["Versuchsfortschritt", question.experiment_progress],
+      ["Versuchsfortschritt", facetLabel("experiment_progress", question.experiment_progress)],
+      ["Abgeschlossene Laufdatensätze", question.completed_manifest_count],
+      ["Gültigkeit abgeschlossener Manifeste (keine DATA-Prüfung)", completedValidity(question)],
       ["Manifest-Scan", question.manifest_scan_complete === false ? "unvollständig" : "vollständig"],
       ["Bewusstseinsinferenz", question.consciousness_inference],
     ];
@@ -445,6 +461,14 @@ export class ExperimentWorkflowPanel extends BaseExperimentWorkflowPanel {
           </dl>
         </article>`).join("")
       : '<p class="research-rq-empty">Kein eigener eingefrorener Research Contract verknüpft; eine explorative Übergabe bleibt an die bestehenden Workflow-Guards gebunden.</p>';
+    const evidenceRecords = Array.isArray(question.evidence_records) ? question.evidence_records : [];
+    const evidenceMarkup = evidenceRecords.length ? evidenceRecords.map(record => `<article class="research-rq-protocol"><div><strong>${escapeHtml(record.id)}</strong><span>${record.record_available ? "Registereintrag vorhanden" : "Registereintrag nicht lesbar oder nicht vorhanden"}</span></div><dl>
+      <div><dt>Registriertes Ergebnis</dt><dd>${escapeHtml(decisionLabel(record.recorded_evidence_outcome))}</dd></div>
+      <div><dt>Menschliche Review-Entscheidung</dt><dd>${escapeHtml(record.human_review_recorded ? decisionLabel(record.human_review_decision) : "Nicht dokumentiert")}</dd></div>
+      <div><dt>Reviewer / Datum</dt><dd>${escapeHtml([record.reviewer, record.review_date].filter(Boolean).join(" · ") || "Nicht dokumentiert")}</dd></div>
+      <div><dt>Entscheidungsumfang</dt><dd>${escapeHtml(record.decision_scope || "Nicht dokumentiert")}</dd></div>
+      <div><dt>Unabhängige Replikation durch andere Forschende</dt><dd>${escapeHtml(independenceLabel(record.independent_authorship_replication))}</dd></div>
+    </dl></article>`).join("") : '<p class="research-rq-empty">Keine lesbaren EVID-Review-Datensätze vorhanden. Offene Review-Anfragen gehören in die separate Review Inbox.</p>';
     const rawContext = { question, hypotheses, protocols };
 
     if (title) title.textContent = `${question.id} · ${question.label}`;
@@ -456,6 +480,11 @@ export class ExperimentWorkflowPanel extends BaseExperimentWorkflowPanel {
       <dl class="research-rq-detail-grid">
         ${detailFields.map(([label, value]) => `<div><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(this._detailValue(value))}</dd></div>`).join("")}
       </dl>
+      <section class="research-rq-detail-section">
+        <h5>Verknüpfte EVID-Einträge und dokumentierte Reviews</h5>
+        <p>Verknüpfung, registriertes Ergebnis, menschliche Review-Entscheidung und unabhängige Replikation sind getrennte Angaben. Diese Ansicht bewertet keine Evidenz neu.</p>
+        <div class="research-rq-protocols">${evidenceMarkup}</div>
+      </section>
       <section class="research-rq-detail-section">
         <h5>Hypothesen</h5>
         ${hypotheses.length ? `<div class="research-rq-detail-hypotheses">${hypotheses.map((item) => `<article><strong>${escapeHtml(item.id)}</strong><p>${escapeHtml(item.label)}</p></article>`).join("")}</div>` : '<p class="research-rq-empty">Keine Hypothese verknüpft.</p>'}
