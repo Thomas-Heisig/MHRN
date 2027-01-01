@@ -1,0 +1,23 @@
+{
+  "classification": "ENGINEERING_BROWSER_QA_ONLY",
+  "source": "08f8cae2549ebd67ecfcd768f8bf5d20e8908c28",
+  "seed": 12345,
+  "actual_neurons": 38,
+  "actual_edges": 224,
+  "all_plastic_updates": 56,
+  "masked_updates": 24,
+  "fixed_edges": 128,
+  "plastic_edges": 96,
+  "same_ticks": true,
+  "scope_persisted": true,
+  "trace_sha256": [
+    "21210e4af58848af2eb847f9f85e3e4fbf0ad448005149f19c0eb713cb2aaf46",
+    "dca4052c08e2d053a434cccab7a326b7359a9e49e415f224f3e3afcb8ea01e34"
+  ],
+  "mobile": {
+    "viewport": 390,
+    "document": 390
+  },
+  "page_errors": [],
+  "passed": true
+}

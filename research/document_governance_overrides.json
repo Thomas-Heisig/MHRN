@@ -1208,6 +1208,15 @@
       "citation": "cite_exact_proposal_commit_and_protocol_hash",
       "evidence_role": "planning_not_data_or_evidence",
       "rationale": "Independent gain16 confirmation proposal before any corresponding measurement; D03 exploratory result unchanged; no EVID or human review claim."
+    },
+    "research/reports/native-plasticity-mask-acceptance-20270102": {
+      "kind": "engineering_verification_artifact",
+      "status": "archive",
+      "authority": "engineering_verification",
+      "mutability": "immutable_originals_with_append_only_reviews",
+      "citation": "cite_source_commit_exact_artifact_hash",
+      "evidence_role": "engineering_verification_not_scientific_evidence",
+      "rationale": "Exact full regression/actual local Edge scope and native traces; preview only, no scientific evidence."
     }
   }
 }

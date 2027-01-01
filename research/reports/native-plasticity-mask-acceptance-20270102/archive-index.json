@@ -1,0 +1,76 @@
+{
+  "classification": "ENGINEERING_BROWSER_QA_ONLY",
+  "files": [
+    {
+      "bytes": 8272,
+      "path": "pytest-mask-08f8cae2.out.log",
+      "sha256": "2908fbfbcef423fd5dd9986cbb60159d872d93232c0be25b4d3b95a0eff78cfe"
+    },
+    {
+      "bytes": 0,
+      "path": "pytest-mask-08f8cae2.err.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 422119,
+      "path": "pytest-mask-08f8cae2.junit.xml",
+      "sha256": "cc0138e9dcf9461030253901441f5ff3771d5902c1051af00d017c4bc9100d25"
+    },
+    {
+      "bytes": 71,
+      "path": "black-mask-08f8cae2.log",
+      "sha256": "ce4e3651d5a76f265a6fab4178b63d05b188ee4c4fc9831a37baf53b1d15c150"
+    },
+    {
+      "bytes": 20,
+      "path": "ruff-mask-08f8cae2.log",
+      "sha256": "a4443afdcfb6d7363adb285762515ccf7cf50473b1a05c20c1a50f6bed4d26b0"
+    },
+    {
+      "bytes": 46,
+      "path": "mypy-mask-08f8cae2.log",
+      "sha256": "bdd0b877935b2038718b82fb729d815304b9d902a46e61b4bac78931c3fb23d1"
+    },
+    {
+      "bytes": 252,
+      "path": "pyright-mask-08f8cae2.json",
+      "sha256": "97875bf69764e226527bb83f42a1aed59ce222a0b058412ad874abef8b69cd44"
+    },
+    {
+      "bytes": 3965,
+      "path": "mask-browser-08f8cae2.py",
+      "sha256": "100c7473d74f020b13b51bf5dd0f77922f2ceccc45866dd3cea0a2801a6f0545"
+    },
+    {
+      "bytes": 3417,
+      "path": "mask-browser-08f8cae2.log",
+      "sha256": "b486743d45347a776c4f46cce4e3b5dd264a56fb1f3e9a0ebe62ccfff155163f"
+    },
+    {
+      "bytes": 4074,
+      "path": "mask-browser-08f8cae2-retry.py",
+      "sha256": "c54013acbb4172ec305a7ca4e5fde87827cdf020e4a6760b2cada0f4807b90e0"
+    },
+    {
+      "bytes": 611,
+      "path": "mask-browser-08f8cae2-retry.log",
+      "sha256": "5102f29a1f41091201ae80885e8160e34552bc12eb830692f957402eadbb3879"
+    },
+    {
+      "bytes": 609,
+      "path": "mask-browser-08f8cae2.json",
+      "sha256": "0babbb5564fed67e05c74aa24a2208cac7306c7e41c68aee642d7eeedcedb153"
+    },
+    {
+      "bytes": 540276,
+      "path": "mask-desktop-08f8cae2.png",
+      "sha256": "8634dd605c3bb71133a95dd428863373fee068edfb2b2d2bbfe52c3db7389c95"
+    },
+    {
+      "bytes": 336032,
+      "path": "mask-mobile-08f8cae2.png",
+      "sha256": "1dd7a176948bfc26a840e0bdb16243baa918cb33f90c2ccb7fb6e2a3b7e1b68d"
+    }
+  ],
+  "source": "08f8cae2549ebd67ecfcd768f8bf5d20e8908c28"
+}
