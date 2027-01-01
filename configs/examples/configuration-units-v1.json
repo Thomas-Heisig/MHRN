@@ -1,0 +1,8 @@
+{
+  "format":"mhrn.configuration-units",
+  "schema_version":1,
+  "bindings":[
+    {"path":"simulation.dt_ms", "value":0.001, "unit":"s"},
+    {"path":"simulation.max_delay", "value":20, "unit":"tick"}
+  ]
+}
