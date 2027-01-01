@@ -211,30 +211,72 @@ def _prior_size(run: Path, seed: int) -> int:
     return total
 
 
-def _parent_is_supervisor(root: Path, experiment_id: str) -> None:
-    # The supported CLI is isolated; an ordinary direct _worker call is not a
-    # substitute for the parent which owns resource supervision and deadlines.
-    parent = psutil.Process().parent()
-    _require(parent is not None, "worker has no local campaign parent")
-    cmd = parent.cmdline() if parent is not None else []
+def _parent_is_supervisor(
+    root: Path, experiment_id: str, seed: int, owner_pid: int
+) -> None:
+    # Windows CPython venv launches an exact redirector before the base
+    # interpreter. Permit only that one intermediary, never ancestor search.
+    # Its actual worker argv/cwd must match our process, and the actual
+    # supervisor must own the exclusive campaign marker.
+    root = root.resolve(strict=True)
+    script = (root / "src/research/gen001_v2_local.py").resolve()
+    launcher = Path(sys.executable).resolve()
+    worker = psutil.Process()
+    worker_cmd = worker.cmdline()
+    worker_exe = Path(worker.exe()).resolve()
+
+    def command_is(process: psutil.Process, tail: list[str]) -> bool:
+        cmd = process.cmdline()
+        cwd = Path(process.cwd()).resolve()
+        return (
+            len(cmd) == 4 + len(tail)
+            and cwd == root
+            and (cwd / cmd[0]).resolve() == launcher
+            and cmd[1:3] == ["-I", "-B"]
+            and (cwd / cmd[3]).resolve() == script
+            and cmd[4:] == tail
+        )
+
+    worker_tail = ["_worker", experiment_id, str(seed)]
+    supervisor_tail = ["run", experiment_id]
     _require(
-        len(cmd) == 6
-        and cmd[1:3] == ["-I", "-B"]
-        and Path(cmd[3]).resolve()
-        == (root / "src/research/gen001_v2_local.py").resolve()
-        and cmd[4:] == ["run", experiment_id],
-        "worker lacks fixed local campaign supervisor parent",
+        command_is(worker, worker_tail),
+        "worker argv/cwd does not match fixed local command",
+    )
+    parent = worker.parent()
+    _require(parent is not None, "worker has no local campaign parent")
+    assert parent is not None
+    if not command_is(parent, supervisor_tail):
+        _require(
+            sys.platform == "win32"
+            and Path(parent.exe()).resolve() == launcher
+            and worker_exe != launcher
+            and parent.cmdline() == worker_cmd
+            and command_is(parent, worker_tail),
+            "worker lacks exact Windows venv redirector or direct supervisor",
+        )
+        parent = parent.parent()
+    _require(
+        parent is not None
+        and type(owner_pid) is int
+        and owner_pid > 0
+        and parent.pid == owner_pid
+        and Path(parent.exe()).resolve() == worker_exe
+        and command_is(parent, supervisor_tail),
+        "worker lacks fixed local campaign supervisor parent or marker owner",
     )
 
 
 def _worker(root: Path, experiment_id: str, seed: int) -> None:
-    _parent_is_supervisor(root, experiment_id)
     run = _run_path(root, experiment_id)
     _require(run.is_dir(), "campaign not reserved")
     marker = _read(run.parent / ".campaign-active.json")
+    owner_pid = marker.get("owner_pid")
     _require(
-        marker.get("experiment_id") == experiment_id, "campaign reservation missing"
+        marker.get("experiment_id") == experiment_id and type(owner_pid) is int,
+        "campaign reservation missing",
     )
+    _parent_is_supervisor(root, experiment_id, seed, cast(int, owner_pid))
     folder = _safe(root, _seed_dir(run, seed))
     initial = _read(run / "campaign-start.json")
     request_path = folder / "request.json"
