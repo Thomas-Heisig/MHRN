@@ -1,0 +1,28 @@
+{
+  "classification": "Engineering Verification",
+  "DATA": false,
+  "EVID": false,
+  "results": [
+    {
+      "fixture": "c03-n2-3e0edff8",
+      "source_commit": "3e0edff87776524e035d8085d3431954b5ed1159",
+      "gates": 14,
+      "runs": 100,
+      "signals_and_types_each": 16800,
+      "mismatches": 0,
+      "scope": "Actual 14-gate active N2 sequence from current threshold-181 fixture, not a reconstruction of an unavailable historical specification."
+    },
+    {
+      "fixture": "c03-focused-110-1ceba4d7",
+      "source_commit": "1ceba4d72c957bce23caddc1c76c31a83c53fb6d",
+      "gates": 110,
+      "runs": 100,
+      "signals_and_types_each": 132000,
+      "mismatches": 0,
+      "scope": "New actual 110-gate, five-neuron/nine-synapse focused engineering configuration. S1/S2 train, S5/S6 fixed, analog signal path and explicit diagnostic outputs. Historical 110-gate specification not reconstructed."
+    }
+  ],
+  "scalar_gate": "research/reports/c03-scalar-gate-20270101/manifest.json",
+  "extended_graphs": "research/reports/c03-scalar-graphs-20270101/TECHNICAL-RECOUNT.json",
+  "scope": "Numeric acceptance for current/new engineering fixtures. Historical exact graph unavailable; no reconstruction claimed. Not proof of autonomous learning, performance or general backend parity."
+}

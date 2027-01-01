@@ -1,0 +1,53 @@
+{
+  "graph": "n2-active-14",
+  "gates": 14,
+  "runs": 100,
+  "ticks_per_run": 12,
+  "matching_runs": 100,
+  "mismatches": 0,
+  "classification": "Engineering Verification",
+  "DATA": false,
+  "EVID": false,
+  "contract": "typed binary64 numeric signal projection, exact bounded integer tag and signed zero",
+  "status": "PASS",
+  "graph_sha256": "9ef8560288fbcdb25815adc54547263026cf6767bdece0345bc583321fc37b71",
+  "signals_order": [
+    "N2.sum0",
+    "N2.continuous_idx",
+    "N2.index_clamp.lower_cmp",
+    "N2.index_clamp.lower",
+    "N2.index_clamp.upper_cmp",
+    "N2.index_clamp.upper",
+    "N2.analog",
+    "N2.margin",
+    "N2.spike",
+    "N2.membership_raw",
+    "N2.membership.lo_cmp",
+    "N2.membership.lo",
+    "N2.membership.hi_cmp",
+    "N2.membership.hi"
+  ],
+  "artifact_sha256": {
+    "cpu_trace_bits.json": "1f4e7b43e72696791bafea20905c6ee839d54e856f71a7e7ef4107fd2f87d4c1",
+    "cpu_trace_types.json": "eee0fe3cf66ccabc1e16b20faf2adbd194f0a7daa8a890c499f43948d824e847",
+    "gpu_trace_bits.json": "1f4e7b43e72696791bafea20905c6ee839d54e856f71a7e7ef4107fd2f87d4c1",
+    "gpu_trace_types.json": "eee0fe3cf66ccabc1e16b20faf2adbd194f0a7daa8a890c499f43948d824e847",
+    "graph.cu": "9e18267feaa2232a377000e6f1a481808156b2520b8a73fd1d84f56eb7f31bda",
+    "graph.json": "a90dfb627c9df4f2afdbb8873ca5ce96fb5c440c63aab22a74665c5d4d434dfa",
+    "inputs.json": "7eb0a8546e0e95788c6d6b13c35054e83096e82a94d2b590baafa73499f4f079",
+    "mismatches.json": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f",
+    "pan_gate_kernel.cubin": "d02a31fb768d0e516cdb97b9a510cae73d5218ed51c9165f20c465396bb47484",
+    "pan_gate_kernel.ptx": "9ffcd5dcbb7bc753df740d8a7eb3b8668ba438ba568eb4713df86f7d757e6743"
+  },
+  "ptxas": {
+    "target_sm": "sm_86",
+    "registers": 39,
+    "shared_bytes": null,
+    "constant_bytes": 424,
+    "stack_bytes": 144,
+    "spill_store_bytes": 0,
+    "spill_load_bytes": 0,
+    "cubin_path": "C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\overnight-qa-20270101\\c03-n2-3e0edff8\\n2-active-14\\pan_gate_kernel.cubin",
+    "verbose_output": "ptxas info    : 0 bytes gmem\nptxas info    : Compiling entry function 'mhrn_scalar_tick' for 'sm_86'\nptxas info    : Function properties for mhrn_scalar_tick\n    144 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 39 registers, used 0 barriers, 144 bytes cumulative stack size, 416 bytes cmem[0], 8 bytes cmem[2]\nptxas info    : Compile time = 0.000 ms\n"
+  }
+}

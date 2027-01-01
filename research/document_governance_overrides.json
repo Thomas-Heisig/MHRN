@@ -1100,6 +1100,15 @@
       "citation": "cite_source_commit_exact_artifact_hash",
       "evidence_role": "engineering_verification_not_scientific_evidence",
       "rationale": "Exact physical typed scalar graph engineering parity with preserved failed attempts; no DATA/EVID or general claim."
+    },
+    "research/reports/c03-n2-and-focused-cluster-20270101": {
+      "kind": "engineering_verification_artifact",
+      "status": "archive",
+      "authority": "engineering_verification",
+      "mutability": "immutable_originals_with_append_only_reviews",
+      "citation": "cite_source_commit_exact_artifact_hash",
+      "evidence_role": "engineering_verification_not_scientific_evidence",
+      "rationale": "Exact physical typed N2 and new focused 110-gate cluster parity, independently recounted; no DATA/EVID or historical reconstruction."
     }
   }
 }

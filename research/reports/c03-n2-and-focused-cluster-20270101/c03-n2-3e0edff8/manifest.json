@@ -1,0 +1,13 @@
+{
+  "source_commit": "3e0edff87776524e035d8085d3431954b5ed1159",
+  "gate_count": 14,
+  "runs": 100,
+  "matching_runs": 100,
+  "mismatches": 0,
+  "status": "PASS",
+  "classification": "Engineering Verification",
+  "DATA": false,
+  "EVID": false,
+  "scope": "Actual 14-gate active N2 sequence from current threshold-181 fixture, not a reconstruction of an unavailable historical specification.",
+  "cpu_projection_matches": 16800
+}

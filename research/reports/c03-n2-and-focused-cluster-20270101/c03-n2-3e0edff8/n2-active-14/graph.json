@@ -1,0 +1,222 @@
+{
+  "inputs": [
+    "NA.neg_theta",
+    "NA.threshold.hi",
+    "S1.weighted",
+    "S8.weighted",
+    "half",
+    "idx_gain",
+    "idx_max",
+    "idx_offset",
+    "membership_slope",
+    "one",
+    "zero"
+  ],
+  "gates": [
+    {
+      "id": "N2.analog",
+      "op": "G_GATHER",
+      "phase": "evaluation",
+      "inputs": [
+        "N2.index_clamp.upper"
+      ],
+      "group": "N2",
+      "params": {
+        "table": [
+          0,
+          17,
+          34,
+          51,
+          68,
+          85,
+          102,
+          119,
+          136,
+          153,
+          170,
+          187,
+          204,
+          221,
+          238,
+          255
+        ],
+        "interpolate": true
+      }
+    },
+    {
+      "id": "N2.spike",
+      "op": "G_CMP",
+      "phase": "evaluation",
+      "inputs": [
+        "N2.analog",
+        "NA.threshold.hi"
+      ],
+      "group": "N2",
+      "params": {
+        "relation": "gt"
+      }
+    },
+    {
+      "id": "N2.sum0",
+      "op": "G_ADD",
+      "phase": "evaluation",
+      "inputs": [
+        "S1.weighted",
+        "S8.weighted"
+      ],
+      "group": "N2",
+      "params": {}
+    },
+    {
+      "id": "N2.continuous_idx",
+      "op": "G_FMA",
+      "phase": "evaluation",
+      "inputs": [
+        "N2.sum0",
+        "idx_gain",
+        "idx_offset"
+      ],
+      "group": "N2",
+      "params": {}
+    },
+    {
+      "id": "N2.index_clamp.lower_cmp",
+      "op": "G_CMP",
+      "phase": "evaluation",
+      "inputs": [
+        "N2.continuous_idx",
+        "zero"
+      ],
+      "group": "N2",
+      "params": {
+        "relation": "lt"
+      }
+    },
+    {
+      "id": "N2.index_clamp.lower",
+      "op": "G_SEL",
+      "phase": "evaluation",
+      "inputs": [
+        "N2.index_clamp.lower_cmp",
+        "zero",
+        "N2.continuous_idx"
+      ],
+      "group": "N2",
+      "params": {}
+    },
+    {
+      "id": "N2.index_clamp.upper_cmp",
+      "op": "G_CMP",
+      "phase": "evaluation",
+      "inputs": [
+        "N2.index_clamp.lower",
+        "idx_max"
+      ],
+      "group": "N2",
+      "params": {
+        "relation": "gt"
+      }
+    },
+    {
+      "id": "N2.index_clamp.upper",
+      "op": "G_SEL",
+      "phase": "evaluation",
+      "inputs": [
+        "N2.index_clamp.upper_cmp",
+        "idx_max",
+        "N2.index_clamp.lower"
+      ],
+      "group": "N2",
+      "params": {}
+    },
+    {
+      "id": "N2.margin",
+      "op": "G_ADD",
+      "phase": "evaluation",
+      "inputs": [
+        "N2.analog",
+        "NA.neg_theta"
+      ],
+      "group": "N2",
+      "params": {}
+    },
+    {
+      "id": "N2.membership_raw",
+      "op": "G_FMA",
+      "phase": "evaluation",
+      "inputs": [
+        "N2.margin",
+        "membership_slope",
+        "half"
+      ],
+      "group": "N2",
+      "params": {}
+    },
+    {
+      "id": "N2.membership.lo_cmp",
+      "op": "G_CMP",
+      "phase": "evaluation",
+      "inputs": [
+        "N2.membership_raw",
+        "zero"
+      ],
+      "group": "N2",
+      "params": {
+        "relation": "lt"
+      }
+    },
+    {
+      "id": "N2.membership.lo",
+      "op": "G_SEL",
+      "phase": "evaluation",
+      "inputs": [
+        "N2.membership.lo_cmp",
+        "zero",
+        "N2.membership_raw"
+      ],
+      "group": "N2",
+      "params": {}
+    },
+    {
+      "id": "N2.membership.hi_cmp",
+      "op": "G_CMP",
+      "phase": "evaluation",
+      "inputs": [
+        "N2.membership.lo",
+        "one"
+      ],
+      "group": "N2",
+      "params": {
+        "relation": "gt"
+      }
+    },
+    {
+      "id": "N2.membership.hi",
+      "op": "G_SEL",
+      "phase": "evaluation",
+      "inputs": [
+        "N2.membership.hi_cmp",
+        "one",
+        "N2.membership.lo"
+      ],
+      "group": "N2",
+      "params": {}
+    }
+  ],
+  "outputs": [
+    "N2.analog",
+    "N2.continuous_idx",
+    "N2.index_clamp.lower",
+    "N2.index_clamp.lower_cmp",
+    "N2.index_clamp.upper",
+    "N2.index_clamp.upper_cmp",
+    "N2.margin",
+    "N2.membership.hi",
+    "N2.membership.hi_cmp",
+    "N2.membership.lo",
+    "N2.membership.lo_cmp",
+    "N2.membership_raw",
+    "N2.spike",
+    "N2.sum0"
+  ]
+}
