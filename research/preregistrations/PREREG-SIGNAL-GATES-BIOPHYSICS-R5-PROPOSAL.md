@@ -43,3 +43,11 @@ Add these through explicit stateful gate IR and validate separately.
 
 Benchmarks: compare R4 preregistration. The UI lists runtime-supported and
 unresolved components separately; config source hash binds each gate trace.
+
+## Executable adaptive gate reference (additional implementation)
+
+The optional second sample lowers pair trace-based STDP, signed eligibility,
+reward-gated weight proposals and clamped delayed weight writeback entirely
+into typed CPU operations, including true continuous LUT indexing and linear
+interpolation of an explicit 16-value table. This is a mechanistic reference,
+not proof that any task is learned. No CUDA lowering or task experiment yet.

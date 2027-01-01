@@ -215,3 +215,69 @@ def example_graph():
 def example_frame():
     return dict(b0=1,b1=1,b2=0,b3=0,bias=1,zero=0,threshold=99,
                 w1=4,w2=4,w3=2,w4=2,w5=4,w6=4,w7=-3,w8=-2,w9=-2)
+
+def learning_example_graph():
+    """Candidate gate-level trace STDP + signed eligibility, with analog lookup.
+
+    Hand-authored initial tables. Reward is an explicit input, not a learned
+    objective. Each mutable weight has one writer and delayed readback.
+    """
+    graph = example_graph()
+    gates = graph["gates"]
+    graph["inputs"] = [key for key in graph["inputs"] if key not in {"w1", "w2", "w5", "w6"}]
+    graph["inputs"] += ["minus_one", "a_plus", "a_minus", "trace_decay",
+                        "eligibility_decay", "reward", "reward_gain", "w_min",
+                        "w_max", "idx_max", "idx_gain", "idx_offset"]
+    def add(id, op, phase, refs, group, **params):
+        gates.append(dict(id=id, op=op, phase=phase, inputs=refs, group=group, params=params))
+        return id
+    def clamp(key, value, low, high, phase, group):
+        a = add(key+".lower_cmp", "G_CMP", phase, [value,low], group, relation="lt")
+        b = add(key+".lower", "G_SEL", phase, [a,low,value], group)
+        c = add(key+".upper_cmp", "G_CMP", phase, [b,high], group, relation="gt")
+        return add(key+".upper", "G_SEL", phase, [c,high,b], group)
+    # Replace binary-index readout with real signed weighted analog input.
+    for neuron, ids in {"N2":[1,8],"N3":[2,9],"N4":[3,4],"N5":[5,6,7]}.items():
+        values = [f"S{i}.weighted" for i in ids]
+        total = values[0]
+        for j, value in enumerate(values[1:]):
+            total=add(f"{neuron}.sum{j}", "G_ADD", "evaluation", [total,value], neuron)
+        idx=add(neuron+".continuous_idx", "G_FMA", "evaluation", [total,"idx_gain","idx_offset"], neuron)
+        idx=clamp(neuron+".index_clamp",idx,"zero","idx_max","evaluation",neuron)
+        target=next(g for g in gates if g["id"]==neuron+".analog")
+        target["inputs"]=[idx]
+        target["params"]={"table":[round(i*255/15) for i in range(16)],"interpolate":True}
+    # Trace-based pair STDP; no target leakage. Both causal and anti-causal
+    # updates refer to prior traces; simultaneous events contribute next tick.
+    for i, post in ((1,"N2"),(2,"N3"),(5,"N5"),(6,"N5")):
+        s=f"S{i}"; p="plasticity"
+        pre=s+".delay"; after=post+".spike"
+        weight=add(s+".weight", "G_DELAY", "transfer", [s+".weight_clamp.upper"], s, initial=4)
+        next(g for g in gates if g["id"]==s+".weighted")["inputs"][1]=weight
+        pretrace=add(s+".pretrace","G_DELAY",p,[s+".pretrace_new"],s,initial=0)
+        posttrace=add(s+".posttrace","G_DELAY",p,[s+".posttrace_new"],s,initial=0)
+        add(s+".pretrace_new","G_FMA",p,[pretrace,"trace_decay",pre],s)
+        add(s+".posttrace_new","G_FMA",p,[posttrace,"trace_decay",after],s)
+        causal=add(s+".causal","G_MUL",p,[pretrace,after],s)
+        ltp=add(s+".ltp","G_MUL",p,[causal,"a_plus"],s)
+        anti=add(s+".anticausal","G_MUL",p,[posttrace,pre],s)
+        ltd=add(s+".ltd","G_MUL",p,[anti,"a_minus"],s)
+        signed=add(s+".negative_ltd","G_MUL",p,[ltd,"minus_one"],s)
+        delta=add(s+".stdp_delta","G_ADD",p,[ltp,signed],s)
+        elig=add(s+".eligibility","G_DELAY",p,[s+".eligibility_new"],s,initial=0)
+        updated=add(s+".eligibility_new","G_FMA",p,[elig,"eligibility_decay",delta],s)
+        factor=add(s+".reward_factor","G_MUL",p,["reward","reward_gain"],s)
+        reward_delta=add(s+".reward_delta","G_MUL",p,[updated,factor],s)
+        proposal=add(s+".weight_proposal","G_ADD",p,[weight,reward_delta],s)
+        clamp(s+".weight_clamp",proposal,"w_min","w_max",p,s)
+    return graph
+
+
+def learning_example_frame():
+    value=example_frame()
+    for key in ("w1", "w2", "w5", "w6"):
+        del value[key]
+    value.update(minus_one=-1,a_plus=.1,a_minus=.12,trace_decay=.9,
+                 eligibility_decay=.95,reward=1,reward_gain=.1,w_min=0,w_max=8,
+                 idx_max=15,idx_gain=2,idx_offset=0)
+    return value

@@ -8,7 +8,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 from src.playground.network_configurator import configuration_catalog, validate_network_plan
-from src.playground.signal_gate_graph import catalog as gate_catalog, compile_graph, example_graph, example_frame, run_reference
+from src.playground.signal_gate_graph import catalog as gate_catalog, compile_graph, example_graph, example_frame, run_reference, learning_example_graph, learning_example_frame
 
 ROOT = Path(__file__).resolve().parents[1]
 HTML = ROOT / "src/dashboard/static/network-configurator-preview.html"
@@ -46,6 +46,8 @@ class PreviewHandler(BaseHTTPRequestHandler):
             return self._respond(200, (HTML.parent / "signal-gate-room.html").read_bytes(), "text/html; charset=utf-8")
         if self.path == "/api/gate/catalog":
             return self._json(200, gate_catalog())
+        if self.path == "/api/gate/learning-example":
+            return self._json(200, {"graph": learning_example_graph(), "frame": learning_example_frame()})
         if self.path == "/api/gate/example":
             return self._json(200, {"graph": example_graph(), "frame": example_frame()})
         if self.path == "/api/catalog":

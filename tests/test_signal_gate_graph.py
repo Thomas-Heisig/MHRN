@@ -34,3 +34,20 @@ def test_catalog_no_unimplemented_cuda_claims():
     assert len(catalog()["operations"])==23
     assert sum(x["cpu_reference"] for x in catalog()["operations"])==19
     assert not compile_graph(example_graph())["cuda_verified"]
+
+def test_adaptive_graph_real_weight_state_and_analog_values():
+    from src.playground.signal_gate_graph import learning_example_graph, learning_example_frame
+    graph=learning_example_graph()
+    frame=learning_example_frame()
+    positive=run_reference(graph,[frame]*12)
+    assert len(graph["gates"])==149
+    assert positive["traces"][-1]["signals"]["S5.weight"]!=4
+    no_reward=dict(frame,reward=0)
+    neutral=run_reference(graph,[no_reward]*12)
+    assert all(t["signals"]["S5.weight"]==4 for t in neutral["traces"])
+    negative=run_reference(graph,[dict(frame,reward=-1)]*12)
+    first=next(i for i,t in enumerate(positive["traces"]) if t["signals"]["S5.reward_delta"]!=0)
+    assert negative["traces"][first]["signals"]["S5.reward_delta"] == -positive["traces"][first]["signals"]["S5.reward_delta"]
+    assert positive==run_reference(graph,[frame]*12)
+    assert all(0<=t["signals"]["S5.weight"]<=8 for t in positive["traces"])
+    assert any(float(t["outputs"]["cluster.output"])%1!=0 for t in positive["traces"])
