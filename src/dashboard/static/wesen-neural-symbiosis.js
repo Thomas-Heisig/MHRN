@@ -1,3 +1,4 @@
+import { visiblePoll } from "./frontend/core/polling-governor.js";
 /* MHRN Neural Symbiosis + MSBA view.
  * Status is read-only; lifecycle controls are limited to registered experiments.
  */
@@ -168,6 +169,7 @@ function renderPanel() {
   if (stage4Areas) stage4Areas.innerHTML = specializedRows.length ? specializedRows.map((area) => `<div class="wesen-symbiosis-item"><span class="wesen-symbiosis-dot"></span><div><strong>${escapeHtml(area.name)} · ${escapeHtml(area.modality)}</strong><small>${Number(area.neuron_budget || 0).toLocaleString("de-DE")} neurons · ${Number(area.synapse_budget || 0).toLocaleString("de-DE")} synapses · ${escapeHtml(area.pathway)} · ${escapeHtml(area.plasticity_rule)}</small></div></div>`).join("") : '<div class="wesen-symbiosis-item"><div><strong>Stage-4 contract unavailable</strong><small>Backend has not published specialized area data.</small></div></div>';
 }
 
+const visibleOwnedPoll = visiblePoll(refreshConnections, "#wesen-neural-symbiosis");
 async function refreshConnections() {
   try {
     const [connectionsResponse, symbiosisResponse, modeResponse] = await Promise.all([
@@ -203,7 +205,7 @@ async function gatewayAction(action) {
 function start() {
   ensurePanel();
   document.querySelectorAll("[data-gateway-action]").forEach((button) => button.addEventListener("click", () => gatewayAction(button.dataset.gatewayAction)));
-  refreshConnections(); if (timer) clearInterval(timer); timer = setInterval(refreshConnections, SYMBIOSIS_POLL_MS);
+  visibleOwnedPoll(); if (timer) clearInterval(timer); timer = setInterval(visibleOwnedPoll, SYMBIOSIS_POLL_MS);
 }
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => { requestAnimationFrame(start); setTimeout(ensurePanel, 500); }, { once: true });
 else { requestAnimationFrame(start); setTimeout(ensurePanel, 500); }

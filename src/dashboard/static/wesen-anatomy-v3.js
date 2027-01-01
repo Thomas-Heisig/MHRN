@@ -1,3 +1,4 @@
+import { isPollVisible } from "./frontend/core/polling-governor.js";
 /* MHRN Wesen anatomy v3.
  * Read-only presentation layer. It does not mutate runtime, learning,
  * actuator, evidence, or authorization state.
@@ -253,6 +254,7 @@ function applyEmpiricalBodyState() {
 }
 
 async function pollEmpirical() {
+  if (!isPollVisible("#wesen-empirical-card")) { clearTimeout(anatomy.timer); anatomy.timer=setTimeout(pollEmpirical,POLL_MS); return; }
   anatomy.controller?.abort();
   anatomy.controller = new AbortController();
   const signal = anatomy.controller.signal;

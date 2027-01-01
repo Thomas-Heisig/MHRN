@@ -4,6 +4,9 @@ import { apiGet } from "../core/api.js";
 let timer = null;
 let lastRefreshAt = 0;
 let lastPayload = null;
+let lastSlowAt = 0;
+let slowResults = null;
+let refreshing = false;
 
 function runtimeState(status) {
   return status?.status || status?.runtime?.state || status?.runtime?.controller_state || "unknown";
@@ -41,15 +44,21 @@ function set(bar, key, value) {
 
 async function refresh() {
   const bar = getBar();
-  if (!bar) return;
-  const [statusResult, integrationResult, gateResult, modeResult] = await Promise.allSettled([
-    apiGet("/api/status"), apiGet("/api/integration/status"), apiGet("/api/gate/status"), apiGet("/api/experiment/mode"),
-  ]);
+  if (!bar || refreshing) return;
+  refreshing = true;
+  try {
+  const fast = Promise.allSettled([apiGet("/api/status"), apiGet("/api/experiment/mode")]);
+  // Gate and integration facts change more slowly than runtime ticks. A real
+  // fresh probe every 15s, with no synthetic status in between.
+  const slow = !slowResults || Date.now() - lastSlowAt >= 15000
+    ? Promise.allSettled([apiGet("/api/integration/status"), apiGet("/api/gate/status")]).then(results => { slowResults = results; lastSlowAt = Date.now(); return results; })
+    : Promise.resolve(slowResults);
+  const [[statusResult, modeResult], [integrationResult, gateResult]] = await Promise.all([fast, slow]);
   const status = statusResult.status === "fulfilled" ? statusResult.value : null;
   const integration = integrationResult.status === "fulfilled" ? integrationResult.value : null;
   const gate = gateResult.status === "fulfilled" ? gateResult.value : null;
   const mode = modeResult.status === "fulfilled" ? modeResult.value : null;
-  if ([statusResult, integrationResult, gateResult, modeResult].some((result) => result.status === "fulfilled")) lastRefreshAt = Date.now();
+  if (statusResult.status === "fulfilled") lastRefreshAt = Date.now();
   lastPayload = { status, integration, gate, mode, failures: [statusResult, integrationResult, gateResult, modeResult].filter((r) => r.status === "rejected").map((r) => String(r.reason?.message || r.reason)) };
 
   // Update footer status-pill + tick
@@ -90,6 +99,7 @@ async function refresh() {
   }
 
   window.dispatchEvent(new CustomEvent("mhrn:global-status", { detail: lastPayload }));
+  } finally { refreshing = false; }
 }
 
 function tickAge() {
@@ -101,6 +111,6 @@ function tickAge() {
 export function initStatusBar() {
   refresh();
   if (timer) clearInterval(timer);
-  timer = setInterval(() => { refresh(); tickAge(); }, 3000);
+  timer = setInterval(async () => { tickAge(); await refresh(); }, 3000);
 }
 export { refresh as refreshStatusBar };

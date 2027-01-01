@@ -1,3 +1,4 @@
+import { visiblePoll } from "../core/polling-governor.js";
 "use strict";
 import { apiGet } from "../core/api.js";
 let refreshTimer = null;
@@ -10,4 +11,5 @@ function stats(data){const t=document.getElementById("docs-statistics");if(t)t.i
 async function search(){const q=document.getElementById("docs-search-input")?.value.trim();if(!q)return loadTree();try{render(await apiGet(`/api/docs/search?q=${encodeURIComponent(q)}`));}catch(e){document.getElementById("docs-tree").textContent=`Fehler: ${e.message}`;}}
 async function loadTree(){try{render(await apiGet("/api/docs/tree"));}catch(e){document.getElementById("docs-tree").textContent=`Fehler: ${e.message}`;}}
 async function load(){const p=ensurePanel();if(!p||p.hidden)return;await Promise.allSettled([loadTree(),apiGet("/api/docs/statistics").then(stats)]);}
-export function initDocsBrowser(){ensurePanel();load();if(refreshTimer)clearInterval(refreshTimer);refreshTimer=setInterval(load,30000);}
+const visibleRefresh = visiblePoll(load, "#mhrn-docs-browser");
+export function initDocsBrowser(){ensurePanel();visibleRefresh();if(refreshTimer)clearInterval(refreshTimer);refreshTimer=setInterval(visibleRefresh,30000);}

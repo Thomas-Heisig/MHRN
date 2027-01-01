@@ -1,3 +1,4 @@
+import { visiblePoll } from "../core/polling-governor.js";
 "use strict";
 
 import { apiGet, apiPost } from "../core/api.js";
@@ -472,9 +473,10 @@ async function approveProposal(event) {
   }
 }
 
+const visibleRefresh = visiblePoll(refresh, "#mhrn-learning-prep");
 export function initLearningPrep() {
   ensurePanel();
-  refresh();
+  visibleRefresh();
   if (refreshTimer) clearInterval(refreshTimer);
-  refreshTimer = window.setInterval(refresh, 30000);
+  refreshTimer = window.setInterval(visibleRefresh, 30000);
 }

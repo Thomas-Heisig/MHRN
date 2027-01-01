@@ -1,3 +1,4 @@
+import { visiblePoll } from "./frontend/core/polling-governor.js";
 /* MHRN Wesen integration shell.
  * The existing adaptive Wesen implementation remains in wesen-base.js.
  * This shell keeps technical Embodiment as a sibling workspace of Wesen and keeps
@@ -112,6 +113,7 @@ function renderSensors(payload) {
   }));
 }
 
+const visibleOwnedPoll = visiblePoll(refreshSensors, "#wesen-sensor-controls");
 async function refreshSensors() {
   try {
     const response = await fetch("/api/embodiment/sensors", { cache: "no-store" });
@@ -176,9 +178,9 @@ function integrateShell() {
   mergeEmbodimentIntoWesen();
   ensureSensorControls();
   ensureFooterTools();
-  refreshSensors();
+  visibleOwnedPoll();
   if (sensorRefreshTimer) clearInterval(sensorRefreshTimer);
-  sensorRefreshTimer = setInterval(refreshSensors, 5000);
+  sensorRefreshTimer = setInterval(visibleOwnedPoll, 5000);
 }
 
 if (document.readyState === "loading") {
