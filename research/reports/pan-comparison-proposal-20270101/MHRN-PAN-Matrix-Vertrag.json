@@ -1,0 +1,833 @@
+{
+  "schema": "MHRN_PROPOSED_PAN_MODEL_COMPARISON_MATRIX_V1",
+  "status": "PROPOSED_NOT_REGISTERED_NOT_AUTHORIZED",
+  "scientific_evidence": false,
+  "execution_authorized": false,
+  "source": {
+    "main_commit": "102f7a256bb5508a53e35651a3a827d8a8f67868",
+    "develop_commit": "a83b5343be5d8e0d5f9031b91219eeacc371ab0d",
+    "metadata_sha256": {
+      "src/core/neuron_models.py": {
+        "main_sha256": "8dee90a3c8f4510f8f0521a77e0cf779959954b9cfb4181f7ef2ebcfb6689c0e",
+        "develop_sha256": "8dee90a3c8f4510f8f0521a77e0cf779959954b9cfb4181f7ef2ebcfb6689c0e"
+      },
+      "src/core/neuron.py": {
+        "main_sha256": "7b49f62209232b5a9e29ab2b33108e91b338a759c2a083ff4f94a0a25b2de1d7",
+        "develop_sha256": "7b49f62209232b5a9e29ab2b33108e91b338a759c2a083ff4f94a0a25b2de1d7"
+      },
+      "src/core/network.py": {
+        "main_sha256": "9ec16307adce858c4df6b9f35bb410c7c2612844f718f1d60a01e087d9de50a5",
+        "develop_sha256": "9ec16307adce858c4df6b9f35bb410c7c2612844f718f1d60a01e087d9de50a5"
+      },
+      "src/learning/learning_engine.py": {
+        "main_sha256": "023c0bf83055740a71520c9a2f6dfd5c93c6704166478f4bc9bac23afceb8138",
+        "develop_sha256": "023c0bf83055740a71520c9a2f6dfd5c93c6704166478f4bc9bac23afceb8138"
+      },
+      "src/playground/registry/neuron_models.py": {
+        "main_sha256": "b8435d8388491c1d74e40b6ca48e60d1148c348fd88d19f7dd330350105f09f1",
+        "develop_sha256": "b8435d8388491c1d74e40b6ca48e60d1148c348fd88d19f7dd330350105f09f1"
+      },
+      "src/playground/registry/synapse_models.py": {
+        "main_sha256": "4e2a08e1c8fb921fd606c0b11bc84d248fda19a827244550fb1ae2021dec0a6c",
+        "develop_sha256": "4e2a08e1c8fb921fd606c0b11bc84d248fda19a827244550fb1ae2021dec0a6c"
+      },
+      "src/playground/registry/plasticity_rules.py": {
+        "main_sha256": "3f1ddc32ed5f9c827e23dc9ae3ab4ad9fced03e6d44c9d8fe1b38742f549d9ee",
+        "develop_sha256": "3f1ddc32ed5f9c827e23dc9ae3ab4ad9fced03e6d44c9d8fe1b38742f549d9ee"
+      },
+      "src/playground/registry/topology_generators.py": {
+        "main_sha256": "68f1d5b880f818fb034fa6dda3bad7e54cad41a7cc4beb95fe7cfaf9018529fd",
+        "develop_sha256": "68f1d5b880f818fb034fa6dda3bad7e54cad41a7cc4beb95fe7cfaf9018529fd"
+      },
+      "src/playground/registry/stimulus_generators.py": {
+        "main_sha256": "2ea645644fa7d717c76c518565695d3bb224e568194508f3737de730a541f92a",
+        "develop_sha256": "2ea645644fa7d717c76c518565695d3bb224e568194508f3737de730a541f92a"
+      },
+      "src/playground/registry/readouts.py": {
+        "main_sha256": "9193c32635525767cb4695a99712745795eedbf638d10e2ada20a59ee1281eac",
+        "develop_sha256": "9193c32635525767cb4695a99712745795eedbf638d10e2ada20a59ee1281eac"
+      },
+      "src/playground/models.py": {
+        "main_sha256": "8325876d3bb4d855eb9cbd304edec117bd315c5574f43c8e19a7029a2f649e64",
+        "develop_sha256": "8325876d3bb4d855eb9cbd304edec117bd315c5574f43c8e19a7029a2f649e64"
+      },
+      "src/playground/builder/session.py": {
+        "main_sha256": "fdb64190d49806efa9216597ceba41e9cde4b1a7c0194a9b188ecfd462913519",
+        "develop_sha256": "fdb64190d49806efa9216597ceba41e9cde4b1a7c0194a9b188ecfd462913519"
+      },
+      "src/playground/closed_loop.py": {
+        "main_sha256": "52eb0709c1b229b61edcda2790fac08947911c215584d8e61c77da81a1960cdf",
+        "develop_sha256": "52eb0709c1b229b61edcda2790fac08947911c215584d8e61c77da81a1960cdf"
+      },
+      "src/playground/pan/runtime.py": {
+        "main_sha256": "a56b5661b69bffde4b986eb6f9bcec434c242acd2fd1a9628d35bdb2cef4310b",
+        "develop_sha256": "a56b5661b69bffde4b986eb6f9bcec434c242acd2fd1a9628d35bdb2cef4310b"
+      },
+      "src/playground/pan/live_session.py": {
+        "main_sha256": "41362f3efaf221133e227ea46eb0df2ba4c1871ad49b0773c09ae6a91c74a1c8",
+        "develop_sha256": "41362f3efaf221133e227ea46eb0df2ba4c1871ad49b0773c09ae6a91c74a1c8"
+      },
+      "src/playground/pan/candidates.py": {
+        "main_sha256": "bea428ae0d5b2b7e54d19271181560ddfbadc114ac6b1518d92279c64ad53d68",
+        "develop_sha256": "bea428ae0d5b2b7e54d19271181560ddfbadc114ac6b1518d92279c64ad53d68"
+      },
+      "src/playground/cuda/membrane.py": {
+        "main_sha256": "cd34bcc3fe736e0a54e6acb772bfd91d1cdf1d5aa5cbdcc39946abc29156fddf",
+        "develop_sha256": "cd34bcc3fe736e0a54e6acb772bfd91d1cdf1d5aa5cbdcc39946abc29156fddf"
+      },
+      "src/playground/cuda/builder_parity.py": {
+        "main_sha256": "d129325782a500833fd7d3d6389da08ac7db9b42127b9801cf3d6a5701eb6f8a",
+        "develop_sha256": "d129325782a500833fd7d3d6389da08ac7db9b42127b9801cf3d6a5701eb6f8a"
+      },
+      "src/acceleration/cuda/backend.py": {
+        "main_sha256": "d61df53dbea5c1f7526af5fe0d1389c977137b7db62736c37d458ecbc5fde253",
+        "develop_sha256": "d61df53dbea5c1f7526af5fe0d1389c977137b7db62736c37d458ecbc5fde253"
+      },
+      "src/acceleration/cuda/recurrent/config.py": {
+        "main_sha256": "d7da1b78afb792eea005a0a50fe31679c73e7c34d07b0ca939d1f27b153e9943",
+        "develop_sha256": "d7da1b78afb792eea005a0a50fe31679c73e7c34d07b0ca939d1f27b153e9943"
+      },
+      "src/acceleration/cuda/plasticity/contracts.py": {
+        "main_sha256": "32f512c3c7f12ec9789fab5983b94ef0420f5786fdb35536334884fb785e0300",
+        "develop_sha256": "32f512c3c7f12ec9789fab5983b94ef0420f5786fdb35536334884fb785e0300"
+      },
+      "src/homeostasis/pan_contract.py": {
+        "main_sha256": "5f11a2ebf507f0c0d99a71b087002297a0bef26afc16f8f3338d3b6f4999ce43",
+        "develop_sha256": "5f11a2ebf507f0c0d99a71b087002297a0bef26afc16f8f3338d3b6f4999ce43"
+      },
+      "src/homeostasis/pan_parity_contract.py": {
+        "main_sha256": "3c44aaee3994a1bc3c2a9a000aeee69a5c904335d7ab689089916e9021a70f1b",
+        "develop_sha256": "3c44aaee3994a1bc3c2a9a000aeee69a5c904335d7ab689089916e9021a70f1b"
+      },
+      "src/homeostasis/pan_wave5b_preflight.py": {
+        "main_sha256": "5f45a76d90097ed81cbb36b66cbf3faec9c40f60b1a91fb700cd9e87f5099721",
+        "develop_sha256": "5f45a76d90097ed81cbb36b66cbf3faec9c40f60b1a91fb700cd9e87f5099721"
+      },
+      "research/verification/pan/PAN_WAVE5B_PREFLIGHT_V1.json": {
+        "main_sha256": "963be16313e2e9ea7cc8f7fd0fd28053ea68f7e5f9c708d81fd5f1c64d570e3e",
+        "develop_sha256": "963be16313e2e9ea7cc8f7fd0fd28053ea68f7e5f9c708d81fd5f1c64d570e3e"
+      },
+      "research/registry/questions.acceleration.yaml": {
+        "main_sha256": "c7dae595016e848d4c7f3419e0ce975548e209ad74efc3748dce0faa121b2fce",
+        "develop_sha256": "c7dae595016e848d4c7f3419e0ce975548e209ad74efc3748dce0faa121b2fce"
+      }
+    },
+    "all_audited_paths_equal": true
+  },
+  "factor_levels": {
+    "models": [
+      "izhikevich_rs",
+      "izhikevich_fs",
+      "izhikevich_ib",
+      "izhikevich_chattering",
+      "izhikevich_lts",
+      "izhikevich_resonator",
+      "izhikevich_sensory",
+      "izhikevich_motor",
+      "lif",
+      "adex",
+      "pan_adex_5d",
+      "hodgkin_huxley_na_k_ca",
+      "multi_compartment_linear",
+      "multi_compartment_nmda"
+    ],
+    "synapse": [
+      "static",
+      "stdp",
+      "triplet_stdp",
+      "quantal_stp",
+      "eligibility_trace",
+      "three_factor",
+      "pan_stp_stdp",
+      "delay_plastic"
+    ],
+    "plasticity": [
+      "none",
+      "stdp",
+      "triplet_stdp",
+      "metaplasticity",
+      "eligibility_trace",
+      "three_factor",
+      "homeostatic",
+      "structural",
+      "delay_plasticity"
+    ],
+    "pan_mode": [
+      "pan_off",
+      "pan_open_zero",
+      "pan_closed_live",
+      "pan_open_yoked_replay"
+    ],
+    "backend": [
+      "cpu",
+      "cuda_membrane",
+      "cuda_pan"
+    ],
+    "topology_declared": [
+      "1d_ring",
+      "2d_grid",
+      "3d_grid",
+      "generic_nd",
+      "generic_nd_distance",
+      "generic_nd_knn",
+      "mhrn_experimental_nd",
+      "mhrn_experimental_nd_distance",
+      "mhrn_experimental_nd_neighbourhood",
+      "geometric_5d",
+      "mhrn_5d",
+      "mhrn_5d_distance",
+      "mhrn_5d_neighbourhood",
+      "5d_shuffled",
+      "random_graph",
+      "dense",
+      "feedforward",
+      "input_hidden_output",
+      "recurrent",
+      "reservoir",
+      "bipartite",
+      "small_world",
+      "scale_free",
+      "modular",
+      "recurrent_modular",
+      "recurrent_small_world",
+      "hierarchical"
+    ],
+    "stimulus_declared": [
+      "none",
+      "deterministic",
+      "poisson",
+      "ramp",
+      "oscillatory",
+      "channel_ab"
+    ],
+    "readout_declared": [
+      "linear",
+      "threshold",
+      "population_vector"
+    ],
+    "outer_action_mode_proposed": [
+      "disabled",
+      "contingent_action_reward",
+      "frozen_yoked_action_reward",
+      "shuffled_or_omitted_reward"
+    ],
+    "feedback_refinement_separate": {
+      "sources": [
+        "population",
+        "layer",
+        "subset",
+        "hypervector"
+      ],
+      "targets": [
+        "all",
+        "layer",
+        "random_subset"
+      ],
+      "nonlinearities": [
+        "linear",
+        "tanh",
+        "sign",
+        "clip"
+      ],
+      "proposed_delay_ticks": [
+        0,
+        1,
+        4,
+        16
+      ],
+      "proposed_gain": [
+        0.0,
+        0.05,
+        0.5,
+        1.5
+      ]
+    }
+  },
+  "named_cells": 12096,
+  "count_by_status": {
+    "CPU_DECLARED_EXPLORATORY": 2952,
+    "NO_BACKEND_IMPLEMENTATION": 6912,
+    "YOKED_ADAPTER_REQUIRED": 1296,
+    "CUDA_MEMBRANE_CONDITIONAL": 576,
+    "FORCED_PAN_OFF_BLOCKED": 216,
+    "CUDA_PAN_HYBRID_CONDITIONAL": 144
+  },
+  "count_by_model": {
+    "izhikevich_rs": {
+      "CPU_DECLARED_EXPLORATORY": 216,
+      "NO_BACKEND_IMPLEMENTATION": 576,
+      "YOKED_ADAPTER_REQUIRED": 72
+    },
+    "izhikevich_fs": {
+      "CPU_DECLARED_EXPLORATORY": 216,
+      "NO_BACKEND_IMPLEMENTATION": 576,
+      "YOKED_ADAPTER_REQUIRED": 72
+    },
+    "izhikevich_ib": {
+      "CPU_DECLARED_EXPLORATORY": 216,
+      "NO_BACKEND_IMPLEMENTATION": 576,
+      "YOKED_ADAPTER_REQUIRED": 72
+    },
+    "izhikevich_chattering": {
+      "CPU_DECLARED_EXPLORATORY": 216,
+      "NO_BACKEND_IMPLEMENTATION": 576,
+      "YOKED_ADAPTER_REQUIRED": 72
+    },
+    "izhikevich_lts": {
+      "CPU_DECLARED_EXPLORATORY": 216,
+      "NO_BACKEND_IMPLEMENTATION": 576,
+      "YOKED_ADAPTER_REQUIRED": 72
+    },
+    "izhikevich_resonator": {
+      "CPU_DECLARED_EXPLORATORY": 216,
+      "NO_BACKEND_IMPLEMENTATION": 576,
+      "YOKED_ADAPTER_REQUIRED": 72
+    },
+    "izhikevich_sensory": {
+      "CPU_DECLARED_EXPLORATORY": 216,
+      "NO_BACKEND_IMPLEMENTATION": 576,
+      "YOKED_ADAPTER_REQUIRED": 72
+    },
+    "izhikevich_motor": {
+      "CPU_DECLARED_EXPLORATORY": 216,
+      "NO_BACKEND_IMPLEMENTATION": 576,
+      "YOKED_ADAPTER_REQUIRED": 72
+    },
+    "lif": {
+      "CPU_DECLARED_EXPLORATORY": 216,
+      "CUDA_MEMBRANE_CONDITIONAL": 216,
+      "NO_BACKEND_IMPLEMENTATION": 288,
+      "YOKED_ADAPTER_REQUIRED": 144
+    },
+    "adex": {
+      "CPU_DECLARED_EXPLORATORY": 216,
+      "CUDA_MEMBRANE_CONDITIONAL": 216,
+      "NO_BACKEND_IMPLEMENTATION": 288,
+      "YOKED_ADAPTER_REQUIRED": 144
+    },
+    "pan_adex_5d": {
+      "FORCED_PAN_OFF_BLOCKED": 216,
+      "CPU_DECLARED_EXPLORATORY": 144,
+      "CUDA_MEMBRANE_CONDITIONAL": 144,
+      "CUDA_PAN_HYBRID_CONDITIONAL": 144,
+      "YOKED_ADAPTER_REQUIRED": 216
+    },
+    "hodgkin_huxley_na_k_ca": {
+      "CPU_DECLARED_EXPLORATORY": 216,
+      "NO_BACKEND_IMPLEMENTATION": 576,
+      "YOKED_ADAPTER_REQUIRED": 72
+    },
+    "multi_compartment_linear": {
+      "CPU_DECLARED_EXPLORATORY": 216,
+      "NO_BACKEND_IMPLEMENTATION": 576,
+      "YOKED_ADAPTER_REQUIRED": 72
+    },
+    "multi_compartment_nmda": {
+      "CPU_DECLARED_EXPLORATORY": 216,
+      "NO_BACKEND_IMPLEMENTATION": 576,
+      "YOKED_ADAPTER_REQUIRED": 72
+    }
+  },
+  "numerical_duplicate_group": [
+    "izhikevich_rs",
+    "izhikevich_sensory",
+    "izhikevich_motor"
+  ],
+  "effective_rule_signatures_note": "Code-based OR flags under credit_assignment=none, external learning/reward disabled; not proof of bitwise equivalence of entire run. Aliases not independent observations.",
+  "effective_rule_signature_count": 48,
+  "signature_to_declared_pairs": {
+    "static_no_plasticity": [
+      [
+        "static",
+        "none"
+      ]
+    ],
+    "pair_stdp": [
+      [
+        "static",
+        "stdp"
+      ],
+      [
+        "stdp",
+        "none"
+      ],
+      [
+        "stdp",
+        "stdp"
+      ]
+    ],
+    "triplet": [
+      [
+        "static",
+        "triplet_stdp"
+      ],
+      [
+        "triplet_stdp",
+        "none"
+      ],
+      [
+        "triplet_stdp",
+        "triplet_stdp"
+      ]
+    ],
+    "pair_stdp+metaplastic_modulation": [
+      [
+        "static",
+        "metaplasticity"
+      ],
+      [
+        "stdp",
+        "metaplasticity"
+      ]
+    ],
+    "eligibility_constant_modulation": [
+      [
+        "static",
+        "eligibility_trace"
+      ],
+      [
+        "eligibility_trace",
+        "none"
+      ],
+      [
+        "eligibility_trace",
+        "eligibility_trace"
+      ]
+    ],
+    "three_factor_oscillatory_modulator": [
+      [
+        "static",
+        "three_factor"
+      ],
+      [
+        "three_factor",
+        "none"
+      ],
+      [
+        "three_factor",
+        "three_factor"
+      ]
+    ],
+    "homeostatic_scaling": [
+      [
+        "static",
+        "homeostatic"
+      ]
+    ],
+    "structural": [
+      [
+        "static",
+        "structural"
+      ]
+    ],
+    "delay_adaptation": [
+      [
+        "static",
+        "delay_plasticity"
+      ],
+      [
+        "delay_plastic",
+        "none"
+      ],
+      [
+        "delay_plastic",
+        "delay_plasticity"
+      ]
+    ],
+    "pair_stdp+triplet": [
+      [
+        "stdp",
+        "triplet_stdp"
+      ],
+      [
+        "triplet_stdp",
+        "stdp"
+      ]
+    ],
+    "pair_stdp+eligibility_constant_modulation": [
+      [
+        "stdp",
+        "eligibility_trace"
+      ],
+      [
+        "eligibility_trace",
+        "stdp"
+      ]
+    ],
+    "pair_stdp+three_factor_oscillatory_modulator": [
+      [
+        "stdp",
+        "three_factor"
+      ],
+      [
+        "three_factor",
+        "stdp"
+      ]
+    ],
+    "pair_stdp+homeostatic_scaling": [
+      [
+        "stdp",
+        "homeostatic"
+      ]
+    ],
+    "pair_stdp+structural": [
+      [
+        "stdp",
+        "structural"
+      ]
+    ],
+    "pair_stdp+delay_adaptation": [
+      [
+        "stdp",
+        "delay_plasticity"
+      ],
+      [
+        "delay_plastic",
+        "stdp"
+      ]
+    ],
+    "pair_stdp+triplet+metaplastic_modulation": [
+      [
+        "triplet_stdp",
+        "metaplasticity"
+      ]
+    ],
+    "triplet+eligibility_constant_modulation": [
+      [
+        "triplet_stdp",
+        "eligibility_trace"
+      ],
+      [
+        "eligibility_trace",
+        "triplet_stdp"
+      ]
+    ],
+    "triplet+three_factor_oscillatory_modulator": [
+      [
+        "triplet_stdp",
+        "three_factor"
+      ],
+      [
+        "three_factor",
+        "triplet_stdp"
+      ]
+    ],
+    "triplet+homeostatic_scaling": [
+      [
+        "triplet_stdp",
+        "homeostatic"
+      ]
+    ],
+    "triplet+structural": [
+      [
+        "triplet_stdp",
+        "structural"
+      ]
+    ],
+    "triplet+delay_adaptation": [
+      [
+        "triplet_stdp",
+        "delay_plasticity"
+      ],
+      [
+        "delay_plastic",
+        "triplet_stdp"
+      ]
+    ],
+    "release_state_stp": [
+      [
+        "quantal_stp",
+        "none"
+      ]
+    ],
+    "pair_stdp+release_state_stp": [
+      [
+        "quantal_stp",
+        "stdp"
+      ],
+      [
+        "pan_stp_stdp",
+        "none"
+      ],
+      [
+        "pan_stp_stdp",
+        "stdp"
+      ]
+    ],
+    "triplet+release_state_stp": [
+      [
+        "quantal_stp",
+        "triplet_stdp"
+      ]
+    ],
+    "pair_stdp+metaplastic_modulation+release_state_stp": [
+      [
+        "quantal_stp",
+        "metaplasticity"
+      ],
+      [
+        "pan_stp_stdp",
+        "metaplasticity"
+      ]
+    ],
+    "eligibility_constant_modulation+release_state_stp": [
+      [
+        "quantal_stp",
+        "eligibility_trace"
+      ]
+    ],
+    "three_factor_oscillatory_modulator+release_state_stp": [
+      [
+        "quantal_stp",
+        "three_factor"
+      ]
+    ],
+    "homeostatic_scaling+release_state_stp": [
+      [
+        "quantal_stp",
+        "homeostatic"
+      ]
+    ],
+    "structural+release_state_stp": [
+      [
+        "quantal_stp",
+        "structural"
+      ]
+    ],
+    "delay_adaptation+release_state_stp": [
+      [
+        "quantal_stp",
+        "delay_plasticity"
+      ]
+    ],
+    "pair_stdp+metaplastic_modulation+eligibility_constant_modulation": [
+      [
+        "eligibility_trace",
+        "metaplasticity"
+      ]
+    ],
+    "eligibility_constant_modulation+three_factor_oscillatory_modulator": [
+      [
+        "eligibility_trace",
+        "three_factor"
+      ],
+      [
+        "three_factor",
+        "eligibility_trace"
+      ]
+    ],
+    "eligibility_constant_modulation+homeostatic_scaling": [
+      [
+        "eligibility_trace",
+        "homeostatic"
+      ]
+    ],
+    "eligibility_constant_modulation+structural": [
+      [
+        "eligibility_trace",
+        "structural"
+      ]
+    ],
+    "eligibility_constant_modulation+delay_adaptation": [
+      [
+        "eligibility_trace",
+        "delay_plasticity"
+      ],
+      [
+        "delay_plastic",
+        "eligibility_trace"
+      ]
+    ],
+    "pair_stdp+metaplastic_modulation+three_factor_oscillatory_modulator": [
+      [
+        "three_factor",
+        "metaplasticity"
+      ]
+    ],
+    "three_factor_oscillatory_modulator+homeostatic_scaling": [
+      [
+        "three_factor",
+        "homeostatic"
+      ]
+    ],
+    "three_factor_oscillatory_modulator+structural": [
+      [
+        "three_factor",
+        "structural"
+      ]
+    ],
+    "three_factor_oscillatory_modulator+delay_adaptation": [
+      [
+        "three_factor",
+        "delay_plasticity"
+      ],
+      [
+        "delay_plastic",
+        "three_factor"
+      ]
+    ],
+    "pair_stdp+triplet+release_state_stp": [
+      [
+        "pan_stp_stdp",
+        "triplet_stdp"
+      ]
+    ],
+    "pair_stdp+eligibility_constant_modulation+release_state_stp": [
+      [
+        "pan_stp_stdp",
+        "eligibility_trace"
+      ]
+    ],
+    "pair_stdp+three_factor_oscillatory_modulator+release_state_stp": [
+      [
+        "pan_stp_stdp",
+        "three_factor"
+      ]
+    ],
+    "pair_stdp+homeostatic_scaling+release_state_stp": [
+      [
+        "pan_stp_stdp",
+        "homeostatic"
+      ]
+    ],
+    "pair_stdp+structural+release_state_stp": [
+      [
+        "pan_stp_stdp",
+        "structural"
+      ]
+    ],
+    "pair_stdp+delay_adaptation+release_state_stp": [
+      [
+        "pan_stp_stdp",
+        "delay_plasticity"
+      ]
+    ],
+    "pair_stdp+metaplastic_modulation+delay_adaptation": [
+      [
+        "delay_plastic",
+        "metaplasticity"
+      ]
+    ],
+    "homeostatic_scaling+delay_adaptation": [
+      [
+        "delay_plastic",
+        "homeostatic"
+      ]
+    ],
+    "structural+delay_adaptation": [
+      [
+        "delay_plastic",
+        "structural"
+      ]
+    ]
+  },
+  "conditional_cells_including_cpu": 3672,
+  "cpu_only_declared_cells": 2952,
+  "all_topology_stimulus_readout_outer_action_named_cross_model_count_not_executable": 23514624,
+  "seed_sets_proposed": {
+    "membrane_checks": [
+      970101,
+      970102,
+      970103,
+      970104,
+      970105,
+      970106
+    ],
+    "screening": [
+      970201,
+      970202
+    ],
+    "paired_primary": [
+      970301,
+      970302,
+      970303,
+      970304,
+      970305,
+      970306,
+      970307,
+      970308,
+      970309,
+      970310,
+      970311,
+      970312
+    ],
+    "native_core": [
+      970401,
+      970402,
+      970403,
+      970404,
+      970405,
+      970406,
+      970407,
+      970408,
+      970409,
+      970410,
+      970411,
+      970412
+    ],
+    "real_data_transfer": [
+      970501,
+      970502,
+      970503,
+      970504,
+      970505,
+      970506,
+      970507,
+      970508,
+      970509,
+      970510,
+      970511,
+      970512
+    ],
+    "held_out_confirmation": [
+      970601,
+      970602,
+      970603,
+      970604,
+      970605,
+      970606,
+      970607,
+      970608,
+      970609,
+      970610,
+      970611,
+      970612
+    ]
+  },
+  "seed_policy": "Fresh explicit lists checked against tracked Main/Develop registries/proposals and experiment manifests by static search; preflight recheck local and archives mandatory. No cloud run. Preserve same 12 primary seeds across all paired CPU/CUDA cells; seed is unit, not ticks or neurons.",
+  "dataset_candidates": [
+    {
+      "id": "UCI-HAR-341",
+      "source": "https://archive.ics.uci.edu/dataset/341/smartphone+based+recognition+of+human+activities+and+postural+transitions",
+      "doi": "10.24432/C54G7M",
+      "license": "CC BY 4.0",
+      "type": "raw real inertial time series",
+      "state": "metadata_only_verified_no_download"
+    },
+    {
+      "id": "SHD",
+      "source": "https://zenkelab.org/resources/spiking-heidelberg-datasets-shd/",
+      "doi": "10.1109/TNNLS.2020.3044364 (paper)",
+      "license": "CC BY 4.0",
+      "type": "recorded speech artificially cochlear-encoded input spikes",
+      "state": "metadata_only_verified_no_download"
+    },
+    {
+      "id": "DANDI-001351",
+      "source": "https://dandiarchive.org/dandiset/001351/0.250401.1555",
+      "doi": "10.48324/dandi.001351/0.250401.1555",
+      "license": "CC BY 4.0",
+      "type": "mouse intracellular patch clamp (actual I and V), 27 subjects",
+      "state": "metadata_only_verified_no_download"
+    },
+    {
+      "id": "DANDI-000021",
+      "source": "https://dandiarchive.org/dandiset/000021/0.251116.2246",
+      "doi": "10.48324/dandi.000021/0.251116.2246",
+      "license": "CC BY 4.0; Allen Institute additional terms must be reviewed",
+      "type": "mouse Neuropixels extracellular spike data 32 subjects, bounded subset only",
+      "state": "metadata_only_verified_no_download"
+    }
+  ],
+  "matrix_sha256": "f1ab393848a1d62db379770dc973291488f0b0d3d193d80a2676d8dea202dc9a"
+}
