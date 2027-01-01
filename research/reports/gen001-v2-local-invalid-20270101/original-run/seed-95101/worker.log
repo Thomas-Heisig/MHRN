@@ -1,0 +1,23 @@
+Traceback (most recent call last):
+  File "C:\Users\T_hei\MHRN-Alpha7-Git-QA-20270101\gen001-v2-frozen-4a7c\src\research\gen001_v2_local.py", line 609, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "C:\Users\T_hei\MHRN-Alpha7-Git-QA-20270101\gen001-v2-frozen-4a7c\src\research\gen001_v2_local.py", line 601, in main
+    _worker(_ROOT, argv[1], int(argv[2]))
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\T_hei\MHRN-Alpha7-Git-QA-20270101\gen001-v2-frozen-4a7c\src\research\gen001_v2_local.py", line 231, in _worker
+    _parent_is_supervisor(root, experiment_id)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\T_hei\MHRN-Alpha7-Git-QA-20270101\gen001-v2-frozen-4a7c\src\research\gen001_v2_local.py", line 220, in _parent_is_supervisor
+    _require(
+    ~~~~~~~~^
+        len(cmd) == 6
+        ^^^^^^^^^^^^^
+    ...<4 lines>...
+        "worker lacks fixed local campaign supervisor parent",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\T_hei\MHRN-Alpha7-Git-QA-20270101\gen001-v2-frozen-4a7c\src\research\gen001_v2_local.py", line 43, in _require
+    raise ValueError(message)
+ValueError: worker lacks fixed local campaign supervisor parent
