@@ -1,0 +1,11 @@
+# GEN16 – unabhängiger Bestätigungslauf (prospektiv, noch nicht eingefroren)
+
+Ausgangspunkt: D03 [Diagnosebericht](../d03-gain-diagnostic-fix01-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md). Der explorative Gain-16-Befund (92/96 vs beide Kontrollen 0/96) ist nicht der primäre D03-Endpunkt und bleibt deskriptiv. Dieser neue Versuch wählt Gain 16 *vor* der unabhängigen Datenerhebung fest. Kein Gain-Screening und kein nachträgliches Verändern der Schwellen.
+
+24 neue Seeds 95301–95324, gematchte zeitliche Reizwellen und permutierte physische Rollen, gleiche zwei GEN-Familien. Je 24 Trainingsereignisse pro lernender/vergleichender Bedingung; je acht neuartige Teilmuster mal drei Reizstärken 0,85/1/1,15, ohne Lehrer, Reward oder Gewichtsupdates in den Proben. Sechs Validationspläne sind nur für strukturelle Trennung vorhanden, werden nicht ausgeführt oder zur Auswahl benutzt. Ein exakt vorab fixierter Gain in allen Probe-Armen; gleiche Dosis-/Gewichtsnorm, kein symbolischer Decoder.
+
+Lernarm, Learning-off, Sham-Replay, exakt je 6:6 zufällig permutierte Trainingslabels pro wahrer Klasse, gewichtsmultimengentreue unabhängige Kanal-Derangements je Ausgang. Bekannte vorverdrahtete Kontrollmuster und disjunkte neutrale Muster prüfen die Messkette, keine Lerninterpretation daraus. 5.280 Episoden, 84.480 native Ticks, Ressourcengrenzen und keine Seed-Ersetzung.
+
+**Primär**: mind. 519/576 korrekt (>90 %), mind. 18/24 Seeds mit >=22/24 richtig und jede Reizstärke mind. 164/192 korrekt (>85 %). Learning-off und Sham jeweils höchstens 287/576, Random-Labels und Gewichtpermutation je höchstens 345/576. Alle vier Seed-gepaarten einseitigen exakten Sign-Flip-Vergleiche Holm-korrigiert p <= 0,05; Einheit unabhängiger Seed, nicht Trial. Mehrfach-, falsche und stumme Ausgaben zählen als falsch. Alle festgelegten Anforderungen gemeinsam, keine Auswahl einer günstigsten Stufe oder Post-hoc-Erfolgsschwelle. Alle Originaldaten inklusive ungültiger Präfixe bleiben enthalten.
+
+Status: prospektiver lokaler DATA-Kandidat, noch keine Ausführung, kein EVID oder Peer-Review. Autorprüfung und spätere externe Replikation ausdrücklich getrennt. Quelle 944331b2720f17dd23d3a471a33480e9e532727e, vollständiger [Plan](PROSPECTIVE-PROTOCOL.json), exakter Protokollhash b3bd6666f04ac1c25d9fa57505b77f68dd764ad2d68fddf4b845925fe121e979 .
