@@ -39,3 +39,7 @@ Literatur: [RELATED_WORK](RELATED_WORK.md), [LUT und Plastizität](literature/LU
 ## Simulator-Interoperabilität
 
 [MHRN als offenes Simulations- und Benchmarklabor, R12](SIMULATOR-INTEROPERABILITY-2027-01-01.md): vollständiges Funktionsinventar, Adapter, Backend-Parität, offene Exportformate und unabhängige Auswertbarkeit.
+
+## Kritische Verbesserungsprioritäten
+
+[Funktionsnachweis, CUDA-Parität, Ablation und externe Replikation](CRITICAL-IMPROVEMENT-GATE-2027-01-01.md). Ziel ist Fortschritt anhand von Ergebnissen, nicht mehr Prozess. Vorhandene negative und invalide Befunde unverändert erhalten.
