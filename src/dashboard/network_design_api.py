@@ -9,6 +9,7 @@ from src.playground.network_configurator import configuration_catalog, validate_
 from src.playground.signal_gate_graph import (
     catalog, compile_graph, example_frame, example_graph, learning_example_frame,
     learning_example_graph, run_reference, threshold_example_graph, threshold_example_frame,
+    focused_cluster_example, active_n2_example,
 )
 
 PREFIX = "/api/network-design/"
@@ -25,6 +26,9 @@ def get_design(operation: str) -> dict[str, Any] | None:
         return {"graph": learning_example_graph(), "frame": learning_example_frame()}
     if operation == "gate/threshold-example":
         return {"graph": threshold_example_graph(), "frame": threshold_example_frame()}
+    if operation in ("gate/focused-110-example", "gate/n2-14-example"):
+        graph, frame = focused_cluster_example() if operation == "gate/focused-110-example" else active_n2_example()
+        return {"graph": graph, "frame": frame}
     return None
 
 

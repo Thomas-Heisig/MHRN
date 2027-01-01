@@ -17,6 +17,14 @@ def test_local_dashboard_network_design_and_real_trace() -> None:
         prefix = "/api/network-design/"
         status, cat = request_json(server, "GET", prefix + "catalog")
         assert status == 200 and "signal_gate" in cat["engines"]
+        status, catalog = request_json(server, "GET", prefix + "gate/catalog")
+        assert status == 200 and not catalog["engineering_receipts"]["scientific_evidence"]
+        for name, count in (("focused-110-example", 110), ("n2-14-example", 14)):
+            status, fixture = request_json(server, "GET", prefix + "gate/" + name)
+            assert status == 200 and len(fixture["graph"]["gates"]) == count
+            status, trace = request_json(server, "POST", prefix + "gate/trace",
+                {"graph": fixture["graph"], "frames": [fixture["frame"]]})
+            assert status == 200 and not trace["scientific_evidence"]
         status, example = request_json(server, "GET", prefix + "gate/learning-example")
         assert status == 200
         graph, frame = example["graph"], example["frame"]

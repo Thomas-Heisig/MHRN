@@ -31,11 +31,33 @@ def _digest(obj):
 
 
 def catalog():
+    # Physical receipts verify selected operations as parts of the bounded
+    # engineering fixtures, never arbitrary user graphs or scientific evidence.
+    physical = {"G_ADD", "G_BAR", "G_CMP", "G_DELAY", "G_FMA", "G_GATHER",
+                "G_INDEX", "G_MUL", "G_OUT", "G_SEL"}
+    lowered = physical | {"G_AND", "G_OR", "G_XOR", "G_NOT", "G_TIMER"}
+    def cuda_status(op):
+        if op in physical:
+            return "scoped physical engineering reference; arbitrary graph unverified"
+        if op in lowered:
+            return "bounded scalar lowering implemented; no physical fixture result"
+        return "no verified CUDA lowering for this operation"
     return {"phases": PHASES, "operations": [
         {"id": op.value, "cpu_reference": op.value in OPS,
          "arity": OPS.get(op.value), "parameters": PARAMS.get(op.value, ()),
-         "cuda_status": "existing PAN opcode; this graph has no verified CUDA lowering"}
-        for op in GateType], "max_gates": MAX_GATES}
+         "cuda_status": cuda_status(op.value),
+         "cuda_scalar_lowering": op.value in lowered}
+        for op in GateType], "max_gates": MAX_GATES,
+        "engineering_receipts": {
+            "classification": "Engineering Verification",
+            "scientific_evidence": False,
+            "arbitrary_graph_cuda_verified": False,
+            "scalar_add": {"runs": 1000, "matches": 1000, "source": "516d2a58d9092a7125e52cd35e386fce9a865aaa"},
+            "extended_graphs": {"gate_counts": [44,149,181], "runs_each": 100, "matches_each": 100, "source": "0760de881eaf08bf30352552c7c367da4b10f6ad"},
+            "n2_active": {"gate_count": 14, "runs": 100, "matches": 100, "source": "3e0edff87776524e035d8085d3431954b5ed1159"},
+            "focused_cluster": {"gate_count": 110, "runs": 100, "matches": 100, "source": "1ceba4d72c957bce23caddc1c76c31a83c53fb6d"},
+            "scope": "Physical RTX3060 typed scalar references; this dashboard displays CPU traces; native CUDA runtime is not generalized."
+        }}
 
 
 def compile_graph(config):
@@ -316,3 +338,42 @@ def threshold_example_frame():
     value.update(na_level=1,na_baseline=1,na_gain=5,theta_min=0,theta_max=255,
                  half=.5,one=1,membership_slope=.02)
     return value
+
+
+def focused_cluster_example():
+    """The actual 110-gate engineering fixture tested on RTX3060.
+
+    Two sensory edges learn; output edges are fixed. Legacy diagnostic
+    bits/indexes are explicitly exposed. No historical 110-gate reconstruction.
+    """
+    graph = learning_example_graph()
+    fixed = {"S5", "S6"}
+    preserved = {f"{edge}.{name}" for edge in fixed for name in ("delay", "weighted", "bit")}
+    graph["gates"] = [g for g in graph["gates"]
+                      if g["group"] not in fixed or g["id"] in preserved]
+    for g in graph["gates"]:
+        if g["id"] in ("S5.weighted", "S6.weighted"):
+            g["inputs"][1] = "w" + g["id"][1]
+    graph["inputs"] += ["w5", "w6"]
+    graph["gates"].append({"id": "cluster.sensory_total_weight", "op": "G_ADD",
+                          "phase": "synchronization", "inputs": ["S1.weight", "S2.weight"],
+                          "group": "Cluster", "params": {}})
+    diagnostics = [g["id"] for g in graph["gates"]
+                   if g["id"].endswith(".bit") or g["id"].endswith(".index")]
+    graph["outputs"] += ["cluster.sensory_total_weight", "S1.weight", "S2.weight", *diagnostics]
+    frame = learning_example_frame()
+    frame.update(w5=4, w6=4)
+    return graph, frame
+
+
+def active_n2_example():
+    """Projected active 14-gate N2 path of the actual threshold fixture."""
+    full = threshold_example_graph()
+    gates = [g for g in full["gates"] if g["group"] == "N2" and g["id"] != "N2.index"]
+    selected = {g["id"] for g in gates}
+    boundary = sorted({ref for g in gates for ref in g["inputs"] if ref not in selected})
+    graph = {"inputs": boundary, "gates": gates, "outputs": sorted(selected)}
+    f = threshold_example_frame()
+    trace = run_reference(full, [f])["traces"][0]
+    values = {**f, **trace["signals"]}
+    return graph, {key: values[key] for key in boundary}
