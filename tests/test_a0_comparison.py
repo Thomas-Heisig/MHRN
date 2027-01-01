@@ -415,3 +415,94 @@ def test_exact_supervisor_and_windows_redirector(
     monkeypatch.setattr(sys, "platform", "linux")
     with pytest.raises(ValueError, match="exact local supervisor"):
         local._parent(tmp_path, identifier, seed)
+
+
+def test_monitor_atomic_replace_retries_only_windows_sharing_conflicts(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monitor = tmp_path / "active-arm.json"
+    old = {"arm_id": "previous", "state": "completed"}
+    new = {"arm_id": "next", "state": "running"}
+    local._active(monitor, old)
+    real_replace = local.os.replace
+    attempts = 0
+
+    def sharing_error(code: int) -> PermissionError:
+        exc = PermissionError("synthetic sharing conflict")
+        setattr(exc, "winerror", code)
+        return exc
+
+    def transient(source: Path, target: Path) -> None:
+        nonlocal attempts
+        attempts += 1
+        assert authority.read_object(target) == old
+        assert authority.read_object(source) == new
+        if attempts < 3:
+            raise sharing_error(5)
+        real_replace(source, target)
+
+    monkeypatch.setattr(local.os, "replace", transient)
+    monkeypatch.setattr(local.time, "sleep", lambda _: None)
+    local._active(monitor, new)
+    assert attempts == 3
+    assert authority.read_object(monitor) == new
+    assert not monitor.with_suffix(".tmp").exists()
+
+    attempts = 0
+
+    def persistent(source: Path, target: Path) -> None:
+        nonlocal attempts
+        attempts += 1
+        raise sharing_error(32)
+
+    monkeypatch.setattr(local.os, "replace", persistent)
+    with pytest.raises(PermissionError):
+        local._active(monitor, old)
+    assert attempts == 26
+    assert authority.read_object(monitor) == new
+    assert authority.read_object(monitor.with_suffix(".tmp")) == old
+
+
+@pytest.mark.skipif(sys.platform != "win32", reason="Windows file-sharing fixture")
+def test_monitor_atomic_replace_with_actual_windows_reader(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    import threading
+
+    monitor = tmp_path / "active-arm.json"
+    local._active(monitor, {"arm_id": "previous"})
+    ready = threading.Event()
+    release = threading.Event()
+    closed = threading.Event()
+    conflicts: list[int | None] = []
+    real_replace = local.os.replace
+
+    def reader() -> None:
+        with monitor.open("rb") as handle:
+            assert handle.read()
+            ready.set()
+            assert release.wait(2)
+        closed.set()
+
+    def observed_replace(source: Path, target: Path) -> None:
+        try:
+            real_replace(source, target)
+        except PermissionError as exc:
+            conflicts.append(getattr(exc, "winerror", None))
+            release.set()
+            assert closed.wait(2)
+            raise
+
+    monkeypatch.setattr(local.os, "replace", observed_replace)
+    worker = threading.Thread(target=reader)
+    worker.start()
+    try:
+        assert ready.wait(2)
+        local._active(monitor, {"arm_id": "next"})
+    finally:
+        release.set()
+        worker.join(timeout=2)
+    assert not worker.is_alive()
+    assert conflicts and all(code in (5, 32, 33) for code in conflicts)
+    assert authority.read_object(monitor) == {"arm_id": "next"}
+    assert not monitor.with_suffix(".tmp").exists()
