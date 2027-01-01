@@ -5,13 +5,12 @@
   "status": "release_candidate",
   "title": "MHRN v0.6.0-alpha.10 – Model Lab and Governed Research Workflow",
   "parent": "v0.6.0-alpha.9",
-  "gate": "pending_exact_integrated_ci_and_review",
+  "gate": "passed_scoped_source_native_installer",
   "as_of": "2027-01-01",
-  "milestone_status": "alpha10_scoped_source_release_candidate_pending",
-  "release_blockers": 2,
+  "milestone_status": "alpha10_scoped_source_release_ready_for_main_review",
+  "release_blockers": 1,
   "release_blocker_details": [
-    "Complete exact cumulative source CI and source-bound verification including security and browser contracts.",
-    "Maintainer release freeze approval and exact Main/release gate validation."
+    "Complete exact updated release PR and post-merge Main CI, rebind and verify the Clean export on the final source, and obtain maintainer publication approval; unrestricted package distribution remains separately blocked."
   ],
   "scope": [
     "release-only main with develop as canonical integration branch",
@@ -22,7 +21,8 @@
     "Historical source, DATA, EVID and scientific authorization boundaries unchanged"
   ],
   "completed": [
-    "Candidate components reviewed and staged; only exact integrated CI may certify the new release source.",
+    "Exact Develop push CI 53131142138 succeeded on the corrected source and trusted Verification Refresh 53133531393 published all seven verified receipts, bound to the exact source digest.",
+    "Scoped technical gates A 22/22, B 24/24 and C 17/17 passed. The owner Research result import is preserved separately; no scientific EVID, human review decision or independent replication is inferred from this technical verification.",
     "Existing published Alpha.9 release, DOI and publication records remain historical and unchanged."
   ],
   "open": [
@@ -57,23 +57,23 @@
     "novelty_claim": "requires_prior_art_review"
   },
   "research_boundary": "Engineering implementation, technical verification, UI/API availability and DATA collection are not equivalent to scientific EVID. Scientific maturity is tracked independently through registered questions, frozen protocols, source-bound DATA, human-reviewed EVID, independent replication and attribution. No stage score establishes AGI, consciousness, sentience or biological equivalence.",
-  "note": "Unpublished cumulative preparation. No new DOI, source freeze, scientific EVID, release CI or independent replication is claimed. Parent Alpha.9 remains the latest published version.",
+  "note": "Exact Develop scoped source verification has passed; the code-only release candidate remains unpublished pending updated release PR/Main CI, final Clean export verification and maintainer publication. No DOI or published tag is claimed. Global unrestricted distribution is not authorized. Scientific EVID and independent replication boundaries remain unchanged.",
   "target_tag": "v0.6.0-alpha.10",
-  "publish_requested": false,
+  "publish_requested": true,
   "release_type": "pre-release",
   "development_state": {
     "status": "release_candidate",
-    "engineering": "integration_staging",
+    "engineering": "verified_scoped_native_source_freeze_pending_main",
     "integration_branch": "develop",
     "release_branch": "release/v0.6.0-alpha.10",
-    "summary": "Private scoped build and exact source verification are prerequisites; no public distribution authorized.",
-    "source_freeze_commit": null,
-    "tested_tree_digest": null,
-    "verified_develop_ci_run": null,
-    "verification_refresh_run": null,
-    "verified_scoped_gate": "pending",
+    "summary": "Exact Develop source-bound CI and verification are green for the scoped source/native-installer candidate; actual Main publication, Clean rebind and unrestricted distribution are distinct.",
+    "source_freeze_commit": "17c3dea2ee28c5c620a272dcb45f2d4e8eddd3ab",
+    "tested_tree_digest": "2dca9308ca5f38e15a43e4ae160fbe05cb702706f63aa8fb04548c23a7c5aeb3",
+    "verified_develop_ci_run": 53131142138,
+    "verification_refresh_run": 53133531393,
+    "verified_scoped_gate": "passed",
     "global_release_readiness": "not_ready",
-    "release_pr": null,
+    "release_pr": 359,
     "post_merge_ci_run": null,
     "tag_commit": null
   },
