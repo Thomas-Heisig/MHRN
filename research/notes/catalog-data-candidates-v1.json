@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "purpose": "Curated source-bound local DATA candidates; no approval, human review or promotion. Reviewed EVID remains separate.",
+  "answers": [
+    {
+      "question_id": "RQ-GEN-001",
+      "hypothesis_id": "H-GEN-001-A",
+      "experiment_id": "EXP-LOCAL-GEN16-CONFIRM-20270102",
+      "report": "gen16-confirmation-local-20270102",
+      "recount": "GEN16-RECOUNT-20270102.json",
+      "answer_summary": "GEN16: 562/576 (97,57 %) richtige neue Teilmuster zweier trainierter Familien, 24 neue Seeds; Off/Sham 0, Random-Labels 82, Gewichtspermutation 112. Vorab-Kriterien erfüllt. GEN001-V2 blieb 0/480; keine autonome Logik oder allgemeine Generalisierung.",
+      "sha256": {
+        "candidate": "c2c13bfc8644546e48bb0e182e4b5976a109581bb31dd49f31145b17bae3d4ec",
+        "analysis": "ad50e0242d6d1cc1ec6cae0e05997f4a8ee4a06439247fc3e66fb030046af091",
+        "freeze": "1da3559bdfed30699f4ab544a3c7c5df343a7437cdb625409011e9288b181682",
+        "recount": "1badacd1eb229bb3a2a91dbcbf1e0707b4eadde1ccaba5f6c6175e985ef84939"
+      }
+    }
+  ]
+}
