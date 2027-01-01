@@ -1,0 +1,107 @@
+name: Verification publication scope diagnostic (read-only probe)
+
+on:
+  pull_request:
+    branches: [dot/verification-publish-scope-20261230]
+    paths:
+      - .github/workflows/verification-scope-probe.yml
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  diagnostic:
+    if: >-
+      github.repository == 'Thomas-Heisig/MHRN' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.head.ref == 'dot/verification-scope-probe-20261230' &&
+      github.event.pull_request.base.sha == 'c2d0536c4f2ad8bde41ccf8f5f4fd59e483980bf'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      DIAGNOSTIC_SOURCE_SHA: c2d0536c4f2ad8bde41ccf8f5f4fd59e483980bf
+    steps:
+      - name: Checkout exact proposed source, not this probe workflow branch
+        uses: actions/checkout@v7
+        with:
+          ref: c2d0536c4f2ad8bde41ccf8f5f4fd59e483980bf
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+          cache: pip
+
+      - name: Prepare verified local Linux Pillow backport
+        uses: ./.github/actions/mhrn-pillow-backport
+        with:
+          phase: prepare
+
+      - name: Install exact repository development environment
+        run: python -m pip install -e '.[dev,docs]'
+
+      - name: Verify the actual installed Linux runtime
+        uses: ./.github/actions/mhrn-pillow-backport
+        with:
+          phase: verify
+
+      - name: Require exact clean diagnostic source
+        run: |
+          test "$(git rev-parse HEAD)" = "$DIAGNOSTIC_SOURCE_SHA"
+          test -z "$(git status --porcelain --untracked-files=all)"
+          python scripts/check_verification_publish_scope.py --inspect clean-initial
+
+      - name: Reproduce native verification locally in disposable checkout
+        run: |
+          python scripts/generate_baseline.py --junit-output "$RUNNER_TEMP/probe-junit.xml"
+          python scripts/check_verification_publish_scope.py --inspect baseline
+          python scripts/generate_determinism_artifact.py
+          python scripts/check_verification_publish_scope.py --inspect determinism
+          python scripts/check_doc_consistency.py --check-tests
+          python scripts/check_verification_publish_scope.py --inspect documents
+          python scripts/check_scientific_maturity_integrity.py
+          python scripts/check_verification_publish_scope.py --inspect scientific-integrity
+          python scripts/check_connectome_integrity.py
+          python scripts/check_verification_publish_scope.py --inspect connectome-integrity
+          printf '%s\n' 'Temporary path diagnostic, not a verification receipt or evidence.' > "$RUNNER_TEMP/probe-marker.txt"
+
+      - name: Reproduce artifact upload without publishing verification receipts
+        uses: actions/upload-artifact@v7
+        with:
+          name: publication-scope-probe-marker
+          path: ${{ runner.temp }}/probe-marker.txt
+          if-no-files-found: error
+          retention-days: 1
+
+      - name: Inspect after artifact upload, reverify actual native dependency
+        run: |
+          python scripts/check_verification_publish_scope.py --inspect raw-artifact-upload-probe
+          python -I scripts/security/pillow_backport/install_guard.py verify --output "$MHRN_BACKPORT_DIR"
+          python scripts/check_verification_publish_scope.py --inspect native-runtime-reverification
+
+      - name: Exercise default gate status read-only, no CI receipt substitution
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from src.dashboard.gate_status import GateStatusBuilder
+          root = Path(".").resolve()
+          status = GateStatusBuilder(repo_root=root).build()
+          print("Diagnostic only, not a trusted refresh:", status["overall"])
+          PY
+          python scripts/check_verification_publish_scope.py --inspect gate-status-read-only
+
+      - name: Report exact unexpected paths without staging or publishing
+        if: always()
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from scripts.check_verification_publish_scope import inspect
+          result = inspect(Path("."))
+          print(json.dumps({"stage": "final-read-only-diagnostic", **result}, ensure_ascii=True))
+          if not result["publication_scope_clean"]:
+              raise SystemExit("Diagnostic found out-of-scope paths; no publication attempted.")
+          print("Diagnostic scope was clean; this is not a trusted verification refresh.")
+          PY
