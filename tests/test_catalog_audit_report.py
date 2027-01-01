@@ -1,4 +1,5 @@
 from pathlib import Path
+from typing import Any
 
 from scripts.generate_catalog_audit_report import load_allow_list, report_data
 from src.research.catalog_audit import audit_research_catalog
@@ -80,3 +81,42 @@ def test_manuscript_proposal_cannot_silence_an_operational_reference(
     report = report_data(audit_research_catalog(tmp_path, registry), allow)
     assert report["status"] == "failed"
     assert identifier in report["disallowed_missing"]
+
+
+def test_exact_a0_pan_proposal_shorthand_is_not_a_global_allowance(
+    tmp_path: Path,
+) -> None:
+    token = "H-" + "PAN-SEM"
+    proposal = Path("research/proposals/PROPOSED-A0-PAN-pilot-review.json")
+    exact = (Path(__file__).resolve().parents[1] / proposal).read_bytes()
+    path = tmp_path / proposal
+    path.parent.mkdir(parents=True)
+    path.write_bytes(exact)
+    registry_dir = tmp_path / "research/registry"
+    registry_dir.mkdir()
+    (registry_dir / "questions.yaml").write_text("[]\n", encoding="utf-8")
+    (registry_dir / "hypotheses.yaml").write_text("[]\n", encoding="utf-8")
+    allow_path = tmp_path / "allow.yaml"
+    allow_path.write_text("historical_only: {}\ntest_fixtures: {}\n", encoding="utf-8")
+    allow = load_allow_list(allow_path)
+    registry = ResearchRegistry(registry_dir).load_all()
+
+    def report() -> dict[str, Any]:
+        return report_data(audit_research_catalog(tmp_path, registry), allow, tmp_path)
+
+    data = report()
+    assert token not in data["disallowed_missing"]
+    assert data["exact_proposal_shorthands"][token]["references"] == [
+        proposal.as_posix()
+    ]
+    assert (
+        data["exact_proposal_shorthands"][token]["status"] == "PROPOSED_NOT_REGISTERED"
+    )
+    # Actual identifiers remain subject to normal registry resolution.
+    assert token + "-001-A" in data["disallowed_missing"]
+    elsewhere = tmp_path / "runnable_protocol.yaml"
+    elsewhere.write_text(token, encoding="utf-8")
+    assert token in report()["disallowed_missing"]
+    elsewhere.unlink()
+    path.write_bytes(exact + b"\n")
+    assert token in report()["disallowed_missing"]

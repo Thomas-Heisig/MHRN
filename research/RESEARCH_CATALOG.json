@@ -4,12 +4,12 @@
   "scope": "research",
   "warning": "Classification describes document role; it does not promote DATA to EVID or certify scientific validity.",
   "summary": {
-    "file_count": 12237,
+    "file_count": 12238,
     "status": {
       "archive": 121,
       "current": 294,
       "current_wip": 85,
-      "experimental": 11183,
+      "experimental": 11184,
       "frozen": 84,
       "generated": 79,
       "historical": 384,
@@ -73,7 +73,7 @@
       "research_index": 1,
       "research_note": 3,
       "research_programme": 1,
-      "research_proposal": 4,
+      "research_proposal": 5,
       "research_study_design": 5,
       "review": 28,
       "schema": 11,
@@ -148,7 +148,7 @@
       "planning_status": 2,
       "pre_execution_method_calibration": 8,
       "proposal_and_programme_planning_only": 1,
-      "proposal_only": 5,
+      "proposal_only": 6,
       "proposal_only_reapproval_required": 1,
       "prospective_codebook_pilot_design": 1,
       "prospective_meta_research_design": 3,
@@ -148113,6 +148113,19 @@
       "evidence_role": "prompt_not_evidence",
       "rationale": "Rule-classified repository documentation; exact scientific authority depends on referenced DATA/EVID.",
       "classification_rule": "research-zone:prompts",
+      "review_required": false
+    },
+    {
+      "path": "research/proposals/PROPOSED-A0-PAN-pilot-review.json",
+      "domain": "research",
+      "kind": "research_proposal",
+      "status": "experimental",
+      "authority": "proposal_only",
+      "mutability": "editable",
+      "citation": "cite_as_proposal_not_result",
+      "evidence_role": "proposal_not_evidence",
+      "rationale": "Rule-classified repository documentation; exact scientific authority depends on referenced DATA/EVID.",
+      "classification_rule": "research-zone:proposals",
       "review_required": false
     },
     {
