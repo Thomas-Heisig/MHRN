@@ -336,6 +336,9 @@
   line-height: 1.45;
 }
 
+.research-rq-answer{display:grid;min-width:0;gap:4px;padding:8px 10px;border-inline-start:3px solid var(--accent,#7ce6c6);background:var(--paper-2,transparent);overflow-wrap:anywhere;white-space:normal;text-align:start}
+      .research-rq-answer strong{font-size:.82rem;font-weight:600;line-height:1.45;overflow-wrap:anywhere}.research-rq-answer small{font-size:.7rem;line-height:1.4;overflow-wrap:anywhere}
+
 .research-rq-facts {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

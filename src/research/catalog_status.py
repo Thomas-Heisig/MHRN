@@ -8,6 +8,12 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any, cast
 
+from .catalog_answers import (
+    MAX_ARTIFACT,
+    MAX_MEASUREMENT_BYTES,
+    catalog_answers,
+    verified_measurement_bytes,
+)
 from .cognition_governance import PREFIXES
 from .connectome_governance import PROTECTED_QUESTIONS
 from .protocol_registry import protocol_catalog
@@ -113,7 +119,8 @@ def _evidence_record(evidence_id: str, record: dict[str, Any]) -> dict[str, Any]
             human_review_decision=decision,
             reviewer=reviewer,
             review_date=review_date,
-            decision_scope=_text(review.get("decision_scope")),
+            decision_scope=_text(review.get("decision_scope"))
+            or _text(review.get("scope")),
         )
     # Separate axis: report the explicit field(s), but never infer from review.
     independent = verification.get("independent_authorship_replication")
@@ -143,6 +150,9 @@ def question_facets(root: Path, registry: ResearchRegistry) -> list[dict[str, An
     completed_validity: dict[str, Counter[str]] = {
         key: Counter() for key in registry.questions
     }
+    answers = catalog_answers(root, registry)
+    measured: set[str] = set()
+    measurement_budget = MAX_MEASUREMENT_BYTES
     manifests = sorted((root / "experiments").glob("*/manifest.json"))
     scan_complete = len(manifests) <= MAX_MANIFESTS
     for path in manifests[:MAX_MANIFESTS]:
@@ -151,9 +161,25 @@ def question_facets(root: Path, registry: ResearchRegistry) -> list[dict[str, An
         if not isinstance(questions, list):
             continue
         status = str(record.get("experiment_status", "unknown"))
-        for question_id in {
-            item for item in cast(list[object], questions) if isinstance(item, str)
-        }:
+        linked_questions = {
+            item
+            for item in cast(list[object], questions)
+            if isinstance(item, str) and item in counts
+        }
+        if (
+            status == "completed"
+            and linked_questions - measured
+            and _completed_validity(record) == "valid_reported"
+            and _mapping(record.get("artifacts")).get("evaluation_data")
+            == "data/evaluation.json"
+            and measurement_budget > 0
+        ):
+            # Charge the entire maximum before attempting any file to bound even failed reads.
+            allowance = min(measurement_budget, MAX_ARTIFACT)
+            measurement_budget -= allowance
+            if verified_measurement_bytes(root, record, path.parent, allowance):
+                measured.update(linked_questions)
+        for question_id in linked_questions:
             if question_id in counts:
                 counts[question_id][status] += 1
                 if status == "completed":
@@ -190,8 +216,28 @@ def question_facets(root: Path, registry: ResearchRegistry) -> list[dict[str, An
             state = "data_available" if progress["completed"] else "incomplete"
             if progress["running"]:
                 state = "running"
+        answer = answers.get(
+            question.id,
+            {
+                "answer_summary": "Noch keine belastbare Antwort",
+                "answer_state": "unknown",
+                "answer_outcome": None,
+                "answer_evidence_ids": [],
+            },
+        )
+        answer_measurement_status = (
+            "Messdaten liegen vor (Dateihash geprüft); fachliche Auswertung/Review offen"
+            if question.id in measured and answer["answer_state"] == "unknown"
+            else (
+                "Abgeschlossene Laufdatensätze vorhanden; Datenprüfung offen"
+                if progress["completed"] and answer["answer_state"] == "unknown"
+                else None
+            )
+        )
         result.append(
             {
+                **answer,
+                "answer_measurement_status": answer_measurement_status,
                 "id": question.id,
                 "label": question.question,
                 "domain": question.domain,
