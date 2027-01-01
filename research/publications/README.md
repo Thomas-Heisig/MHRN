@@ -6,6 +6,13 @@
 
 Edition 1.8 implementiert die für 2.0 vorgesehene elfteilige Gesamtstruktur bereits als erweiterbare 1.x-Arbeitsfassung. Sie integriert Vorgängerforschung und Forschungsprovenienz, ohne historische DATA/EVID umzuschreiben oder neue Evidenz durch Publikationsstruktur zu erzeugen.
 
+## Gesonderter redaktioneller Revisionsentwurf
+
+- [Leseführung und Gesamtüberblick, 30.12.2026](2026-12-30_mhrn-reader-revision/README.md) – drei Lesewege, Themenregister, elfteilige Lesefassung und Originalabschnittsnachweis; zur fachlichen Prüfung.
+- [Getrennter Beobachtungsnachtrag, 01.01.2027](2026-12-30_mhrn-reader-revision/NACHTRAG_2027-01-01.md) – historische V38-Zahlen werden nicht als aktueller Projektstatus ausgegeben.
+
+Diese Entwürfe ändern nicht den CURRENT-Pointer, die historische Baseline oder den Evidenzstatus.
+
 ## Eigenständige Papers
 
 Diese Papers sind disziplinär getrennte Arbeitsfassungen. Sie sind **keine bloßen Kopien der Edition 1.8** und besitzen jeweils eigene Claim-Grenzen.

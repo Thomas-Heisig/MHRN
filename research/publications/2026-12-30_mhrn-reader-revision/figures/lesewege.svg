@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 500" role="img" aria-labelledby="title desc">
+  <title id="title">Drei Lesepfade durch die wissenschaftliche Arbeit MHRN</title>
+  <desc id="desc">Ein gemeinsamer Einstieg führt zu Überblick, wissenschaftlicher Lektüre oder Reproduktion; jede Route führt zu Originalquellen, Methoden und klaren Aussagegrenzen.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#475569"/></marker>
+  </defs>
+  <rect x="0" y="0" width="1000" height="500" rx="18" fill="#f8fafc"/>
+  <g font-family="system-ui,Arial,sans-serif" text-anchor="middle">
+    <rect x="310" y="28" width="380" height="82" rx="13" fill="#18354b"/>
+    <text x="500" y="60" font-weight="700" font-size="23" fill="#ffffff">MHRN · Gemeinsamer Einstieg</text>
+    <text x="500" y="88" font-size="16" fill="#e2e8f0">Forschungsfrage, Arbeit und Software</text>
+    <g fill="none" stroke="#475569" stroke-width="3" marker-end="url(#arrow)">
+      <path d="M500 110V135H176V170"/><path d="M500 110V170"/><path d="M500 110V135H824V170"/>
+      <path d="M176 300V340H500V375"/><path d="M500 300V375"/><path d="M824 300V340H500V375"/>
+    </g>
+    <g>
+      <rect x="40" y="174" width="272" height="120" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+      <rect x="364" y="174" width="272" height="120" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+      <rect x="688" y="174" width="272" height="120" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+      <text x="176" y="210" font-weight="700" font-size="23" fill="#172554">Überblick</text>
+      <text x="176" y="240" font-size="16" fill="#172554">Leitfrage · Modell · Befunde</text>
+      <text x="176" y="266" font-size="16" fill="#172554">Diskussion und offene Grenzen</text>
+      <text x="500" y="210" font-weight="700" font-size="23" fill="#14532d">Wissenschaft</text>
+      <text x="500" y="240" font-size="16" fill="#14532d">Elf Teile · Detailband · RQs</text>
+      <text x="500" y="266" font-size="16" fill="#14532d">Hypothesen · Claims · Literatur</text>
+      <text x="824" y="210" font-weight="700" font-size="18" fill="#78350f">Entwicklung &amp; Reproduktion</text>
+      <text x="824" y="240" font-size="16" fill="#78350f">Software · Gates · Protokolle</text>
+      <text x="824" y="266" font-size="16" fill="#78350f">Kontrollen und DATA-Prüfung</text>
+    </g>
+    <rect x="280" y="380" width="440" height="93" rx="13" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+    <text x="500" y="411" font-weight="700" font-size="23" fill="#0f172a">Quellen und Aussagegrenzen</text>
+    <text x="500" y="440" font-size="17" fill="#334155">Originale · DATA · Review · EVID · offene Fragen</text>
+    <text x="500" y="461" font-size="13" fill="#334155">Leseführung – keine kanonische Richtungszuordnung</text>
+  </g>
+</svg>
