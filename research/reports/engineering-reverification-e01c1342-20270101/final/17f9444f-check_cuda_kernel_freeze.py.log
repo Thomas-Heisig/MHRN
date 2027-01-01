@@ -1,0 +1,2 @@
+kernel freeze PASS: src\acceleration\cuda\recurrent\kernel.cu sha256=b0046690e245481524946200e56db1a444e1fe7b71dd9f75902574f41ef5a355
+kernel freeze PASS: src\acceleration\cuda\plasticity\kernel.cu sha256=a80a85737b1b92547229f8681482466f2fd7eafc3bfd6a22f5c6e479cdb19335

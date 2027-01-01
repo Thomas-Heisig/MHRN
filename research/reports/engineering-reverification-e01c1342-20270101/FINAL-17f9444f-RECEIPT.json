@@ -1,0 +1,128 @@
+{
+  "classification": "ENGINEERING_VERIFICATION_ONLY",
+  "source_commit": "17f9444f3621ce15c6a3850573da7388d22d829a",
+  "regression": {
+    "tests": 2984,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 75,
+    "passed": 2909,
+    "duration_seconds": 275.88
+  },
+  "contract_checks": [
+    {
+      "check": "check_canonical_imports.py",
+      "exitcode": 0
+    },
+    {
+      "check": "check_cuda_kernel_freeze.py",
+      "exitcode": 0
+    },
+    {
+      "check": "check_cuda_semantic_boundary.py",
+      "exitcode": 0
+    },
+    {
+      "check": "check_cuda_parity_contract.py",
+      "exitcode": 0
+    },
+    {
+      "check": "check_doc_consistency --check-tests",
+      "exitcode": 0
+    }
+  ],
+  "integrity_checks": [
+    {
+      "check": "check_scientific_maturity_integrity.py",
+      "exitcode": 0
+    },
+    {
+      "check": "check_connectome_integrity.py",
+      "exitcode": 0
+    },
+    {
+      "check": "strict document governance",
+      "exitcode": 0
+    },
+    {
+      "check": "publication generation check",
+      "exitcode": 0
+    }
+  ],
+  "static_and_browser": "PASS, see original TECHNICAL-RECOUNT.json additional_quality for exact source and hashes",
+  "scientific_evidence": false,
+  "release_ready": false,
+  "limitations": "Local Windows verification not remote GitHub CI, not Linux Pillow backport verification, no general native CUDA learning claim, D01 remains prospective. Source-bound generated CI receipts older; no artificial green promotion.",
+  "files": [
+    {
+      "file": "research/reports/engineering-reverification-e01c1342-20270101/final/pytest-17f9444f.out.log",
+      "bytes": 8272,
+      "sha256": "58caa16056285de7eba81834f979d79eab6b172ecda59faf6c2995af3a219bd8"
+    },
+    {
+      "file": "research/reports/engineering-reverification-e01c1342-20270101/final/pytest-17f9444f.err.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "research/reports/engineering-reverification-e01c1342-20270101/final/pytest-17f9444f.junit.xml",
+      "bytes": 419725,
+      "sha256": "bc9f6369f0c915ecc303f48d5cffe52ec3b646d9fd492213e4026d3182fcdc5f"
+    },
+    {
+      "file": "research/reports/engineering-reverification-e01c1342-20270101/final/17f9444f-contract-checks.json",
+      "bytes": 393,
+      "sha256": "3353f3fc74496a783e3cdf3988646c918feab07d5809b6f05b756d6e94b490fd"
+    },
+    {
+      "file": "research/reports/engineering-reverification-e01c1342-20270101/final/17f9444f-integrity-checks.json",
+      "bytes": 318,
+      "sha256": "b8ea5babf3b1564690efe3d671a672c104b9531bd1256a4b2617a55820ee7fdc"
+    },
+    {
+      "file": "research/reports/engineering-reverification-e01c1342-20270101/final/17f9444f-check_canonical_imports.py.log",
+      "bytes": 33,
+      "sha256": "4bb7722fad608be31a75820834d4810d74f351015522256ba617e588ad5e3ade"
+    },
+    {
+      "file": "research/reports/engineering-reverification-e01c1342-20270101/final/17f9444f-check_cuda_kernel_freeze.py.log",
+      "bytes": 271,
+      "sha256": "0ad512a471f79037b65a5c478dfcc7c27e1afd596c31c1ea940d3a9782c4ca11"
+    },
+    {
+      "file": "research/reports/engineering-reverification-e01c1342-20270101/final/17f9444f-check_cuda_semantic_boundary.py.log",
+      "bytes": 123,
+      "sha256": "1158c8b8a8d80f695e5e48c9be6fd19161e250749f11eab9b03c542601617d95"
+    },
+    {
+      "file": "research/reports/engineering-reverification-e01c1342-20270101/final/17f9444f-check_cuda_parity_contract.py.log",
+      "bytes": 117,
+      "sha256": "527431e24ee7b1dec3961156de4848725e31b94e0c6a19e3ed53710c99f5c088"
+    },
+    {
+      "file": "research/reports/engineering-reverification-e01c1342-20270101/final/17f9444f-check_scientific_maturity_integrity.py.log",
+      "bytes": 149,
+      "sha256": "0d9744792afd10ca91454fcc630366abd9953861df6f7fb37d7adefb985a589f"
+    },
+    {
+      "file": "research/reports/engineering-reverification-e01c1342-20270101/final/17f9444f-check_connectome_integrity.py.log",
+      "bytes": 692,
+      "sha256": "7aeb27ba7570495310db363a22f5d42120e693d51237ba4c8b9c6df57e3f0d48"
+    },
+    {
+      "file": "research/reports/engineering-reverification-e01c1342-20270101/final/17f9444f-doc-consistency.log",
+      "bytes": 42,
+      "sha256": "ed64f5ed61c62b20842e4a7997253aef11b891d83e379e512253afd1f46c11f6"
+    },
+    {
+      "file": "research/reports/engineering-reverification-e01c1342-20270101/final/17f9444f-governance.log",
+      "bytes": 335,
+      "sha256": "e80bfef5a7a8d7ec9b16cac9ba032c96bc02cf1ef1ac38cf4c6e06a2c13942e7"
+    },
+    {
+      "file": "research/reports/engineering-reverification-e01c1342-20270101/final/17f9444f-publication-generation.log",
+      "bytes": 194,
+      "sha256": "3108ff53e4a18f0ad486fb47e3b2652010af113795fe83e305e72f64208ec34a"
+    }
+  ]
+}
