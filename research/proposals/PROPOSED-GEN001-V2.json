@@ -1,0 +1,125 @@
+{
+  "schema_version": "1.0",
+  "proposal_id": "PROPOSED-GEN001-V2",
+  "proposed_protocol_id": "learning_generalization_episode_v2",
+  "research_question": "RQ-GEN-001",
+  "hypothesis": "H-GEN-001-A",
+  "predecessor": "PREREG-GEN-001",
+  "status": "DRAFT_NOT_PREREGISTERED",
+  "execution_authorized": false,
+  "scientific_evidence": false,
+  "automatic_evidence_promotion": false,
+  "scope": "Prospective bounded two-output supervised native synaptic association; not autonomous Boolean learning or independent replication.",
+  "implementation": "src/research/generalization_episode_v2.py",
+  "candidate_schedule": {
+    "proposed_seeds": [
+      95101,
+      95102,
+      95103,
+      95104,
+      95105,
+      95106,
+      95107,
+      95108,
+      95109,
+      95110,
+      95111,
+      95112,
+      95113,
+      95114,
+      95115,
+      95116,
+      95117,
+      95118,
+      95119,
+      95120
+    ],
+    "inputs": 20,
+    "outputs": 2,
+    "cue_families": [
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ]
+    ],
+    "train_episodes_per_class": 12,
+    "validation_episodes_per_class": 3,
+    "holdout_episodes_per_class": 4,
+    "active_channels_train_validation_holdout": [
+      8,
+      7,
+      6
+    ],
+    "input_ticks": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "candidate_currents": [
+      90,
+      100,
+      110
+    ],
+    "episode_ticks": 16,
+    "teacher_tick": 7,
+    "teacher_current": 100,
+    "external_reward": 1,
+    "holdout_drive_scales": [
+      1.0,
+      0.85,
+      1.15
+    ],
+    "identity": "SHA256 of canonical realized relative tick, input channel and injected current; ignores episode ID, class, partition, teacher and horizon. Exact duplicate schedules across any partition or perturbation rejected."
+  },
+  "conditions": [
+    "learning_on",
+    "learning_off",
+    "sham_replay"
+  ],
+  "paired_controls": "Same topology, seed, ordered train cues, teacher and reward submission across arms; learning_off disables STDP/eligibility/reward, sham resets eligibility before same immediate reward; require exact unchanged control weights. Each probe is a fresh network with frozen weights and no teacher, reward or attached LearningEngine.",
+  "outcome": "Correct only if one native output target (and no other target) responds in fixed observation horizon. Wrong, no target and multiple target responses count as failures. Diagnostic seen cue is separate from all holdout accuracy. Report nominal and both perturbation accuracies and baseline-relative improvements per seed against BOTH matched controls. Validation is descriptive; no tuning on heldout data.",
+  "candidate_descriptive_decision": "Positive per-seed improvement on each heldout scale over both learning_off and sham; this is a descriptive candidate criterion, not preregistered inference or EVID.",
+  "analysis_plan_before_freeze": "Review fixed primary comparison family, minimum meaningful effect and paired inference (e.g. exact paired sign-flip/permutation with multiplicity correction), sample size and invalid-run treatment before any formal execution. No threshold tuning after seeing outcomes. Negative results valid; integrity errors invalid, never silently dropped.",
+  "raw_requirements": [
+    "Exact reviewed source, plan and environment identity",
+    "Ordered per-episode realized input and teacher/rule submission trace",
+    "Native input/output node identifiers and actual per-tick spikes/voltage",
+    "Actual initial and final weight vectors and fingerprints",
+    "Canonical state digests with training checkpoint state",
+    "Per-seed matched controls and all invalid/error receipts"
+  ],
+  "history_boundary": "The original frozen PREREG-GEN-001 and historical v1 outputs remain unchanged. V1 partition labels repeated identical cues; claim only bounded drive perturbations where supported. Do not retroactively alter or reclassify SNN005, V82b, V84, or any DATA/EVID.",
+  "required_before_formal_execution": [
+    "Human review and separate versioned preregistration approval",
+    "Exact frozen source/plan/config and one-use owner local execution authorization",
+    "Review and freeze exact topology, synaptic delay and weights, reward/eligibility parameters, dt and observation window, zero-delay reward, all actual schedule manifests and invalid-teacher treatment.",
+    "Verified native runtime and scoped gates",
+    "No cloud scientific execution"
+  ],
+  "execution_entry": "Deliberately unregistered; execute_prospective_candidate fails closed. The native QA primitive also refuses anything outside a synthetic six-episode, at most four-input/eight-tick and seed 0–1000 envelope. Proposed scientific seeds are deliberately blocked."
+}

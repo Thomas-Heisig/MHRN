@@ -95,12 +95,12 @@
     },
     "verified_technical_source_observation": {
       "status": "verified_scoped_technical",
-      "source_freeze_commit": "10d89cd75287036f1d9bbfbc7c0559388078266c",
-      "tested_tree_digest": "7c23ba6939da8e064c1c60d4486e69a8f7694137f18075ba852adfc33cd2f098",
-      "verified_develop_ci_run": 53141624254,
-      "verification_refresh_run": 53143080607,
-      "refresh_workflow_sha": "a45c29f701bdd3d28bbdf33dc55cb0201be44fec",
-      "receipt_commit": "a83b5343be5d8e0d5f9031b91219eeacc371ab0d",
+      "source_freeze_commit": "caa5511f2d66eb9bde75586c858f9bf25eafd9ec",
+      "tested_tree_digest": "79ae6da914baadda431f39d5aaf594cf29e7e2e7d2ad907ded97f6022298e788",
+      "verified_develop_ci_run": 53163028198,
+      "verification_refresh_run": 53164384515,
+      "refresh_workflow_sha": "102f7a256bb5508a53e35651a3a827d8a8f67868",
+      "receipt_commit": "578d59543e872d7294914a4471807cfed5af8cf6",
       "scientific_gate": {
         "gate_a": {
           "passed": 22,
@@ -120,13 +120,13 @@
         "artifact": "tests/test_baseline.json",
         "collection_errors": 0,
         "failed": 0,
-        "gate_a_node_receipt_sha256": "d764a0af78e5b5b61aa29460ef07001c5f05f4d882a71bcd5a21631880ce88dd",
-        "passed": 2726,
+        "gate_a_node_receipt_sha256": "5b4eec04d023b0f9ac2aff56fa70dd03f355bd896ee17d9f1496fd0924e0fb2d",
+        "passed": 2793,
         "python": "3.13.18",
         "skipped": 70
       },
       "global_release_readiness": "not_ready",
-      "release_pr": 366,
+      "release_pr": 370,
       "release_publication_authorized": false
     }
   },
