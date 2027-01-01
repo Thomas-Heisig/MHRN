@@ -5,6 +5,10 @@
     {
       "path": "reports/rq-bounded-answers-review-20270102/ANSWER-SOURCES.json",
       "sha256": "0bf9aee30f65303b5a004b0583d6455faebb8f46a485d83fb2613508f8b43dea"
+    },
+    {
+      "path": "reports/rq-bounded-answers-addendum-20270102/ANSWER-SOURCES.json",
+      "sha256": "116b7626366a0a4d708ca7caeda942065524e9f4875b9c7a2d2b2eefe4cf6754"
     }
   ]
 }
