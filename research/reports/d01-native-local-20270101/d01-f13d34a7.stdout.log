@@ -1,0 +1,7 @@
+{
+  "classification": "LOCAL_DATA_CANDIDATE_REQUIRES_REVIEW",
+  "arms": 180,
+  "numeric_requirements_met": false,
+  "primary_inference_requirements_met": true,
+  "all_predeclared_requirements_met": false
+}
