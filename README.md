@@ -29,6 +29,8 @@ The project also studies the reliability of its own research process. How should
 
 > **Scientific boundary.** MHRN makes no claim of AGI, consciousness, sentience, biological equivalence, a proven general advantage of five-dimensional organisation, or a functioning autonomously learned logical gate. A software component, a passing test, a registered experimental design or a publication DOI is not in itself evidence for any of these claims.
 
+The [scientific improvement programme](docs/08-roadmap/SCIENTIFIC_IMPROVEMENT.md) prioritizes external replication, portable installation, prior-art assessment and reference calibration. The [initial observation API](docs/03-dashboard/OBSERVATION_API.md) documents a limited read-only subset; neither software tests nor API coverage establish scientific evidence.
+
 ## Scientific concept
 
 The primary adaptive system is a recurrent sparse spiking neural network (SNN). Neurons and synapses have explicit dynamic states, events occur in time, and the defined learning rules can alter state or connectivity. Establishing causal ownership of a function requires controlled interventions and a fixed measurement contract, not simply observing changed activity or weights.

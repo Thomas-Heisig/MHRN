@@ -56,7 +56,7 @@ def test_research_workspace_is_owned_by_central_workspace_router() -> None:
         "science-snn",
         "science-recurrent",
     ):
-        assert route_homes[f"old/{route}"] == "being"
+        assert route_homes[f"old/{route}"] == "simulation"
     assert "research-workspace-tabs" not in controller
     assert "installResearchWorkspaceStyle" not in controller
     assert "brain5d:open-file" in (

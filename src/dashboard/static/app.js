@@ -2305,9 +2305,9 @@ const READER_KEY = 'b5d-reader';
 
 function getSavedTheme() {
   try {
-    return localStorage.getItem(THEME_KEY) || 'dark';
+    return localStorage.getItem(THEME_KEY) || 'light';
   } catch {
-    return 'dark';
+    return 'light';
   }
 }
 
@@ -2344,7 +2344,7 @@ function syncAppearancePanel() {
     <button type="button" class="appearance-card" data-appearance="theme" data-active="${theme}">
       <span class="appearance-icon">${theme === 'dark' ? '◐' : '◑'}</span>
       <span class="appearance-label">Theme</span>
-      <span class="appearance-value">${theme === 'dark' ? 'Dark · Papier' : 'Light · Nachtpapier'}</span>
+      <span class="appearance-value">${theme === 'dark' ? 'Hell · Papier' : 'Dunkel · Nachtpapier'}</span>
     </button>
     <button type="button" class="appearance-card ${contrast ? 'is-active' : ''}" data-appearance="contrast">
       <span class="appearance-icon">◩</span>

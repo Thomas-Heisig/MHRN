@@ -8,7 +8,7 @@ const group=(page,id)=>dialog(page).locator(`[data-quick-group="${id}"]`);
 const route=(page,id)=>dialog(page).locator(`[data-quick-route="${id}"]`);
 const favorite=(page,id)=>dialog(page).locator(`[data-quick-favorite="${id}"]`);
 
-test('all 77 real routes appear exactly once in five task groups; old aliases and search remain accessible',async({page})=>{
+test('all 77 real routes appear exactly once in seven capability groups; old aliases and search remain accessible',async({page})=>{
   const writes=[];page.on('request',req=>{if(['POST','PUT','PATCH','DELETE'].includes(req.method()))writes.push(req.url());});
   await page.goto(BASE);
   await open(page);
@@ -18,7 +18,7 @@ test('all 77 real routes appear exactly once in five task groups; old aliases an
   const actual=await dialog(page).locator('[data-quick-route]').evaluateAll(nodes=>nodes.map(n=>n.dataset.quickRoute).sort());
   expect(actual).toEqual(registered);
   const grouped=[];
-  for(const id of ['overview','labor','system','research','documentation']){
+  for(const id of ['cockpit','simulation','being','research','review','playground','system']){
     await group(page,id).click();
     const keys=await dialog(page).locator('[data-quick-route]').evaluateAll(nodes=>nodes.map(n=>n.dataset.quickRoute));
     expect(keys.length).toBeGreaterThan(0);grouped.push(...keys);
@@ -113,7 +113,7 @@ test('quick access inherits normal light/dark and reversible Labor teal preview'
   const light=await dialog(page).evaluate(el=>getComputedStyle(el).backgroundColor);
   expect(light).not.toEqual(dark);
   await page.keyboard.press('Escape');
-  await open(page);await group(page,'labor').click();await route(page,'science/experiments').click();
+  await open(page);await group(page,'research').click();await route(page,'science/experiments').click();
   // Delay the actual read-only status request; palette must not depend on it.
   let proceed;
   const waitForRead=new Promise(resolve=>{proceed=resolve;});

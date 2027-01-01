@@ -1,5 +1,8 @@
 # MHRN Operator & Research Dashboard
 
+Navigation and presentation contract: [Design system and capability architecture](DESIGN_SYSTEM.md). Existing routes, runtime contracts and legacy aliases remain unchanged by the capability presentation.
+
+
 ## Purpose
 
 The dashboard is the operator and research interface for MHRN. It visualizes published state, exposes explicit operator controls and connects research workflows without becoming an alternative simulation engine.
