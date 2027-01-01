@@ -1,0 +1,32 @@
+{
+  "develop_base": "3533c5271d30d62b0a3a676b12a6b52f45dc7714",
+  "evidence_id": "EVID-2026-18",
+  "existing_data_bytes": 5113,
+  "existing_data_sha256": "f6b5aff5e029955e3bb73412492d400c8f0c6ddb675f3f639719d0d4004e7732",
+  "existing_git_blob": "85d844d0cc54960b4ee1f8a2ddda2b7160875b93",
+  "expected_manifest_data_sha256": "06f5e550685c2c4dba351f9d79f29df13883dceae492a8ad3c1f3df55ddbf241",
+  "experiment_id": "EXP-STAGE0-20260918-MODEL-CONFORMANCE-V2-PROMO-R1",
+  "historical_manifest_relative_path": "research/experiments/EXP-STAGE0-20260918-MODEL-CONFORMANCE-V2-PROMO-R1/manifest.json",
+  "historical_manifest_sha256": "17b32e4978512e6774a7e91739a2e9722d9aa8b2e5a313dd458ac7812f7e30b9",
+  "independent_external_replication": false,
+  "interpretation": "Exact byte restoration of already stored historical payload, no semantic change. Original CI archive remains unavailable; historical Git blob preserved in parent. No replacement of older distinct active Main version, no amendment to manifest, prior human review, claim, hypothesis, or EVID registry. Do not treat Alpha9 engineering comparison as independent scientific replication.",
+  "new_human_review": false,
+  "original_ci_artifact": {
+    "artifact_id": 10561591190,
+    "pinned_zip_sha256": "a9abdb867d7db1fd8cad0d66e53e7f22caf17f287cce647ef75ead67d7a286ba",
+    "readback_status": "run artifacts list empty; download HTTP 404; original zip not verified",
+    "run_id": 35378668441
+  },
+  "original_recovered_library_id": "libfile_4f88ad1c089081919b89e052cb5c0d11",
+  "record_type": "historical_data_exact_byte_reconciliation",
+  "recovered_data_bytes": 5135,
+  "recovered_data_path": "research/experiments/EXP-STAGE0-20260918-MODEL-CONFORMANCE-V2-PROMO-R1/DATA/confirmatory_result.json",
+  "recovered_data_sha256": "06f5e550685c2c4dba351f9d79f29df13883dceae492a8ad3c1f3df55ddbf241",
+  "same_bytes_in_recovery_zip_member": "MHRN-Recovered-EVAL006-R1-20261230/historical-original-byte-recovery.json",
+  "schema_version": 1,
+  "scientific_evidence_promotion": false,
+  "scientific_experiment_executed": false,
+  "semantic_json_equivalence": true,
+  "separate_archival_engineering_zip_library_id": "libfile_63cb93ac9cd08191824726c3dcd39a3c",
+  "separate_archival_engineering_zip_sha256": "e704e76d87f15a1f27461c21543a350c9f2017fb716ea5affe84fe116d2e34e1"
+}
