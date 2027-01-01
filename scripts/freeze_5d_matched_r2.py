@@ -37,6 +37,17 @@ def main() -> int:
     if git("status", "--porcelain"):
         raise RuntimeError("R2 executable freeze requires a clean tracked source tree")
 
+    import sys
+
+    if str(ROOT) not in sys.path:
+        sys.path.insert(0, str(ROOT))
+    from scripts.matched_5d_campaign import (
+        environment_identity,
+        seed_freshness,
+        source_bindings,
+    )
+
+    freshness = seed_freshness()
     freeze = {
         "schema_version": 1,
         "protocol_id": "PREREG-5D-MATCHED-R2",
@@ -52,6 +63,9 @@ def main() -> int:
         "runner_sha256": sha(RUNNER),
         "test_sha256": sha(TEST),
         "source_tree_clean": True,
+        "source_bindings": source_bindings(),
+        "environment": environment_identity(),
+        "seed_freshness": freshness,
         "evaluation_seeds": "96001-96030",
         "automatic_evidence_promotion": False,
     }
