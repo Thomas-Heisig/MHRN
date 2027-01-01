@@ -30,6 +30,14 @@ conclusions. Never create it by deleting files in the Research edition.
    become untested, active RQs open, answers null, evidence empty. Superseded
    governance definitions remain superseded. No historical run data, evidence
    identifiers, release gate/results, approvals, or Git history are inherited.
+   The 11-stage scientific timeline preserves its stage order and scoring rubric
+   but every score is null and displayed as “nicht bewertet”; no historical
+   positive/negative result or evidence links are shown. The Research edition
+   retains its original numeric render and data.
+   Clean-only preregistration transformations retain design and prospective rules,
+   reset inherited execution authority to false, strip historical authorization
+   scopes and predecessor result fields; separate old freeze/attestation receipts
+   are excluded. Fresh local freeze/authorization is required.
    Unknown registry schemas fail closed. Release identity is derived from the
    reviewed source metadata and current package version; only the bounded
    Pillow distribution policy is retained, no passed gate receipt.
@@ -62,7 +70,7 @@ conclusions. Never create it by deleting files in the Research edition.
 
 - The existing Research edition mixes conclusions into registry YAML, generated
   reports, release metadata, and scientific publications. The source tree has
-  mixed preregistration execution logs, run authorizations, and workflow aggregate histories; these are hard
+  mixed preregistration execution logs, run authorizations, old freeze/calibration attestations, and workflow aggregate histories; these are hard
   excluded. The docs/protocols selected for Clean need actual content review,
   not blanket path approval. New owner experiment data is excluded regardless
   of when merged. No scientific evidence or source freezes are rewritten in

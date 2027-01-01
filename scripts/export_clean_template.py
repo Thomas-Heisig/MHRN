@@ -8,6 +8,7 @@ per-blob allowlist; it is not generated as an approval by this tool.
 from __future__ import annotations
 
 import argparse
+import copy
 import hashlib
 import json
 import re
@@ -157,6 +158,7 @@ def action_for(path: str) -> str | None:
     if path.startswith(
         (
             "research/preregistrations/authorizations/",
+            "research/preregistrations/frozen/",
             "research/protocols/authorizations/",
         )
     ) or (
@@ -172,8 +174,14 @@ def action_for(path: str) -> str | None:
         )
     ):
         return None
+    if path.startswith("research/preregistrations/") and path.endswith(".freeze.json"):
+        return None
+    if path.startswith("research/preregistrations/") and path.endswith(".json"):
+        return "reset_preregistration"
     if path == "releases/current.json":
         return "reset_release_identity"
+    if path == "src/dashboard/static/scientific-progress.json":
+        return "reset_scientific_progress"
     if path == "research/registry/claims.yaml" or REGISTRY.fullmatch(path):
         return "reset_registry"
     if path in ROOT_FILES or SOURCE_REGISTRY.fullmatch(path):
@@ -341,6 +349,200 @@ def reset_registry(path: str, data: bytes) -> bytes:
     return yaml.safe_dump(rows, allow_unicode=True, sort_keys=False).encode("utf-8")
 
 
+def reset_preregistration(path: str, data: bytes) -> bytes:
+    """Retain design; remove historical per-run authority, evaluation and freeze receipts."""
+    raw: object = json.loads(data)
+    if not isinstance(raw, dict):
+        raise CleanExportError(f"Unknown preregistration structure: {path}")
+    record = cast(dict[str, Any], raw)
+    original = copy.deepcopy(record)
+    changed = False
+    # Historical top-level authorizations/receipts are bound to an old source or
+    # run. They are never authority for a new independent installation.
+    historical = {
+        "authorization_scope",
+        "authorization_basis",
+        "execution_authorization",
+        "prefreeze_review_record",
+        "freeze_authorization",
+        "predecessor_result_status",
+    }
+    for key in historical:
+        if key in record:
+            record.pop(key)
+            changed = True
+
+    def reset(value: object) -> None:
+        nonlocal changed
+        if isinstance(value, dict):
+            fields = cast(dict[str, Any], value)
+            for key, child in list(fields.items()):
+                if key in {
+                    "execution_authorized",
+                    "scientific_evidence",
+                    "automatic_evidence_promotion",
+                }:
+                    if not isinstance(child, bool):
+                        raise CleanExportError(f"Unknown authority field {key}: {path}")
+                    if child:
+                        fields[key] = False
+                        changed = True
+                elif key == "execution" and isinstance(child, dict):
+                    execution = cast(dict[str, Any], child)
+                    if "authorized" in execution:
+                        if not isinstance(execution["authorized"], bool):
+                            raise CleanExportError(
+                                f"Unknown execution authority: {path}"
+                            )
+                        if execution["authorized"]:
+                            execution["authorized"] = False
+                            changed = True
+                    reset(execution)
+                else:
+                    reset(child)
+        elif isinstance(value, list):
+            for child in cast(list[object], value):
+                reset(child)
+
+    reset(record)
+
+    def verify_design(
+        before: object, after: object, path_parts: tuple[str, ...] = ()
+    ) -> None:
+        # A separate invariant checks every changed path: no hypothesis, seed,
+        # condition, metric, threshold, stop rule, or other design field can
+        # disappear or change through this transformation.
+        if isinstance(before, dict) and isinstance(after, dict):
+            old, new = cast(dict[str, object], before), cast(dict[str, object], after)
+            if set(new) - set(old):
+                raise CleanExportError(
+                    "Preregistration transformation added unexpected fields."
+                )
+            for key, old_value in old.items():
+                if key not in new:
+                    if path_parts or key not in historical:
+                        raise CleanExportError(
+                            "Preregistration transformation removed a design field."
+                        )
+                    continue
+                verify_design(old_value, new[key], (*path_parts, key))
+        elif isinstance(before, list) and isinstance(after, list):
+            old_list, new_list = cast(list[object], before), cast(list[object], after)
+            if len(old_list) != len(new_list):
+                raise CleanExportError(
+                    "Preregistration transformation changed design list length."
+                )
+            for index, (old_value, new_value) in enumerate(
+                zip(old_list, new_list, strict=True)
+            ):
+                verify_design(old_value, new_value, (*path_parts, str(index)))
+        elif before != after:
+            authority = path_parts[-1] in {
+                "execution_authorized",
+                "scientific_evidence",
+                "automatic_evidence_promotion",
+            } or path_parts[-2:] == ("execution", "authorized")
+            if not authority or before is not True or after is not False:
+                raise CleanExportError(
+                    "Preregistration transformation changed a design value."
+                )
+
+    verify_design(original, record)
+    if not changed:
+        return data
+    return (json.dumps(record, ensure_ascii=False, indent=2) + "\n").encode()
+
+
+def reset_scientific_progress(data: bytes) -> bytes:
+    """Retain the public stage/rubric definition, not the precomputed assessments."""
+    raw: object = json.loads(data)
+    if not isinstance(raw, dict):
+        raise CleanExportError("Malformed scientific progress source.")
+    original = cast(dict[str, Any], raw)
+    labels = {
+        "research_question": "Forschungsfrage und Hypothese",
+        "protocol": "Präregistriertes Protokoll",
+        "data": "Messdaten (DATA)",
+        "reviewed_evidence": "Begutachtete Evidenz (EVID)",
+        "independent_replication": "Unabhängige Replikation",
+        "attribution": "Quellen und Attribution",
+    }
+    raw_stages: object = original.get("stages")
+    weights: object = original.get("weights")
+    status_scale: object = original.get("status_scale")
+    if (
+        original.get("schema_version") != 1
+        or not isinstance(raw_stages, list)
+        or not isinstance(weights, dict)
+        or set(cast(dict[str, object], weights)) != set(labels)
+        or not isinstance(status_scale, dict)
+        or status_scale != {"met": 1, "partial": 0.5, "open": 0, "not_applicable": None}
+    ):
+        raise CleanExportError("Scientific scoring schema changed; review required.")
+    stages: list[dict[str, Any]] = []
+    for index, value in enumerate(cast(list[object], raw_stages)):
+        if not isinstance(value, dict):
+            raise CleanExportError("Malformed scientific stage.")
+        stage = cast(dict[str, Any], value)
+        if stage.get("stage") != index or not isinstance(stage.get("name"), str):
+            raise CleanExportError("Stage identities changed or unordered.")
+        raw_criteria: object = stage.get("criteria")
+        if not isinstance(raw_criteria, list):
+            raise CleanExportError("Stage criteria missing.")
+        criterion_ids: list[str] = []
+        for value in cast(list[object], raw_criteria):
+            if not isinstance(value, dict):
+                raise CleanExportError("Malformed scientific criterion.")
+            identifier = cast(dict[str, object], value).get("id")
+            if not isinstance(identifier, str) or identifier not in labels:
+                raise CleanExportError("Scientific criterion changed.")
+            criterion_ids.append(identifier)
+        if len(criterion_ids) != len(labels) or set(criterion_ids) != set(labels):
+            raise CleanExportError("Scientific rubric changed.")
+        stages.append(
+            {
+                "stage": index,
+                "name": stage["name"],
+                "score": None,
+                "status": "unassessed",
+                "claim_boundary": "In dieser unabhängigen Installation noch nicht bewertet.",
+                "criteria": [
+                    {
+                        "id": name,
+                        "status": "unassessed",
+                        "label": labels[name],
+                        "sources": [],
+                    }
+                    for name in criterion_ids
+                ],
+                "next_scientific_steps": [
+                    "Neue lokale Fragestellung, Präregistrierung und unabhängige Prüfung vorbereiten."
+                ],
+            }
+        )
+    if len(stages) != 11:
+        raise CleanExportError("Expected eleven scientific development stages.")
+    return (
+        json.dumps(
+            {
+                "schema_version": 1,
+                "edition": "clean",
+                "title": "MHRN wissenschaftliche Reife — nicht bewertet",
+                "scope_note": "Keine übernommenen wissenschaftlichen Ergebnisse, Bewertungen oder Nachweise. Die Stufen und Gewichte sind die unveränderte Bewertungsmethode.",
+                "integrity_note": "Neue lokale Prüfung erforderlich; keine geerbte Evidenz oder Freigabe.",
+                "status_scale": status_scale,
+                "weights": weights,
+                "stages": stages,
+                "calculation_method": original["calculation_method"],
+                "method_document": original["method_document"],
+            },
+            indent=2,
+            ensure_ascii=False,
+        )
+        + "\n"
+    ).encode()
+
+
 def reset_release_identity(data: bytes, commit: str) -> bytes:
     """Preserve version + existing bounded dependency distribution, not results."""
     raw = json.loads(data)
@@ -449,6 +651,10 @@ def export(
             raise CleanExportError("Source byte hash mismatch.")
         if row["action"] == "reset_registry":
             data = reset_registry(path, data)
+        elif row["action"] == "reset_preregistration":
+            data = reset_preregistration(path, data)
+        elif row["action"] == "reset_scientific_progress":
+            data = reset_scientific_progress(data)
         elif row["action"] == "reset_release_identity":
             data = reset_release_identity(data, commit)
         total += len(data)
@@ -465,10 +671,12 @@ def export(
                 "src/",
                 "mhrn_playground/",
                 "research/schemas/",
-                "research/protocols/",
-                "research/preregistrations/",
                 "scripts/security/pillow_backport/",
             )
+        )
+        or (
+            path.startswith(("research/protocols/", "research/preregistrations/"))
+            and PurePosixPath(path).suffix in {".json", ".yaml", ".yml"}
         )
         or action_for(path) == "reset_registry"
         or SOURCE_REGISTRY.fullmatch(path)
@@ -505,7 +713,12 @@ def export(
             file.write(data)
         destination.chmod(0o755 if mode == "100755" else 0o644)
         file_receipts.append(
-            {"path": path, "source_sha256": source_hash, "output_sha256": _digest(data)}
+            {
+                "path": path,
+                "source_sha256": source_hash,
+                "output_sha256": _digest(data),
+                "transformation": str(action_for(path)),
+            }
         )
     receipt: dict[str, Any] = {
         "schema_version": 1,
@@ -514,6 +727,7 @@ def export(
         "version": release["version"],
         "release_review_reference": manifest["release_review_reference"],
         "scientific_status": "unassessed_local_instance",
+        "preregistration_status": "new_review_and_local_source_freeze_required",
         "gate_status": "not_inherited_requires_local_verification",
         "data": "none_inherited",
         "files": file_receipts,

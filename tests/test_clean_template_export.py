@@ -14,7 +14,9 @@ from scripts.export_clean_template import (
     action_for,
     export,
     inventory,
+    reset_preregistration,
     reset_registry,
+    reset_scientific_progress,
 )
 
 
@@ -36,7 +38,20 @@ def source(tmp_path):
             "research/registry/hypotheses.yaml": "- id: H-FIXTURE-1\n  research_question: RQ-FIXTURE-1\n  hypothesis: Fixture\n  status: supported\n  evidence: [EVID-PERSONAL]\n",
             "research/registry/claims.yaml": "- id: CLAIM-FIXTURE\n  claim: Fixture\n  status: supported\n  evidence: [EVID-PERSONAL]\n  experiments: [EXP-PERSONAL]\n  confidence: high\n",
             "research/protocols/fixture.operational.json": "{}",
-            "research/preregistrations/fixture.json": "{}",
+            "research/preregistrations/fixture.json": json.dumps(
+                {
+                    "hypothesis": "Fixture",
+                    "execution_authorized": True,
+                    "authorization_scope": "PRIVATE_RUN",
+                    "predecessor_result_status": "PRIVATE_RESULT",
+                    "execution": {
+                        "authorized": True,
+                        "authorization_rule": "Fresh local authorization required",
+                    },
+                }
+            ),
+            "research/preregistrations/old.freeze.json": "PRIVATE_RESULT",
+            "research/preregistrations/frozen/attestation.json": "PRIVATE_RESULT",
             "research/preregistrations/authorizations/fixture.json": "PRIVATE_SECRET",
             "research/preregistrations/fixture_execution_log.json": "PRIVATE_RESULT",
             "research/registry/evidence/EVID-PERSONAL.json": "PRIVATE_RESULT",
@@ -94,6 +109,19 @@ def test_empty_export_exact_git_bytes_and_no_inherited_records(source, tmp_path)
     output = tmp_path / "clean"
     receipt = export(root, commit, approve(source), output)
     assert receipt["gate_status"].startswith("not_inherited")
+    assert (
+        receipt["preregistration_status"]
+        == "new_review_and_local_source_freeze_required"
+    )
+    prereg = json.loads((output / "research/preregistrations/fixture.json").read_text())
+    assert prereg["execution_authorized"] is False
+    assert prereg["execution"]["authorized"] is False
+    assert (
+        prereg["execution"]["authorization_rule"]
+        == "Fresh local authorization required"
+    )
+    assert "authorization_scope" not in prereg
+    assert "predecessor_result_status" not in prereg
     release = json.loads((output / "releases/current.json").read_text())
     assert release["gate"] == "unknown" and release["version"] == "0.6.0-alpha.9"
     assert not release["release_distribution"]["global_release_authorized"]
@@ -180,6 +208,8 @@ def test_registry_field_drift_is_not_silently_removed():
         "src/personal.npz",
         "research/preregistrations/authorizations/a.json",
         "research/preregistrations/a_execution_log.json",
+        "research/preregistrations/frozen/old.json",
+        "research/preregistrations/old.freeze.json",
         "research/experiments/x.json",
         "research/workflows/EXP-BATCH-PRIVATE.json",
         "artifacts/a.b5d",
@@ -223,7 +253,13 @@ def test_real_source_registry_and_preparation_without_experiment_execution(tmp_p
                 continue
             target = clean / relative
             target.parent.mkdir(parents=True, exist_ok=True)
-            target.write_bytes(path.read_bytes())
+            data = path.read_bytes()
+            action = action_for(f"research/{relative.as_posix()}")
+            target.write_bytes(
+                reset_preregistration(f"research/{relative.as_posix()}", data)
+                if action == "reset_preregistration"
+                else data
+            )
     original = ResearchRegistry(source / "registry").load_all()
     empty = ResearchRegistry(clean / "registry").load_all()
     assert set(empty.questions) == set(original.questions)
@@ -263,3 +299,69 @@ def test_real_source_registry_and_preparation_without_experiment_execution(tmp_p
     )
     assert prepared.experiment_id.startswith("EXP-")
     assert research.list_experiments() == []
+
+
+def test_preregistration_scientific_design_exactly_retained():
+    fixture = {
+        "hypothesis": "test fixed association",
+        "conditions": {"control": [0, 1], "treatment": [1, 0]},
+        "seed_strategy": {"minimum_independent_seeds": 3, "seeds": [11, 12, 13]},
+        "metrics": [{"name": "spikes", "threshold": 0.1}],
+        "stop_rules": {"maximum_ticks": 30, "invalid_sample": "exclude"},
+        "execution_authorized": True,
+        "execution": {"authorized": True, "authorization_rule": "new human review"},
+        "scientific_evidence": True,
+        "freeze": {
+            "immutable_after_first_run": True,
+            "human_review_required": True,
+            "status": "FROZEN",
+        },
+        "freeze_authorization": {"allowed": True},
+    }
+    clean = json.loads(
+        reset_preregistration("fixture.json", json.dumps(fixture).encode())
+    )
+    for field in (
+        "hypothesis",
+        "conditions",
+        "seed_strategy",
+        "metrics",
+        "stop_rules",
+        "freeze",
+    ):
+        assert clean[field] == fixture[field]
+    assert (
+        clean["execution"]["authorization_rule"]
+        == fixture["execution"]["authorization_rule"]
+    )
+    assert clean["execution_authorized"] is False
+    assert clean["execution"]["authorized"] is False
+    assert clean["scientific_evidence"] is False
+    assert "freeze_authorization" not in clean
+
+
+def test_actual_scientific_progress_export_preserves_stage_rubric_only():
+    from pathlib import Path
+
+    original = json.loads(
+        (
+            Path(__file__).resolve().parents[1]
+            / "src/dashboard/static/scientific-progress.json"
+        ).read_text()
+    )
+    clean = json.loads(reset_scientific_progress(json.dumps(original).encode()))
+    assert clean["weights"] == original["weights"]
+    assert clean["status_scale"] == original["status_scale"]
+    for first, second in zip(original["stages"], clean["stages"], strict=True):
+        assert (first["stage"], first["name"]) == (second["stage"], second["name"])
+        assert [c["id"] for c in first["criteria"]] == [
+            c["id"] for c in second["criteria"]
+        ]
+        assert second["score"] is None
+        assert second["status"] == "unassessed"
+        assert all(
+            c["status"] == "unassessed" and c["sources"] == []
+            for c in second["criteria"]
+        )
+    assert "EVID-20" not in json.dumps(clean)
+    assert "research/experiments/" not in json.dumps(clean)
