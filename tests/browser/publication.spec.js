@@ -195,3 +195,36 @@ for (const port of [4174, 4175]) {
     expect(errors).toEqual([]);
   });
 }
+
+for (const switchSource of [false, true]) {
+  test(`publication shortcut opens while directory data is pending (${switchSource ? 'switch source' : 'same source'})`, async ({ page }) => {
+    let releaseDirectory;
+    const directoryPending = new Promise(resolve => { releaseDirectory = resolve; });
+    let held = 0;
+    await page.route(/\/api\/files\/(tree|statistics)(\?|$)/, async route => {
+      held += 1;
+      await directoryPending;
+      await route.continue().catch(() => {});
+    });
+    try {
+      await page.goto('/');
+      await selectRoute(page, 'files', 'browse');
+      if (switchSource) {
+        await page.locator('.fm-source-btn[data-source="docs"]').click();
+      }
+      await expect.poll(() => held).toBeGreaterThanOrEqual(switchSource ? 3 : 1);
+      await page.locator('#fm-popup-toggle').setChecked(false);
+      await page.getByRole('button', { name: 'Abhandlung lesen', exact: true }).click();
+      const viewer = page.locator('#fm-viewer');
+      await expect(viewer).toHaveAttribute('data-render-state', 'ready');
+      await expect(viewer).toContainText('Edition 1.8');
+      await expect(page.locator('.fm-source-btn[data-source="research"]')).toHaveClass(/active/);
+      releaseDirectory();
+      await expect(page.locator('#fm-tree')).toContainText('publications');
+      await expect(viewer).toHaveAttribute('data-render-state', 'ready');
+    } finally {
+      releaseDirectory();
+      await page.unrouteAll({ behavior: 'wait' });
+    }
+  });
+}
