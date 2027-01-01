@@ -88,12 +88,23 @@ def source_receipt() -> dict[str, Any]:
 
 
 def runner(name: str) -> Any:
-    for module in (
-        "src.research.experiment_suite",
-        "src.research.followup_experiments",
-    ):
+    # make_plan separately appends the foundational composite, even though
+    # the current registry also aliases run_all. Keep that documented name
+    # bound to its original module independently of future registry revisions.
+    if name == "run_all":
+        modules = ("src.research.experiment_suite",)
+    elif name not in OPERATIONAL_RUNNERS.values():
+        raise ValueError(f"Registered runner missing: {name}")
+    elif name == "run_sustained_stability_v2":
+        modules = ("src.research.stability_followups",)
+    else:
+        modules = (
+            "src.research.experiment_suite",
+            "src.research.followup_experiments",
+        )
+    for module in modules:
         value = getattr(importlib.import_module(module), name, None)
-        if value is not None:
+        if callable(value):
             return value
     raise ValueError(f"Registered runner missing: {name}")
 
