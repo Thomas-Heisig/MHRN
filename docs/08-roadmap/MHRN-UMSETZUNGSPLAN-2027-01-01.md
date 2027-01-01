@@ -160,3 +160,19 @@ Summierte Brutto-Schätzung der 79 Positionen: **352–1025 Personentage**. Enth
 **Release B0**: stabiler Engineering-Build, kein wissenschaftlicher "Durchbruch". **B1**: reale Gate-/Sequenz-/Cluster-Parität mit Bedienintegration und reproduzierbarem Minimalmodell. **B2**: kontrollierter Lernnachweis, Benchmarks und Ablation. **B3**: externe Replikationspakete/Gesamtwerk, öffentlich nur nach Autor-Freigabe. Releaseversionen werden nicht ohne tatsächlichen Gate-Stand festgelegt.
 
 Jede Woche Status je ID: open/in progress/blocked/engineering verified/DATA reviewed/EVID accepted/abandoned with reason. Abbruch bei Blocker statt künstlich positiver Darstellung. Keine 36 P0-Positionen parallel auf Kosten realer Ergebnisse.
+
+## Abnahmejournal – Stand 01.01.2027, 22:30 MEZ
+
+| ID | Status | Nachweis / verbleibende Grenze |
+|---|---|---|
+| A01 | Lokal teilweise abgenommen | Vier Regressionen behoben. Kandidat `46099c04`: 2882 bestanden, 75 übersprungen, 0 fehlgeschlagen (297,84 s). Vollständiger Lauf für `76fec100` läuft; kein neuer CI-Beleg. |
+| A02 | Abnahme für diesen Quellenstand | Edition 1.8: 23 verifizierte Referenzen, 21 reproduzierbar generierte Ausgaben, write/check bestanden; eingefrorene Editionen nicht verändert. |
+| A03 | Abnahme für geprüften Stand | Strict Governance Audit bestanden; 3730 historische Archivdateien nicht zu DATA/EVID hochgestuft. |
+| A04–A06 | Offen | Neuester Kandidat noch ohne komplette CI-/Release-Matrix, kein Release oder Merge in Main. |
+| B03 | Teilimplementierung verifiziert | CPU-Referenz und physisch geprüfte 14-/110-Gate-Beispiele im Konfigurator; reale native Runtime-Verknüpfung bleibt offen. |
+| B08/H06 | Teilimplementierung verifiziert | Read-only Benchmark-Katalog live auf Vorschau 52445. Brian2 2.10.1: Export von 15000 gepaarten Trace-Zeilen und 787 geordneten Spike-Ereignissen, alle Werte gegen Rohmessung geprüft; weitere Adapter explizit geplant. Research `da5f58d2`. |
+| C03 | Numerische Abnahme für aktuelle/neue Fixtures erreicht; ursprüngliche Spezifikation offen | RTX 3060: G_ADD 1000/1000 bit-exakt; aktive N2-14-Gate-Sequenz 100/100, neuer fokussierter 110-Gate-Cluster (5 Neuronen, 9 Synapsen) 100/100, jeweils null Abweichungen. Die historische Originalschaltung ist noch nicht identifiziert und nicht als reproduziert ausgewiesen. Zusätzlich 44-/149-/181-Gate-Graphen je 100/100 bit-exakt. 500 Graphläufe mit 6000 Ticks und 597600 Signalwerten samt Typtags; zusätzlich 1000 skalare G_ADD-Läufe. Vorherige Fehlläufe bleiben erhalten. Research `deb71fce`, `3271a097`, `795ed810`. Ausschließlich Engineering Verification; keine allgemeine CUDA-Lernparität, kein DATA/EVID. |
+| C01/C02/C04/C05 | Teilfortschritt / offen | Physische typisierte CUDA-Skalargraph-Referenz ist implementiert; vollständiger Gate-Katalog, nativer Lernruntime-Vertrag, allgemeine Backend-Parität und frei konfigurierbare Ausführung noch nicht abgenommen. |
+| D01/D03/I03 | Offen | Kein autonom gelerntes XOR >90% nachgewiesen; keine nachträgliche Lockerung der Learning-Off-Schwelle. Prospektiv eingefrorene Protokolle und alle Kontrollen erforderlich. GEN001-V2 negativer Befund bleibt unverändert. |
+
+Alle anderen Positionen bleiben gemäß Plan offen, sofern kein positionsspezifischer Abnahmebeleg vorliegt. Technische Verifikation und wissenschaftliche Evidenz bleiben getrennt. Artefaktverzeichnisse: `research/reports/c03-scalar-gate-20270101`, `research/reports/c03-scalar-graphs-20270101`, `research/reports/c03-n2-and-focused-cluster-20270101`, `research/reports/benchmark-exchange-brian2-20270101`.
