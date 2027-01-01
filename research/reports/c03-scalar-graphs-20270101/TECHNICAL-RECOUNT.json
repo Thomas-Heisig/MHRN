@@ -1,0 +1,31 @@
+{
+  "classification": "Engineering Verification",
+  "DATA": false,
+  "EVID": false,
+  "success_source_commit": "0760de881eaf08bf30352552c7c367da4b10f6ad",
+  "total_runs": 300,
+  "total_ticks": 3600,
+  "numeric_signals_and_type_tags_each": 448800,
+  "mismatches": 0,
+  "initial_attempt": {
+    "source": "5c00b2e9",
+    "status": "INVALID_COMPILATION",
+    "cause": "NVRTC cannot open host math.h; no GPU launches"
+  },
+  "second_attempt": {
+    "source": "5fe8085e",
+    "status": "FAIL",
+    "mismatches_per_graph": {
+      "base-44": 2325,
+      "learning-149": 3000,
+      "threshold-181": 3400
+    },
+    "cause": "all divergences exactly signed zero due to integer vs float representation"
+  },
+  "third_attempt": {
+    "source": "0760de88",
+    "status": "PASS",
+    "fix": "explicit integer tag propagation and integer zero normalization; no tolerance changed"
+  },
+  "scope": "Actual 44/149/181-gate graphs; not the historical 14 and 110 specified by owner. No native runtime, generalized GPU, model-learning or performance claim."
+}

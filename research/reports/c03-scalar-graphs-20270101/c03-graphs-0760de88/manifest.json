@@ -1,0 +1,33 @@
+{
+  "source_commit": "0760de881eaf08bf30352552c7c367da4b10f6ad",
+  "classification": "Engineering Verification",
+  "DATA": false,
+  "EVID": false,
+  "scope": "Actual 44/149/181 graph fixtures; not the requested historical 14-gate N2 or 110-gate cluster.",
+  "results": [
+    {
+      "graph": "base-44",
+      "gates": 44,
+      "runs": 100,
+      "matching_runs": 100,
+      "mismatches": 0,
+      "status": "PASS"
+    },
+    {
+      "graph": "learning-149",
+      "gates": 149,
+      "runs": 100,
+      "matching_runs": 100,
+      "mismatches": 0,
+      "status": "PASS"
+    },
+    {
+      "graph": "threshold-181",
+      "gates": 181,
+      "runs": 100,
+      "matching_runs": 100,
+      "mismatches": 0,
+      "status": "PASS"
+    }
+  ]
+}

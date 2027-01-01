@@ -1,0 +1,625 @@
+{
+  "inputs": [
+    "b0",
+    "b1",
+    "b2",
+    "b3",
+    "bias",
+    "zero",
+    "threshold",
+    "w1",
+    "w2",
+    "w3",
+    "w4",
+    "w5",
+    "w6",
+    "w7",
+    "w8",
+    "w9"
+  ],
+  "gates": [
+    {
+      "id": "N1.index",
+      "op": "G_INDEX",
+      "phase": "input",
+      "inputs": [
+        "b0",
+        "b1",
+        "b2",
+        "b3"
+      ],
+      "group": "N1",
+      "params": {}
+    },
+    {
+      "id": "N1.out2",
+      "op": "G_OUT",
+      "phase": "input",
+      "inputs": [
+        "b0"
+      ],
+      "group": "N1",
+      "params": {}
+    },
+    {
+      "id": "N1.out3",
+      "op": "G_OUT",
+      "phase": "input",
+      "inputs": [
+        "b1"
+      ],
+      "group": "N1",
+      "params": {}
+    },
+    {
+      "id": "S1.delay",
+      "op": "G_DELAY",
+      "phase": "transfer",
+      "inputs": [
+        "N1.out2"
+      ],
+      "group": "S1",
+      "params": {
+        "initial": 0
+      }
+    },
+    {
+      "id": "S1.weighted",
+      "op": "G_MUL",
+      "phase": "transfer",
+      "inputs": [
+        "S1.delay",
+        "w1"
+      ],
+      "group": "S1",
+      "params": {}
+    },
+    {
+      "id": "S1.bit",
+      "op": "G_CMP",
+      "phase": "transfer",
+      "inputs": [
+        "S1.weighted",
+        "zero"
+      ],
+      "group": "S1",
+      "params": {
+        "relation": "gt"
+      }
+    },
+    {
+      "id": "S2.delay",
+      "op": "G_DELAY",
+      "phase": "transfer",
+      "inputs": [
+        "N1.out3"
+      ],
+      "group": "S2",
+      "params": {
+        "initial": 0
+      }
+    },
+    {
+      "id": "S2.weighted",
+      "op": "G_MUL",
+      "phase": "transfer",
+      "inputs": [
+        "S2.delay",
+        "w2"
+      ],
+      "group": "S2",
+      "params": {}
+    },
+    {
+      "id": "S2.bit",
+      "op": "G_CMP",
+      "phase": "transfer",
+      "inputs": [
+        "S2.weighted",
+        "zero"
+      ],
+      "group": "S2",
+      "params": {
+        "relation": "gt"
+      }
+    },
+    {
+      "id": "S3.delay",
+      "op": "G_DELAY",
+      "phase": "transfer",
+      "inputs": [
+        "N2.spike"
+      ],
+      "group": "S3",
+      "params": {
+        "initial": 0
+      }
+    },
+    {
+      "id": "S3.weighted",
+      "op": "G_MUL",
+      "phase": "transfer",
+      "inputs": [
+        "S3.delay",
+        "w3"
+      ],
+      "group": "S3",
+      "params": {}
+    },
+    {
+      "id": "S3.bit",
+      "op": "G_CMP",
+      "phase": "transfer",
+      "inputs": [
+        "S3.weighted",
+        "zero"
+      ],
+      "group": "S3",
+      "params": {
+        "relation": "gt"
+      }
+    },
+    {
+      "id": "S4.delay",
+      "op": "G_DELAY",
+      "phase": "transfer",
+      "inputs": [
+        "N3.spike"
+      ],
+      "group": "S4",
+      "params": {
+        "initial": 0
+      }
+    },
+    {
+      "id": "S4.weighted",
+      "op": "G_MUL",
+      "phase": "transfer",
+      "inputs": [
+        "S4.delay",
+        "w4"
+      ],
+      "group": "S4",
+      "params": {}
+    },
+    {
+      "id": "S4.bit",
+      "op": "G_CMP",
+      "phase": "transfer",
+      "inputs": [
+        "S4.weighted",
+        "zero"
+      ],
+      "group": "S4",
+      "params": {
+        "relation": "gt"
+      }
+    },
+    {
+      "id": "S5.delay",
+      "op": "G_DELAY",
+      "phase": "transfer",
+      "inputs": [
+        "N2.spike"
+      ],
+      "group": "S5",
+      "params": {
+        "initial": 0
+      }
+    },
+    {
+      "id": "S5.weighted",
+      "op": "G_MUL",
+      "phase": "transfer",
+      "inputs": [
+        "S5.delay",
+        "w5"
+      ],
+      "group": "S5",
+      "params": {}
+    },
+    {
+      "id": "S5.bit",
+      "op": "G_CMP",
+      "phase": "transfer",
+      "inputs": [
+        "S5.weighted",
+        "zero"
+      ],
+      "group": "S5",
+      "params": {
+        "relation": "gt"
+      }
+    },
+    {
+      "id": "S6.delay",
+      "op": "G_DELAY",
+      "phase": "transfer",
+      "inputs": [
+        "N3.spike"
+      ],
+      "group": "S6",
+      "params": {
+        "initial": 0
+      }
+    },
+    {
+      "id": "S6.weighted",
+      "op": "G_MUL",
+      "phase": "transfer",
+      "inputs": [
+        "S6.delay",
+        "w6"
+      ],
+      "group": "S6",
+      "params": {}
+    },
+    {
+      "id": "S6.bit",
+      "op": "G_CMP",
+      "phase": "transfer",
+      "inputs": [
+        "S6.weighted",
+        "zero"
+      ],
+      "group": "S6",
+      "params": {
+        "relation": "gt"
+      }
+    },
+    {
+      "id": "S7.delay",
+      "op": "G_DELAY",
+      "phase": "transfer",
+      "inputs": [
+        "N4.spike"
+      ],
+      "group": "S7",
+      "params": {
+        "initial": 0
+      }
+    },
+    {
+      "id": "S7.weighted",
+      "op": "G_MUL",
+      "phase": "transfer",
+      "inputs": [
+        "S7.delay",
+        "w7"
+      ],
+      "group": "S7",
+      "params": {}
+    },
+    {
+      "id": "S7.bit",
+      "op": "G_CMP",
+      "phase": "transfer",
+      "inputs": [
+        "S7.weighted",
+        "zero"
+      ],
+      "group": "S7",
+      "params": {
+        "relation": "lt"
+      }
+    },
+    {
+      "id": "S8.delay",
+      "op": "G_DELAY",
+      "phase": "transfer",
+      "inputs": [
+        "N4.spike"
+      ],
+      "group": "S8",
+      "params": {
+        "initial": 0
+      }
+    },
+    {
+      "id": "S8.weighted",
+      "op": "G_MUL",
+      "phase": "transfer",
+      "inputs": [
+        "S8.delay",
+        "w8"
+      ],
+      "group": "S8",
+      "params": {}
+    },
+    {
+      "id": "S8.bit",
+      "op": "G_CMP",
+      "phase": "transfer",
+      "inputs": [
+        "S8.weighted",
+        "zero"
+      ],
+      "group": "S8",
+      "params": {
+        "relation": "lt"
+      }
+    },
+    {
+      "id": "S9.delay",
+      "op": "G_DELAY",
+      "phase": "transfer",
+      "inputs": [
+        "N4.spike"
+      ],
+      "group": "S9",
+      "params": {
+        "initial": 0
+      }
+    },
+    {
+      "id": "S9.weighted",
+      "op": "G_MUL",
+      "phase": "transfer",
+      "inputs": [
+        "S9.delay",
+        "w9"
+      ],
+      "group": "S9",
+      "params": {}
+    },
+    {
+      "id": "S9.bit",
+      "op": "G_CMP",
+      "phase": "transfer",
+      "inputs": [
+        "S9.weighted",
+        "zero"
+      ],
+      "group": "S9",
+      "params": {
+        "relation": "lt"
+      }
+    },
+    {
+      "id": "N2.index",
+      "op": "G_INDEX",
+      "phase": "evaluation",
+      "inputs": [
+        "S1.bit",
+        "S8.bit",
+        "bias",
+        "zero"
+      ],
+      "group": "N2",
+      "params": {}
+    },
+    {
+      "id": "N2.analog",
+      "op": "G_GATHER",
+      "phase": "evaluation",
+      "inputs": [
+        "N2.index"
+      ],
+      "group": "N2",
+      "params": {
+        "table": [
+          0,
+          100,
+          0,
+          0,
+          0,
+          100,
+          0,
+          0,
+          0,
+          100,
+          0,
+          0,
+          0,
+          100,
+          0,
+          0
+        ],
+        "interpolate": false
+      }
+    },
+    {
+      "id": "N2.spike",
+      "op": "G_CMP",
+      "phase": "evaluation",
+      "inputs": [
+        "N2.analog",
+        "threshold"
+      ],
+      "group": "N2",
+      "params": {
+        "relation": "gt"
+      }
+    },
+    {
+      "id": "N3.index",
+      "op": "G_INDEX",
+      "phase": "evaluation",
+      "inputs": [
+        "S2.bit",
+        "S9.bit",
+        "bias",
+        "zero"
+      ],
+      "group": "N3",
+      "params": {}
+    },
+    {
+      "id": "N3.analog",
+      "op": "G_GATHER",
+      "phase": "evaluation",
+      "inputs": [
+        "N3.index"
+      ],
+      "group": "N3",
+      "params": {
+        "table": [
+          0,
+          100,
+          0,
+          0,
+          0,
+          100,
+          0,
+          0,
+          0,
+          100,
+          0,
+          0,
+          0,
+          100,
+          0,
+          0
+        ],
+        "interpolate": false
+      }
+    },
+    {
+      "id": "N3.spike",
+      "op": "G_CMP",
+      "phase": "evaluation",
+      "inputs": [
+        "N3.analog",
+        "threshold"
+      ],
+      "group": "N3",
+      "params": {
+        "relation": "gt"
+      }
+    },
+    {
+      "id": "N4.index",
+      "op": "G_INDEX",
+      "phase": "evaluation",
+      "inputs": [
+        "S3.bit",
+        "S4.bit",
+        "bias",
+        "zero"
+      ],
+      "group": "N4",
+      "params": {}
+    },
+    {
+      "id": "N4.analog",
+      "op": "G_GATHER",
+      "phase": "evaluation",
+      "inputs": [
+        "N4.index"
+      ],
+      "group": "N4",
+      "params": {
+        "table": [
+          0,
+          100,
+          100,
+          200,
+          0,
+          100,
+          100,
+          200,
+          0,
+          100,
+          100,
+          200,
+          0,
+          100,
+          100,
+          200
+        ],
+        "interpolate": false
+      }
+    },
+    {
+      "id": "N4.spike",
+      "op": "G_CMP",
+      "phase": "evaluation",
+      "inputs": [
+        "N4.analog",
+        "threshold"
+      ],
+      "group": "N4",
+      "params": {
+        "relation": "gt"
+      }
+    },
+    {
+      "id": "N5.index",
+      "op": "G_INDEX",
+      "phase": "evaluation",
+      "inputs": [
+        "S5.bit",
+        "S6.bit",
+        "S7.bit",
+        "bias"
+      ],
+      "group": "N5",
+      "params": {}
+    },
+    {
+      "id": "N5.analog",
+      "op": "G_GATHER",
+      "phase": "evaluation",
+      "inputs": [
+        "N5.index"
+      ],
+      "group": "N5",
+      "params": {
+        "table": [
+          0,
+          100,
+          100,
+          200,
+          0,
+          0,
+          0,
+          100,
+          0,
+          100,
+          100,
+          200,
+          0,
+          0,
+          0,
+          100
+        ],
+        "interpolate": false
+      }
+    },
+    {
+      "id": "N5.spike",
+      "op": "G_CMP",
+      "phase": "evaluation",
+      "inputs": [
+        "N5.analog",
+        "threshold"
+      ],
+      "group": "N5",
+      "params": {
+        "relation": "gt"
+      }
+    },
+    {
+      "id": "cluster.tick",
+      "op": "G_BAR",
+      "phase": "synchronization",
+      "inputs": [],
+      "group": "Cluster",
+      "params": {}
+    },
+    {
+      "id": "cluster.output",
+      "op": "G_OUT",
+      "phase": "synchronization",
+      "inputs": [
+        "N5.analog"
+      ],
+      "group": "Cluster",
+      "params": {}
+    }
+  ],
+  "outputs": [
+    "cluster.output",
+    "N5.spike"
+  ]
+}
