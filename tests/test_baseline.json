@@ -1,7 +1,7 @@
 {
   "schema_version": 3,
-  "tested_commit": "a80c95756e76eb649e607bef331b9373dc68ea64",
-  "tested_tree_digest": "05b98259074819d9b898293af1d086a6266a3d742c7b5596f9a7943d9f45fa85",
+  "tested_commit": "17c3dea2ee28c5c620a272dcb45f2d4e8eddd3ab",
+  "tested_tree_digest": "2dca9308ca5f38e15a43e4ae160fbe05cb702706f63aa8fb04548c23a7c5aeb3",
   "tree_digest_paths": [
     "src/",
     "configs/",
@@ -12,23 +12,23 @@
   "tree_digest_excludes": [
     "tests/test_baseline.json"
   ],
-  "timestamp": "2026-12-30T15:39:57.047388+00:00",
+  "timestamp": "2027-01-01T11:46:49.758061+00:00",
   "python": "3.13.18",
   "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
   "source_unchanged_during_run": true,
   "full_collection": {
     "status": "passed",
-    "collected": 2576,
+    "collected": 2707,
     "collection_errors": 0
   },
   "full_suite": {
     "command": "python -m pytest tests/ -q -ra -p scripts.baseline_nodeids --junitxml=<temporary-report>",
     "status": "passed",
     "exit_code": 0,
-    "passed": 2507,
+    "passed": 2637,
     "failed": 0,
     "errors": 0,
-    "skipped": 69,
+    "skipped": 70,
     "xfailed": 0,
     "xpassed": 0,
     "skipped_reasons": [
@@ -98,6 +98,7 @@
       "/home/runner/work/MHRN/MHRN/tests/test_playground_cuda_recurrent.py:151: opt-in physical CUDA test",
       "/home/runner/work/MHRN/MHRN/tests/test_playground_cuda_recurrent.py:151: opt-in physical CUDA test",
       "/home/runner/work/MHRN/MHRN/tests/test_playground_cuda_recurrent.py:151: opt-in physical CUDA test",
+      "/home/runner/work/MHRN/MHRN/tests/test_restricted_brian2_candidate.py:45: could not import 'brian2': No module named 'brian2'",
       "/home/runner/work/MHRN/MHRN/tests/test_runtime_bundle.py:245: opt-in physical CUDA test",
       "/home/runner/work/MHRN/MHRN/tests/test_runtime_bundle.py:324: opt-in physical CUDA test",
       "/home/runner/work/MHRN/MHRN/tests/test_runtime_bundle.py:324: opt-in physical CUDA test"
@@ -105,15 +106,25 @@
   },
   "node_receipt": {
     "schema_version": 1,
-    "tested_commit": "a80c95756e76eb649e607bef331b9373dc68ea64",
-    "tested_tree_digest": "05b98259074819d9b898293af1d086a6266a3d742c7b5596f9a7943d9f45fa85",
-    "scope_digest": "26b5664e2c35e42c0d6d5b824e1a273391d4bfa88ad10643e58da27ee875e2ce",
+    "tested_commit": "17c3dea2ee28c5c620a272dcb45f2d4e8eddd3ab",
+    "tested_tree_digest": "2dca9308ca5f38e15a43e4ae160fbe05cb702706f63aa8fb04548c23a7c5aeb3",
+    "scope_digest": "86e98470fb83b386010f36ddec8d23db780d7d97a30fba86dd0eb08e9094f275",
     "clean_input": true,
     "source_unchanged_during_run": true,
     "command": "python -m pytest tests/ -q -ra -p scripts.baseline_nodeids --junitxml=<temporary-report>",
     "selection": "complete tests/; no filters or ignored paths",
-    "junit_sha256": "03546d93d3f9b1d6a76079a2201ea623c90c8c7cfc2a15f9b327173026e4bc0b",
+    "junit_sha256": "ef23c207d254cf38e1f87fad3a79093414333e4a2cc0c6fef88752815fb6b540",
     "nodes": [
+      {
+        "node_id": "tests/test_5d_matched_r2.py::test_exhausted_budget_stops_before_spawning",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_5d_matched_r2.py::test_failed_cell_retains_partial_artifact_and_not_tested",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
       {
         "node_id": "tests/test_5d_matched_r2.py::test_matched_r2_execution_is_fail_closed_without_freeze",
         "outcome": "passed",
@@ -126,6 +137,41 @@
       },
       {
         "node_id": "tests/test_5d_matched_r2.py::test_matched_r2_synthetic_seeds_are_deterministic",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_5d_matched_r2.py::test_one_sided_exact_sign_test",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_5d_matched_r2.py::test_oversized_artifact_refused_before_write",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_5d_matched_r2.py::test_r2_incomplete_grid_refused",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_5d_matched_r2.py::test_r2_parent_refuses_wrong_output_or_missing_auth",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_5d_matched_r2.py::test_trace_fixture_native_runtime_and_verifier",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_5d_matched_r2.py::test_unexpected_completed_artifact_refused",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_5d_matched_r2.py::test_worker_rejects_non_evaluation_seed",
         "outcome": "passed",
         "skip_reason": ""
       },
@@ -310,6 +356,71 @@
         "skip_reason": ""
       },
       {
+        "node_id": "tests/test_associative_model.py::test_cli_flow",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_associative_model.py::test_corrupt_and_wrong_source_checkpoint_rejected",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_associative_model.py::test_encoder_canonical_sparse_input",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_associative_model.py::test_encoder_rejects_invalid_input[mask0]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_associative_model.py::test_encoder_rejects_invalid_input[mask1]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_associative_model.py::test_encoder_rejects_invalid_input[mask2]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_associative_model.py::test_encoder_rejects_invalid_input[mask3]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_associative_model.py::test_encoder_rejects_invalid_input[mask4]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_associative_model.py::test_exact_checkpoint_roundtrip_and_weight_carry",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_associative_model.py::test_legacy_import_checks_source_and_artifact_before_import",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_associative_model.py::test_native_learning_and_explicit_controls",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_associative_model.py::test_native_probe_is_not_a_teaching_episode",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_associative_model.py::test_prediction_abstains_for_multiple_or_silent",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
         "node_id": "tests/test_async_storage.py::test_async_session_writes_and_reports_telemetry",
         "outcome": "passed",
         "skip_reason": ""
@@ -321,6 +432,36 @@
       },
       {
         "node_id": "tests/test_auto_approval.py::test_auto_approval_requires_threshold_and_safety",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_autonomous_scalar_attempt.py::test_commitment_is_label_blind_and_native",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_autonomous_scalar_attempt.py::test_counter_checkpoint_and_noise_free_evaluation",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_autonomous_scalar_attempt.py::test_matched_schedule_and_yoked_counts",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_autonomous_scalar_attempt.py::test_output_guard_refuses_other_repositories_and_canonical_paths",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_autonomous_scalar_attempt.py::test_scalar_only_after_commit_and_controls",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_autonomous_scalar_attempt.py::test_symmetric_all_trainable_graph",
         "outcome": "passed",
         "skip_reason": ""
       },
@@ -590,6 +731,31 @@
         "skip_reason": ""
       },
       {
+        "node_id": "tests/test_brian2_worker.py::test_child_main_thread_isolation_and_full_negative_response",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_brian2_worker.py::test_dashboard_evaluation_dispatch_retains_worker_artifacts[False]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_brian2_worker.py::test_dashboard_evaluation_dispatch_retains_worker_artifacts[True]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_brian2_worker.py::test_worker_failure_is_retained_and_never_accepted",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_brian2_worker.py::test_worker_rejects_stale_response_binding",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
         "node_id": "tests/test_canonical_state.py::TestCanonicalStateCapture::test_event_ordering",
         "outcome": "passed",
         "skip_reason": ""
@@ -716,6 +882,26 @@
       },
       {
         "node_id": "tests/test_catalog_namespace_prefixes.py::test_exact_namespace_is_scoped_to_its_defining_module[research/protocols/run.json-RQ-EPI-1]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_catalog_namespace_prefixes.py::test_generated_node_receipt_is_not_a_canonical_reference[None]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_catalog_namespace_prefixes.py::test_generated_node_receipt_is_not_a_canonical_reference[docs/test_baseline.json]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_catalog_namespace_prefixes.py::test_generated_node_receipt_is_not_a_canonical_reference[research/experiments/real/manifest.json]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_catalog_namespace_prefixes.py::test_generated_node_receipt_is_not_a_canonical_reference[tests/real_reference.json]",
         "outcome": "passed",
         "skip_reason": ""
       },
@@ -911,6 +1097,121 @@
       },
       {
         "node_id": "tests/test_ci_smoke.py::TestStorageBasic::test_b5d_header_constants",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_clean_template_export.py::test_actual_scientific_progress_export_preserves_stage_rubric_only",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_clean_template_export.py::test_denies_non_source_paths[../x]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_clean_template_export.py::test_denies_non_source_paths[artifacts/a.b5d]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_clean_template_export.py::test_denies_non_source_paths[releases/v0.6.0-alpha.9.json]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_clean_template_export.py::test_denies_non_source_paths[research/experiments/x.json]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_clean_template_export.py::test_denies_non_source_paths[research/preregistrations/a_execution_log.json]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_clean_template_export.py::test_denies_non_source_paths[research/preregistrations/authorizations/a.json]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_clean_template_export.py::test_denies_non_source_paths[research/preregistrations/frozen/old.json]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_clean_template_export.py::test_denies_non_source_paths[research/preregistrations/old.freeze.json]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_clean_template_export.py::test_denies_non_source_paths[research/workflows/EXP-BATCH-PRIVATE.json]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_clean_template_export.py::test_denies_non_source_paths[src/../file]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_clean_template_export.py::test_denies_non_source_paths[src/.env]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_clean_template_export.py::test_denies_non_source_paths[src/personal.npz]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_clean_template_export.py::test_empty_export_exact_git_bytes_and_no_inherited_records",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_clean_template_export.py::test_failed_review_never_creates_output[hash]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_clean_template_export.py::test_failed_review_never_creates_output[injected]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_clean_template_export.py::test_failed_review_never_creates_output[mandatory]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_clean_template_export.py::test_failed_review_never_creates_output[unreviewed]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_clean_template_export.py::test_failed_review_never_creates_output[wrong_commit]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_clean_template_export.py::test_preregistration_scientific_design_exactly_retained",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_clean_template_export.py::test_real_source_registry_and_preparation_without_experiment_execution",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_clean_template_export.py::test_refuses_existing_destination",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_clean_template_export.py::test_registry_field_drift_is_not_silently_removed",
         "outcome": "passed",
         "skip_reason": ""
       },
@@ -1201,6 +1502,56 @@
       },
       {
         "node_id": "tests/test_connectome_backlog_contract.py::test_connectome_backlog_preserves_biological_and_evidence_boundaries",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_connectome_candidate_adapters.py::CandidateContractTests::test_efference_controls_and_independent_fit",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_connectome_candidate_adapters.py::CandidateContractTests::test_gateway_roundtrip_and_bounds",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_connectome_candidate_adapters.py::CandidateContractTests::test_incomplete_tape_fails_closed",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_connectome_candidate_adapters.py::CandidateContractTests::test_mapping_frozen_controls_holdout_no_reward_updates",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_connectome_candidate_adapters.py::CandidateContractTests::test_morphology_shared_checkpoint_and_censor",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_connectome_candidate_adapters.py::CandidateContractTests::test_native_checkpoint_and_continuation",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_connectome_candidate_adapters.py::CandidateContractTests::test_reference_comparison_undefined_silence_and_signed_rejection",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_connectome_candidate_adapters.py::CandidateContractTests::test_reference_requires_biological_provenance",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_connectome_candidate_adapters.py::CandidateContractTests::test_regulation_and_sensor_donor_matching",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_connectome_candidate_adapters.py::CandidateContractTests::test_six_candidates_still_blocked_in_locked_registry",
         "outcome": "passed",
         "skip_reason": ""
       },
@@ -1861,6 +2212,11 @@
       },
       {
         "node_id": "tests/test_dashboard_cell_model_route_visibility.py::test_settings_navigation_has_fallback_for_legacy_three_area_shell",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_dashboard_cockpit.py::test_ci_presentation_distinguishes_source_receipt_from_head",
         "outcome": "passed",
         "skip_reason": ""
       },
@@ -2610,6 +2966,21 @@
         "skip_reason": ""
       },
       {
+        "node_id": "tests/test_dashboard_model_lab.py::test_local_practice_real_native_receipt_and_frozen_probe",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_dashboard_model_lab.py::test_routes_local_origin_and_fail_closed",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_dashboard_model_lab.py::test_validation_limits_and_no_implicit_storage",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
         "node_id": "tests/test_dashboard_neuron_model_settings_ui.py::test_neuron_model_editor_exposes_model_specific_and_common_fields",
         "outcome": "passed",
         "skip_reason": ""
@@ -2631,6 +3002,16 @@
       },
       {
         "node_id": "tests/test_dashboard_neuron_model_settings_ui.py::test_neuron_runtime_parameters_are_exposed_to_dashboard",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_dashboard_observation_generation.py::test_observation_identity_replaces_source_and_invalidates_retained_snapshot",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_dashboard_observation_generation.py::test_unknown_or_backend_owned_sources_have_no_native_identity",
         "outcome": "passed",
         "skip_reason": ""
       },
@@ -7725,7 +8106,7 @@
         "skip_reason": ""
       },
       {
-        "node_id": "tests/test_playground.py::test_session_retention_prunes_expired_files",
+        "node_id": "tests/test_playground.py::test_session_retention_archives_expired_files",
         "outcome": "passed",
         "skip_reason": ""
       },
@@ -8675,6 +9056,41 @@
         "skip_reason": ""
       },
       {
+        "node_id": "tests/test_playground_history_integrity.py::test_age_and_count_archive_exact_original_bytes_and_replay",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_playground_history_integrity.py::test_cancelled_ensemble_never_publishes_successful_primary",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_playground_history_integrity.py::test_completed_ensemble_record_is_replayable_with_requested_seeds",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_playground_history_integrity.py::test_failed_write_does_not_move_previous_history",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_playground_history_integrity.py::test_late_cancel_does_not_contradict_completed_run",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_playground_history_integrity.py::test_read_only_page_preserves_expired_unreadable_history",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_playground_history_integrity.py::test_sandbox_tick_chunks_match_native_step_count",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
         "node_id": "tests/test_playground_promotion.py::test_integration_catalog_is_non_evidentiary_and_directional",
         "outcome": "passed",
         "skip_reason": ""
@@ -9410,6 +9826,11 @@
         "skip_reason": ""
       },
       {
+        "node_id": "tests/test_research_assistant.py::test_bounded_data_v2_packet_does_not_restore_omitted_statistics",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
         "node_id": "tests/test_research_assistant.py::test_build_packet_bounds_large_raw_sequences_for_analysis_prompt",
         "outcome": "passed",
         "skip_reason": ""
@@ -9456,6 +9877,11 @@
       },
       {
         "node_id": "tests/test_research_catalog_audit.py::test_catalog_audit_reports_unregistered_references",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_research_catalog_audit.py::test_materialized_document_inventories_are_not_citation_sources",
         "outcome": "passed",
         "skip_reason": ""
       },
@@ -9591,6 +10017,16 @@
       },
       {
         "node_id": "tests/test_research_dashboard_routes.py::test_unknown_research_subpath_returns_json_404",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_research_data_v2.py::test_ai_packet_can_omit_oversized_statistics_without_modifying_source",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_research_data_v2.py::test_association_archived_packet_preserves_complete_runs",
         "outcome": "passed",
         "skip_reason": ""
       },
@@ -9763,6 +10199,21 @@
         "node_id": "tests/test_restore_determinism_abc.py::test_write_restore_determinism_artifact",
         "outcome": "passed",
         "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_restricted_brian2_candidate.py::test_restricted_comparison_rejects_mismatch_and_missing_state",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_restricted_brian2_candidate.py::test_restricted_fixture_mutation_is_rejected",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_restricted_brian2_candidate.py::test_restricted_four_cell_real_engineering_fixture",
+        "outcome": "skipped",
+        "skip_reason": "could not import 'brian2': No module named 'brian2' /home/runner/work/MHRN/MHRN/tests/test_restricted_brian2_candidate.py:45: could not import 'brian2': No module named 'brian2'"
       },
       {
         "node_id": "tests/test_review_inbox.py::test_review_inbox_does_not_close_on_ai_review",
@@ -10440,6 +10891,36 @@
         "skip_reason": ""
       },
       {
+        "node_id": "tests/test_score_autonomous_scalar.py::test_complete_raw_synthetic_campaign_exercises_independent_validation",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_score_autonomous_scalar.py::test_holdout_recomputes_native_spikes_and_abstention",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_score_autonomous_scalar.py::test_no_support_for_tied_controls_and_worst_row",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_score_autonomous_scalar.py::test_nonfinite_or_incomplete_is_rejected",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_score_autonomous_scalar.py::test_paired_seed_success_and_holm_family",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_score_autonomous_scalar.py::test_scoring_rules_bound_to_protocol",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
         "node_id": "tests/test_self_monitor.py::test_self_monitor_history_is_bounded_and_immutable_from_callers",
         "outcome": "passed",
         "skip_reason": ""
@@ -10866,6 +11347,26 @@
       },
       {
         "node_id": "tests/test_source_digest.py::test_source_digest_uses_case_sensitive_portable_path_order",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_sparse_simulator_candidate.py::test_plastic_phase_metrics_are_explicit_and_keep_legacy_observations",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_sparse_simulator_candidate.py::test_sparse_executor_checks_exact_requested_tier_and_returns_no_science",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_sparse_simulator_candidate.py::test_sparse_preflight_default_performs_no_execution",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_sparse_simulator_candidate.py::test_sparse_preflight_fails_closed",
         "outcome": "passed",
         "skip_reason": ""
       },
@@ -12145,7 +12646,162 @@
         "skip_reason": ""
       },
       {
+        "node_id": "tests/test_structural_approval_contract.py::test_authorization_cannot_bypass_any_barrier_precondition[journal_healthy-STRUCTURAL_JOURNAL_NOT_HEALTHY-MANUAL_ONLY]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_structural_approval_contract.py::test_authorization_cannot_bypass_any_barrier_precondition[journal_healthy-STRUCTURAL_JOURNAL_NOT_HEALTHY-POLICY_AUTO]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_structural_approval_contract.py::test_authorization_cannot_bypass_any_barrier_precondition[journal_healthy-STRUCTURAL_JOURNAL_NOT_HEALTHY-PREREGISTERED_AUTO]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_structural_approval_contract.py::test_authorization_cannot_bypass_any_barrier_precondition[scientific_freeze_allows_mutation-SCIENTIFIC_FREEZE_BLOCKS_MUTATION-MANUAL_ONLY]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_structural_approval_contract.py::test_authorization_cannot_bypass_any_barrier_precondition[scientific_freeze_allows_mutation-SCIENTIFIC_FREEZE_BLOCKS_MUTATION-POLICY_AUTO]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_structural_approval_contract.py::test_authorization_cannot_bypass_any_barrier_precondition[scientific_freeze_allows_mutation-SCIENTIFIC_FREEZE_BLOCKS_MUTATION-PREREGISTERED_AUTO]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_structural_approval_contract.py::test_authorization_cannot_bypass_any_barrier_precondition[structural_barrier_available-STRUCTURAL_BARRIER_NOT_AVAILABLE-MANUAL_ONLY]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_structural_approval_contract.py::test_authorization_cannot_bypass_any_barrier_precondition[structural_barrier_available-STRUCTURAL_BARRIER_NOT_AVAILABLE-POLICY_AUTO]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_structural_approval_contract.py::test_authorization_cannot_bypass_any_barrier_precondition[structural_barrier_available-STRUCTURAL_BARRIER_NOT_AVAILABLE-PREREGISTERED_AUTO]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_structural_approval_contract.py::test_authorization_cannot_bypass_any_barrier_precondition[topology_changes_permitted-TOPOLOGY_CHANGES_NOT_PERMITTED-MANUAL_ONLY]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_structural_approval_contract.py::test_authorization_cannot_bypass_any_barrier_precondition[topology_changes_permitted-TOPOLOGY_CHANGES_NOT_PERMITTED-POLICY_AUTO]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_structural_approval_contract.py::test_authorization_cannot_bypass_any_barrier_precondition[topology_changes_permitted-TOPOLOGY_CHANGES_NOT_PERMITTED-PREREGISTERED_AUTO]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_structural_approval_contract.py::test_disabled_mode_cannot_be_overridden_by_other_authorities",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_structural_approval_contract.py::test_disabled_or_dry_run_cannot_be_overridden_by_manual_authority[config0]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_structural_approval_contract.py::test_disabled_or_dry_run_cannot_be_overridden_by_manual_authority[config1]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_structural_approval_contract.py::test_each_mode_has_distinct_policy_identity",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_structural_approval_contract.py::test_hash_fixture_covers_every_structural_config_field",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
         "node_id": "tests/test_structural_approval_contract.py::test_manual_mode_fails_closed_without_explicit_authorization",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_structural_approval_contract.py::test_policy_hash_changes_for_each_config_field[allow_neuron_pruning-True]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_structural_approval_contract.py::test_policy_hash_changes_for_each_config_field[allow_synapse_pruning-False]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_structural_approval_contract.py::test_policy_hash_changes_for_each_config_field[auto_approval-True]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_structural_approval_contract.py::test_policy_hash_changes_for_each_config_field[auto_approval_threshold-0.9]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_structural_approval_contract.py::test_policy_hash_changes_for_each_config_field[cooldown_ticks-101]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_structural_approval_contract.py::test_policy_hash_changes_for_each_config_field[dry_run-True]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_structural_approval_contract.py::test_policy_hash_changes_for_each_config_field[enabled-False]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_structural_approval_contract.py::test_policy_hash_changes_for_each_config_field[max_changes_per_tick-6]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_structural_approval_contract.py::test_policy_hash_changes_for_each_config_field[max_neuron_additions_per_tick-3]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_structural_approval_contract.py::test_policy_hash_changes_for_each_config_field[max_neuron_removals_per_tick-1]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_structural_approval_contract.py::test_policy_hash_changes_for_each_config_field[max_neurons-10001]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_structural_approval_contract.py::test_policy_hash_changes_for_each_config_field[max_synapse_additions_per_tick-6]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_structural_approval_contract.py::test_policy_hash_changes_for_each_config_field[max_synapse_removals_per_tick-6]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_structural_approval_contract.py::test_policy_hash_changes_for_each_config_field[min_neurons-99]",
         "outcome": "passed",
         "skip_reason": ""
       },
@@ -12996,7 +13652,7 @@
       }
     ]
   },
-  "node_receipt_sha256": "bea6d6d0f4a17a85ebdb696d9246c0f8c03f2cfc0302fbbb3fb8a5acd31d8076",
+  "node_receipt_sha256": "e1a0bc33d2892e98872970030d69edb54936e5099925e8d034425b65be1763b8",
   "source_files": {
     "src/__init__.py": "d4338ff560ef4f0b3c7ef71a523cb7ed096448286b8643966ec94af43b8ffb6e",
     "src/acceleration/__init__.py": "9d5d763130bcdf7508bcc01ca025dd7f25d3f06501a6a6d4b76f52bb0f4eddf2",
@@ -13056,7 +13712,7 @@
     "src/dashboard/experiment_archive.py": "d9a15292cfc6ed7d3168495c27f752ce48a978c87ba0899141390840d132a82a",
     "src/dashboard/experiment_evaluation.py": "891132c13c2563aac2783a34e8a6df667ad0bb14c3bce406cb69e30bdbec99a1",
     "src/dashboard/experiment_organizer.py": "b4538d220b21f1c88c2f7284319b599d90f6c712a665f5166f2df80331b3079e",
-    "src/dashboard/experiment_workflow.py": "a38416f7c249d0c8c3e58ef13b142f2942d2b9ff1b26bd6d5fcf2ab6963bd9d5",
+    "src/dashboard/experiment_workflow.py": "17d6fffedac6e92da97c62be9b94e3efc062568b9133edfc5492e2efd4f05461",
     "src/dashboard/external_review.py": "007541a2cc63e73c2ef6d3a04ac01909672247fefca014c2b14853da7187c952",
     "src/dashboard/file_manager.py": "94451bd8e396f35bacdccb9f658dd2b98fa4cdc85e7138e1e9fba33af77355fe",
     "src/dashboard/file_rendering.py": "79676dd469f811c8d1d203fd60eebfb33e0acba46060012d7a2a886c4aca8016",
@@ -13066,19 +13722,22 @@
     "src/dashboard/heatmap_source.py": "a73906a137fa5fcaccf5404538267d0e39acb30258733d761b580a9f06acae72",
     "src/dashboard/integration_status.py": "be5c68b53f2e82b62037afb666fad2a0b9c81c5aadeef6d0a4baf461da40f279",
     "src/dashboard/live_projection.py": "bb409ab8c0b9137d0ce487fd525ca52a786947f181066ddbcfad7f9b8613e805",
+    "src/dashboard/model_lab_api.py": "db805ac1f05a8d70d787eed9ed91f467b04979ad6f314cca344fc0fc4ac888b6",
+    "src/dashboard/model_lab_reference_worker.py": "c7ba2a420e90e76b83504cb89b8ef978f946b502f73d227aee6c087ed4d1bc16",
     "src/dashboard/models.py": "79d9ae98df92908053ac9a74ebc033594b4dc9e58028b027324f9b4d8e8877d8",
     "src/dashboard/network_inspector.py": "ae35e65979738022eef2cfb70207688ae06ad670aa28bfe67df4f5f30c2667eb",
     "src/dashboard/network_settings.py": "9d9d0838541390526501aebee9f5817236e6ac33a204d246f0809dfb391b6589",
+    "src/dashboard/observation_identity.py": "f8af81f8ccd42a86fcec4ba72afc221d834148cb97e0d70b9c00db193b032394",
     "src/dashboard/operator_bridge.py": "bd405d1c9fc70712680055f8cc1f727e6fb0f7649f7204e417e3a1335b4e8ffe",
-    "src/dashboard/playground_api.py": "c75fcc3560a4e1d1f29310a0d4d0549f4c28511b041c67acffac0f8bd0604c47",
+    "src/dashboard/playground_api.py": "6ee85991ee749a62ef1925a1e8baa749a39dd8c4bdac1b5d7a552a6c1e430ad1",
     "src/dashboard/release_timeline.py": "3a0549c7b297306b79c435220d2b4b4f5df19cad160fa25627ca2336da396637",
     "src/dashboard/research_source.py": "63e824dc4a93b8640d4ed269d24b21148c8b35e4eb33c53cf0b7a08e37fd5d0d",
     "src/dashboard/review_inbox.py": "9299e96b6b678a24681ac50c82a313fcc9beca9fe1c53a175f3b8c7899111cca",
     "src/dashboard/scientific_metrics.py": "f52b68d9bb2e4411960100e0ccb4aff039415c37399bc52da31aabd0a8a317c4",
-    "src/dashboard/server.py": "41f07075f5163fa66045e0ad3c35987824acef445cf0f27979b3449a165cefa8",
+    "src/dashboard/server.py": "8eca108cc4b4f25b5aa4e9f5ff826c7531503b35502559829732a392011c5410",
     "src/dashboard/state.py": "02af7cd9ee4b6fd2da22ad621ae4e88e22b5b58c5dad5c578ad12cbd2560c3f2",
     "src/dashboard/static/api-client.js": "7db916ea1e5c8225511c7fcfc5fe0585daec8f40384d22a1e51a5d82788ccb32",
-    "src/dashboard/static/app.js": "f525fd982a669436fdcab0fecb63130123a6aa5bc8ffb814cd15df60018b2d9b",
+    "src/dashboard/static/app.js": "1ae1084d02b98f12986618230d46383fbf8df3e4952bebc9a430fd54f6de82be",
     "src/dashboard/static/assets/brain5d-being.svg": "6985a80410def3fee578be48f08fefba74e45d0c10e3b6a2042fe64f0259fb6a",
     "src/dashboard/static/bibtex-viewer.js": "87a223bc4b62e55ab3afa1b376dd3032c4b9ec52d3811db7549dcbbe0f939857",
     "src/dashboard/static/box-state-controller.js": "df5ea362776d559f5b99967fd2edc7e6cec2de2fc8672c203ec708fff51ba570",
@@ -13088,39 +13747,43 @@
     "src/dashboard/static/dashboard-experience.js": "67785b64ab397da3657bdd96eabccdc2cfb76dc446e8002603816fa9407b00fb",
     "src/dashboard/static/dashboard-shell.js": "a93fa4efaa36c6b6a4db6fa28e33c679c4a571d61b7b11c24a1d4f30e294a237",
     "src/dashboard/static/development-frontier-placeholders.json": "3ec8646b3728b1abfd30f46f120ad9f8815529a9453b9dcc600c32f301e729e0",
-    "src/dashboard/static/embodiment-self-model.js": "cff06ec8295165694be4d5965dfc3db6f9193a687cd1bb3955aaaf5e2019245a",
+    "src/dashboard/static/embodiment-self-model.js": "f6fae2f893155594c0c9d7b3ad5aab48ca147cbcd657a4fea4042cf006e2d03c",
     "src/dashboard/static/experiment-mode.js": "71ed15187d96619d2209b7c2bf3f0ff8b692d54eb082ee67f3de96856cba5a8e",
     "src/dashboard/static/experiment-workflow-base.js": "368b0c37e1b3c7e5da342dc4bb89c6f5f431f27ff01a02bd3663e88ba89db774",
     "src/dashboard/static/experiment-workflow.js": "1ebcbe2019478d2deb656a8c8db83521dbe7cb722d3ebb98132d4407c5690678",
     "src/dashboard/static/external-review.js": "8c7d11379d8c718e1492c6112e00f43196e67da7e2143d5cc311d906ea9df37e",
     "src/dashboard/static/file-renderer.js": "ba3e249e5118140b14d712c5f8f4d1282286ef5aaa0f38b8b1e4aa95b008d855",
-    "src/dashboard/static/file-viewer.js": "00ba978c788cd2331f11f6b17b2dde5619b70bad5501fa4d8af878f9b8c03104",
+    "src/dashboard/static/file-viewer.js": "3a777d1ca1b8ce0fc2e37ed05dfc491177486371470780b68f5bf4506bb3768b",
     "src/dashboard/static/footer-controller.js": "080ab68aaeef3c1278e7b6f4d895d961f10f383b60908478cc05aab500395886",
     "src/dashboard/static/formula-renderer.js": "82dadfbe0f1ed8bcc7fac4880ba1609f097335faa5895f8ea40f99bfc39a29d2",
+    "src/dashboard/static/frontend/beginner-flow.js": "f671f46339d7fb0ba702b6e29cf276cde600d903dc08dc546a4dd7b8e808d338",
+    "src/dashboard/static/frontend/beginner-mode.js": "e83e714c752297f241528c271a8a50a9998a2359845f2df7135c9385ee4bb8d5",
     "src/dashboard/static/frontend/cockpit-navigation.js": "c483e52106b8ffb442bd0c94477d2a1bc310edddde1bb4486659e9cff88552ad",
-    "src/dashboard/static/frontend/cockpit-overview.js": "1b021a78c2d44d52839a82461de9076b4e10f2807c4cd853ee7b1ad1c07e11f4",
+    "src/dashboard/static/frontend/cockpit-overview.js": "e94a889db1f32a67bd393cbb794b092a77196ca2c5799e431ca132c0f38a5e17",
     "src/dashboard/static/frontend/components/help.js": "14d3cc1095654d922595126625e498e8ec66b91e2cb79596a0d3485d1aad8066",
     "src/dashboard/static/frontend/components/notification-center.js": "1be0242fb55ba40db527aae30f06af71791d66ec6c8595586d20e236d3950bbf",
-    "src/dashboard/static/frontend/components/status-bar.js": "47af651fdd0546ae9f345b4612321f5c9796bd0dc6fd58a931dc90103d5d3ef5",
+    "src/dashboard/static/frontend/components/status-bar.js": "7804fa24e1a7c1571bc4971a5a5ef98678c268b49301f0c8ce30c072727f5a1b",
     "src/dashboard/static/frontend/core/api.js": "db4234501490c13ea9fb0b72e99d156d2ad210fe999cb6b801ffc267d1117ea4",
+    "src/dashboard/static/frontend/core/ci-presentation.js": "a22be750eef912ff54cc8939215316e6a231b67aecabd632cc010aa9e989e082",
     "src/dashboard/static/frontend/core/i18n.js": "12da18faf01c09c1131da9a988c5dc4352fe465d074059b1ec6c1bd309be80ce",
-    "src/dashboard/static/frontend/core/polling-governor.js": "b5bdd8f258b66e30830c73dac9050565a8069d20a007d0c9128ca115ed9a4c52",
+    "src/dashboard/static/frontend/core/polling-governor.js": "6a4bf47762f184680f15056d8d72e6326a85ee73030fb7dfb14318b4278c91cf",
     "src/dashboard/static/frontend/index.js": "0fa688770a2f34d2a08210ea0c4dc9ee3601adff79407d7390ba5e3d1417a8c9",
     "src/dashboard/static/frontend/modules/acceleration-integration.js": "40a41e5bccc85246f5c50e4226ab7e43546575599bf3615e22f1bdeef23fa4c4",
     "src/dashboard/static/frontend/modules/ai-report-tools.js": "0935c1eb5c9e75bb68c7bbc6b5cc9175930ac77ac9fd3bb0f6daf5f482b51559",
     "src/dashboard/static/frontend/modules/cognition-contract.js": "1b9d9b7d77387cc4bb951be6f3658755c4dd288c9aadd05a2d85fea515d177fe",
     "src/dashboard/static/frontend/modules/cognition.js": "00e93bf8760158b479a85b132c6183466f243e97bea9cef85647477506df3d69",
     "src/dashboard/static/frontend/modules/data-styles.js": "782877cce3e9c8ecd91c37fe92ee6c19f395fef4637c9a9d90a191c587e63d98",
-    "src/dashboard/static/frontend/modules/docs-browser.js": "59a7a705f9802978a609d0dccf66def6de6b88e85ff3a4f3c6c773ca760bc312",
-    "src/dashboard/static/frontend/modules/experiment-lab.js": "ab1a17c354e27337b5c783624465be7f519bb8cb7e217997ed61e5b0026d3bce",
-    "src/dashboard/static/frontend/modules/functional-completion.js": "1d5ad468b52935dd3e7ee4fbe0e3e01d50baf4ef739868ed6b67ceb9586f4d7d",
-    "src/dashboard/static/frontend/modules/gateway-monitor.js": "0d17098642fb91c98ca2bc0c3fd7130b12386f5a7fab980dc5332f43d6427866",
-    "src/dashboard/static/frontend/modules/integrated-nervous-system.js": "6925d647a7d7e0c4135bbccb124e8a92723aaef84412843db9e025d746867b46",
-    "src/dashboard/static/frontend/modules/learning-prep.js": "c1b360120d76e36cf6ec4d45d6fcd03df9e5157c82f38e7e81282e4ba220b975",
+    "src/dashboard/static/frontend/modules/docs-browser.js": "2d80ed55edd4bbe37931bf367af0df097a39dd55a5a260b5d06526d37cd4467a",
+    "src/dashboard/static/frontend/modules/experiment-lab.js": "cd1d929f6b2e162a2ef8854ef36f14c0bc991e0cbda8eafd7bb8939c3e272fcc",
+    "src/dashboard/static/frontend/modules/functional-completion.js": "db5f7e2b18dc6015592c96a701b8c6a4540d150c782e647e05c818f9e6993ce1",
+    "src/dashboard/static/frontend/modules/gateway-monitor.js": "943df315c5b75b97818800a5238ae261ea8d41c9c4abdffd453943483da1d23c",
+    "src/dashboard/static/frontend/modules/integrated-nervous-system.js": "9e0436fcafde367c7feef7919a73e042955fa91c11354ee4ee6d43978a900e1e",
+    "src/dashboard/static/frontend/modules/learning-prep.js": "601e77eebd87303a04d900a1829314b1b5cfa6cc9f6055ba4e0e4553eac7d8d0",
+    "src/dashboard/static/frontend/modules/model-lab.js": "88e79de2c2aff53409b29334cbf1ff9787ed26c07427d8318bdda7c7ce879c97",
     "src/dashboard/static/frontend/modules/neuron-model-science.js": "f4877457013360ddd5b1f1a233af0ba9bbfbe7d6be30e1fc7607415f7f4fa329",
     "src/dashboard/static/frontend/modules/overview-subtabs.js": "be9efe972ebacaaf48b4d4df0550bc6788ece812b3b11c76eedca98e1b903abd",
     "src/dashboard/static/frontend/modules/playground-workspace.js": "e6950b3b14c2ce24a94c58873088f759aa0ee6aea74380d306e6c3a94260e709",
-    "src/dashboard/static/frontend/modules/playground.js": "62d5ba870b4c52ade3fe3c7557ab13c8e8793ffd2530e08176e1c690af6895cd",
+    "src/dashboard/static/frontend/modules/playground.js": "ab56cf0f4705cb2faadc756d1111d5b8ca64c29a18e01dd4127a1f13cce23fa9",
     "src/dashboard/static/frontend/modules/publication-explainer.js": "9b0d676d0968d3a95d91400d6784799857f58bf94f539e9af75477cbe3e75f2f",
     "src/dashboard/static/frontend/modules/publication-imprint.js": "a0b15001845a5cdb3d2622a93f370e849320511086efdd5941211d7e9d585b86",
     "src/dashboard/static/frontend/modules/publication-reader-polish.js": "f5906bdb2918cfe09ac1f10c81e221e7d26e3b2f0bfada043ebcdd1ec21aca17",
@@ -13128,20 +13791,22 @@
     "src/dashboard/static/frontend/modules/publication-scholar-bootstrap.js": "77e05d03373c7c3e36ff0efcb728278585e7533c2d118af91e1316486d50df17",
     "src/dashboard/static/frontend/modules/publication-scholar-tools.js": "b51c8b6c945152d72264ee74b113ffdabe894015461bf49d65b9becf8957a6d4",
     "src/dashboard/static/frontend/modules/recurrent-snn-stage.js": "7ff4f82e51bc967fc0d4e8260353e18ff8d87b8e8f7c4769bb8391168547862f",
-    "src/dashboard/static/frontend/modules/research-docs.js": "872c0b010e9f152e620d023961f0bf2492f477332568279da7092ea372664de8",
+    "src/dashboard/static/frontend/modules/research-docs.js": "fd8d77ca9c6bbb9d9cfd623ad1190f3733f2b284642eb8f4e003571ab7096bf4",
     "src/dashboard/static/frontend/modules/research-subtabs.js": "dbefb2a48812ba7b5e7b3f9934d393719f1b389c3af6733c6f70acef669c5986",
     "src/dashboard/static/frontend/modules/review-link.js": "7ecabc0b356e47bbdbb385819614e8e5296276c8c23c6af2cd0bf293966a40d9",
-    "src/dashboard/static/frontend/modules/runtime-io.js": "2273cab40e092edb9717570586d2cd20579bc3385c6c321b62d4b498ab65c6a1",
+    "src/dashboard/static/frontend/modules/runtime-io.js": "be20313b3946bf65bd956f8aa11b0f7f1195a260b9d7ed4ee5af897d24f072d5",
     "src/dashboard/static/frontend/modules/runtime-neuron.js": "15fa2ea62aff9c22e40454c1657bbd3ab5af0bae07a6b08b01e9a97099051f9d",
-    "src/dashboard/static/frontend/modules/science-transparency.js": "97aa962ca3cec0cc16d919e20cb457a74a9b085d7cd4e5997b395da6e7e7af6d",
+    "src/dashboard/static/frontend/modules/science-transparency.js": "4f70dae78dba6b80819637f8f559c1efba328915549db967e27f47c7d36b301b",
     "src/dashboard/static/frontend/modules/scientific-metrics.js": "accffb2fd38447eb997f4735a0c9ed98f266d8f2945672bd793e110ff7e180a9",
     "src/dashboard/static/frontend/modules/small-snn-stage.js": "8b48d318f472000afe6c74de3a841e874fe3c416c22259ec9acf8a0a6d5f5f43",
-    "src/dashboard/static/frontend/modules/snapshot-history.js": "5231b877f2191b32c4154d0e49377a4fc4f1d08ed6cd6855be0e0591c902fff7",
-    "src/dashboard/static/frontend/modules/structural-inspector.js": "8db12ffac92ee2e7d1724d66fb1f55ab6818573f49b7d194a99594c34d498d56",
-    "src/dashboard/static/frontend/modules/system-info.js": "b77c43cef7450bab7e2707bb8d304bf8513032c25ab55b1b7a2d66f7725e3cc4",
-    "src/dashboard/static/frontend/styles/experiment-lab.css": "47f8cf10affd2a54fb34aae2c6c036f8bbe7df13f191ce82cfe15963a9027717",
-    "src/dashboard/static/frontend/styles/index.css": "b39d6878a3d1fbef0578944c969bd096ca2b4c8454e849f3a4f9ff254044290e",
+    "src/dashboard/static/frontend/modules/snapshot-history.js": "1ef28a111659038d664640edd2868c4943c2b9584e9ac33eda5dcbed4a385754",
+    "src/dashboard/static/frontend/modules/structural-inspector.js": "84eb59ea253ede10820fb00f29794f2b40670bdc05b389035edd5786d218c016",
+    "src/dashboard/static/frontend/modules/system-info.js": "aae2e63e10183a4d1dcea211f3f80b234c7c55b5ad5f0e5c42ccec2b1c242d2e",
+    "src/dashboard/static/frontend/styles/beginner-mode.css": "c61bd99dfaf62362162042afbe2e0f1cda0dec89d932a4069d2b395f728bea8b",
+    "src/dashboard/static/frontend/styles/experiment-lab.css": "d3e95542809484415d6d2d01137fd6af8c7757b4dc80f8d1a6a3e8f72036d0ed",
+    "src/dashboard/static/frontend/styles/index.css": "e29620ece0f01ba371499846169372c50b158164c74e53ad406f2ec9839431f5",
     "src/dashboard/static/frontend/styles/learning-prep.css": "a927c6908bd0a4f0967d045b92a861789b7f2f1281482a92e129ea5bb523a177",
+    "src/dashboard/static/frontend/styles/model-lab.css": "962ee0d1d9a41fb5ca45207566fe5221d781bbeb732b8e0f8114e370643a0c96",
     "src/dashboard/static/frontend/styles/observational-canvas.css": "446751de0a9b09777f0de70721396b2dc7ce4488b31ea3e2ecc09e8458c2dc9e",
     "src/dashboard/static/frontend/styles/observational-compat.css": "547a26239292403d6f1b8f5bd54d6d20e3f5732e708528c8ce4ce46acedd1da0",
     "src/dashboard/static/frontend/styles/observational-modules.css": "6b0dbbb22d96e0a858202fa0025161f4ba10282eab879ec16c996f2858d0d240",
@@ -13155,11 +13820,11 @@
     "src/dashboard/static/frontend/styles/shell.css": "0941c68259acc53c7838115bc0fc8179b02017b947d4a9db0eeeee3dfadc1d1c",
     "src/dashboard/static/frontend/styles/small-snn.css": "3791cd0e2191d42309bd4c53fbc9921f90e6683072e1cac3625d360ce97c1b69",
     "src/dashboard/static/frontend/styles/workspace-architecture.css": "af0a60e395d5fa06735796f4b2ceb24e2b28728084539d2585685fa55a976dfb",
-    "src/dashboard/static/frontend/workspace-router.js": "5ef7b9883f648caffe75fe400670b9185cfe3d88f23cd5117919725edd0db054",
+    "src/dashboard/static/frontend/workspace-router.js": "c0152c6f02f8dfc19e8f1aafab87a64f0c033c64f25eab9cedd4f7f1ca2045f4",
     "src/dashboard/static/frontend-architecture.js": "293cecef58fece18332c02cb9af9ec31c1130d3a1bccb1872dc69f71f7378f50",
     "src/dashboard/static/gate-board.js": "06320f62f1b42a7d16742ab6a45eb8fe380afa4ec52e6fb0916d4d6bd2829cce",
     "src/dashboard/static/health-drawer.js": "68821881562a30935ce55ac2569d80028890d94578e82b4d3d4231a6496428c5",
-    "src/dashboard/static/index.html": "5b8489e9b6c328cd1887519e90e8559ace1f342bf3b809023eec779e181cef49",
+    "src/dashboard/static/index.html": "c9ac589b32dd1badb929ca9a902f3149d6377ffda72f3bf8c8c241e16c99b4c8",
     "src/dashboard/static/learning-studio.js": "847f9f755e33c86f170d6ce628c1697ba4af01e918a2659b7c2d90a8a2128934",
     "src/dashboard/static/msba/index.html": "4d22fccd41de86194d750d93e004dba9b9877f3566f0122ca21418824ca6f010",
     "src/dashboard/static/msba/msba.css": "6ecf867ae352fe878e02ed6989953f0179265d1c7e585fddad84c24655d656d6",
@@ -13180,11 +13845,11 @@
     "src/dashboard/static/review/instrument.js": "a7f678489a0cfe0b7ba17c765bbb12c5740a231b1638814de91dcbaa684299f6",
     "src/dashboard/static/review/model.js": "25dac6260e60194bb32f0201447232a78ba94c7ce45d60b4b3117cb0585cd010",
     "src/dashboard/static/review/review.css": "a1ecf4eab62165b7b8113abaabe4e32a3794ba5cbc42f366716df0c71fea1742",
-    "src/dashboard/static/scientific-progress.js": "9955f95b6f793b31ab4bbd46232cfa88a18405fd1c4ca357e88a02355fae4563",
+    "src/dashboard/static/scientific-progress.js": "a589ed82c23e9f40660193ee745cbdb6993c87ac2846251f0b7dd95c0d9c7825",
     "src/dashboard/static/scientific-progress.json": "f2a1775328adde738caf994bc41ca72fe606f9f5c6a9f8ef98c67aee3dfc38b2",
     "src/dashboard/static/settings-panel.js": "f623ce58a5305a775dd2385416a151cf10158482ee7336a7e7d13d2f29c05a04",
     "src/dashboard/static/speech-reader.js": "b4d585a6c57bb0d58e466e730f5f01588672499c965badb5db7cc1e6a61d38a9",
-    "src/dashboard/static/state-store.js": "70fcbada1625e8618a07842dc4ec7c7d0ed55aef6656dc69520e61bf62cff371",
+    "src/dashboard/static/state-store.js": "970d51d6650aa5d7d642b446d54ca084cfec296bc31691ee18f691b05d94a100",
     "src/dashboard/static/structural-proposal-panel.js": "73c730ae3f1906be2bdf183dd006db71606308db64fca3c42da400e78a984800",
     "src/dashboard/static/styles.css": "e14f39a942538b4553226a05b3d63ca0ec6415ab3081583f00a5a30a00042e37",
     "src/dashboard/static/visualizations/dynamics.js": "375dad878312b10552b89d0b1683180b8c39bdf3b2889e0ca2a3576ca55250be",
@@ -13192,13 +13857,13 @@
     "src/dashboard/static/visualizations/inspector.js": "fe72907a3f4565704e8f41d6afb7e159f8cd5f48bfcf7a59db32437a7fba7b94",
     "src/dashboard/static/visualizations/io-flow.js": "ce587d323ba4476da6e16bd7f8c38b09722377077d38f6885d071e8a6e5c4614",
     "src/dashboard/static/visualizations/population.js": "90c38a66c6f9c95251e5283c6eac77f626d68c1bfed6b681d65e86db67029b9f",
-    "src/dashboard/static/wesen-anatomy-v3.js": "4519f3ffbcf436f689e83120f3d1071781e5acd13165e839f0b2f06c3900bddd",
-    "src/dashboard/static/wesen-base.js": "a2f41fdbcef461c836834daba56dd6fef64420633229a2ecbfee90f5da0bfc18",
+    "src/dashboard/static/wesen-anatomy-v3.js": "9a2a35cf392087cf01b947cdf5cf959b5cce8c24eb99141107ef1914088ab20f",
+    "src/dashboard/static/wesen-base.js": "8b6a813f53ced101da0c89278b280347f32f7798c75c5dd2ec604a5ce9f96b11",
     "src/dashboard/static/wesen-base.js.bak": "76fd1039914d51e5e28b9fa0d91263b15fd9f3f9ea9a2f92144d8c532de41dc1",
-    "src/dashboard/static/wesen-neural-symbiosis.js": "1b632d60103ff467fc515a8a5d6e282c1ef5ce3bd9fd4c663e017f67cbc8f29b",
+    "src/dashboard/static/wesen-neural-symbiosis.js": "0fbcc983b6a9adc1efb0053fc246562a35ba7f1a3b25ffb8aec9ccf8a3dd3846",
     "src/dashboard/static/wesen-organism-v2.js": "fb34d7f66ab4a3f490b1a170e50a9b31d6c74b12a4e2c68715de80c18697eb35",
-    "src/dashboard/static/wesen-profile.js": "5085762e92ead03c9a1fd3efdb8e1dd8c0c93bd8ab76c52962bc5dda6b3d3fbd",
-    "src/dashboard/static/wesen.js": "1ff154076ef730400245390454369d08d4add7a688b4b8162b456eb036aecaac",
+    "src/dashboard/static/wesen-profile.js": "eb690a4c3680a5cca493055da40f71c39de282eb124898932f191fee4238bfa9",
+    "src/dashboard/static/wesen.js": "f8fb7a43ed060d1abaff09998f36619d2645dbcfbb3e3ac421b4165c9f39e485",
     "src/dashboard/static/workspace-panels.js": "1ee152bed3a3cb89366caeb2a4b510e25e511a0923b4206a927ac876d4a4f248",
     "src/dashboard/structural_api.py": "2c77a69bac1b8cc531adafb7f9a148280d3b0ead8431eefcc8fe8ac43eb0044a",
     "src/dashboard/verification.py": "5277d6ff7f3e225becf665691cf809f18fffed743a7729af11d8784e133e585f",
@@ -13269,7 +13934,7 @@
     "src/learning/preparation.py": "227fd3bfa1d00b0bf577af81bdb693c622c82e1cf59663f9b5bb8a278a73b9f2",
     "src/learning/reward.py": "ccf303371445cd9b253bd00c394b4835fb72d0256431fd64b61f7cb827defa88",
     "src/learning/stdp_plugin.py": "0fa3c50588e29980a87f5fb1ad8dbd15ab0fad8fadf9319b1d3be36f3fd27b54",
-    "src/main.py": "9adb261c7b8544df7e4bfa832a4f9e418ebdb5b4f9266aa33ad8a9daa79ff49c",
+    "src/main.py": "8ee8b50224b8a773582657550658532790e2a02b53719cffb8096c7609bdb172",
     "src/manipulation/__init__.py": "08bf6554572e57f083b5dcae74348ad9cf851e60023db5f03d3cffa34e3b9542",
     "src/manipulation/manipulator.py": "d238dddf49fbb0727330e28092ff2801205a82f3dfe39a02c6c664023539f1cc",
     "src/memory/__init__.py": "873f3da577db7bf76af4c2df032ab8aef5a43288cbffc31995cfd63176fea49f",
@@ -13286,7 +13951,7 @@
     "src/memory/world_model.py": "66268d17ed0234c43bf082c7b47f2acca73224b04006eb33c7a7df4b43a8b674",
     "src/memory/world_model_evaluation.py": "f93308f1cda8297219f4df3b54fefbd2585ae930bec4b3ed972fc54436725838",
     "src/playground/README.md": "8d02c0ee757fa50b8428e94ecbbf5cbd846af9822ab94f6f05dbb42906e8db61",
-    "src/playground/__init__.py": "6d76342559debeb354fc9cf433f6a862c0108681c754e3fad250e0ed32a2d1b9",
+    "src/playground/__init__.py": "6e89dc9c7afe24a8388f0645d2d428574e0173736fd32143c603b00cb1a72e55",
     "src/playground/_isolation.py": "42755db8226a73d84bbf226009b1b0be5630a3efa347940efce9527947813eda",
     "src/playground/analysis.py": "9205e4af00ffabf9f626f24cadcf1cd88232c3d3072e3a5abda8e902147a199c",
     "src/playground/builder/__init__.py": "8f9ccec5b770899bda4aa92574c7a187ee85bcc8b9959f229c693bc3c0051daf",
@@ -13351,14 +14016,14 @@
     "src/playground/pan/memory_pool.py": "0854741aa13e325797d12ba2e2bf47b5428a8c8155968563c3fad44924fa543a",
     "src/playground/pan/mode_switcher.py": "a7869426a199ece92c15279f5d2d721cb1dfdb7e8d680cb2a402507bd97dfeeb",
     "src/playground/pan/runtime.py": "a56b5661b69bffde4b986eb6f9bcec434c242acd2fd1a9628d35bdb2cef4310b",
-    "src/playground/pan/sandbox.py": "3abe8bff9ef121d51ace5d0f88d9afd34e6334e46e5f8f5a6629ef2aeab79a22",
+    "src/playground/pan/sandbox.py": "bcb77106b8cd24d103ac759f69fe52faee2f99928b89eb0c2bd937816594aa42",
     "src/playground/pan/ssd_offloader.py": "e1b848db5a33cb078e544cc8f1baf5d8ed3a4d2d747d0ba568573514597315f4",
     "src/playground/pan/synaptic_checkpoint.py": "87d23d74c7ecc1eedefd6374bd33e01f0e20665736a2c963b967f7034011efde",
     "src/playground/pan/thalamic_gating.py": "578c9784c121d91ecff8a5afe484ed34cbaae36da2a6557803b90e2d6e09df3b",
     "src/playground/pan/transfer.py": "a0a9e0ee0965b1da28f11519253767783ad02524bad4ee27d427787ebcfcbe24",
     "src/playground/persist/__init__.py": "2fcc45332368bc011f1130c38e21f290458ea3edf5bc8321d69035bb71f10aff",
-    "src/playground/persist/session_recorder.py": "3640cbec48a24a962580f7635daf72f8b3abc55496289055632697f8c106038d",
-    "src/playground/persist/session_replayer.py": "f1025392aedbbb7faf12a63d905b45b17ccbd029bf23914959b7cb9163cc8fd7",
+    "src/playground/persist/session_recorder.py": "ca10b2b1de7804b51fde470a7e62cbf0d0c44d863989598b733498f200a36039",
+    "src/playground/persist/session_replayer.py": "caab3465414fe3fa3032c4941d35c7e84f813782f3b26666407f441d3c787ee7",
     "src/playground/registry/__init__.py": "851569e7546fa6d30f1c0342e611aa22ce9589757a448973935d3199f7391cfb",
     "src/playground/registry/neuron_models.py": "b8435d8388491c1d74e40b6ca48e60d1148c348fd88d19f7dd330350105f09f1",
     "src/playground/registry/plasticity_rules.py": "3f1ddc32ed5f9c827e23dc9ae3ab4ad9fced03e6d44c9d8fe1b38742f549d9ee",
@@ -13366,7 +14031,7 @@
     "src/playground/registry/stimulus_generators.py": "2ea645644fa7d717c76c518565695d3bb224e568194508f3737de730a541f92a",
     "src/playground/registry/synapse_models.py": "4e2a08e1c8fb921fd606c0b11bc84d248fda19a827244550fb1ae2021dec0a6c",
     "src/playground/registry/topology_generators.py": "68f1d5b880f818fb034fa6dda3bad7e54cad41a7cc4beb95fe7cfaf9018529fd",
-    "src/playground/service.py": "dc61f79df970e242dbd94947ee191f0f04ab0bf2813f74667b0afa4e72bd5119",
+    "src/playground/service.py": "bc20ed9ceab279064b6ed5e56ff09283450237ada1beb84c9fe2cbcaefb8010d",
     "src/playground/visualize/__init__.py": "b8fb467c53d071b61498a6c5b2f15de9b818e0a4aef27057f22c86a8946ae964",
     "src/playground/visualize/raster.py": "cdc19a8a5697aa7970bfed3fcf0be6cd1af8da724fed65d75f6e6a455f7ef391",
     "src/playground/visualize/rate.py": "d0fe0a803e55be3a916d3ca9bb767ed782c8598feef157c368b129a1126f393f",
@@ -13378,19 +14043,24 @@
     "src/profiles/behavior.py": "6c51f90e2c7c7ac817c111d20fba6e8ea07edec1ea0c6b2fefa3c97c9594dae6",
     "src/profiles/service.py": "cdbbf69786b68be677fa22880525b9f17f41fe32e4af5c316913f67108dd49da",
     "src/research/__init__.py": "b23976caf4986ae087792fed93e235492645e7111ef77d0545cc066458599eb5",
+    "src/research/associative_model.py": "edf757ea89b2b7846eec9920e7b8f5aa73acc1a197b099ce1a5f1a5b97c3c71a",
+    "src/research/brian2_worker.py": "afca28efcadbec395c009f41b7df37c54db237a4eadc0fec7b9a762091bcfbfb",
     "src/research/canonical_state.py": "00c5697a6e506e56bcab3d205436029180810c11f313a51da0136924657efb27",
-    "src/research/catalog_audit.py": "d3f14d976e56bec4afdc34c7acb08d4729e4016e69b764b1094e02a36d250d50",
+    "src/research/catalog_audit.py": "b02d4594177991fd3da90cb04a0cddbf27521faeb33b505f67d30527a955c08f",
     "src/research/catalog_status.py": "e7976e49e0a5e0618003a897a24185783819c87a1cdfbae3ee6d1fb2d847081f",
     "src/research/cognition_experiments.py": "7bba33ec5b5be92b34f72d33c9264892efa48de32a69727a7c42e21a51bba5d0",
     "src/research/cognition_governance.py": "c94b963665805b24824322ef44c0fa0dc25d4280e75510c055df30d5f50d05c7",
     "src/research/cognition_metrics.py": "e846081a8011967e54bc4722d1dcdbf7feb84580b7ce2143b44ca6721452f3b4",
+    "src/research/connectome_candidate_reference.py": "09c879231ef3ba259fbc09031a5f41091d0e2464aa5d27fbed482c690196523f",
+    "src/research/connectome_candidate_registry.py": "a248231883b3645953886ac1a533cf3b305f6f5730ca17dac6b8972a4a0c0ad8",
     "src/research/connectome_embodiment.py": "bff8387bcee7d2c500e109d8fb2d67b89aea483d6093aeed8fb8ba997ad4d938",
     "src/research/connectome_governance.py": "fd4c855cfa18ecf25de5fb9fcb42ee77e552fcae3afabf7490d113bbcb2979e8",
     "src/research/connectome_reference.py": "b07955c93b9b91fe47df6e633dd3a31144a1076e7b96426389d82cd4dfe858bc",
     "src/research/continual_semantization.py": "ae2e17384fed1888751a5f2c3e29b20a54cb569f06fd57dd14b7ce3f176f4744",
     "src/research/continual_semantization_controls.py": "51ea011ca8c0b2ebf7e4d5b5098f44b3efd370a6d51243ea4c0498ffd26fe248",
     "src/research/continual_semantization_dose.py": "68cb5763b19fe71f44bd426f5f192e097210aab1df1bf6e71d988c61b8605555",
-    "src/research/data_v2.py": "38c7d91921f0ead8aadd5b930e8a76303f4ec133d5849c4f758d3ce3e17a44de",
+    "src/research/data_v2.py": "3a8fcc42fe1f7649f2611bf240c690fd52436a3b7195d1dd0ca9e727bb298131",
+    "src/research/embodied_candidate.py": "a1d0f319f235499a2e607071636ddcd091995bebedd6f99724f37ff6aeb8f527",
     "src/research/empirical_evaluation.py": "47eeaebc0861d238aa8dacfe701e1c036a2a7050eb65a044d377af9ef6cf83c1",
     "src/research/engineering_reproduction.py": "322e78f6f2e08dfff261b658d4d25054325181549da9e8910e0452e0663e9acb",
     "src/research/engineering_supervisor.py": "fa9559679588a31ef113a92615996920eb429d15c241281b80cd96ffdc2f2c8a",
@@ -13422,8 +14092,8 @@
     "src/research_assistant/__init__.py": "0fbd2d2a6ea0108b3cf755c7722ff80c42e5899a0484fcfe5db61823b2694c8b",
     "src/research_assistant/advisor.py": "33790c9b44c39613af3588cb06e66b485787e639ee27fb3a1ab60643080b54c9",
     "src/research_assistant/ai_research_object.py": "c71184922db347fd9183e1db295092003169f7259018129dafa17540a7f9b963",
-    "src/research_assistant/airr.py": "54fd00542d4858f2ba79b88fd8e45b24210ec02bc21648b36a7430b1d66520c2",
-    "src/research_assistant/assistant.py": "71fb912cc21a84a256ad27e15e94cdb9d21cb6fce2031b004a50d91471cc76e0",
+    "src/research_assistant/airr.py": "3370f8f3049abed72f86a6694099d8a832d845ccab55c227d29d00f0354d7eb9",
+    "src/research_assistant/assistant.py": "2c8688aa29a457c057a4503a67ab8c885a565b740e692c95ab96675abadce7ce",
     "src/research_assistant/authority.py": "50ca6d69d597f9ea92cf99eddb038f76894d35a7a6f5b0a3d40b6dbd951baaa3",
     "src/research_assistant/causal.py": "2e1bd87298d581e450e1ba1cbaa0a731d0af591a3270e854edbd0b49b6aa5f70",
     "src/research_assistant/chat.py": "0d750db03dc008bdd59233b00be7870843ace145a54f9d2231ee1d8538942b8e",
@@ -13506,7 +14176,7 @@
     "src/verification/parity/d3_behavior.py": "f4de2d176c5d42708598030a7dba1161a3f866a9659caafbb84751b3450c0e6b",
     "src/verification/parity/fingerprint.py": "00502053a3cf4fbe637ae4368a13a0221152719fcae6d295d65fe4be9a283bf1",
     "src/verification/parity/runner.py": "dd7c36503cce5e69a5e01f7387678006ee5138e24d0abfde376d5c5ced540ad1",
-    "src/version.py": "164647c2373ba9b110aa6ccf4f1c7a58c7d5d6a0c34a481464fbdda8a664cdd8",
+    "src/version.py": "e105a510c4c6b249cacd3de5cf229d628307c33aa631a9397913a432cc916bef",
     "src/visualization/__init__.py": "7d98999f8b37bf4e78977bf69c76f710612c9e3d81316ba864ddeed3c1f6dbe0",
     "src/visualization/heatmap.py": "b8f943e8b3ba079a2dd421847e40385cad418d539d227e3ad368e04efbb09bde",
     "src/visualization/observatory.py": "99a28e3b82fd36edad445ae1655bb970b3a9aba16d5f7e944dd210d99ad4796c",
@@ -13533,40 +14203,49 @@
     "research/schemas/preregistration.schema.json": "f4ab03fa5a8718177a843741d8fc6637ba8b80edf6833dfa48c8c31f25cba880",
     "research/schemas/question.schema.json": "ba90d930c356248ba8eb3f847a7c060cbaf3cf266b4fa8c0b6a43f2f2febdb2f",
     "research/schemas/research_object_mapping.schema.json": "b3ccdf999de3103d7543f649f2eb5e1931eedff1cf50090a2912379e330cd01b",
-    "pyproject.toml": "eb16d4441951261c365376e8246c337d0c1a887f1ab11d837d372d7ca2639bb9",
+    "pyproject.toml": "6fe6fb2d67c001e11753e89ea3334a46eb4f576302c40aac3cabdcd6f8377b21",
     "tests/__init__.py": "175843bab438dd8fca59002363d761642b9830ee948f7f82d2efce275ce1ea3e",
     "tests/_restore_helpers.py": "4c01c1ae86a458cb81eac7d243e09952e941e7dbfcac95fd4aeab63ec07959ce",
     "tests/_restore_worker.py": "d7692ea535f338ccb335b811033c481f2b8dcf4ed3420e1f4a2b84ca97276c42",
     "tests/browser/acceleration-integration.spec.js": "69744c9226bf73cf50c696abf1c356113faed9e1f3d888b4f64ea568d21a4541",
+    "tests/browser/beginner-mode.spec.js": "3ef8d30ff3ab65bb5b8373102be0905201186caf5105394a9534012d529dab20",
     "tests/browser/cockpit-navigation.spec.js": "260c600f27a44159f2b92c6daec958409551a6ea2e56f16ac99dc7174f089ffe",
     "tests/browser/cognition.spec.js": "848a1c307757e979f146ac4deacfb2b4bc31f8e3afbe0ba498c73f0b2719a4c8",
     "tests/browser/dashboard.spec.js": "2bef5a788390aede7882ed08c1e87b7f87e3e6594c06fee12222a37144f611de",
     "tests/browser/development_frontier.spec.js": "8def7589bdc9f47bfb24b721dd982c30b194d957c2a77b1f4dc04147571702e0",
     "tests/browser/fullstack.spec.js": "f34fbce6bbfed053243ebe179f6d487fce4773f102c34184b1f047339d534828",
+    "tests/browser/model-lab.spec.js": "f762872606515015891b1019f91842a6137086cc84f3d71b8dfd91aa2f11c427",
     "tests/browser/naming.spec.js": "597e5c7c909fcfc0b6576a929bca5eeae5b5ad1d62b4450233e6522397334ed7",
     "tests/browser/nested-routing.spec.js": "239b7cdd38e53fc5da6f226633c58cefb528d7c149dd4996a3158f5faf8252f3",
+    "tests/browser/playground-history-integrity.spec.js": "ddbd6e91bf78e0dbb2b6d4c42de187c9256590adf97b4f14ccec725d7ed8d96a",
     "tests/browser/playground-workspace.spec.js": "9be55014e7d69c6c7b6b4bd3ad08b92434c89746b1b5858b43e9243017d1ce5a",
-    "tests/browser/publication.spec.js": "1908961567d5c06e24f4fe6ff274e93f4a772560a820cde2b7b0e92341d1ed14",
+    "tests/browser/polling-governor.spec.js": "4b1b1d8f7894dfa9c1a63513a4ee0ffee7a2c793391a595fd1922e45f9dd24b0",
+    "tests/browser/publication.spec.js": "5ebe22eb584595d31962736eefcb769c3169ce1bd46927cca7b02485aeeabe78",
     "tests/browser/routes.js": "41d6a2a3c1d2849a7581a124ac479e43a1523339086f0a2a33c574e3e7f080bb",
     "tests/ci_receipt_fixture.py": "832ede8cd1a731e06ad5365710c94de5b91078437aec4e487b24d06d5ff5c3d6",
     "tests/conftest.py": "10552f7a57dd4a8d171f8ebfadf6676e7b50b855bad0470bbb210f7ea7132ddd",
     "tests/dashboard_assets.py": "79c1d529e9ca95a9f9979f5d42f4865e2f9b89d88d9a17162d5145ed5112e3b6",
     "tests/dashboard_http.py": "de32657eee1439f5db09a970eab54f1126625b05222258537cdadef28d74020a",
+    "tests/frontend/science-transparency-clean.test.mjs": "0a5ef95d74833bf831fa8cf8b89530f19c5752e88f7771e6773e4f3c545df929",
+    "tests/frontend/scientific-progress-clean.test.mjs": "66bd39bd7a7c8474e6a11fc98ee0a1164143039dd81705ddf767b337bfecae42",
     "tests/frontend/speech-selection-contract.test.mjs": "97c82bb52921ce619579f6d91eaab9a3549744e59782985b1acf2f1443befb7d",
     "tests/frontend/stage6-cognition-contract.test.mjs": "f0e0a8fdbd477f9cca21e4b7da897c125ffeaa8a4011e9ced80233bcef9e49b9",
     "tests/helpers/__init__.py": "386ace132ccdeb50f7f353bd604434ed2665e18c205a230a2d1fb40223bde032",
     "tests/helpers/topology_digest.py": "0aed0e8a9d16002688f61bee006efb65d0eb51ed6ae0b4340bdaba4136f27a93",
-    "tests/test_5d_matched_r2.py": "0ed960438fd2af3e20ca1dba7ae289ff492d4df9e370a3b447347c49bb9d1cdf",
+    "tests/js/polling-governor.test.mjs": "bf4cf714839e4fb608488373f3196a3f7cde985a220faea1f1ceb2f0d1ed498c",
+    "tests/test_5d_matched_r2.py": "37995bd123152f5f63bd22666ec3ebf08249d5494ed209c9bb7d84b8ec43841d",
     "tests/test_ai_boundaries.py": "1cff924a5824b609e6cbf54d21a08c6b0ed4eed56027f97119b32c6b5f6a24e6",
     "tests/test_ai_governance.py": "31ad81a944a15c34acfa6c42fb90beacf62cfa431d075598e32af58c11b84695",
     "tests/test_ai_research_object.py": "b6f048af0afc5b59cd31564867beeda72e60dad3aa92c00466524a2797e13999",
     "tests/test_air_methodology_benchmark.py": "a4582795160b0ffaab1804732fce6d0e898bb9c3e0c9785c9be806094668a929",
-    "tests/test_airr_pipeline.py": "54c48664f8feab79437af45bff1b6fc30364e68a7ae3c0cbc284e9160ab7c4d7",
+    "tests/test_airr_pipeline.py": "002bc8bba8bd65be75c53062fd832b2a37505a70775e260811b08b32f689a658",
     "tests/test_airr_semantic_gating.py": "a79c532b1fa2c81884d786c5f9eee8e37cbcf831d8a471f630fa064be5c0d707",
     "tests/test_airr_unavailable_fallback.py": "ea6a88e8695bf96af9e17bd38c14df68c60aa3bc84dbd933b05208123ed4fc3a",
     "tests/test_artifacts.py": "f7ae4cb8f2402ef0112b36ad54de5e1a1fad5f2ebb0b7e2c20edf42e4fbe4756",
+    "tests/test_associative_model.py": "31efe8784b3ec989a8238498e2b8dcf4cb5107d47e3a32e666476a5387c9cfab",
     "tests/test_async_storage.py": "1a6663547982bb225a518fb72acf5944b015df67dc3e54b68ae7b8faed4ec81d",
     "tests/test_auto_approval.py": "7af470efff88dddd60499b938cc8da0798468426d4d5b15a98cb987d49513329",
+    "tests/test_autonomous_scalar_attempt.py": "a3972dcb1758b19d28b8ac00dbf0f7e6f85a58b7d7130582ecc432b79470f848",
     "tests/test_b5d_storage.py": "597a66a3d9e433e7d7a1035b731d5cb0a3dc52798837725fbb95d12d1f86bffe",
     "tests/test_backend_frontend_coverage.py": "c532c7275eaaf1265d6fb9d8c838c859f4f7b565f821fe5db08ad4a7aea9e346",
     "tests/test_batch_20260910_regressions.py": "c54192e75d4df202ec9a0733becb5c52c5c867a3b91e4480ba080bfff3432ae5",
@@ -13576,19 +14255,22 @@
     "tests/test_brain5d_launcher.py": "0425b097b4a35775334dd77c13ef33bd6c2ec61ac98b44d20c3d0ef51a785d79",
     "tests/test_brian2_divergence_diagnosis.py": "82b2c798f4f7ed4c3006da70235951490c6ad7f6785b88f38f47c14e20542f76",
     "tests/test_brian2_reference_benchmark.py": "1fa608c9d333ef13aebe0adfa4ea773d610a3875aedd71d64fc1620d4a8b1b0b",
+    "tests/test_brian2_worker.py": "a0f474c1c5dd4c550429c3838d26b117a71f09be190ca2ad6baf4b63bace70bc",
     "tests/test_canonical_state.py": "c79a8106a6f0677e6778b8e8a13a3a2c4148ca9675172e5d59645b966a5b52b9",
     "tests/test_catalog_audit_report.py": "a9fbf2753f3de568bf663af02b45ebf81900ecc17f788f24443451acaf234d08",
-    "tests/test_catalog_namespace_prefixes.py": "e685d0156271a5ce13fc047f8139f039588ba42bead1c37b85644fda6f665bc1",
+    "tests/test_catalog_namespace_prefixes.py": "23434abe48e892bc019fd7e5b446fa61aa534ed917b11c43ab4d9ce3b67979f6",
     "tests/test_catalog_status.py": "de0ce2a679ffee98e92b0c887935aca30515b0d34bef2fe26d745d6460562109",
     "tests/test_causal_instrument_boundary_status.py": "ba6ebe5bc12cae3ad6b674ed6b670d9a6efe91cc3573938c30ce8792be800854",
     "tests/test_checkpoint.py": "9c7e8c3dd3fbcbad963e0e2e1e3fcc92ae6c2279746125d512fe764ba7959640",
     "tests/test_checkpoint_v4.py": "946ce2c0267debf9494eaa971582a90f8d5db54d70a7c16f7823a27398ae3f87",
     "tests/test_ci_smoke.py": "faaf7c9c526a7540cf22d6ba585c75f46b78288111f944da0c2863600ffb2f42",
+    "tests/test_clean_template_export.py": "ad95c2321fd5513e609ca5bc2960b394dcd9fe4ea630c0de57448a066345fa1a",
     "tests/test_cognition_operational_experiments.py": "49463303e7f0ace534b1344c34e232823532609fd0fffc4e741d8f7d3578f765",
     "tests/test_cognition_program.py": "1e14931e973138532877feafbe09e1f4444e0fca43ade0e359115c245aebb464",
     "tests/test_compaction.py": "fb5268afc66d46c1c957384d71529bf415dd2fe606d90157db2113c979c21855",
     "tests/test_connectome_backlog_contract.py": "0091982628f7e25a3146ac20be1aba1e6ae0606a689ba41af12ff6f1ae856df6",
-    "tests/test_connectome_embodiment.py": "d1a30d4de3825dda6eb73116d1da1ba3d74a58f794f63ee2fe2610b8cfd5af64",
+    "tests/test_connectome_candidate_adapters.py": "e589d4b1b7340dd93db88939a443673d87531ae2ba389a414fd4e1110e602792",
+    "tests/test_connectome_embodiment.py": "9e8aa20368c70ef81acfa5db002803637dfb87bf295c00266be0cbbdd2aa4f66",
     "tests/test_continual_semantization.py": "5ab5799d0a0b954e3036f1a46b2eca25e564341e90f76d91e87a7509cf7c51b3",
     "tests/test_continual_semantization_controls.py": "684e43f5499f45aeebe300aac584fabaf4b11a25a43b160197c6508b61d9f92e",
     "tests/test_continual_semantization_dose.py": "db24aaadebe45e49243a5c049f01b11e1550c5f54b97f6883fdea3c35b787114",
@@ -13605,7 +14287,7 @@
     "tests/test_dashboard_alpha7.py": "984e4bda3173316396b6785fa768df79b1a0a1bca1e263f704e38dcea9f9bf56",
     "tests/test_dashboard_batch_routes.py": "c9aba5305f00c1e0f2f37a41a64369f097033d94db0adbb29806e6332b406ae0",
     "tests/test_dashboard_cell_model_route_visibility.py": "6853db7d218bebf89a8a1a9ed31f582c2f64bedc4bf226e0215e12ad8135ba50",
-    "tests/test_dashboard_cockpit.py": "140a843dd4d4b2be8b0e3d75afb5f7c6eab3ebd5b7adb22d77827f58a37033c6",
+    "tests/test_dashboard_cockpit.py": "6b8b5a159242f1891d17c4fdd80b8e74c8ff8c9aea724e8265b9b3ee8939c54c",
     "tests/test_dashboard_compatibility_v050a2.py": "d707db06999fe5cbf8aa423e153f3a995821aea6570cdf4844c1d7396938c19d",
     "tests/test_dashboard_completion.py": "aee4084789dc952ec2f158e6fbd61d5a6a8ecaa81a78b47ed7445704040811de",
     "tests/test_dashboard_control_api.py": "5a6167d21bb66ca97c393e4ad9643edda4568914dd2410891c5d35e9aaae96b0",
@@ -13621,7 +14303,9 @@
     "tests/test_dashboard_homeostasis.py": "d938ac83db4e25a35d5388c105e6f99da29f5d88435bdc5e5710e44287d15816",
     "tests/test_dashboard_learning_studio_wiring.py": "c0106a683e01ffecb67ce9397ce342edc0df82f6890533ea15162b5419404719",
     "tests/test_dashboard_live_telemetry.py": "bfa9ad46e83121373a1fd27ae91926f33e0bff0c45317062851ad8ef40c241d5",
+    "tests/test_dashboard_model_lab.py": "39a7c2d9535d7aa4a26bda782f594c5f76848fba9adf322ccd61b4d845ecd584",
     "tests/test_dashboard_neuron_model_settings_ui.py": "7688c038d74613c4132c15acaaca707520a14a044ddbc348dab7128bfd3d8860",
+    "tests/test_dashboard_observation_generation.py": "fbecc1228c432a6edc46b18136b0f8e101f03cb057c325e5a3c826428dfc0207",
     "tests/test_dashboard_operational_protocol_routes.py": "9e8b860c92aca9d1260178eb7ec1659d4ae3ab520b9dfe60369f0516d21d8011",
     "tests/test_dashboard_pending_parameters.py": "04b83c5e258b3e953b6fd5947755cfdb49ffb9502632490cbb53c34a6f53ca73",
     "tests/test_dashboard_playground.py": "de0e60e5170cfbf9b7ebb6f59f3298c0839811aa3c8902c95c2ec065d28f627c",
@@ -13727,7 +14411,7 @@
     "tests/test_pan_semantic_contract.py": "9c5ee3ed4eb6f5edc2cdf19bfbf3582a7903d6822c4739e1989c652408d54748",
     "tests/test_pan_synaptic_transfer.py": "31e037d3576fcfd6aa0327398d9dc918065c8de0b8b199411a7e2a6d08eb99e5",
     "tests/test_pan_wave5b_preflight.py": "3dd28fdb03998b961aa5d74428090884ede59de865db70d6f19863b57ea4ac64",
-    "tests/test_playground.py": "5731de4135719cc8dce3e84962a3731bde9c8b1990d0ee05eb79937cb23309e4",
+    "tests/test_playground.py": "cbca58cf25f2d0443b46ee01b6e3a136d71c31de82d9533dab8cf07afd799099",
     "tests/test_playground_cuda_builder.py": "a213409ab4dc637915fb0671b2c9c5adda242d3fd92e788e3e035465b232f966",
     "tests/test_playground_cuda_builder_synapses.py": "d230b041ec691e1f0ea14857e53783c22a0eefbce63d0e4cafb5fcd003e39cb9",
     "tests/test_playground_cuda_delay_queue.py": "03c2c50a24a9e04f7b12167b045d8a414844330576f429a05d2d5484b1be6a29",
@@ -13739,6 +14423,7 @@
     "tests/test_playground_cuda_pan_state.py": "5ec71515c81ac48579ca82e89ff5bdb49c0c470292c8e047f4c03123f8d9c344",
     "tests/test_playground_cuda_plasticity.py": "f466d33e0448f06641daf41f8b2eedd95a33ce0f334c2f1405a53af654d35ff1",
     "tests/test_playground_cuda_recurrent.py": "eb4de739e7f2a564f2ff2bd2353e0bd49f808378db2545da5b9a317aa8dfd368",
+    "tests/test_playground_history_integrity.py": "2a515cf0ef61ba343e75e4ce9a4dab1c265a4bff037a79b20170ba75e3ea8c5f",
     "tests/test_playground_promotion.py": "14d840c580c491c9c0ce5d8aa5991a9c52e0cbe39b5e4c0849461f66afd32154",
     "tests/test_prediction_error_plasticity.py": "4a0a9d2dcf646f012ec1d597daf63b0c3469660cdee67aed9611021e95b31e5c",
     "tests/test_prepare_simulator_benchmark_suite.py": "efe22a1062fe28a43fd5a5a4e141a8872440368de49d0594c6f4356c0b047635",
@@ -13760,18 +14445,18 @@
     "tests/test_recurrent_snn_contract.py": "341f638e07640c0f754b30e17cb4a8dfa31c34df501fa3ca1e0e8e32d53de22b",
     "tests/test_recurrent_snn_frontend.py": "2551827166b9cae85191583327fec99bb41750576f886fdaae970e8222958363",
     "tests/test_recurrent_snn_timeline.py": "8550940978e6d783a2ecd063684d906049466f8117d405fc3aac3dd765df77b2",
-    "tests/test_release_registry.py": "6a79ba53c5abf248083257f25d26c64f1c151075a5c78bf505b5b78230e3fa00",
+    "tests/test_release_registry.py": "0a32ffa446eb5c6ed0dfd8c8748809d1607821288d440ab7cdec86f7c1ce197f",
     "tests/test_release_timeline.py": "a1806ad6312a29bec1800ab4a0f9392f5920e19e41130c7463737120efdcc447",
     "tests/test_repository_ai_context.py": "84d8d03a0e1d5a47bb70ae4b7e49675ec839fcc4ad64eacfb507ad41d8aaecc4",
     "tests/test_repository_hygiene.py": "1f7f515c7fe0c1c47e5492d7ae294fef7db785b47e6afe8b8f88c81321f074e9",
     "tests/test_reproduction_inventory.py": "a87f95c97eb3db32bc10d737cd6a42d72503e84e828f38531fc99cff305562b6",
-    "tests/test_research_assistant.py": "a71e8a9c26b37797296f50ef47aadc43c4e0c63f362a1a560c3daadfb6004dcb",
+    "tests/test_research_assistant.py": "78e7947d1faf454c7c666d3611c4ded2e81a7945a5543be3521c5413afd48884",
     "tests/test_research_assistant_output_normalization.py": "7b8bfb1b7ffd0caf83fdbc04cff599ec8be6af09594b072373b23e66d67e7001",
     "tests/test_research_assistant_reporting_policy.py": "95bbb34e257626f6a32139a00001bdad1fe765016f55d89dbf28f734e5ee5f85",
-    "tests/test_research_catalog_audit.py": "db54e577120e607c9432009b326c4b41fc8209c87376adb62f38ec1495ba6991",
+    "tests/test_research_catalog_audit.py": "b85070742e243ffa5d835c97e08c745651bb38a67c42e3f43d2cb0f7ef14e21f",
     "tests/test_research_chat.py": "f1b603da41c0ddde71a6a2a820bd8e85a1371a9a310f32ae2d0e0ebb87bbbeae",
     "tests/test_research_dashboard_routes.py": "0bb0bde0066a9e30cf1002ef1ddb355ad04380bf92473ab22d89db5016742af0",
-    "tests/test_research_data_v2.py": "2dace0f706d351c28a6efa70e372103a25e1f73cbc8946ad2f3fb9c9cfb7dce9",
+    "tests/test_research_data_v2.py": "4ac64998a608e1c2ad609d0df1a8b2ae9463376982be2f4a01a2eac96beeb98c",
     "tests/test_research_object_mapping_schema.py": "a1c8a045c54e528160ca72265150d5e655b2e7ea4f760c5f730cdff49628efde",
     "tests/test_research_question_maturity.py": "0820df6e854881a98e62e749440efb2b4881d602525f7875359b130f2597e16b",
     "tests/test_research_registry.py": "422af105226f8a5db7711bbe4b315432fe99de7b52a8dda32c6d4ff40753709e",
@@ -13780,6 +14465,7 @@
     "tests/test_research_workspace_v06.py": "18a8bd01bf738ae1ae1d305843dcee1ccc1d87ffeba21b5b99e15682d91815be",
     "tests/test_restore_continue.py": "e885050dd271cc2e43fc7e9b5f9567f1cc2ef943ce64dd00fcc00d9514df82d3",
     "tests/test_restore_determinism_abc.py": "6c371b66c08fcfa37c1ba4abe084c70036d322b028e7b5c2c5e22ed6c1ff5ab9",
+    "tests/test_restricted_brian2_candidate.py": "f5fa1bac8a57383d1a3017d71be3a695160010b0a8ed765fe665e1c98ba8a215",
     "tests/test_review_inbox.py": "3aca2cac2ad28d1f23ed16c986aab4c3c23ac6ef0a15735df7ecce8f0972f6fe",
     "tests/test_reward.py": "4ca1bf85ce8489ac7a6ba99f8317cb26ce88c1215b13ae03b3df7288884ea6ce",
     "tests/test_rng_persistence.py": "305645862961f7499414b2222b258a602d8abc4f40f3ce1ecd8c4188fa68788e",
@@ -13797,6 +14483,7 @@
     "tests/test_scientific_metrics.py": "c64c7c1b9c46dbdae825751a13e77024065eafcfc58073aeb00ae90bdd7cd193",
     "tests/test_scientific_progress_integrity.py": "1675a5fe108a14fc19bbecf9b5f40cb7ab6975fe1e9c3718436d05a534f3e707",
     "tests/test_scientific_score_accounting.py": "717b93a13f3360b2d96cc1041fca69f348a80bbef948cf2eff1a0e4373ed4cd3",
+    "tests/test_score_autonomous_scalar.py": "5713a32edfc55d4998b215f0c5abf64c22bad0a30ac1addb55d4edcf4b11d24f",
     "tests/test_self_monitor.py": "c2e68811fdd635fbcd6d0d501dfe87fcded34abd6fd23996d3556790680b9e74",
     "tests/test_self_organization.py": "cf4a20fb28856e00279044fbadde3d342029ada40a07a09a59cafa0357a38d3e",
     "tests/test_self_organization_alpha4.py": "bcc5e127af46e6bf664dff61cb7915fddff64570023360e5b0feb567127fad03",
@@ -13812,6 +14499,7 @@
     "tests/test_small_snn_timeline.py": "cffb020a8196e49ca4084c75509ea74c18bfd540ce2ca3b1402d395d1cbd3bd2",
     "tests/test_snn_evidence_pipeline_regressions.py": "5d1c64c341cdb73835b6cb5e6644a69851e8c09d41ae88a4018afc3373e883d1",
     "tests/test_source_digest.py": "aa6eeab7b9c70b6939482962b14f193699a3c8969e0c8ab4a5918a50a7879e86",
+    "tests/test_sparse_simulator_candidate.py": "5e6938183cfb4bebfcc6243e1e4f485bede05738bd3790b4e1b3b08b7209b732",
     "tests/test_spatial_index.py": "a7b4d03b7dbfb7fe51a869291859d50d4ecb72c528e8a06be90e36e2f1f2f5f5",
     "tests/test_spiking_world_model.py": "efd44a559fdd0a1132dd18753f018a18551417f4417bb01f16edb689ccf1f861",
     "tests/test_stability_followups.py": "3c05407a4cd5f166badb3cc0ef8a3d1081434d3f584f6f99cd8c86f4f802fb57",
@@ -13847,7 +14535,7 @@
     "tests/test_stdp_isolated.py": "726e30bfd9bc568b67b65676b16ff8c391547b3ada19cc62604b4c9511d44429",
     "tests/test_stdp_pair_timing_protocol.py": "3c137c6fc29d7abef2699154fda8aa959f4b4db00849df9fc3c99d7a8c0e60b5",
     "tests/test_storage_runtime.py": "66e4a46519c8e6549f0422fb819353caf25c7f8be95fb01406661ededba40f92",
-    "tests/test_structural_approval_contract.py": "7f2465c57cc5b61a49c2a0015c2aeddfb813eccc8fd28fe461fbd99f2e8ad6a0",
+    "tests/test_structural_approval_contract.py": "ed202ffaa5fb340f7ff49ff04a6db37596b2f8360b4a37600a746048eefbd17c",
     "tests/test_structural_coordinator_alpha5.py": "8afa23b50feb33c2294b493385e80d0bbc925f03b105325cbed3ad5043715b5e",
     "tests/test_structural_dashboard_routes.py": "1dd48267f9f6e719057bf3db19af0dad4c5a5ab286c94ab4c2b2f529a996679e",
     "tests/test_structural_determinism.py": "2ca39136f8f6bd16a060d05c83714b0931770b99e104a7f195795fff9e9cc6ed",
