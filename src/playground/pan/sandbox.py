@@ -143,7 +143,9 @@ class _LiveSessionLike(Protocol):
     def inject_vector(
         self, values: list[float], *, duration_ticks: int, gain: float
     ) -> None: ...
-    def step(self, ticks: int = 32) -> dict[str, object]: ...
+    def step(
+        self, ticks: int = 32, *, include_topology: bool = True
+    ) -> dict[str, object]: ...
 
 
 @dataclass(slots=True)
@@ -444,29 +446,51 @@ class PANEmbodiedSandboxSession(EmbodiedEnvironment):
         super().__init__(live_session.config)
         self.live_session = live_session
 
-    def step(self, ticks: int = 1) -> dict[str, object]:
+    def step(
+        self, ticks: int = 1, *, include_topology: bool = True
+    ) -> dict[str, object]:
         if ticks < 1 or ticks > 512:
             raise ValueError("sandbox ticks must be between 1 and 512")
         frames: list[dict[str, object]] = []
         pan_result: dict[str, object] = {}
-        for _ in range(ticks):
+        chunk_spikes = 0
+        chunk_actions: list[object] = []
+        chunk_rewards: list[object] = []
+        for index in range(ticks):
             self.live_session.inject_vector(
                 self.sensor_vector(), duration_ticks=1, gain=25.0
             )
-            pan_result = self.live_session.step(1)
+            pan_result = self.live_session.step(
+                1, include_topology=include_topology and index == ticks - 1
+            )
+            raw_spikes = pan_result.get("chunk_spikes", 0)
+            if isinstance(raw_spikes, int):
+                chunk_spikes += raw_spikes
             actions = pan_result.get("actions", [])
+            if isinstance(actions, list):
+                chunk_actions.extend(cast(list[object], actions))
+            native_rewards = pan_result.get("rewards", [])
+            if isinstance(native_rewards, list):
+                chunk_rewards.extend(cast(list[object], native_rewards))
             action = None
             if isinstance(actions, list) and actions:
                 raw_action = cast(list[object], actions)[-1]
                 if isinstance(raw_action, (int, float)):
                     action = int(raw_action)
             frame = self.advance(action)
+            frame["native_tick"] = pan_result.get("tick")
             frames.append(frame)
             if self.reward_vector:
                 self.live_session.inject_vector(
                     self.reward_vector, duration_ticks=1, gain=1.0
                 )
 
+        pan_result.update(
+            chunk_ticks=ticks,
+            chunk_spikes=chunk_spikes,
+            actions=chunk_actions[-64:],
+            rewards=chunk_rewards[-64:],
+        )
         return {
             "classification": "PLAYGROUND_PAN_EMBODIED_SANDBOX",
             "scientific_evidence": False,

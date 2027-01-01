@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import replace
-from typing import Callable, Mapping
+from typing import Any, Callable, Mapping, cast
 
 from .analysis import ensemble_summary
 from .builder.session import PlaygroundSession
@@ -14,7 +14,7 @@ from .geometry import geometry_literature_context
 from .models import PlaygroundConfig
 from .neural_io import CODEC_CATALOG, DECODER_CATALOG
 from .pan import axis_schema, pan_literature_context, pan_research_candidates
-from .persist.session_recorder import list_sessions
+from .persist.session_recorder import list_session_page, record_session
 from .persist.session_replayer import replay_session
 from .registry.neuron_models import NEURON_MODELS
 from .registry.plasticity_rules import PLASTICITY_RULES
@@ -40,7 +40,7 @@ def catalog() -> dict[str, object]:
         "mhrn_experimental_nd_distance": "Experimental >5D MHRN-style geometry with distance connectivity; non-canonical tuple representation.",
         "mhrn_experimental_nd_neighbourhood": "Experimental >5D MHRN-style geometry with k-neighbour connectivity; non-canonical tuple representation.",
     }
-    models = []
+    models: list[dict[str, object]] = []
     for model in NEURON_MODELS.values():
         descriptor = model.descriptor()
         descriptor["available"] = True
@@ -48,7 +48,7 @@ def catalog() -> dict[str, object]:
         descriptor["execution_status"] = "EXECUTABLE_REFERENCE"
         models.append(descriptor)
 
-    synapses = []
+    synapses: list[dict[str, object]] = []
     for item in SYNAPSE_MODELS.values():
         descriptor = dict(item)
         descriptor["executable"] = bool(descriptor.get("available", False))
@@ -59,7 +59,7 @@ def catalog() -> dict[str, object]:
         )
         synapses.append(descriptor)
 
-    plasticity = []
+    plasticity: list[dict[str, object]] = []
     for item in PLASTICITY_RULES.values():
         descriptor = dict(item)
         descriptor["executable"] = bool(descriptor.get("available", False))
@@ -75,9 +75,9 @@ def catalog() -> dict[str, object]:
         "mhrn_experimental_nd_distance",
         "mhrn_experimental_nd_neighbourhood",
     }
-    topologies = []
+    topologies: list[dict[str, object]] = []
     for name in TOPOLOGY_REGISTRY:
-        descriptor = {
+        topology_descriptor: dict[str, object] = {
             "name": name,
             "available": True,
             "executable": True,
@@ -85,14 +85,14 @@ def catalog() -> dict[str, object]:
             "note": topology_notes.get(name, "Exploratory network building block."),
         }
         if name in experimental_topologies:
-            descriptor.update(
+            topology_descriptor.update(
                 {
                     "min_dimensions": 6,
                     "execution_status": "EXECUTABLE_REFERENCE_IF_DIMENSIONS_GT_5",
-                    "note": f"{descriptor['note']} Requires dimensions > 5; at 5D this entry is catalog-only.",
+                    "note": f"{topology_descriptor['note']} Requires dimensions > 5; at 5D this entry is catalog-only.",
                 }
             )
-        topologies.append(descriptor)
+        topologies.append(topology_descriptor)
 
     return {
         "class": "PLAYGROUND",
@@ -295,28 +295,51 @@ def run(
     progress_callback: Callable[[dict[str, object]], None] | None = None,
 ) -> dict[str, object]:
     config = PlaygroundConfig.from_mapping(payload)
-    primary = _single(
-        replace(config, ensemble_runs=1),
-        cancellation_token,
-        progress_callback,
-    )
-    if config.ensemble_runs <= 1:
-        return primary
-    ensemble: list[dict[str, object]] = [primary]
-    for offset in range(1, config.ensemble_runs):
+    # No member of a requested ensemble is persisted as a complete result until
+    # every member has finished. The result explicitly identifies the primary
+    # raw trajectory and separate compact seed-to-seed records.
+    ensemble: list[dict[str, object]] = []
+    for offset in range(config.ensemble_runs):
+        if cancellation_token is not None:
+            cancellation_token.raise_if_cancelled()
         ensemble.append(
             _single(
                 replace(
-                    config,
-                    seed=config.seed + offset,
-                    ensemble_runs=1,
-                    persist=False,
+                    config, seed=config.seed + offset, ensemble_runs=1, persist=False
                 ),
                 cancellation_token,
                 progress_callback,
             )
         )
-    primary["ensemble"] = ensemble_summary(ensemble)
+    if cancellation_token is not None:
+        cancellation_token.raise_if_cancelled()
+    primary = ensemble[0]
+    primary["run_status"] = "completed"
+    primary["config"] = config.to_dict()
+    if config.ensemble_runs > 1:
+        summary = ensemble_summary(ensemble)
+        summary.update(
+            {
+                "requested_runs": config.ensemble_runs,
+                "completed_runs": len(ensemble),
+                "primary_raw_seed": config.seed,
+                "members": [
+                    {
+                        "seed": config.seed + offset,
+                        "session_id": item["session_id"],
+                        "metrics": item.get("metrics"),
+                        "raw_trajectory_retained": offset == 0,
+                    }
+                    for offset, item in enumerate(ensemble)
+                ],
+            }
+        )
+        primary["ensemble"] = summary
+    if config.persist:
+        # Keep the externally returned and persisted scientific fields equal;
+        # the local path receipt is added only after the successful write.
+        path = record_session(str(primary["session_id"]), primary)
+        primary["persisted_path"] = str(path)
     return primary
 
 
@@ -338,7 +361,9 @@ def determinism(payload: Mapping[str, object]) -> dict[str, object]:
     summary = cpu_determinism_summary(first, second)
 
     closed_loop = first.get("closed_loop")
-    loop_map = closed_loop if isinstance(closed_loop, Mapping) else {}
+    loop_map: Mapping[str, Any] = {}
+    if isinstance(closed_loop, Mapping):
+        loop_map = cast(Mapping[str, Any], closed_loop)
     summary["reference"] = {
         "seed": config_payload.get("seed"),
         "ticks": config_payload.get("ticks"),
@@ -393,7 +418,7 @@ def robustness(
     for item in ablations:
         topology_value = item.get("topology")
         dimensions_value = (
-            topology_value.get("dimensions")
+            cast(Mapping[str, object], topology_value).get("dimensions")
             if isinstance(topology_value, Mapping)
             else None
         )
@@ -432,15 +457,22 @@ def robustness(
     )
 
     def summary(item: object) -> object:
-        if isinstance(item, dict) and "metrics" in item:
-            return {
-                "metrics": item.get("metrics"),
-                "analysis": item.get("analysis"),
-                "topology": {
-                    "name": item.get("topology", {}).get("name"),
-                    "dimensions": item.get("topology", {}).get("dimensions"),
-                },
-            }
+        if isinstance(item, dict):
+            record = cast(dict[str, Any], item)
+            if "metrics" in record:
+                topology = record.get("topology")
+                topology_map = (
+                    cast(dict[str, Any], topology) if isinstance(topology, dict) else {}
+                )
+                return {
+                    "metrics": record.get("metrics"),
+                    "analysis": record.get("analysis"),
+                    "topology": {
+                        "name": topology_map.get("name"),
+                        "dimensions": topology_map.get("dimensions"),
+                    },
+                }
+            return record
         return item
 
     return {
@@ -450,7 +482,7 @@ def robustness(
         "primary": summary(primary),
         "controls": {
             key: (
-                [summary(value) for value in item]
+                [summary(value) for value in cast(list[object], item)]
                 if isinstance(item, list)
                 else summary(item)
             )
@@ -463,11 +495,11 @@ def robustness(
     }
 
 
-def sessions() -> dict[str, object]:
+def sessions(*, page: int = 1, limit: int = 100) -> dict[str, object]:
     return {
         "class": "PLAYGROUND",
         "scientific_evidence": False,
-        "sessions": list_sessions(),
+        **list_session_page(page=page, limit=limit),
     }
 
 

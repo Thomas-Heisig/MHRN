@@ -333,7 +333,7 @@ class DashboardRequestHandler(BaseHTTPRequestHandler):
             # ----------------------------------------------------------------
 
             if path.startswith("/api/playground/"):
-                payload = get_playground(path)
+                payload = get_playground(path, query)
                 if payload is None:
                     self._send_api_not_found(path)
                 else:
