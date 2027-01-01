@@ -1,0 +1,71 @@
+{
+  "schema": "MHRN_BENCHMARK_EXCHANGE_V1",
+  "classification": "Derived read-only export of existing DATA",
+  "new_measurement": false,
+  "EVID_promoted": false,
+  "external_replication": false,
+  "source_experiment": "EXP-LOCAL-EVAL003-CLI-20270101-001",
+  "source_commit": "b29020a7bbb47a0debb3812cd59c00a281464194",
+  "source_protocol": "brian2_single_neuron_v1",
+  "source_sha256": {
+    "manifest.json": "51bb53e80973e88b99b593c5fbe859276cef0b6b382fb5359a878a068fd5f528",
+    "receipt.json": "d67ce660c0bb61378034c3d7ef1891c3baa9b9137d8a19771f2916dab27fc5e8",
+    "selection.json": "8937a80c78b7d681c1e6cf4b26b8877f91a5af833f503147fa87e22cc0d4b8d3",
+    "runs.json.gz": "d80c76307047f2cf6f67e3100e97e58b61d51da6b0a6c0b4d0343f3b48ce85f3"
+  },
+  "source_uncompressed_sha256": "d77d65a862e46f249aff36cbe39bdb84206e0fd997bf9bcb86536a26398ee907",
+  "rows": 15000,
+  "runs": 3,
+  "units": {
+    "dt_ms": "ms",
+    "native_v": "model units",
+    "brian2_v": "model units (dimensionless Brian2 variable)",
+    "native_u": "model units",
+    "brian2_u": "model units",
+    "input_model_units": "model units",
+    "source_tick": "zero-based source tick index; end-of-step state and source spike index preserved"
+  },
+  "summaries": [
+    {
+      "seed": 20001,
+      "max_abs_voltage_error": 99.58106769895082,
+      "max_abs_recovery_error": 13.995956927875636,
+      "spike_events_equal": false,
+      "conformance_within_1e_8": false,
+      "native_spikes": 131,
+      "brian2_spikes": 130,
+      "backend": "numpy",
+      "version": "2.10.1",
+      "scope": "Single-neuron numerical conformance with matched split-Euler update, adaptation disabled. Not a full-network learning/speed/energy benchmark; implementation is not independent authorship."
+    },
+    {
+      "seed": 20002,
+      "max_abs_voltage_error": 99.58106769895082,
+      "max_abs_recovery_error": 13.995956927875636,
+      "spike_events_equal": false,
+      "conformance_within_1e_8": false,
+      "native_spikes": 130,
+      "brian2_spikes": 129,
+      "backend": "numpy",
+      "version": "2.10.1",
+      "scope": "Single-neuron numerical conformance with matched split-Euler update, adaptation disabled. Not a full-network learning/speed/energy benchmark; implementation is not independent authorship."
+    },
+    {
+      "seed": 20003,
+      "max_abs_voltage_error": 99.58106769895082,
+      "max_abs_recovery_error": 13.995956927875636,
+      "spike_events_equal": false,
+      "conformance_within_1e_8": false,
+      "native_spikes": 134,
+      "brian2_spikes": 133,
+      "backend": "numpy",
+      "version": "2.10.1",
+      "scope": "Single-neuron numerical conformance with matched split-Euler update, adaptation disabled. Not a full-network learning/speed/energy benchmark; implementation is not independent authorship."
+    }
+  ],
+  "spike_events": 787,
+  "outputs": {
+    "trace.csv": "2627676ff41ac55a774e6eb7ad0c22b4136ec8685282e8118ddf454b2c871264",
+    "spikes.csv": "f4e0d4fb0679ed240b24422553170bb35e594635961f01ab329c8e0220130445"
+  }
+}

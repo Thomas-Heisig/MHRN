@@ -1109,6 +1109,15 @@
       "citation": "cite_source_commit_exact_artifact_hash",
       "evidence_role": "engineering_verification_not_scientific_evidence",
       "rationale": "Exact physical typed N2 and new focused 110-gate cluster parity, independently recounted; no DATA/EVID or historical reconstruction."
+    },
+    "research/reports/benchmark-exchange-brian2-20270101": {
+      "evidence_role": "derived_data_not_new_measurement_or_evidence",
+      "mutability": "immutable_originals_with_append_only_reviews",
+      "kind": "derived_benchmark_export",
+      "authority": "source_bound_derived_export",
+      "status": "archive",
+      "rationale": "Open 15000-row paired trace and 787 ordered events validated against original Brian2 observations. Existing negative result retained.",
+      "citation": "cite_original_experiment_manifest_and_export_hash"
     }
   }
 }
