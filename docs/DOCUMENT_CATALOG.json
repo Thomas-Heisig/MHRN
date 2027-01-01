@@ -4,16 +4,16 @@
   "scope": "docs",
   "warning": "Classification describes document role; it does not promote DATA to EVID or certify scientific validity.",
   "summary": {
-    "file_count": 221,
+    "file_count": 225,
     "status": {
       "archive": 8,
-      "current": 139,
+      "current": 143,
       "current_wip": 4,
       "experimental": 2,
       "historical": 68
     },
     "kind": {
-      "architecture": 33,
+      "architecture": 35,
       "archive": 8,
       "canonical_acceleration_contract": 1,
       "canonical_architecture_contract": 1,
@@ -23,7 +23,7 @@
       "canonical_semantic_contract_draft": 2,
       "canonical_verification_contract": 1,
       "changelog": 17,
-      "dashboard_contract": 7,
+      "dashboard_contract": 9,
       "documentation_index": 2,
       "governance": 2,
       "guide": 10,
@@ -43,7 +43,7 @@
       "archived_context": 8,
       "canonical_contract_navigation": 1,
       "canonical_docs_navigation": 1,
-      "current_architecture_documentation": 33,
+      "current_architecture_documentation": 35,
       "engineering_verification": 2,
       "historical_change_record": 21,
       "historical_context": 6,
@@ -66,7 +66,7 @@
       "operator_or_developer_guidance": 9,
       "planning": 19,
       "research_context": 13,
-      "technical_interface_documentation": 6
+      "technical_interface_documentation": 8
     },
     "review_required": 0
   },
@@ -384,6 +384,19 @@
       "review_required": false
     },
     {
+      "path": "docs/02-architecture/EXPERIMENT_RESOURCE_OBSERVATION.md",
+      "domain": "docs",
+      "kind": "architecture",
+      "status": "current",
+      "authority": "current_architecture_documentation",
+      "mutability": "editable",
+      "citation": "cite_exact_path_and_revision",
+      "evidence_role": "design_contract_not_evidence",
+      "rationale": "Rule-classified repository documentation; exact scientific authority depends on referenced DATA/EVID.",
+      "classification_rule": "docs-zone:02-architecture",
+      "review_required": false
+    },
+    {
       "path": "docs/02-architecture/FILESYSTEM.md",
       "domain": "docs",
       "kind": "architecture",
@@ -528,6 +541,19 @@
     },
     {
       "path": "docs/02-architecture/MHRN_STRUCTURAL_APPROVAL_CONTRACT.md",
+      "domain": "docs",
+      "kind": "architecture",
+      "status": "current",
+      "authority": "current_architecture_documentation",
+      "mutability": "editable",
+      "citation": "cite_exact_path_and_revision",
+      "evidence_role": "design_contract_not_evidence",
+      "rationale": "Rule-classified repository documentation; exact scientific authority depends on referenced DATA/EVID.",
+      "classification_rule": "docs-zone:02-architecture",
+      "review_required": false
+    },
+    {
+      "path": "docs/02-architecture/MODEL_DESCRIPTION_AND_UNITS_V1.md",
       "domain": "docs",
       "kind": "architecture",
       "status": "current",
@@ -723,6 +749,32 @@
     },
     {
       "path": "docs/03-dashboard/DASHBOARD_CONTROL_PLANE.md",
+      "domain": "docs",
+      "kind": "dashboard_contract",
+      "status": "current",
+      "authority": "technical_interface_documentation",
+      "mutability": "editable",
+      "citation": "cite_exact_path_and_revision",
+      "evidence_role": "contract_not_evidence",
+      "rationale": "Rule-classified repository documentation; exact scientific authority depends on referenced DATA/EVID.",
+      "classification_rule": "docs-zone:03-dashboard",
+      "review_required": false
+    },
+    {
+      "path": "docs/03-dashboard/QUICK_NAVIGATION_ARCHITECTURE.md",
+      "domain": "docs",
+      "kind": "dashboard_contract",
+      "status": "current",
+      "authority": "technical_interface_documentation",
+      "mutability": "editable",
+      "citation": "cite_exact_path_and_revision",
+      "evidence_role": "contract_not_evidence",
+      "rationale": "Rule-classified repository documentation; exact scientific authority depends on referenced DATA/EVID.",
+      "classification_rule": "docs-zone:03-dashboard",
+      "review_required": false
+    },
+    {
+      "path": "docs/03-dashboard/REPORT_OWNER_DECISIONS.md",
       "domain": "docs",
       "kind": "dashboard_contract",
       "status": "current",

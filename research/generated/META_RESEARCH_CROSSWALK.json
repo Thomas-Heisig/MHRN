@@ -38,7 +38,7 @@
       "title": "Dimensional Embedding and Propagation Dynamics in Resource-Matched Recurrent Spiking Neural Networks"
     }
   ],
-  "question_count": 127,
+  "question_count": 128,
   "questions": [
     {
       "claim_statuses": {
@@ -1643,6 +1643,35 @@
       "research_question": "RQ-EVAL-006",
       "rq_status": "inconclusive",
       "source_path": "research/registry/questions.empirical.yaml",
+      "stages": []
+    },
+    {
+      "claim_statuses": {},
+      "claims": [],
+      "cross_cuts": [],
+      "direction": null,
+      "direction_status": "unresolved_no_inference",
+      "domain": "Single-neuron numerical precision diagnosis",
+      "evidence_records": [],
+      "experiments": [],
+      "hypotheses": [
+        "H-EVAL-007-A",
+        "H-EVAL-007-B"
+      ],
+      "hypothesis_statuses": {
+        "H-EVAL-007-A": "untested",
+        "H-EVAL-007-B": "untested"
+      },
+      "literature": [
+        "SRC-IZHIKEVICH-2003",
+        "SRC-GERSTNER-2014"
+      ],
+      "manuscript_parts": [],
+      "papers": [],
+      "research_axis": "unclassified",
+      "research_question": "RQ-EVAL-007",
+      "rq_status": "open",
+      "source_path": "research/registry/questions.eval003-precision-v2.yaml",
       "stages": []
     },
     {
