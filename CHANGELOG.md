@@ -8,7 +8,9 @@
 - Preserve the original Alpha.10 scoped source/native-installer security restriction and current scientific history. The previous trusted receipts apply only to their own source; this revision requires fresh exact-source CI and verification. No new formal experiment, evidence, external release, tag or DOI is claimed.
 
 
-## 0.6.0-alpha.10 (unpublished scoped release candidate) - 2027-01-01
+## 0.6.0-alpha.10 (published scoped pre-release) - 2027-01-01
+
+- Published from exact Main/tag 9411537c after successful Main CI 53136502448; public DataCite software version DOI 10.5281/zenodo.25866616 verified. No scientific evidence or unrestricted distribution authority is implied.
 
 - Add optional native associative model blocks with traceable checkpoints and a combined Model Lab/registered experiment workflow; preserve Labor and Playground functionality and separate frozen demonstration from scientific experimentation.
 - Prepare six candidate reference/embodiment adapters without activating their protected protocols, and correct EVAL packet overflow and Brian2 background-thread execution without changing observations or the established negative numerical conformance result.

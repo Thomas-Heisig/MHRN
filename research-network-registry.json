@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated": "2026-12-30",
+  "updated": "2027-01-01",
   "canonical_repository": "https://github.com/Thomas-Heisig/MHRN",
   "author": {
     "name": "Thomas Heisig",
@@ -102,12 +102,12 @@
       "status": "ACTIVE",
       "url": "https://zenodo.org/badge/latestdoi/1335973891",
       "connection_authorized_on": "2026-09-19",
-      "note": "GitHub pre-release v0.6.0-alpha.9 is published and its Zenodo version DOI independently verified; dynamic latestdoi badge resolves latest record.",
+      "note": "GitHub pre-release v0.6.0-alpha.10 is published and its DataCite software version DOI independently verified. Archive bytes are not independently compared.",
       "badge_url": "https://zenodo.org/badge/1335973891.svg",
       "github_repository_id": 1335973891,
-      "release": "v0.6.0-alpha.9",
-      "record_url": "https://zenodo.org/records/25792552",
-      "doi": "10.5281/zenodo.25792552",
+      "release": "v0.6.0-alpha.10",
+      "record_url": "https://zenodo.org/records/25866616",
+      "doi": "10.5281/zenodo.25866616",
       "concept_doi": "10.5281/zenodo.22860682",
       "archive_status": "published_verified"
     },
@@ -115,8 +115,8 @@
       "name": "DataCite",
       "role": "doi_metadata_graph",
       "status": "ACTIVE",
-      "url": "https://api.datacite.org/dois/10.5281/zenodo.25792552",
-      "note": "Alpha.6, .7, .8, .9 and concept DOI findable with verified Heisig, Thomas and ORCID; .9 record registered 2026-12-30T12:36:17Z."
+      "url": "https://api.datacite.org/dois/10.5281/zenodo.25866616",
+      "note": "Alpha.6, .7, .8, .9, .10 and concept DOI findable with verified Heisig, Thomas and ORCID; .10 record registered 2027-01-01T12:29:33Z."
     },
     {
       "name": "OpenAIRE",
@@ -265,6 +265,19 @@
       "source_commit": "cd2f242636b85256c2de35467c7a684fa70f7309",
       "zenodo_route": "https://zenodo.org/records/25792552",
       "doi": "10.5281/zenodo.25792552",
+      "status": "published_verified",
+      "distribution_scope": "scoped_source_native_installer",
+      "global_distribution_authorized": false
+    },
+    {
+      "id": "mhrn-software-alpha10",
+      "kind": "software",
+      "title": "Multi-Scale Homeostatic Recurrence Network (MHRN)",
+      "version": "0.6.0-alpha.10",
+      "canonical_url": "https://github.com/Thomas-Heisig/MHRN/releases/tag/v0.6.0-alpha.10",
+      "source_commit": "9411537cb83c67419003620b800a8afca039dc2c",
+      "zenodo_route": "https://zenodo.org/records/25866616",
+      "doi": "10.5281/zenodo.25866616",
       "status": "published_verified",
       "distribution_scope": "scoped_source_native_installer",
       "global_distribution_authorized": false

@@ -2,11 +2,11 @@
 
 **Canonical active TODO for `develop`; `main` is release-only**
 **Baseline:** `mhrn-core 0.7.0a1` (private development candidate, not released)
-**Published baseline:** `mhrn-core 0.6.0a9`
+**Published baseline:** `mhrn-core 0.6.0a10`
 **Status review:** 2027-01-01
 **Alpha.8 release-blocking backlog:** **0** (historical release baseline)
 **Alpha.9 scoped release-blocking backlog:** **0** (published scoped pre-release; unrestricted global distribution remains blocked)
-**Alpha.10 predecessor:** exact scoped source verification retained; actual publication confirmation remains separate.
+**Alpha.10 predecessor:** released scoped source/native-installer prerelease; exact Main/tag, CI and DataCite software DOI verified.
 **0.7 Alpha.1 candidate:** reviewed optional code grafted; exact current-source QA and trusted refreshed CI receipts pending. Not unrestricted distribution.
 
 Status markers distinguish implementation work from scientific conclusions:
@@ -26,7 +26,8 @@ does not complete follow-on research, human review or production gates.
 
 - [x] Optional accessible workspace navigation, read-only network/Git links, component status, research answer/review separation and restricted model/units validation contract integrated in private candidate.
 - [x] Optional bounded resource observation and prospective EVAL003-V2 runner/authority contract integrated; historical results unchanged.
-- [ ] Verify predecessor publication, graft onto exact tagged Main, complete next-source CI and trusted verification refresh, rebind Clean export, and obtain release approval.
+- [x] Verify predecessor publication and graft onto exact tagged Main.
+- [ ] Complete next-source CI and trusted verification refresh, rebind Clean export, and obtain release approval.
 - [ ] Owner-PC source-specific one-use authorization and actual formal EVAL003-V2 execution; no result or EVID claimed.
 
 ## Current actionable engineering priorities
