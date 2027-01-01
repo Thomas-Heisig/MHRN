@@ -1,0 +1,12 @@
+Git Manager Aliase geladen:
+  - git-manager (PowerShell Version)
+  - git-manager-ps (PowerShell)
+  - git-manager-cmd (Batch)
+Waiting for exact full regression parent PID30952
+Full regression passed: 2929 tests; skips 75
+a0cc925c675fd709f116d3de16783eae045e89c550a39d1b115ab8080f94eb1f
+Fresh corrected one-use freeze SHA256 a0cc925c675fd709f116d3de16783eae045e89c550a39d1b115ab8080f94eb1f; identical protocol SHA d38c3fabe00392e8e58915dd339040bbcac0ddcfeb48499e919dd8fc42478749
+Read-only monitor PID 35008
+Corrected D03 run PID 11588
+Opened real local read-only progress in Edge.
+D03 process exited; result must be independently reviewed.

@@ -1,0 +1,102 @@
+{
+  "classification": "LOCAL_DIAGNOSTIC_DATA_CANDIDATE_REQUIRES_REVIEW",
+  "controls_ok": true,
+  "result": "SUPPORTS_BOUNDED_TRANSMISSION_LIMIT_HYPOTHESIS",
+  "primary_gain": 256,
+  "nominal_any_output_by_seed": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "primary_any_output_by_seed": [
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8
+  ],
+  "paired_exact_one_sided_p": 0.000244140625,
+  "evidence_promoted": false,
+  "learning_claim": false,
+  "source_commit": "c29bba924ad179aa61e5390047adc3369c24672b",
+  "frozen_sha256": "a0cc925c675fd709f116d3de16783eae045e89c550a39d1b115ab8080f94eb1f",
+  "raw_files": [
+    {
+      "path": "seed-95201.jsonl.gz",
+      "sha256": "73c4d196539e54b1eda62c3387afb16a3a178d76afb5ddaef860971812c76830",
+      "bytes": 94102
+    },
+    {
+      "path": "seed-95202.jsonl.gz",
+      "sha256": "b2fb369786d972a56c386052c0d5568fa0e688a6981784c4e4767191d3223f27",
+      "bytes": 93041
+    },
+    {
+      "path": "seed-95203.jsonl.gz",
+      "sha256": "a2d268c0096ac1714489913f3a9327042e6431449ef11aa332fc57cbee40d05f",
+      "bytes": 93308
+    },
+    {
+      "path": "seed-95204.jsonl.gz",
+      "sha256": "7f83317d60a4125edd77a2ad4c5676232a2bf12ae65abbf152a8e1b47d3f527b",
+      "bytes": 93227
+    },
+    {
+      "path": "seed-95205.jsonl.gz",
+      "sha256": "898ddf9ef1991c55aa522a890a2f5437d8bf663b579c17ab8ca7324da9c09c4d",
+      "bytes": 92738
+    },
+    {
+      "path": "seed-95206.jsonl.gz",
+      "sha256": "b2b9c63ddce2cfa151336041d5a8ef97aa3274da54a0b5fa24f6b65dc0ff3c10",
+      "bytes": 92905
+    },
+    {
+      "path": "seed-95207.jsonl.gz",
+      "sha256": "56fdfe3f4c04a2c7f0cce9c213b2611a4fee44dddc02be4836fd74a1e2823d32",
+      "bytes": 92317
+    },
+    {
+      "path": "seed-95208.jsonl.gz",
+      "sha256": "4940e2fe2ee9caa0f64ee3e5989c596ff18e37a1bec8da5359da67d6d0e6e30a",
+      "bytes": 93832
+    },
+    {
+      "path": "seed-95209.jsonl.gz",
+      "sha256": "d2732bf5d40040c1a8ecee6691af33659aa277dab88842d2a46a04d39a3b3eab",
+      "bytes": 93819
+    },
+    {
+      "path": "seed-95210.jsonl.gz",
+      "sha256": "d1b89d52d4e4452fe7f6e42bd4a7d98155de922d374f1546d4cde5d3feeda317",
+      "bytes": 91139
+    },
+    {
+      "path": "seed-95211.jsonl.gz",
+      "sha256": "ad33a65755cf04fc6df55a51820ad53d77eee1997f99fa17398770ac7ead0acb",
+      "bytes": 92071
+    },
+    {
+      "path": "seed-95212.jsonl.gz",
+      "sha256": "ad9ee46108e19b41f7792c35ec5f5e60c1f74873d22b5d120f1b81852eb7c253",
+      "bytes": 91343
+    }
+  ],
+  "episodes": 2640
+}

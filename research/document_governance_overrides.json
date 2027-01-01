@@ -1190,6 +1190,15 @@
       "citation": "cite_source_commit_exact_artifact_hash",
       "evidence_role": "engineering_verification_not_scientific_evidence",
       "rationale": "Exact local QA and raw engineering traces; pending final integration, no DATA/EVID or release."
+    },
+    "research/reports/d03-gain-diagnostic-fix01-20270102": {
+      "kind": "local_measurement_archive",
+      "status": "archive",
+      "authority": "source_bound_local_research_artifact",
+      "mutability": "immutable_originals_with_append_only_reviews",
+      "citation": "cite_exact_run_manifest_SHA_and_artifact",
+      "evidence_role": "bounded_positive_diagnostic_data_candidate_not_accepted_evidence",
+      "rationale": "Prospectively fixed corrected D03 complete diagnostic; exact independent technical recount, 12 seeds and 2640 episodes. Primary bounded transmission diagnostic supported, gain16 descriptive, no human review or EVID."
     }
   }
 }
