@@ -1118,6 +1118,15 @@
       "status": "archive",
       "rationale": "Open 15000-row paired trace and 787 ordered events validated against original Brian2 observations. Existing negative result retained.",
       "citation": "cite_original_experiment_manifest_and_export_hash"
+    },
+    "research/reports/hardware-acceptance-76fec100-20270101": {
+      "kind": "engineering_verification_artifact",
+      "status": "archive",
+      "authority": "engineering_verification",
+      "mutability": "immutable_originals_with_append_only_reviews",
+      "citation": "cite_source_commit_exact_artifact_hash",
+      "evidence_role": "engineering_verification_not_scientific_evidence",
+      "rationale": "Full CPU regression and physical RTX3060 Wave-4, recurrent plasticity, Builder D3c and FE3 bounded acceptance. Original logs and reports preserved; canonical learning not claimed."
     }
   }
 }

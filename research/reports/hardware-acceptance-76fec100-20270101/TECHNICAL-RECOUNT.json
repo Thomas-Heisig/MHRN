@@ -1,0 +1,69 @@
+{
+  "classification": "ENGINEERING_VERIFICATION_NOT_DATA_OR_EVID",
+  "source_commit": "76fec1004110a4db4bee16ee0c109349b380e74b",
+  "test_suite": {
+    "tests": 2963,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 75,
+    "passed": 2888,
+    "elapsed_s": 283.79
+  },
+  "physical_engineering": {
+    "wave4_d1_d2": 1,
+    "recurrent_plasticity_python_cases": 24,
+    "builder_bridge_cases": 3,
+    "fe3_trajectory_records": 3,
+    "fe3_cpu_self_repeats": 10,
+    "manifest_exact": "e0356fcfafb5b9af37b080754ba00877f60c662243a262a3bc348e310c092e35",
+    "trajectory_sha256": "8250377edb28756a8b81084984cec22dc7fa2b10a8fc67d83a4ba30ef7c1f8f0",
+    "input_sha256": "96161b941ab6999822913993ba59bc6ed536c520e8d3b2956acc4177ddac9f51"
+  },
+  "source_blob_sha256": {
+    "scripts/run_cuda_hardware_acceptance.py": "ce574c0c19ba7661ca5ccbbf11403d2fb79629455d0ad1718d6eaf6bf5b34d1b",
+    "scripts/run_fe_acceptance.py": "90c9427dff3e2d3e71206e2f448ad55f0c33814061611467a53ec6755e34c7e1",
+    "research/verification/frozen_environment/FE3_DETERMINISTIC_TARGET_V1.json": "a66e39cc51907328fe820e8a5b8d75436ee17556cd9aa4dd1aa9b7be0248fcec",
+    "tests/test_cuda_wave4_backend.py": "aa0dfc2e04ded5b17038375a387f1095aa1c38e2be2fd20332ab3d211fc867a8",
+    "tests/test_playground_cuda_recurrent.py": "eb4de739e7f2a564f2ff2bd2353e0bd49f808378db2545da5b9a317aa8dfd368",
+    "tests/test_playground_cuda_plasticity.py": "f466d33e0448f06641daf41f8b2eedd95a33ce0f334c2f1405a53af654d35ff1",
+    "tests/test_playground_cuda_builder.py": "a213409ab4dc637915fb0671b2c9c5adda242d3fd92e788e3e035465b232f966"
+  },
+  "files": [
+    {
+      "file": "HARDWARE_ACCEPTANCE_2027-01-01.json",
+      "size": 7068,
+      "sha256": "d802df7c8d9e8028440f3c2023a8829768af1808ecd3db0f0e9254893b576639"
+    },
+    {
+      "file": "HARDWARE_ACCEPTANCE_2027-01-01.md",
+      "size": 657,
+      "sha256": "655aa11411e98ff9cb6481c7ef6fa891973389e63bd9585a2ae73b8d7996cd1e"
+    },
+    {
+      "file": "stdout.log",
+      "size": 14643,
+      "sha256": "e0ce0e90bc2f4c86cf74ad84799e4a2ec86eb017fe538cfae77279962b98cd31"
+    },
+    {
+      "file": "stderr.log",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "pytest-76fec100.out.log",
+      "size": 8272,
+      "sha256": "2bc3efe1fa16746a0d94e8d8852ac91ce8e71f3a10d4b4aca21b7b500c915d0b"
+    },
+    {
+      "file": "pytest-76fec100.err.log",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "pytest-76fec100.junit.xml",
+      "size": 416889,
+      "sha256": "5c13677d46583b8c943b2830c09262e70ae5c3f29e1c9fa814ca1e5aecbba7ab"
+    }
+  ],
+  "limitations": "Source clean at regression and physical acceptance start; subsequently only unrelated configurator draft files edited. Canonical learning semantics and PAN hyperstate out of scope; no speedup, no scientific result, no claim of external replication. Full CI still pending."
+}

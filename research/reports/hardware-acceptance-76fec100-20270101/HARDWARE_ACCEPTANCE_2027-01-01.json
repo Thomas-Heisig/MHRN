@@ -1,0 +1,166 @@
+{
+  "builder_d3c_bridge": "PASS",
+  "classification": "CUDA_HARDWARE_ACCEPTANCE_REPORT",
+  "execution_fingerprint_rule": "BACKEND_IDENTITY_IS_PROVENANCE; CPU/CUDA FINGERPRINTS DIFFER",
+  "fe3_manifest": "C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\dashboard-signal-integration-0ed7\\research\\verification\\frozen_environment\\FE3_DETERMINISTIC_TARGET_V1.json",
+  "frozen_environment_fe3": "PASS",
+  "full_fe3_accepted": true,
+  "gpu_identity": "NVIDIA GeForce RTX 3060, 610.88",
+  "kernel_semantics_changed": false,
+  "limitations": {
+    "canonical_learning_contract": false,
+    "evidence": false,
+    "pan_hyperstate": false,
+    "scientific_data": false,
+    "speedup_claim": false
+  },
+  "passed": true,
+  "results": [
+    {
+      "command": [
+        "F:\\MHRN-runtime-20261230\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "-v",
+        "--tb=short",
+        "tests/test_cuda_wave4_backend.py::test_physical_cpu_cuda_cross_backend_d1_d2_parity"
+      ],
+      "label": "WAVE4_D1_D2",
+      "passed": true,
+      "returncode": 0
+    },
+    {
+      "command": [
+        "F:\\MHRN-runtime-20261230\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "-v",
+        "--tb=short",
+        "tests/test_playground_cuda_recurrent.py",
+        "tests/test_playground_cuda_plasticity.py",
+        "-k",
+        "physical"
+      ],
+      "label": "WAVE4_RECURRENT_PLASTICITY_FULL",
+      "passed": true,
+      "returncode": 0
+    },
+    {
+      "command": [
+        "F:\\MHRN-runtime-20261230\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "-v",
+        "--tb=short",
+        "tests/test_playground_cuda_builder.py::test_full_pan_builder_hardware_d3"
+      ],
+      "label": "BUILDER_D3C_BRIDGE",
+      "passed": true,
+      "returncode": 0
+    },
+    {
+      "command": [
+        "F:\\MHRN-runtime-20261230\\Scripts\\python.exe",
+        "-m",
+        "scripts.run_fe_acceptance",
+        "--manifest",
+        "C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\dashboard-signal-integration-0ed7\\research\\verification\\frozen_environment\\FE3_DETERMINISTIC_TARGET_V1.json",
+        "--require-cuda"
+      ],
+      "label": "FROZEN_ENVIRONMENT_FE3_CPU_CUDA_D3C",
+      "passed": true,
+      "report": {
+        "classification": "FROZEN_ENVIRONMENT_ACCEPTANCE_REPORT",
+        "cuda_d3": "PASS",
+        "manifest_sha256": "e0356fcfafb5b9af37b080754ba00877f60c662243a262a3bc348e310c092e35",
+        "mode": "FE-3",
+        "passed": true,
+        "results": [
+          {
+            "all_trace_digests_exact": true,
+            "classification": "FROZEN_ENVIRONMENT_ENGINEERING_VERIFICATION",
+            "manifest_sha256": "e0356fcfafb5b9af37b080754ba00877f60c662243a262a3bc348e310c092e35",
+            "passed": true,
+            "record_count": 3,
+            "repeats": 10,
+            "scientific_evidence": false,
+            "stage": "FE-2",
+            "trace_sha256": "f7b5339da1874a851ddbae86a703055929a57ee6f2d024e356f16c823b5cac61"
+          },
+          {
+            "classification": "FROZEN_ENVIRONMENT_ENGINEERING_VERIFICATION",
+            "cuda_d3": "PENDING_PHYSICAL_CLOSED_LOOP_ADAPTER",
+            "network_d1_d2": "NOT_IN_SCOPE",
+            "parity": {
+              "candidate_fingerprint": "f7b5339da1874a851ddbae86a703055929a57ee6f2d024e356f16c823b5cac61",
+              "empty_evidence": false,
+              "frozen_environment_contract": "mhrn-frozen-environment-v1",
+              "manifest_exact": true,
+              "mode_exact": true,
+              "parity_class": "D3c",
+              "passed": true,
+              "record_count_candidate": 3,
+              "record_count_reference": 3,
+              "records_exact": true,
+              "reference_fingerprint": "f7b5339da1874a851ddbae86a703055929a57ee6f2d024e356f16c823b5cac61",
+              "scientific_evidence": false
+            },
+            "passed": true,
+            "scientific_evidence": false,
+            "scope": "D3C_ENVIRONMENT_TRAJECTORY_CPU_SELF_CONTROL",
+            "stage": "FE-3-CPU-SELF"
+          },
+          {
+            "candidate": {
+              "backend_name": "cuda",
+              "backend_version": "wave4-bounded-replay-v1",
+              "execution_fingerprint": "df7037e10d7acf2844d45568806ad7a89c888358b356d10ef6647c8e20e1c58d",
+              "final_state_digest": "9b004941be5305520d41b9045628cb0e283fa134b84a1b286de4ea93222d851d",
+              "input_fingerprint": "96161b941ab6999822913993ba59bc6ed536c520e8d3b2956acc4177ddac9f51",
+              "manifest_sha256": "e0356fcfafb5b9af37b080754ba00877f60c662243a262a3bc348e310c092e35",
+              "trace_sha256": "8250377edb28756a8b81084984cec22dc7fa2b10a8fc67d83a4ba30ef7c1f8f0"
+            },
+            "classification": "FROZEN_ENVIRONMENT_ENGINEERING_VERIFICATION",
+            "execution_fingerprint_rule": "BACKEND_IDENTITY_IS_PROVENANCE; CPU/CUDA FINGERPRINTS ARE EXPECTED TO DIFFER",
+            "execution_fingerprints_equal": false,
+            "live_input_fingerprint_exact": true,
+            "manifest_sha256": "e0356fcfafb5b9af37b080754ba00877f60c662243a262a3bc348e310c092e35",
+            "network_d1_d2": "SEPARATE_WAVE4_ACCEPTANCE",
+            "parity": {
+              "candidate_fingerprint": "8250377edb28756a8b81084984cec22dc7fa2b10a8fc67d83a4ba30ef7c1f8f0",
+              "empty_evidence": false,
+              "frozen_environment_contract": "mhrn-frozen-environment-v1",
+              "manifest_exact": true,
+              "mode_exact": true,
+              "parity_class": "D3c",
+              "passed": true,
+              "record_count_candidate": 3,
+              "record_count_reference": 3,
+              "records_exact": true,
+              "reference_fingerprint": "8250377edb28756a8b81084984cec22dc7fa2b10a8fc67d83a4ba30ef7c1f8f0",
+              "scientific_evidence": false
+            },
+            "passed": true,
+            "reference": {
+              "backend_name": "cpu-reference",
+              "backend_version": "wave4-scalar-reference-v1",
+              "execution_fingerprint": "f6feb6d26d1bf05fd46f1c654b7f4be65ac13fe20c4da63c1673ece3e8dfb766",
+              "final_state_digest": "b2b1e97b47d67af8d77193238aeb3e68a1d7aa668a29d63ad99334d3e6ac5c65",
+              "input_fingerprint": "96161b941ab6999822913993ba59bc6ed536c520e8d3b2956acc4177ddac9f51",
+              "manifest_sha256": "e0356fcfafb5b9af37b080754ba00877f60c662243a262a3bc348e310c092e35",
+              "trace_sha256": "8250377edb28756a8b81084984cec22dc7fa2b10a8fc67d83a4ba30ef7c1f8f0"
+            },
+            "scientific_evidence": false,
+            "scope": "CANONICAL_FROZEN_ENVIRONMENT_LIVE_BACKEND_D3C",
+            "stage": "FE-3-CPU-CUDA-D3C",
+            "trajectory_sha256_exact": true
+          }
+        ],
+        "scientific_evidence": false
+      },
+      "returncode": 0
+    }
+  ],
+  "scientific_evidence": false,
+  "wave4_physical": "PASS"
+}
