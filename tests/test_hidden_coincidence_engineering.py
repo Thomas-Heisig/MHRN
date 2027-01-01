@@ -2,22 +2,24 @@
 
 import pytest
 
-from scripts.examples.native_logic.hidden_coincidence_engineering import (
+from src.playground.native_hidden_coincidence import (
     EDGE_COUNT,
     HIDDEN_EDGES,
     HIDDEN_POPULATION,
     OUTPUT_EDGES,
+    POPULATION,
     HiddenPolicyState,
+    NativeStimulus,
     build_circuit,
     commit,
+    describe_circuit,
     feedback,
     initialize,
 )
-from scripts.examples.native_logic.native_logic_gate import POPULATION, Stimulus
 
 
 def stimulus(a, b, left=(0,) * POPULATION, right=(0,) * POPULATION):
-    return Stimulus(a, b, left, right)
+    return NativeStimulus(a, b, left, right)
 
 
 @pytest.mark.parametrize("a,b", [(0, 0), (0, 1), (1, 0), (1, 1)])
@@ -91,3 +93,30 @@ def test_episode_checkpoint_preserves_weight_order_and_rng():
     )
     assert first.commitment == second.commitment
     assert feedback(first, 0.0) == feedback(second, 0.0)
+
+
+def test_native_graph_trace_reports_actual_core_state_and_coordinates():
+    ep = commit(initialize(12345), stimulus(1, 0), explore=False, learning=False)
+    graph = describe_circuit(ep.circuit)
+    assert len(graph["neurons"]) == 38
+    assert len(graph["synapses"]) == EDGE_COUNT
+    assert {node["role"] for node in graph["neurons"]} == {
+        "sensor",
+        "coincidence",
+        "output",
+    }
+    trace = ep.commitment
+    assert (
+        len(trace.voltage_trace)
+        == len(trace.adaptation_trace)
+        == len(trace.current_trace)
+        == 12
+    )
+    assert all(
+        len(row) == 38
+        for row in trace.voltage_trace + trace.adaptation_trace + trace.current_trace
+    )
+    assert trace.voltage_trace[-1] == tuple(
+        ep.circuit.network.neurons[nid].v for nid in trace.neuron_ids
+    )
+    assert sum(trace.current_trace[0]) == 8 * 400
