@@ -42,7 +42,7 @@ def test_current_release_matches_canonical_published_version() -> None:
         from scripts.security.pillow_backport.check_release_profile import check
 
         check(ROOT, True)
-    else:
+    elif current["version"] == "0.6.0-alpha.10":
         assert current["version"] == "0.6.0-alpha.10"
         assert project["version"] == "0.6.0a10"
         assert current["target_tag"] == "v0.6.0-alpha.10"
@@ -61,6 +61,40 @@ def test_current_release_matches_canonical_published_version() -> None:
             == "10.5281/zenodo.25792552"
         )
         assert current["development_state"]["global_release_readiness"] == "not_ready"
+        from scripts.security.pillow_backport.check_release_profile import check
+
+        check(ROOT, True)
+    else:
+        assert current["version"] == "0.7.0-alpha.1"
+        assert project["version"] == "0.7.0a1"
+        assert current["target_tag"] == "v0.7.0-alpha.1"
+        assert current["parent"] == "v0.6.0-alpha.10"
+        assert current["status"] == "release_candidate"
+        assert current["release_blockers"] == len(current["release_blocker_details"])
+        assert current["release_blockers"] > 0
+        assert current["gate"] == "pending"
+        assert current["publish_requested"] is False
+        assert current["source_freeze_commit"] is None
+        assert current["tag"] is None and current["commit"] is None
+        publication = current["publication_state"]
+        assert publication["github_release"] == "not_published"
+        assert publication["zenodo"] == "not_deposited"
+        assert publication["doi"] is None
+        development = current["development_state"]
+        assert development["global_release_readiness"] == "not_ready"
+        assert development["verified_scoped_gate"] == "pending"
+        for key in (
+            "source_freeze_commit",
+            "tested_tree_digest",
+            "verified_develop_ci_run",
+            "verification_refresh_run",
+            "post_merge_ci_run",
+            "tag_commit",
+        ):
+            assert development[key] is None
+        predecessor = development["predecessor_candidate"]
+        assert predecessor["commit"] == "14fca5de113b6f1ffdb17ea8017f1d061910b5fe"
+        assert predecessor["publication"] == "not_verified_in_this_candidate"
         from scripts.security.pillow_backport.check_release_profile import check
 
         check(ROOT, True)

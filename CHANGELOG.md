@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.7.0-alpha.1 (private development candidate; release verification pending) - 2027-01-01
+
+- Add optional task-oriented quick navigation, local favorites/recent entries, real component status, and read-only registered research-network/Git links without hiding existing routes or introducing new polling.
+- Distinguish linked evidence, validated manifests, recorded reviews, source-checked bounded research answers and separate byte-bound report interpretation records; none automatically creates EVID.
+- Add optional validation-only model and units contract, bounded opt-in resource measurements, and prospective EVAL003-V2 precision diagnostic with exact frozen inputs, per-condition resource bounds and a separate one-use local authorization. Prior EVAL003 negative conformance remains unchanged.
+- Preserve the original Alpha.10 scoped source/native-installer security restriction and current scientific history. The previous trusted receipts apply only to their own source; this revision requires fresh exact-source CI and verification. No new formal experiment, evidence, external release, tag or DOI is claimed.
+
+
 ## 0.6.0-alpha.10 (unpublished scoped release candidate) - 2027-01-01
 
 - Add optional native associative model blocks with traceable checkpoints and a combined Model Lab/registered experiment workflow; preserve Labor and Playground functionality and separate frozen demonstration from scientific experimentation.
