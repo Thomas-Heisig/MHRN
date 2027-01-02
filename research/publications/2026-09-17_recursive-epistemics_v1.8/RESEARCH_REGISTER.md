@@ -5523,9 +5523,9 @@ Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry
   "evidence": [],
   "status": "in_progress",
   "answer": {
-    "current": "D01-V2 erreicht im vorab fixierten nativen CPU-SNN für AND, OR und XOR jeweils 576/576 auf Holdout-Reizvarianten. Alle 36 Lerner-Seed-Arme 48/48; Off/Zero/Random-Labels jeweils 0; XOR-Yoked 96/576. Alle primären Abnahmekriterien erfüllt.",
+    "current": "D01-V2: AND/OR/XOR je 576/576. D01-V3 mit 12 neuen Seeds: A und stärkerer Holdout B je AND 564/576, OR/XOR 576/576; AND-Seed 41308 nur 36/48. Gesamtprimärkriterium verfehlt; XOR alle vier Kontrollen Holm-p 0,00097656 (A), 0,00146484 (B). Begrenzter Transfer einer vorstrukturierten Architektur, keine autonome Merkmalsbildung.",
     "confidence": "low",
-    "limitations": "Native Gewichtsanpassung in einer vorstrukturierten 38-Zellen-Koinzidenzarchitektur; bekannte Wahrheitstabellen-Zeilen, keine autonome Merkmalsbildung oder Denken. Menschliche Review/EVID und externe Replikation offen. Quelle: research/reports/d01v2-factorial-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md"
+    "limitations": "Neue Reizrealisierungen bekannter Wahrheitstabellen, feste Koinzidenztopologie, lokales belohnungsmoduliertes CPU-Lernen. Kein positives V3-Gesamturteil, keine autonome Struktur, keine externe Replikation oder EVID. Menschliche Review offen. Quelle: research/reports/d01v3-topology-transfer-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md"
   },
   "created": "2027-01-02",
   "updated": "2027-01-02"
@@ -5550,9 +5550,9 @@ Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry
   "evidence": [],
   "status": "in_progress",
   "answer": {
-    "current": "D01-V2: selektive Ausgabekanten-Plastizität erhöhte die XOR-Leistung, Holm-p 0,00048828125; nur Ausgabekanten ergaben in beiden Tie-Varianten 576/576. Negative Tie-Penalty allein zeigte keinen positiven Haupteffekt (Holm-p 1,0), bei allen plastischen Kanten deskriptiv schlechter.",
+    "current": "D01-V2: Ausgabekanten-Plastizität positiv (Holm-p 0,00048828), Tie-Penalty allein ohne Vorteil (p=1). V3: XOR Original/output-only 576/576 vs gradgleich zufällig 1/576 (A; Holm-p 0,00146484); Original/all 12/576 deskriptiv. Random/all vs Random/output-only nicht unterschieden (p=1). Keine allgemeine Topologieüberlegenheit.",
     "confidence": "low",
-    "limitations": "Nichtprimäre Varianten bleiben deskriptiv; keine Verallgemeinerung der Maskenwirkung über andere Architektur, Modelle oder Aufgaben. Menschliche Review/EVID offen. Quelle: research/reports/d01v2-factorial-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md"
+    "limitations": "V2 und V3 getrennte Designs; V3 vergleicht feste Topologien und hält Tie-Policy konstant. Keine kausale Zerlegung einzelner Motive oder allgemeine Maskenwirkung. Menschliche Review/EVID offen. Quelle: research/reports/d01v3-topology-transfer-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md"
   },
   "created": "2027-01-02",
   "updated": "2027-01-02"
