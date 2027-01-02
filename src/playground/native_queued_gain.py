@@ -200,6 +200,8 @@ def commit_native_gain(
     voltage_trace: list[tuple[float, ...]] = []
     adaptation_trace: list[tuple[float, ...]] = []
     current_trace: list[tuple[float, ...]] = []
+    delivered_counts: list[int] = []
+    queued_counts: list[int] = []
     gate: dict[str, Any] | None = None
     for tick in range(15):
         if tick == 3:
@@ -211,6 +213,8 @@ def commit_native_gain(
             currents.update(zip(outputs, noise, strict=True))
         net.inject_current_batch(currents)
         step = net.step()
+        delivered_counts.append(step.delivered_events)
+        queued_counts.append(step.queued_events)
         spikes = tuple(step.spike_ids)
         if tick < 4 and step.delivered_events != 0:
             raise ValueError("premature native delivery")
@@ -247,6 +251,8 @@ def commit_native_gain(
             tuple(current_trace),
         ),
     )
+    gate["delivered_counts"] = delivered_counts
+    gate["queued_counts"] = queued_counts
     return episode, gate
 
 
