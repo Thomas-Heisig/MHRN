@@ -1,0 +1,8 @@
+{
+  "artifact_path": "experiments/EXP-LOCAL-CONCEPT-CNS105-20270101/review_request.json",
+  "review_status": "accepted_as_interpretation",
+  "reviewer": "Thomas Heisig",
+  "reviewed_at": "2027-01-02T11:42:44.186513+00:00",
+  "comments": "Express owner decision 'Alle fünf begrenzt akzeptieren' at 2027-01-02T11:42:11+00:00; transcribed by AI assistant, not reviewer authorship or external peer review. Conceptual template generated, audit_complete=false; no native SNN run, human assessment of substantive scientific validity, or scientific EVID. Accepting template boundary only, not completing underlying research question. Private batch confirmation record SHA-256 3fd5a442f1b1768a99c2928d53c1c98ab0462356fb9519d69a578243e399e2fd. No signature, no automatic evidence promotion or publication authorization. Underlying research question remains unresolved unless separately supported.",
+  "artifact_content_digest": "a96464161fdae4133a1e5559b51652aeb10108fa31d1d302f1b166611e1dd58d"
+}
