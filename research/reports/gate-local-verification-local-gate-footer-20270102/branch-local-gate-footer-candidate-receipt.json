@@ -1,0 +1,72 @@
+{
+  "classification": "LOCAL_ENGINEERING_NOT_RELEASE",
+  "candidates": {
+    "research": {
+      "base": "a7523fe729f69cde88f726d0b344d7bee840fc97",
+      "head": "7424303dc4e47b174001784398e8afedbfef0741",
+      "changed_paths": {
+        "src/dashboard/gate_a_receipt.py": "e016d14579f8692b7254e1b45bcc0356f3cc5f156d978c5536de8c2cc5f33be9",
+        "src/dashboard/gate_status.py": "19ef0d803d80e69cd63f027348f6204a1e59227dc65ee758b1a02c6d3ed19a9b",
+        "src/dashboard/static/frontend/components/status-bar.js": "541c40f47cce76a79679213346b5e8088635392fdd43672002b8611d5af96bfa",
+        "src/dashboard/static/index.html": "a7119fc0a0e22a71853e59e78dae081e2e9e1749a73fc39ddf483141b43936ed",
+        "src/dashboard/static/styles.css": "f5b76c2cf7f91aeadf76dd855747a88e378b42f29ce7ebb0524fdcd6d4200914",
+        "tests/browser/local-gate-footer.spec.js": "1baeebb222478c41033501156107188252f6392a20b273722b5dfb1a4f44c27b",
+        "tests/test_dashboard_cockpit.py": "e7769e295d18a2ae11aa9ba4e455453aa14de74266c2eeb5c94d2331b66e30f1",
+        "tests/test_gate_a_node_receipt.py": "e1bcaa4d75f876fe7a87d9481be57cbb0e85088df4c751da10e61a9139d9e334",
+        "tests/test_gate_status.py": "1756fb03d23f436d31f04c535eacf9d8ef3a377f1eeb16ba81b1eb29c324de7f"
+      },
+      "junit_sha256": "264615600030dbb08398c79cbe0ec978fa0e036afa0e17d8352ac76a3f5f29a0",
+      "tests": {
+        "tests": 3112,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 75
+      }
+    },
+    "develop": {
+      "base": "9dc6fa320a0b0d10cb0a2bc31a7a8a9c13b46106",
+      "head": "2f0d484a42578a215000c196109b5fb6ee8b9bce",
+      "changed_paths": {
+        "src/dashboard/gate_a_receipt.py": "e016d14579f8692b7254e1b45bcc0356f3cc5f156d978c5536de8c2cc5f33be9",
+        "src/dashboard/gate_status.py": "19ef0d803d80e69cd63f027348f6204a1e59227dc65ee758b1a02c6d3ed19a9b",
+        "src/dashboard/static/frontend/components/status-bar.js": "541c40f47cce76a79679213346b5e8088635392fdd43672002b8611d5af96bfa",
+        "src/dashboard/static/index.html": "a7119fc0a0e22a71853e59e78dae081e2e9e1749a73fc39ddf483141b43936ed",
+        "src/dashboard/static/styles.css": "f5b76c2cf7f91aeadf76dd855747a88e378b42f29ce7ebb0524fdcd6d4200914",
+        "tests/browser/local-gate-footer.spec.js": "1baeebb222478c41033501156107188252f6392a20b273722b5dfb1a4f44c27b",
+        "tests/test_dashboard_cockpit.py": "e7769e295d18a2ae11aa9ba4e455453aa14de74266c2eeb5c94d2331b66e30f1",
+        "tests/test_gate_a_node_receipt.py": "e1bcaa4d75f876fe7a87d9481be57cbb0e85088df4c751da10e61a9139d9e334",
+        "tests/test_gate_status.py": "1756fb03d23f436d31f04c535eacf9d8ef3a377f1eeb16ba81b1eb29c324de7f"
+      },
+      "junit_sha256": "ff8bd412022733fcef5669167ae0d37b30f2bc51f4adb8d1b23199edbf6abf2b",
+      "tests": {
+        "tests": 3112,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 75
+      }
+    },
+    "main": {
+      "base": "5c62e178528f755743a01af76ef8151fcd4c6939",
+      "head": "d34044e847c24b41410761802a530c90a33ab545",
+      "changed_paths": {
+        "src/dashboard/gate_a_receipt.py": "e016d14579f8692b7254e1b45bcc0356f3cc5f156d978c5536de8c2cc5f33be9",
+        "src/dashboard/gate_status.py": "19ef0d803d80e69cd63f027348f6204a1e59227dc65ee758b1a02c6d3ed19a9b",
+        "src/dashboard/static/frontend/components/status-bar.js": "541c40f47cce76a79679213346b5e8088635392fdd43672002b8611d5af96bfa",
+        "src/dashboard/static/index.html": "a7119fc0a0e22a71853e59e78dae081e2e9e1749a73fc39ddf483141b43936ed",
+        "src/dashboard/static/styles.css": "f5b76c2cf7f91aeadf76dd855747a88e378b42f29ce7ebb0524fdcd6d4200914",
+        "tests/browser/local-gate-footer.spec.js": "1baeebb222478c41033501156107188252f6392a20b273722b5dfb1a4f44c27b",
+        "tests/test_dashboard_cockpit.py": "e7769e295d18a2ae11aa9ba4e455453aa14de74266c2eeb5c94d2331b66e30f1",
+        "tests/test_gate_a_node_receipt.py": "e1bcaa4d75f876fe7a87d9481be57cbb0e85088df4c751da10e61a9139d9e334",
+        "tests/test_gate_status.py": "1756fb03d23f436d31f04c535eacf9d8ef3a377f1eeb16ba81b1eb29c324de7f"
+      },
+      "junit_sha256": "f16f1bea46183fa8c51093368423ec718f9b205fcbb90bb7ba3b71d754474f32",
+      "tests": {
+        "tests": 3112,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 75
+      }
+    }
+  },
+  "all_finished": true
+}

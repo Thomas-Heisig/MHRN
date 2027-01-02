@@ -1,7 +1,7 @@
 {
   "schema_version": 3,
-  "tested_commit": "f400c3534bf8f7f7658b63770ff12b3c26a7e77d",
-  "tested_tree_digest": "95c2dcaf9d36b85c943971ece2bf0f987b90c24e9c0b50b907392fac72890297",
+  "tested_commit": "7424303dc4e47b174001784398e8afedbfef0741",
+  "tested_tree_digest": "a9758747dfd3d63288c96ea6a6ed2f707d5927a91dd8de40317f0f40d75c093a",
   "tree_digest_paths": [
     "src/",
     "configs/",
@@ -12,20 +12,20 @@
   "tree_digest_excludes": [
     "tests/test_baseline.json"
   ],
-  "timestamp": "2027-01-02T09:48:54.114655+00:00",
+  "timestamp": "2027-01-02T10:22:59.444885+00:00",
   "python": "3.13.14",
   "platform": "Windows-11-10.0.26300-SP0",
   "source_unchanged_during_run": true,
   "full_collection": {
     "status": "passed",
-    "collected": 3110,
+    "collected": 3112,
     "collection_errors": 0
   },
   "full_suite": {
     "command": "python -m pytest tests/ -q -ra -p scripts.baseline_nodeids --junitxml=<temporary-report>",
     "status": "passed",
     "exit_code": 0,
-    "passed": 3035,
+    "passed": 3037,
     "failed": 0,
     "errors": 0,
     "skipped": 75,
@@ -111,14 +111,14 @@
   },
   "node_receipt": {
     "schema_version": 1,
-    "tested_commit": "f400c3534bf8f7f7658b63770ff12b3c26a7e77d",
-    "tested_tree_digest": "95c2dcaf9d36b85c943971ece2bf0f987b90c24e9c0b50b907392fac72890297",
-    "scope_digest": "69910844ecae39cf5ee7b38984613874d87aaff5ea68bf4d6dc48ca92abd8b81",
+    "tested_commit": "7424303dc4e47b174001784398e8afedbfef0741",
+    "tested_tree_digest": "a9758747dfd3d63288c96ea6a6ed2f707d5927a91dd8de40317f0f40d75c093a",
+    "scope_digest": "4f5e1879278434e1eb11156cdb8255f343b016d4fc603867c44efddb9ca38643",
     "clean_input": true,
     "source_unchanged_during_run": true,
     "command": "python -m pytest tests/ -q -ra -p scripts.baseline_nodeids --junitxml=<temporary-report>",
     "selection": "complete tests/; no filters or ignored paths",
-    "junit_sha256": "50d4ea75bd561c9200056a6b72f877e6771564c3174aa9870102eb79926812f5",
+    "junit_sha256": "264615600030dbb08398c79cbe0ec978fa0e036afa0e17d8352ac76a3f5f29a0",
     "nodes": [
       {
         "node_id": "tests/test_5d_matched_r2.py::test_exhausted_budget_stops_before_spawning",
@@ -6101,6 +6101,11 @@
         "skip_reason": ""
       },
       {
+        "node_id": "tests/test_gate_a_node_receipt.py::test_local_display_receipt_does_not_authorize_any_canonical_gate",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
         "node_id": "tests/test_gate_a_node_receipt.py::test_malformed_aggregate_baseline_is_unavailable_not_green[42]",
         "outcome": "passed",
         "skip_reason": ""
@@ -6332,6 +6337,11 @@
       },
       {
         "node_id": "tests/test_gate_status.py::test_live_runtime_uses_research_source_key",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_gate_status.py::test_local_summary_keeps_ci_and_release_separate",
         "outcome": "passed",
         "skip_reason": ""
       },
@@ -15672,7 +15682,7 @@
       }
     ]
   },
-  "node_receipt_sha256": "2b136c65cc834215d4db8ad8fcd853d607ce32b1a4af62f645df300ac2b23c67",
+  "node_receipt_sha256": "e33c87b4d6526c7ab64a4be8471cb8db6336b203d58e01e7095e4d921b45c0ee",
   "source_files": {
     "src/__init__.py": "d4338ff560ef4f0b3c7ef71a523cb7ed096448286b8643966ec94af43b8ffb6e",
     "src/acceleration/__init__.py": "9d5d763130bcdf7508bcc01ca025dd7f25d3f06501a6a6d4b76f52bb0f4eddf2",
@@ -15739,8 +15749,8 @@
     "src/dashboard/external_review.py": "007541a2cc63e73c2ef6d3a04ac01909672247fefca014c2b14853da7187c952",
     "src/dashboard/file_manager.py": "cec226343b1b9ad6b9a2ee6e64cf89e76c2ca6582c051fadfe32e3ea00e1cb58",
     "src/dashboard/file_rendering.py": "0720ca37d6cebd3d2072e1f5905921dd1fa3a23c5f342502286512f13f2f2eb8",
-    "src/dashboard/gate_a_receipt.py": "bfe1d087dcd5d08e66ca550b08b7e7597f91e3cea618ddfda71f94711452b64a",
-    "src/dashboard/gate_status.py": "684d18fc34de490f89736bb5d3c2b5eeb519a4bdd5883c1c2eaaa4e7d87cb6d4",
+    "src/dashboard/gate_a_receipt.py": "e016d14579f8692b7254e1b45bcc0356f3cc5f156d978c5536de8c2cc5f33be9",
+    "src/dashboard/gate_status.py": "19ef0d803d80e69cd63f027348f6204a1e59227dc65ee758b1a02c6d3ed19a9b",
     "src/dashboard/health_builder.py": "f48a333cab5b0ecd18f795664688b3b68204387da113040912740b70bc43e6e3",
     "src/dashboard/heatmap_source.py": "a73906a137fa5fcaccf5404538267d0e39acb30258733d761b580a9f06acae72",
     "src/dashboard/integration_status.py": "be5c68b53f2e82b62037afb666fad2a0b9c81c5aadeef6d0a4baf461da40f279",
@@ -15790,7 +15800,7 @@
     "src/dashboard/static/frontend/components/evidence-badge.js": "bfa2e38ca5fa29ce902ae5b13533e84cc0131a4d26a674095762c8f8b79dcd66",
     "src/dashboard/static/frontend/components/help.js": "14d3cc1095654d922595126625e498e8ec66b91e2cb79596a0d3485d1aad8066",
     "src/dashboard/static/frontend/components/notification-center.js": "1be0242fb55ba40db527aae30f06af71791d66ec6c8595586d20e236d3950bbf",
-    "src/dashboard/static/frontend/components/status-bar.js": "7804fa24e1a7c1571bc4971a5a5ef98678c268b49301f0c8ce30c072727f5a1b",
+    "src/dashboard/static/frontend/components/status-bar.js": "541c40f47cce76a79679213346b5e8088635392fdd43672002b8611d5af96bfa",
     "src/dashboard/static/frontend/core/api.js": "db4234501490c13ea9fb0b72e99d156d2ad210fe999cb6b801ffc267d1117ea4",
     "src/dashboard/static/frontend/core/ci-presentation.js": "a22be750eef912ff54cc8939215316e6a231b67aecabd632cc010aa9e989e082",
     "src/dashboard/static/frontend/core/i18n.js": "12da18faf01c09c1131da9a988c5dc4352fe465d074059b1ec6c1bd309be80ce",
@@ -15858,7 +15868,7 @@
     "src/dashboard/static/frontend-architecture.js": "293cecef58fece18332c02cb9af9ec31c1130d3a1bccb1872dc69f71f7378f50",
     "src/dashboard/static/gate-board.js": "06320f62f1b42a7d16742ab6a45eb8fe380afa4ec52e6fb0916d4d6bd2829cce",
     "src/dashboard/static/health-drawer.js": "68821881562a30935ce55ac2569d80028890d94578e82b4d3d4231a6496428c5",
-    "src/dashboard/static/index.html": "78b6e3176872f8ff089fd691f1603a0810422dba44ebac533cd1a8ac3c6e32bd",
+    "src/dashboard/static/index.html": "a7119fc0a0e22a71853e59e78dae081e2e9e1749a73fc39ddf483141b43936ed",
     "src/dashboard/static/learning-studio.js": "847f9f755e33c86f170d6ce628c1697ba4af01e918a2659b7c2d90a8a2128934",
     "src/dashboard/static/msba/index.html": "4d22fccd41de86194d750d93e004dba9b9877f3566f0122ca21418824ca6f010",
     "src/dashboard/static/msba/msba.css": "6ecf867ae352fe878e02ed6989953f0179265d1c7e585fddad84c24655d656d6",
@@ -15887,7 +15897,7 @@
     "src/dashboard/static/speech-reader.js": "b4d585a6c57bb0d58e466e730f5f01588672499c965badb5db7cc1e6a61d38a9",
     "src/dashboard/static/state-store.js": "970d51d6650aa5d7d642b446d54ca084cfec296bc31691ee18f691b05d94a100",
     "src/dashboard/static/structural-proposal-panel.js": "73c730ae3f1906be2bdf183dd006db71606308db64fca3c42da400e78a984800",
-    "src/dashboard/static/styles.css": "9290d65f27b27cf88cfb277e9132a65d270a6b6b9a2180a359c6cb9649997c26",
+    "src/dashboard/static/styles.css": "f5b76c2cf7f91aeadf76dd855747a88e378b42f29ce7ebb0524fdcd6d4200914",
     "src/dashboard/static/visualizations/dynamics.js": "375dad878312b10552b89d0b1683180b8c39bdf3b2889e0ca2a3576ca55250be",
     "src/dashboard/static/visualizations/heatmap.js": "fc2d723b514aa3809253c4e389ea0516805439fbf79c95dd7b6f2b2332c7da54",
     "src/dashboard/static/visualizations/inspector.js": "fe72907a3f4565704e8f41d6afb7e159f8cd5f48bfcf7a59db32437a7fba7b94",
@@ -16329,6 +16339,7 @@
     "tests/browser/eval003-v2-integration.spec.js": "9e7d22d6656a8eacbc49e35e143e6af655c2d7c1e231dc158ba1b8e3e35e2529",
     "tests/browser/experiment-resources.spec.js": "8eda1a220ec928bca5223c1c2803560cb165616a789fdc27b0289a6f09378867",
     "tests/browser/fullstack.spec.js": "f34fbce6bbfed053243ebe179f6d487fce4773f102c34184b1f047339d534828",
+    "tests/browser/local-gate-footer.spec.js": "1baeebb222478c41033501156107188252f6392a20b273722b5dfb1a4f44c27b",
     "tests/browser/model-lab.spec.js": "f762872606515015891b1019f91842a6137086cc84f3d71b8dfd91aa2f11c427",
     "tests/browser/naming.spec.js": "597e5c7c909fcfc0b6576a929bca5eeae5b5ad1d62b4450233e6522397334ed7",
     "tests/browser/nested-routing.spec.js": "239b7cdd38e53fc5da6f226633c58cefb528d7c149dd4996a3158f5faf8252f3",
@@ -16433,7 +16444,7 @@
     "tests/test_dashboard_alpha7.py": "984e4bda3173316396b6785fa768df79b1a0a1bca1e263f704e38dcea9f9bf56",
     "tests/test_dashboard_batch_routes.py": "c9aba5305f00c1e0f2f37a41a64369f097033d94db0adbb29806e6332b406ae0",
     "tests/test_dashboard_cell_model_route_visibility.py": "6853db7d218bebf89a8a1a9ed31f582c2f64bedc4bf226e0215e12ad8135ba50",
-    "tests/test_dashboard_cockpit.py": "d4bdcf3fb1756f65df2d3a2fd043df6e8fadfb80d50eb6f2502400c3bbbf9d0e",
+    "tests/test_dashboard_cockpit.py": "e7769e295d18a2ae11aa9ba4e455453aa14de74266c2eeb5c94d2331b66e30f1",
     "tests/test_dashboard_compatibility_v050a2.py": "d707db06999fe5cbf8aa423e153f3a995821aea6570cdf4844c1d7396938c19d",
     "tests/test_dashboard_completion.py": "aee4084789dc952ec2f158e6fbd61d5a6a8ecaa81a78b47ed7445704040811de",
     "tests/test_dashboard_control_api.py": "5a6167d21bb66ca97c393e4ad9643edda4568914dd2410891c5d35e9aaae96b0",
@@ -16512,9 +16523,9 @@
     "tests/test_functional_completion.py": "6f41060c789ccc99a29ba9ee981b66c3c929c4dd7720fb0786a7e9218b9d54ec",
     "tests/test_fuzzy_lut_config.py": "b217db2ec73ea71072b5f1a02ba165e53d3e32f0917f20396a1f2f62ffa7ab72",
     "tests/test_fuzzy_lut_hierarchy.py": "60a60e98f6a0daeaa5f46a7348d4061845941c9f7a5199147d3e15630c0dc22e",
-    "tests/test_gate_a_node_receipt.py": "5a94db3d3262f893dab29f2a7d2e07ee38de4cef4e942bbc088c2f3b31336e85",
+    "tests/test_gate_a_node_receipt.py": "e1bcaa4d75f876fe7a87d9481be57cbb0e85088df4c751da10e61a9139d9e334",
     "tests/test_gate_frontend_layout.py": "c62e09e1fc969acef54dbf5ed0365702736603bef2c3f2f6dba0ab45ecc445d5",
-    "tests/test_gate_status.py": "a0fe97555ada2fdc473cefb2dec94d4e799d1f3de95671c51fe79460271280e9",
+    "tests/test_gate_status.py": "1756fb03d23f436d31f04c535eacf9d8ef3a377f1eeb16ba81b1eb29c324de7f",
     "tests/test_gateway_runtime.py": "0ae6ec1951ac274936b8b3c690fec98a226d9232ec51ab46f8515282f5ec4fcb",
     "tests/test_gen001_v2_authority.py": "a1653ee5ed89a9be73f2b8da432b7cb8863a7840333bc763698d6b2a0563c613",
     "tests/test_gen001_v2_execution.py": "24c566cfcaf4d0a6dcc3745fe5ca778737ec62294a500baa69fdb9ba3dc2d126",

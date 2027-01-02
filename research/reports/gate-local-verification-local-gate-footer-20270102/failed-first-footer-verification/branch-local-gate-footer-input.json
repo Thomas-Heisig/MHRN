@@ -1,0 +1,14 @@
+{
+  "develop": {
+    "head": "61f00c5455c3d75cb1dcb8273b3f853ab9a38f88",
+    "base": "9dc6fa320a0b0d10cb0a2bc31a7a8a9c13b46106"
+  },
+  "main": {
+    "head": "5164f97d71560d75c2f13ec20cacf32cdc5c5691",
+    "base": "5c62e178528f755743a01af76ef8151fcd4c6939"
+  },
+  "research": {
+    "head": "06d06163e2a330459c33c7ae6f664491af614807",
+    "base": "a7523fe729f69cde88f726d0b344d7bee840fc97"
+  }
+}

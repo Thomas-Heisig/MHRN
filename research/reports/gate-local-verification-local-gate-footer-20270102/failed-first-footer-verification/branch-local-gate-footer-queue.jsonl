@@ -1,0 +1,3 @@
+{"stage": "research-integration", "status": "complete", "detail": "06d06163e2a330459c33c7ae6f664491af614807", "utc": "2027-01-02T10:04:41.301091+00:00"}
+{"stage": "local-gate-footer-research-06d06163", "status": "started", "detail": "", "utc": "2027-01-02T10:04:41.301388+00:00"}
+{"stage": "queue", "status": "failed", "detail": "RuntimeError('local-gate-footer-research-06d06163 exit=1')", "utc": "2027-01-02T10:12:18.495894+00:00"}

@@ -1,0 +1,14 @@
+{
+  "branch-local-gate-footer-input.json": "5b8dc8ababdfe0c0bc74b6ff63b8543e8525a8223873a6107c30823327de4693",
+  "branch-local-gate-footer-queue.jsonl": "9cf5e4c2bd4c380af06a19575a01721b32693b0aab2307872f3d2f6594639741",
+  "branch-local-gate-footer-queue.py": "580fce68be4d60695a3f8c42869732c67ba16235042f09db9d3c8c8873727258",
+  "branch-local-gate-footer-queue.stderr.log": "7dc43f90afbfa69c501e3f58167b1eebb20aa6db61a3ce776a8579344a3bd159",
+  "local-gate-footer-research-06d06163.err.log": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6",
+  "local-gate-footer-research-06d06163.junit.xml": "365ecc18b06ab3ab99f6720b47dc2d53a14aedd2e70563726aaa3da06050bddd",
+  "local-gate-footer-research-06d06163.out.log": "669e16c7c7dfecbf7d98c4edc562b5f2ef6079080073d3c170000a6264e5490d",
+  "tests/test_baseline.json": "8bafc214d9e22f8d0b47f0eee6267dcbb17808e996d5aa58fa8cd40d7effd2fd",
+  "research/generated/verification/restore_determinism.json": "010e7172466dec7f9c8d8d17e86330a6ec91bc50c9661e4b442e19909cea9543",
+  "research/generated/verification/single_listener.json": "bffa78efb3b0c7dc26bd439af961d4aef1b577818a117630c5d82c0d1701c36c",
+  "research/generated/verification/structural_e2e.json": "76f98f3af283e6009c59d2dbc67fa257adc5beeec4efa6d9e79fa4bf3fd30d07",
+  "research/generated/verification/structural_live_loop.json": "fbd85b827badc2de9598c3b0cdf408c6ff17fb089d978a169a68ac497aa80490"
+}

@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "C:\Users\T_hei\MHRN-Alpha7-Git-QA-20270101\overnight-qa-20270101\branch-local-gate-footer-queue.py", line 28, in <module>
+    if name=='research':execute(prefix,root,['scripts/generate_baseline.py','--junit-output',str(junit)])
+                        ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\T_hei\MHRN-Alpha7-Git-QA-20270101\overnight-qa-20270101\branch-local-gate-footer-queue.py", line 11, in execute
+    if x.returncode:raise RuntimeError(f'{name} exit={x.returncode}')
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: local-gate-footer-research-06d06163 exit=1
