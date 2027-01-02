@@ -4288,7 +4288,7 @@ Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry
 
 ## RQ-EPI-101
 
-Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.cognition.yaml](../../registry/questions.cognition.yaml), JSON-Pointer `/17`.
+Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry/questions.cognition.yaml](../../registry/questions.cognition.yaml), JSON-Pointer `/17`.
 
 ```json
 {
@@ -4303,14 +4303,14 @@ Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questi
     "H-EPI-101-A"
   ],
   "evidence": [],
-  "status": "open",
+  "status": "in_progress",
   "answer": {
-    "current": null,
-    "confidence": "none",
-    "limitations": "A completeness check cannot authenticate external people or establish the underlying scientific claim"
+    "current": "Die Trennung funktioniert für geprüfte technische Schranken: Kandidaten können sich nicht selbst akzeptieren; fehlerhafte Quellenbindung, fehlendes Review oder manipulierte öffentliche Metadaten werden abgewiesen. Externe Replikation bleibt ausdrücklich offen.",
+    "confidence": "low",
+    "limitations": "Nur exakte Engineering-Fixtures, keine kausale Studie zirkulärer Freigabe und keine Authentifikation externer Prüfer. 19 historische EVID, davon 16 ohne explizites Review, bleiben ein eigener Altbestand; elf neue DATA-Kandidaten ohne automatische Promotion. Keine EVID für diese Hypothese. Quellen: research/reports/rq-governance-boundaries-20270102/ANSWER-SOURCES.json."
   },
   "created": "2026-09-07",
-  "updated": "2026-09-07"
+  "updated": "2027-01-02"
 }
 ```
 
@@ -4371,7 +4371,7 @@ Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questi
 
 ## RQ-EPIST-002
 
-Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.yaml](../../registry/questions.yaml), JSON-Pointer `/32`.
+Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry/questions.yaml](../../registry/questions.yaml), JSON-Pointer `/32`.
 
 ```json
 {
@@ -4384,14 +4384,14 @@ Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questi
     "H-EPIST-002-A"
   ],
   "evidence": [],
-  "status": "open",
+  "status": "in_progress",
   "answer": {
-    "current": null,
-    "confidence": "none",
-    "limitations": "Die historischen Korrekturfaelle motivieren das Design, sind aber keine konfirmatorische Evidenz fuer einen kausalen Governance-Nutzen. Das Vergleichsprotokoll ist noch nicht praeregistriert oder autorisiert."
+    "current": "Ein technischer und deskriptiver Zwischenbefund: Quellen-, Review- und Freeze-Kontrollen weisen ungültige oder nicht autorisierte Freigaben ab. Am 02.01. bleiben 19 historische EVID unverändert, EVID17 zurückgezogen und elf neue Kandidaten getrennt.",
+    "confidence": "low",
+    "limitations": "Keine prospektive randomisierte Vergleichsstudie zur Häufigkeit epistemischer Fehlklassifikation; keine kausale Wirksamkeit des Governance-Systems oder externe Validierung. Die elf neuen Kandidaten besitzen keine neue menschliche Review-Entscheidung. Kein neuer EVID. Quellen: research/reports/rq-governance-boundaries-20270102/ANSWER-SOURCES.json."
   },
   "created": "2026-09-19",
-  "updated": "2026-09-19"
+  "updated": "2027-01-02"
 }
 ```
 
@@ -7199,7 +7199,7 @@ Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry
 
 ## RQ-WEL-101
 
-Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.cognition.yaml](../../registry/questions.cognition.yaml), JSON-Pointer `/19`.
+Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry/questions.cognition.yaml](../../registry/questions.cognition.yaml), JSON-Pointer `/19`.
 
 ```json
 {
@@ -7214,14 +7214,14 @@ Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questi
     "H-WEL-101-A"
   ],
   "evidence": [],
-  "status": "open",
+  "status": "in_progress",
   "answer": {
-    "current": null,
-    "confidence": "none",
-    "limitations": "This revision tests launch boundaries, not a complete live-process safe-state controller"
+    "current": "Teilweise technisch: HOLD, REVIEW_REQUIRED, unbekannter Zustand sowie fehlende oder fehlerhafte installierte Ethik-Konfiguration blockieren neue Starts; generischer Fallback für die Welfare-Frage und ungeprüfte EVID-Promotion werden abgewiesen.",
+    "confidence": "low",
+    "limitations": "Geprüfte Start- und Freigabegrenzen, kein Beweis der sicheren Pause, Isolation oder des Stopps eines bereits aktiven lernenden Prozesses. Kein Welfare-Experiment, keine Aussage über Empfindungsfähigkeit oder allgemeine Sicherheit. Keine DATA/EVID. Quellen: research/reports/rq-governance-boundaries-20270102/ANSWER-SOURCES.json."
   },
   "created": "2026-09-07",
-  "updated": "2026-09-07"
+  "updated": "2027-01-02"
 }
 ```
 
