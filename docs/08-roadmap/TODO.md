@@ -35,6 +35,32 @@ does not complete follow-on research, human review or production gates.
 - [ ] Execute the prioritized [scientific improvement programme](SCIENTIFIC_IMPROVEMENT.md) with external replication, reference calibration, prior art, portability and evidence-validation acceptance criteria.
 - [ ] Extend the [initial observation API](../03-dashboard/OBSERVATION_API.md) after contract and authorization verification.
 
+## 2027-01-02 Browser usability audit acceptance
+
+The 77-route owner-PC walkthrough identified 15 independent improvement
+areas. Scores are subjective usability ratings, not percentages of
+scientific maturity. The intended target is at least 9/10 for each
+usable work area; do not mark the audit accepted until the integrated
+local build is retested visibly. Missing real hardware, data, or
+scientific evidence must remain explicitly unavailable, not be replaced
+with synthetic success.
+
+- [ ] UI-01: Header, footer and cockpit agree on the same fresh runtime receipt after start/stop and route change; independent controller probes are timestamped.
+- [ ] UI-02: Structural heatmap consumes real measured journal values and reports coordinate coverage and unavailable sources.
+- [ ] UI-03: Engineering readiness, linked EVID, empirical and independent replication status are clearly separate; historical scientific snapshots are dated.
+- [ ] UI-04: Snapshot list uses actual B5D metadata and sizes; invalid entries remain identifiable and loading is a separate action.
+- [ ] UI-05: Embodiment reports actual connection and environment adapter status with concrete setup guidance; isolated closed-loop operation is separately verified.
+- [ ] UI-06: Cognition displays memory/world-model provenance from the actual configured experience engine or an explicit unavailable reason.
+- [ ] UI-07: Playground execution summaries display actual metrics and units; missing values are not zero, raw data remains available and comparison does not apply settings.
+- [ ] UI-08: Visible light/dark contrasts, focus, footer readability and mobile layout pass the integrated browser regression.
+- [ ] UI-09: Displayed projection method, axes, sample, and tick refer to actual captured data; no hidden non-linear job or false clustering interpretation.
+- [ ] UI-10: Local chat answers the actual query and identifies its data source; external Web search requires explicit per-request consent.
+- [ ] UI-11: Published release is derived from the exact published registry, candidate separated, active tasks and historical milestone state remain distinct.
+- [ ] UI-12: Keep useful existing views and shared controls, offer a legible task path and avoid duplicated or conflicting parameter/result displays.
+- [ ] UI-13: Reader index, chapter navigation, return and simple introduction work; unreviewed easy-language versions remain clearly planned.
+- [ ] UI-14: Beginner/expert navigation resets scroll/focus deliberately and can replay actual archived data, without fabricated live activity.
+- [ ] UI-15: CUDA diagnostics provide actual driver/toolkit state and checksum-valid dated technical receipts, distinguish exact source and historical outcomes; full native CPU/CUDA equivalence remains a separately verified engineering/scientific task.
+
 ## Current actionable engineering priorities
 
 The next work is bounded by separate freeze, authorization and review gates:
