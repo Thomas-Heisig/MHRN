@@ -1,0 +1,22 @@
+src\core\dirty_snapshot_cache.py:43: error: Argument 1 to "__init__" of "set"
+has incompatible type "set[int]"; expected "Iterable[_T]"  [arg-type]
+            super().__init__(values)
+                             ^~~~~~
+src\core\dirty_snapshot_cache.py:43: error: Argument 1 to "__init__" of "set"
+has incompatible type "set[tuple[int, int]]"; expected "Iterable[_T]" 
+[arg-type]
+            super().__init__(values)
+                             ^~~~~~
+src\core\dirty_snapshot_cache.py:44: error: Need type annotation for
+"_snapshot"  [var-annotated]
+            self._snapshot = SortedSetSnapshot[_T]()
+                             ^~~~~~~~~~~~~~~~~~~~~~~
+src\core\dirty_snapshot_cache.py:47: error: Returning Any from function
+declared to return "Iterator[int]"  [no-any-return]
+            return iter(self._snapshot.snapshot(self))
+            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src\core\dirty_snapshot_cache.py:47: error: Returning Any from function
+declared to return "Iterator[tuple[int, int]]"  [no-any-return]
+            return iter(self._snapshot.snapshot(self))
+            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Found 5 errors in 1 file (checked 406 source files)

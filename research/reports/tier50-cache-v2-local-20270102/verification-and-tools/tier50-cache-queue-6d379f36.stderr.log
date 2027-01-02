@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "C:\Users\T_hei\MHRN-Alpha7-Git-QA-20270101\overnight-qa-20270101\tier50-cache-queue-6d379f36.py", line 32, in <module>
+    current=env['PYTHONPATH'];env['PYTHONPATH']=str(q/'lint-tooling');execute('tier50-cache-6d379f36-'+name,['-m',module,*args],900);env['PYTHONPATH']=current
+                                                                      ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\T_hei\MHRN-Alpha7-Git-QA-20270101\overnight-qa-20270101\tier50-cache-queue-6d379f36.py", line 13, in execute
+    if result.returncode:raise RuntimeError(f'{name} exit={result.returncode}')
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: tier50-cache-6d379f36-mypy exit=1
