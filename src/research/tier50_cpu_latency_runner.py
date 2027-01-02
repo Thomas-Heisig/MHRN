@@ -381,7 +381,7 @@ def run(frozen: Path, sha: str, output: Path) -> dict[str, Any]:
         },
     )
     started = time.monotonic()
-    arms = []
+    arms: list[dict[str, Any]] = []
     try:
         for n in p.COUNTS:
             for seed in p.SEEDS:
