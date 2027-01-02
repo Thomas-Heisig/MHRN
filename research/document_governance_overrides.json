@@ -2279,6 +2279,15 @@
       "citation": "cite_source_commit_exact_artifact_hash",
       "evidence_role": "engineering_verification_not_scientific_evidence",
       "rationale": "Exact source-bound central Research dashboard, current-task projection, runtime/player and automatic refresh engineering verification; no hosted CI, scientific or release claim."
+    },
+    "research/reports/gate-local-verification-ui-audit-20270102": {
+      "kind": "local_technical_verification_archive",
+      "status": "archive",
+      "authority": "source_bound_local_engineering_artifact",
+      "mutability": "immutable_originals",
+      "citation": "cite_source_commit_exact_artifact_hash",
+      "evidence_role": "engineering_verification_not_scientific_evidence",
+      "rationale": "Exact indexed source-bound local dashboard/UI, runtime, memory and CUDA engineering verification; failures retained; no scientific DATA/EVID, hosted CI or release authorization."
     }
   }
 }
