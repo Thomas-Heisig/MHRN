@@ -1,0 +1,3 @@
+# D01-V4c0 – getrennte Teilumverdrahtung, 2. Januar 2027
+
+72/72 Arme, 6.912 Probes und 82.944 native CPU-Ticks vollständig; unabhängige Auszählung bestätigte genau partial-1 (2/128 Originalkanten ersetzt). Maximaler Stratum-Mittelwertabstand 0,489583 ≤1, Stummheitsanteil- und Medianabstand 0. Bereits partial-2 (4/128) verfehlte mit 1,020833 den Mittelwert-Grenzwert; alle stärker umverdrahteten Varianten unzulässig. Vorab festgelegte Auswahl und Schwellen unverändert. Kein vollrandomisierter Match, keine Lernmessung oder wissenschaftliche EVID. Neue unabhängige Aktivitätsbestätigung und getrennte, vorab festgelegte Lernprüfung erforderlich. 12 reservierte Bestätigungsseeds 41801–41812 bei V4c0 nicht gemessen.

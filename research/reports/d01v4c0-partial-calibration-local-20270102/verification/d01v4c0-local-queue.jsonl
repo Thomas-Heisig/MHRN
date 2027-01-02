@@ -1,0 +1,21 @@
+{"stage": "prior-calibration-complete", "status": "passed", "detail": "NO_MATCH retained", "utc": "2027-01-02T03:38:40.963788+00:00"}
+{"stage": "pytest-d01v4c0-8ce907e4", "status": "started", "detail": "", "utc": "2027-01-02T03:38:41.024313+00:00"}
+{"stage": "pytest-d01v4c0-8ce907e4", "status": "passed", "detail": "", "utc": "2027-01-02T03:43:51.660683+00:00"}
+{"stage": "source-bound-regression", "status": "passed", "detail": "{'tests': 3059, 'errors': 0, 'failures': 0, 'skipped': 75}", "utc": "2027-01-02T03:43:52.125549+00:00"}
+{"stage": "v4c0-black", "status": "started", "detail": "", "utc": "2027-01-02T03:43:52.125807+00:00"}
+{"stage": "v4c0-black", "status": "passed", "detail": "", "utc": "2027-01-02T03:43:56.256076+00:00"}
+{"stage": "v4c0-ruff", "status": "started", "detail": "", "utc": "2027-01-02T03:43:56.256381+00:00"}
+{"stage": "v4c0-ruff", "status": "passed", "detail": "", "utc": "2027-01-02T03:43:56.440720+00:00"}
+{"stage": "v4c0-mypy", "status": "started", "detail": "", "utc": "2027-01-02T03:43:56.440961+00:00"}
+{"stage": "v4c0-mypy", "status": "passed", "detail": "", "utc": "2027-01-02T03:43:58.047261+00:00"}
+{"stage": "v4c0-pyright", "status": "started", "detail": "", "utc": "2027-01-02T03:43:58.047534+00:00"}
+{"stage": "v4c0-pyright", "status": "passed", "detail": "", "utc": "2027-01-02T03:44:07.735676+00:00"}
+{"stage": "v4c0-freeze-8ce907e4", "status": "started", "detail": "", "utc": "2027-01-02T03:44:07.795215+00:00"}
+{"stage": "v4c0-freeze-8ce907e4", "status": "passed", "detail": "", "utc": "2027-01-02T03:44:17.348466+00:00"}
+{"stage": "frozen", "status": "passed", "detail": "1b7e8f0bc4ab9c030a3636e1b8df0bcd9d6e412ad8b39de7cbe9b30ce8fb43ca", "utc": "2027-01-02T03:44:17.432803+00:00"}
+{"stage": "v4c0-run-8ce907e4", "status": "started", "detail": "", "utc": "2027-01-02T03:44:17.433020+00:00"}
+{"stage": "v4c0-run-8ce907e4", "status": "passed", "detail": "", "utc": "2027-01-02T03:44:48.852521+00:00"}
+{"stage": "calibration", "status": "complete", "detail": "MATCHED_ACTIVITY_OPPORTUNITY", "utc": "2027-01-02T03:44:48.864210+00:00"}
+{"stage": "d01v4c0-independent-recount", "status": "started", "detail": "", "utc": "2027-01-02T03:44:48.864500+00:00"}
+{"stage": "d01v4c0-independent-recount", "status": "passed", "detail": "", "utc": "2027-01-02T03:44:49.462110+00:00"}
+{"stage": "queue", "status": "complete", "detail": "Calibration and independent hidden-spike recount complete; no confirmation run.", "utc": "2027-01-02T03:44:49.462348+00:00"}
