@@ -198,7 +198,20 @@ class ExperienceEngine:
         """Attach to a RuntimeController without taking ownership of ticks."""
 
         runtime.add_pre_hook(self.prepare)
-        runtime.add_hook(self.complete)
+        runtime.add_hook(self._complete_runtime_boundary)
+
+    def _complete_runtime_boundary(
+        self, boundary_tick: int, result: Any
+    ) -> ExperienceStep:
+        """Controller post-hooks receive the next tick, not the consumed tick."""
+        if not valid_tick(boundary_tick) or boundary_tick == 0:
+            self._abort_cycle()
+            raise ValueError("invalid completed runtime boundary")
+        completed_tick = boundary_tick - 1
+        if getattr(result, "tick", completed_tick) != completed_tick:
+            self._abort_cycle()
+            raise ValueError("runtime result and completed tick disagree")
+        return self.complete(completed_tick, result)
 
     def write_checkpoint_bundle(
         self, directory: Path, *, name: str = "runtime"

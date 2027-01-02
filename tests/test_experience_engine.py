@@ -230,11 +230,12 @@ def test_runtime_hooks_use_one_existing_network_tick() -> None:
     complete = runtime.post_hooks[0]
     assert callable(prepare)
     assert callable(complete)
-    prepare(1)  # type: ignore[operator]
+    prepare(0)  # type: ignore[operator]
     result = network.step()
     record = complete(1, result)  # type: ignore[operator]
 
     assert len(network.injected) == 1
+    assert record.tick == 0
     assert record.observation is not None
     state = cast(dict[str, Any], record.observation.state)
     assert state["position"] == 1

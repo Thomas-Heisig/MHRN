@@ -167,6 +167,7 @@ class ConfigDict(TypedDict, total=False):
     eligibility: dict[str, Any]
     storage: dict[str, Any]
     dashboard: dict[str, Any]
+    experience: dict[str, Any]
     state_mode: str
     observability: str
 
@@ -878,6 +879,23 @@ def load_config(
         if not isinstance(raw_dict["dashboard"], dict):
             raise ValueError("dashboard section must be a dictionary")
         result["dashboard"] = raw_dict["dashboard"]
+
+    # Experience is opt-in. Preserve explicit configuration and reject truthy
+    # strings so an invalid profile cannot accidentally activate host sensors.
+    if "experience" in raw_dict:
+        experience = raw_dict["experience"]
+        if not isinstance(experience, dict):
+            raise ValueError("experience section must be a dictionary")
+        if not isinstance(experience.get("enabled", False), bool):
+            raise ValueError("experience.enabled must be a boolean")
+        memory = experience.get("memory", {})
+        if not isinstance(memory, dict) or not isinstance(
+            memory.get("enabled", False), bool
+        ):
+            raise ValueError(
+                "experience.memory must be a dictionary with boolean enabled"
+            )
+        result["experience"] = experience
 
     # Topology input (backward compatibility)
     if "topology" in raw_dict and "input" in raw_dict["topology"]:
