@@ -6943,7 +6943,7 @@ Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questi
 
 ## RQ-SUITE-001
 
-Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.yaml](../../registry/questions.yaml), JSON-Pointer `/34`.
+Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry/questions.yaml](../../registry/questions.yaml), JSON-Pointer `/34`.
 
 ```json
 {
@@ -6956,14 +6956,14 @@ Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questi
     "H-SUITE-001-A"
   ],
   "evidence": [],
-  "status": "open",
+  "status": "in_progress",
   "answer": {
-    "current": null,
-    "confidence": "none",
-    "limitations": "Omnibus-Diagnostik ist keine Primaerevidenz fuer die enthaltenen Fach-RQs."
+    "current": "Zwei saubere historische Rundlaeufe umfassten alle sieben damals registrierten Runner-Gruppen, 18 Bedingungen und 54 bzw. 180 Roharme. Alle 234 Rohhashes und 382 numerischen sowie 23 booleschen Statistikfelder wurden nachgerechnet; der dokumentierte Tick-Vertrag war erfuellt.",
+    "confidence": "medium",
+    "limitations": "Technischer Omnibus-Nachweis fuer diese zwei historischen Quellstaende und Bedingungen. Keine Hypothesen-Fachevidenz, keine Vollstaendigkeit neuerer Runner oder unabhängige externe Replikation. Menschliche Review offen. Vorherige Eingrenzung: Omnibus-Diagnostik ist keine Primaerevidenz fuer die enthaltenen Fach-RQs. Quellen: research/reports/rq-bounded-suite-answer-20270102/ANSWER-SOURCES.json."
   },
   "created": "2026-09-05",
-  "updated": "2026-09-05"
+  "updated": "2027-01-02"
 }
 ```
 

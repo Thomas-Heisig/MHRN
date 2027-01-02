@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "kind": "BOUNDED_RQ_ANSWER_SYNTHESIS_NOT_NEW_EVID",
+  "source_commit_before_answers": "5787b778b0970044bba7fe4d8977e59732e386d7",
+  "answers": [
+    {
+      "rq": "RQ-SUITE-001",
+      "file": "questions.yaml",
+      "confidence": "medium",
+      "status": "in_progress",
+      "basis": "ai_verified_data_human_review_pending",
+      "answer": "Zwei saubere historische Rundlaeufe umfassten alle sieben damals registrierten Runner-Gruppen, 18 Bedingungen und 54 bzw. 180 Roharme. Alle 234 Rohhashes und 382 numerischen sowie 23 booleschen Statistikfelder wurden nachgerechnet; der dokumentierte Tick-Vertrag war erfuellt.",
+      "limit": "Technischer Omnibus-Nachweis fuer diese zwei historischen Quellstaende und Bedingungen. Keine Hypothesen-Fachevidenz, keine Vollstaendigkeit neuerer Runner oder unabhängige externe Replikation. Menschliche Review offen.",
+      "source_files": [
+        {
+          "path": "research/experiments/EXP-ENG-BROWSER-SUITE-20261230/manifest.json",
+          "sha256": "ac4c10c6db062a0246ed0d7abfb898a933ea8cb24b09d7a61e95ae73f28c6e32"
+        },
+        {
+          "path": "research/experiments/EXP-ENG-BROWSER-SUITE-20261230/DATA/runs_index.json",
+          "sha256": "5adf99bd524cf281245fdbf15bb8c1ef7120c1bf5a67db7dc4819c7a21c9c094"
+        },
+        {
+          "path": "research/experiments/EXP-ENG-BROWSER-SUITE-20261230/analysis/statistics.json",
+          "sha256": "4a399dbffbfb2f5f9352021f77265af0c99702001563a96dbcb40582e31a4878"
+        },
+        {
+          "path": "research/experiments/EXP-ENG-BROWSER-SUITE-20261230/report.md",
+          "sha256": "ba6035d97cb6a6df6a6b3fca6b1be3f041f285de49649d06cb57ce391f911e18"
+        },
+        {
+          "path": "research/experiments/EXP-GEN-0036/manifest.json",
+          "sha256": "e619368bbf259acb85965b63d3fe76d5c61c95c07103b7ea1799c3a2aa57f977"
+        },
+        {
+          "path": "research/experiments/EXP-GEN-0036/DATA/runs_index.json",
+          "sha256": "f7795edd7acbd45726788518028103e648f3bc97344c805b7ae9d02038788156"
+        },
+        {
+          "path": "research/experiments/EXP-GEN-0036/analysis/statistics.json",
+          "sha256": "3396d900c8111daf165725683aeeb666bdae451569354ed27423db0e402678ad"
+        },
+        {
+          "path": "research/experiments/EXP-GEN-0036/report.md",
+          "sha256": "ddedf12bd65b78cd42c66ada4630b35f2ab6083ef9de56d4d927579e9e91c960"
+        },
+        {
+          "path": "research/reports/rq-bounded-suite-answer-20270102/SUITE-RAW-RECOUNT-20270102.json",
+          "sha256": "96bed961eccb54fb55a0ae265e98554bc9051ef38034bd656b5077ba7b1e9de8"
+        }
+      ]
+    }
+  ],
+  "evidence_promoted": false
+}

@@ -1,0 +1,62 @@
+{
+  "classification": "OMNIBUS_ENGINEERING_DATA_INTEGRITY_NOT_HYPOTHESIS_EVID",
+  "records": [
+    {
+      "boolean_summary_fields_verified": 23,
+      "conditions": 18,
+      "id": "EXP-ENG-BROWSER-SUITE-20261230",
+      "numeric_summary_fields_verified": 192,
+      "raw_arms": 54,
+      "seed_count": 3,
+      "seven_runner_groups_complete": true,
+      "source_commit": "b29020a7bbb47a0debb3812cd59c00a281464194",
+      "source_files": [
+        {
+          "path": "research/experiments/EXP-ENG-BROWSER-SUITE-20261230/manifest.json",
+          "sha256": "ac4c10c6db062a0246ed0d7abfb898a933ea8cb24b09d7a61e95ae73f28c6e32"
+        },
+        {
+          "path": "research/experiments/EXP-ENG-BROWSER-SUITE-20261230/DATA/runs_index.json",
+          "sha256": "5adf99bd524cf281245fdbf15bb8c1ef7120c1bf5a67db7dc4819c7a21c9c094"
+        },
+        {
+          "path": "research/experiments/EXP-ENG-BROWSER-SUITE-20261230/analysis/statistics.json",
+          "sha256": "4a399dbffbfb2f5f9352021f77265af0c99702001563a96dbcb40582e31a4878"
+        },
+        {
+          "path": "research/experiments/EXP-ENG-BROWSER-SUITE-20261230/report.md",
+          "sha256": "ba6035d97cb6a6df6a6b3fca6b1be3f041f285de49649d06cb57ce391f911e18"
+        }
+      ]
+    },
+    {
+      "boolean_summary_fields_verified": 0,
+      "conditions": 18,
+      "id": "EXP-GEN-0036",
+      "numeric_summary_fields_verified": 190,
+      "raw_arms": 180,
+      "seed_count": 10,
+      "seven_runner_groups_complete": true,
+      "source_commit": "d745cc47c2c6289f0ae38b06def82c5dd5045b93",
+      "source_files": [
+        {
+          "path": "research/experiments/EXP-GEN-0036/manifest.json",
+          "sha256": "e619368bbf259acb85965b63d3fe76d5c61c95c07103b7ea1799c3a2aa57f977"
+        },
+        {
+          "path": "research/experiments/EXP-GEN-0036/DATA/runs_index.json",
+          "sha256": "f7795edd7acbd45726788518028103e648f3bc97344c805b7ae9d02038788156"
+        },
+        {
+          "path": "research/experiments/EXP-GEN-0036/analysis/statistics.json",
+          "sha256": "3396d900c8111daf165725683aeeb666bdae451569354ed27423db0e402678ad"
+        },
+        {
+          "path": "research/experiments/EXP-GEN-0036/report.md",
+          "sha256": "ddedf12bd65b78cd42c66ada4630b35f2ab6083ef9de56d4d927579e9e91c960"
+        }
+      ]
+    }
+  ],
+  "scientific_evidence": false
+}
