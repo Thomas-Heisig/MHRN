@@ -1,0 +1,604 @@
+{
+  "kind": "SOURCE_BOUND_ENGINEERING_VERIFICATION_NOT_SCIENTIFIC_DATA",
+  "tested_commit": "2f2430c2dca64bb7f54702042571275230512237",
+  "archive_commit": "11a9c184ea268892d1da3af0b126887fdbc4dbd1",
+  "junit_path": "research/reports/gate-local-verification-hom23-20270102/hom23-research-2f2430c2.junit.xml",
+  "junit_sha256": "a80392c83b68ba484ee4d2ccc148f41cf28f7efddf6cab16e077977e5d4271e0",
+  "modules": {
+    "test_pan_cpu_state_checkpoint": {
+      "source_path": "tests/test_pan_cpu_state_checkpoint.py",
+      "source_git_blob_sha256": "a1491800b1b24999466959bc4523000b5b500452a63fa70c8e744cf6960d1dcd",
+      "node_counts": {
+        "passed": 22
+      },
+      "nodes": [
+        {
+          "node": "tests.test_pan_cpu_state_checkpoint::test_exact_cpu_roundtrip_and_continuation_fixture[5]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_pan_cpu_state_checkpoint::test_exact_cpu_roundtrip_and_continuation_fixture[10]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_pan_cpu_state_checkpoint::test_exact_cpu_roundtrip_and_continuation_fixture[32]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_pan_cpu_state_checkpoint::test_failed_restore_is_transactional[missing_history]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_pan_cpu_state_checkpoint::test_failed_restore_is_transactional[truncated_history]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_pan_cpu_state_checkpoint::test_failed_restore_is_transactional[wrong_version]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_pan_cpu_state_checkpoint::test_failed_restore_is_transactional[nan]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_pan_cpu_state_checkpoint::test_failed_restore_is_transactional[inf]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_pan_cpu_state_checkpoint::test_failed_restore_is_transactional[wrong_dimensions]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_pan_cpu_state_checkpoint::test_failed_restore_is_transactional[wrong_tick]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_pan_cpu_state_checkpoint::test_failed_restore_is_transactional[wrong_mask]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_pan_cpu_state_checkpoint::test_failed_restore_is_transactional[wrong_counter]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_pan_cpu_state_checkpoint::test_failed_restore_is_transactional[wrong_order]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_pan_cpu_state_checkpoint::test_failed_restore_is_transactional[wrong_id]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_pan_cpu_state_checkpoint::test_failed_restore_is_transactional[missing_threshold]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_pan_cpu_state_checkpoint::test_failed_restore_is_transactional[wrong_input]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_pan_cpu_state_checkpoint::test_failed_restore_is_transactional[wrong_config]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_pan_cpu_state_checkpoint::test_failed_restore_is_transactional[weight_digest]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_pan_cpu_state_checkpoint::test_binary64_signed_zero_and_tiny_difference",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_pan_cpu_state_checkpoint::test_detached_pack_and_inputs_and_runtime_binding",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_pan_cpu_state_checkpoint::test_input_binding_rejects_malformed_schedule",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_pan_cpu_state_checkpoint::test_independent_data_only_validation_detects_bad_receipts",
+          "status": "passed"
+        }
+      ]
+    },
+    "test_pan_semantic_contract": {
+      "source_path": "tests/test_pan_semantic_contract.py",
+      "source_git_blob_sha256": "9c5ee3ed4eb6f5edc2cdf19bfbf3582a7903d6822c4739e1989c652408d54748",
+      "node_counts": {
+        "passed": 4
+      },
+      "nodes": [
+        {
+          "node": "tests.test_pan_semantic_contract::test_pan_draft_contract_is_backend_neutral_and_self_consistent",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_pan_semantic_contract::test_pan_state_initializer_matches_current_reference_surface",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_pan_semantic_contract::test_pan_state_validation_fails_closed_on_nonfinite_or_wrong_width",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_pan_semantic_contract::test_playground_pan_consumes_draft_contract_without_claiming_evidence",
+          "status": "passed"
+        }
+      ]
+    },
+    "test_pan_p0_local": {
+      "source_path": "tests/test_pan_p0_local.py",
+      "source_git_blob_sha256": "fda1ca6de319b9be2072cfb4f9f5a06722a8f789fb97e190d78734ec30fa5cd3",
+      "node_counts": {
+        "passed": 13
+      },
+      "nodes": [
+        {
+          "node": "tests.test_pan_p0_local::test_record_and_independent_reduce_tiny_arm[uninterrupted]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_pan_p0_local::test_record_and_independent_reduce_tiny_arm[fresh_exact_repeat]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_pan_p0_local::test_record_and_independent_reduce_tiny_arm[split_restore_at_cursor_128]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_pan_p0_local::test_valid_a_difference_is_not_invalid_execution",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_pan_p0_local::test_invalid_prefix_does_not_count_as_valid",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_pan_p0_local::test_raw_limit_and_no_overwrite",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_pan_p0_local::test_owner_approval_flags_and_time_window_fail_closed",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_pan_p0_local::test_nonlocal_host_is_rejected",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_pan_p0_local::test_real_gate_reader_refuses_absent_source_receipts",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_pan_p0_local::test_seed_collision_is_blocking",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_pan_p0_local::test_exact_direct_and_one_venv_redirector_ancestry",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_pan_p0_local::test_independent_reducer_config_matches_static_source_defaults",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_pan_p0_local::test_actual_subprocess_only_worker_ancestry",
+          "status": "passed"
+        }
+      ]
+    },
+    "test_frozen_environment_contract": {
+      "source_path": "tests/test_frozen_environment_contract.py",
+      "source_git_blob_sha256": "b9f88a507bf39fe6a56ea667131d079a5b690aa228b69c9323fe303c4b6d494e",
+      "node_counts": {
+        "passed": 6
+      },
+      "nodes": [
+        {
+          "node": "tests.test_frozen_environment_contract::test_fe1_boundary_replay_roundtrip_is_exact_and_ordered",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_frozen_environment_contract::test_frozen_boundary_rejects_wall_clock_input",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_frozen_environment_contract::test_frozen_world_session_replays_initial_state_and_live_actions[FE-2]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_frozen_environment_contract::test_frozen_world_session_replays_initial_state_and_live_actions[FE-3]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_frozen_environment_contract::test_manifest_digest_is_stable_and_sensitive_to_reward_contract",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_frozen_environment_contract::test_fe2_fe3_require_explicit_world_state",
+          "status": "passed"
+        }
+      ]
+    },
+    "test_frozen_environment_backend_adapter": {
+      "source_path": "tests/test_frozen_environment_backend_adapter.py",
+      "source_git_blob_sha256": "8e60a3c2ee1b3380e7b1208bbc4779ca9b894c95ea5ed0e5e7add30f6a62009f",
+      "node_counts": {
+        "passed": 13,
+        "skipped": 3
+      },
+      "nodes": [
+        {
+          "node": "tests.test_frozen_environment_backend_adapter::test_fe3_manifest_is_versioned_and_self_verifying",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_frozen_environment_backend_adapter::test_fe3_manifest_serialization_is_reproducible",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_frozen_environment_backend_adapter::test_fe3_live_adapter_is_backend_neutral",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_frozen_environment_backend_adapter::test_deterministic_target_sensor_encoder_covers_both_directions_and_hold",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_frozen_environment_backend_adapter::test_cpu_reference_backend_declares_live_external_input_contract",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_frozen_environment_backend_adapter::test_fe3_cpu_self_backend_bridge_is_exact_and_causal",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_frozen_environment_backend_adapter::test_fe3_reward_feedback_is_causal_and_changes_learning[CPUReferenceBackend]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_frozen_environment_backend_adapter::test_fe3_reward_feedback_is_causal_and_changes_learning[CUDABackend]",
+          "status": "skipped"
+        },
+        {
+          "node": "tests.test_frozen_environment_backend_adapter::test_fe3_reward_feedback_rejects_unfrozen_reward_rows",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_frozen_environment_backend_adapter::test_fe3_reward_feedback_rejects_backend_that_discards_rewards",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_frozen_environment_backend_adapter::test_fe3_reward_feedback_uses_combined_preparation_when_available",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_frozen_environment_backend_adapter::test_fe3_legacy_reward_backend_checks_reward_after_input[False]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_frozen_environment_backend_adapter::test_fe3_legacy_reward_backend_checks_reward_after_input[True]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_frozen_environment_backend_adapter::test_fe3_reward_feedback_cpu_self_parity",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_frozen_environment_backend_adapter::test_physical_fe3_cpu_cuda_d3c_exact",
+          "status": "skipped"
+        },
+        {
+          "node": "tests.test_frozen_environment_backend_adapter::test_physical_fe3_live_reward_cpu_cuda_parity",
+          "status": "skipped"
+        }
+      ]
+    },
+    "test_structural_approval_contract": {
+      "source_path": "tests/test_structural_approval_contract.py",
+      "source_git_blob_sha256": "ed202ffaa5fb340f7ff49ff04a6db37596b2f8360b4a37600a746048eefbd17c",
+      "node_counts": {
+        "passed": 35
+      },
+      "nodes": [
+        {
+          "node": "tests.test_structural_approval_contract::test_structural_policy_hash_is_stable_and_mode_bound",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_structural_approval_contract::test_manual_mode_fails_closed_without_explicit_authorization",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_structural_approval_contract::test_preregistered_auto_requires_frozen_policy_artifact",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_structural_approval_contract::test_structural_approval_descriptor_is_non_evidentiary",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_structural_approval_contract::test_hash_fixture_covers_every_structural_config_field",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_structural_approval_contract::test_policy_hash_changes_for_each_config_field[enabled-False]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_structural_approval_contract::test_policy_hash_changes_for_each_config_field[dry_run-True]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_structural_approval_contract::test_policy_hash_changes_for_each_config_field[auto_approval-True]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_structural_approval_contract::test_policy_hash_changes_for_each_config_field[auto_approval_threshold-0.9]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_structural_approval_contract::test_policy_hash_changes_for_each_config_field[max_changes_per_tick-6]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_structural_approval_contract::test_policy_hash_changes_for_each_config_field[max_neuron_additions_per_tick-3]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_structural_approval_contract::test_policy_hash_changes_for_each_config_field[max_neuron_removals_per_tick-1]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_structural_approval_contract::test_policy_hash_changes_for_each_config_field[max_synapse_additions_per_tick-6]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_structural_approval_contract::test_policy_hash_changes_for_each_config_field[max_synapse_removals_per_tick-6]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_structural_approval_contract::test_policy_hash_changes_for_each_config_field[min_neurons-99]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_structural_approval_contract::test_policy_hash_changes_for_each_config_field[max_neurons-10001]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_structural_approval_contract::test_policy_hash_changes_for_each_config_field[allow_neuron_pruning-True]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_structural_approval_contract::test_policy_hash_changes_for_each_config_field[allow_synapse_pruning-False]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_structural_approval_contract::test_policy_hash_changes_for_each_config_field[cooldown_ticks-101]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_structural_approval_contract::test_each_mode_has_distinct_policy_identity",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_structural_approval_contract::test_authorization_cannot_bypass_any_barrier_precondition[topology_changes_permitted-TOPOLOGY_CHANGES_NOT_PERMITTED-MANUAL_ONLY]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_structural_approval_contract::test_authorization_cannot_bypass_any_barrier_precondition[topology_changes_permitted-TOPOLOGY_CHANGES_NOT_PERMITTED-POLICY_AUTO]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_structural_approval_contract::test_authorization_cannot_bypass_any_barrier_precondition[topology_changes_permitted-TOPOLOGY_CHANGES_NOT_PERMITTED-PREREGISTERED_AUTO]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_structural_approval_contract::test_authorization_cannot_bypass_any_barrier_precondition[structural_barrier_available-STRUCTURAL_BARRIER_NOT_AVAILABLE-MANUAL_ONLY]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_structural_approval_contract::test_authorization_cannot_bypass_any_barrier_precondition[structural_barrier_available-STRUCTURAL_BARRIER_NOT_AVAILABLE-POLICY_AUTO]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_structural_approval_contract::test_authorization_cannot_bypass_any_barrier_precondition[structural_barrier_available-STRUCTURAL_BARRIER_NOT_AVAILABLE-PREREGISTERED_AUTO]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_structural_approval_contract::test_authorization_cannot_bypass_any_barrier_precondition[journal_healthy-STRUCTURAL_JOURNAL_NOT_HEALTHY-MANUAL_ONLY]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_structural_approval_contract::test_authorization_cannot_bypass_any_barrier_precondition[journal_healthy-STRUCTURAL_JOURNAL_NOT_HEALTHY-POLICY_AUTO]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_structural_approval_contract::test_authorization_cannot_bypass_any_barrier_precondition[journal_healthy-STRUCTURAL_JOURNAL_NOT_HEALTHY-PREREGISTERED_AUTO]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_structural_approval_contract::test_authorization_cannot_bypass_any_barrier_precondition[scientific_freeze_allows_mutation-SCIENTIFIC_FREEZE_BLOCKS_MUTATION-MANUAL_ONLY]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_structural_approval_contract::test_authorization_cannot_bypass_any_barrier_precondition[scientific_freeze_allows_mutation-SCIENTIFIC_FREEZE_BLOCKS_MUTATION-POLICY_AUTO]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_structural_approval_contract::test_authorization_cannot_bypass_any_barrier_precondition[scientific_freeze_allows_mutation-SCIENTIFIC_FREEZE_BLOCKS_MUTATION-PREREGISTERED_AUTO]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_structural_approval_contract::test_disabled_or_dry_run_cannot_be_overridden_by_manual_authority[config0]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_structural_approval_contract::test_disabled_or_dry_run_cannot_be_overridden_by_manual_authority[config1]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_structural_approval_contract::test_disabled_mode_cannot_be_overridden_by_other_authorities",
+          "status": "passed"
+        }
+      ]
+    },
+    "test_execution_backend_contract": {
+      "source_path": "tests/test_execution_backend_contract.py",
+      "source_git_blob_sha256": "a928a36941926ea273174727c6d5b616ff40333c997880d468ca2d6da1ccfc29",
+      "node_counts": {
+        "passed": 30
+      },
+      "nodes": [
+        {
+          "node": "tests.test_execution_backend_contract::test_fake_backend_satisfies_runtime_protocol",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_execution_backend_contract::test_runtime_controller_delegates_state_advance_to_backend",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_execution_backend_contract::test_backend_hooks_observe_each_intermediate_state",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_execution_backend_contract::test_backend_snapshot_errors_are_not_hidden",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_execution_backend_contract::test_backend_rejects_incomplete_run",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_execution_backend_contract::test_backend_rejects_unintegrated_network_homeostasis",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_execution_backend_contract::test_cpu_backend_controller_restore_and_per_tick_hooks",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_execution_backend_contract::test_controller_live_input_tick_validates_before_advancement",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_execution_backend_contract::test_controller_live_input_uses_step_and_checks_backend_identity",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_execution_backend_contract::test_controller_live_input_hooks_allow_other_threads_to_read_telemetry",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_execution_backend_contract::test_controller_cannot_start_continuous_execution_during_live_input",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_execution_backend_contract::test_controller_live_input_rejects_backend_replacement_in_pre_hook",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_execution_backend_contract::test_controller_live_input_rejects_pre_hook_advancement",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_execution_backend_contract::test_controller_live_input_rejects_continuous_execution",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_execution_backend_contract::test_backend_restore_is_rejected_during_continuous_execution",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_execution_backend_contract::test_backend_state_rejects_opaque_non_serializable_payload",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_execution_backend_contract::test_backend_checkpoint_roundtrips_identity_and_execution_fingerprint",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_execution_backend_contract::test_backend_checkpoint_rejects_state_from_another_backend_version",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_execution_backend_contract::test_execution_backend_parity_compares_d1_d2_and_keeps_fingerprints_as_provenance",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_execution_backend_contract::test_execution_backend_parity_fails_closed_for_event_and_state_mismatch",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_execution_backend_contract::test_execution_backend_parity_rejects_invalid_tolerances",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_execution_backend_contract::test_execution_backend_parity_rejects_tick_and_metric_shape_mismatches",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_execution_backend_contract::test_execution_backend_parity_rejects_identically_incomplete_runs[3-step_ticks0-3]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_execution_backend_contract::test_execution_backend_parity_rejects_identically_incomplete_runs[2-step_ticks1-1]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_execution_backend_contract::test_execution_backend_parity_rejects_identically_incomplete_runs[2-step_ticks2-3]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_execution_backend_contract::test_execution_backend_parity_rejects_identically_incomplete_runs[2-step_ticks3-3]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_execution_backend_contract::test_execution_backend_parity_rejects_empty_per_tick_metric",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_execution_backend_contract::test_execution_backend_parity_allows_matched_dynamic_metric_shapes",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_execution_backend_contract::test_execution_backend_parity_accepts_complete_continuation",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_execution_backend_contract::test_execution_backend_parity_accepts_cpu_reference_continuation",
+          "status": "passed"
+        }
+      ]
+    },
+    "test_learning_contract_draft": {
+      "source_path": "tests/test_learning_contract_draft.py",
+      "source_git_blob_sha256": "4ee2d5b85ace4c53f9a363845eedf06df74c084a48eaac4f020516e66d1f428e",
+      "node_counts": {
+        "passed": 4
+      },
+      "nodes": [
+        {
+          "node": "tests.test_learning_contract_draft::test_learning_contract_hash_is_stable",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_learning_contract_draft::test_learning_contract_inventory_matches_cpu_reference_defaults",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_learning_contract_draft::test_learning_contract_fails_closed_on_known_cpu_cuda_gaps",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_learning_contract_draft::test_learning_contract_self_check_is_non_evidentiary",
+          "status": "passed"
+        }
+      ]
+    }
+  },
+  "scientific_evidence": false,
+  "external_replication": false
+}
