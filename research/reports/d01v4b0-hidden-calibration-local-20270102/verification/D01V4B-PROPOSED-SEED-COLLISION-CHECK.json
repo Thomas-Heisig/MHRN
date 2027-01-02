@@ -1,0 +1,35 @@
+{
+  "classification": "READ_ONLY_SEED_IDENTITY_CHECK_NOT_SCIENTIFIC_DATA",
+  "seeds": [
+    41501,
+    41502,
+    41503,
+    41504,
+    41505,
+    41506,
+    41507,
+    41508,
+    41601,
+    41602,
+    41603,
+    41604,
+    41605,
+    41606,
+    41607,
+    41608,
+    41609,
+    41610,
+    41611,
+    41612
+  ],
+  "metadata_files_by_origin": {
+    "candidate": 595,
+    "maintained": 595,
+    "local-artifacts": 2,
+    "QA": 52
+  },
+  "unique_parsed_metadata": 589,
+  "invalid": [],
+  "collisions": [],
+  "scope": "Local Research candidate and maintained research, local artifacts, QA manifest/freeze/started metadata and corresponding ZIP entries; no raw scientific result changes."
+}
