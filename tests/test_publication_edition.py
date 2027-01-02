@@ -198,3 +198,51 @@ def test_material_prior_work_content_integration_is_declared(repository: Path) -
     assert "## Lesepfade durch Edition 1.8" in outputs["MANUSCRIPT.md"]
     assert "## 46.1 Was noch nicht fertig ist" in outputs["MANUSCRIPT.md"]
     assert "research/paper_offshoots/README.md" in outputs["MANUSCRIPT.md"]
+
+
+def test_registry_projection_includes_fragments_and_parent_link(
+    repository: Path,
+) -> None:
+    write(
+        repository,
+        "research/registry/questions.design.yaml",
+        "- id: RQ-BASE-001\n  status: open\n  question: Design?\n",
+    )
+    write(
+        repository,
+        "research/registry/hypotheses.design.yaml",
+        "- id: H-BASE-001-A\n  research_question: RQ-BASE-001\n  status: untested\n",
+    )
+    objects = {row["id"]: row for row in publication.registry_objects(repository)}
+    assert (
+        objects["RQ-BASE-001"]["source_path"]
+        == "research/registry/questions.design.yaml"
+    )
+    assert objects["H-BASE-001-A"]["parent_ids"] == ["RQ-BASE-001"]
+    assert (
+        objects["RQ-BASE-001"]["evidence_mode"]
+        == "source_registry_projection_not_evidence"
+    )
+    write(
+        repository,
+        "research/registry/questions.duplicate.yaml",
+        "- id: RQ-BASE-001\n  status: open\n",
+    )
+    with pytest.raises(ValueError, match="Duplicate canonical"):
+        publication.registry_objects(repository)
+
+
+def test_publication_registry_matches_actual_canonical_registry() -> None:
+    from src.research.registry import ResearchRegistry
+
+    registry = ResearchRegistry(ROOT / "research/registry").load_all()
+    projected = publication.registry_objects(ROOT)
+    assert {
+        row["id"] for row in projected if row["object_type"] == "research_question"
+    } == set(registry.questions)
+    assert {
+        row["id"] for row in projected if row["object_type"] == "hypothesis"
+    } == set(registry.hypotheses)
+    assert {row["id"] for row in projected if row["object_type"] == "claim"} == set(
+        registry.claims
+    )

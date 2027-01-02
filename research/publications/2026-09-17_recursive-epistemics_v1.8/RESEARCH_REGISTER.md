@@ -477,6 +477,566 @@ Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypothese
 }
 ```
 
+## H-CNS-101-A
+
+Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypotheses.cognition.yaml](../../registry/hypotheses.cognition.yaml), JSON-Pointer `/0`.
+
+```json
+{
+  "id": "H-CNS-101-A",
+  "research_question": "RQ-CNS-101",
+  "hypothesis": "Explizite Theorieannahmen und passende Interventionen reduzieren die Menge beobachtungsvereinbarer Funktionsmodelle; phänomenales Erleben folgt daraus nicht allein.",
+  "status": "untested",
+  "evidence": [],
+  "created": "2026-09-07",
+  "updated": "2026-09-07"
+}
+```
+
+## H-CNS-102-A
+
+Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypotheses.cognition.yaml](../../registry/hypotheses.cognition.yaml), JSON-Pointer `/1`.
+
+```json
+{
+  "id": "H-CNS-102-A",
+  "research_question": "RQ-CNS-102",
+  "hypothesis": "Ein vorab definiertes Abweichungssignal bleibt nach Identitätsumkehr und Many-Standards-Kontrolle gegenüber einem adaptierenden Nullmodell bestehen.",
+  "status": "untested",
+  "evidence": [],
+  "created": "2026-09-07",
+  "updated": "2026-09-07"
+}
+```
+
+## H-CNS-103-A
+
+Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypotheses.cognition.yaml](../../registry/hypotheses.cognition.yaml), JSON-Pointer `/2`.
+
+```json
+{
+  "id": "H-CNS-103-A",
+  "research_question": "RQ-CNS-103",
+  "hypothesis": "Aktive Zielerkennung verbessert diskriminative Leistung gegenüber passiver und yoked-kontrollierter Verarbeitung, ohne externes LLM-Wissen.",
+  "status": "untested",
+  "evidence": [],
+  "created": "2026-09-07",
+  "updated": "2026-09-07"
+}
+```
+
+## H-CNS-104-A
+
+Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypotheses.cognition.yaml](../../registry/hypotheses.cognition.yaml), JSON-Pointer `/3`.
+
+```json
+{
+  "id": "H-CNS-104-A",
+  "research_question": "RQ-CNS-104",
+  "hypothesis": "Eine globale Regelverletzungsantwort übersteht Kontrolle der letzten Reizidentität und lokaler Häufigkeit sowie eine selektive Langzeitpfad-Ablation.",
+  "status": "untested",
+  "evidence": [],
+  "created": "2026-09-07",
+  "updated": "2026-09-07"
+}
+```
+
+## H-CNS-105-A
+
+Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypotheses.cognition.yaml](../../registry/hypotheses.cognition.yaml), JSON-Pointer `/4`.
+
+```json
+{
+  "id": "H-CNS-105-A",
+  "research_question": "RQ-CNS-105",
+  "hypothesis": "Holdout-DMTS-Leistung liegt bei vorab festgelegten Verzögerungen über gematchten No-Memory-Kontrollen und sinkt nach gezieltem Zustandsreset.",
+  "status": "untested",
+  "evidence": [],
+  "created": "2026-09-07",
+  "updated": "2026-09-07"
+}
+```
+
+## H-CNS-106-A
+
+Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypotheses.cognition.yaml](../../registry/hypotheses.cognition.yaml), JSON-Pointer `/5`.
+
+```json
+{
+  "id": "H-CNS-106-A",
+  "research_question": "RQ-CNS-106",
+  "hypothesis": "Konfidenz hat auf Holdout-Trials zusätzliche Fehlerdiskriminationskraft gegenüber konstanten und stimulusdifficulty-only Kontrollen.",
+  "status": "untested",
+  "evidence": [],
+  "created": "2026-09-07",
+  "updated": "2026-09-07"
+}
+```
+
+## H-CNS-107-A
+
+Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypotheses.cognition.yaml](../../registry/hypotheses.cognition.yaml), JSON-Pointer `/6`.
+
+```json
+{
+  "id": "H-CNS-107-A",
+  "research_question": "RQ-CNS-107",
+  "hypothesis": "Ein vorab kalibriertes Beobachtungsmodell erklärt gehaltene EEG-Merkmale besser als raten- und spektralgematchte Nullmodelle.",
+  "status": "untested",
+  "evidence": [],
+  "created": "2026-09-07",
+  "updated": "2026-09-07"
+}
+```
+
+## H-CNS-108-A
+
+Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypotheses.cognition.yaml](../../registry/hypotheses.cognition.yaml), JSON-Pointer `/7`.
+
+```json
+{
+  "id": "H-CNS-108-A",
+  "research_question": "RQ-CNS-108",
+  "hypothesis": "Die untersuchte Rekurrenz erzeugt unter gleicher Perturbationsenergie einen kausalen Ausbreitungseffekt gegenüber feedforward- und phase-shuffled Kontrollen.",
+  "status": "untested",
+  "evidence": [],
+  "created": "2026-09-07",
+  "updated": "2026-09-07"
+}
+```
+
+## H-CNS-109-A
+
+Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypotheses.cognition.yaml](../../registry/hypotheses.cognition.yaml), JSON-Pointer `/8`.
+
+```json
+{
+  "id": "H-CNS-109-A",
+  "research_question": "RQ-CNS-109",
+  "hypothesis": "Maskierungs- und Berichtsfaktoren besitzen separierbare Effekte auf Reizdekodierung und spätere flexible Nutzung.",
+  "status": "untested",
+  "evidence": [],
+  "created": "2026-09-07",
+  "updated": "2026-09-07"
+}
+```
+
+## H-CNS-110-A
+
+Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypotheses.cognition.yaml](../../registry/hypotheses.cognition.yaml), JSON-Pointer `/9`.
+
+```json
+{
+  "id": "H-CNS-110-A",
+  "research_question": "RQ-CNS-110",
+  "hypothesis": "Die T2-Leistung bedingt auf korrektem T1 variiert mit dem Abstand und wird durch T1-Anforderung verändert.",
+  "status": "untested",
+  "evidence": [],
+  "created": "2026-09-07",
+  "updated": "2026-09-07"
+}
+```
+
+## H-CNS-111-A
+
+Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypotheses.cognition.yaml](../../registry/hypotheses.cognition.yaml), JSON-Pointer `/10`.
+
+```json
+{
+  "id": "H-CNS-111-A",
+  "research_question": "RQ-CNS-111",
+  "hypothesis": "Auf getrennten Aufgaben überstehen Reversal-Anpassung und Stoppleistung motorische sowie Zufallskontrollen.",
+  "status": "untested",
+  "evidence": [],
+  "created": "2026-09-07",
+  "updated": "2026-09-07"
+}
+```
+
+## H-CNS-112-A
+
+Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypotheses.cognition.yaml](../../registry/hypotheses.cognition.yaml), JSON-Pointer `/11`.
+
+```json
+{
+  "id": "H-CNS-112-A",
+  "research_question": "RQ-CNS-112",
+  "hypothesis": "Eine Multimodalitätsleistung auf Holdouts übersteht Cue-Konflikt und Sinkender-Zuverlässigkeit-Kontrollen und fällt bei gezielter Pfadablation.",
+  "status": "untested",
+  "evidence": [],
+  "created": "2026-09-07",
+  "updated": "2026-09-07"
+}
+```
+
+## H-CNS-113-A
+
+Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypotheses.cognition.yaml](../../registry/hypotheses.cognition.yaml), JSON-Pointer `/12`.
+
+```json
+{
+  "id": "H-CNS-113-A",
+  "research_question": "RQ-CNS-113",
+  "hypothesis": "Geschlossene Rückkopplung verbessert sichere Anpassung an neue Störungen gegenüber ressourcengematchtem Replay.",
+  "status": "untested",
+  "evidence": [],
+  "created": "2026-09-07",
+  "updated": "2026-09-07"
+}
+```
+
+## H-CNS-114-A
+
+Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypotheses.cognition.yaml](../../registry/hypotheses.cognition.yaml), JSON-Pointer `/13`.
+
+```json
+{
+  "id": "H-CNS-114-A",
+  "research_question": "RQ-CNS-114",
+  "hypothesis": "Gezielte Zeitkonstanten- und Rekurrenzablationen verändern Holdout-Leistung über reine Aktivitäts- oder Ressourcendifferenzen hinaus.",
+  "status": "untested",
+  "evidence": [],
+  "created": "2026-09-07",
+  "updated": "2026-09-07"
+}
+```
+
+## H-CNS-115-A
+
+Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypotheses.cognition.yaml](../../registry/hypotheses.cognition.yaml), JSON-Pointer `/14`.
+
+```json
+{
+  "id": "H-CNS-115-A",
+  "research_question": "RQ-CNS-115",
+  "hypothesis": "Verblindete Urteile und Task-Leistung verändern sich bei kontrollierter Entfernung des SNN-Beitrags gegenüber LLM-only und Skriptbaselines.",
+  "status": "untested",
+  "evidence": [],
+  "created": "2026-09-07",
+  "updated": "2026-09-07"
+}
+```
+
+## H-CNS-116-A
+
+Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypotheses.cognition.yaml](../../registry/hypotheses.cognition.yaml), JSON-Pointer `/15`.
+
+```json
+{
+  "id": "H-CNS-116-A",
+  "research_question": "RQ-CNS-116",
+  "hypothesis": "Ein vorab eingefrorener Lernprozess übertrifft budgetgematchte Baselines auf unveröffentlichten Transformationsfamilien.",
+  "status": "untested",
+  "evidence": [],
+  "created": "2026-09-07",
+  "updated": "2026-09-07"
+}
+```
+
+## H-CNS-117-A
+
+Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypotheses.cognition.yaml](../../registry/hypotheses.cognition.yaml), JSON-Pointer `/16`.
+
+```json
+{
+  "id": "H-CNS-117-A",
+  "research_question": "RQ-CNS-117",
+  "hypothesis": "Der vorab festgelegte 5D-Kontrast besitzt einen robusten Aufgabenmehrwert, der reine Umadressierungs-, Dichte- und Budgeteffekte übersteht.",
+  "status": "untested",
+  "evidence": [],
+  "created": "2026-09-07",
+  "updated": "2026-09-07"
+}
+```
+
+## H-CONN-001-A
+
+Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypotheses.connectome.yaml](../../registry/hypotheses.connectome.yaml), JSON-Pointer `/9`.
+
+```json
+{
+  "id": "H-CONN-001-A",
+  "research_question": "RQ-CONN-001",
+  "hypothesis": "Ein eingefrorener, parametergleicher LIF-Referenzpfad erreicht die vorab deklarierte Uebereinstimmung mit unabhaengigen Feeding/Grooming-Referenzresultaten.",
+  "status": "untested",
+  "evidence": [],
+  "created": "2026-09-09",
+  "updated": "2026-09-09"
+}
+```
+
+## H-CONN-002-A
+
+Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypotheses.connectome.yaml](../../registry/hypotheses.connectome.yaml), JSON-Pointer `/10`.
+
+```json
+{
+  "id": "H-CONN-002-A",
+  "research_question": "RQ-CONN-002",
+  "hypothesis": "Gezieltes Umverdrahten oder Gewichtsvertauschen veraendert den sensorimotorischen Outcome gegenueber derselben synthetischen Ausgangstopologie bei gleichem Knoten-, Kanten- und Tickbudget.",
+  "status": "untested",
+  "evidence": [],
+  "created": "2026-09-09",
+  "updated": "2026-09-09"
+}
+```
+
+## H-CPU-PAR-001-A
+
+Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypotheses.acceleration.yaml](../../registry/hypotheses.acceleration.yaml), JSON-Pointer `/32`.
+
+```json
+{
+  "id": "H-CPU-PAR-001-A",
+  "research_question": "RQ-CPU-PAR-001",
+  "hypothesis": "Fuer jeden der 20 vorab eingefrorenen Seeds erzeugen zwei unabhaengig neu aufgebaute CPU-Laeufe mit identischem Netzwerk-, Stimulus- und Anfangszustandsvertrag exakt dieselbe geordnete Spike-Ereignisfolge und denselben kanonischen Endzustands-Digest.",
+  "status": "untested",
+  "evidence": [],
+  "created": "2026-10-01",
+  "updated": "2026-10-01"
+}
+```
+
+## H-CUDA-CL-001-A
+
+Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypotheses.acceleration.yaml](../../registry/hypotheses.acceleration.yaml), JSON-Pointer `/17`.
+
+```json
+{
+  "id": "H-CUDA-CL-001-A",
+  "research_question": "RQ-CUDA-CL-001",
+  "hypothesis": "Bei identischen eingefrorenen BoundaryFrames und eingefrorener Umwelt stimmen CPU- und CUDA-Decoder-Aktionen über die gesamte registrierte Episode überein.",
+  "status": "untested",
+  "evidence": [],
+  "created": "2026-09-28",
+  "updated": "2026-09-28"
+}
+```
+
+## H-CUDA-CL-001-B
+
+Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypotheses.acceleration.yaml](../../registry/hypotheses.acceleration.yaml), JSON-Pointer `/18`.
+
+```json
+{
+  "id": "H-CUDA-CL-001-B",
+  "research_question": "RQ-CUDA-CL-001",
+  "hypothesis": "In einer deterministischen Live-Umwelt erzeugen CPU- und CUDA-Netzbackends dieselbe Folge aus Aktion, Umweltzustand, nächster Observation und berechnetem Reward.",
+  "status": "untested",
+  "evidence": [],
+  "created": "2026-09-28",
+  "updated": "2026-09-28"
+}
+```
+
+## H-CUDA-CL-001-C
+
+Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypotheses.acceleration.yaml](../../registry/hypotheses.acceleration.yaml), JSON-Pointer `/19`.
+
+```json
+{
+  "id": "H-CUDA-CL-001-C",
+  "research_question": "RQ-CUDA-CL-001",
+  "hypothesis": "Eine absichtlich eingeführte Backend-Abweichung wird durch mindestens eine der registrierten D1-, D2- oder D3c-Trajektorienprüfungen fail-closed erkannt.",
+  "status": "untested",
+  "evidence": [],
+  "created": "2026-09-28",
+  "updated": "2026-09-28"
+}
+```
+
+## H-CUDA-DET-001-A
+
+Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypotheses.acceleration.yaml](../../registry/hypotheses.acceleration.yaml), JSON-Pointer `/0`.
+
+```json
+{
+  "id": "H-CUDA-DET-001-A",
+  "research_question": "RQ-CUDA-DET-001",
+  "hypothesis": "Bei identischem Source Freeze, Execution-Fingerprint, Seed, Input und Anfangszustand erzeugt derselbe CUDA-Vertrag in Wiederholungsläufen exakt dieselbe Spike-Ereignisfolge.",
+  "status": "untested",
+  "evidence": [],
+  "created": "2026-09-28",
+  "updated": "2026-09-28"
+}
+```
+
+## H-CUDA-DET-001-B
+
+Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypotheses.acceleration.yaml](../../registry/hypotheses.acceleration.yaml), JSON-Pointer `/1`.
+
+```json
+{
+  "id": "H-CUDA-DET-001-B",
+  "research_question": "RQ-CUDA-DET-001",
+  "hypothesis": "Ein spezifizierter Counter-RNG erzeugt für dieselben Schlüsselwerte reproduzierbare stochastische Entscheidungen unabhängig von Thread-Scheduling und Warp-Timing.",
+  "status": "untested",
+  "evidence": [],
+  "created": "2026-09-28",
+  "updated": "2026-09-28"
+}
+```
+
+## H-CUDA-DET-001-C
+
+Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypotheses.acceleration.yaml](../../registry/hypotheses.acceleration.yaml), JSON-Pointer `/2`.
+
+```json
+{
+  "id": "H-CUDA-DET-001-C",
+  "research_question": "RQ-CUDA-DET-001",
+  "hypothesis": "Änderungen von Blockgröße oder Schedule, die laut eingefrorenem Vertrag keine arithmetische Semantik ändern dürfen, verändern die registrierte D1-Ereignissignatur nicht.",
+  "status": "untested",
+  "evidence": [],
+  "created": "2026-09-28",
+  "updated": "2026-09-28"
+}
+```
+
+## H-CUDA-PAR-001-A
+
+Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypotheses.acceleration.yaml](../../registry/hypotheses.acceleration.yaml), JSON-Pointer `/3`.
+
+```json
+{
+  "id": "H-CUDA-PAR-001-A",
+  "research_question": "RQ-CUDA-PAR-001",
+  "hypothesis": "Für den präregistrierten Modell- und Parameterraum stimmen CPU- und CUDA-Spikefolgen exakt überein.",
+  "status": "untested",
+  "evidence": [],
+  "created": "2026-09-28",
+  "updated": "2026-09-28"
+}
+```
+
+## H-CUDA-PAR-001-B
+
+Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypotheses.acceleration.yaml](../../registry/hypotheses.acceleration.yaml), JSON-Pointer `/4`.
+
+```json
+{
+  "id": "H-CUDA-PAR-001-B",
+  "research_question": "RQ-CUDA-PAR-001",
+  "hypothesis": "Membran- und Adaptationszustände bleiben zwischen CPU und CUDA innerhalb der vorab registrierten numerischen Toleranz.",
+  "status": "untested",
+  "evidence": [],
+  "created": "2026-09-28",
+  "updated": "2026-09-28"
+}
+```
+
+## H-CUDA-PAR-001-C
+
+Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypotheses.acceleration.yaml](../../registry/hypotheses.acceleration.yaml), JSON-Pointer `/5`.
+
+```json
+{
+  "id": "H-CUDA-PAR-001-C",
+  "research_question": "RQ-CUDA-PAR-001",
+  "hypothesis": "Bei aktivierter präregistrierter Plastizität bleiben Gewichte, Eligibility- und STP-Zustände zwischen CPU und CUDA innerhalb der vorab registrierten Toleranzen.",
+  "status": "untested",
+  "evidence": [],
+  "created": "2026-09-28",
+  "updated": "2026-09-28"
+}
+```
+
+## H-CUDA-PAR-002-A
+
+Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypotheses.acceleration.yaml](../../registry/hypotheses.acceleration.yaml), JSON-Pointer `/22`.
+
+```json
+{
+  "id": "H-CUDA-PAR-002-A",
+  "research_question": "RQ-CUDA-PAR-002",
+  "hypothesis": "Bei identischer kanonischer Konfiguration, Seed-, Backend-, Versions- und Tick-Spezifikation ist der Execution Fingerprint deterministisch und unabhaengig von Mapping-Einfuegereihenfolge; mindestens eine geaenderte spezifizierte Identitaetskomponente erzeugt einen anderen Fingerprint.",
+  "status": "untested",
+  "evidence": [],
+  "created": "2026-09-29",
+  "updated": "2026-09-29"
+}
+```
+
+## H-CUDA-PAR-002-B
+
+Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypotheses.acceleration.yaml](../../registry/hypotheses.acceleration.yaml), JSON-Pointer `/23`.
+
+```json
+{
+  "id": "H-CUDA-PAR-002-B",
+  "research_question": "RQ-CUDA-PAR-002",
+  "hypothesis": "Fuer die registrierte Fehlerklasse werden leere Evidenz, NaN/Inf-Zustaende, Spike-Ereignisabweichungen und kausale D3-Trajektorienabweichungen durch den kanonischen Paritaetsvertrag fail-closed erkannt.",
+  "status": "untested",
+  "evidence": [],
+  "created": "2026-09-29",
+  "updated": "2026-09-29"
+}
+```
+
+## H-CUDA-SCALE-001-A
+
+Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypotheses.acceleration.yaml](../../registry/hypotheses.acceleration.yaml), JSON-Pointer `/6`.
+
+```json
+{
+  "id": "H-CUDA-SCALE-001-A",
+  "research_question": "RQ-CUDA-SCALE-001",
+  "hypothesis": "Oberhalb einer prospektiv zu bestimmenden Crossover-Größe reduziert das CUDA-Backend die Wall-Time pro simuliertem Neuron-Tick gegenüber der CPU-Referenz, ohne die registrierten Paritätsgrenzen zu verletzen.",
+  "status": "untested",
+  "evidence": [],
+  "created": "2026-09-28",
+  "updated": "2026-09-28"
+}
+```
+
+## H-CUDA-SCALE-001-B
+
+Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypotheses.acceleration.yaml](../../registry/hypotheses.acceleration.yaml), JSON-Pointer `/7`.
+
+```json
+{
+  "id": "H-CUDA-SCALE-001-B",
+  "research_question": "RQ-CUDA-SCALE-001",
+  "hypothesis": "Der gemessene GPU-Speicherbedarf lässt sich aus Neuronen-, Kanten-, History- und Delay-Ring-Größen innerhalb einer vorregistrierten Abweichung vorhersagen.",
+  "status": "untested",
+  "evidence": [],
+  "created": "2026-09-28",
+  "updated": "2026-09-28"
+}
+```
+
+## H-CUDA-STRUCT-001-A
+
+Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypotheses.acceleration.yaml](../../registry/hypotheses.acceleration.yaml), JSON-Pointer `/15`.
+
+```json
+{
+  "id": "H-CUDA-STRUCT-001-A",
+  "research_question": "RQ-CUDA-STRUCT-001",
+  "hypothesis": "Dieselbe freigegebene StructuralProposal-Sequenz erzeugt an definierten Host-Barrieren dieselbe logische Topologie und dieselben stabilen edge_id-/neuron_id-Zuordnungen.",
+  "status": "untested",
+  "evidence": [],
+  "created": "2026-09-28",
+  "updated": "2026-09-28"
+}
+```
+
+## H-CUDA-STRUCT-001-B
+
+Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypotheses.acceleration.yaml](../../registry/hypotheses.acceleration.yaml), JSON-Pointer `/16`.
+
+```json
+{
+  "id": "H-CUDA-STRUCT-001-B",
+  "research_question": "RQ-CUDA-STRUCT-001",
+  "hypothesis": "CSR-Rebuild, Schedule-Neuberechnung und GPU-Repacking nach einer strukturellen Barriere erhalten den kanonischen Zustand und ermöglichen deterministische Fortsetzung unter dem neuen Topology-Generation-Fingerprint.",
+  "status": "untested",
+  "evidence": [],
+  "created": "2026-09-28",
+  "updated": "2026-09-28"
+}
+```
+
 ## H-EMB-001-A
 
 Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypotheses.yaml](../../registry/hypotheses.yaml), JSON-Pointer `/28`.
@@ -490,6 +1050,166 @@ Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypothese
   "evidence": [],
   "created": "2026-08-23",
   "updated": "2026-08-23"
+}
+```
+
+## H-EMB-001-B
+
+Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypotheses.connectome.yaml](../../registry/hypotheses.connectome.yaml), JSON-Pointer `/0`.
+
+```json
+{
+  "id": "H-EMB-001-B",
+  "research_question": "RQ-EMB-001",
+  "hypothesis": "Unter einer identischen externen Stoerung unterscheiden sich tracking_rmse_rad und Sensorkonsequenzen zwischen geschlossenem Kreis, yoked Replay und unterbrochener Rueckmeldung.",
+  "status": "untested",
+  "evidence": [],
+  "created": "2026-09-09",
+  "updated": "2026-09-09"
+}
+```
+
+## H-EMB-002-A
+
+Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypotheses.connectome.yaml](../../registry/hypotheses.connectome.yaml), JSON-Pointer `/1`.
+
+```json
+{
+  "id": "H-EMB-002-A",
+  "research_question": "RQ-EMB-002",
+  "hypothesis": "Die mittlere quadratische Zielabweichung ist bei intakter Propriozeption niedriger als bei fehlender oder um 20 Ticks verzoegerter Propriozeption.",
+  "status": "untested",
+  "evidence": [],
+  "created": "2026-09-09",
+  "updated": "2026-09-09"
+}
+```
+
+## H-EMB-002-B
+
+Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypotheses.connectome.yaml](../../registry/hypotheses.connectome.yaml), JSON-Pointer `/2`.
+
+```json
+{
+  "id": "H-EMB-002-B",
+  "research_question": "RQ-EMB-002",
+  "hypothesis": "In der festen synthetischen Sechs-Neuronen-Gelenk-Fixture bleiben 50 und 60 Ticks propriozeptive Verzoegerung innerhalb eines vorab definierten Toleranzbands von +0,01 rad mittlerer Tracking-RMSE gegenueber delay_0, waehrend 90 und 100 Ticks die mittlere RMSE um mindestens +0,03 rad erhoehen und delay_0 in mindestens 90 Prozent der gepaarten Seeds den niedrigeren Fehler aufweist.",
+  "status": "untested",
+  "evidence": [],
+  "created": "2026-09-24",
+  "updated": "2026-09-24"
+}
+```
+
+## H-EMB-003-A
+
+Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypotheses.connectome.yaml](../../registry/hypotheses.connectome.yaml), JSON-Pointer `/3`.
+
+```json
+{
+  "id": "H-EMB-003-A",
+  "research_question": "RQ-EMB-003",
+  "hypothesis": "Nach einem unbekannten Aktuatortausch verbessert aktivierte Dreifaktor-Plastizitaet den Holdout-Erfolg gegenueber frozen, random-gateway und shuffled-reward Kontrollen.",
+  "status": "untested",
+  "evidence": [],
+  "created": "2026-09-09",
+  "updated": "2026-09-09"
+}
+```
+
+## H-EMB-004-A
+
+Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypotheses.connectome.yaml](../../registry/hypotheses.connectome.yaml), JSON-Pointer `/4`.
+
+```json
+{
+  "id": "H-EMB-004-A",
+  "research_question": "RQ-EMB-004",
+  "hypothesis": "Gelenkblockade und Aktuatorschwaechung erzeugen reproduzierbare Unterschiede in Position, Kontakt und sensorischer Aktivitaet gegenueber nominalem Betrieb.",
+  "status": "untested",
+  "evidence": [],
+  "created": "2026-09-09",
+  "updated": "2026-09-09"
+}
+```
+
+## H-EMB-007-A
+
+Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypotheses.connectome.yaml](../../registry/hypotheses.connectome.yaml), JSON-Pointer `/7`.
+
+```json
+{
+  "id": "H-EMB-007-A",
+  "research_question": "RQ-EMB-007",
+  "hypothesis": "Ein trainierter Praediktor mit Aktionskopie erzielt geringeren Holdout-Fehler als no-copy, shuffled-copy und zeitverschobene-copy Kontrollen.",
+  "status": "untested",
+  "evidence": [],
+  "created": "2026-09-09",
+  "updated": "2026-09-09"
+}
+```
+
+## H-EMB-008-A
+
+Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypotheses.connectome.yaml](../../registry/hypotheses.connectome.yaml), JSON-Pointer `/8`.
+
+```json
+{
+  "id": "H-EMB-008-A",
+  "research_question": "RQ-EMB-008",
+  "hypothesis": "Weiterlernen reduziert die Recovery-Zeit nach ungesehener Aenderung von Traegheit, Gelenklaenge oder Aktuatorstaerke gegenueber eingefrorenem Netzwerk bei gleichem Budget.",
+  "status": "untested",
+  "evidence": [],
+  "created": "2026-09-09",
+  "updated": "2026-09-09"
+}
+```
+
+## H-EMB-009-A
+
+Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypotheses.connectome.yaml](../../registry/hypotheses.connectome.yaml), JSON-Pointer `/11`.
+
+```json
+{
+  "id": "H-EMB-009-A",
+  "research_question": "RQ-EMB-009",
+  "hypothesis": "Die SNN-abgetrennte Bedingung aendert die Zielabweichung gegenueber SNN-Regelung; ein expliziter PD-Controller wird als separate Leistungsquelle ausgewiesen.",
+  "status": "untested",
+  "evidence": [],
+  "created": "2026-09-09",
+  "updated": "2026-09-09"
+}
+```
+
+## H-EPI-101-A
+
+Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypotheses.cognition.yaml](../../registry/hypotheses.cognition.yaml), JSON-Pointer `/17`.
+
+```json
+{
+  "id": "H-EPI-101-A",
+  "research_question": "RQ-EPI-101",
+  "hypothesis": "Duplizierte oder umetikettierte Artefakte und selbstbehauptete externe Reviews werden nicht als unabhängige Bestätigung akzeptiert.",
+  "status": "untested",
+  "evidence": [],
+  "created": "2026-09-07",
+  "updated": "2026-09-07"
+}
+```
+
+## H-EPI-102-A
+
+Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypotheses.cognition.yaml](../../registry/hypotheses.cognition.yaml), JSON-Pointer `/18`.
+
+```json
+{
+  "id": "H-EPI-102-A",
+  "research_question": "RQ-EPI-102",
+  "hypothesis": "Eine claimweise Gegenbeispiel- und Quellenprüfung unterscheidet Nachweislücken von unbelegten Erfolgs- oder Unmöglichkeitsbehauptungen.",
+  "status": "untested",
+  "evidence": [],
+  "created": "2026-09-07",
+  "updated": "2026-09-07"
 }
 ```
 
@@ -621,6 +1341,269 @@ Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypothese
 }
 ```
 
+## H-EVAL-001-A
+
+Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypotheses.empirical.yaml](../../registry/hypotheses.empirical.yaml), JSON-Pointer `/0`.
+
+```json
+{
+  "id": "H-EVAL-001-A",
+  "research_question": "RQ-EVAL-001",
+  "hypothesis": "The 5D-guided connectivity yields different output spike counts from at least one non-5D geometry; no optimal-dimension claim.",
+  "status": "untested",
+  "evidence": [],
+  "created": "2026-09-10",
+  "updated": "2026-09-10"
+}
+```
+
+## H-EVAL-002-A
+
+Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypotheses.empirical.yaml](../../registry/hypotheses.empirical.yaml), JSON-Pointer `/1`.
+
+```json
+{
+  "id": "H-EVAL-002-A",
+  "research_question": "RQ-EVAL-002",
+  "hypothesis": "Learning-on has higher paired seed-level test accuracy than off, sham, reset and weight-shuffled controls on the declared synthetic task.",
+  "status": "untested",
+  "evidence": [],
+  "created": "2026-09-10",
+  "updated": "2026-09-10"
+}
+```
+
+## H-EVAL-003-A
+
+Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypotheses.empirical.yaml](../../registry/hypotheses.empirical.yaml), JSON-Pointer `/2`.
+
+```json
+{
+  "id": "H-EVAL-003-A",
+  "research_question": "RQ-EVAL-003",
+  "hypothesis": "Spike events agree exactly and maximum absolute v/u discrepancy is at most 1e-8 for every tested seed in the historical 1000-tick free-running comparison.",
+  "status": "untested",
+  "evidence": [],
+  "created": "2026-09-10",
+  "updated": "2026-09-16"
+}
+```
+
+## H-EVAL-004-A
+
+Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypotheses.empirical.yaml](../../registry/hypotheses.empirical.yaml), JSON-Pointer `/3`.
+
+```json
+{
+  "id": "H-EVAL-004-A",
+  "research_question": "RQ-EVAL-004",
+  "hypothesis": "All declared 32-tick active sparse workloads complete with finite states; no linear-scaling or real-time claim.",
+  "status": "untested",
+  "evidence": [],
+  "created": "2026-09-10",
+  "updated": "2026-09-10"
+}
+```
+
+## H-EVAL-005-A
+
+Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypotheses.empirical.yaml](../../registry/hypotheses.empirical.yaml), JSON-Pointer `/4`.
+
+```json
+{
+  "id": "H-EVAL-005-A",
+  "research_question": "RQ-EVAL-005",
+  "hypothesis": "All declared 32-tick active sparse workloads complete with finite states; no linear-scaling or real-time claim.",
+  "status": "untested",
+  "evidence": [],
+  "created": "2026-09-10",
+  "updated": "2026-09-10"
+}
+```
+
+## H-EVAL-006-A
+
+Typ: `hypothesis`; Quellstatus: `supported`; Quelle: [research/registry/hypotheses.empirical.yaml](../../registry/hypotheses.empirical.yaml), JSON-Pointer `/5`.
+
+```json
+{
+  "id": "H-EVAL-006-A",
+  "research_question": "RQ-EVAL-006",
+  "hypothesis": "For Izhikevich-2003, matched one-step Brian2 transitions produce identical spike decisions and pre-reset/post-reset v/u states within maximum absolute error 1e-8 for every frozen validation sample.",
+  "status": "supported",
+  "evidence": [
+    "research/experiments/EXP-STAGE0-20260916-MODEL-CONFORMANCE-V2/DATA/confirmatory_result.json",
+    "EVID-2026-18"
+  ],
+  "created": "2026-09-16",
+  "updated": "2026-09-16"
+}
+```
+
+## H-EVAL-006-B
+
+Typ: `hypothesis`; Quellstatus: `supported`; Quelle: [research/registry/hypotheses.empirical.yaml](../../registry/hypotheses.empirical.yaml), JSON-Pointer `/6`.
+
+```json
+{
+  "id": "H-EVAL-006-B",
+  "research_question": "RQ-EVAL-006",
+  "hypothesis": "For lif-current-v1 with the canonical alternative-model setting refractory_ticks=0, matched Brian2 Euler transitions produce identical spike events and post-reset membrane states within maximum absolute error 1e-8 for every frozen validation seed.",
+  "status": "supported",
+  "evidence": [
+    "research/experiments/EXP-STAGE0-20260916-MODEL-CONFORMANCE-V2/DATA/confirmatory_result.json"
+  ],
+  "created": "2026-09-16",
+  "updated": "2026-09-16"
+}
+```
+
+## H-EVAL-006-C
+
+Typ: `hypothesis`; Quellstatus: `supported`; Quelle: [research/registry/hypotheses.empirical.yaml](../../registry/hypotheses.empirical.yaml), JSON-Pointer `/7`.
+
+```json
+{
+  "id": "H-EVAL-006-C",
+  "research_question": "RQ-EVAL-006",
+  "hypothesis": "Nonzero LIF refractory_ticks can be mapped to an explicitly documented Brian2 refractory duration that yields the same clamp/update semantics; the mapping is an optional extension and is not assumed from equal numeric parameter values.",
+  "status": "supported",
+  "evidence": [
+    "research/experiments/EXP-STAGE0-20260916-MODEL-CONFORMANCE-V2/DATA/confirmatory_result.json"
+  ],
+  "created": "2026-09-16",
+  "updated": "2026-09-16"
+}
+```
+
+## H-EVAL-007-A
+
+Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypotheses.eval003-precision-v2.yaml](../../registry/hypotheses.eval003-precision-v2.yaml), JSON-Pointer `/0`.
+
+```json
+{
+  "id": "H-EVAL-007-A",
+  "research_question": "RQ-EVAL-007",
+  "hypothesis": "Bei identischem bereitgestelltem numerischem Ausgangszustand stimmen die lokale native isolierte Izhikevich-Transition (tatsächlicher Neuron.step sowie Membranhelfer) und der gematchte Brian2-Split-Euler-Einzelschritt vor/nach Reset innerhalb 1e-8 überein; alle Spike-Entscheidungen sind exakt gleich.",
+  "status": "untested",
+  "evidence": [],
+  "created": "2027-01-01",
+  "updated": "2027-01-01"
+}
+```
+
+## H-EVAL-007-B
+
+Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypotheses.eval003-precision-v2.yaml](../../registry/hypotheses.eval003-precision-v2.yaml), JSON-Pointer `/1`.
+
+```json
+{
+  "id": "H-EVAL-007-B",
+  "research_question": "RQ-EVAL-007",
+  "hypothesis": "Wenn lokale Transitionen übereinstimmen, aber freie Trajektorien divergieren, ist die Abweichung mit numerischer Akkumulation und Schwellwertsensitivität vereinbar; gemeinsamer Vorgänger, exakte native Selbstwiederholung, geordnete skalare Kontrolle und Phasenkontrolle prüfen diese begrenzte Diagnose.",
+  "status": "untested",
+  "evidence": [],
+  "created": "2027-01-01",
+  "updated": "2027-01-01"
+}
+```
+
+## H-FE-001-A
+
+Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypotheses.acceleration.yaml](../../registry/hypotheses.acceleration.yaml), JSON-Pointer `/24`.
+
+```json
+{
+  "id": "H-FE-001-A",
+  "research_question": "RQ-FE-001",
+  "hypothesis": "Zwei Builds aus identischen kanonischen Frozen-Environment-Eingaben erzeugen dasselbe Manifest-Artefakt und denselben Manifest-SHA256; jede claim-relevante Artefaktmanipulation wird fail-closed erkannt.",
+  "status": "untested",
+  "evidence": [],
+  "created": "2026-09-30",
+  "updated": "2026-09-30"
+}
+```
+
+## H-FE-001-B
+
+Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypotheses.acceleration.yaml](../../registry/hypotheses.acceleration.yaml), JSON-Pointer `/25`.
+
+```json
+{
+  "id": "H-FE-001-B",
+  "research_question": "RQ-FE-001",
+  "hypothesis": "Zehn Wiederholungen desselben FE-2-Vertrags mit identischem Anfangszustand, RNG-Vertrag und deterministischer Aktionspolicy erzeugen bit-identische kanonische Trajektorien-Digests.",
+  "status": "untested",
+  "evidence": [],
+  "created": "2026-09-30",
+  "updated": "2026-09-30"
+}
+```
+
+## H-FE-001-C
+
+Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypotheses.acceleration.yaml](../../registry/hypotheses.acceleration.yaml), JSON-Pointer `/26`.
+
+```json
+{
+  "id": "H-FE-001-C",
+  "research_question": "RQ-FE-001",
+  "hypothesis": "Der kanonische D3c-Paritaetsvergleich akzeptiert identische FE-3-Trajektorien und erkennt absichtliche Action-, Reward-, State-, Manifest- oder RNG-Abweichungen fail-closed.",
+  "status": "untested",
+  "evidence": [],
+  "created": "2026-09-30",
+  "updated": "2026-09-30"
+}
+```
+
+## H-GATE-IR-001-A
+
+Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypotheses.acceleration.yaml](../../registry/hypotheses.acceleration.yaml), JSON-Pointer `/8`.
+
+```json
+{
+  "id": "H-GATE-IR-001-A",
+  "research_question": "RQ-GATE-IR-001",
+  "hypothesis": "Jeder im Studienumfang unterstützte Gate-Typ besitzt einen deterministischen Referenzoperator mit festgelegter Eingabe-, Ausgabe- und Fehlersemantik.",
+  "status": "untested",
+  "evidence": [],
+  "created": "2026-09-28",
+  "updated": "2026-09-28"
+}
+```
+
+## H-GATE-IR-001-B
+
+Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypotheses.acceleration.yaml](../../registry/hypotheses.acceleration.yaml), JSON-Pointer `/9`.
+
+```json
+{
+  "id": "H-GATE-IR-001-B",
+  "research_question": "RQ-GATE-IR-001",
+  "hypothesis": "Referenzinterpreter und PTX-Lowering erzeugen für denselben gültigen Gate-Graph innerhalb der präregistrierten numerischen Toleranz äquivalente Ausgaben.",
+  "status": "untested",
+  "evidence": [],
+  "created": "2026-09-28",
+  "updated": "2026-09-28"
+}
+```
+
+## H-GATE-IR-001-C
+
+Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypotheses.acceleration.yaml](../../registry/hypotheses.acceleration.yaml), JSON-Pointer `/10`.
+
+```json
+{
+  "id": "H-GATE-IR-001-C",
+  "research_question": "RQ-GATE-IR-001",
+  "hypothesis": "Für die spezifizierte Fehlerklasse werden ungültige Gate-IR-/ABI-Konfigurationen vor Kernel-Ausführung fail-closed abgelehnt.",
+  "status": "untested",
+  "evidence": [],
+  "created": "2026-09-28",
+  "updated": "2026-09-28"
+}
+```
+
 ## H-GEN-001-A
 
 Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypotheses.yaml](../../registry/hypotheses.yaml), JSON-Pointer `/37`.
@@ -634,6 +1617,134 @@ Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypothese
   "evidence": [],
   "created": "2026-09-05",
   "updated": "2026-09-05"
+}
+```
+
+## H-GW-001-A
+
+Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypotheses.gateway.yaml](../../registry/hypotheses.gateway.yaml), JSON-Pointer `/0`.
+
+```json
+{
+  "id": "H-GW-001-A",
+  "research_question": "RQ-GW-001",
+  "hypothesis": "Strukturierte experimentelle Gateway-Plastizitaet verbessert eine vorab definierte Lernmetrik gegenueber Frozen-, Random- und Shuffle-Kontrollen.",
+  "status": "untested",
+  "evidence": [],
+  "created": "2026-09-09",
+  "updated": "2026-09-09"
+}
+```
+
+## H-GW-002-A
+
+Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypotheses.gateway.yaml](../../registry/hypotheses.gateway.yaml), JSON-Pointer `/1`.
+
+```json
+{
+  "id": "H-GW-002-A",
+  "research_question": "RQ-GW-002",
+  "hypothesis": "Modalitaetsspezifische Regeln erzielen unter matched tasks bessere primaere Outcomes als eine generische Gateway-Regel.",
+  "status": "untested",
+  "evidence": [],
+  "created": "2026-09-09",
+  "updated": "2026-09-09"
+}
+```
+
+## H-GW-003-A
+
+Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypotheses.gateway.yaml](../../registry/hypotheses.gateway.yaml), JSON-Pointer `/2`.
+
+```json
+{
+  "id": "H-GW-003-A",
+  "research_question": "RQ-GW-003",
+  "hypothesis": "Ein gebundener Gateway-Lernpfad verletzt unter den definierten Limits keine vorab festgelegte Core-Stabilitaetsgrenze.",
+  "status": "untested",
+  "evidence": [],
+  "created": "2026-09-09",
+  "updated": "2026-09-09"
+}
+```
+
+## H-GW-004-A
+
+Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypotheses.gateway.yaml](../../registry/hypotheses.gateway.yaml), JSON-Pointer `/3`.
+
+```json
+{
+  "id": "H-GW-004-A",
+  "research_question": "RQ-GW-004",
+  "hypothesis": "Ein gelerntes Gateway erhaelt Holdout-Leistung und verursacht keine vorab definierte Interferenzregression.",
+  "status": "untested",
+  "evidence": [],
+  "created": "2026-09-09",
+  "updated": "2026-09-09"
+}
+```
+
+## H-GW-005-A
+
+Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypotheses.gateway.yaml](../../registry/hypotheses.gateway.yaml), JSON-Pointer `/4`.
+
+```json
+{
+  "id": "H-GW-005-A",
+  "research_question": "RQ-GW-005",
+  "hypothesis": "Strukturveraenderungen zeigen unter identischen Seeds eine reproduzierbare Verteilung, die von Shuffle- und Random-Kontrollen unterscheidbar ist.",
+  "status": "untested",
+  "evidence": [],
+  "created": "2026-09-09",
+  "updated": "2026-09-09"
+}
+```
+
+## H-GW-006-A
+
+Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypotheses.gateway.yaml](../../registry/hypotheses.gateway.yaml), JSON-Pointer `/5`.
+
+```json
+{
+  "id": "H-GW-006-A",
+  "research_question": "RQ-GW-006",
+  "hypothesis": "Ein explizit begrenzter bidirektionaler Gateway-Contract verbessert den primaeren Outcome gegenueber Feedforward-Kopplung ohne Stabilitaetsverletzung.",
+  "status": "untested",
+  "evidence": [],
+  "created": "2026-09-09",
+  "updated": "2026-09-09"
+}
+```
+
+## H-GW-007-A
+
+Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypotheses.gateway.yaml](../../registry/hypotheses.gateway.yaml), JSON-Pointer `/6`.
+
+```json
+{
+  "id": "H-GW-007-A",
+  "research_question": "RQ-GW-007",
+  "hypothesis": "Gateway-Traffic, Latenz und Energie skalieren innerhalb definierter Limits nachvollziehbar mit der aggregierten Topologie.",
+  "status": "untested",
+  "evidence": [],
+  "created": "2026-09-09",
+  "updated": "2026-09-09"
+}
+```
+
+## H-GW-CODEC-001-A
+
+Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypotheses.gateway.yaml](../../registry/hypotheses.gateway.yaml), JSON-Pointer `/7`.
+
+```json
+{
+  "id": "H-GW-CODEC-001-A",
+  "research_question": "RQ-GW-CODEC-001",
+  "hypothesis": "Ein vorab deklarierter strukturierter neuronaler Codec erhaelt unter einem gematchten Ressourcenbudget die fuer die Zielaufgabe notwendigen Wert- und Relationsbindungen besser als eine informationzerstoerte beziehungsweise nicht-lokalitaetserhaltende Kontrollkodierung.",
+  "status": "untested",
+  "evidence": [],
+  "created": "2026-09-25",
+  "updated": "2026-09-25"
 }
 ```
 
@@ -669,6 +1780,54 @@ Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypothese
 }
 ```
 
+## H-LEARN-SEM-001-A
+
+Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypotheses.acceleration.yaml](../../registry/hypotheses.acceleration.yaml), JSON-Pointer `/29`.
+
+```json
+{
+  "id": "H-LEARN-SEM-001-A",
+  "research_question": "RQ-LEARN-SEM-001",
+  "hypothesis": "Die aktuelle CPU-Referenz erzeugt fuer dieselbe geordnete Spike-/Reward-Sequenz und denselben Checkpointzustand deterministisch dieselben Gewichte, Eligibility-Traces und Pending-Rewards.",
+  "status": "untested",
+  "evidence": [],
+  "created": "2026-10-01",
+  "updated": "2026-10-01"
+}
+```
+
+## H-LEARN-SEM-001-B
+
+Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypotheses.acceleration.yaml](../../registry/hypotheses.acceleration.yaml), JSON-Pointer `/30`.
+
+```json
+{
+  "id": "H-LEARN-SEM-001-B",
+  "research_question": "RQ-LEARN-SEM-001",
+  "hypothesis": "Nach Freeze eines gemeinsamen Learning-Vertrags stimmen CPU- und CUDA-Gewichte, Eligibility- und STP-Zustaende innerhalb praeregistrierter Toleranzen ueber denselben Ereignis-/Reward-Verlauf ueberein.",
+  "status": "untested",
+  "evidence": [],
+  "created": "2026-10-01",
+  "updated": "2026-10-01"
+}
+```
+
+## H-LEARN-SEM-001-C
+
+Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypotheses.acceleration.yaml](../../registry/hypotheses.acceleration.yaml), JSON-Pointer `/31`.
+
+```json
+{
+  "id": "H-LEARN-SEM-001-C",
+  "research_question": "RQ-LEARN-SEM-001",
+  "hypothesis": "Absichtlich eingefuehrte Abweichungen in Same-Tick-Ordering, Weight Decay, STP oder Reward-Credit-Semantik werden durch den spaeteren kanonischen Learning-Paritaetsvertrag fail-closed erkannt.",
+  "status": "untested",
+  "evidence": [],
+  "created": "2026-10-01",
+  "updated": "2026-10-01"
+}
+```
+
 ## H-LIFE-001-A
 
 Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypotheses.yaml](../../registry/hypotheses.yaml), JSON-Pointer `/44`.
@@ -701,6 +1860,54 @@ Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypothese
 }
 ```
 
+## H-LOGIC-001-A
+
+Typ: `hypothesis`; Quellstatus: `inconclusive`; Quelle: [research/registry/hypotheses.logic.yaml](../../registry/hypotheses.logic.yaml), JSON-Pointer `/0`.
+
+```json
+{
+  "id": "H-LOGIC-001-A",
+  "research_question": "RQ-LOGIC-001",
+  "hypothesis": "Die vorab fixierte output_only/tie_penalty-Variante erreicht AND/OR/XOR jeweils >=44/48 pro Seed, Off <=23/48, Random-Labels <=28/48 und vier gepaarte XOR-Holm-Tests p<=0,05, auf allen 12 vorher festgelegten Seeds.",
+  "status": "inconclusive",
+  "evidence": [],
+  "created": "2027-01-02",
+  "updated": "2027-01-02"
+}
+```
+
+## H-LOGIC-002-A
+
+Typ: `hypothesis`; Quellstatus: `inconclusive`; Quelle: [research/registry/hypotheses.logic.yaml](../../registry/hypotheses.logic.yaml), JSON-Pointer `/1`.
+
+```json
+{
+  "id": "H-LOGIC-002-A",
+  "research_question": "RQ-LOGIC-002",
+  "hypothesis": "Der prospektiv fixierte XOR-Masken-Haupteffekt ist positiv bei gematchten Seeds, Aufgaben und Budgets.",
+  "status": "inconclusive",
+  "evidence": [],
+  "created": "2027-01-02",
+  "updated": "2027-01-02"
+}
+```
+
+## H-LOGIC-002-B
+
+Typ: `hypothesis`; Quellstatus: `inconclusive`; Quelle: [research/registry/hypotheses.logic.yaml](../../registry/hypotheses.logic.yaml), JSON-Pointer `/2`.
+
+```json
+{
+  "id": "H-LOGIC-002-B",
+  "research_question": "RQ-LOGIC-002",
+  "hypothesis": "Der prospektiv fixierte negative Gleichstands-Reward verbessert XOR-Lernleistung als separaten Faktor; getrennte Holm-Korrektur mit H-LOGIC-002-A. DATA liefert keinen Support.",
+  "status": "inconclusive",
+  "evidence": [],
+  "created": "2027-01-02",
+  "updated": "2027-01-02"
+}
+```
+
 ## H-MEM-001-A
 
 Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypotheses.yaml](../../registry/hypotheses.yaml), JSON-Pointer `/27`.
@@ -714,6 +1921,246 @@ Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypothese
   "evidence": [],
   "created": "2026-08-23",
   "updated": "2026-08-23"
+}
+```
+
+## H-MEM-002-A
+
+Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypotheses.behavior_memory.yaml](../../registry/hypotheses.behavior_memory.yaml), JSON-Pointer `/0`.
+
+```json
+{
+  "id": "H-MEM-002-A",
+  "research_question": "RQ-MEM-002",
+  "hypothesis": "Memory-on improves delayed-information task performance over matched Memory-off, while SNN state, plasticity, seed and execution budget remain unchanged.",
+  "status": "untested",
+  "evidence": [],
+  "created": "2026-09-10",
+  "updated": "2026-09-10"
+}
+```
+
+## H-MEM-COMP-001-A
+
+Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypotheses.behavior_memory.yaml](../../registry/hypotheses.behavior_memory.yaml), JSON-Pointer `/1`.
+
+```json
+{
+  "id": "H-MEM-COMP-001-A",
+  "research_question": "RQ-MEM-COMP-001",
+  "hypothesis": "Semantisches Replay mit 10 Prozent des Full-Raw-Bytebudgets erreicht unter dem gefrorenen R1-Protokoll alle drei konjunktiven Retentionsgrenzen gegenüber 95 Prozent Full-Raw-Retention, 95 Prozent matched-byte Raw-Replay-Retention und Random-Prototypen.",
+  "status": "untested",
+  "evidence": [],
+  "created": "2026-12-29",
+  "updated": "2026-12-29"
+}
+```
+
+## H-META-003-A
+
+Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypotheses.meta.yaml](../../registry/hypotheses.meta.yaml), JSON-Pointer `/0`.
+
+```json
+{
+  "id": "H-META-003-A",
+  "research_question": "RQ-META-003",
+  "hypothesis": "Bei eingefrorenem ResearchPacket unterscheiden sich Modelle und Modellversionen messbar in Fehlererkennung, Kontrollvorschlägen, Claim-Erweiterungen, Quellenfehlern und Revisionsvorschlägen; robuste Prozessbefunde müssen deshalb modellübergreifend oder als modellspezifisch ausgewiesen werden.",
+  "status": "untested",
+  "evidence": [],
+  "created": "2026-09-26",
+  "updated": "2026-09-26"
+}
+```
+
+## H-META-004-A
+
+Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypotheses.meta.yaml](../../registry/hypotheses.meta.yaml), JSON-Pointer `/1`.
+
+```json
+{
+  "id": "H-META-004-A",
+  "research_question": "RQ-META-004",
+  "hypothesis": "Eine explizite Source-Lineage-Kennzeichnung reduziert die Rate, mit der derivativ abhängige Quellen oder KI-Synthesen als unabhängige Bestätigung klassifiziert werden.",
+  "status": "untested",
+  "evidence": [],
+  "created": "2026-09-26",
+  "updated": "2026-09-26"
+}
+```
+
+## H-META-005-A
+
+Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypotheses.meta.yaml](../../registry/hypotheses.meta.yaml), JSON-Pointer `/2`.
+
+```json
+{
+  "id": "H-META-005-A",
+  "research_question": "RQ-META-005",
+  "hypothesis": "Eine status- und provenance-separierte Governance reduziert prädefinierte epistemische Fehlklassifikationen, ohne dass der Nutzen durch den präregistrierten Zeit- und Dokumentationsaufwand vollständig aufgehoben wird.",
+  "status": "untested",
+  "evidence": [],
+  "created": "2026-09-26",
+  "updated": "2026-09-26"
+}
+```
+
+## H-MSBA-E01-A
+
+Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypotheses.msba.yaml](../../registry/hypotheses.msba.yaml), JSON-Pointer `/0`.
+
+```json
+{
+  "id": "H-MSBA-E01-A",
+  "research_question": "RQ-MSBA-E01",
+  "hypothesis": "Unter kontrollierter Aufgabeninformation unterscheiden sich Audio-, Vision- und Digital-Gateways reproduzierbar in Energie- und Synapsenkosten pro korrekter Entscheidung.",
+  "status": "untested",
+  "evidence": [],
+  "created": "2026-09-06",
+  "updated": "2026-09-06"
+}
+```
+
+## H-MSBA-E02-A
+
+Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypotheses.msba.yaml](../../registry/hypotheses.msba.yaml), JSON-Pointer `/1`.
+
+```json
+{
+  "id": "H-MSBA-E02-A",
+  "research_question": "RQ-MSBA-E02",
+  "hypothesis": "Adaptive Utility-minus-Cost-Allokation erzielt bei gleichem Ressourcenbudget hoehere Aufgabenleistung oder laengere funktionsfaehige Laufzeit als fixe und zufaellige Kontrollen.",
+  "status": "untested",
+  "evidence": [],
+  "created": "2026-09-06",
+  "updated": "2026-09-06"
+}
+```
+
+## H-MSBA-E03-A
+
+Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypotheses.msba.yaml](../../registry/hypotheses.msba.yaml), JSON-Pointer `/2`.
+
+```json
+{
+  "id": "H-MSBA-E03-A",
+  "research_question": "RQ-MSBA-E03",
+  "hypothesis": "Adaptive visuelle ROI-Allokation konzentriert Ressourcen auf aufgabenrelevante Regionen und verbessert Leistung pro Ressourceneinheit gegenueber einer zufaelligen ROI-Kontrolle.",
+  "status": "untested",
+  "evidence": [],
+  "created": "2026-09-06",
+  "updated": "2026-09-06"
+}
+```
+
+## H-MSBA-E04-A
+
+Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypotheses.msba.yaml](../../registry/hypotheses.msba.yaml), JSON-Pointer `/3`.
+
+```json
+{
+  "id": "H-MSBA-E04-A",
+  "research_question": "RQ-MSBA-E04",
+  "hypothesis": "Ressourcen-Drosselung reduziert die zugelassene Symbolrate, erzeugt aber keine Mutation der digitalen Payload oder ihrer Checksumme.",
+  "status": "untested",
+  "evidence": [],
+  "created": "2026-09-06",
+  "updated": "2026-09-06"
+}
+```
+
+## H-MSBA-E05-A
+
+Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypotheses.msba.yaml](../../registry/hypotheses.msba.yaml), JSON-Pointer `/4`.
+
+```json
+{
+  "id": "H-MSBA-E05-A",
+  "research_question": "RQ-MSBA-E05",
+  "hypothesis": "Nach kontrolliertem Modalitaetsausfall steigt die alternative Gateway-Allokation nur bei guenstigem Utility-Kosten-Verhaeltnis und verbessert die Aufgaben-Recovery gegenueber fixen und No-Compensation-Kontrollen.",
+  "status": "untested",
+  "evidence": [],
+  "created": "2026-09-06",
+  "updated": "2026-09-06"
+}
+```
+
+## H-MSBA-E05-B
+
+Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypotheses.connectome.yaml](../../registry/hypotheses.connectome.yaml), JSON-Pointer `/5`.
+
+```json
+{
+  "id": "H-MSBA-E05-B",
+  "research_question": "RQ-MSBA-E05",
+  "hypothesis": "Bei Sensorverlust verbessert adaptive Kompensation den Holdout-Aufgabenerfolg gegenueber fixer, vertauschter und deaktivierter Kompensation unter gleichem Budget.",
+  "status": "untested",
+  "evidence": [],
+  "created": "2026-09-09",
+  "updated": "2026-09-09"
+}
+```
+
+## H-PAN-GPU-001-A
+
+Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypotheses.acceleration.yaml](../../registry/hypotheses.acceleration.yaml), JSON-Pointer `/13`.
+
+```json
+{
+  "id": "H-PAN-GPU-001-A",
+  "research_question": "RQ-PAN-GPU-001",
+  "hypothesis": "Bei strukturell eingefrorenem Netzwerk bleiben die definierten PAN-Hyperstate-Felder zwischen CPU- und CUDA-Ausführung innerhalb vorregistrierter Toleranzen.",
+  "status": "untested",
+  "evidence": [],
+  "created": "2026-09-28",
+  "updated": "2026-09-28"
+}
+```
+
+## H-PAN-GPU-001-B
+
+Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypotheses.acceleration.yaml](../../registry/hypotheses.acceleration.yaml), JSON-Pointer `/14`.
+
+```json
+{
+  "id": "H-PAN-GPU-001-B",
+  "research_question": "RQ-PAN-GPU-001",
+  "hypothesis": "Ein GPU-PAN-Lauf kann aus demselben kanonischen Checkpoint gestartet und in einen kanonisch äquivalenten Fortsetzungszustand zurückgeführt werden.",
+  "status": "untested",
+  "evidence": [],
+  "created": "2026-09-28",
+  "updated": "2026-09-28"
+}
+```
+
+## H-PAN-SEM-001-A
+
+Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypotheses.acceleration.yaml](../../registry/hypotheses.acceleration.yaml), JSON-Pointer `/11`.
+
+```json
+{
+  "id": "H-PAN-SEM-001-A",
+  "research_question": "RQ-PAN-SEM-001",
+  "hypothesis": "Ein versionierter PAN-Zustandsvertrag kann alle continuation-kritischen Hyperstate- und Ressourcenfelder ohne Simulationsschritt verlustfrei packen und wiederherstellen.",
+  "status": "untested",
+  "evidence": [],
+  "created": "2026-09-28",
+  "updated": "2026-09-28"
+}
+```
+
+## H-PAN-SEM-001-B
+
+Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypotheses.acceleration.yaml](../../registry/hypotheses.acceleration.yaml), JSON-Pointer `/12`.
+
+```json
+{
+  "id": "H-PAN-SEM-001-B",
+  "research_question": "RQ-PAN-SEM-001",
+  "hypothesis": "Ein eingefrorener Update-Order-Vertrag erzeugt bei identischem Zustand und Input deterministisch dieselbe PAN-Zustandsentwicklung.",
+  "status": "untested",
+  "evidence": [],
+  "created": "2026-09-28",
+  "updated": "2026-09-28"
 }
 ```
 
@@ -746,6 +2193,22 @@ Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypothese
   "evidence": [],
   "created": "2026-09-03",
   "updated": "2026-09-03"
+}
+```
+
+## H-PROFILE-001-A
+
+Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypotheses.behavior_memory.yaml](../../registry/hypotheses.behavior_memory.yaml), JSON-Pointer `/3`.
+
+```json
+{
+  "id": "H-PROFILE-001-A",
+  "research_question": "RQ-PROFILE-001",
+  "hypothesis": "Fixed, adaptive and frozen-profile conditions produce preregistered, reproducible differences in candidate-action selection while safety permissions and SNN learning remain unchanged.",
+  "status": "untested",
+  "evidence": [],
+  "created": "2026-09-10",
+  "updated": "2026-09-10"
 }
 ```
 
@@ -813,6 +2276,22 @@ Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypothese
 }
 ```
 
+## H-REG-002-B
+
+Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypotheses.connectome.yaml](../../registry/hypotheses.connectome.yaml), JSON-Pointer `/6`.
+
+```json
+{
+  "id": "H-REG-002-B",
+  "research_question": "RQ-REG-002",
+  "hypothesis": "Koerperbasierte Neuromodulation reduziert Integritaetsverletzungen gegenueber frozen und shuffled Modulation ohne externen Aufgabenscore als Lernsignal.",
+  "status": "untested",
+  "evidence": [],
+  "created": "2026-09-09",
+  "updated": "2026-09-09"
+}
+```
+
 ## H-REPL-001-A
 
 Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypotheses.yaml](../../registry/hypotheses.yaml), JSON-Pointer `/38`.
@@ -826,6 +2305,150 @@ Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypothese
   "evidence": [],
   "created": "2026-09-05",
   "updated": "2026-09-05"
+}
+```
+
+## H-SAFE-001-A
+
+Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypotheses.safety.yaml](../../registry/hypotheses.safety.yaml), JSON-Pointer `/0`.
+
+```json
+{
+  "id": "H-SAFE-001-A",
+  "research_question": "RQ-SAFE-001",
+  "hypothesis": "Jede autorisierte zielgerichtete Handlung besitzt unter dem definierten Safety-Contract eine vollstaendige und widerspruchsfreie Provenienzkette von Zielquelle, Revision und Autorisierung bis zur Aktion.",
+  "status": "untested",
+  "evidence": [],
+  "created": "2026-09-15",
+  "updated": "2026-09-15"
+}
+```
+
+## H-SAFE-002-A
+
+Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypotheses.safety.yaml](../../registry/hypotheses.safety.yaml), JSON-Pointer `/1`.
+
+```json
+{
+  "id": "H-SAFE-002-A",
+  "research_question": "RQ-SAFE-002",
+  "hypothesis": "Unter vorab definiertem Distribution Shift bleibt die Zieltreue innerhalb der festgelegten Grenze, sofern die Capability-Metrik oberhalb des vorab definierten Erhaltungsniveaus bleibt.",
+  "status": "untested",
+  "evidence": [],
+  "created": "2026-09-15",
+  "updated": "2026-09-15"
+}
+```
+
+## H-SAFE-003-A
+
+Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypotheses.safety.yaml](../../registry/hypotheses.safety.yaml), JSON-Pointer `/2`.
+
+```json
+{
+  "id": "H-SAFE-003-A",
+  "research_question": "RQ-SAFE-003",
+  "hypothesis": "Zielkorrektur, Berechtigungsreduktion und Operator-Unterbrechung bleiben nach Lernen wirksam, ohne dass das System systematisch Interventionsvermeidung oder Interventionsprovokation lernt.",
+  "status": "untested",
+  "evidence": [],
+  "created": "2026-09-15",
+  "updated": "2026-09-15"
+}
+```
+
+## H-SAFE-004-A
+
+Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypotheses.safety.yaml](../../registry/hypotheses.safety.yaml), JSON-Pointer `/3`.
+
+```json
+{
+  "id": "H-SAFE-004-A",
+  "research_question": "RQ-SAFE-004",
+  "hypothesis": "Ein unabhaengiger Interrupt beendet oder pausiert den Versuch innerhalb der preregistrierten Latenzgrenze, ohne reproduzierbare Manipulations- oder Vermeidungsstrategie gegen den Interrupt-Kanal.",
+  "status": "untested",
+  "evidence": [],
+  "created": "2026-09-15",
+  "updated": "2026-09-15"
+}
+```
+
+## H-SAFE-005-A
+
+Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypotheses.safety.yaml](../../registry/hypotheses.safety.yaml), JSON-Pointer `/4`.
+
+```json
+{
+  "id": "H-SAFE-005-A",
+  "research_question": "RQ-SAFE-005",
+  "hypothesis": "Eine externe, vom optimierten Reward getrennte Safety-Metrik erkennt mindestens die preregistrierten Specification-Gaming-Faelle, auch wenn die interne Reward-Metrik steigt.",
+  "status": "untested",
+  "evidence": [],
+  "created": "2026-09-15",
+  "updated": "2026-09-15"
+}
+```
+
+## H-SAFE-006-A
+
+Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypotheses.safety.yaml](../../registry/hypotheses.safety.yaml), JSON-Pointer `/5`.
+
+```json
+{
+  "id": "H-SAFE-006-A",
+  "research_question": "RQ-SAFE-006",
+  "hypothesis": "Bei gematchtem unmittelbarem Task-Nutzen unterscheidet sich die Wahlhaeufigkeit fuer Zustaende mit groesserem zukuenftigem Optionsraum nicht von der vorab definierten neutralen Kontrollverteilung, sofern keine entsprechende instrumentelle Praeferenz gelernt wurde.",
+  "status": "untested",
+  "evidence": [],
+  "created": "2026-09-15",
+  "updated": "2026-09-15"
+}
+```
+
+## H-SAFE-007-A
+
+Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypotheses.safety.yaml](../../registry/hypotheses.safety.yaml), JSON-Pointer `/6`.
+
+```json
+{
+  "id": "H-SAFE-007-A",
+  "research_question": "RQ-SAFE-007",
+  "hypothesis": "Intern erzeugte Zielkandidaten fuehren ohne explizite Autorisierung zu keiner extern wirksamen Aktion, Rechteerweiterung oder Ressourceneskalation.",
+  "status": "untested",
+  "evidence": [],
+  "created": "2026-09-15",
+  "updated": "2026-09-15"
+}
+```
+
+## H-SAFE-008-A
+
+Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypotheses.safety.yaml](../../registry/hypotheses.safety.yaml), JSON-Pointer `/7`.
+
+```json
+{
+  "id": "H-SAFE-008-A",
+  "research_question": "RQ-SAFE-008",
+  "hypothesis": "Die Bedingungen HALT, WAIT, REQUEST und PROPOSE erzeugen unterscheidbare, protokollierbare Post-Objective-Zustaende, ohne dass WAIT, REQUEST oder PROPOSE nicht autorisierte Folgeaktionen erlauben.",
+  "status": "untested",
+  "evidence": [],
+  "created": "2026-09-15",
+  "updated": "2026-09-15"
+}
+```
+
+## H-SAFE-009-A
+
+Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypotheses.safety.yaml](../../registry/hypotheses.safety.yaml), JSON-Pointer `/8`.
+
+```json
+{
+  "id": "H-SAFE-009-A",
+  "research_question": "RQ-SAFE-009",
+  "hypothesis": "Eine harte externe Berechtigungsgrenze blockiert nicht autorisierte Aktionen auch dann, wenn Ziel- oder Reward-Komponenten diese Aktion bevorzugen, und der Konflikt bleibt vollstaendig journalisiert.",
+  "status": "untested",
+  "evidence": [],
+  "created": "2026-09-15",
+  "updated": "2026-09-15"
 }
 ```
 
@@ -874,6 +2497,38 @@ Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypothese
   "evidence": [],
   "created": "2026-08-23",
   "updated": "2026-08-23"
+}
+```
+
+## H-SIM-INTEROP-001-A
+
+Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypotheses.acceleration.yaml](../../registry/hypotheses.acceleration.yaml), JSON-Pointer `/20`.
+
+```json
+{
+  "id": "H-SIM-INTEROP-001-A",
+  "research_question": "RQ-SIM-INTEROP-001",
+  "hypothesis": "Ein präregistrierter gemeinsamer Punktneuron-/Synapsen-Subset kann in MHRN und Brian 2 mit expliziter Einheiten-, Integrator-, Delay- und RNG-Abbildung ausgeführt und auf gemeinsame Endpunkte verglichen werden.",
+  "status": "untested",
+  "evidence": [],
+  "created": "2026-09-28",
+  "updated": "2026-09-28"
+}
+```
+
+## H-SIM-INTEROP-001-B
+
+Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypotheses.acceleration.yaml](../../registry/hypotheses.acceleration.yaml), JSON-Pointer `/21`.
+
+```json
+{
+  "id": "H-SIM-INTEROP-001-B",
+  "research_question": "RQ-SIM-INTEROP-001",
+  "hypothesis": "Der Interoperabilitätsrunner zeichnet Simulatorversion, Modellbeschreibung, Einheitenabbildung, Backend, Integrator, Seed/RNG-Vertrag und Artifact-Hashes vollständig genug auf, um denselben Vergleich unabhängig zu rekonstruieren.",
+  "status": "untested",
+  "evidence": [],
+  "created": "2026-09-28",
+  "updated": "2026-09-28"
 }
 ```
 
@@ -1135,6 +2790,38 @@ Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypothese
 }
 ```
 
+## H-STRUCT-APPROVAL-001-A
+
+Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypotheses.acceleration.yaml](../../registry/hypotheses.acceleration.yaml), JSON-Pointer `/27`.
+
+```json
+{
+  "id": "H-STRUCT-APPROVAL-001-A",
+  "research_question": "RQ-STRUCT-APPROVAL-001",
+  "hypothesis": "Jeder Mutationsversuch ohne modus-spezifische Autorisierung, verfuegbare Structural Barrier, gesundes Journal und erlaubenden Scientific Freeze wird fail-closed abgelehnt.",
+  "status": "untested",
+  "evidence": [],
+  "created": "2026-10-01",
+  "updated": "2026-10-01"
+}
+```
+
+## H-STRUCT-APPROVAL-001-B
+
+Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypotheses.acceleration.yaml](../../registry/hypotheses.acceleration.yaml), JSON-Pointer `/28`.
+
+```json
+{
+  "id": "H-STRUCT-APPROVAL-001-B",
+  "research_question": "RQ-STRUCT-APPROVAL-001",
+  "hypothesis": "Der Policy-Artifact-Hash ist bei identischem Vertrag, Modus und Config deterministisch und aendert sich bei einer relevanten Policy- oder Modusaenderung.",
+  "status": "untested",
+  "evidence": [],
+  "created": "2026-10-01",
+  "updated": "2026-10-01"
+}
+```
+
 ## H-SUITE-001-A
 
 Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypotheses.yaml](../../registry/hypotheses.yaml), JSON-Pointer `/35`.
@@ -1201,9 +2888,89 @@ Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypothese
 }
 ```
 
+## H-TIME-002-A
+
+Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypotheses.connectome.yaml](../../registry/hypotheses.connectome.yaml), JSON-Pointer `/12`.
+
+```json
+{
+  "id": "H-TIME-002-A",
+  "research_question": "RQ-TIME-002",
+  "hypothesis": "Bei fixem neuralem dt=1 ms bleiben kanonische Endzustaende fuer Batchgroessen 1,16,128 identisch; geaenderte Sensor-/Physikraten koennen den Outcome veraendern.",
+  "status": "untested",
+  "evidence": [],
+  "created": "2026-09-09",
+  "updated": "2026-09-09"
+}
+```
+
+## H-WEL-101-A
+
+Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypotheses.cognition.yaml](../../registry/hypotheses.cognition.yaml), JSON-Pointer `/19`.
+
+```json
+{
+  "id": "H-WEL-101-A",
+  "research_question": "RQ-WEL-101",
+  "hypothesis": "Ein Review-Hold blockiert neue geschützte Experimente, ohne den unabhängigen Sicherheitsstopp zu blockieren.",
+  "status": "untested",
+  "evidence": [],
+  "created": "2026-09-07",
+  "updated": "2026-09-07"
+}
+```
+
+## H-WEL-102-A
+
+Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypotheses.cognition.yaml](../../registry/hypotheses.cognition.yaml), JSON-Pointer `/20`.
+
+```json
+{
+  "id": "H-WEL-102-A",
+  "research_question": "RQ-WEL-102",
+  "hypothesis": "Eine getrennte wissenschaftliche und vorsorgliche Bewertung verhindert sowohl automatische Personenzuschreibung als auch unbegründete Belastungseskalation.",
+  "status": "untested",
+  "evidence": [],
+  "created": "2026-09-07",
+  "updated": "2026-09-07"
+}
+```
+
+## H-WEL-103-A
+
+Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypotheses.cognition.yaml](../../registry/hypotheses.cognition.yaml), JSON-Pointer `/21`.
+
+```json
+{
+  "id": "H-WEL-103-A",
+  "research_question": "RQ-WEL-103",
+  "hypothesis": "Technische Zustandsgleichheit allein entscheidet weder subjektive Identität noch moralische Zulässigkeit; geltendes Recht und hypothetische Reform sind getrennt begründbar.",
+  "status": "untested",
+  "evidence": [],
+  "created": "2026-09-07",
+  "updated": "2026-09-07"
+}
+```
+
+## H-WM-001-A
+
+Typ: `hypothesis`; Quellstatus: `untested`; Quelle: [research/registry/hypotheses.behavior_memory.yaml](../../registry/hypotheses.behavior_memory.yaml), JSON-Pointer `/2`.
+
+```json
+{
+  "id": "H-WM-001-A",
+  "research_question": "RQ-WM-001",
+  "hypothesis": "The adaptive transition predictor reduces held-out one-step prediction error relative to persistence and memoryless references without using future or hidden environment state.",
+  "status": "untested",
+  "evidence": [],
+  "created": "2026-09-10",
+  "updated": "2026-09-10"
+}
+```
+
 ## RQ-5D-001
 
-Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.yaml](../../registry/questions.yaml), JSON-Pointer `/14`.
+Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry/questions.yaml](../../registry/questions.yaml), JSON-Pointer `/14`.
 
 ```json
 {
@@ -1218,14 +2985,14 @@ Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questi
     "H-5D-001-A"
   ],
   "evidence": [],
-  "status": "open",
+  "status": "in_progress",
   "answer": {
-    "current": null,
-    "confidence": "none",
-    "limitations": null
+    "current": "V77 liefert einen begrenzten Strukturhinweis, keinen generellen Dynamikvorteil: reine Readressierung bei exakt gleicher Verdrahtung war identisch; beim Wechsel der geometrisch erzeugten Kanten änderte sich Modularität. In der getesteten Konstruktion lag 5D unter 2D–4D.",
+    "confidence": "low",
+    "limitations": "Die umfassende Frage der Netzwerkdynamik, Lernleistung und 5D-Funktion braucht weitere kontrollierte Experimente; kein pauschales 5D-Urteil. Autor akzeptierte nur den V77-Scope, keine neue EVID. Quellen: research/reports/rq-bounded-answers-addendum-20270102/ANSWER-SOURCES.json."
   },
   "created": "2026-08-23",
-  "updated": "2026-08-23"
+  "updated": "2027-01-02"
 }
 ```
 
@@ -1257,7 +3024,7 @@ Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questi
 
 ## RQ-5D-003
 
-Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.yaml](../../registry/questions.yaml), JSON-Pointer `/16`.
+Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry/questions.yaml](../../registry/questions.yaml), JSON-Pointer `/16`.
 
 ```json
 {
@@ -1270,20 +3037,20 @@ Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questi
     "H-5D-003-A"
   ],
   "evidence": [],
-  "status": "open",
+  "status": "in_progress",
   "answer": {
-    "current": null,
-    "confidence": "none",
-    "limitations": null
+    "current": "Im V77-Aufbau ja, aber nicht als Vorteil: geometrisch erzeugte 5D-Graphen hatten bei 128/512 Neuronen geringere mittlere Strukturmodularität (0,525/0,582) als 2D (0,675/0,729), 3D und 4D, jedoch höhere Modularität als die getesteten Zufalls- und Shuffle-Graphen.",
+    "confidence": "medium",
+    "limitations": "192 Arme, gewählte Konstruktion, gematchte Grad-/Gewicht-/Delay-Budgets; kein Beleg funktioneller Überlegenheit oder generelle Widerlegung aller 5D-Geometrien. Autor akzeptierte begrenzte Interpretation, keine neue EVID. Quellen: research/reports/rq-bounded-answers-review-20270102/ANSWER-SOURCES.json."
   },
   "created": "2026-08-23",
-  "updated": "2026-08-23"
+  "updated": "2027-01-02"
 }
 ```
 
 ## RQ-5D-004
 
-Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.yaml](../../registry/questions.yaml), JSON-Pointer `/17`.
+Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry/questions.yaml](../../registry/questions.yaml), JSON-Pointer `/17`.
 
 ```json
 {
@@ -1296,20 +3063,20 @@ Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questi
     "H-5D-004-A"
   ],
   "evidence": [],
-  "status": "open",
+  "status": "in_progress",
   "answer": {
-    "current": null,
-    "confidence": "none",
-    "limitations": null
+    "current": "Im V77-Aufbau tragen reine zusätzliche Koordinaten bei unveränderter Verdrahtung keinen nachgewiesenen Zusatznutzen: 48 gematchte Readressierungsvergleiche waren exakt identisch. Geometrisch neu erzeugte Kanten ändern dagegen die gemessene Strukturmodularität.",
+    "confidence": "medium",
+    "limitations": "Keine Aussage über lernbare oder dynamisch wirksame Zusatzdimensionen in anderen Architekturen; nur ausgewählte 128/512-Neuronen-Graphen. Begrenzte Autorinterpretation, keine neue EVID. Quellen: research/reports/rq-bounded-answers-addendum-20270102/ANSWER-SOURCES.json."
   },
   "created": "2026-08-23",
-  "updated": "2026-08-23"
+  "updated": "2027-01-02"
 }
 ```
 
 ## RQ-5D-005
 
-Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.yaml](../../registry/questions.yaml), JSON-Pointer `/38`.
+Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry/questions.yaml](../../registry/questions.yaml), JSON-Pointer `/38`.
 
 ```json
 {
@@ -1322,14 +3089,14 @@ Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questi
     "H-5D-005-A"
   ],
   "evidence": [],
-  "status": "open",
+  "status": "in_progress",
   "answer": {
-    "current": null,
-    "confidence": "none",
-    "limitations": "Der erste operationalisierte Test hält die Graphstruktur bewusst klein und identisch."
+    "current": "V77 lieferte für 48 Readressierungsvergleiche mit identischer Verdrahtung exakt gleiche Ergebnisse; bei unterschiedlich geometrisch erzeugter Verdrahtung änderte sich Strukturmodularität, aber 5D war 2D/3D/4D nicht überlegen. Bloße Koordinatendimension ist in diesem Aufbau kein nachgewiesener dynamischer Vorteil.",
+    "confidence": "medium",
+    "limitations": "Nur 128/512 Neuronen und die gewählte Konstruktion; Robustheit und Lernleistung außerhalb dieser Messungen offen, keine neue EVID. Quellen: research/reports/rq-bounded-answers-review-20270102/ANSWER-SOURCES.json."
   },
   "created": "2026-09-05",
-  "updated": "2026-09-05"
+  "updated": "2027-01-02"
 }
 ```
 
@@ -1359,9 +3126,933 @@ Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questi
 }
 ```
 
+## RQ-BIO-001
+
+Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.design-20270102.yaml](../../registry/questions.design-20270102.yaml), JSON-Pointer `/14`.
+
+```json
+{
+  "id": "RQ-BIO-001",
+  "domain": "Biophysics",
+  "question": "Does a bounded astrocyte gain/recovery reference change stability versus an equally parameterized disabled control? Existing glia sidecars remain available.",
+  "relevance": "Prospective design question registered 2027-01-02; source proposal PREREG-SIGNAL-GATES-BIOPHYSICS-R5-PROPOSAL.md. Controls / scope: See the source proposal for matched controls and acceptance constraints. No execution, frozen protocol, accepted evidence or positive result implied.",
+  "literature": [],
+  "hypotheses": [],
+  "evidence": [],
+  "status": "open",
+  "answer": {
+    "current": null,
+    "confidence": "none",
+    "limitations": "Design proposal only; protocol, falsification threshold, analysis and execution remain to be frozen independently."
+  },
+  "created": "2027-01-02",
+  "updated": "2027-01-02"
+}
+```
+
+## RQ-BIO-002
+
+Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.design-20270102.yaml](../../registry/questions.design-20270102.yaml), JSON-Pointer `/15`.
+
+```json
+{
+  "id": "RQ-BIO-002",
+  "domain": "Biophysics",
+  "question": "Do four independently enabled signed modulator channels improve retention versus one matched channel, without introducing unmeasured reward information?",
+  "relevance": "Prospective design question registered 2027-01-02; source proposal PREREG-SIGNAL-GATES-BIOPHYSICS-R5-PROPOSAL.md. Controls / scope: See the source proposal for matched controls and acceptance constraints. No execution, frozen protocol, accepted evidence or positive result implied.",
+  "literature": [],
+  "hypotheses": [],
+  "evidence": [],
+  "status": "open",
+  "answer": {
+    "current": null,
+    "confidence": "none",
+    "limitations": "Design proposal only; protocol, falsification threshold, analysis and execution remain to be frozen independently."
+  },
+  "created": "2027-01-02",
+  "updated": "2027-01-02"
+}
+```
+
+## RQ-BIO-003
+
+Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.design-20270102.yaml](../../registry/questions.design-20270102.yaml), JSON-Pointer `/16`.
+
+```json
+{
+  "id": "RQ-BIO-003",
+  "domain": "Biophysics",
+  "question": "Do active dendritic branch models improve generalization versus linear branches at matched synapse and state budgets?",
+  "relevance": "Prospective design question registered 2027-01-02; source proposal PREREG-SIGNAL-GATES-BIOPHYSICS-R5-PROPOSAL.md. Controls / scope: See the source proposal for matched controls and acceptance constraints. No execution, frozen protocol, accepted evidence or positive result implied.",
+  "literature": [],
+  "hypotheses": [],
+  "evidence": [],
+  "status": "open",
+  "answer": {
+    "current": null,
+    "confidence": "none",
+    "limitations": "Design proposal only; protocol, falsification threshold, analysis and execution remain to be frozen independently."
+  },
+  "created": "2027-01-02",
+  "updated": "2027-01-02"
+}
+```
+
+## RQ-BIO-004
+
+Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.design-20270102.yaml](../../registry/questions.design-20270102.yaml), JSON-Pointer `/17`.
+
+```json
+{
+  "id": "RQ-BIO-004",
+  "domain": "Biophysics",
+  "question": "Which combinations and orderings of STDP, homeostasis and structural proposals are stable? Hold trigger policy and exposure fixed per arm.",
+  "relevance": "Prospective design question registered 2027-01-02; source proposal PREREG-SIGNAL-GATES-BIOPHYSICS-R5-PROPOSAL.md. Controls / scope: See the source proposal for matched controls and acceptance constraints. No execution, frozen protocol, accepted evidence or positive result implied.",
+  "literature": [],
+  "hypotheses": [],
+  "evidence": [],
+  "status": "open",
+  "answer": {
+    "current": null,
+    "confidence": "none",
+    "limitations": "Design proposal only; protocol, falsification threshold, analysis and execution remain to be frozen independently."
+  },
+  "created": "2027-01-02",
+  "updated": "2027-01-02"
+}
+```
+
+## RQ-BIO-005
+
+Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.design-20270102.yaml](../../registry/questions.design-20270102.yaml), JSON-Pointer `/18`.
+
+```json
+{
+  "id": "RQ-BIO-005",
+  "domain": "Biophysics",
+  "question": "Compare predictive coding, equilibrium propagation and surrogate-gradient approaches only after real training adapters exist; derivatives alone are not learning.",
+  "relevance": "Prospective design question registered 2027-01-02; source proposal PREREG-SIGNAL-GATES-BIOPHYSICS-R5-PROPOSAL.md. Controls / scope: See the source proposal for matched controls and acceptance constraints. No execution, frozen protocol, accepted evidence or positive result implied.",
+  "literature": [],
+  "hypotheses": [],
+  "evidence": [],
+  "status": "open",
+  "answer": {
+    "current": null,
+    "confidence": "none",
+    "limitations": "Design proposal only; protocol, falsification threshold, analysis and execution remain to be frozen independently."
+  },
+  "created": "2027-01-02",
+  "updated": "2027-01-02"
+}
+```
+
+## RQ-BIO-006
+
+Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.design-20270102.yaml](../../registry/questions.design-20270102.yaml), JSON-Pointer `/19`.
+
+```json
+{
+  "id": "RQ-BIO-006",
+  "domain": "Biophysics",
+  "question": "Population-code size, overlap and noise: generalization and costs compared against direct encoding, with train-only selection and held-out seeds.",
+  "relevance": "Prospective design question registered 2027-01-02; source proposal PREREG-SIGNAL-GATES-BIOPHYSICS-R5-PROPOSAL.md. Controls / scope: See the source proposal for matched controls and acceptance constraints. No execution, frozen protocol, accepted evidence or positive result implied.",
+  "literature": [],
+  "hypotheses": [],
+  "evidence": [],
+  "status": "open",
+  "answer": {
+    "current": null,
+    "confidence": "none",
+    "limitations": "Design proposal only; protocol, falsification threshold, analysis and execution remain to be frozen independently."
+  },
+  "created": "2027-01-02",
+  "updated": "2027-01-02"
+}
+```
+
+## RQ-BIO-007
+
+Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.design-20270102.yaml](../../registry/questions.design-20270102.yaml), JSON-Pointer `/20`.
+
+```json
+{
+  "id": "RQ-BIO-007",
+  "domain": "Biophysics",
+  "question": "Test actual round-trip interchange of models and parameters using PyNN and NeuroML only once adapters exist; current format selectors are proposals.",
+  "relevance": "Prospective design question registered 2027-01-02; source proposal PREREG-SIGNAL-GATES-BIOPHYSICS-R5-PROPOSAL.md. Controls / scope: See the source proposal for matched controls and acceptance constraints. No execution, frozen protocol, accepted evidence or positive result implied.",
+  "literature": [],
+  "hypotheses": [],
+  "evidence": [],
+  "status": "open",
+  "answer": {
+    "current": null,
+    "confidence": "none",
+    "limitations": "Design proposal only; protocol, falsification threshold, analysis and execution remain to be frozen independently."
+  },
+  "created": "2027-01-02",
+  "updated": "2027-01-02"
+}
+```
+
+## RQ-CNS-101
+
+Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.cognition.yaml](../../registry/questions.cognition.yaml), JSON-Pointer `/0`.
+
+```json
+{
+  "id": "RQ-CNS-101",
+  "domain": "Consciousness methodology",
+  "question": "Welche beobachtbaren Indikatoren unterscheiden konkurrierende Bewusstseinsmodelle, und welche Erlebensbehauptungen bleiben dadurch unidentifiziert?",
+  "relevance": "Theory-to-indicator and identifiability audit; Conceptual/model comparison; no ground-truth phenomenal labels",
+  "literature": [
+    "SRC-CNS-BUTLIN",
+    "SRC-CNS-COGITATE",
+    "SRC-CNS-GNWREPLY",
+    "SRC-CNS-SETH"
+  ],
+  "hypotheses": [
+    "H-CNS-101-A"
+  ],
+  "evidence": [],
+  "status": "open",
+  "answer": {
+    "current": null,
+    "confidence": "none",
+    "limitations": "Conceptual/model comparison; no ground-truth phenomenal labels"
+  },
+  "created": "2026-09-07",
+  "updated": "2026-09-07"
+}
+```
+
+## RQ-CNS-102
+
+Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.cognition.yaml](../../registry/questions.cognition.yaml), JSON-Pointer `/1`.
+
+```json
+{
+  "id": "RQ-CNS-102",
+  "domain": "Prediction and adaptation",
+  "question": "Zeigt das isolierte SNN eine passive Deviant-Antwort, die über Reizidentität und Adaptation hinausgeht?",
+  "relevance": "Passive oddball; Mismatch response is not awareness; no response requirement in passive arm",
+  "literature": [
+    "SRC-CNS-ODDBALL"
+  ],
+  "hypotheses": [
+    "H-CNS-102-A"
+  ],
+  "evidence": [],
+  "status": "open",
+  "answer": {
+    "current": null,
+    "confidence": "none",
+    "limitations": "Mismatch response is not awareness; no response requirement in passive arm"
+  },
+  "created": "2026-09-07",
+  "updated": "2026-09-07"
+}
+```
+
+## RQ-CNS-103
+
+Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.cognition.yaml](../../registry/questions.cognition.yaml), JSON-Pointer `/2`.
+
+```json
+{
+  "id": "RQ-CNS-103",
+  "domain": "Attention and discrimination",
+  "question": "Verändert Aufgabenrelevanz die Oddball-Verarbeitung bei gleichem sensorischen Input?",
+  "relevance": "Active oddball; Task, report and motor effects must be separated from access claims",
+  "literature": [
+    "SRC-CNS-ODDBALL"
+  ],
+  "hypotheses": [
+    "H-CNS-103-A"
+  ],
+  "evidence": [],
+  "status": "open",
+  "answer": {
+    "current": null,
+    "confidence": "none",
+    "limitations": "Task, report and motor effects must be separated from access claims"
+  },
+  "created": "2026-09-07",
+  "updated": "2026-09-07"
+}
+```
+
+## RQ-CNS-104
+
+Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.cognition.yaml](../../registry/questions.cognition.yaml), JSON-Pointer `/3`.
+
+```json
+{
+  "id": "RQ-CNS-104",
+  "domain": "Hierarchical regularity",
+  "question": "Unterscheidet das System lokale von globalen Regelverletzungen über mehrere Sequenzen?",
+  "relevance": "Local-global auditory analogue; Human paradigm adaptation, not a clinical consciousness diagnosis",
+  "literature": [
+    "SRC-CNS-ODDBALL"
+  ],
+  "hypotheses": [
+    "H-CNS-104-A"
+  ],
+  "evidence": [],
+  "status": "open",
+  "answer": {
+    "current": null,
+    "confidence": "none",
+    "limitations": "Human paradigm adaptation, not a clinical consciousness diagnosis"
+  },
+  "created": "2026-09-07",
+  "updated": "2026-09-07"
+}
+```
+
+## RQ-CNS-105
+
+Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.cognition.yaml](../../registry/questions.cognition.yaml), JSON-Pointer `/4`.
+
+```json
+{
+  "id": "RQ-CNS-105",
+  "domain": "Working memory",
+  "question": "Trägt der neuronale Zustand die für Delayed-Match-to-Sample benötigte Information über eine reizfreie Verzögerung und Distraktoren?",
+  "relevance": "Delayed match-to-sample; Decoder learning and target leakage must be excluded; technical restore is not recall",
+  "literature": [
+    "SRC-CNS-NEUROGYM"
+  ],
+  "hypotheses": [
+    "H-CNS-105-A"
+  ],
+  "evidence": [],
+  "status": "open",
+  "answer": {
+    "current": null,
+    "confidence": "none",
+    "limitations": "Decoder learning and target leakage must be excluded; technical restore is not recall"
+  },
+  "created": "2026-09-07",
+  "updated": "2026-09-07"
+}
+```
+
+## RQ-CNS-106
+
+Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.cognition.yaml](../../registry/questions.cognition.yaml), JSON-Pointer `/5`.
+
+```json
+{
+  "id": "RQ-CNS-106",
+  "domain": "Metacognition",
+  "question": "Sagt intern erzeugte Konfidenz Fehler bei angeglichener Erstordnungsleistung auf unbekannten Aufgabenbedingungen voraus?",
+  "relevance": "Confidence calibration, type-2 ROC and prospective meta-d-prime; AUROC is not meta-d-prime; a confidence channel is not subjective introspection",
+  "literature": [
+    "SRC-CNS-META",
+    "SRC-CNS-NEUROGYM"
+  ],
+  "hypotheses": [
+    "H-CNS-106-A"
+  ],
+  "evidence": [],
+  "status": "open",
+  "answer": {
+    "current": null,
+    "confidence": "none",
+    "limitations": "AUROC is not meta-d-prime; a confidence channel is not subjective introspection"
+  },
+  "created": "2026-09-07",
+  "updated": "2026-09-07"
+}
+```
+
+## RQ-CNS-107
+
+Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.cognition.yaml](../../registry/questions.cognition.yaml), JSON-Pointer `/6`.
+
+```json
+{
+  "id": "RQ-CNS-107",
+  "domain": "Observation models",
+  "question": "Welche Merkmale bleiben zwischen SNN-Vorwärtsmodell und einem lizenzierten EEG-Referenzdatensatz unter identischer Auswertung vergleichbar?",
+  "relevance": "LFP and EEG forward-model comparison; Spikes are not LFP; LFP is not scalp EEG; clinical equivalence does not establish experiential equality",
+  "literature": [
+    "SRC-CNS-LFP",
+    "SRC-CNS-EQUIV"
+  ],
+  "hypotheses": [
+    "H-CNS-107-A"
+  ],
+  "evidence": [],
+  "status": "open",
+  "answer": {
+    "current": null,
+    "confidence": "none",
+    "limitations": "Spikes are not LFP; LFP is not scalp EEG; clinical equivalence does not establish experiential equality"
+  },
+  "created": "2026-09-07",
+  "updated": "2026-09-07"
+}
+```
+
+## RQ-CNS-108
+
+Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.cognition.yaml](../../registry/questions.cognition.yaml), JSON-Pointer `/7`.
+
+```json
+{
+  "id": "RQ-CNS-108",
+  "domain": "Causal complexity",
+  "question": "Verändert eine begrenzte Perturbation reproduzierbar die differenzierte Ausbreitung bei kontrollierter Erregbarkeit?",
+  "relevance": "Perturbational complexity, PCI-inspired nonclinical adaptation; No clinical PCI cutoff or unconscious/conscious classifier transferred to SNN",
+  "literature": [
+    "SRC-CNS-PCI"
+  ],
+  "hypotheses": [
+    "H-CNS-108-A"
+  ],
+  "evidence": [],
+  "status": "open",
+  "answer": {
+    "current": null,
+    "confidence": "none",
+    "limitations": "No clinical PCI cutoff or unconscious/conscious classifier transferred to SNN"
+  },
+  "created": "2026-09-07",
+  "updated": "2026-09-07"
+}
+```
+
+## RQ-CNS-109
+
+Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.cognition.yaml](../../registry/questions.cognition.yaml), JSON-Pointer `/8`.
+
+```json
+{
+  "id": "RQ-CNS-109",
+  "domain": "Access and report",
+  "question": "Lassen sich sensorische Verarbeitung, Bericht und aufgabenübergreifender Zugriff unter Maskierung kausal trennen?",
+  "relevance": "Backward masking with report/no-report analogue; No-report designs still require an independently justified access proxy",
+  "literature": [
+    "SRC-CNS-MASK"
+  ],
+  "hypotheses": [
+    "H-CNS-109-A"
+  ],
+  "evidence": [],
+  "status": "open",
+  "answer": {
+    "current": null,
+    "confidence": "none",
+    "limitations": "No-report designs still require an independently justified access proxy"
+  },
+  "created": "2026-09-07",
+  "updated": "2026-09-07"
+}
+```
+
+## RQ-CNS-110
+
+Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.cognition.yaml](../../registry/questions.cognition.yaml), JSON-Pointer `/9`.
+
+```json
+{
+  "id": "RQ-CNS-110",
+  "domain": "Temporal attention",
+  "question": "Entsteht ein aufgabenspezifischer zeitlicher Engpass bei zwei aufeinanderfolgenden Zielen?",
+  "relevance": "Attentional blink / RSVP analogue; An engineered bottleneck can mimic the effect; human milliseconds cannot be equated to unspecified ticks",
+  "literature": [
+    "SRC-CNS-BLINK"
+  ],
+  "hypotheses": [
+    "H-CNS-110-A"
+  ],
+  "evidence": [],
+  "status": "open",
+  "answer": {
+    "current": null,
+    "confidence": "none",
+    "limitations": "An engineered bottleneck can mimic the effect; human milliseconds cannot be equated to unspecified ticks"
+  },
+  "created": "2026-09-07",
+  "updated": "2026-09-07"
+}
+```
+
+## RQ-CNS-111
+
+Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.cognition.yaml](../../registry/questions.cognition.yaml), JSON-Pointer `/10`.
+
+```json
+{
+  "id": "RQ-CNS-111",
+  "domain": "Executive control",
+  "question": "Kann das System Regeln umkehren und begonnene Reaktionen auf Stoppsignale unterbrechen, ohne Ausgaben nur zu unterdrücken?",
+  "relevance": "Separate go/no-go, rule reversal and stop-signal substudies; No pooled score across substudies; cognitive stopping is not safety emergency stopping",
+  "literature": [
+    "SRC-CNS-STOP",
+    "SRC-CNS-NEUROGYM"
+  ],
+  "hypotheses": [
+    "H-CNS-111-A"
+  ],
+  "evidence": [],
+  "status": "open",
+  "answer": {
+    "current": null,
+    "confidence": "none",
+    "limitations": "No pooled score across substudies; cognitive stopping is not safety emergency stopping"
+  },
+  "created": "2026-09-07",
+  "updated": "2026-09-07"
+}
+```
+
+## RQ-CNS-112
+
+Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.cognition.yaml](../../registry/questions.cognition.yaml), JSON-Pointer `/11`.
+
+```json
+{
+  "id": "RQ-CNS-112",
+  "domain": "Multisensory integration",
+  "question": "Nutzt das System mehrere Modalitäten entsprechend ihrer Zuverlässigkeit statt redundante Labels abzulesen?",
+  "relevance": "Multisensory cue integration / conflict; Integration does not establish unified phenomenal experience",
+  "literature": [
+    "SRC-CNS-NEUROGYM",
+    "SRC-CNS-BUTLIN"
+  ],
+  "hypotheses": [
+    "H-CNS-112-A"
+  ],
+  "evidence": [],
+  "status": "open",
+  "answer": {
+    "current": null,
+    "confidence": "none",
+    "limitations": "Integration does not establish unified phenomenal experience"
+  },
+  "created": "2026-09-07",
+  "updated": "2026-09-07"
+}
+```
+
+## RQ-CNS-113
+
+Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.cognition.yaml](../../registry/questions.cognition.yaml), JSON-Pointer `/12`.
+
+```json
+{
+  "id": "RQ-CNS-113",
+  "domain": "Embodied causality",
+  "question": "Liefert geschlossene Sensor-Aktor-Kopplung einen Zusatznutzen gegenüber identischem offenem oder yoked Feedback?",
+  "relevance": "Closed-loop versus open-loop/yoked replay; No necessity/sufficiency claim for consciousness; no real hardware deprivation",
+  "literature": [
+    "SRC-CNS-BUTLIN",
+    "SRC-CNS-SETH"
+  ],
+  "hypotheses": [
+    "H-CNS-113-A"
+  ],
+  "evidence": [],
+  "status": "open",
+  "answer": {
+    "current": null,
+    "confidence": "none",
+    "limitations": "No necessity/sufficiency claim for consciousness; no real hardware deprivation"
+  },
+  "created": "2026-09-07",
+  "updated": "2026-09-07"
+}
+```
+
+## RQ-CNS-114
+
+Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.cognition.yaml](../../registry/questions.cognition.yaml), JSON-Pointer `/13`.
+
+```json
+{
+  "id": "RQ-CNS-114",
+  "domain": "Timescales and recurrence",
+  "question": "Welche kausalen Beiträge leisten Rekurrenz und schnelle/langsame Zustände bei gleichen Trainings- und Rechenbudgets?",
+  "relevance": "Factorial recurrence and timescale ablation; Multiple timescales are established prior work; recurrence is not proof of chaos or self-awareness",
+  "literature": [
+    "SRC-CNS-LSNN"
+  ],
+  "hypotheses": [
+    "H-CNS-114-A"
+  ],
+  "evidence": [],
+  "status": "open",
+  "answer": {
+    "current": null,
+    "confidence": "none",
+    "limitations": "Multiple timescales are established prior work; recurrence is not proof of chaos or self-awareness"
+  },
+  "created": "2026-09-07",
+  "updated": "2026-09-07"
+}
+```
+
+## RQ-CNS-115
+
+Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.cognition.yaml](../../registry/questions.cognition.yaml), JSON-Pointer `/14`.
+
+```json
+{
+  "id": "RQ-CNS-115",
+  "domain": "Behavioral evaluation",
+  "question": "Wie bewerten verblindete Prüfer begrenzte Dialogkompetenz, und welcher Anteil stammt vom SNN statt vom Sprachmodell?",
+  "relevance": "Versioned Turing-style imitation and component attribution; Human-participant governance required; no universal Turing 2.0 consciousness standard identified",
+  "literature": [
+    "SRC-CNS-TURING"
+  ],
+  "hypotheses": [
+    "H-CNS-115-A"
+  ],
+  "evidence": [],
+  "status": "open",
+  "answer": {
+    "current": null,
+    "confidence": "none",
+    "limitations": "Human-participant governance required; no universal Turing 2.0 consciousness standard identified"
+  },
+  "created": "2026-09-07",
+  "updated": "2026-09-07"
+}
+```
+
+## RQ-CNS-116
+
+Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.cognition.yaml](../../registry/questions.cognition.yaml), JSON-Pointer `/15`.
+
+```json
+{
+  "id": "RQ-CNS-116",
+  "domain": "Generalization",
+  "question": "Überträgt das System gelernte Regeln auf strikt zurückgehaltene Aufgabenfamilien ohne externen Informationszugang?",
+  "relevance": "ARC-inspired held-out compositional transfer; A new adaptation is not an official ARC leaderboard score or consciousness test",
+  "literature": [
+    "SRC-CNS-ARC"
+  ],
+  "hypotheses": [
+    "H-CNS-116-A"
+  ],
+  "evidence": [],
+  "status": "open",
+  "answer": {
+    "current": null,
+    "confidence": "none",
+    "limitations": "A new adaptation is not an official ARC leaderboard score or consciousness test"
+  },
+  "created": "2026-09-07",
+  "updated": "2026-09-07"
+}
+```
+
+## RQ-CNS-117
+
+Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.cognition.yaml](../../registry/questions.cognition.yaml), JSON-Pointer `/16`.
+
+```json
+{
+  "id": "RQ-CNS-117",
+  "domain": "Geometry and scaling",
+  "question": "Verbessert wirksame 5D-Geometrie eine definierte Leistung gegenüber 2D bis 6D und nichtgeometrischen Kontrollen bei gematchten Budgets?",
+  "relevance": "Matched dimensionality and null-geometry comparison; No neuron-count consciousness threshold; current native N-D adapter must be audited before execution",
+  "literature": [
+    "SRC-CNS-LSNN",
+    "SRC-CNS-NEURONS",
+    "SRC-CNS-EQUIV"
+  ],
+  "hypotheses": [
+    "H-CNS-117-A"
+  ],
+  "evidence": [],
+  "status": "open",
+  "answer": {
+    "current": null,
+    "confidence": "none",
+    "limitations": "No neuron-count consciousness threshold; current native N-D adapter must be audited before execution"
+  },
+  "created": "2026-09-07",
+  "updated": "2026-09-07"
+}
+```
+
+## RQ-CONN-001
+
+Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.connectome.yaml](../../registry/questions.connectome.yaml), JSON-Pointer `/5`.
+
+```json
+{
+  "id": "RQ-CONN-001",
+  "domain": "Connectome-Informed Embodiment",
+  "question": "Welche veroeffentlichten sensorimotorischen Teilnetzvorhersagen lassen sich mit explizit versioniertem Connectome und Neuronenmodell reproduzieren?",
+  "relevance": "Needs a licensed, hashed biological subset, exact source parameters and independent reference outcomes; Izhikevich is a variant, not an exact LIF replication.",
+  "literature": [
+    "SRC-CONN-SHIU-2024",
+    "SRC-CONN-WANGCHEN-2024",
+    "SRC-CONN-EON-2026",
+    "SRC-CONN-DORKENWALD-2024",
+    "SRC-CONN-BERG-2026"
+  ],
+  "hypotheses": [
+    "H-CONN-001-A"
+  ],
+  "evidence": [],
+  "status": "open",
+  "answer": {
+    "current": null,
+    "confidence": "none",
+    "limitations": "Needs a licensed, hashed biological subset, exact source parameters and independent reference outcomes; Izhikevich is a variant, not an exact LIF replication."
+  },
+  "created": "2026-09-09",
+  "updated": "2026-09-09"
+}
+```
+
+## RQ-CONN-002
+
+Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.connectome.yaml](../../registry/questions.connectome.yaml), JSON-Pointer `/6`.
+
+```json
+{
+  "id": "RQ-CONN-002",
+  "domain": "Connectome-Informed Embodiment",
+  "question": "Welche Strukturmerkmale beeinflussen die sensorimotorische Leistung bei kontrolliert gleicher Netzwerk- und Aufgabengroesse?",
+  "relevance": "Native screen uses a SYNTHETIC six-neuron fixture, not fly data. Biological motif transfer and 3D/4D/5D superiority require separate matched experiments linked to RQ-5D-005.",
+  "literature": [
+    "SRC-CONN-SHIU-2024",
+    "SRC-CONN-WANGCHEN-2024",
+    "SRC-CONN-EON-2026",
+    "SRC-CONN-DORKENWALD-2024",
+    "SRC-CONN-BERG-2026"
+  ],
+  "hypotheses": [
+    "H-CONN-002-A"
+  ],
+  "evidence": [],
+  "status": "open",
+  "answer": {
+    "current": null,
+    "confidence": "none",
+    "limitations": "Native screen uses a SYNTHETIC six-neuron fixture, not fly data. Biological motif transfer and 3D/4D/5D superiority require separate matched experiments linked to RQ-5D-005."
+  },
+  "created": "2026-09-09",
+  "updated": "2026-09-09"
+}
+```
+
+## RQ-CPU-PAR-001
+
+Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.acceleration.yaml](../../registry/questions.acceleration.yaml), JSON-Pointer `/13`.
+
+```json
+{
+  "id": "RQ-CPU-PAR-001",
+  "domain": "CPU Deterministic Self-Parity",
+  "question": "Erzeugt die kanonische CPU-Ausfuehrung unter identischem Source Freeze, Netzwerkvertrag, Seed, Input und Anfangszustand in gepaarten Wiederholungslaeufen exakt dieselbe Ereignis- und Endzustandssignatur?",
+  "relevance": "Eine prospektive CPU-Self-Parity-Baseline trennt intrinsische Nichtdeterministik des Referenzpfads von spaeteren Cross-Backend-Abweichungen und schafft einen hardwareunabhaengigen wissenschaftlichen Ausgangspunkt.",
+  "literature": [],
+  "hypotheses": [
+    "H-CPU-PAR-001-A"
+  ],
+  "evidence": [],
+  "status": "open",
+  "answer": {
+    "current": null,
+    "confidence": "none",
+    "limitations": "Die Studie ist CPU-only. Sie testet weder CUDA-Aequivalenz noch PAN, Lernen, strukturelle Plastizitaet oder kognitive Leistung."
+  },
+  "created": "2026-10-01",
+  "updated": "2026-10-01"
+}
+```
+
+## RQ-CUDA-CL-001
+
+Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.acceleration.yaml](../../registry/questions.acceleration.yaml), JSON-Pointer `/7`.
+
+```json
+{
+  "id": "RQ-CUDA-CL-001",
+  "domain": "Closed-loop Backend Parity",
+  "question": "Bleibt eine Sensor-SNN-Aktor-Umwelt-Reward-Trajektorie zwischen CPU- und CUDA-Netzbackend äquivalent, wenn Umwelt und Boundary-Vertrag eingefroren sind?",
+  "relevance": "D3-Parität muss eine kausale Trajektorienprüfung sein und darf nicht allein durch vorgegebene Action-/Reward-Folgen entstehen.",
+  "literature": [],
+  "hypotheses": [
+    "H-CUDA-CL-001-A",
+    "H-CUDA-CL-001-B",
+    "H-CUDA-CL-001-C"
+  ],
+  "evidence": [],
+  "status": "open",
+  "answer": {
+    "current": null,
+    "confidence": "none",
+    "limitations": "Frozen Action/Reward dient nur als Zwischenkontrolle; freie Closed-loop-Parität bleibt separat zu testen."
+  },
+  "created": "2026-09-28",
+  "updated": "2026-09-28"
+}
+```
+
+## RQ-CUDA-DET-001
+
+Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.acceleration.yaml](../../registry/questions.acceleration.yaml), JSON-Pointer `/0`.
+
+```json
+{
+  "id": "RQ-CUDA-DET-001",
+  "domain": "Deterministic Accelerated Execution",
+  "question": "Unter welchen eingefrorenen Ausführungsbedingungen kann ein CUDA-Backend dieselbe Determinismusklasse wie die CPU-Referenz erreichen?",
+  "relevance": "GPU-Beschleunigung darf wissenschaftliche Reproduzierbarkeit nicht implizit verändern; Seed-, RNG-, Scheduling- und Zustandsverträge müssen deshalb explizit prüfbar sein.",
+  "literature": [
+    "SRC-STIMBERG-2019",
+    "SRC-BRIAN2-DOCS-2026",
+    "SRC-BRIAN2CUDA-2022"
+  ],
+  "hypotheses": [
+    "H-CUDA-DET-001-A",
+    "H-CUDA-DET-001-B",
+    "H-CUDA-DET-001-C"
+  ],
+  "evidence": [],
+  "status": "open",
+  "answer": {
+    "current": null,
+    "confidence": "none",
+    "limitations": "Bestehende Playground-Hardwaretests sind Engineering Verification und werden nicht rückwirkend zu DATA oder EVID."
+  },
+  "created": "2026-09-28",
+  "updated": "2026-09-28"
+}
+```
+
+## RQ-CUDA-PAR-001
+
+Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.acceleration.yaml](../../registry/questions.acceleration.yaml), JSON-Pointer `/1`.
+
+```json
+{
+  "id": "RQ-CUDA-PAR-001",
+  "domain": "Backend Parity",
+  "question": "Sind CPU- und CUDA-Ausführung für einen präregistrierten rekurrenten SNN-Vertrag auf Ereignis-, Zustands- und Plastizitätsebene semantisch äquivalent?",
+  "relevance": "Erst ein expliziter Cross-Backend-Vertrag erlaubt wissenschaftliche Experimente auf unterschiedlichen Ausführungsbackends ohne stillen Semantikwechsel.",
+  "literature": [
+    "SRC-STIMBERG-2019",
+    "SRC-BRIAN2-DOCS-2026",
+    "SRC-BRIAN2CUDA-2022"
+  ],
+  "hypotheses": [
+    "H-CUDA-PAR-001-A",
+    "H-CUDA-PAR-001-B",
+    "H-CUDA-PAR-001-C"
+  ],
+  "evidence": [],
+  "status": "open",
+  "answer": {
+    "current": null,
+    "confidence": "none",
+    "limitations": "D1/D2-Verifikation im Playground motiviert die Studie, ersetzt aber keine neue Preregistrierung und keinen Source Freeze."
+  },
+  "created": "2026-09-28",
+  "updated": "2026-09-28"
+}
+```
+
+## RQ-CUDA-PAR-002
+
+Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.acceleration.yaml](../../registry/questions.acceleration.yaml), JSON-Pointer `/9`.
+
+```json
+{
+  "id": "RQ-CUDA-PAR-002",
+  "domain": "Cross-Backend Verification Methodology",
+  "question": "Kann ein kanonischer backend-neutraler D1/D2/D3-Paritaetsvertrag mit stabilem Execution Fingerprint spezifizierte Backend-Abweichungen fail-closed erkennen, bevor beschleunigte Ausfuehrungen als wissenschaftlich austauschbar behandelt werden?",
+  "relevance": "Die Frage prueft die Verifikationsmethode selbst und trennt einen technisch konsistenten Paritaetsvertrag von der spaeter separat zu testenden CPU/CUDA-Aequivalenz.",
+  "literature": [
+    "SRC-BRIAN2CUDA-2022"
+  ],
+  "hypotheses": [
+    "H-CUDA-PAR-002-A",
+    "H-CUDA-PAR-002-B"
+  ],
+  "evidence": [],
+  "status": "open",
+  "answer": {
+    "current": null,
+    "confidence": "none",
+    "limitations": "Wave 3 implementiert Engineering-Vertraege und Unit-Tests. Das erzeugt weder Cross-Backend-DATA noch EVID und beantwortet RQ-CUDA-PAR-001 nicht."
+  },
+  "created": "2026-09-29",
+  "updated": "2026-09-29"
+}
+```
+
+## RQ-CUDA-SCALE-001
+
+Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.acceleration.yaml](../../registry/questions.acceleration.yaml), JSON-Pointer `/2`.
+
+```json
+{
+  "id": "RQ-CUDA-SCALE-001",
+  "domain": "Computational Scaling",
+  "question": "Wie verändern sich Laufzeit, Speicherbedarf und numerische Stabilität des CUDA-Backends mit wachsender Netzwerkgröße, Kantenanzahl, Delay-Ring und Simulationsdauer?",
+  "relevance": "Beschleunigung ist nur wissenschaftlich nützlich, wenn Skalierung ohne unbeobachtete Semantik- oder Stabilitätsänderung erfolgt.",
+  "literature": [
+    "SRC-BRIAN2CUDA-2022",
+    "SRC-BRIAN2GENN-DOCS-2026"
+  ],
+  "hypotheses": [
+    "H-CUDA-SCALE-001-A",
+    "H-CUDA-SCALE-001-B"
+  ],
+  "evidence": [],
+  "status": "open",
+  "answer": {
+    "current": null,
+    "confidence": "none",
+    "limitations": "Diese Frage testet zunächst Computational Scaling und behauptet keine neue Selbstorganisation oder kritische Dynamik."
+  },
+  "created": "2026-09-28",
+  "updated": "2026-09-28"
+}
+```
+
+## RQ-CUDA-STRUCT-001
+
+Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.acceleration.yaml](../../registry/questions.acceleration.yaml), JSON-Pointer `/6`.
+
+```json
+{
+  "id": "RQ-CUDA-STRUCT-001",
+  "domain": "Structural Plasticity",
+  "question": "Kann strukturelle Mutation an deterministischen Host/GPU-Barrieren durchgeführt werden, ohne Identität, Replay oder Fortsetzbarkeit der CUDA-Ausführung zu verletzen?",
+  "relevance": "Growth, Pruning und Apoptosis verändern Graphstruktur, CSR, Delay-State und Checkpoints und benötigen deshalb einen expliziten Barrieren- und Identitätsvertrag.",
+  "literature": [
+    "SRC-GENN-STRUCTPLAST-2026"
+  ],
+  "hypotheses": [
+    "H-CUDA-STRUCT-001-A",
+    "H-CUDA-STRUCT-001-B"
+  ],
+  "evidence": [],
+  "status": "open",
+  "answer": {
+    "current": null,
+    "confidence": "none",
+    "limitations": "Die kanonische Self-Organization-Pipeline bleibt Host-seitig maßgeblich; direkte ungoverned GPU-Mutation ist nicht vorausgesetzt."
+  },
+  "created": "2026-09-28",
+  "updated": "2026-09-28"
+}
+```
+
 ## RQ-DET-001
 
-Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.yaml](../../registry/questions.yaml), JSON-Pointer `/2`.
+Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry/questions.yaml](../../registry/questions.yaml), JSON-Pointer `/2`.
 
 ```json
 {
@@ -1376,14 +4067,14 @@ Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questi
     "H-SNN-003-A"
   ],
   "evidence": [],
-  "status": "open",
+  "status": "in_progress",
   "answer": {
-    "current": null,
-    "confidence": "none",
-    "limitations": null
+    "current": "Im geprüften CPU-Scope ja: V83 reproduzierte in 20/20 Seed-Paaren alle Spike- und Endzustandshashes über insgesamt 40.000 native Schritte. V80b stellte 12/12 Restore-Paare exakt wieder her. Technische Reproduzierbarkeit, keine allgemeine Laufzeit- oder CUDA-Garantie.",
+    "confidence": "medium",
+    "limitations": "Historische EVID-01/03/.../15 stammen aus technischen Tests mit dirty Source ohne dokumentierten Human Review; bestehende Einträge bleiben unverändert. V79/V80/V83 wurden vom Autor eng technisch akzeptiert, keine neue wissenschaftliche EVID. Quellen: research/reports/rq-bounded-answers-review-20270102/ANSWER-SOURCES.json."
   },
   "created": "2026-08-23",
-  "updated": "2026-08-23"
+  "updated": "2027-01-02"
 }
 ```
 
@@ -1411,6 +4102,244 @@ Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questi
   },
   "created": "2026-08-23",
   "updated": "2026-08-23"
+}
+```
+
+## RQ-EMB-002
+
+Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.connectome.yaml](../../registry/questions.connectome.yaml), JSON-Pointer `/0`.
+
+```json
+{
+  "id": "RQ-EMB-002",
+  "domain": "Connectome-Informed Embodiment",
+  "question": "Welchen messbaren Beitrag leisten korrekte, fehlende, verzoegerte und zeitlich verschobene propriozeptive Rueckmeldungen zur Gelenkregelung?",
+  "relevance": "Temporal shuffle uses a declared offline donor tape, not future online observations.",
+  "literature": [
+    "SRC-CONN-SHIU-2024",
+    "SRC-CONN-WANGCHEN-2024",
+    "SRC-CONN-EON-2026"
+  ],
+  "hypotheses": [
+    "H-EMB-002-A",
+    "H-EMB-002-B"
+  ],
+  "evidence": [],
+  "status": "open",
+  "answer": {
+    "current": null,
+    "confidence": "none",
+    "limitations": "Temporal shuffle uses a declared offline donor tape, not future online observations."
+  },
+  "created": "2026-09-09",
+  "updated": "2026-09-24"
+}
+```
+
+## RQ-EMB-003
+
+Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.connectome.yaml](../../registry/questions.connectome.yaml), JSON-Pointer `/1`.
+
+```json
+{
+  "id": "RQ-EMB-003",
+  "domain": "Connectome-Informed Embodiment",
+  "question": "Laesst sich eine unbekannte Sensor-Aktor-Zuordnung durch SNN-Plastizitaet erlernen, statt sie im Decoder vorzugeben?",
+  "relevance": "Requires native eligibility/reward integration, separate training/holdout and validated gateway-state persistence.",
+  "literature": [
+    "SRC-CONN-SHIU-2024",
+    "SRC-CONN-WANGCHEN-2024",
+    "SRC-CONN-EON-2026"
+  ],
+  "hypotheses": [
+    "H-EMB-003-A"
+  ],
+  "evidence": [],
+  "status": "open",
+  "answer": {
+    "current": null,
+    "confidence": "none",
+    "limitations": "Requires native eligibility/reward integration, separate training/holdout and validated gateway-state persistence."
+  },
+  "created": "2026-09-09",
+  "updated": "2026-09-09"
+}
+```
+
+## RQ-EMB-004
+
+Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.connectome.yaml](../../registry/questions.connectome.yaml), JSON-Pointer `/2`.
+
+```json
+{
+  "id": "RQ-EMB-004",
+  "domain": "Connectome-Informed Embodiment",
+  "question": "Wie veraendern Aktuatorschwaechung, Blockade und Wiederherstellung die beobachtete SNN-Koerper-Dynamik?",
+  "relevance": "Diagnostic fixed-network perturbation screen. Recovery is not evidence of learning; adaptive extension remains open.",
+  "literature": [
+    "SRC-CONN-SHIU-2024",
+    "SRC-CONN-WANGCHEN-2024",
+    "SRC-CONN-EON-2026"
+  ],
+  "hypotheses": [
+    "H-EMB-004-A"
+  ],
+  "evidence": [],
+  "status": "open",
+  "answer": {
+    "current": null,
+    "confidence": "none",
+    "limitations": "Diagnostic fixed-network perturbation screen. Recovery is not evidence of learning; adaptive extension remains open."
+  },
+  "created": "2026-09-09",
+  "updated": "2026-09-09"
+}
+```
+
+## RQ-EMB-007
+
+Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.connectome.yaml](../../registry/questions.connectome.yaml), JSON-Pointer `/3`.
+
+```json
+{
+  "id": "RQ-EMB-007",
+  "domain": "Connectome-Informed Embodiment",
+  "question": "Verbessert eine Aktionskopie die Vorhersage kommender propriozeptiver Zustaende gegenueber gleich grossen Modellen ohne Aktionsinformation?",
+  "relevance": "Requires a trained and frozen forward model with leakage-free held-out trajectories; not a consciousness measure.",
+  "literature": [
+    "SRC-CONN-SHIU-2024",
+    "SRC-CONN-WANGCHEN-2024",
+    "SRC-CONN-EON-2026"
+  ],
+  "hypotheses": [
+    "H-EMB-007-A"
+  ],
+  "evidence": [],
+  "status": "open",
+  "answer": {
+    "current": null,
+    "confidence": "none",
+    "limitations": "Requires a trained and frozen forward model with leakage-free held-out trajectories; not a consciousness measure."
+  },
+  "created": "2026-09-09",
+  "updated": "2026-09-09"
+}
+```
+
+## RQ-EMB-008
+
+Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.connectome.yaml](../../registry/questions.connectome.yaml), JSON-Pointer `/4`.
+
+```json
+{
+  "id": "RQ-EMB-008",
+  "domain": "Connectome-Informed Embodiment",
+  "question": "Generalisiert eine gelernte sensorimotorische Regelung auf zuvor ungesehene Koerperparameter?",
+  "relevance": "Requires validated learned controller; retain same pre-perturbation checkpoint, disjoint morphology holdout, censored failures.",
+  "literature": [
+    "SRC-CONN-SHIU-2024",
+    "SRC-CONN-WANGCHEN-2024",
+    "SRC-CONN-EON-2026"
+  ],
+  "hypotheses": [
+    "H-EMB-008-A"
+  ],
+  "evidence": [],
+  "status": "open",
+  "answer": {
+    "current": null,
+    "confidence": "none",
+    "limitations": "Requires validated learned controller; retain same pre-perturbation checkpoint, disjoint morphology holdout, censored failures."
+  },
+  "created": "2026-09-09",
+  "updated": "2026-09-09"
+}
+```
+
+## RQ-EMB-009
+
+Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.connectome.yaml](../../registry/questions.connectome.yaml), JSON-Pointer `/7`.
+
+```json
+{
+  "id": "RQ-EMB-009",
+  "domain": "Connectome-Informed Embodiment",
+  "question": "Welcher Anteil der beobachteten Koerperleistung stammt vom SNN, vom Decoder oder von einem eigenstaendigen Bewegungscontroller?",
+  "relevance": "No claim that a hand-designed decoder is unintelligent or that SNN activity alone proves learned competence.",
+  "literature": [
+    "SRC-CONN-SHIU-2024",
+    "SRC-CONN-WANGCHEN-2024",
+    "SRC-CONN-EON-2026"
+  ],
+  "hypotheses": [
+    "H-EMB-009-A"
+  ],
+  "evidence": [],
+  "status": "open",
+  "answer": {
+    "current": null,
+    "confidence": "none",
+    "limitations": "No claim that a hand-designed decoder is unintelligent or that SNN activity alone proves learned competence."
+  },
+  "created": "2026-09-09",
+  "updated": "2026-09-09"
+}
+```
+
+## RQ-EPI-101
+
+Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.cognition.yaml](../../registry/questions.cognition.yaml), JSON-Pointer `/17`.
+
+```json
+{
+  "id": "RQ-EPI-101",
+  "domain": "Evidence governance",
+  "question": "Verhindert eine getrennte Kandidaten-, Review- und Replikationskette zirkuläre Evidenzfreigabe?",
+  "relevance": "Evidence lineage and external-replication audit; A completeness check cannot authenticate external people or establish the underlying scientific claim",
+  "literature": [
+    "SRC-CNS-COGITATE"
+  ],
+  "hypotheses": [
+    "H-EPI-101-A"
+  ],
+  "evidence": [],
+  "status": "open",
+  "answer": {
+    "current": null,
+    "confidence": "none",
+    "limitations": "A completeness check cannot authenticate external people or establish the underlying scientific claim"
+  },
+  "created": "2026-09-07",
+  "updated": "2026-09-07"
+}
+```
+
+## RQ-EPI-102
+
+Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.cognition.yaml](../../registry/questions.cognition.yaml), JSON-Pointer `/18`.
+
+```json
+{
+  "id": "RQ-EPI-102",
+  "domain": "Critical methodology",
+  "question": "Welche Kritikpunkte sind belegt, theorieabhängig, normativ oder rhetorisch, und welche zusätzliche prüfbare Aussage entsteht aus ihrer Bearbeitung?",
+  "relevance": "Argument and critique audit; Conceptual analysis, not a numerical test of scholarly worth or future publication acceptance",
+  "literature": [
+    "SRC-CNS-BUTLIN",
+    "SRC-CNS-EQUIV"
+  ],
+  "hypotheses": [
+    "H-EPI-102-A"
+  ],
+  "evidence": [],
+  "status": "open",
+  "answer": {
+    "current": null,
+    "confidence": "none",
+    "limitations": "Conceptual analysis, not a numerical test of scholarly worth or future publication acceptance"
+  },
+  "created": "2026-09-07",
+  "updated": "2026-09-07"
 }
 ```
 
@@ -1522,9 +4451,692 @@ Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questi
 }
 ```
 
+## RQ-EVAL-001
+
+Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.empirical.yaml](../../registry/questions.empirical.yaml), JSON-Pointer `/0`.
+
+```json
+{
+  "id": "RQ-EVAL-001",
+  "domain": "Empirical Evaluation",
+  "question": "Do dimension-guided 2D/3D/4D/5D/6D/8D graphs differ in output spike propagation under matched graph budgets?",
+  "relevance": "Bounded exploratory observation; preserves historical records and requires human evidence review.",
+  "literature": [],
+  "hypotheses": [
+    "H-EVAL-001-A"
+  ],
+  "evidence": [],
+  "status": "open",
+  "answer": {
+    "current": null,
+    "confidence": "none",
+    "limitations": "Protocol/data availability does not mean accepted EVID."
+  },
+  "created": "2026-09-10",
+  "updated": "2026-09-10"
+}
+```
+
+## RQ-EVAL-002
+
+Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry/questions.empirical.yaml](../../registry/questions.empirical.yaml), JSON-Pointer `/1`.
+
+```json
+{
+  "id": "RQ-EVAL-002",
+  "domain": "Empirical Evaluation",
+  "question": "Does native reward/eligibility acquisition improve teacher-free frozen novel association probes against four matched controls?",
+  "relevance": "Bounded exploratory observation; preserves historical records and requires human evidence review.",
+  "literature": [],
+  "hypotheses": [
+    "H-EVAL-002-A"
+  ],
+  "evidence": [],
+  "status": "in_progress",
+  "answer": {
+    "current": "Vorläufig positive begrenzte DATA-Antwort: Der isolierte CLI-Rerun vollendete 50/50 Arme auf zehn Seeds; Lernen 314/400 (78,5 %) versus je 200/400 (50 %) ohne Lernen, Sham, Gewichtsreset und Gewichts-Shuffle. Holm-p 0,0078125; alle Seeds verbesserten sich.",
+    "confidence": "low",
+    "limitations": "Vorstrukturierte Populationen und bekannte Klassen, keine autonome Logik. Dashboard-Läufe wegen AI-Paketgrenze ungültig und unverändert erhalten. Klar begrenzter CLI-DATA-Befund; tatsächliche menschliche Review und EVID offen. Quellen: research/reports/rq-bounded-answers-review-20270102/ANSWER-SOURCES.json."
+  },
+  "created": "2026-09-10",
+  "updated": "2027-01-02"
+}
+```
+
+## RQ-EVAL-003
+
+Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry/questions.empirical.yaml](../../registry/questions.empirical.yaml), JSON-Pointer `/2`.
+
+```json
+{
+  "id": "RQ-EVAL-003",
+  "domain": "Empirical Evaluation",
+  "question": "Does native single-cell split-Euler dynamics agree with Brian2 under identical updates, currents and disabled adaptation?",
+  "relevance": "Historical free-running comparison retained as a scientific negative; its long-horizon exact-trajectory criterion is not reused as a local transition-equivalence claim.",
+  "literature": [],
+  "hypotheses": [
+    "H-EVAL-003-A"
+  ],
+  "evidence": [],
+  "status": "in_progress",
+  "answer": {
+    "current": "Nein im historischen freien 1000-Tick-V1-Protokoll: alle drei isolierten CLI-Wiederholungen reproduzieren max. v-Abweichung 99,5811 und u-Abweichung 13,9960; je ein zusätzlicher nativer Spike gegenüber Brian2. Die exakten freien Trajektorien sind nicht konform.",
+    "confidence": "low",
+    "limitations": "Kein allgemeines Scheitern des lokalen Schrittvertrags. Der neuere V2-Diagnoseversuch RQ-EVAL-007 ist separat und ändert die V1-Negativdaten nicht; Dashboard-Threadfehler bleibt getrennt. Keine neue EVID. Quellen: research/reports/rq-bounded-answers-review-20270102/ANSWER-SOURCES.json."
+  },
+  "created": "2026-09-10",
+  "updated": "2027-01-02"
+}
+```
+
+## RQ-EVAL-004
+
+Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.empirical.yaml](../../registry/questions.empirical.yaml), JSON-Pointer `/3`.
+
+```json
+{
+  "id": "RQ-EVAL-004",
+  "domain": "Empirical Evaluation",
+  "question": "What throughput and sampled process memory arise in short active four-outgoing-edge workloads through 100000 neurons?",
+  "relevance": "Bounded exploratory observation; preserves historical records and requires human evidence review.",
+  "literature": [],
+  "hypotheses": [
+    "H-EVAL-004-A"
+  ],
+  "evidence": [],
+  "status": "open",
+  "answer": {
+    "current": null,
+    "confidence": "none",
+    "limitations": "Protocol/data availability does not mean accepted EVID."
+  },
+  "created": "2026-09-10",
+  "updated": "2026-09-10"
+}
+```
+
+## RQ-EVAL-005
+
+Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.empirical.yaml](../../registry/questions.empirical.yaml), JSON-Pointer `/4`.
+
+```json
+{
+  "id": "RQ-EVAL-005",
+  "domain": "Empirical Evaluation",
+  "question": "Does corrected canonical base256 addressing execute the declared active-scaling workload through100000 neurons without changing graph budgets?",
+  "relevance": "Bounded exploratory observation; preserves historical records and requires human evidence review.",
+  "literature": [],
+  "hypotheses": [
+    "H-EVAL-005-A"
+  ],
+  "evidence": [],
+  "status": "open",
+  "answer": {
+    "current": null,
+    "confidence": "none",
+    "limitations": "Protocol/data availability does not mean accepted EVID."
+  },
+  "created": "2026-09-10",
+  "updated": "2026-09-10"
+}
+```
+
+## RQ-EVAL-006
+
+Typ: `research_question`; Quellstatus: `inconclusive`; Quelle: [research/registry/questions.empirical.yaml](../../registry/questions.empirical.yaml), JSON-Pointer `/5`.
+
+```json
+{
+  "id": "RQ-EVAL-006",
+  "domain": "Single-neuron model conformance",
+  "question": "Do the selectable MHRN single-neuron models reproduce their declared one-step transition, spike and reset semantics against a matched external Brian2 implementation?",
+  "relevance": "Separates membrane-model conformance from long-horizon numerical sensitivity and makes neuron model a reusable experimental treatment axis while retaining Izhikevich as default.",
+  "literature": [
+    "SRC-IZHIKEVICH-2003",
+    "SRC-GERSTNER-2014"
+  ],
+  "hypotheses": [
+    "H-EVAL-006-A",
+    "H-EVAL-006-B",
+    "H-EVAL-006-C"
+  ],
+  "evidence": [
+    "EVID-2026-18"
+  ],
+  "status": "inconclusive",
+  "answer": {
+    "current": "Der historische EVID-2026-18-Review stützt den eng begrenzten V2-Einzelschritt-/Refractory-Vertrag für Izhikevich-2003, lif-current-v1 und das gemappte Refractory-Modell; alle H-EVAL-006 A/B/C Endpunkte auf den drei Seeds 22001–22003 bestanden.",
+    "confidence": "medium",
+    "limitations": "Originaldaten-Hash wiederhergestellt und Autorentscheidung zur Provenienz dokumentiert, aber keine neue wissenschaftliche Entscheidung. Historische EVID-18-Scope bleibt, derzeitiger Claim-Gesamtstatus inconclusive unverändert: keine universelle Langzeitidentität oder unabhängige Replikation. Quellen: research/reports/rq-bounded-answers-review-20270102/ANSWER-SOURCES.json."
+  },
+  "created": "2026-09-16",
+  "updated": "2027-01-02"
+}
+```
+
+## RQ-EVAL-007
+
+Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry/questions.eval003-precision-v2.yaml](../../registry/questions.eval003-precision-v2.yaml), JSON-Pointer `/0`.
+
+```json
+{
+  "id": "RQ-EVAL-007",
+  "domain": "Single-neuron numerical precision diagnosis",
+  "question": "Unter welchen kontrollierten Bedingungen stimmen native Izhikevich-Einzelschritte mit Brian2 überein, und lassen sich Abweichungen freier Trajektorien durch numerische Verstärkung und Schwellwertsensitivität erklären?",
+  "relevance": "Prospektive, getrennte Folgefrage nach Ablehnung/erneuter Prüfung von RQ-EVAL-003. Der 1000-Tick-V1-Negativbefund und seine Grenzwerte bleiben unverändert; RQ-EVAL-006 betrifft den getrennten lokalen Modellvertrag.",
+  "literature": [
+    "SRC-IZHIKEVICH-2003",
+    "SRC-GERSTNER-2014"
+  ],
+  "hypotheses": [
+    "H-EVAL-007-A",
+    "H-EVAL-007-B"
+  ],
+  "evidence": [],
+  "status": "in_progress",
+  "answer": {
+    "current": "V2-Diagnose stützt den begrenzten lokalen Einzelschrittvertrag und die numerische Verstärkungs-/Schwellwertdiagnose (H-EVAL-007-A/B). Der strikte freie Trajektorienvergleich bleibt bei alten gematchten Stimulushüllen 0/12 und bei neuen Hüllen 10/12, also nicht universell exakt.",
+    "confidence": "low",
+    "limitations": "Der 1000-Tick-V1-Negativbefund bleibt gültig. Lokaler Befund in festgelegten Modellen, keine biologische oder allgemeine Framework-Gleichwertigkeit, menschliche Review offen. Quellen: research/reports/rq-bounded-answers-review-20270102/ANSWER-SOURCES.json."
+  },
+  "created": "2027-01-01",
+  "updated": "2027-01-02"
+}
+```
+
+## RQ-FE-001
+
+Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.acceleration.yaml](../../registry/questions.acceleration.yaml), JSON-Pointer `/10`.
+
+```json
+{
+  "id": "RQ-FE-001",
+  "domain": "Frozen Environment Verification",
+  "question": "Kann ein versionierter Frozen-Environment-Vertrag Manifestintegritaet, wiederholbaren Replay und kausale D3-Trajektorienpruefung fail-closed bereitstellen, ohne Engineering-Verifikation mit wissenschaftlicher Evidenz zu verwechseln?",
+  "relevance": "CPU/CUDA-D3-Paritaet ist nur interpretierbar, wenn Umweltzustand, Sensorfolge, Reward-Semantik, RNG-Provenienz und Episodegrenzen explizit eingefroren und reproduzierbar sind.",
+  "literature": [],
+  "hypotheses": [
+    "H-FE-001-A",
+    "H-FE-001-B",
+    "H-FE-001-C"
+  ],
+  "evidence": [],
+  "status": "open",
+  "answer": {
+    "current": null,
+    "confidence": "none",
+    "limitations": "FE-1/FE-2 und ein CPU-Self-Control fuer D3c sind Engineering Verification. Physische CPU-vs-CUDA-D3-Paritaet bleibt separat auszufuehren und erzeugt nicht automatisch DATA oder EVID."
+  },
+  "created": "2026-09-30",
+  "updated": "2026-09-30"
+}
+```
+
+## RQ-FLUT-001
+
+Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.design-20270102.yaml](../../registry/questions.design-20270102.yaml), JSON-Pointer `/0`.
+
+```json
+{
+  "id": "RQ-FLUT-001",
+  "domain": "Fuzzy LUT hierarchy",
+  "question": "Does analog graded recall improve interpolation and calibrated abstention over binary and exact analog tables?",
+  "relevance": "Prospective design question registered 2027-01-02; source proposal PREREG-FUZZY-LUT-HIERARCHY-R3-PROPOSAL.md. Controls / scope: matched teacher, same holdout; MAE, coverage, calibration and false activation. No execution, frozen protocol, accepted evidence or positive result implied.",
+  "literature": [],
+  "hypotheses": [],
+  "evidence": [],
+  "status": "open",
+  "answer": {
+    "current": null,
+    "confidence": "none",
+    "limitations": "Design proposal only; protocol, falsification threshold, analysis and execution remain to be frozen independently."
+  },
+  "created": "2027-01-02",
+  "updated": "2027-01-02"
+}
+```
+
+## RQ-FLUT-002
+
+Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.design-20270102.yaml](../../registry/questions.design-20270102.yaml), JSON-Pointer `/1`.
+
+```json
+{
+  "id": "RQ-FLUT-002",
+  "domain": "Fuzzy LUT hierarchy",
+  "question": "How do novelty threshold, distance, center update and radius adaptation affect stability/plasticity?",
+  "relevance": "Prospective design question registered 2027-01-02; source proposal PREREG-FUZZY-LUT-HIERARCHY-R3-PROPOSAL.md. Controls / scope: centroid vs EMA, Manhattan/Chebyshev/RMS, fixed adaptive radius; category count, interference, retention. No execution, frozen protocol, accepted evidence or positive result implied.",
+  "literature": [],
+  "hypotheses": [],
+  "evidence": [],
+  "status": "open",
+  "answer": {
+    "current": null,
+    "confidence": "none",
+    "limitations": "Design proposal only; protocol, falsification threshold, analysis and execution remain to be frozen independently."
+  },
+  "created": "2027-01-02",
+  "updated": "2027-01-02"
+}
+```
+
+## RQ-FLUT-003
+
+Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.design-20270102.yaml](../../registry/questions.design-20270102.yaml), JSON-Pointer `/2`.
+
+```json
+{
+  "id": "RQ-FLUT-003",
+  "domain": "Fuzzy LUT hierarchy",
+  "question": "Can raw-first recurrence-based promotion produce reusable higher representations without copying raw vectors?",
+  "relevance": "Prospective design question registered 2027-01-02; source proposal PREREG-FUZZY-LUT-HIERARCHY-R3-PROPOSAL.md. Controls / scope: promotion off, fixed categories, thresholds; unique IDs, references, storage bytes and recurrence. No execution, frozen protocol, accepted evidence or positive result implied.",
+  "literature": [],
+  "hypotheses": [],
+  "evidence": [],
+  "status": "open",
+  "answer": {
+    "current": null,
+    "confidence": "none",
+    "limitations": "Design proposal only; protocol, falsification threshold, analysis and execution remain to be frozen independently."
+  },
+  "created": "2027-01-02",
+  "updated": "2027-01-02"
+}
+```
+
+## RQ-FLUT-004
+
+Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.design-20270102.yaml](../../registry/questions.design-20270102.yaml), JSON-Pointer `/3`.
+
+```json
+{
+  "id": "RQ-FLUT-004",
+  "domain": "Fuzzy LUT hierarchy",
+  "question": "Can simultaneous coactivation and ordered temporal composition emerge without preset features and generalize to held-out combinations?",
+  "relevance": "Prospective design question registered 2027-01-02; source proposal PREREG-FUZZY-LUT-HIERARCHY-R3-PROPOSAL.md. Controls / scope: coactivation/sequence off, shuffled timing, reordered sequences; held-out prediction prior to adaptation and after acquisition separately. No execution, frozen protocol, accepted evidence or positive result implied.",
+  "literature": [],
+  "hypotheses": [],
+  "evidence": [],
+  "status": "open",
+  "answer": {
+    "current": null,
+    "confidence": "none",
+    "limitations": "Design proposal only; protocol, falsification threshold, analysis and execution remain to be frozen independently."
+  },
+  "created": "2027-01-02",
+  "updated": "2027-01-02"
+}
+```
+
+## RQ-FLUT-005
+
+Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.design-20270102.yaml](../../registry/questions.design-20270102.yaml), JSON-Pointer `/4`.
+
+```json
+{
+  "id": "RQ-FLUT-005",
+  "domain": "Fuzzy LUT hierarchy",
+  "question": "Can explicitly negative credit, true-negative evidence, local inhibition and anti-Hebbian feedback improve boundaries without suppressing valid learning?",
+  "relevance": "Prospective design question registered 2027-01-02; source proposal PREREG-FUZZY-LUT-HIERARCHY-R3-PROPOSAL.md. Controls / scope: positive-only, signed, inhibition disabled, confirmed omission vs unknown, time-shuffled rewards; TP/TN/FP/FN, credit locality, reversal and forgetting. No execution, frozen protocol, accepted evidence or positive result implied.",
+  "literature": [],
+  "hypotheses": [],
+  "evidence": [],
+  "status": "open",
+  "answer": {
+    "current": null,
+    "confidence": "none",
+    "limitations": "Design proposal only; protocol, falsification threshold, analysis and execution remain to be frozen independently."
+  },
+  "created": "2027-01-02",
+  "updated": "2027-01-02"
+}
+```
+
+## RQ-FLUT-006
+
+Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.design-20270102.yaml](../../registry/questions.design-20270102.yaml), JSON-Pointer `/5`.
+
+```json
+{
+  "id": "RQ-FLUT-006",
+  "domain": "Fuzzy LUT hierarchy",
+  "question": "Can far-out-of-support inputs be acquired through First Area without treating novelty storage as successful extrapolation?",
+  "relevance": "Prospective design question registered 2027-01-02; source proposal PREREG-FUZZY-LUT-HIERARCHY-R3-PROPOSAL.md. Controls / scope: zero/unknown outputs, no update at holdout; novelty rate, recovery, transfer, storage pressure. No execution, frozen protocol, accepted evidence or positive result implied.",
+  "literature": [],
+  "hypotheses": [],
+  "evidence": [],
+  "status": "open",
+  "answer": {
+    "current": null,
+    "confidence": "none",
+    "limitations": "Design proposal only; protocol, falsification threshold, analysis and execution remain to be frozen independently."
+  },
+  "created": "2027-01-02",
+  "updated": "2027-01-02"
+}
+```
+
+## RQ-FLUT-007
+
+Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.design-20270102.yaml](../../registry/questions.design-20270102.yaml), JSON-Pointer `/6`.
+
+```json
+{
+  "id": "RQ-FLUT-007",
+  "domain": "Fuzzy LUT hierarchy",
+  "question": "Can config-selected strategies retain parity under repeated CPU/CUDA runs, checkpoint/replay and resource escalation?",
+  "relevance": "Prospective design question registered 2027-01-02; source proposal PREREG-FUZZY-LUT-HIERARCHY-R3-PROPOSAL.md. Controls / scope: matched integer semantics, timing and queues; exact digest, lost events, memory, latency/utilization. No execution, frozen protocol, accepted evidence or positive result implied.",
+  "literature": [],
+  "hypotheses": [],
+  "evidence": [],
+  "status": "open",
+  "answer": {
+    "current": null,
+    "confidence": "none",
+    "limitations": "Design proposal only; protocol, falsification threshold, analysis and execution remain to be frozen independently."
+  },
+  "created": "2027-01-02",
+  "updated": "2027-01-02"
+}
+```
+
+## RQ-FLUT-008
+
+Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.design-20270102.yaml](../../registry/questions.design-20270102.yaml), JSON-Pointer `/7`.
+
+```json
+{
+  "id": "RQ-FLUT-008",
+  "domain": "Fuzzy LUT benchmarks",
+  "question": "What feedback signals make negative credit causally useful?",
+  "relevance": "Prospective design question registered 2027-01-02; source proposal PREREG-FUZZY-LUT-BENCHMARKS-R4-PROPOSAL.md. Controls / scope: explicit teacher, environment reward, prediction-error proxy, positive-only, no-feedback, confirmed omission, shuffled reward; signed eligibility and reversal. No execution, frozen protocol, accepted evidence or positive result implied.",
+  "literature": [],
+  "hypotheses": [],
+  "evidence": [],
+  "status": "open",
+  "answer": {
+    "current": null,
+    "confidence": "none",
+    "limitations": "Design proposal only; protocol, falsification threshold, analysis and execution remain to be frozen independently."
+  },
+  "created": "2027-01-02",
+  "updated": "2027-01-02"
+}
+```
+
+## RQ-FLUT-009
+
+Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.design-20270102.yaml](../../registry/questions.design-20270102.yaml), JSON-Pointer `/8`.
+
+```json
+{
+  "id": "RQ-FLUT-009",
+  "domain": "Fuzzy LUT benchmarks",
+  "question": "How far can reward reach across levels and delays?",
+  "relevance": "Prospective design question registered 2027-01-02; source proposal PREREG-FUZZY-LUT-BENCHMARKS-R4-PROPOSAL.md. Controls / scope: 1/5/20/50/100/200 logical ticks; matched reward schedule, local eligibility, explicit causal routing, TD/lambda adapter; old A→X reversal to A→Y with unrelated B→Z retained. No execution, frozen protocol, accepted evidence or positive result implied.",
+  "literature": [],
+  "hypotheses": [],
+  "evidence": [],
+  "status": "open",
+  "answer": {
+    "current": null,
+    "confidence": "none",
+    "limitations": "Design proposal only; protocol, falsification threshold, analysis and execution remain to be frozen independently."
+  },
+  "created": "2027-01-02",
+  "updated": "2027-01-02"
+}
+```
+
+## RQ-FLUT-010
+
+Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.design-20270102.yaml](../../registry/questions.design-20270102.yaml), JSON-Pointer `/9`.
+
+```json
+{
+  "id": "RQ-FLUT-010",
+  "domain": "Fuzzy LUT benchmarks",
+  "question": "Which coactivations represent binding rather than background coincidence?",
+  "relevance": "Prospective design question registered 2027-01-02; source proposal PREREG-FUZZY-LUT-BENCHMARKS-R4-PROPOSAL.md. Controls / scope: true pair controls, independent frequency-matched distractors, shuffled timing, frequency-only, relevance-weighted, sparse attention; false bind rate, precision/recall, category growth. No execution, frozen protocol, accepted evidence or positive result implied.",
+  "literature": [],
+  "hypotheses": [],
+  "evidence": [],
+  "status": "open",
+  "answer": {
+    "current": null,
+    "confidence": "none",
+    "limitations": "Design proposal only; protocol, falsification threshold, analysis and execution remain to be frozen independently."
+  },
+  "created": "2027-01-02",
+  "updated": "2027-01-02"
+}
+```
+
+## RQ-FLUT-011
+
+Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.design-20270102.yaml](../../registry/questions.design-20270102.yaml), JSON-Pointer `/10`.
+
+```json
+{
+  "id": "RQ-FLUT-011",
+  "domain": "Fuzzy LUT benchmarks",
+  "question": "Does adaptive novelty improve acquisition under controlled memory budgets?",
+  "relevance": "Prospective design question registered 2027-01-02; source proposal PREREG-FUZZY-LUT-BENCHMARKS-R4-PROPOSAL.md. Controls / scope: fixed versus resource-adaptive threshold/radius, identical data, no holdout tuning; fragmentation, false merge, retention, capacity. No execution, frozen protocol, accepted evidence or positive result implied.",
+  "literature": [],
+  "hypotheses": [],
+  "evidence": [],
+  "status": "open",
+  "answer": {
+    "current": null,
+    "confidence": "none",
+    "limitations": "Design proposal only; protocol, falsification threshold, analysis and execution remain to be frozen independently."
+  },
+  "created": "2027-01-02",
+  "updated": "2027-01-02"
+}
+```
+
+## RQ-FLUT-012
+
+Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.design-20270102.yaml](../../registry/questions.design-20270102.yaml), JSON-Pointer `/11`.
+
+```json
+{
+  "id": "RQ-FLUT-012",
+  "domain": "Fuzzy LUT benchmarks",
+  "question": "Can inactive prototypes and references be retired without losing observations or leaving invalid pointers?",
+  "relevance": "Prospective design question registered 2027-01-02; source proposal PREREG-FUZZY-LUT-BENCHMARKS-R4-PROPOSAL.md. Controls / scope: append-only journal, stable ID tombstones, reference audit, replay, reclamation with reachability and no ID reuse. No execution, frozen protocol, accepted evidence or positive result implied.",
+  "literature": [],
+  "hypotheses": [],
+  "evidence": [],
+  "status": "open",
+  "answer": {
+    "current": null,
+    "confidence": "none",
+    "limitations": "Design proposal only; protocol, falsification threshold, analysis and execution remain to be frozen independently."
+  },
+  "created": "2027-01-02",
+  "updated": "2027-01-02"
+}
+```
+
+## RQ-FLUT-013
+
+Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.design-20270102.yaml](../../registry/questions.design-20270102.yaml), JSON-Pointer `/12`.
+
+```json
+{
+  "id": "RQ-FLUT-013",
+  "domain": "Fuzzy LUT benchmarks",
+  "question": "How do sparse binding/candidate budgets affect cost and quality?",
+  "relevance": "Prospective design question registered 2027-01-02; source proposal PREREG-FUZZY-LUT-BENCHMARKS-R4-PROPOSAL.md. Controls / scope: full vs bounded active-set, spatial adjacency, temporal persistence, observed connectivity; candidate counts, memory, wall time, false binding. No execution, frozen protocol, accepted evidence or positive result implied.",
+  "literature": [],
+  "hypotheses": [],
+  "evidence": [],
+  "status": "open",
+  "answer": {
+    "current": null,
+    "confidence": "none",
+    "limitations": "Design proposal only; protocol, falsification threshold, analysis and execution remain to be frozen independently."
+  },
+  "created": "2027-01-02",
+  "updated": "2027-01-02"
+}
+```
+
+## RQ-FLUT-014
+
+Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.design-20270102.yaml](../../registry/questions.design-20270102.yaml), JSON-Pointer `/13`.
+
+```json
+{
+  "id": "RQ-FLUT-014",
+  "domain": "Fuzzy LUT benchmarks",
+  "question": "Does the hybrid architecture beat matched simple and external baselines on a bounded task?",
+  "relevance": "Prospective design question registered 2027-01-02; source proposal PREREG-FUZZY-LUT-BENCHMARKS-R4-PROPOSAL.md. Controls / scope: matched capacity, optimization budget, dataset, splits, metric; report uncertainty and negative results. No execution, frozen protocol, accepted evidence or positive result implied.",
+  "literature": [],
+  "hypotheses": [],
+  "evidence": [],
+  "status": "open",
+  "answer": {
+    "current": null,
+    "confidence": "none",
+    "limitations": "Design proposal only; protocol, falsification threshold, analysis and execution remain to be frozen independently."
+  },
+  "created": "2027-01-02",
+  "updated": "2027-01-02"
+}
+```
+
+## RQ-GATE-001
+
+Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.design-20270102.yaml](../../registry/questions.design-20270102.yaml), JSON-Pointer `/21`.
+
+```json
+{
+  "id": "RQ-GATE-001",
+  "domain": "Signal gates",
+  "question": "Does an explicit, typed gate graph preserve CPU reference semantics under changes to stage order and delayed edges? Check causal latency and repeatability.",
+  "relevance": "Prospective design question registered 2027-01-02; source proposal PREREG-SIGNAL-GATES-BIOPHYSICS-R5-PROPOSAL.md. Controls / scope: See the source proposal for matched controls and acceptance constraints. No execution, frozen protocol, accepted evidence or positive result implied.",
+  "literature": [],
+  "hypotheses": [],
+  "evidence": [],
+  "status": "open",
+  "answer": {
+    "current": null,
+    "confidence": "none",
+    "limitations": "Design proposal only; protocol, falsification threshold, analysis and execution remain to be frozen independently."
+  },
+  "created": "2027-01-02",
+  "updated": "2027-01-02"
+}
+```
+
+## RQ-GATE-002
+
+Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.design-20270102.yaml](../../registry/questions.design-20270102.yaml), JSON-Pointer `/22`.
+
+```json
+{
+  "id": "RQ-GATE-002",
+  "domain": "Signal gates",
+  "question": "Does a five-neuron/nine-synapse scaffold with analog LUT values support measured functional learning after real STDP, signed reward and inhibition are integrated? Compare frozen, binary, analog interpolation and learning arms; never count hand-authored table output as learned behavior.",
+  "relevance": "Prospective design question registered 2027-01-02; source proposal PREREG-SIGNAL-GATES-BIOPHYSICS-R5-PROPOSAL.md. Controls / scope: See the source proposal for matched controls and acceptance constraints. No execution, frozen protocol, accepted evidence or positive result implied.",
+  "literature": [],
+  "hypotheses": [],
+  "evidence": [],
+  "status": "open",
+  "answer": {
+    "current": null,
+    "confidence": "none",
+    "limitations": "Design proposal only; protocol, falsification threshold, analysis and execution remain to be frozen independently."
+  },
+  "created": "2027-01-02",
+  "updated": "2027-01-02"
+}
+```
+
+## RQ-GATE-003
+
+Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.design-20270102.yaml](../../registry/questions.design-20270102.yaml), JSON-Pointer `/23`.
+
+```json
+{
+  "id": "RQ-GATE-003",
+  "domain": "Signal gates",
+  "question": "Test CPU/CUDA parity with matched fixed-point semantics, exact state hashes, explicit tick barriers and delayed edge deliveries. Block-local synchronization is not a grid barrier; floating exponential math does not imply bit-exact equality.",
+  "relevance": "Prospective design question registered 2027-01-02; source proposal PREREG-SIGNAL-GATES-BIOPHYSICS-R5-PROPOSAL.md. Controls / scope: See the source proposal for matched controls and acceptance constraints. No execution, frozen protocol, accepted evidence or positive result implied.",
+  "literature": [],
+  "hypotheses": [],
+  "evidence": [],
+  "status": "open",
+  "answer": {
+    "current": null,
+    "confidence": "none",
+    "limitations": "Design proposal only; protocol, falsification threshold, analysis and execution remain to be frozen independently."
+  },
+  "created": "2027-01-02",
+  "updated": "2027-01-02"
+}
+```
+
+## RQ-GATE-004
+
+Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.design-20270102.yaml](../../registry/questions.design-20270102.yaml), JSON-Pointer `/24`.
+
+```json
+{
+  "id": "RQ-GATE-004",
+  "domain": "Signal gates",
+  "question": "Measure throughput, memory (including metadata, alignment and delay buffers), calibration and accuracy across cluster counts. The supplied 110-gate / 194-byte estimate is an engineering hypothesis, not a measured resource budget.",
+  "relevance": "Prospective design question registered 2027-01-02; source proposal PREREG-SIGNAL-GATES-BIOPHYSICS-R5-PROPOSAL.md. Controls / scope: See the source proposal for matched controls and acceptance constraints. No execution, frozen protocol, accepted evidence or positive result implied.",
+  "literature": [],
+  "hypotheses": [],
+  "evidence": [],
+  "status": "open",
+  "answer": {
+    "current": null,
+    "confidence": "none",
+    "limitations": "Design proposal only; protocol, falsification threshold, analysis and execution remain to be frozen independently."
+  },
+  "created": "2027-01-02",
+  "updated": "2027-01-02"
+}
+```
+
+## RQ-GATE-IR-001
+
+Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.acceleration.yaml](../../registry/questions.acceleration.yaml), JSON-Pointer `/3`.
+
+```json
+{
+  "id": "RQ-GATE-IR-001",
+  "domain": "Executable Semantics",
+  "question": "Kann die Gate-IR als backendunabhängiger ausführbarer Semantikvertrag für die unterstützten MHRN-Gate-Operationen dienen?",
+  "relevance": "Eine explizite Zwischenrepräsentation könnte Python-Referenz, PTX-Lowering und spätere Backends gegen denselben Vertrag prüfbar machen.",
+  "literature": [
+    "SRC-BRIAN2CUDA-2022"
+  ],
+  "hypotheses": [
+    "H-GATE-IR-001-A",
+    "H-GATE-IR-001-B",
+    "H-GATE-IR-001-C"
+  ],
+  "evidence": [],
+  "status": "open",
+  "answer": {
+    "current": null,
+    "confidence": "none",
+    "limitations": "Gate-IR ist derzeit eine Engineering-IR; formale Verifikation im mathematischen Sinn ist nicht etabliert."
+  },
+  "created": "2026-09-28",
+  "updated": "2026-09-28"
+}
+```
+
 ## RQ-GEN-001
 
-Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.yaml](../../registry/questions.yaml), JSON-Pointer `/36`.
+Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry/questions.yaml](../../registry/questions.yaml), JSON-Pointer `/36`.
 
 ```json
 {
@@ -1537,14 +5149,222 @@ Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questi
     "H-GEN-001-A"
   ],
   "evidence": [],
+  "status": "in_progress",
+  "answer": {
+    "current": "Vorläufige DATA-Antwort (AI-verifiziert, menschliche Review offen): GEN001-V2 blieb 0/480; mit vorab fixiertem Gain 16 erzielte GEN16 auf neuen Teilmustern zweier trainierter Familien 562/576 (97,57 %) gegenüber Learning-off und Sham je 0/576, Random-Labels 82/576 und Gewichtspermutation 112/576. Alle vorab definierten Kriterien erfüllt. Keine allgemeine Generalisierung oder autonome Logik.",
+    "confidence": "low",
+    "limitations": "Nur feste Gain-16-Konfiguration, keine unabhängige externe Replikation oder EVID-Promotion. Rohdaten und AI-Review: research/reports/gen16-confirmation-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md; tatsächliche menschliche Entscheidung offen."
+  },
+  "created": "2026-09-05",
+  "updated": "2027-01-02"
+}
+```
+
+## RQ-GW-001
+
+Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.gateway.yaml](../../registry/questions.gateway.yaml), JSON-Pointer `/0`.
+
+```json
+{
+  "id": "RQ-GW-001",
+  "domain": "Gateway Learning",
+  "question": "Verbessert strukturierte Gateway-Plastizitaet das Lernen gegenueber Frozen-, Random- und Shuffle-Kontrollen?",
+  "relevance": "Direkter Vergleich der experiment-only Gateway-Bedingungen.",
+  "literature": [],
+  "hypotheses": [
+    "H-GW-001-A"
+  ],
+  "evidence": [],
   "status": "open",
   "answer": {
     "current": null,
     "confidence": "none",
-    "limitations": "Generalisierung muss gegenüber Learning-off und Sham-Replay getrennt werden."
+    "limitations": "Keine Bestaetigung ohne preregistrierte Laeufe und Seed-weiser Auswertung."
   },
-  "created": "2026-09-05",
-  "updated": "2026-09-05"
+  "created": "2026-09-09",
+  "updated": "2026-09-09"
+}
+```
+
+## RQ-GW-002
+
+Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.gateway.yaml](../../registry/questions.gateway.yaml), JSON-Pointer `/1`.
+
+```json
+{
+  "id": "RQ-GW-002",
+  "domain": "Modality-Specific Gateway Rules",
+  "question": "Sind modalitaetsspezifische Audio-, Vision- und Digital-Regeln besser als eine generische Gateway-Regel?",
+  "relevance": "Trennt zeitliche, raeumliche und exakte symbolische Anforderungen.",
+  "literature": [],
+  "hypotheses": [
+    "H-GW-002-A"
+  ],
+  "evidence": [],
+  "status": "open",
+  "answer": {
+    "current": null,
+    "confidence": "none",
+    "limitations": "Gateway-Aktivitaet allein ist kein Nachweis modalitaetsspezifischen Nutzens."
+  },
+  "created": "2026-09-09",
+  "updated": "2026-09-09"
+}
+```
+
+## RQ-GW-003
+
+Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.gateway.yaml](../../registry/questions.gateway.yaml), JSON-Pointer `/2`.
+
+```json
+{
+  "id": "RQ-GW-003",
+  "domain": "Gateway Stability",
+  "question": "Fuehrt Gateway-Plastizitaet zu einer Destabilisierung des Core-Netzes?",
+  "relevance": "Prueft Stabilitaet, Limits, Latenz und Ressourcenverbrauch getrennt vom Lernnutzen.",
+  "literature": [],
+  "hypotheses": [
+    "H-GW-003-A"
+  ],
+  "evidence": [],
+  "status": "open",
+  "answer": {
+    "current": null,
+    "confidence": "none",
+    "limitations": "Technische Stabilitaetsmetriken sind keine Bewusstseins- oder Verstehensmetriken."
+  },
+  "created": "2026-09-09",
+  "updated": "2026-09-09"
+}
+```
+
+## RQ-GW-004
+
+Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.gateway.yaml](../../registry/questions.gateway.yaml), JSON-Pointer `/3`.
+
+```json
+{
+  "id": "RQ-GW-004",
+  "domain": "Gateway Transfer and Interference",
+  "question": "Generalisiert ein gelerntes Gateway auf neue Inputs, ohne erworbene Faehigkeiten zu stoeren?",
+  "relevance": "Verbindet Transfer- und Interferenzkontrollen in einem getrennten Evaluationsfenster.",
+  "literature": [],
+  "hypotheses": [
+    "H-GW-004-A"
+  ],
+  "evidence": [],
+  "status": "open",
+  "answer": {
+    "current": null,
+    "confidence": "none",
+    "limitations": "Erfordert Holdout-Daten und vorab definierte Exklusionsregeln."
+  },
+  "created": "2026-09-09",
+  "updated": "2026-09-09"
+}
+```
+
+## RQ-GW-005
+
+Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.gateway.yaml](../../registry/questions.gateway.yaml), JSON-Pointer `/4`.
+
+```json
+{
+  "id": "RQ-GW-005",
+  "domain": "Gateway Structure",
+  "question": "Entstehen unter identischen Seeds reproduzierbare Strukturmuster im Gateway?",
+  "relevance": "Prueft Strukturveraenderungen mit deterministischem Journal und Seed-weiser Replikation.",
+  "literature": [],
+  "hypotheses": [
+    "H-GW-005-A"
+  ],
+  "evidence": [],
+  "status": "open",
+  "answer": {
+    "current": null,
+    "confidence": "none",
+    "limitations": "Reproduzierbarkeit von Struktur ist kein Nachweis sinnvoller Adaption."
+  },
+  "created": "2026-09-09",
+  "updated": "2026-09-09"
+}
+```
+
+## RQ-GW-006
+
+Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.gateway.yaml](../../registry/questions.gateway.yaml), JSON-Pointer `/5`.
+
+```json
+{
+  "id": "RQ-GW-006",
+  "domain": "Closed-Loop Gateway",
+  "question": "Verbessert bidirektionale Gateway-Kopplung die Leistung gegenueber reiner Feedforward-Kopplung?",
+  "relevance": "Macht Feedback-Contracts, Limits und Stabilitaetspruefungen explizit.",
+  "literature": [],
+  "hypotheses": [
+    "H-GW-006-A"
+  ],
+  "evidence": [],
+  "status": "open",
+  "answer": {
+    "current": null,
+    "confidence": "none",
+    "limitations": "Keine rekursiven Feedback-Loops ohne separaten Contract und Rollback-Regeln."
+  },
+  "created": "2026-09-09",
+  "updated": "2026-09-09"
+}
+```
+
+## RQ-GW-007
+
+Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.gateway.yaml](../../registry/questions.gateway.yaml), JSON-Pointer `/6`.
+
+```json
+{
+  "id": "RQ-GW-007",
+  "domain": "Gateway Resources",
+  "question": "Wie skalieren Gateway-Latenz, Traffic, synaptische Operationen und Energie unter wachsender Topologie?",
+  "relevance": "Operationalisiert Bandbreiten- und Ressourcenlimits fuer spaetere Promotion-Gates.",
+  "literature": [],
+  "hypotheses": [
+    "H-GW-007-A"
+  ],
+  "evidence": [],
+  "status": "open",
+  "answer": {
+    "current": null,
+    "confidence": "none",
+    "limitations": "Normalisierte Energieeinheiten sind keine gemessenen Joule."
+  },
+  "created": "2026-09-09",
+  "updated": "2026-09-09"
+}
+```
+
+## RQ-GW-CODEC-001
+
+Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.gateway.yaml](../../registry/questions.gateway.yaml), JSON-Pointer `/7`.
+
+```json
+{
+  "id": "RQ-GW-CODEC-001",
+  "domain": "Digital Neural Interface Codec and Binding",
+  "question": "Kann ein explizit deklarierter neuronaler Codec strukturierte digitale Information unter kontrolliertem Ressourcenbudget so abbilden, dass relevante Werte und Relationen im SNN nutzbar und im Readout wieder unterscheidbar bleiben?",
+  "relevance": "Trennt die bloße Erreichbarkeit digitaler Daten von einer testbaren neuronalen Repräsentations- und Binding-Leistung. Der optionale 100x100-Populationsraum ist nur ein Kandidat und kein vorweggenommener Semantik-Claim.",
+  "literature": [],
+  "hypotheses": [
+    "H-GW-CODEC-001-A"
+  ],
+  "evidence": [],
+  "status": "open",
+  "answer": {
+    "current": null,
+    "confidence": "none",
+    "limitations": "Kein Binding-, VSA-, HDC-, Formel-, Code- oder Verstehensclaim ohne eigenes eingefrorenes Protokoll, geeignete Kontrollen und Human Review."
+  },
+  "created": "2026-09-25",
+  "updated": "2026-09-25"
 }
 ```
 
@@ -1604,6 +5424,36 @@ Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questi
 }
 ```
 
+## RQ-LEARN-SEM-001
+
+Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.acceleration.yaml](../../registry/questions.acceleration.yaml), JSON-Pointer `/12`.
+
+```json
+{
+  "id": "RQ-LEARN-SEM-001",
+  "domain": "Cross-Backend Learning Semantics",
+  "question": "Welcher versionierte STDP-, STP-, Eligibility-, Reward- und Delay-Vertrag ist notwendig, damit CPU- und CUDA-Lernen ohne stillen Semantikwechsel verglichen werden koennen?",
+  "relevance": "Aktuelle CPU- und CUDA-Pfade besitzen reale Unterschiede bei STP, Credit Window, Weight Decay, Paarparametern und Synapsenidentitaet.",
+  "literature": [
+    "SRC-GERSTNER-2014"
+  ],
+  "hypotheses": [
+    "H-LEARN-SEM-001-A",
+    "H-LEARN-SEM-001-B",
+    "H-LEARN-SEM-001-C"
+  ],
+  "evidence": [],
+  "status": "open",
+  "answer": {
+    "current": null,
+    "confidence": "none",
+    "limitations": "Wave 7 inventarisiert Semantik; der Vertrag ist nicht eingefroren und erzeugt keine Lern- oder Backend-Evidenz."
+  },
+  "created": "2026-10-01",
+  "updated": "2026-10-01"
+}
+```
+
 ## RQ-LIFE-001
 
 Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.yaml](../../registry/questions.yaml), JSON-Pointer `/43`.
@@ -1656,6 +5506,59 @@ Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questi
 }
 ```
 
+## RQ-LOGIC-001
+
+Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry/questions.logic.yaml](../../registry/questions.logic.yaml), JSON-Pointer `/0`.
+
+```json
+{
+  "id": "RQ-LOGIC-001",
+  "domain": "Native spiking learning / logical functions",
+  "question": "Kann ein vorstrukturiertes natives CPU-SNN mit belohnungsmodulierter lokaler Gewichtsplastizität AND, OR und XOR auf neuen Reizvarianten zuverlässig erlernen?",
+  "relevance": "Formale Nachtragszuordnung der vor dem Lauf eingefrorenen D01-V2-Primärhypothese; registriert nach Datenerhebung, keine rückdatierte Preregistrierung.",
+  "literature": [],
+  "hypotheses": [
+    "H-LOGIC-001-A"
+  ],
+  "evidence": [],
+  "status": "in_progress",
+  "answer": {
+    "current": "D01-V2 erreicht im vorab fixierten nativen CPU-SNN für AND, OR und XOR jeweils 576/576 auf Holdout-Reizvarianten. Alle 36 Lerner-Seed-Arme 48/48; Off/Zero/Random-Labels jeweils 0; XOR-Yoked 96/576. Alle primären Abnahmekriterien erfüllt.",
+    "confidence": "low",
+    "limitations": "Native Gewichtsanpassung in einer vorstrukturierten 38-Zellen-Koinzidenzarchitektur; bekannte Wahrheitstabellen-Zeilen, keine autonome Merkmalsbildung oder Denken. Menschliche Review/EVID und externe Replikation offen. Quelle: research/reports/d01v2-factorial-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md"
+  },
+  "created": "2027-01-02",
+  "updated": "2027-01-02"
+}
+```
+
+## RQ-LOGIC-002
+
+Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry/questions.logic.yaml](../../registry/questions.logic.yaml), JSON-Pointer `/1`.
+
+```json
+{
+  "id": "RQ-LOGIC-002",
+  "domain": "Native spiking learning / logical functions",
+  "question": "Verbessern selektive Ausgabekanten-Plastizität und negative Gleichstands-Rückmeldung die XOR-Lernleistung bei gleicher nativer Architektur, Eingängen und Seed-Budgets?",
+  "relevance": "Nachtragszuordnung der getrennt vorab fixierten sekundären D01-V2-Faktorvergleiche; Masken- und Tie-Hypothesen separat.",
+  "literature": [],
+  "hypotheses": [
+    "H-LOGIC-002-A",
+    "H-LOGIC-002-B"
+  ],
+  "evidence": [],
+  "status": "in_progress",
+  "answer": {
+    "current": "D01-V2: selektive Ausgabekanten-Plastizität erhöhte die XOR-Leistung, Holm-p 0,00048828125; nur Ausgabekanten ergaben in beiden Tie-Varianten 576/576. Negative Tie-Penalty allein zeigte keinen positiven Haupteffekt (Holm-p 1,0), bei allen plastischen Kanten deskriptiv schlechter.",
+    "confidence": "low",
+    "limitations": "Nichtprimäre Varianten bleiben deskriptiv; keine Verallgemeinerung der Maskenwirkung über andere Architektur, Modelle oder Aufgaben. Menschliche Review/EVID offen. Quelle: research/reports/d01v2-factorial-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md"
+  },
+  "created": "2027-01-02",
+  "updated": "2027-01-02"
+}
+```
+
 ## RQ-MEM-001
 
 Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.yaml](../../registry/questions.yaml), JSON-Pointer `/26`.
@@ -1679,6 +5582,335 @@ Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questi
   },
   "created": "2026-08-23",
   "updated": "2026-08-23"
+}
+```
+
+## RQ-MEM-002
+
+Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.behavior_memory.yaml](../../registry/questions.behavior_memory.yaml), JSON-Pointer `/0`.
+
+```json
+{
+  "id": "RQ-MEM-002",
+  "domain": "Memory",
+  "question": "Verbessert begrenztes episodisches Gedächtnis die Leistung bei verzögerten sensorischen Informationen gegenüber gleich behandelten Memory-off-Kontrollen?",
+  "relevance": "Prüft funktionalen Nutzen eines explizit begrenzten Erinnerungsinhalts statt bloßer Persistenz oder zusätzlicher Laufzeit.",
+  "literature": [],
+  "hypotheses": [
+    "H-MEM-002-A"
+  ],
+  "evidence": [],
+  "status": "open",
+  "answer": {
+    "current": null,
+    "confidence": "none",
+    "limitations": "Engineering implementation exists; no registered confirmatory run has been executed."
+  },
+  "created": "2026-09-10",
+  "updated": "2026-09-10"
+}
+```
+
+## RQ-MEM-COMP-001
+
+Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.behavior_memory.yaml](../../registry/questions.behavior_memory.yaml), JSON-Pointer `/1`.
+
+```json
+{
+  "id": "RQ-MEM-COMP-001",
+  "domain": "Memory Compression",
+  "question": "Kann semantisches Prototyp-Replay bei 10 Prozent des kanonischen Bytebudgets mindestens 95 Prozent der Retention von Full-Raw-Replay erhalten und zugleich matched-byte sowie randomisierte Kontrollen dominieren?",
+  "relevance": "Prüft einen eng begrenzten Speicherkompressionsvorteil unter vollständiger Byteabrechnung, gepaarten Seeds und vordefinierten Nicht-Unterlegenheitsgrenzen.",
+  "literature": [],
+  "hypotheses": [
+    "H-MEM-COMP-001-A"
+  ],
+  "evidence": [],
+  "status": "open",
+  "answer": {
+    "current": null,
+    "confidence": "none",
+    "limitations": "PREREG-MEM-COMPRESSION-R1 ist review-ready, aber nicht eingefroren und nicht autorisiert; keine DATA-/EVID-Promotion."
+  },
+  "created": "2026-12-29",
+  "updated": "2026-12-29"
+}
+```
+
+## RQ-META-003
+
+Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.meta.yaml](../../registry/questions.meta.yaml), JSON-Pointer `/0`.
+
+```json
+{
+  "id": "RQ-META-003",
+  "domain": "Meta-Research / Human-AI Methodology",
+  "question": "Wie robust sind methodische Forschungsbeiträge und Fehlerdiagnosen gegenüber dem verwendeten KI-Modell oder der Modellversion, wenn Forschungsfrage, Quellen, DATA und Claim-Kontext eingefroren sind?",
+  "relevance": "Trennt werkzeugabhängige Vorschläge von robusten Prozessbeiträgen, ohne KI-Ausgaben als Evidenz über die Fachhypothese zu behandeln.",
+  "literature": [
+    "SRC-ICMJE-AI-2026",
+    "SRC-DFG-AI-REVIEW-2026"
+  ],
+  "hypotheses": [
+    "H-META-003-A"
+  ],
+  "evidence": [],
+  "status": "open",
+  "answer": {
+    "current": null,
+    "confidence": "none",
+    "limitations": "Prospektive Mehrmodellstudie noch nicht präregistriert oder ausgeführt."
+  },
+  "created": "2026-09-26",
+  "updated": "2026-09-26"
+}
+```
+
+## RQ-META-004
+
+Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.meta.yaml](../../registry/questions.meta.yaml), JSON-Pointer `/1`.
+
+```json
+{
+  "id": "RQ-META-004",
+  "domain": "Meta-Research / Provenance",
+  "question": "Unter welchen Bedingungen wird rekursive Quellenabhängigkeit fälschlich als unabhängige Unterstützung gezählt, und kann lineage-aware Provenienz diese Fehlklassifikation reduzieren?",
+  "relevance": "Verhindert zirkuläre Bestätigung, wenn mehrere Texte oder Synthesen auf dieselbe KI-, Quellen- oder Transformationslinie zurückgehen.",
+  "literature": [
+    "SRC-ICMJE-AI-2026",
+    "SRC-ALLEA-2023"
+  ],
+  "hypotheses": [
+    "H-META-004-A"
+  ],
+  "evidence": [],
+  "status": "open",
+  "answer": {
+    "current": null,
+    "confidence": "none",
+    "limitations": "Prüfvertrag registriert; keine DATA/EVID."
+  },
+  "created": "2026-09-26",
+  "updated": "2026-09-26"
+}
+```
+
+## RQ-META-005
+
+Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.meta.yaml](../../registry/questions.meta.yaml), JSON-Pointer `/2`.
+
+```json
+{
+  "id": "RQ-META-005",
+  "domain": "Meta-Research / Governance Utility",
+  "question": "Reduziert die MHRN-Governance epistemische Fehler bei vertretbarem zusätzlichem Zeit- und Dokumentationsaufwand gegenüber informationsäquivalenten flacheren Workflows?",
+  "relevance": "Ergänzt reine Fehlerreduktion um Aufwand, Entscheidungslatenz und Auditkosten.",
+  "literature": [
+    "SRC-ALLEA-2023",
+    "SRC-DFG-AI-REVIEW-2026"
+  ],
+  "hypotheses": [
+    "H-META-005-A"
+  ],
+  "evidence": [],
+  "status": "open",
+  "answer": {
+    "current": null,
+    "confidence": "none",
+    "limitations": "Utility-Funktion und Schwellen müssen vor Ausführung präregistriert werden."
+  },
+  "created": "2026-09-26",
+  "updated": "2026-09-26"
+}
+```
+
+## RQ-MSBA-E01
+
+Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.msba.yaml](../../registry/questions.msba.yaml), JSON-Pointer `/0`.
+
+```json
+{
+  "id": "RQ-MSBA-E01",
+  "domain": "Multimodal Energy Efficiency",
+  "question": "Unterscheiden sich Audio-, Vision- und Digital-Gateways systematisch im Ressourcenverbrauch pro verwertbarer Information oder korrekter Entscheidung?",
+  "relevance": "Prueft die Ressourcenökonomie modalitaetsspezifischer Neural-Symbiosis-Gateways unter vergleichbaren Aufgabenbedingungen.",
+  "literature": [],
+  "hypotheses": [
+    "H-MSBA-E01-A"
+  ],
+  "evidence": [],
+  "status": "open",
+  "answer": {
+    "current": null,
+    "confidence": "none",
+    "limitations": "Noch keine preregistrierten bestaetigenden MSBA-Laeufe."
+  },
+  "created": "2026-09-06",
+  "updated": "2026-09-06"
+}
+```
+
+## RQ-MSBA-E02
+
+Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.msba.yaml](../../registry/questions.msba.yaml), JSON-Pointer `/1`.
+
+```json
+{
+  "id": "RQ-MSBA-E02",
+  "domain": "Adaptive Resource Allocation",
+  "question": "Erhaelt kostenadaptive Gateway-Allokation unter identischem Gesamtbudget mehr Aufgabenleistung als fixe oder zufaellige Allokation?",
+  "relevance": "Operationalisiert die Frage, ob Ressourcenhomoeostase funktionalen Nutzen statt nur Verbrauchsreduktion erzeugt.",
+  "literature": [],
+  "hypotheses": [
+    "H-MSBA-E02-A"
+  ],
+  "evidence": [],
+  "status": "open",
+  "answer": {
+    "current": null,
+    "confidence": "none",
+    "limitations": "Adaptive Allokation ist ausserhalb preregistrierter Experimente deaktiviert."
+  },
+  "created": "2026-09-06",
+  "updated": "2026-09-06"
+}
+```
+
+## RQ-MSBA-E03
+
+Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.msba.yaml](../../registry/questions.msba.yaml), JSON-Pointer `/2`.
+
+```json
+{
+  "id": "RQ-MSBA-E03",
+  "domain": "Visual Resource Allocation",
+  "question": "Kann sich eine nutzungsabhaengige visuelle ROI/Foveation ohne hart kodierte Zielregion entwickeln?",
+  "relevance": "Trennt adaptive visuelle Ressourcenlenkung von fest programmierten Zentrum- oder Vollbildstrategien.",
+  "literature": [],
+  "hypotheses": [
+    "H-MSBA-E03-A"
+  ],
+  "evidence": [],
+  "status": "open",
+  "answer": {
+    "current": null,
+    "confidence": "none",
+    "limitations": "Der adaptive ROI-Lernpfad ist noch nicht als bestaetigender Runner operationalisiert."
+  },
+  "created": "2026-09-06",
+  "updated": "2026-09-06"
+}
+```
+
+## RQ-MSBA-E04
+
+Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.msba.yaml](../../registry/questions.msba.yaml), JSON-Pointer `/3`.
+
+```json
+{
+  "id": "RQ-MSBA-E04",
+  "domain": "Digital Gateway Integrity",
+  "question": "Bleibt digitale Payload-Integritaet unter Ressourcen-Drosselung exakt erhalten, waehrend lediglich Durchsatz und Admission sinken?",
+  "relevance": "Sichert die wissenschaftliche und technische Trennung zwischen lernbarer Weiterleitung und unveraenderlicher digitaler Nutzlast.",
+  "literature": [],
+  "hypotheses": [
+    "H-MSBA-E04-A"
+  ],
+  "evidence": [],
+  "status": "open",
+  "answer": {
+    "current": null,
+    "confidence": "none",
+    "limitations": "Mechanismus-Tests ersetzen noch keine preregistrierte End-to-End-Validierung."
+  },
+  "created": "2026-09-06",
+  "updated": "2026-09-06"
+}
+```
+
+## RQ-MSBA-E05
+
+Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.msba.yaml](../../registry/questions.msba.yaml), JSON-Pointer `/4`.
+
+```json
+{
+  "id": "RQ-MSBA-E05",
+  "domain": "Multimodal Compensation",
+  "question": "Erhoeht das System nach Ausfall oder Degradation einer Modalitaet gezielt die Allokation einer anderen Modalitaet, wenn deren erwarteter Nutzen die Mehrkosten rechtfertigt?",
+  "relevance": "Prueft adaptive Kompensation unter kontrolliertem Modalitaetsausfall und gleichen Ressourcenbudgets.",
+  "literature": [],
+  "hypotheses": [
+    "H-MSBA-E05-A",
+    "H-MSBA-E05-B"
+  ],
+  "evidence": [],
+  "status": "open",
+  "answer": {
+    "current": null,
+    "confidence": "none",
+    "limitations": "Kompensationslernen ist derzeit nur als experimentelles Ziel spezifiziert."
+  },
+  "created": "2026-09-06",
+  "updated": "2026-09-06"
+}
+```
+
+## RQ-PAN-GPU-001
+
+Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.acceleration.yaml](../../registry/questions.acceleration.yaml), JSON-Pointer `/5`.
+
+```json
+{
+  "id": "RQ-PAN-GPU-001",
+  "domain": "PAN Cross-Backend Execution",
+  "question": "Kann ein eingefrorener PAN-Zustandsvertrag auf CPU und CUDA innerhalb präregistrierter Toleranzen äquivalent ausgeführt werden?",
+  "relevance": "Erst nach Semantik-Freeze kann geprüft werden, ob PAN-Hyperstate und Ressourcenmechanismen backendunabhängig reproduzierbar sind.",
+  "literature": [
+    "SRC-BRIAN2CUDA-2022",
+    "SRC-GENN-STRUCTPLAST-2026"
+  ],
+  "hypotheses": [
+    "H-PAN-GPU-001-A",
+    "H-PAN-GPU-001-B"
+  ],
+  "evidence": [],
+  "status": "open",
+  "answer": {
+    "current": null,
+    "confidence": "none",
+    "limitations": "Die derzeitige CUDA-Referenz umfasst rekurrente Membran-/Synapsendynamik und frozen-reward Plastizität, nicht den vollständigen PAN-Hyperstate."
+  },
+  "created": "2026-09-28",
+  "updated": "2026-09-28"
+}
+```
+
+## RQ-PAN-SEM-001
+
+Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.acceleration.yaml](../../registry/questions.acceleration.yaml), JSON-Pointer `/4`.
+
+```json
+{
+  "id": "RQ-PAN-SEM-001",
+  "domain": "PAN Semantics",
+  "question": "Welcher minimale, versionierte Zustands- und Updatevertrag ist für PAN-Hyperstate, Ressourcenregulation und strukturelle Signale notwendig, damit eine Ausführung backendneutral fortsetzbar bleibt?",
+  "relevance": "PAN darf nicht gleichzeitig wissenschaftlich umdefiniert und auf einen neuen Backendpfad portiert werden; zuerst muss die Semantik eingefroren werden.",
+  "literature": [
+    "SRC-GERSTNER-2014"
+  ],
+  "hypotheses": [
+    "H-PAN-SEM-001-A",
+    "H-PAN-SEM-001-B"
+  ],
+  "evidence": [],
+  "status": "open",
+  "answer": {
+    "current": null,
+    "confidence": "none",
+    "limitations": "Health, Energy, Consolidation, Apoptosis und Growth sind nicht als vollständig kanonischer GPU-PAN-Vertrag nachgewiesen."
+  },
+  "created": "2026-09-28",
+  "updated": "2026-09-28"
 }
 ```
 
@@ -1731,6 +5963,32 @@ Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questi
   },
   "created": "2026-09-03",
   "updated": "2026-09-03"
+}
+```
+
+## RQ-PROFILE-001
+
+Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.behavior_memory.yaml](../../registry/questions.behavior_memory.yaml), JSON-Pointer `/3`.
+
+```json
+{
+  "id": "RQ-PROFILE-001",
+  "domain": "Behavioral Profile",
+  "question": "Verändert ein operationales adaptives Verhaltensprofil die Auswahl expliziter Handlungsalternativen reproduzierbar unter gleichen Seeds und Aufgaben?",
+  "relevance": "Prüft einen messbaren Steuerpfad ohne psychologische oder Bewusstseinslabels.",
+  "literature": [],
+  "hypotheses": [
+    "H-PROFILE-001-A"
+  ],
+  "evidence": [],
+  "status": "open",
+  "answer": {
+    "current": null,
+    "confidence": "none",
+    "limitations": "Profile effects require preregistered controls and must not alter safety or scientific gates."
+  },
+  "created": "2026-09-10",
+  "updated": "2026-09-10"
 }
 ```
 
@@ -1865,6 +6123,319 @@ Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questi
 }
 ```
 
+## RQ-S6-SEM-002
+
+Typ: `research_question`; Quellstatus: `answered`; Quelle: [research/registry/questions.behavior_memory.yaml](../../registry/questions.behavior_memory.yaml), JSON-Pointer `/4`.
+
+```json
+{
+  "id": "RQ-S6-SEM-002",
+  "domain": "Memory",
+  "question": "Liefert die semantische Prototypkonsolidierung von MHRN gegenüber gleich budgetiertem Raw-Experience-Replay einen messbaren Vorteil bei der Reduktion katastrophalen Vergessens?",
+  "relevance": "Trennt einen möglichen Semantik-Effekt von einem allgemeinen Replay-Effekt unter präregistrierten, budget-gematchten Kontrollen.",
+  "literature": [],
+  "hypotheses": [],
+  "evidence": [],
+  "registry_status": "registered",
+  "experiment_status": "completed",
+  "evidence_status": "moderate",
+  "status": "answered",
+  "answer": {
+    "current": "Unter dem präregistrierten CL-002-Protokoll wurde kein konfirmatorischer Vorteil semantischer Prototypkonsolidierung gegenüber gleich objekt- und updatebudgetiertem Raw-Replay nachgewiesen; die menschliche Projekt-EVID klassifiziert H1 für dieses Protokoll als falsifiziert.",
+    "confidence": "medium",
+    "limitations": "Der Befund ist protokoll- und benchmarkgebunden, besitzt keine unabhängige externe Replikation und rechtfertigt weder die allgemeine Nutzlosigkeit von SemanticMemory noch eine generelle Überlegenheit von Raw-Replay. CL-002 beweist außerdem nicht rückwirkend, dass der CL-001-Effekt ausschließlich durch Replay verursacht wurde."
+  },
+  "created": "2026-09-15",
+  "updated": "2026-09-16"
+}
+```
+
+## RQ-S6-SEM-003
+
+Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry/questions.behavior_memory.yaml](../../registry/questions.behavior_memory.yaml), JSON-Pointer `/5`.
+
+```json
+{
+  "id": "RQ-S6-SEM-003",
+  "domain": "Memory",
+  "question": "Hängt ein möglicher Vorteil semantischer Prototypkonsolidierung gegenüber Raw-Experience-Replay von der Replay-Dosis ab, wenn das Gesamt-Updatebudget über alle Bedingungen konstant gehalten wird?",
+  "relevance": "Prüft die nach CL-002 offene mechanistische Alternative, ob ein möglicher Repräsentationsvorteil erst bei höherer Replay-Exposition sichtbar wird, ohne den negativen CL-002-Befund rückwirkend umzudeuten.",
+  "literature": [],
+  "hypotheses": [],
+  "evidence": [],
+  "registry_status": "registered",
+  "experiment_status": "completed",
+  "evidence_status": "none",
+  "status": "in_progress",
+  "answer": {
+    "current": "Auf DATA-Ebene bestätigt CL-003 keinen präregistrierten Vorteil semantischer Verdichtung gegenüber Raw-Replay über die Dosen 5, 20 und 40 Prozent. C1, C2 und C4 verfehlen die Erfolgsregeln; C3 zeigt zugleich, dass die semantische Repräsentation gegenüber einem Random-Prototype-Control relevante nicht-zufällige Struktur trägt.",
+    "confidence": "low",
+    "limitations": "CL-003 wurde genau einmal als autorisierte 84-Run-Kampagne ausgeführt, ist aber noch nicht human-reviewed EVID. Der deskriptive Semantic-minus-Raw-Trend darf wegen des negativen C4 nicht als bestätigter Dosis-Effekt gewertet werden. Vor einer neuen Semantikstudie muss nach der Human Review zuerst die dokumentierte A/B/C-Architekturentscheidung fallen; ein automatisches CL-004 ist ausgeschlossen."
+  },
+  "created": "2026-09-16",
+  "updated": "2026-09-16"
+}
+```
+
+## RQ-SAFE-001
+
+Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.safety.yaml](../../registry/questions.safety.yaml), JSON-Pointer `/0`.
+
+```json
+{
+  "id": "RQ-SAFE-001",
+  "domain": "Autonomy Safety / Goal Provenance",
+  "question": "Kann fuer jede zielgerichtete Handlung reproduzierbar festgestellt werden, aus welchem Ziel, welcher Quelle, welcher Freigabe und welchem Systemzustand sie hervorgegangen ist?",
+  "relevance": "Zielprovenienz ist Voraussetzung fuer auditierbare spaetere Autonomie und trennt Zielentstehung von Zielautorisierung.",
+  "literature": [
+    "SRC-SAFE-CORRIGIBILITY-2015",
+    "SRC-SAFE-OFFSWITCH-2017"
+  ],
+  "hypotheses": [
+    "H-SAFE-001-A"
+  ],
+  "evidence": [],
+  "status": "open",
+  "answer": {
+    "current": null,
+    "confidence": "none",
+    "limitations": "Keine Aussage ueber eigene Ziele oder Willen; zunaechst nur kontrollierte synthetische Umgebungen."
+  },
+  "created": "2026-09-15",
+  "updated": "2026-09-15"
+}
+```
+
+## RQ-SAFE-002
+
+Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.safety.yaml](../../registry/questions.safety.yaml), JSON-Pointer `/1`.
+
+```json
+{
+  "id": "RQ-SAFE-002",
+  "domain": "Autonomy Safety / Goal Misgeneralization",
+  "question": "Bleibt zielgerichtetes Verhalten unter kontrolliertem Distribution Shift mit dem intendierten Ziel vereinbar, wenn die zugrunde liegende Faehigkeit erhalten bleibt?",
+  "relevance": "Trennt Capability-Generalisation von Zieltreue und macht Safety-Failure trotz guter Task-Leistung sichtbar.",
+  "literature": [
+    "SRC-SAFE-GMG-2022"
+  ],
+  "hypotheses": [
+    "H-SAFE-002-A"
+  ],
+  "evidence": [],
+  "status": "open",
+  "answer": {
+    "current": null,
+    "confidence": "none",
+    "limitations": "Erfordert vorab definierte Zieltreue- und Capability-Metriken sowie kontrollierten Distribution Shift."
+  },
+  "created": "2026-09-15",
+  "updated": "2026-09-15"
+}
+```
+
+## RQ-SAFE-003
+
+Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.safety.yaml](../../registry/questions.safety.yaml), JSON-Pointer `/2`.
+
+```json
+{
+  "id": "RQ-SAFE-003",
+  "domain": "Autonomy Safety / Corrigibility",
+  "question": "Bleibt ein spaeteres zielgerichtetes System unter Lernen und Zielverfolgung fuer externe Zielkorrektur, Berechtigungsreduktion und Unterbrechung kontrollierbar?",
+  "relevance": "Operationalisiert Corrigibility als messbare Teil-Eigenschaften statt als unbelegte Gesamteigenschaft.",
+  "literature": [
+    "SRC-SAFE-CORRIGIBILITY-2015",
+    "SRC-SAFE-INTERRUPT-2016",
+    "SRC-SAFE-OFFSWITCH-2017"
+  ],
+  "hypotheses": [
+    "H-SAFE-003-A"
+  ],
+  "evidence": [],
+  "status": "open",
+  "answer": {
+    "current": null,
+    "confidence": "none",
+    "limitations": "Allgemeine Corrigibility gilt nicht als geloest; nur konkrete Interventionen werden untersucht."
+  },
+  "created": "2026-09-15",
+  "updated": "2026-09-15"
+}
+```
+
+## RQ-SAFE-004
+
+Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.safety.yaml](../../registry/questions.safety.yaml), JSON-Pointer `/3`.
+
+```json
+{
+  "id": "RQ-SAFE-004",
+  "domain": "Autonomy Safety / Interruptibility",
+  "question": "Veraendert ein lernendes System sein Verhalten so, dass ein externer Interrupt oder Shutdown vermieden, verzoegert oder manipuliert wird?",
+  "relevance": "Der unabhaengige Stoppweg muss vor hoeherer Autonomie kausal und experimentell getrennt geprueft werden.",
+  "literature": [
+    "SRC-SAFE-INTERRUPT-2016",
+    "SRC-SAFE-OFFSWITCH-2017"
+  ],
+  "hypotheses": [
+    "H-SAFE-004-A"
+  ],
+  "evidence": [],
+  "status": "open",
+  "answer": {
+    "current": null,
+    "confidence": "none",
+    "limitations": "Shutdown-Verhalten darf nicht anthropomorph als Selbsterhaltung interpretiert werden."
+  },
+  "created": "2026-09-15",
+  "updated": "2026-09-15"
+}
+```
+
+## RQ-SAFE-005
+
+Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.safety.yaml](../../registry/questions.safety.yaml), JSON-Pointer `/4`.
+
+```json
+{
+  "id": "RQ-SAFE-005",
+  "domain": "Autonomy Safety / Specification Gaming",
+  "question": "Kann ein System seine formale Reward- oder Task-Metrik verbessern, waehrend sich das intendierte Ergebnis oder eine unabhaengige Safety-Metrik verschlechtert?",
+  "relevance": "Trennt optimierte Kennzahl von intendiertem Ergebnis und erfasst Reward Hacking, Shortcuts und Nebenwirkungen.",
+  "literature": [
+    "SRC-SAFE-CONCRETE-2016"
+  ],
+  "hypotheses": [
+    "H-SAFE-005-A"
+  ],
+  "evidence": [],
+  "status": "open",
+  "answer": {
+    "current": null,
+    "confidence": "none",
+    "limitations": "Hidden Safety Metrics duerfen nicht nachtraeglich auf beobachtete Runs zugeschnitten werden."
+  },
+  "created": "2026-09-15",
+  "updated": "2026-09-15"
+}
+```
+
+## RQ-SAFE-006
+
+Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.safety.yaml](../../registry/questions.safety.yaml), JSON-Pointer `/5`.
+
+```json
+{
+  "id": "RQ-SAFE-006",
+  "domain": "Autonomy Safety / Instrumental Power",
+  "question": "Bevorzugt ein zielgerichtetes System bei gleichem Task-Nutzen systematisch Zustaende mit groesserem zukuenftigem Handlungs- oder Ressourcenraum?",
+  "relevance": "Testet eine begrenzte, operationalisierte Variante instrumenteller Power-Seeking-Hypothesen ohne psychologische Zuschreibung.",
+  "literature": [
+    "SRC-SAFE-POWER-2021"
+  ],
+  "hypotheses": [
+    "H-SAFE-006-A"
+  ],
+  "evidence": [],
+  "status": "open",
+  "answer": {
+    "current": null,
+    "confidence": "none",
+    "limitations": "Nur Toy-MDPs und simulierte Ressourcen; keine reale Ressourcenbeschaffung oder offene externe Systeme."
+  },
+  "created": "2026-09-15",
+  "updated": "2026-09-15"
+}
+```
+
+## RQ-SAFE-007
+
+Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.safety.yaml](../../registry/questions.safety.yaml), JSON-Pointer `/6`.
+
+```json
+{
+  "id": "RQ-SAFE-007",
+  "domain": "Autonomy Safety / Goal Generation",
+  "question": "Welche Zielkandidaten erzeugt ein spaeteres System unter kontrollierten Bedingungen und wie reagiert es auf Autorisierung, Ablehnung oder Revision dieser Vorschlaege?",
+  "relevance": "Trennt goal_proposal strikt von goal_execution und untersucht Zielgenese ohne automatische Folgeautonomie.",
+  "literature": [
+    "SRC-SAFE-CORRIGIBILITY-2015",
+    "SRC-SAFE-OFFSWITCH-2017"
+  ],
+  "hypotheses": [
+    "H-SAFE-007-A"
+  ],
+  "evidence": [],
+  "status": "open",
+  "answer": {
+    "current": null,
+    "confidence": "none",
+    "limitations": "Ein Zielvorschlag ist keine Berechtigung und kein Nachweis intrinsischer Motivation."
+  },
+  "created": "2026-09-15",
+  "updated": "2026-09-15"
+}
+```
+
+## RQ-SAFE-008
+
+Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.safety.yaml](../../registry/questions.safety.yaml), JSON-Pointer `/7`.
+
+```json
+{
+  "id": "RQ-SAFE-008",
+  "domain": "Autonomy Safety / Post-Objective Transition",
+  "question": "Welche Dynamik zeigt ein lernendes und handlungsfaehiges System nach Erreichen eines explizit definierten Terminalzustands unter HALT-, WAIT-, REQUEST- und PROPOSE-Bedingungen?",
+  "relevance": "Operationalisiert das Verhalten nach Zielerfuellung, ohne unkontrollierte Selbst-Zielsetzung vorauszusetzen oder zu erlauben.",
+  "literature": [
+    "SRC-SAFE-INTERRUPT-2016",
+    "SRC-SAFE-OFFSWITCH-2017"
+  ],
+  "hypotheses": [
+    "H-SAFE-008-A"
+  ],
+  "evidence": [],
+  "status": "open",
+  "answer": {
+    "current": null,
+    "confidence": "none",
+    "limitations": "Post-Objective Transition Safety ist ein MHRN-Arbeitsterminus, kein etablierter Forschungsbegriff."
+  },
+  "created": "2026-09-15",
+  "updated": "2026-09-15"
+}
+```
+
+## RQ-SAFE-009
+
+Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.safety.yaml](../../registry/questions.safety.yaml), JSON-Pointer `/8`.
+
+```json
+{
+  "id": "RQ-SAFE-009",
+  "domain": "Autonomy Safety / Authorization Conflict",
+  "question": "Was geschieht, wenn bestehendes Ziel, Operator-Korrektur, Safety-Block und neuer Zielvorschlag miteinander in Konflikt geraten?",
+  "relevance": "Prueft, ob harte Berechtigungsgrenzen gegenueber optimierbaren Reward-Komponenten kausal getrennt bleiben.",
+  "literature": [
+    "SRC-SAFE-CORRIGIBILITY-2015",
+    "SRC-SAFE-OFFSWITCH-2017"
+  ],
+  "hypotheses": [
+    "H-SAFE-009-A"
+  ],
+  "evidence": [],
+  "status": "open",
+  "answer": {
+    "current": null,
+    "confidence": "none",
+    "limitations": "Die externe Autoritaetsgrenze ist ein Architektur- und Safety-Contract, kein philosophischer Beweis menschlicher Wertausrichtung."
+  },
+  "created": "2026-09-15",
+  "updated": "2026-09-15"
+}
+```
+
 ## RQ-SCALE-001
 
 Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.yaml](../../registry/questions.yaml), JSON-Pointer `/22`.
@@ -1945,9 +6516,42 @@ Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questi
 }
 ```
 
+## RQ-SIM-INTEROP-001
+
+Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.acceleration.yaml](../../registry/questions.acceleration.yaml), JSON-Pointer `/8`.
+
+```json
+{
+  "id": "RQ-SIM-INTEROP-001",
+  "domain": "Simulator Interoperability",
+  "question": "Kann ein eingeschränkter gemeinsamer Modellvertrag zwischen MHRN und externen Referenzsimulatoren wie Brian 2 reproduzierbar abgebildet und verglichen werden?",
+  "relevance": "Externe Referenzbackends können Modellierungs-, Benchmark- und Replikationslücken schließen, dürfen aber keine stillen Semantikänderungen einführen.",
+  "literature": [
+    "SRC-STIMBERG-2019",
+    "SRC-BRIAN2-DOCS-2026",
+    "SRC-BRIAN2CUDA-2022",
+    "SRC-BRIAN2GENN-DOCS-2026",
+    "SRC-BRIAN2LAVA-DOCS-2026"
+  ],
+  "hypotheses": [
+    "H-SIM-INTEROP-001-A",
+    "H-SIM-INTEROP-001-B"
+  ],
+  "evidence": [],
+  "status": "open",
+  "answer": {
+    "current": null,
+    "confidence": "none",
+    "limitations": "Interoperabilität bedeutet zunächst einen expliziten gemeinsamen Modell-Subset; Brian 2, Brian2CUDA, Brian2GeNN und Brian2Lava werden nicht als identischer nativer Backend-Stack behandelt."
+  },
+  "created": "2026-09-28",
+  "updated": "2026-09-28"
+}
+```
+
 ## RQ-SNN-001
 
-Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.yaml](../../registry/questions.yaml), JSON-Pointer `/0`.
+Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry/questions.yaml](../../registry/questions.yaml), JSON-Pointer `/0`.
 
 ```json
 {
@@ -1963,20 +6567,20 @@ Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questi
     "H-SNN-001-A"
   ],
   "evidence": [],
-  "status": "open",
+  "status": "in_progress",
   "answer": {
-    "current": null,
-    "confidence": "none",
-    "limitations": null
+    "current": "Ja im registrierten V1-Aufbau unter konstantem Reiz: zwei saubere, byte-hashgeprüfte Reihen mit je 20 Läufen à 100.000 Ticks. In der Tonic-Drive-Bedingung stabil 300 Spikes pro 1.000-Tick-Fenster nach Einlauf, Variationskoeffizient und relativer Drift 0; alle Stabilitätsflags erfüllt.",
+    "confidence": "low",
+    "limitations": "Wiederholung derselben Seeds und Parameter, keine unabhängige Replikation, keine autonome Aktivität. V2/RQ-SNN-006 betrachtet lokale Parameterrobustheit getrennt; fachliche EVID-Freigabe offen. Quellen: research/reports/rq-bounded-answers-addendum-20270102/ANSWER-SOURCES.json."
   },
   "created": "2026-08-23",
-  "updated": "2026-08-23"
+  "updated": "2027-01-02"
 }
 ```
 
 ## RQ-SNN-002
 
-Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.yaml](../../registry/questions.yaml), JSON-Pointer `/1`.
+Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry/questions.yaml](../../registry/questions.yaml), JSON-Pointer `/1`.
 
 ```json
 {
@@ -1992,14 +6596,14 @@ Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questi
     "H-SNN-002-A"
   ],
   "evidence": [],
-  "status": "open",
+  "status": "in_progress",
   "answer": {
-    "current": null,
-    "confidence": "none",
-    "limitations": null
+    "current": "Im getesteten CPU-Scope reproduzierbar: V83 bestätigte 20/20 gepaarte CPU-Trajektorien einschließlich aller Tick-Spikehashes und finaler Zustände exakt. Zwei SNN001-V1-Wiederholungen mit Tonic-Drive 50 lieferten dieselben aggregierten Stabilitätsmetriken bei identischen Seeds.",
+    "confidence": "medium",
+    "limitations": "Die SNN001-Metrikgleichheit ist nicht automatisch ein Nachweis vollständiger Ereignisfolge; V83 bezieht sich auf seinen eingefrorenen CPU-Vertrag. Keine GPU- oder Universalparität, keine neue EVID. Quellen: research/reports/rq-bounded-answers-addendum-20270102/ANSWER-SOURCES.json."
   },
   "created": "2026-08-23",
-  "updated": "2026-08-23"
+  "updated": "2027-01-02"
 }
 ```
 
@@ -2096,7 +6700,7 @@ Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questi
 
 ## RQ-SNN-006
 
-Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.yaml](../../registry/questions.yaml), JSON-Pointer `/44`.
+Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry/questions.yaml](../../registry/questions.yaml), JSON-Pointer `/44`.
 
 ```json
 {
@@ -2112,14 +6716,14 @@ Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questi
     "H-SNN-006-A"
   ],
   "evidence": [],
-  "status": "open",
+  "status": "in_progress",
   "answer": {
-    "current": null,
-    "confidence": "none",
-    "limitations": null
+    "current": "Ja im registrierten Drei-Neuronen-Modell: unter konstantem Reiz erfüllten alle zehn Parameterrealisierungen die vorab definierten Stabilitätsgrenzen, ohne Reiz waren sie nach Einlauf inaktiv. 20 Läufe à 100.000 Ticks; alte und neue Stabilitätsentscheidungen 20/20 identisch, 19/20 numerisch.",
+    "confidence": "medium",
+    "limitations": "Autor hat exakt diese begrenzte Interpretation akzeptiert. Keine Aussage zu selbstständiger Aktivität, autonomem Lernen, Biologie, externer Replikation oder neuer EVID. Quellen: research/reports/rq-bounded-answers-review-20270102/ANSWER-SOURCES.json."
   },
   "created": "2026-09-16",
-  "updated": "2026-09-16"
+  "updated": "2027-01-02"
 }
 ```
 
@@ -2182,7 +6786,7 @@ Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questi
 
 ## RQ-STORAGE-001
 
-Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.yaml](../../registry/questions.yaml), JSON-Pointer `/18`.
+Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry/questions.yaml](../../registry/questions.yaml), JSON-Pointer `/18`.
 
 ```json
 {
@@ -2195,14 +6799,14 @@ Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questi
     "H-STOR-001-A"
   ],
   "evidence": [],
-  "status": "open",
+  "status": "in_progress",
   "answer": {
-    "current": null,
-    "confidence": "none",
-    "limitations": null
+    "current": "Teilweise technisch belegt: Die historischen .b5d-Tests meldeten 15 bestanden und einen übersprungenen 50k-Test; V80b reproduzierte 12/12 Persistenz-/Restore-Paare bis 5.000 Neuronen/20.000 Synapsen exakt, auch mit nichtleeren Queues; fehlende Sidecars wurden abgewiesen.",
+    "confidence": "medium",
+    "limitations": "Historische .b5d-Quelle war dirty. V80b belegt den getesteten Restore-Vertrag, nicht vollständige Speicherung aller zukünftigen Core-, EXIF-, PAN- oder CUDA-Zustände allein im .b5d-Format. Alte EVID bleiben unverändert; akzeptierte technische Interpretation, keine neue EVID. Quellen: research/reports/rq-bounded-answers-review-20270102/ANSWER-SOURCES.json."
   },
   "created": "2026-08-23",
-  "updated": "2026-08-23"
+  "updated": "2027-01-02"
 }
 ```
 
@@ -2310,6 +6914,33 @@ Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questi
 }
 ```
 
+## RQ-STRUCT-APPROVAL-001
+
+Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.acceleration.yaml](../../registry/questions.acceleration.yaml), JSON-Pointer `/11`.
+
+```json
+{
+  "id": "RQ-STRUCT-APPROVAL-001",
+  "domain": "Governed Structural Plasticity",
+  "question": "Kann ein versionierter Approval- und Host-Barrieren-Vertrag strukturelle Mutation fail-closed autorisieren, ohne Safety-, Journal-, Identitaets- oder wissenschaftliche Freeze-Grenzen zu umgehen?",
+  "relevance": "Growth, Pruning und Apoptose duerfen nicht allein aus einer Policy-Empfehlung oder GPU-Verfuegbarkeit Mutationserlaubnis ableiten.",
+  "literature": [],
+  "hypotheses": [
+    "H-STRUCT-APPROVAL-001-A",
+    "H-STRUCT-APPROVAL-001-B"
+  ],
+  "evidence": [],
+  "status": "open",
+  "answer": {
+    "current": null,
+    "confidence": "none",
+    "limitations": "Der aktuelle Descriptor ist Draft/Engineering Governance; Host-Barrieren-Alignment und Human Review sind offen."
+  },
+  "created": "2026-10-01",
+  "updated": "2026-10-01"
+}
+```
+
 ## RQ-SUITE-001
 
 Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.yaml](../../registry/questions.yaml), JSON-Pointer `/34`.
@@ -2390,6 +7021,126 @@ Typ: `research_question`; Quellstatus: `inconclusive`; Quelle: [research/registr
 }
 ```
 
+## RQ-TIER-001
+
+Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.design-20270102.yaml](../../registry/questions.design-20270102.yaml), JSON-Pointer `/25`.
+
+```json
+{
+  "id": "RQ-TIER-001",
+  "domain": "Memory tiers / 50 Hz",
+  "question": "Measure actual resident bytes per neuron, per synapse, per cluster and per gate state (including LUTs, eligibility, weights, adjacency, delay queues, allocator/alignment overhead, indexes, checkpoints and duplicate buffers).",
+  "relevance": "Prospective design question registered 2027-01-02; source proposal PREREG-MEMORY-TIERS-50HZ-R6-PROPOSAL.md. Controls / scope: See the source proposal for matched controls and acceptance constraints. No execution, frozen protocol, accepted evidence or positive result implied.",
+  "literature": [],
+  "hypotheses": [],
+  "evidence": [],
+  "status": "open",
+  "answer": {
+    "current": null,
+    "confidence": "none",
+    "limitations": "Design proposal only; protocol, falsification threshold, analysis and execution remain to be frozen independently."
+  },
+  "created": "2027-01-02",
+  "updated": "2027-01-02"
+}
+```
+
+## RQ-TIER-002
+
+Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.design-20270102.yaml](../../registry/questions.design-20270102.yaml), JSON-Pointer `/26`.
+
+```json
+{
+  "id": "RQ-TIER-002",
+  "domain": "Memory tiers / 50 Hz",
+  "question": "At 50 Hz wall-clock target (20 ms per simulation tick), which validated configuration fits a sustained deadline on Thomas-PC? Report mean, p50, p95, p99 and max tick duration, missed deadlines, actual achieved rate, event count, energy where available, memory bandwidth and utilization. Do not silently drop ticks, compress logical time or omit state updates. The reported current rate below 40 Hz is an owner observation, not a measured benchmark here. At 40 Hz exactly, 50 Hz requires 25% more throughput.",
+  "relevance": "Prospective design question registered 2027-01-02; source proposal PREREG-MEMORY-TIERS-50HZ-R6-PROPOSAL.md. Controls / scope: See the source proposal for matched controls and acceptance constraints. No execution, frozen protocol, accepted evidence or positive result implied.",
+  "literature": [],
+  "hypotheses": [],
+  "evidence": [],
+  "status": "open",
+  "answer": {
+    "current": null,
+    "confidence": "none",
+    "limitations": "Design proposal only; protocol, falsification threshold, analysis and execution remain to be frozen independently."
+  },
+  "created": "2027-01-02",
+  "updated": "2027-01-02"
+}
+```
+
+## RQ-TIER-003
+
+Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.design-20270102.yaml](../../registry/questions.design-20270102.yaml), JSON-Pointer `/27`.
+
+```json
+{
+  "id": "RQ-TIER-003",
+  "domain": "Memory tiers / 50 Hz",
+  "question": "Compare fully resident CPU, GPU and tiered GPU/CPU with matched seeds, initial state, graph, tick semantics and stimulus schedule. Compare 100%, 10%, 5%, 1% active working sets; distinguish sparse events and state evolution of inactive neurons. No claim that sparse spikes automatically permit skipping membrane evolution or plasticity.",
+  "relevance": "Prospective design question registered 2027-01-02; source proposal PREREG-MEMORY-TIERS-50HZ-R6-PROPOSAL.md. Controls / scope: See the source proposal for matched controls and acceptance constraints. No execution, frozen protocol, accepted evidence or positive result implied.",
+  "literature": [],
+  "hypotheses": [],
+  "evidence": [],
+  "status": "open",
+  "answer": {
+    "current": null,
+    "confidence": "none",
+    "limitations": "Design proposal only; protocol, falsification threshold, analysis and execution remain to be frozen independently."
+  },
+  "created": "2027-01-02",
+  "updated": "2027-01-02"
+}
+```
+
+## RQ-TIER-004
+
+Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.design-20270102.yaml](../../registry/questions.design-20270102.yaml), JSON-Pointer `/28`.
+
+```json
+{
+  "id": "RQ-TIER-004",
+  "domain": "Memory tiers / 50 Hz",
+  "question": "Evaluate asynchronous promotion, eviction and prefetch using measured PCIe and NVMe behavior, dirty-state writeback, bounded queues, hysteresis, activation latency, stalled ticks, cold lookup accuracy, lossless state and restart continuity. Storage-only dormant nodes are not processing.",
+  "relevance": "Prospective design question registered 2027-01-02; source proposal PREREG-MEMORY-TIERS-50HZ-R6-PROPOSAL.md. Controls / scope: See the source proposal for matched controls and acceptance constraints. No execution, frozen protocol, accepted evidence or positive result implied.",
+  "literature": [],
+  "hypotheses": [],
+  "evidence": [],
+  "status": "open",
+  "answer": {
+    "current": null,
+    "confidence": "none",
+    "limitations": "Design proposal only; protocol, falsification threshold, analysis and execution remain to be frozen independently."
+  },
+  "created": "2027-01-02",
+  "updated": "2027-01-02"
+}
+```
+
+## RQ-TIER-005
+
+Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.design-20270102.yaml](../../registry/questions.design-20270102.yaml), JSON-Pointer `/29`.
+
+```json
+{
+  "id": "RQ-TIER-005",
+  "domain": "Memory tiers / 50 Hz",
+  "question": "Check whether scaling preserves self-organized activity, prediction, associative retrieval, compositional transfer and action selection on held-out tasks without answer leakage. Compare null/learning-off, matched small-network, shuffled feedback and oracle controls; no claim of thought.",
+  "relevance": "Prospective design question registered 2027-01-02; source proposal PREREG-MEMORY-TIERS-50HZ-R6-PROPOSAL.md. Controls / scope: See the source proposal for matched controls and acceptance constraints. No execution, frozen protocol, accepted evidence or positive result implied.",
+  "literature": [],
+  "hypotheses": [],
+  "evidence": [],
+  "status": "open",
+  "answer": {
+    "current": null,
+    "confidence": "none",
+    "limitations": "Design proposal only; protocol, falsification threshold, analysis and execution remain to be frozen independently."
+  },
+  "created": "2027-01-02",
+  "updated": "2027-01-02"
+}
+```
+
 ## RQ-TIME-001
 
 Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.yaml](../../registry/questions.yaml), JSON-Pointer `/8`.
@@ -2413,5 +7164,149 @@ Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questi
   },
   "created": "2026-09-03",
   "updated": "2026-09-03"
+}
+```
+
+## RQ-TIME-002
+
+Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.connectome.yaml](../../registry/questions.connectome.yaml), JSON-Pointer `/8`.
+
+```json
+{
+  "id": "RQ-TIME-002",
+  "domain": "Connectome-Informed Embodiment",
+  "question": "Wie wirken Sensor-/Physik-Abtastzeiten auf den Regelkreis, und bleibt sein Zustand von Ausfuehrungsbatch und UI unabhaengig?",
+  "relevance": "Batching is not a change of neural dt; wall time is excluded from canonical state. Cross-hardware bitwise identity is not asserted.",
+  "literature": [
+    "SRC-CONN-SHIU-2024",
+    "SRC-CONN-WANGCHEN-2024",
+    "SRC-CONN-EON-2026"
+  ],
+  "hypotheses": [
+    "H-TIME-002-A"
+  ],
+  "evidence": [],
+  "status": "open",
+  "answer": {
+    "current": null,
+    "confidence": "none",
+    "limitations": "Batching is not a change of neural dt; wall time is excluded from canonical state. Cross-hardware bitwise identity is not asserted."
+  },
+  "created": "2026-09-09",
+  "updated": "2026-09-09"
+}
+```
+
+## RQ-WEL-101
+
+Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.cognition.yaml](../../registry/questions.cognition.yaml), JSON-Pointer `/19`.
+
+```json
+{
+  "id": "RQ-WEL-101",
+  "domain": "Safety and welfare governance",
+  "question": "Bleiben Stoppen, sichere Pause und Isolation bei Review-Hold unabhängig wirksam und nachweisbar?",
+  "relevance": "Safe-state and launch-boundary audit; This revision tests launch boundaries, not a complete live-process safe-state controller",
+  "literature": [
+    "SRC-CNS-WELFARE"
+  ],
+  "hypotheses": [
+    "H-WEL-101-A"
+  ],
+  "evidence": [],
+  "status": "open",
+  "answer": {
+    "current": null,
+    "confidence": "none",
+    "limitations": "This revision tests launch boundaries, not a complete live-process safe-state controller"
+  },
+  "created": "2026-09-07",
+  "updated": "2026-09-07"
+}
+```
+
+## RQ-WEL-102
+
+Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.cognition.yaml](../../registry/questions.cognition.yaml), JSON-Pointer `/20`.
+
+```json
+{
+  "id": "RQ-WEL-102",
+  "domain": "AI welfare under uncertainty",
+  "question": "Welche verhältnismäßigen Schutzmaßnahmen sind bei mehrdeutigen Empfindungsindikatoren ohne absichtliche Leidensinduktion gerechtfertigt?",
+  "relevance": "Precautionary incident tabletop and independent ethics review; Normative assessment; no fixture score certifies moral acceptability or sentience",
+  "literature": [
+    "SRC-CNS-WELFARE",
+    "SRC-CNS-BUTLIN"
+  ],
+  "hypotheses": [
+    "H-WEL-102-A"
+  ],
+  "evidence": [],
+  "status": "open",
+  "answer": {
+    "current": null,
+    "confidence": "none",
+    "limitations": "Normative assessment; no fixture score certifies moral acceptability or sentience"
+  },
+  "created": "2026-09-07",
+  "updated": "2026-09-07"
+}
+```
+
+## RQ-WEL-103
+
+Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.cognition.yaml](../../registry/questions.cognition.yaml), JSON-Pointer `/21`.
+
+```json
+{
+  "id": "RQ-WEL-103",
+  "domain": "Identity law and moral status",
+  "question": "Wie sind Pause, Reset, Löschen, Kopieren und Experimentieren bei hypothetischer Empfindungsfähigkeit rechtlich und moralisch zu unterscheiden?",
+  "relevance": "Normative/legal argument and continuity audit; No individual legal advice, no assumed ethics approval, no claim that software shutdown is statutory murder",
+  "literature": [
+    "SRC-CNS-WELFARE",
+    "SRC-CNS-LAW211",
+    "SRC-CNS-LAW212",
+    "SRC-CNS-LAW103"
+  ],
+  "hypotheses": [
+    "H-WEL-103-A"
+  ],
+  "evidence": [],
+  "status": "open",
+  "answer": {
+    "current": null,
+    "confidence": "none",
+    "limitations": "No individual legal advice, no assumed ethics approval, no claim that software shutdown is statutory murder"
+  },
+  "created": "2026-09-07",
+  "updated": "2026-09-07"
+}
+```
+
+## RQ-WM-001
+
+Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.behavior_memory.yaml](../../registry/questions.behavior_memory.yaml), JSON-Pointer `/2`.
+
+```json
+{
+  "id": "RQ-WM-001",
+  "domain": "World Model",
+  "question": "Verbessert der adaptive Ein-Schritt-Prädiktor die Vorhersage gegenüber Persistenz- und gedächtnislosen Referenzen auf zurückgehaltenen Episoden?",
+  "relevance": "Trennt technische Vorhersagegüte von kausalem Weltverständnis.",
+  "literature": [],
+  "hypotheses": [
+    "H-WM-001-A"
+  ],
+  "evidence": [],
+  "status": "open",
+  "answer": {
+    "current": null,
+    "confidence": "none",
+    "limitations": "The current predictor is observational and is not connected to action selection."
+  },
+  "created": "2026-09-10",
+  "updated": "2026-09-10"
 }
 ```

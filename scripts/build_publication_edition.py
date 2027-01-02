@@ -233,7 +233,15 @@ def cite(text, refs):
 
 def registry_objects(root: Path):
     objects = []
-    for filename in ("questions.yaml", "hypotheses.yaml", "claims.yaml"):
+    # Match the canonical ResearchRegistry fragment layout, preserving each
+    # source file and JSON pointer rather than silently omitting later questions.
+    registry_dir = root / "research" / "registry"
+    filenames = ["questions.yaml", "hypotheses.yaml", "claims.yaml"]
+    for family in ("questions", "hypotheses"):
+        filenames.extend(
+            sorted(path.name for path in registry_dir.glob(f"{family}.*.yaml"))
+        )
+    for filename in filenames:
         path = "research/registry/" + filename
         if not (root / path).is_file():
             continue
@@ -257,6 +265,7 @@ def registry_objects(root: Path):
                             for k in (
                                 "question_id",
                                 "research_question_id",
+                                "research_question",
                                 "rq_id",
                                 "question",
                             )

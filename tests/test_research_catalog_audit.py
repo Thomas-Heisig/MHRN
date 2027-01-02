@@ -96,3 +96,45 @@ def test_underscore_endpoint_labels_preserve_complete_registry_ids(
         "H-TEST-001-A",
         "H-MISSING-001",
     }
+
+
+def test_catalog_distinguishes_archived_node_ids_and_real_references(
+    tmp_path: Path,
+) -> None:
+    registry_dir = tmp_path / "research" / "registry"
+    _write(registry_dir / "questions.yaml", "[]\n")
+    _write(registry_dir / "hypotheses.yaml", "[]\n")
+    log = tmp_path / "research/reports/archive-test-collection.txt"
+    _write(
+        log,
+        "tests/test_scope.py::test_pair[RQ-MISSING-001"
+        "-H-MISSING-001]\n\n1 test collected in 0.1s\n",
+    )
+    assert audit_research_catalog(tmp_path).clean
+    _write(log, log.read_text() + "RQ-MISSING-001\n")
+    assert not audit_research_catalog(tmp_path).clean
+
+
+def test_catalog_resolves_local_path_and_explicit_hypothesis_family(
+    tmp_path: Path,
+) -> None:
+    registry_dir = tmp_path / "research" / "registry"
+    _write(
+        registry_dir / "questions.yaml",
+        "- id: RQ-TEST-001\n  domain: Test\n  question: Registered?\n  relevance: test\n  hypotheses: [H-TEST-001-A, H-"
+        "TEST-001-B]\n  status: open\n",
+    )
+    _write(
+        registry_dir / "hypotheses.yaml",
+        "- id: H-TEST-001-A\n  research_question: RQ-TEST-001\n  hypothesis: A\n- id: H-"
+        "TEST-001-B\n  research_question: RQ-TEST-001\n  hypothesis: B\n",
+    )
+    doc = tmp_path / "research/reports/note.md"
+    _write(doc.parent / "RQ-MISSING-001.json", "{}")
+    _write(doc, "[Original](RQ-MISSING-001.json) H-" "TEST-001 A/B\n")
+    audit = audit_research_catalog(tmp_path)
+    assert audit.clean
+    _write(doc, "[RQ-MISSING-001](RQ-MISSING-001.json) H-" "TEST-001 A/C\n")
+    audit = audit_research_catalog(tmp_path)
+    assert audit.missing_questions == ("RQ-MISSING-001",)
+    assert audit.missing_hypotheses == ("H-" "TEST-001",)

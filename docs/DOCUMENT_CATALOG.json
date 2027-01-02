@@ -4,11 +4,11 @@
   "scope": "docs",
   "warning": "Classification describes document role; it does not promote DATA to EVID or certify scientific validity.",
   "summary": {
-    "file_count": 229,
+    "file_count": 232,
     "status": {
       "archive": 8,
-      "current": 147,
-      "current_wip": 4,
+      "current": 148,
+      "current_wip": 6,
       "experimental": 2,
       "historical": 68
     },
@@ -30,12 +30,14 @@
       "hardware_acceptance_artifact": 1,
       "hardware_acceptance_report": 1,
       "historical_readme": 6,
+      "implementation_plan": 1,
       "integration_record": 9,
       "playground_documentation": 31,
       "quality_policy": 21,
       "release_record": 12,
       "research_documentation": 21,
-      "roadmap": 20,
+      "research_roadmap": 1,
+      "roadmap": 21,
       "sprint_record": 10,
       "update_record": 4
     },
@@ -64,7 +66,8 @@
       "normative_quality_contract": 21,
       "normative_structural_approval_contract_draft": 1,
       "operator_or_developer_guidance": 9,
-      "planning": 20,
+      "planning": 21,
+      "planning_status": 2,
       "research_context": 13,
       "technical_interface_documentation": 10
     },
@@ -1720,6 +1723,45 @@
       "evidence_role": "planning_only",
       "rationale": "Roadmap/TODO material expresses plans and must not be read as achieved evidence.",
       "classification_rule": "override:docs/08-roadmap",
+      "review_required": false
+    },
+    {
+      "path": "docs/08-roadmap/MHRN-UMSETZUNGSPLAN-2027-01-01.json",
+      "domain": "docs",
+      "kind": "roadmap",
+      "status": "current",
+      "authority": "planning",
+      "mutability": "editable",
+      "citation": "cite_as_planning_not_result",
+      "evidence_role": "planning_only",
+      "rationale": "Roadmap/TODO material expresses plans and must not be read as achieved evidence.",
+      "classification_rule": "override:docs/08-roadmap",
+      "review_required": false
+    },
+    {
+      "path": "docs/08-roadmap/MHRN-UMSETZUNGSPLAN-2027-01-01.md",
+      "domain": "docs",
+      "kind": "implementation_plan",
+      "status": "current_wip",
+      "authority": "planning_status",
+      "mutability": "editable_with_review",
+      "citation": "cite_revision_and_backlog_ID",
+      "evidence_role": "planning_only",
+      "rationale": "Prospective Definition of Done, dependencies, estimates and release stages; no DATA/EVID promotion.",
+      "classification_rule": "override:docs/08-roadmap/MHRN-UMSETZUNGSPLAN-2027-01-01.md",
+      "review_required": false
+    },
+    {
+      "path": "docs/08-roadmap/MHRN-VERBESSERUNGSKATALOG-2027-01-01.md",
+      "domain": "docs",
+      "kind": "research_roadmap",
+      "status": "current_wip",
+      "authority": "planning_status",
+      "mutability": "editable_with_review",
+      "citation": "cite_revision_and_underlying_sources",
+      "evidence_role": "planning_only",
+      "rationale": "Prospective documented research/engineering plan; does not promote DATA or EVID.",
+      "classification_rule": "override:docs/08-roadmap/MHRN-VERBESSERUNGSKATALOG-2027-01-01.md",
       "review_required": false
     },
     {
