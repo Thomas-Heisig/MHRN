@@ -1,0 +1,8 @@
+{
+  "artifact_path": "experiments/EXP-LOCAL-AUDIT-EPIST001-20270101/review_request.json",
+  "review_status": "accepted_as_interpretation",
+  "reviewer": "Thomas Heisig",
+  "reviewed_at": "2027-01-02T11:40:29.040417+00:00",
+  "comments": "Express owner decision 'Alle fünf begrenzt akzeptieren' at 2027-01-02T11:39:46+00:00; transcribed by AI assistant, not reviewer authorship or external peer review. Method-template gap/boundary contract executed and preserved; no direct causal measurement, empirical hypothesis test or scientific EVID. Private batch confirmation record SHA-256 ee901a97351425650eb20319c7387560e3cb51156ae121a0e32043d10d6c4ff1. No signature, no automatic evidence promotion or publication authorization. Underlying research question remains unresolved unless separately supported.",
+  "artifact_content_digest": "f7abced5fa6a3af581768dc374beecc01381cdab47f6c46c035c7b5e40fa3240"
+}
