@@ -311,6 +311,51 @@ def validate_file_write_access(handler: Any) -> None:
         )
 
 
+def discard_denied_file_body(handler: Any) -> None:
+    """Discard a small framed denied body, never interpret it or wait unboundedly.
+
+    Closing a TCP socket with unread request bytes may reset the connection
+    before a client receives its 403 (notably on Windows). This does not
+    authorize the request. Malformed, large, chunked or slow uploads are not
+    drained; they still fail closed.
+    """
+    handler.close_connection = True
+    headers = handler.headers
+    lengths = headers.get_all("Content-Length", [])
+    if (
+        len(lengths) != 1
+        or headers.get("Transfer-Encoding") is not None
+        or str(headers.get("Expect", "")).lower() == "100-continue"
+        or not re.fullmatch(r"[0-9]{1,5}", lengths[0])
+    ):
+        return
+    remaining = int(lengths[0])
+    if not 0 < remaining <= 64 * 1024:
+        return
+    connection = handler.connection
+    previous_timeout = connection.gettimeout()
+    deadline = time.monotonic() + 0.25
+    try:
+        while remaining:
+            left = deadline - time.monotonic()
+            if left <= 0:
+                break
+            connection.settimeout(left)
+            chunk = handler.rfile.read1(min(4096, remaining))
+            if not chunk:
+                break
+            remaining -= len(chunk)
+    except OSError:
+        # The request is already forbidden. A broken or stalled peer cannot
+        # cause an authorization bypass or an unbounded drain.
+        pass
+    finally:
+        try:
+            connection.settimeout(previous_timeout)
+        except OSError:
+            pass
+
+
 def atomic_write(path: Path, data: bytes) -> None:
     """Replace a file on its own filesystem without a missing-file window."""
     mode = path.stat().st_mode & 0o777 if path.is_file() else None
@@ -781,12 +826,11 @@ def handle_file_rendering(
     service = FilePreviewService(roots)
     try:
         if kind == "document" and handler.command == "PUT":
-            validate_file_write_access(handler)
-            origin = handler.headers.get("Origin")
-            if origin and urlparse(str(origin)).netloc != handler.headers.get("Host"):
-                raise FileContractError(
-                    "Cross-origin file changes are forbidden", HTTPStatus.FORBIDDEN
-                )
+            try:
+                validate_file_write_access(handler)
+            except FileContractError:
+                discard_denied_file_body(handler)
+                raise
             value: object = handler._read_json_body(max_size=EDIT_BYTES * 6 + 4096)
             if not isinstance(value, dict):
                 raise FileContractError("File request must be a JSON object")

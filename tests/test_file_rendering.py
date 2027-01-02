@@ -616,3 +616,69 @@ def test_file_viewer_advanced_frontend_contracts_present() -> None:
     assert "pdf_metadata" in renderer
     assert "formatRis" in renderer
     assert "bibtex-export-ris-btn" in bibtex
+
+
+def test_denied_http_mutations_return_forbidden_with_body_intact(
+    server: DashboardServer, service: FilePreviewService
+) -> None:
+    """A denied body must not abort the socket before the 403 is received."""
+    target = service.roots["docs"] / "denied.md"
+    target.write_bytes(b"untouched")
+    # Exercise multiple freshly opened TCP connections; never retry a failed
+    # response and never authorize or parse this cross-origin request.
+    for _ in range(24):
+        status, data, _ = request(
+            server,
+            "PUT",
+            "/api/files/document/denied.md?source=docs",
+            {"content": "x" * 4096},
+            {"Origin": "https://untrusted.example"},
+        )
+        assert status == 403
+        assert "Cross-origin" in json.loads(data)["error"]
+        assert target.read_bytes() == b"untouched"
+
+
+@pytest.mark.parametrize(
+    ("lengths", "extra", "body", "drained"),
+    [
+        (["7"], {}, b"payload", 7),
+        (["4"], {}, b"dataextra", 4),
+        (["65537"], {}, b"body", 0),
+        (["1", "1"], {}, b"x", 0),
+        (["-1"], {}, b"x", 0),
+        (["4"], {"Transfer-Encoding": "chunked"}, b"data", 0),
+        (["4"], {"Expect": "100-continue"}, b"data", 0),
+    ],
+)
+def test_denied_body_discard_bounded_and_fails_closed(
+    lengths: list[str], extra: dict[str, str], body: bytes, drained: int
+) -> None:
+    from http.client import HTTPMessage
+    from io import BytesIO
+    from types import SimpleNamespace
+    from unittest.mock import Mock
+
+    from src.dashboard.file_rendering import discard_denied_file_body
+
+    headers = HTTPMessage()
+    for length in lengths:
+        headers.add_header("Content-Length", length)
+    for name, value in extra.items():
+        headers.add_header(name, value)
+    connection = Mock()
+    connection.gettimeout.return_value = None
+    handler = SimpleNamespace(
+        headers=headers,
+        connection=connection,
+        close_connection=False,
+        rfile=BytesIO(body),
+    )
+    discard_denied_file_body(handler)
+    assert handler.close_connection is True
+    assert handler.rfile.tell() == drained
+    if drained:
+        assert connection.settimeout.call_args_list[-1].args == (None,)
+        assert 0 < connection.settimeout.call_args_list[0].args[0] <= 0.25
+    else:
+        connection.settimeout.assert_not_called()

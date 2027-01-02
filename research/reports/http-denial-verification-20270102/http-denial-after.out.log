@@ -1,0 +1,5 @@
+..................s.................s.......................             [100%]
+=========================== short test summary info ===========================
+SKIPPED [1] tests\test_file_rendering.py:199: Host does not permit creating test symlinks
+SKIPPED [1] tests\test_file_rendering.py:510: Host cannot create symlinks
+58 passed, 2 skipped in 4.08s

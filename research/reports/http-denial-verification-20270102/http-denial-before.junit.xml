@@ -1,0 +1,1 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="1" time="3.213" timestamp="2027-01-02T03:13:31.551429+01:00" hostname="Thomas-PC"><testcase classname="tests.test_file_rendering" name="test_denied_http_mutations_return_forbidden_with_body_intact" time="0.542" /></testsuite></testsuites>

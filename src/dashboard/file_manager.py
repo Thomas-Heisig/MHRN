@@ -20,6 +20,7 @@ from .file_rendering import (
     PROJECT_FILE_ALLOWLIST,
     FileContractError,
     atomic_write,
+    discard_denied_file_body,
     file_is_read_only,
     handle_file_rendering,
     validate_file_write_access,
@@ -1071,6 +1072,7 @@ def register_file_manager_routes(
         try:
             validate_file_write_access(handler)
         except FileContractError as exc:
+            discard_denied_file_body(handler)
             handler._send_json({"error": str(exc)}, exc.status)
             return True
     fm = FileManager(research_source, docs_source, _DEFAULT_DOCS_ROOT)

@@ -1,0 +1,65 @@
+{
+  "classification": "ENGINEERING_VERIFICATION_NOT_DATA_OR_EVID",
+  "tested_develop_commit": "31f9d7f46eae8b0cfeb71a1de4725e283488bf62",
+  "full_result": {
+    "passed": 2965,
+    "failed": 1,
+    "skipped": 75,
+    "warnings": 29,
+    "failed_node": "tests/test_file_rendering.py::test_actual_http_preview_range_and_origin_contract",
+    "failure": "WinError 10053 while awaiting rejected cross-origin PUT response"
+  },
+  "new_regression_before_patch": "1 pass; intermittent bug not deterministically reproduced in targeted test",
+  "focused_after_patch": {
+    "passed": 58,
+    "skipped": 2
+  },
+  "engineering_fix": "Bounded discard of a correctly framed denied small body before sending 403; close on every denial; no parsing or authorization bypass; 64 KiB and 0.25 sec caps. Full source-bound verification still pending.",
+  "files": [
+    {
+      "path": "pytest-develop-31f9d7f4.out.log",
+      "sha256": "7fe4a231642605958092cf20fdf2b4e985f34d5df414b6fdcaced38876639e3d",
+      "bytes": 11774
+    },
+    {
+      "path": "pytest-develop-31f9d7f4.err.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "pytest-develop-31f9d7f4.junit.xml",
+      "sha256": "4b74c842db296d559801c7962c29dd077b9e6ef083f2da5130f4252b3ac869a4",
+      "bytes": 430267
+    },
+    {
+      "path": "http-denial-before.out.log",
+      "sha256": "ec90dc4532c7f06b8448c234df16289c46079282ab14d580ba91d40f7aebe22c",
+      "bytes": 100
+    },
+    {
+      "path": "http-denial-before.err.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "http-denial-before.junit.xml",
+      "sha256": "bb198615f1175479fe40f664a90d108589954cdd1da05c5d56974c0db691e0a8",
+      "bytes": 376
+    },
+    {
+      "path": "http-denial-after.out.log",
+      "sha256": "434e258e4bae2cdb528f78db730cc900562aa4d96df074908f8fa20e5473d6e4",
+      "bytes": 359
+    },
+    {
+      "path": "http-denial-after.err.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "http-denial-after.junit.xml",
+      "sha256": "6440520deeca66f7c0566aec21bbfef08f945766ac04c5b2fc032e8e7864aa15",
+      "bytes": 8488
+    }
+  ]
+}
