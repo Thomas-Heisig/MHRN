@@ -49,6 +49,10 @@
     {
       "path": "reports/rq-tier002-bounded-cpu-deadline-20270102/ANSWER-SOURCES.json",
       "sha256": "8e9c90a805e40daa4698b3e05aabc3b35a1d1db68b99323b5df7b09e5ae959a5"
+    },
+    {
+      "path": "reports/rq-hom001-bounded-native-scaling-20270102/ANSWER-SOURCES.json",
+      "sha256": "aa988e0e4f4fc5e2232bc55850dd4f55863b21bf6e9c93763beaece86b9902fc"
     }
   ]
 }

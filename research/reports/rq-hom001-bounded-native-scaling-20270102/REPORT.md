@@ -1,0 +1,1 @@
+RQ-HOM-001 hat erstmals in dieser neuen isolierten nativen Konfiguration eine direkte synaptische Skalierungsmessung mit vorab festgelegter Kontrollmatrix. Alle Hauptkriterien erfüllt; 62208 Gewichtszeilen und 64800 native Ticks unabhängig geprüft. Kein automatischer EVID-Eintrag, keine Human Review, keine generelle kognitive oder biologische Behauptung.
