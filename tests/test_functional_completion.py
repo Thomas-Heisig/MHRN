@@ -17,12 +17,18 @@ def test_functional_completion_is_loaded_by_frontend() -> None:
 
 def test_neuron_viewer_uses_real_runtime_contracts_for_cumulative_hz() -> None:
     source = MODULE.read_text(encoding="utf-8")
-    assert "/api/network/summary" in source
-    assert "/api/network/projection?limit=${requested}&mode=activity" in source
+    viewer = (STATIC / "neuron-model-viewer.js").read_text(encoding="utf-8")
+    # The rate must describe the displayed sample at its own captured tick,
+    # not combine a freshly polled unrelated summary with an old projection.
+    assert "/api/network/summary" not in source
+    assert "/api/network/projection?limit=${limit}&mode=activity" in viewer
+    assert "sample_tick_start" in viewer and "sample_tick_end" in viewer
+    assert "measuredSample?.()" in source
+    assert "sample.tickStart !== tick || sample.tickEnd !== tick" in source
     assert "const dtMs = 1.0" in source
     assert "spikeCount / durationSeconds" in source
     assert "Kumulative Feuerrate" in source
-    assert "Kein EVIDENCE-Claim" in source
+    assert "kein EVIDENCE-Claim" in source
 
 
 def test_neuron_view_profile_is_real_presentation_only_state() -> None:
