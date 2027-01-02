@@ -1,0 +1,217 @@
+{
+  "schema_version": 1,
+  "kind": "BOUNDED_RQ_ANSWER_SYNTHESIS_NOT_NEW_EVID",
+  "source_commit_before_answers": "4a99922020bc6a5fc1ea695f2f272bfb346282ca",
+  "superseded_source_bundles": [
+    {
+      "path": "research/reports/rq-logic-v4c2-bounded-20270102/ANSWER-SOURCES.json",
+      "sha256": "d70269fce4f3f1e1a73182558d38bbdb20afd4be031aaecaa93e31ee4803461c"
+    },
+    {
+      "path": "research/reports/rq-bounded-four-components-20270102/ANSWER-SOURCES.json",
+      "sha256": "d2b0ef86ea661e355797ff1ad285b5d1214174121e066bfca7fd79208abdf119"
+    },
+    {
+      "path": "research/reports/rq-tier002-bounded-cpu-deadline-20270102/ANSWER-SOURCES.json",
+      "sha256": "8e9c90a805e40daa4698b3e05aabc3b35a1d1db68b99323b5df7b09e5ae959a5"
+    }
+  ],
+  "answers": [
+    {
+      "rq": "RQ-LOGIC-001",
+      "answer": "V4a AND/OR/XOR 576/576 A/B; V8 mit Ausfallprofil 1.728/1.728, V9 mit Spike-Replay 1.692/1.728 (negativer Verbund). V10 mit vorher beobachteten nativen Spikes und zeitlich ausstehenden Ereignissen: 1.728/1.728 XOR, 12/12 Seeds, alle vorab festgelegten Kriterien erfüllt.",
+      "limit": "V10 ein durchgehender nativer 15-Tick-Lauf je Episode, 75.264 Signaltransaktionen; kein Replay innerhalb der Episode, explizite Gain-Regel und entworfene Merkmale, externer Reward. Kein autonomes Gatter, gelernte Gain-Regel, durchgehender Zustand über Episoden, beliebige Topologie, CUDA, Human Review, neuer EVID oder externe Replikation. Quellen: research/reports/rq-logic-v10-bounded-20270102/ANSWER-SOURCES.json.",
+      "basis": "ai_verified_data_human_review_pending",
+      "source_files": [
+        {
+          "path": "research/reports/rq-logic-v9-bounded-20270102/ANSWER-SOURCES.json",
+          "sha256": "12b75a61cc9f18f575e781ac5e1f7dfd0c0c2ff1b57aef3912ac7c6f7c042d9a"
+        },
+        {
+          "path": "research/reports/d01v10-native-event-gain-local-20270102/verification-and-tools/D01V10-RAW-RECOUNT-20270102.json",
+          "sha256": "87de0b5a5312d4b397e4a5c95434468ee2a3ad6cf10c16bec3dc4467d1e57c54"
+        },
+        {
+          "path": "research/reports/d01v10-native-event-gain-local-20270102/verification-and-tools/D01V10-RETROSPECTIVE-SIGNAL-DIAGNOSTIC-20270102.json",
+          "sha256": "0e39d3fac7bb16cb917852a359cc4c7123512961f5ce3332dfa73034c5255b07"
+        },
+        {
+          "path": "research/reports/d01v10-native-event-gain-local-20270102/EVIDENCE-REVIEW-CANDIDATE.json",
+          "sha256": "9030beb3564510730ff31b85bea2b6b5bf772c5e9bd774bd1a01e739ea78e32c"
+        }
+      ],
+      "file": "questions.logic.yaml",
+      "confidence": "low",
+      "status": "in_progress"
+    },
+    {
+      "rq": "RQ-LOGIC-002",
+      "answer": "V2 Ausgabekanten-Plastizität positiv, Tie-Penalty allein ohne Vorteil, V5 Aktivitäts-Credit ohne Vorteil. V10 kontinuierliche Signal-Gain-Regel plus native Output-Rewards: 1.728/1.728, drei Negativkontrollen je 0/1.728. V9 36 Stille-Fehler, nicht revidiert.",
+      "limit": "V10 kein isolierter Creditvergleich und keine gelernte Gain-Regel; engineered XOR-Netz, 895.162 native Updates exakt nachgerechnet. Kein autonomes System, CUDA, Human Review oder EVID. Quellen: research/reports/rq-logic-v10-bounded-20270102/ANSWER-SOURCES.json.",
+      "basis": "ai_verified_data_human_review_pending",
+      "source_files": [
+        {
+          "path": "research/reports/rq-logic-v9-bounded-20270102/ANSWER-SOURCES.json",
+          "sha256": "12b75a61cc9f18f575e781ac5e1f7dfd0c0c2ff1b57aef3912ac7c6f7c042d9a"
+        },
+        {
+          "path": "research/reports/d01v10-native-event-gain-local-20270102/verification-and-tools/D01V10-RAW-RECOUNT-20270102.json",
+          "sha256": "87de0b5a5312d4b397e4a5c95434468ee2a3ad6cf10c16bec3dc4467d1e57c54"
+        },
+        {
+          "path": "research/reports/d01v10-native-event-gain-local-20270102/verification-and-tools/D01V10-RETROSPECTIVE-SIGNAL-DIAGNOSTIC-20270102.json",
+          "sha256": "0e39d3fac7bb16cb917852a359cc4c7123512961f5ce3332dfa73034c5255b07"
+        },
+        {
+          "path": "research/reports/d01v10-native-event-gain-local-20270102/EVIDENCE-REVIEW-CANDIDATE.json",
+          "sha256": "9030beb3564510730ff31b85bea2b6b5bf772c5e9bd774bd1a01e739ea78e32c"
+        }
+      ],
+      "file": "questions.logic.yaml",
+      "confidence": "low",
+      "status": "in_progress"
+    },
+    {
+      "rq": "RQ-PERF-001",
+      "file": "questions.yaml",
+      "confidence": "low",
+      "status": "in_progress",
+      "basis": "ai_verified_data_human_review_pending",
+      "answer": "Historisches kleines Profil: 99,46 % Konstruktions-/Step-/Digest-Zeit im Core-Step. Neuer sequenzieller CPU-Cache-V2-Vergleich: Median Laufzeit −17,96 % (5k) bzw. −18,31 % (10k), 6 exakte Vergleichspaare, 1.728 Tick- und 36 Vollzustands-Digests gleich. 5k Deadline-Verletzungen 10→12: Primärkriterium verfehlt.",
+      "limit": "Historisches Profil dirty, nur Aggregate. Neuer Cache-Adapter separat, keine kanonische Übernahme; 10k Deadline 1536→200, nicht null. 24 Arme, 6.144 Messticks; keine nachhaltige Echtzeit, CUDA, Energie-, allgemeine Speicherbandbreiten- oder Lernparität. Engineering, nicht EVID. Quellen: research/reports/rq-v5-cache-bounded-synthesis-20270102/ANSWER-SOURCES.json.",
+      "source_files": [
+        {
+          "path": "research/reports/rq-bounded-four-components-20270102/ANSWER-SOURCES.json",
+          "sha256": "d2b0ef86ea661e355797ff1ad285b5d1214174121e066bfca7fd79208abdf119"
+        },
+        {
+          "path": "research/reports/tier50-cache-v2-local-20270102/original-run/analysis.json",
+          "sha256": "537554c8cd66a73e0c56a135a30ee88b86b41868cea3518273e7300631e1bff8"
+        },
+        {
+          "path": "research/reports/tier50-cache-v2-local-20270102/verification-and-tools/TIER50-CACHE-V2-RAW-RECOUNT-20270102.json",
+          "sha256": "a9b24b2016569106fc81a0f4be6305b83c86fc67f888070127eba7d62ded0784"
+        },
+        {
+          "path": "research/reports/tier50-cache-v2-local-20270102/REPORT.md",
+          "sha256": "dafde785842a211c7fbb3028090ea52669bd01c538a2f8c2ee40f0dd687aca9b"
+        }
+      ]
+    },
+    {
+      "rq": "RQ-LIFE-001",
+      "file": "questions.yaml",
+      "confidence": "low",
+      "status": "in_progress",
+      "basis": "ai_verified_data_human_review_pending",
+      "answer": "Der historische Vorläufer-Screen meldet 60/60 erfolgreiche Aufgabeninstanzen in 20 lokalen Armen, ebenso im gematchten Archiv; gleiche Endgewichtstatistik (Gewichtsspanne 0). Dies beantwortet echte sequenzielle Retention ausdrücklich noch nicht.",
+      "limit": "Dirty Quellen und nur gespeicherte Aggregate; unabhängige Task-Instanzen statt eines gemeinsam forttrainierten Netzes, keine Aussage zum Vergessen oder lebenslangem Lernen. Quellen: research/reports/rq-bounded-four-components-20270102/ANSWER-SOURCES.json.",
+      "source_files": [
+        {
+          "path": "research/experiments/EXP-BATCH-20260914074039-43/manifest.json",
+          "sha256": "964ee33e88729f40838dafe773708bc87986f975bb05c59c0872938fbe2ff44f"
+        },
+        {
+          "path": "research/experiments/EXP-BATCH-20260914074039-43/DATA/runs_index.json",
+          "sha256": "1daa04a2b83e73cba105ddf5b62e6c91c4f194e07fa008978b082767e7d98180"
+        },
+        {
+          "path": "research/experiments/EXP-LOCAL-LIFE001-20270101/manifest.json",
+          "sha256": "82081875885d996ee8ac08bed2e1ba1a2f30ba5694ed23291de011db47333e7b"
+        },
+        {
+          "path": "research/experiments/EXP-LOCAL-LIFE001-20270101/DATA/runs_index.json",
+          "sha256": "36759d7b0ceab32576952e9f96f7022d531a64b88bfdb91e730ade3b229ae9ec"
+        },
+        {
+          "path": "research/reports/rq-bounded-four-components-20270102/RQ-FOUR-COMPONENT-LEGACY-RECOUNT-20270102.json",
+          "sha256": "4581bf9d96b1f63ebabf37690030a72b2e7af4570ddaf3b0968531ca47368b69"
+        }
+      ]
+    },
+    {
+      "rq": "RQ-PROFILE-001",
+      "file": "questions.behavior_memory.yaml",
+      "confidence": "low",
+      "status": "in_progress",
+      "basis": "ai_verified_data_human_review_pending",
+      "answer": "Im expliziten Profil-Komponenten-Screen unterscheiden sich die Auswahl-Digests: adaptiv 68/120 korrekt, low-exploration 67/120, high 53/120, shuffled 73/120. Adaptiv 120 berichtete Updates; je 3 Seeds. Kein Vorteil gegenüber Shuffle.",
+      "limit": "Dirty Quellstand, nur gespeicherte Armaggregate und Auswahl-Digests, keine einzelnen Entscheidungen/Originalspikes. Deterministische Komponente ohne SNN, keine Persönlichkeit oder Aussage über Bewusstsein; keine externe Replikation. Quellen: research/reports/rq-bounded-four-components-20270102/ANSWER-SOURCES.json.",
+      "source_files": [
+        {
+          "path": "research/experiments/EXP-LOCAL-PROFILE001-20270101/manifest.json",
+          "sha256": "7579189c5b6afc633a136392ba093ef094a88bb8ff556c6bd607c625507e70b3"
+        },
+        {
+          "path": "research/experiments/EXP-LOCAL-PROFILE001-20270101/DATA/runs_index.json",
+          "sha256": "610fbe7506e92f5533263794fb546fbb83babb9695772e39229c46324cbf90a3"
+        },
+        {
+          "path": "research/reports/rq-bounded-four-components-20270102/RQ-FOUR-COMPONENT-LEGACY-RECOUNT-20270102.json",
+          "sha256": "4581bf9d96b1f63ebabf37690030a72b2e7af4570ddaf3b0968531ca47368b69"
+        }
+      ]
+    },
+    {
+      "rq": "RQ-REG-001",
+      "file": "questions.yaml",
+      "confidence": "low",
+      "status": "in_progress",
+      "basis": "ai_verified_data_human_review_pending",
+      "answer": "Nominal: Aktivierung 0, Safety 1, Valenz 1. Chronischer Druck: Aktivierung 0,667, Safety 0, Valenz -1. Unbekannte Telemetrie: alle drei null/nicht verfügbar, Unsicherheit 0,964 statt 0,429. Alle 9 Snapshots lokal/historisch exakt gleich; mittlere Unsicherheit nachgerechnet.",
+      "limit": "Funktionale definierte Telemetriegrößen, keine emotionalen oder neuronalen Erlebenszustände. Dirty Quellen, drei Seeds, statische Komponenten-Snapshots ohne realen geschlossenen SNN-Regulationsnachweis. Quellen: research/reports/rq-bounded-four-components-20270102/ANSWER-SOURCES.json.",
+      "source_files": [
+        {
+          "path": "research/experiments/EXP-BATCH-20260914074039-10/manifest.json",
+          "sha256": "37b257321e3a40a0205e710c80551d524c12a079bc52966bfd1c04a26141c370"
+        },
+        {
+          "path": "research/experiments/EXP-BATCH-20260914074039-10/DATA/runs_index.json",
+          "sha256": "d78d18cda32d802344539bcc94d2b680fb5f0b4959749584943b1a7d66bb0eb8"
+        },
+        {
+          "path": "research/experiments/EXP-LOCAL-REG001-20270101/manifest.json",
+          "sha256": "6823b02eca66894a5b684d9a1ccd020af676f573f1158d59f95943b8dd260ae1"
+        },
+        {
+          "path": "research/experiments/EXP-LOCAL-REG001-20270101/DATA/runs_index.json",
+          "sha256": "79f2a6861a9d21729ea35eeb5bf28d2c519cd63e364cfaabbc8ce45b87ce89b2"
+        },
+        {
+          "path": "research/reports/rq-bounded-four-components-20270102/RQ-FOUR-COMPONENT-LEGACY-RECOUNT-20270102.json",
+          "sha256": "4581bf9d96b1f63ebabf37690030a72b2e7af4570ddaf3b0968531ca47368b69"
+        }
+      ]
+    },
+    {
+      "rq": "RQ-TIER-002",
+      "answer": "CPU-Referenz je 3 Seeds: 128/1.024 Neuronen ohne 20-ms-Verletzung; 5k 8/768, 10k/25k/100k je 768/768. Cache V2: 5k 10→12, 10k 1536→200 verpasste Deadlines bei 17,96/18,31 % medianer Laufzeitreduktion. Größte endliche bestandene Referenzgröße 1.024; kein nachhaltiger 50-Hz-Nachweis.",
+      "limit": "Native CPU-Referenzgraphen (4 Kanten/Neuron), je 256 Messticks; Cache-V2 mit 24 Armen und exakter Vergleichsparität, aber vorab definierte Schwelle verfehlt. Durchsatz, Quantile, Ereignisse und RSS im Rohbericht; keine Energie-/Bandwidth-/CUDA-/Hochrechnung, keine Echtzeitgarantie. Engineering, nicht EVID. Quellen: research/reports/rq-v5-cache-bounded-synthesis-20270102/ANSWER-SOURCES.json.",
+      "basis": "ai_verified_data_human_review_pending",
+      "source_files": [
+        {
+          "path": "research/reports/rq-tier002-bounded-cpu-deadline-20270102/ANSWER-SOURCES.json",
+          "sha256": "8e9c90a805e40daa4698b3e05aabc3b35a1d1db68b99323b5df7b09e5ae959a5"
+        },
+        {
+          "path": "research/reports/tier50-cache-v2-local-20270102/original-run/analysis.json",
+          "sha256": "537554c8cd66a73e0c56a135a30ee88b86b41868cea3518273e7300631e1bff8"
+        },
+        {
+          "path": "research/reports/tier50-cache-v2-local-20270102/verification-and-tools/TIER50-CACHE-V2-RAW-RECOUNT-20270102.json",
+          "sha256": "a9b24b2016569106fc81a0f4be6305b83c86fc67f888070127eba7d62ded0784"
+        },
+        {
+          "path": "research/reports/tier50-cache-v2-local-20270102/REPORT.md",
+          "sha256": "dafde785842a211c7fbb3028090ea52669bd01c538a2f8c2ee40f0dd687aca9b"
+        }
+      ],
+      "file": "questions.design-20270102.yaml",
+      "confidence": "medium",
+      "status": "in_progress"
+    }
+  ],
+  "evidence_promoted": false,
+  "supersedes_source_bundle": "research/reports/rq-logic-v9-bounded-20270102/ANSWER-SOURCES.json",
+  "superseded_sha256": "12b75a61cc9f18f575e781ac5e1f7dfd0c0c2ff1b57aef3912ac7c6f7c042d9a"
+}

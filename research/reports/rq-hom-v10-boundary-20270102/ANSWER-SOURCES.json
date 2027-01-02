@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "kind": "BOUNDED_RQ_ANSWER_SYNTHESIS_NOT_NEW_EVID",
+  "source_commit_before_answers": "4a99922020bc6a5fc1ea695f2f272bfb346282ca",
+  "supersedes_source_bundle": "research/reports/rq-hom-v9-boundary-20270102/ANSWER-SOURCES.json",
+  "superseded_sha256": "f7a19049ebfcc6db6127973741f989aed4e45ee0a1f9cd140eaf176282314811",
+  "answers": [
+    {
+      "rq": "RQ-HOM-001",
+      "answer": "Drei native CPU-Versuche (20 Hz): HOM001 32 Zellen -76,62/60,89 %, HOM002 128 -74,83/59,86 %, HOM003 128 rekurrent -73,00/58,91 % Zielfehler vs fixed/yoked. V10 beobachtete Spikes und Gain ausstehender nativer Ereignisse: XOR 1.728/1.728 ohne Replay innerhalb der Episode.",
+      "limit": "HOM001-003 kleine separate Rate-Control-Netze. V10 expliziter kausaler In-Episoden-Gain, kein gelernter oder intrinsischer Regler, keine episodenübergreifend autonome Aktivität. V9 negativer Einzelbefund bleibt erhalten. Kein CUDA, externe Replikation, Review oder EVID. Quellen: research/reports/rq-hom-v10-boundary-20270102/ANSWER-SOURCES.json.",
+      "basis": "ai_verified_data_human_review_pending",
+      "source_files": [
+        {
+          "path": "research/reports/rq-hom-v9-boundary-20270102/ANSWER-SOURCES.json",
+          "sha256": "f7a19049ebfcc6db6127973741f989aed4e45ee0a1f9cd140eaf176282314811"
+        },
+        {
+          "path": "research/reports/d01v10-native-event-gain-local-20270102/verification-and-tools/D01V10-RAW-RECOUNT-20270102.json",
+          "sha256": "87de0b5a5312d4b397e4a5c95434468ee2a3ad6cf10c16bec3dc4467d1e57c54"
+        },
+        {
+          "path": "research/reports/d01v10-native-event-gain-local-20270102/verification-and-tools/D01V10-RETROSPECTIVE-SIGNAL-DIAGNOSTIC-20270102.json",
+          "sha256": "0e39d3fac7bb16cb917852a359cc4c7123512961f5ce3332dfa73034c5255b07"
+        },
+        {
+          "path": "research/reports/d01v10-native-event-gain-local-20270102/EVIDENCE-REVIEW-CANDIDATE.json",
+          "sha256": "9030beb3564510730ff31b85bea2b6b5bf772c5e9bd774bd1a01e739ea78e32c"
+        }
+      ],
+      "confidence": "low"
+    }
+  ],
+  "evidence_promoted": false
+}

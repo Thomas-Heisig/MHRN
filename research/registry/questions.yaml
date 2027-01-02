@@ -225,9 +225,9 @@
   evidence: []
   status: in_progress
   answer:
-    current: 'Drei native CPU-Versuche (20 Hz): HOM001 32 Zellen -76,62/60,89 %, HOM002 128 -74,83/59,86 %, HOM003 128 rekurrent -73,00/58,91 % Zielfehler vs fixed/yoked. V8 Metadaten-Gain XOR 1.728/1.728; V9 Spike-Pufferung 1.692/1.728, Output-Grenze bei einem Seed.'
+    current: 'Drei native CPU-Versuche (20 Hz): HOM001 32 Zellen -76,62/60,89 %, HOM002 128 -74,83/59,86 %, HOM003 128 rekurrent -73,00/58,91 % Zielfehler vs fixed/yoked. V10 beobachtete Spikes und Gain ausstehender nativer Ereignisse: XOR 1.728/1.728 ohne Replay innerhalb der Episode.'
     confidence: low
-    limitations: 'HOM001-003 kleine separate Rate-Control-Netze. V9 Gain aus tatsächlich beobachteten Sensor-Spikes, nicht vorgegebener Maske, aber explizite Regel mit frischem Replay; keine endogene oder kontinuierliche Selbstregelung. Ursache Ausgabestille nicht getestet. Kein Nachweis autonomer Aktivität, CUDA, Replikation, Review oder EVID. Quellen: research/reports/rq-hom-v9-boundary-20270102/ANSWER-SOURCES.json.'
+    limitations: 'HOM001-003 kleine separate Rate-Control-Netze. V10 expliziter kausaler In-Episoden-Gain, kein gelernter oder intrinsischer Regler, keine episodenübergreifend autonome Aktivität. V9 negativer Einzelbefund bleibt erhalten. Kein CUDA, externe Replikation, Review oder EVID. Quellen: research/reports/rq-hom-v10-boundary-20270102/ANSWER-SOURCES.json.'
   created: '2026-08-23'
   updated: '2027-01-02'
 - id: RQ-HOM-002
