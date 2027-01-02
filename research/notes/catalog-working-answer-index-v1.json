@@ -51,8 +51,8 @@
       "sha256": "9406988b0e957518ca2a78f07419025efde3ed8c5c0a8075a8a4dfee73cc8d19"
     },
     {
-      "path": "reports/rq-logic-v11-bounded-20270102/ANSWER-SOURCES.json",
-      "sha256": "f2de501e22c80eaae8a27a9a6c0deaa15984e49c090698d16426ffd5656db7ed"
+      "path": "reports/rq-logic-v12-bounded-20270102/ANSWER-SOURCES.json",
+      "sha256": "ccf3f944c6f9531edb86a58c1501bfe453f662696ffa14bc2326ded5882e96a1"
     },
     {
       "path": "reports/rq-msba-components-bounded-20270102/ANSWER-SOURCES.json",
@@ -63,8 +63,8 @@
       "sha256": "4ebf849792426d21bc9a82db13628d611a415fdde52a7d9d97a429232672278b"
     },
     {
-      "path": "reports/rq-flut003-reference-boundary-20270102/ANSWER-SOURCES.json",
-      "sha256": "9a68fc992ee2ab8c0a13690303d7323ed61f5f53eada3912f28b7b66e0f0cc7a"
+      "path": "reports/rq-flut004-reference-boundary-20270102/ANSWER-SOURCES.json",
+      "sha256": "0157ac452a3a61a7bf274be2fcb0eb84bcf5052170a09964e19d700ae8deaa0e"
     }
   ]
 }
