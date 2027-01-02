@@ -1,4 +1,6 @@
 // Guided controls share the existing Playground form and API contract.
+import { describePlaygroundRun } from "./playground-result-summary.js";
+import { getLanguage } from "../core/i18n.js?v=i18n-fix-20260920b";
 const $ = (id) => document.getElementById(id);
 const escape = (value) =>
   String(value ?? "").replace(
@@ -70,12 +72,13 @@ export function initGuidedWorkspace({
   const style = document.createElement("style");
   style.textContent = `
     #playground-run .playground-analysis-card{min-width:0}#playground-run .playground-analysis-card pre{max-width:100%;overflow:auto}
+    .pg-analysis-note{color:var(--ink-2);font-size:.76rem;line-height:1.55}.pg-analysis-values{margin:12px 0}.pg-analysis-values>div{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:baseline;gap:8px;padding:7px 0;border-bottom:1px solid var(--rule)}.pg-analysis-values dt{font-size:.73rem;line-height:1.45;color:var(--ink-2)}.pg-analysis-values dd{font:600 .78rem/1.35 var(--font-mono);margin:0;text-align:right;overflow-wrap:anywhere;color:var(--ink)}.playground-analysis-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.pg-backend-details{margin:8px 0}.pg-backend-details summary{cursor:pointer;font-size:.8rem;padding:8px}.pg-backend-details table{width:100%;font-size:.72rem;text-align:left}.pg-backend-details th,.pg-backend-details td{padding:5px;border-bottom:1px solid var(--rule);overflow-wrap:anywhere}@media(max-width:850px){.playground-analysis-grid{grid-template-columns:1fr!important}}
     .pg-page-intro{padding:18px 0 12px;border-bottom:1px solid var(--rule);margin-bottom:16px}.pg-page-intro h2{font-size:1.35rem;margin:0 0 6px}.pg-page-intro p{color:var(--ink-3);max-width:75ch;line-height:1.5}
     .pg-group{margin:12px 0;border:1px solid var(--rule-2);border-radius:8px;background:var(--paper-2);overflow:hidden}.pg-group>summary{padding:16px;cursor:pointer;font-size:1rem;font-weight:650}.pg-group>summary small{display:block;font-size:.75rem;font-weight:400;color:var(--ink-3);margin:5px 0 0 18px}.pg-group-body{padding:0 12px 12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.pg-group-body>*{min-width:0}.pg-group-body>.playground-card{border-top:1px solid var(--rule)}.pg-group-body>.pg-wide{grid-column:1/-1}.pg-section-reset{float:right;font-size:.65rem;padding:3px 7px}
     #tab-playground button{cursor:pointer}#tab-playground button:disabled{opacity:.5;cursor:not-allowed}#tab-playground :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
     .pg-tools{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.pg-tools button,.pg-page-intro button{min-height:36px;padding:7px 12px}.pg-preset-grid{max-height:360px;overflow:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:12px 0}.pg-preset-card{border:1px solid var(--rule);border-radius:6px;padding:14px;background:var(--paper-2);display:flex;flex-direction:column;gap:8px}.pg-preset-card h4,.pg-preset-card p{margin:0}.pg-preset-card p{font-size:.78rem;line-height:1.45}.pg-preset-card small{color:var(--ink-3)}.pg-preset-card button{margin-top:auto;align-self:start}.pg-preset-card[hidden]{display:none}
     .pg-channel-wrap{grid-column:1/-1;overflow:auto}.pg-channel-table{width:100%;border-collapse:collapse;font-size:.8rem}.pg-channel-table th,.pg-channel-table td{padding:8px;border-bottom:1px solid var(--rule);text-align:left}.pg-channel-table input{width:100%;min-width:75px}.pg-channel-table td:nth-child(2) input{min-width:160px}.pg-validation{margin:12px 0;font-size:.8rem;line-height:1.6}.pg-validation a{color:var(--crimson)}.pg-warning{color:var(--amber);padding:4px 0}.pg-field-error{display:block;color:var(--crimson);font-size:.7rem;grid-column:1/-1}[aria-invalid=true]{outline:2px solid var(--crimson)!important}.pg-help{display:block;font-size:.68rem;line-height:1.4;color:var(--ink-3);grid-column:1/-1}
-    .pg-run-empty{padding:36px;border:1px dashed var(--rule-3);text-align:center;color:var(--ink-3)}.pg-config-preview{max-height:320px;overflow:auto;white-space:pre-wrap;font-size:.75rem}.pg-search{width:100%;max-width:460px;padding:10px;margin:10px 0}.pg-summary{padding:12px;border-left:3px solid var(--accent);background:var(--paper-2);line-height:1.6;font-size:.8rem}.pg-raw{margin:12px 0}.pg-raw>summary{cursor:pointer;padding:8px;font-size:.8rem}
+    .pg-comparison-table{width:100%;border-collapse:collapse;table-layout:fixed}.pg-comparison-table td,.pg-comparison-table th{padding:8px;overflow-wrap:anywhere;white-space:pre-wrap;text-align:left;border-bottom:1px solid var(--rule);font-size:.76rem}.pg-comparison-table th{color:var(--ink-2)}.pg-run-empty{padding:36px;border:1px dashed var(--rule-3);text-align:center;color:var(--ink-3)}.pg-config-preview{max-height:320px;overflow:auto;white-space:pre-wrap;font-size:.75rem}.pg-search{width:100%;max-width:460px;padding:10px;margin:10px 0}.pg-summary{padding:12px;border-left:3px solid var(--accent);background:var(--paper-2);line-height:1.6;font-size:.8rem}.pg-raw{margin:12px 0}.pg-raw>summary{cursor:pointer;padding:8px;font-size:.8rem}
     @media(max-width:850px){.pg-group-body{grid-template-columns:1fr}.pg-preset-grid{grid-template-columns:1fr}.pg-group>summary{font-size:.9rem}.pg-tools button{min-height:44px}.pg-live-monitor-body{overflow:auto;max-height:75vh}.pg-live-monitor-params{overflow:auto}.playground-session{flex-wrap:wrap}}
   `;
   document.head.append(style);
@@ -307,7 +310,7 @@ export function initGuidedWorkspace({
   presetBox.open = true;
   presetBox.className = "pg-raw";
   presetBox.innerHTML =
-    '<summary>Preset-Katalog erkunden & vergleichen</summary><input class="pg-search" id="pg-workspace-preset-search" aria-label="Presets durchsuchen" placeholder="Preset suchen …"><div class="pg-preset-grid" id="pg-preset-grid"></div><pre class="pg-config-preview" id="pg-workspace-comparison" aria-live="polite"></pre>';
+    '<summary>Preset-Katalog erkunden & vergleichen</summary><input class="pg-search" id="pg-workspace-preset-search" aria-label="Presets durchsuchen" placeholder="Preset suchen …"><div class="pg-preset-grid" id="pg-preset-grid"></div><div class="pg-config-preview" id="pg-workspace-comparison" aria-live="polite" hidden></div>';
   root.querySelector(".playground-preset-deck").after(presetBox);
   const storageNote = document.createElement("p");
   storageNote.className = "pg-help";
@@ -341,17 +344,38 @@ export function initGuidedWorkspace({
             try {
               const current = payload(),
                 settings = all[b.dataset.compare].settings || {};
-              $("pg-workspace-comparison").textContent =
-                Object.entries(settings)
-                  .filter(
-                    ([k, v]) =>
-                      JSON.stringify(v) !== JSON.stringify(current[k]),
-                  )
-                  .map(
-                    ([k, v]) =>
-                      `${k}\n  Aktuell: ${JSON.stringify(current[k])}\n  Preset:  ${JSON.stringify(v)}`,
-                  )
-                  .join("\n\n") || "Keine abweichenden Einstellungen.";
+              const comparison = $("pg-workspace-comparison");
+              const differences = Object.entries(settings).filter(([key, value]) => JSON.stringify(value) !== JSON.stringify(current[key]));
+              const info = document.createElement("p");
+              info.setAttribute("role", "status");
+              info.textContent = `${all[b.dataset.compare].label || b.dataset.compare}: ${differences.length} abweichende Einstellungen. Nur Vergleich, nichts angewendet.`;
+              comparison.replaceChildren(info);
+              if (differences.length) {
+                const table = document.createElement("table");
+                table.className = "pg-comparison-table";
+                const head = table.createTHead().insertRow();
+                for (const title of ["Parameter", "Aktuell", "Preset"]) {
+                  const cell = document.createElement("th");
+                  cell.scope = "col";
+                  cell.textContent = title;
+                  head.append(cell);
+                }
+                const body = table.createTBody();
+                for (const [key, value] of differences) {
+                  const row = body.insertRow();
+                  const name = document.createElement("th");
+                  name.scope = "row";
+                  name.textContent = key;
+                  row.append(name);
+                  for (const datum of [current[key], value]) {
+                    const cell = row.insertCell();
+                    cell.textContent = datum === undefined ? "Nicht gesetzt" : JSON.stringify(datum);
+                  }
+                }
+                comparison.append(table);
+              }
+              comparison.hidden = false;
+              comparison.scrollIntoView({block: "nearest"});
             } catch (e) {
               message.textContent = e.message;
             }
@@ -755,6 +779,45 @@ export function initGuidedWorkspace({
       update();
     }
   }
+  const language = () => getLanguage() === "de" ? "de" : "en";
+  const label = (de, en) => language() === "de" ? de : en;
+  const analysisCards = new Map();
+  for (const id of ["pg-analysis-spike", "pg-analysis-network", "pg-analysis-plasticity", "pg-analysis-io"]) {
+    const pre = $(id);
+    if (!pre) continue;
+    const card = pre.closest("article");
+    const notes = document.createElement("p");
+    notes.className = "pg-analysis-note";
+    const list = document.createElement("dl");
+    list.className = "pg-analysis-values";
+    const detail = document.createElement("details");
+    detail.className = "pg-raw";
+    const summary = document.createElement("summary");
+    summary.textContent = label("Technische Details / JSON", "Technical details / JSON");
+    pre.before(notes, list, detail);
+    detail.append(summary, pre);
+    analysisCards.set(id, {card, notes, list, summary});
+  }
+  const renderSummaryCards = (result) => {
+    for (const section of describePlaygroundRun(result, language())) {
+      const area = analysisCards.get(section.id);
+      if (!area) continue;
+      area.card.querySelector("h3").textContent = section.title;
+      area.notes.textContent = section.notes;
+      area.summary.textContent = label("Technische Details / JSON", "Technical details / JSON");
+      area.list.replaceChildren();
+      for (const [name, metric] of section.rows) {
+        const row = document.createElement("div");
+        const term = document.createElement("dt");
+        const value = document.createElement("dd");
+        term.textContent = name;
+        value.textContent = metric;
+        row.append(term, value);
+        area.list.append(row);
+      }
+    }
+  };
+  document.addEventListener("mhrn:language-change", () => { const result = lastResult(); if (result?.monitors) renderSummaryCards(result); });
   const runSummary = document.createElement("div");
   runSummary.id = "pg-result-summary";
   runSummary.className = "pg-run-empty";
@@ -764,7 +827,13 @@ export function initGuidedWorkspace({
   const backendTable = document.createElement("table");
   backendTable.id = "pg-backend-components";
   backendTable.hidden = true;
-  runSummary.after(backendTable);
+  const backendDetails = document.createElement("details");
+  backendDetails.className = "pg-backend-details";
+  backendDetails.hidden = true;
+  const backendLabel = document.createElement("summary");
+  backendLabel.textContent = label("Tatsächliche CPU/GPU-Komponenten anzeigen", "Show actual CPU/GPU components");
+  backendDetails.append(backendLabel, backendTable);
+  runSummary.after(backendDetails);
   const resultPanels = [
     ...$("playground-run").querySelectorAll(
       ".playground-metrics,.playground-viz-grid,.playground-analysis-grid",
@@ -775,7 +844,10 @@ export function initGuidedWorkspace({
     const r = lastResult();
     resultPanels.forEach((panel) => (panel.hidden = !r?.monitors));
     if (r) {
+      renderSummaryCards(r);
       backendTable.replaceChildren();
+      backendDetails.hidden = !r.execution?.components;
+      backendLabel.textContent = label("Tatsächliche CPU/GPU-Komponenten anzeigen", "Show actual CPU/GPU components");
       backendTable.hidden = !r.execution?.components;
       if (r.execution?.components) {
         const caption = document.createElement("caption");
@@ -789,7 +861,7 @@ export function initGuidedWorkspace({
             label = document.createElement("th"),
             value = document.createElement("td");
           label.textContent = component.replaceAll("_", " ");
-          value.textContent = backend === "cuda" ? "GPU (CUDA)" : "CPU";
+          value.textContent = backend === "cuda" ? "GPU (CUDA)" : backend === "cpu" ? "CPU" : String(backend ?? label("Nicht ausgewiesen", "Not reported"));
           row.append(label, value);
           backendTable.append(row);
         }
@@ -797,14 +869,14 @@ export function initGuidedWorkspace({
       runSummary.className = "pg-summary";
       runSummary.textContent = !r.session_id
         ? "Robustheitskontrollen abgeschlossen. Ergebnisse stehen in den technischen Details und im Export bereit."
-        : `Session ${r.session_id || "—"} · Seed ${r.config?.seed ?? "—"} · ${r.execution?.neuron_backend === "cuda_pan" ? "CUDA-Membran + PAN-Zustand" : r.execution?.neuron_backend === "cuda_membrane" ? "CUDA-Membran / CPU-PAN" : "CPU-Referenz"} · ${r.metrics?.total_spikes ?? 0} Spikes · explorativer Lauf, keine wissenschaftliche Evidenz.`;
+        : `Session ${r.session_id || "—"} · Seed ${r.config?.seed ?? "—"} · ${r.execution?.neuron_backend === "cuda_pan" ? "CUDA-Membran + PAN-Zustand" : r.execution?.neuron_backend === "cuda_membrane" ? "CUDA-Membran / CPU-PAN" : r.execution?.neuron_backend === "cpu" ? "CPU-Referenz" : label("Backend nicht ausgewiesen", "Backend not reported")} · ${r.metrics?.total_spikes ?? label("nicht gemessen", "not measured")} Spikes · explorativer Lauf, keine wissenschaftliche Evidenz.`;
       if (r.cue_decoding?.status === "DESCRIPTIVE_ONLY") {
-        runSummary.textContent += ` Aktivitaetsdecoder: ${(r.cue_decoding.accuracy * 100).toFixed(1)} % auf ${r.cue_decoding.test_episodes} Testepisoden; ${r.cue_decoding.input_cue_control || "aligned"}. Kein Nachweis eines neuronalen Lernvorteils.`;
+        runSummary.textContent += ` Aktivitaetsdecoder: ${Number.isFinite(r.cue_decoding.accuracy) ? (r.cue_decoding.accuracy * 100).toFixed(1) : label("nicht gemessen", "not measured")} % auf ${r.cue_decoding.test_episodes} Testepisoden; ${r.cue_decoding.input_cue_control || label("nicht ausgewiesen", "not reported")}. Kein Nachweis eines neuronalen Lernvorteils.`;
       }
       if (r.behavioral_learning) {
         const learning = r.behavioral_learning;
         const contexts = Object.keys(learning.context_policies || {}).length;
-        runSummary.textContent += ` Lernen: ${contexts} Reiz-Kontexte · ${learning.policy_updates || 0} Updates · ${((learning.success_fraction || 0) * 100).toFixed(1)} % Erfolg bei bewerteten Aktionen.`;
+        runSummary.textContent += ` Lernen: ${contexts} Reiz-Kontexte · ${learning.policy_updates ?? label("nicht gemessen", "not measured")} Updates · ${Number.isFinite(learning.success_fraction) ? (learning.success_fraction * 100).toFixed(1) : label("nicht gemessen", "not measured")} % Erfolg bei bewerteten Aktionen.`;
         if (r.closed_loop?.policy_context_source) {
           runSummary.textContent +=
             " Kontext aus ausgesendetem Zielreiz; kein Nachweis neuronaler Reizdekodierung.";

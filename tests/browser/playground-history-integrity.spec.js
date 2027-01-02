@@ -131,3 +131,42 @@ test("valid completed body response reveals recorded frame replay; robustness ke
   expect(await page.evaluate(()=>window.MHRNPlayground.frozenReference.actions)).toEqual([1,0]);
   expect(await page.evaluate(()=>window.MHRNPlayground.lastResult.classification)).toBe("PLAYGROUND_ROBUSTNESS");
 });
+
+
+test("run report presents measured values and keeps missing values and raw JSON separate", async ({page}) => {
+  await fixture(page);
+  await page.evaluate(() => window.MHRNPlayground.run());
+  await expect(page.locator("#pg-status")).toContainText("Lauf abgeschlossen");
+  const spike = page.locator("#pg-analysis-spike").locator("..").locator("..");
+  await expect(spike.locator("dl.pg-analysis-values")).toBeVisible();
+  await expect(spike.locator("dt").first()).toHaveText(/Spikes gesamt|Total spikes/);
+  await expect(spike.locator("dd").first()).toHaveText("3");
+  await expect(spike.locator("dd").nth(1)).toHaveText(/Nicht gemessen|Not measured/);
+  const rawDetails = page.locator("#pg-analysis-spike").locator("..");
+  await expect(rawDetails).not.toHaveAttribute("open", "");
+  await expect(page.locator("#pg-analysis-spike")).not.toBeVisible();
+  await rawDetails.locator("summary").click();
+  await expect(page.locator("#pg-analysis-spike")).toBeVisible();
+  await expect(page.locator("#pg-analysis-spike")).toContainText("spectral_power");
+  await expect(page.locator("#pg-result-summary")).toContainText(/Backend nicht ausgewiesen|Backend not reported/);
+  await expect(page.locator("#pg-result-summary")).not.toContainText("CPU-Referenz");
+  await page.setViewportSize({width:390,height:844});
+  expect(await spike.evaluate(el => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
+});
+
+
+
+test("preset comparison displays differences without applying configuration",async({page})=>{
+  await fixture(page);
+  await page.locator("#pg-neurons").fill("96");
+  await page.locator("#pg-neurons").press("Tab");
+  const button=page.locator('[data-compare="izhikevich_reference"]');
+  await expect(button).toBeVisible();
+  await button.click();
+  const comparison=page.locator("#pg-workspace-comparison");
+  await expect(comparison).toBeVisible();
+  await expect(comparison.getByRole("status")).toContainText("nichts angewendet");
+  await expect(comparison.getByRole("columnheader",{name:"Aktuell"})).toBeVisible();
+  await expect(comparison.getByRole("rowheader",{name:"n_neurons"})).toBeVisible();
+  await expect(page.locator("#pg-neurons")).toHaveValue("96");
+});
