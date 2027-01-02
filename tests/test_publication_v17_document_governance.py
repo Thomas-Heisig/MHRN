@@ -121,3 +121,26 @@ def test_project_identity_points_to_v18_and_governance() -> None:
     assert identity["document_governance"]["audit"] == (
         "scripts/audit_document_governance.py"
     )
+
+
+def test_governance_git_inventory_distinguishes_local_projections(
+    tmp_path: Path, monkeypatch
+) -> None:
+    from scripts import audit_document_governance as audit
+
+    subprocess.run(["git", "init", "-q", str(tmp_path)], check=True)
+    (tmp_path / ".gitignore").write_text("research/local/\n", encoding="utf-8")
+    local = tmp_path / "research/local"
+    local.mkdir(parents=True)
+    (local / "cache.json").write_text("{}", encoding="utf-8")
+    (local / "tracked.json").write_text("{}", encoding="utf-8")
+    subprocess.run(
+        ["git", "-C", str(tmp_path), "add", "-f", "research/local/tracked.json"],
+        check=True,
+    )
+    (tmp_path / "research/new.json").write_text("{}", encoding="utf-8")
+    monkeypatch.setattr(audit, "ROOT", tmp_path)
+    assert {item["path"] for item in audit.inventory("research", {})} == {
+        "research/local/tracked.json",
+        "research/new.json",
+    }

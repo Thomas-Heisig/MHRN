@@ -5398,7 +5398,7 @@ Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questi
 
 ## RQ-HOM-002
 
-Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.yaml](../../registry/questions.yaml), JSON-Pointer `/13`.
+Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry/questions.yaml](../../registry/questions.yaml), JSON-Pointer `/13`.
 
 ```json
 {
@@ -5413,14 +5413,14 @@ Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questi
     "H-HOM-002-A"
   ],
   "evidence": [],
-  "status": "open",
+  "status": "in_progress",
   "answer": {
-    "current": null,
-    "confidence": "none",
-    "limitations": null
+    "current": "V78b bestätigt die behauptete Synergie von STDP und Homeostase nicht: nach Korrektur der unwirksamen Schwellwertmanipulation in V78 wurden 96 gültige Arme mit 288.000 nativen Schritten ausgewertet; der Synergie-Endpunkt blieb negativ.",
+    "confidence": "low",
+    "limitations": "Gilt nur für die gewählte Faktorkombination; keine generelle Antagonismus-Aussage. Importierte Originaldaten, keine neue lokale Replikation oder EVID. Quellen: research/reports/rq-bounded-answers-addendum-3-20270102/ANSWER-SOURCES.json."
   },
   "created": "2026-08-23",
-  "updated": "2026-08-23"
+  "updated": "2027-01-02"
 }
 ```
 
@@ -5561,7 +5561,7 @@ Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry
 
 ## RQ-MEM-001
 
-Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.yaml](../../registry/questions.yaml), JSON-Pointer `/26`.
+Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry/questions.yaml](../../registry/questions.yaml), JSON-Pointer `/26`.
 
 ```json
 {
@@ -5574,14 +5574,14 @@ Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questi
     "H-MEM-001-A"
   ],
   "evidence": [],
-  "status": "open",
+  "status": "in_progress",
   "answer": {
-    "current": null,
-    "confidence": "none",
-    "limitations": null
+    "current": "Ja im entworfenen beaufsichtigten nativen CPU-Modell: V82b 48/48 Vollmuster und 240/240 maskierte Holdouts; V84 bei 25% Überlappung 240/240, bei 50% 0/240 mit Mehrfachantworten. Gewichtspermutation, No-Learning und Sham begrenzen die Deutung.",
+    "confidence": "medium",
+    "limitations": "Wiederholung derselben Seeds und konstruierten Klassen; kein autonomes Gedächtnis, keine neue Klasse, kein externer unabhängiger Review. Die Autorenentscheidung betrifft nur die ausgewiesene Assoziation und Überlappungsgrenze. Quellen: research/reports/rq-bounded-answers-addendum-3-20270102/ANSWER-SOURCES.json."
   },
   "created": "2026-08-23",
-  "updated": "2026-08-23"
+  "updated": "2027-01-02"
 }
 ```
 
@@ -6438,7 +6438,7 @@ Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questi
 
 ## RQ-SCALE-001
 
-Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.yaml](../../registry/questions.yaml), JSON-Pointer `/22`.
+Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry/questions.yaml](../../registry/questions.yaml), JSON-Pointer `/22`.
 
 ```json
 {
@@ -6451,14 +6451,14 @@ Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questi
     "H-SCALE-001-A"
   ],
   "evidence": [],
-  "status": "open",
+  "status": "in_progress",
   "answer": {
-    "current": null,
-    "confidence": "none",
-    "limitations": null
+    "current": "Nur teilweise technisch nachgewiesen: V79 absolvierte 9/9 CPU-Läufe mit 5.000, 50.000 und 100.000 Neuronen, maximal 400.000 Synapsen; 14.880.000 Neuronenupdates und sechs vorgegebene Toleranzvergleiche bestanden. Millionenmaßstab bleibt offen.",
+    "confidence": "low",
+    "limitations": "Kurze 288 native Schritte über die gesamte Reihe; keine Langzeit- oder Lernskalierung, keine Laufzeitgarantie bei 50 Hz, keine CUDA-Parität. Autor akzeptierte ausschließlich technischen Scope. Quellen: research/reports/rq-bounded-answers-addendum-3-20270102/ANSWER-SOURCES.json."
   },
   "created": "2026-08-23",
-  "updated": "2026-08-23"
+  "updated": "2027-01-02"
 }
 ```
 
@@ -6671,7 +6671,7 @@ Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questi
 
 ## RQ-SNN-005
 
-Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.yaml](../../registry/questions.yaml), JSON-Pointer `/5`.
+Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry/questions.yaml](../../registry/questions.yaml), JSON-Pointer `/5`.
 
 ```json
 {
@@ -6687,14 +6687,14 @@ Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questi
     "H-SNN-005-A"
   ],
   "evidence": [],
-  "status": "open",
+  "status": "in_progress",
   "answer": {
-    "current": null,
-    "confidence": "none",
-    "limitations": null
+    "current": "D01-V2 zeigt funktionalen Nutzen der getesteten reward-modulierten nativen synaptischen Plastizität: AND/OR/XOR je 576/576 versus jeweils 0/576 bei Learning-off; die primäre Architektur nutzt 96 plastische Ausgabekanten.",
+    "confidence": "low",
+    "limitations": "Kein isolierter Nachweis für klassisches paarbasiertes STDP allein: native Reward-Modulation, vorstrukturierte Merkmale und selektive Kantenmaske bilden ein Gesamtverfahren. Für den eigenen STDP-Kontrast gesonderte Prüfung erforderlich; menschliche Bewertung offen. Quellen: research/reports/rq-bounded-answers-addendum-3-20270102/ANSWER-SOURCES.json."
   },
   "created": "2026-08-23",
-  "updated": "2026-08-23"
+  "updated": "2027-01-02"
 }
 ```
 
@@ -6758,7 +6758,7 @@ Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questi
 
 ## RQ-STDP-002
 
-Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.yaml](../../registry/questions.yaml), JSON-Pointer `/11`.
+Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry/questions.yaml](../../registry/questions.yaml), JSON-Pointer `/11`.
 
 ```json
 {
@@ -6773,14 +6773,14 @@ Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questi
     "H-STDP-002-A"
   ],
   "evidence": [],
-  "status": "open",
+  "status": "in_progress",
   "answer": {
-    "current": null,
-    "confidence": "none",
-    "limitations": null
+    "current": "V78b liefert für die getestete Dauerstimulation keinen Nachweis einer stabilen inneren Gewichtsverteilung: 96/96 Arme und 288.000 native Schritte, kein Support für den primären Interior-Endpunkt. V78 war wegen unwirksamer Manipulation ungültig.",
+    "confidence": "low",
+    "limitations": "Importierte Originaldaten mit geprüften 96 Rohdatenhashes; noch keine unabhängige lokale Neumessung oder menschliche Freigabe. Kein Beleg für zwangsläufige Explosion oder allgemeine Instabilität. Quellen: research/reports/rq-bounded-answers-addendum-3-20270102/ANSWER-SOURCES.json."
   },
   "created": "2026-08-23",
-  "updated": "2026-08-23"
+  "updated": "2027-01-02"
 }
 ```
 
@@ -6812,7 +6812,7 @@ Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry
 
 ## RQ-STORAGE-002
 
-Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.yaml](../../registry/questions.yaml), JSON-Pointer `/19`.
+Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry/questions.yaml](../../registry/questions.yaml), JSON-Pointer `/19`.
 
 ```json
 {
@@ -6825,14 +6825,14 @@ Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questi
     "H-STOR-002-A"
   ],
   "evidence": [],
-  "status": "open",
+  "status": "in_progress",
   "answer": {
-    "current": null,
-    "confidence": "none",
-    "limitations": null
+    "current": "V80b zeigt, dass neuronaler Zustand und nichtleere Ereignisqueues mit den erforderlichen Sidecars gemeinsam erhalten werden müssen: 12/12 Restore-Paare bis 5.000 Neuronen/20.000 Synapsen exakt, 12/12 fehlende Sidecars abgewiesen.",
+    "confidence": "medium",
+    "limitations": "Der Messvertrag beweist die hinreichende Vollständigkeit des getesteten Persistenzformats, nicht die Notwendigkeit jedes einzelnen Felds in allen Modellen. Einzelablations- und PAN-Fortsetzungstests bleiben separat offen. Quellen: research/reports/rq-bounded-answers-addendum-3-20270102/ANSWER-SOURCES.json."
   },
   "created": "2026-08-23",
-  "updated": "2026-08-23"
+  "updated": "2027-01-02"
 }
 ```
 

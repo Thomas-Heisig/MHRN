@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "kind": "BOUNDED_RQ_ANSWER_SYNTHESIS_NOT_NEW_EVID",
+  "source_commit_before_answers": "27b60633ac26d6df1b509f860dc6bcf5f377a503",
+  "answers": [
+    {
+      "rq": "RQ-MEM-001",
+      "file": "questions.yaml",
+      "confidence": "medium",
+      "status": "in_progress",
+      "basis": "owner_accepted_bounded_data_interpretation",
+      "answer": "Ja im entworfenen beaufsichtigten nativen CPU-Modell: V82b 48/48 Vollmuster und 240/240 maskierte Holdouts; V84 bei 25% Überlappung 240/240, bei 50% 0/240 mit Mehrfachantworten. Gewichtspermutation, No-Learning und Sham begrenzen die Deutung.",
+      "limit": "Wiederholung derselben Seeds und konstruierten Klassen; kein autonomes Gedächtnis, keine neue Klasse, kein externer unabhängiger Review. Die Autorenentscheidung betrifft nur die ausgewiesene Assoziation und Überlappungsgrenze.",
+      "source_files": [
+        {
+          "path": "research/reports/human-review-20270101/REVIEW-CAND-V82B-V84.json.owner-interpretation.json",
+          "sha256": "7fa1d67f742ddaac8cb50436995bcb8252cf7aad2d9979531e0acfb7d9d75606"
+        },
+        {
+          "path": "research/reports/human-review-20270101/V82B-V84-ORIGINAL-ARCHIVE-TECHNICAL-RECONCILIATION-20270101.json",
+          "sha256": "14c20418c681751ce21719062a1b1110813fd2277212958537ffbf2d38ffb1ea"
+        },
+        {
+          "path": "research/reports/cloud-import-20270101/LOCAL-V82B-20270101-COMPARISON.json",
+          "sha256": "15d1db915b83427491c9801d83ffdcdc9802700ff660881cc77e93879e7ae6a3"
+        },
+        {
+          "path": "research/reports/cloud-import-20270101/LOCAL-V84-20270101-COMPARISON.json",
+          "sha256": "90dc949bd50626796cb92206675e7fce3c0696516443bc5c37f90816ce502e4c"
+        },
+        {
+          "path": "research/reports/cloud-import-20270101/LOCAL-V82B-20270101-REVIEW.md",
+          "sha256": "10a30586a62f1dc0b7dfa1acb4e7523fe1b238809f995135b9b007482807fc17"
+        },
+        {
+          "path": "research/reports/cloud-import-20270101/LOCAL-V84-20270101-REVIEW.md",
+          "sha256": "b83ba8cbf6f92a65eaac805901cb3ca17c908419a7ceee3f0feb8f6336e961ac"
+        }
+      ]
+    },
+    {
+      "rq": "RQ-SCALE-001",
+      "file": "questions.yaml",
+      "confidence": "low",
+      "status": "in_progress",
+      "basis": "owner_accepted_bounded_technical_interpretation",
+      "answer": "Nur teilweise technisch nachgewiesen: V79 absolvierte 9/9 CPU-Läufe mit 5.000, 50.000 und 100.000 Neuronen, maximal 400.000 Synapsen; 14.880.000 Neuronenupdates und sechs vorgegebene Toleranzvergleiche bestanden. Millionenmaßstab bleibt offen.",
+      "limit": "Kurze 288 native Schritte über die gesamte Reihe; keine Langzeit- oder Lernskalierung, keine Laufzeitgarantie bei 50 Hz, keine CUDA-Parität. Autor akzeptierte ausschließlich technischen Scope.",
+      "source_files": [
+        {
+          "path": "research/reports/human-review-20270101/REVIEW-CAND-V79-V80-V83.json.owner-interpretation.json",
+          "sha256": "7e383428e8e0402a92e21ceb33238ad0b61d3978e67b8b3672df6295d17ced1e"
+        },
+        {
+          "path": "research/reports/human-review-20270101/V79-V80B-V83-ORIGINAL-ARCHIVE-TECHNICAL-RECONCILIATION-20270101.json",
+          "sha256": "8bbca91aafb52f947972eff8906c0a36c707a481499aac361677a4a0ad3dc3ab"
+        },
+        {
+          "path": "research/reports/cloud-import-20270101/EXTERNAL-V76-V84-PROVENANCE-20270101.json",
+          "sha256": "5ba250337fb8ae42d59d72a6be12578457f00babae0e51fbbb2eebc63c28ef8e"
+        }
+      ]
+    },
+    {
+      "rq": "RQ-STORAGE-002",
+      "file": "questions.yaml",
+      "confidence": "medium",
+      "status": "in_progress",
+      "basis": "owner_accepted_bounded_technical_interpretation",
+      "answer": "V80b zeigt, dass neuronaler Zustand und nichtleere Ereignisqueues mit den erforderlichen Sidecars gemeinsam erhalten werden müssen: 12/12 Restore-Paare bis 5.000 Neuronen/20.000 Synapsen exakt, 12/12 fehlende Sidecars abgewiesen.",
+      "limit": "Der Messvertrag beweist die hinreichende Vollständigkeit des getesteten Persistenzformats, nicht die Notwendigkeit jedes einzelnen Felds in allen Modellen. Einzelablations- und PAN-Fortsetzungstests bleiben separat offen.",
+      "source_files": [
+        {
+          "path": "research/reports/human-review-20270101/REVIEW-CAND-V79-V80-V83.json.owner-interpretation.json",
+          "sha256": "7e383428e8e0402a92e21ceb33238ad0b61d3978e67b8b3672df6295d17ced1e"
+        },
+        {
+          "path": "research/reports/human-review-20270101/V79-V80B-V83-ORIGINAL-ARCHIVE-TECHNICAL-RECONCILIATION-20270101.json",
+          "sha256": "8bbca91aafb52f947972eff8906c0a36c707a481499aac361677a4a0ad3dc3ab"
+        },
+        {
+          "path": "research/reports/cloud-import-20270101/EXTERNAL-V76-V84-PROVENANCE-20270101.json",
+          "sha256": "5ba250337fb8ae42d59d72a6be12578457f00babae0e51fbbb2eebc63c28ef8e"
+        }
+      ]
+    },
+    {
+      "rq": "RQ-STDP-002",
+      "file": "questions.yaml",
+      "confidence": "low",
+      "status": "in_progress",
+      "basis": "ai_verified_data_human_review_pending",
+      "answer": "V78b liefert für die getestete Dauerstimulation keinen Nachweis einer stabilen inneren Gewichtsverteilung: 96/96 Arme und 288.000 native Schritte, kein Support für den primären Interior-Endpunkt. V78 war wegen unwirksamer Manipulation ungültig.",
+      "limit": "Importierte Originaldaten mit geprüften 96 Rohdatenhashes; noch keine unabhängige lokale Neumessung oder menschliche Freigabe. Kein Beleg für zwangsläufige Explosion oder allgemeine Instabilität.",
+      "source_files": [
+        {
+          "path": "research/reports/cloud-import-20270101/EXTERNAL-V76-V84-PROVENANCE-20270101.json",
+          "sha256": "5ba250337fb8ae42d59d72a6be12578457f00babae0e51fbbb2eebc63c28ef8e"
+        },
+        {
+          "path": "research/reports/cloud-import-20270101/EXTERNAL-V76-V84-PROVENANCE-20270101.md",
+          "sha256": "8e41694b35f9f224475cdc940709ee842eb8c33f50ed927e63988124a2fe0831"
+        }
+      ]
+    },
+    {
+      "rq": "RQ-HOM-002",
+      "file": "questions.yaml",
+      "confidence": "low",
+      "status": "in_progress",
+      "basis": "ai_verified_data_human_review_pending",
+      "answer": "V78b bestätigt die behauptete Synergie von STDP und Homeostase nicht: nach Korrektur der unwirksamen Schwellwertmanipulation in V78 wurden 96 gültige Arme mit 288.000 nativen Schritten ausgewertet; der Synergie-Endpunkt blieb negativ.",
+      "limit": "Gilt nur für die gewählte Faktorkombination; keine generelle Antagonismus-Aussage. Importierte Originaldaten, keine neue lokale Replikation oder EVID.",
+      "source_files": [
+        {
+          "path": "research/reports/cloud-import-20270101/EXTERNAL-V76-V84-PROVENANCE-20270101.json",
+          "sha256": "5ba250337fb8ae42d59d72a6be12578457f00babae0e51fbbb2eebc63c28ef8e"
+        },
+        {
+          "path": "research/reports/cloud-import-20270101/EXTERNAL-V76-V84-PROVENANCE-20270101.md",
+          "sha256": "8e41694b35f9f224475cdc940709ee842eb8c33f50ed927e63988124a2fe0831"
+        }
+      ]
+    },
+    {
+      "rq": "RQ-SNN-005",
+      "file": "questions.yaml",
+      "confidence": "low",
+      "status": "in_progress",
+      "basis": "ai_verified_data_human_review_pending",
+      "answer": "D01-V2 zeigt funktionalen Nutzen der getesteten reward-modulierten nativen synaptischen Plastizität: AND/OR/XOR je 576/576 versus jeweils 0/576 bei Learning-off; die primäre Architektur nutzt 96 plastische Ausgabekanten.",
+      "limit": "Kein isolierter Nachweis für klassisches paarbasiertes STDP allein: native Reward-Modulation, vorstrukturierte Merkmale und selektive Kantenmaske bilden ein Gesamtverfahren. Für den eigenen STDP-Kontrast gesonderte Prüfung erforderlich; menschliche Bewertung offen.",
+      "source_files": [
+        {
+          "path": "research/reports/d01v2-factorial-local-20270102/original-run/analysis.json",
+          "sha256": "ae39350d5901e55ab9212d0ad0068e03b04dc515dc80b39fb7415a6b2f14d095"
+        },
+        {
+          "path": "research/reports/d01v2-factorial-local-20270102/D01V2-RECOUNT-20270102.json",
+          "sha256": "7ff93c0a21bed960be799b69cff340aa1898ce635182e6a152c4a230133b5d47"
+        },
+        {
+          "path": "research/reports/d01v2-factorial-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+          "sha256": "9b7e35ab83c4870c4aee629d35711d2255188d077d18d41abae0d33f806169b1"
+        }
+      ]
+    }
+  ],
+  "evidence_promoted": false
+}

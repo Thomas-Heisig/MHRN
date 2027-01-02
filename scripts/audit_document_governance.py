@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Classify every file below docs/ and research/ and fail on invalid governance.
+"""Classify repository files below docs/ and research/ and fail on invalid governance.
 
 The classifier is intentionally conservative: paths get a declared scientific
 role, but classification never upgrades a document to accepted evidence.
@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import subprocess
 from collections import Counter
 from pathlib import Path
 from typing import Any
@@ -400,9 +401,39 @@ def inventory(
     overrides: dict[str, dict[str, Any]],
 ) -> list[dict[str, Any]]:
     base = ROOT / domain
+    # A Git checkout's canonical document inventory must be reproducible.
+    # Ignored local projections/cache are not repository files; tracked files
+    # remain in scope even when their names also match an ignore rule.
+    if (ROOT / ".git").exists():
+        result = subprocess.run(
+            [
+                "git",
+                "-C",
+                str(ROOT),
+                "ls-files",
+                "--cached",
+                "--others",
+                "--exclude-standard",
+                "-z",
+                "--",
+                domain,
+            ],
+            check=True,
+            capture_output=True,
+            timeout=120,
+        )
+        paths = {
+            ROOT / name.decode("utf-8") for name in result.stdout.split(b"\0") if name
+        }
+    else:
+        paths = set(base.rglob("*"))
     files = []
     for file in sorted(
-        (path for path in base.rglob("*") if path.is_file()),
+        (
+            path
+            for path in paths
+            if path.is_file() and path.resolve().is_relative_to(base.resolve())
+        ),
         key=lambda path: path.relative_to(ROOT).parts,
     ):
         rel = file.relative_to(ROOT).as_posix()

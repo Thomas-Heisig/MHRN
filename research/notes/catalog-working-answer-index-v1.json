@@ -13,6 +13,10 @@
     {
       "path": "reports/d01v2-factorial-local-20270102/ANSWER-SOURCES.json",
       "sha256": "5b1fcfa9792b58d2177f88288c20677c357b5c2420effc201971520adc945366"
+    },
+    {
+      "path": "reports/rq-bounded-answers-addendum-3-20270102/ANSWER-SOURCES.json",
+      "sha256": "bb332ef6a43b5f044a3c05945a55adeb22eca08c277c0d75bf5bfc12398c6e61"
     }
   ]
 }

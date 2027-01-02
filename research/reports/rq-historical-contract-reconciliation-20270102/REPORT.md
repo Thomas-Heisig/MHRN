@@ -1,0 +1,7 @@
+# Historische DATA-Integritätsprüfung – 2. Januar 2027
+
+Alle 25 ursprünglich nicht direkt verifizierbaren Aggregat- oder Spezialhashfälle sind jetzt anhand ihrer jeweiligen historischen Originalverträge exakt reconciliert: 4 bereits zuvor, 7 Windows-Textserialisierungen (CRLF statt Git-LF), 6 EMB1000-Kompressionsverträge, 1 EVAL003-V2-Datenindex mit 132 Rohdateien und den Code-/Statistikhashes, 7 fehlende abgeleitete Legacy-Kompaktprojektionen aus vorhandenen gzip-Originalen. Die ursprünglichen Aggregat-SHA-256 wurden jeweils exakt erreicht; keine Originalmessdatei wurde geändert, ergänzt oder erneut erzeugt. Die rekonstruierten abgeleiteten Bytes existierten ausschließlich im Arbeitsspeicher. Rohdaten, Git-Historie und historische negative Ergebnisse bleiben erhalten.
+
+Das ist eine technische Provenienzprüfung, keine neue Messung, kein menschliches wissenschaftliches Review und keine EVID-Promotion. Die 358 ursprünglich als dirty gemeldeten Quellstände, nicht abgeschlossenen oder invaliden Läufe und spezifische wissenschaftliche Kriterien bleiben separat zu klären. Der vorige Aggregate-Recheck wird nicht überschrieben; die beiden neuen JSON-Dateien enthalten je Fall Testkontrakt, Quell- und Manifesthash und den exakt erreichten Prüfsummenwert.
+
+Quellen: vorheriger [Aggregat-Recheck](../rq-aggregate-data-provenance-20270102/AGGREGATE-RECHECK.json), [14 Spezialkontrakte](RQ-HISTORICAL-CONTRACT-RECHECK-20270102.json), [7 Legacy-Kompaktprojektionen](RQ-LEGACY-COMPACT-RECHECK-20270102.json).

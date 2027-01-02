@@ -1,0 +1,310 @@
+{
+  "schema_version": 1,
+  "kind": "HISTORICAL_CONTRACT_RECONCILIATION_NO_NEW_MEASUREMENT_NO_EVID",
+  "source_prior_sha256": "158738da885955439d12e2d606a8ffb732a327f58a49dce858d2ec1fd3034270",
+  "scientific_evidence": false,
+  "automatic_evid_promotion": false,
+  "records": [
+    {
+      "experiment_id": "EXP-ENG-BROWSER-SUITE-20261230",
+      "source_commit": "b29020a7bbb47a0debb3812cd59c00a281464194",
+      "manifest_sha256": "ac4c10c6db062a0246ed0d7abfb898a933ea8cb24b09d7a61e95ae73f28c6e32",
+      "expected_data_sha256": "02d31a985a3ec689b4d7336af398fefecffc18277b94b4addf5c8547a2d22e13",
+      "status": "verified_exact_contract",
+      "contract": "historical Windows text writer CRLF reconstructed in memory only, binary JSON packet and gzip unchanged",
+      "historical_writer_sha256": "38c7d91921f0ead8aadd5b930e8a76303f4ec133d5849c4f758d3ce3e17a44de",
+      "historical_workflow_sha256": "a38416f7c249d0c8c3e58ef13b142f2942d2b9ff1b26bd6d5fcf2ab6963bd9d5",
+      "computed_data_sha256": "02d31a985a3ec689b4d7336af398fefecffc18277b94b4addf5c8547a2d22e13",
+      "raw_index_entries_verified": 54,
+      "current_files_unchanged": true,
+      "reconstructed_text_files": [
+        {
+          "path": "DATA/runs_compact.json",
+          "current_sha256": "449143914acdd5b571da7b8800ae6b7d3fbd32add4081ceb0590f279ff086459",
+          "reconstructed_sha256": "8a08c67b538ad63cfebdc2787da028d61c6cd2859ea589b2fcb70e855d989bde"
+        },
+        {
+          "path": "DATA/runs_index.json",
+          "current_sha256": "5adf99bd524cf281245fdbf15bb8c1ef7120c1bf5a67db7dc4819c7a21c9c094",
+          "reconstructed_sha256": "14286af477d9cf6a16bb82d60da0c3beb0c62b1e402e56e423df01d3574fb57b"
+        },
+        {
+          "path": "analysis/ai_packet_digest.json",
+          "current_sha256": "2f6dd915088153396f847cbede39bcde9e38c3de56bf94e8b28609e0184901df",
+          "reconstructed_sha256": "0350e137aaaf1a354bed7fc544f5cc76326e583283de8c9ffb41377979fab30d"
+        }
+      ]
+    },
+    {
+      "experiment_id": "EXP-GEN-0040",
+      "source_commit": "f26967951b9f14ac66c0b9856da0337cce2e32ad",
+      "manifest_sha256": "64362644a4e2e0f87f8e92df19252f6ccf87a2428125c17a559b12959199c5ec",
+      "expected_data_sha256": "8b3c477a52cd1a48447775642f2e54c02d8a14238c18f071281a47a8b73991c2",
+      "status": "verified_exact_contract",
+      "contract": "historical Windows text writer CRLF reconstructed in memory only, binary JSON packet and gzip unchanged",
+      "historical_writer_sha256": "38c7d91921f0ead8aadd5b930e8a76303f4ec133d5849c4f758d3ce3e17a44de",
+      "historical_workflow_sha256": "c997ec8cf58151b53a821baf9fef5ad0aa7e66ba0c6bcff08101e8bde0a922d9",
+      "computed_data_sha256": "8b3c477a52cd1a48447775642f2e54c02d8a14238c18f071281a47a8b73991c2",
+      "raw_index_entries_verified": 20,
+      "current_files_unchanged": true,
+      "reconstructed_text_files": [
+        {
+          "path": "DATA/runs_compact.json",
+          "current_sha256": "927e1bf84469ac7c198ebc8bd3981b1fef96af5323e6af991877db87e028ad77",
+          "reconstructed_sha256": "5154cfabe7c5607aeca6314623db23bffab1e7381617934640c7d3162f9c034e"
+        },
+        {
+          "path": "DATA/runs_index.json",
+          "current_sha256": "15262b830464ddbeed6ec4bea5c4182254409df2dd33a9d357ed6f2c7a1a950a",
+          "reconstructed_sha256": "a8777fa82b03aa9d9e63bef0e461b35de220640e34835831f0817a2f40fe0802"
+        },
+        {
+          "path": "analysis/ai_packet_digest.json",
+          "current_sha256": "c290e93eea9ceba10787cbc38fcfaeaabec5d25fff871aca7606b5d786d5ab2b",
+          "reconstructed_sha256": "7ee6df42b69766d9c303c2739bf05a41a298f3b691c7c7eb09f6780e4e3b598c"
+        }
+      ]
+    },
+    {
+      "experiment_id": "EXP-GEN-0042",
+      "source_commit": "e702a017610f4b020a733031098083e29750bf91",
+      "manifest_sha256": "f1088a18d9ce2835f5a3b6337fd23aabd180df4b13f224e53e8c99a229cdf7de",
+      "expected_data_sha256": "8953dd57d042f3740e9a8c190561e80e61e7654b9fc0651ef1699e662311e68e",
+      "status": "verified_exact_contract",
+      "contract": "historical Windows text writer CRLF reconstructed in memory only, binary JSON packet and gzip unchanged",
+      "historical_writer_sha256": "38c7d91921f0ead8aadd5b930e8a76303f4ec133d5849c4f758d3ce3e17a44de",
+      "historical_workflow_sha256": "fb7740bfcbd988531741cf2a82cf55bf173947d6258dd2e79f01b6cf5bb67687",
+      "computed_data_sha256": "8953dd57d042f3740e9a8c190561e80e61e7654b9fc0651ef1699e662311e68e",
+      "raw_index_entries_verified": 20,
+      "current_files_unchanged": true,
+      "reconstructed_text_files": [
+        {
+          "path": "DATA/runs_compact.json",
+          "current_sha256": "aabfb56cad58f3232e3a291c97a0800ab29e616bee0068b931a625d4042545dc",
+          "reconstructed_sha256": "bb6f3eeaa165c7a7e939dff93136f0c3914856c44fb8c3431b837bcd065f251c"
+        },
+        {
+          "path": "DATA/runs_index.json",
+          "current_sha256": "0ad78b0b36f4448b4fcbf637de35e6015c5e7a26f5008f5791acd8ca608383b3",
+          "reconstructed_sha256": "10bc665524ed5eba43a650186125cacae7e7a8aa4272c389d069228d60dfabbb"
+        },
+        {
+          "path": "analysis/ai_packet_digest.json",
+          "current_sha256": "c30b5cacbe310fe7be0ae9710ce5741a78e7587b5e29f7944a39738e6e78075c",
+          "reconstructed_sha256": "85ca4e3f0e6452822536639e7debb98d8ac568327b498d6c801e2e4c5a0beb6d"
+        }
+      ]
+    },
+    {
+      "experiment_id": "EXP-GEN-0043",
+      "source_commit": "1c1f66c56bed5c818a030653138fa60c8eb3821c",
+      "manifest_sha256": "eb6c8c0de457244d9b707a917c9ec5e46084325b1aa82972bb8e3940f364dc80",
+      "expected_data_sha256": "d195fc3808ca181f282c831989c68e26a6715b06372e590fe106c6156ad4b676",
+      "status": "verified_exact_contract",
+      "contract": "historical Windows text writer CRLF reconstructed in memory only, binary JSON packet and gzip unchanged",
+      "historical_writer_sha256": "38c7d91921f0ead8aadd5b930e8a76303f4ec133d5849c4f758d3ce3e17a44de",
+      "historical_workflow_sha256": "fb7740bfcbd988531741cf2a82cf55bf173947d6258dd2e79f01b6cf5bb67687",
+      "computed_data_sha256": "d195fc3808ca181f282c831989c68e26a6715b06372e590fe106c6156ad4b676",
+      "raw_index_entries_verified": 20,
+      "current_files_unchanged": true,
+      "reconstructed_text_files": [
+        {
+          "path": "DATA/runs_compact.json",
+          "current_sha256": "96035e327d66c047377dbe443dcd16643307c32d52c34a7f7f622562a6e36aa0",
+          "reconstructed_sha256": "aeae46d108942f546c4d83f8a81761f6ee3f04f7386ae496eacc6d84db313c5b"
+        },
+        {
+          "path": "DATA/runs_index.json",
+          "current_sha256": "2468365e00c5c7204f410757fe413ccca990c11340912238e634043b8e91e9c7",
+          "reconstructed_sha256": "d6c47e3a4ab4d5a5b9aafdf910138b9921a1580a08fdd1cda3260f9fa1f7538b"
+        },
+        {
+          "path": "analysis/ai_packet_digest.json",
+          "current_sha256": "04c2cf022dda5849607b3db3db77a584890ee5a647fc5001871c28fe152ace12",
+          "reconstructed_sha256": "d2731fb134ca47d3334125f996166f32d2e43dc45fb3c80ca371c157abf70a42"
+        }
+      ]
+    },
+    {
+      "experiment_id": "EXP-GEN-0044",
+      "source_commit": "8322b2c47e10ef834aab2e4f3547d1a6ceccbde2",
+      "manifest_sha256": "a45763569b39ac11851c89fc2099a4fe882a7486bdd7466c703fa01304fa0055",
+      "expected_data_sha256": "e9503a81600b6376ebc5961bf6430ed6b73d29a65728a5367cd018991540dd3a",
+      "status": "verified_exact_contract",
+      "contract": "historical Windows text writer CRLF reconstructed in memory only, binary JSON packet and gzip unchanged",
+      "historical_writer_sha256": "38c7d91921f0ead8aadd5b930e8a76303f4ec133d5849c4f758d3ce3e17a44de",
+      "historical_workflow_sha256": "fb7740bfcbd988531741cf2a82cf55bf173947d6258dd2e79f01b6cf5bb67687",
+      "computed_data_sha256": "e9503a81600b6376ebc5961bf6430ed6b73d29a65728a5367cd018991540dd3a",
+      "raw_index_entries_verified": 20,
+      "current_files_unchanged": true,
+      "reconstructed_text_files": [
+        {
+          "path": "DATA/runs_compact.json",
+          "current_sha256": "5a608caa6ff09bff1a4f7086fe3f78a79d309cf7c09fccdb9c3736e972d4afc1",
+          "reconstructed_sha256": "926f2004c83c3d028c12122a12b9de7c6d928f8e509c038dd0a2194bd1c6ba8f"
+        },
+        {
+          "path": "DATA/runs_index.json",
+          "current_sha256": "153ca620d88f2ea7e872f75cca0bb9202860c3cca84ff919e4edad83a370974f",
+          "reconstructed_sha256": "21f2591fe24c04fa211fa324cf5b9792dcd4feb3ea96f112df5a95b0da668435"
+        },
+        {
+          "path": "analysis/ai_packet_digest.json",
+          "current_sha256": "bdd5e218aec5d9464abcefa307a78fb06d63feaeb5035385c2104acf92778cba",
+          "reconstructed_sha256": "322a479224b9b81e37e2cdd76f8d60777a62159ce16cd0f14f046ecc37493660"
+        }
+      ]
+    },
+    {
+      "experiment_id": "EXP-GEN-0045",
+      "source_commit": "ad2c71424bea71dceb820c10c860b7cc9cb772c7",
+      "manifest_sha256": "e302944c726dd94cca854a2e18d2167ab062731ca5bc6ef50d3ca0ed67a68e70",
+      "expected_data_sha256": "c796f5771c608a28cc129ccab07ec709abff70fa4863124a0fbb92bcccee1a2e",
+      "status": "verified_exact_contract",
+      "contract": "historical Windows text writer CRLF reconstructed in memory only, binary JSON packet and gzip unchanged",
+      "historical_writer_sha256": "38c7d91921f0ead8aadd5b930e8a76303f4ec133d5849c4f758d3ce3e17a44de",
+      "historical_workflow_sha256": "fb7740bfcbd988531741cf2a82cf55bf173947d6258dd2e79f01b6cf5bb67687",
+      "computed_data_sha256": "c796f5771c608a28cc129ccab07ec709abff70fa4863124a0fbb92bcccee1a2e",
+      "raw_index_entries_verified": 3,
+      "current_files_unchanged": true,
+      "reconstructed_text_files": [
+        {
+          "path": "DATA/runs_compact.json",
+          "current_sha256": "506f50d8585ea0dcd54758c2b7883ae5f74ca9f4be762bcea770ab3b8a74929a",
+          "reconstructed_sha256": "7555c189c4d34d17b0604b417f6f0af35e03f3a21c14c9446f8965d295a7307b"
+        },
+        {
+          "path": "DATA/runs_index.json",
+          "current_sha256": "c1ee1a2c4d282d8c3d04f6c8e4bd37c5494255cbe38fa269b0bd1ff180e2ef4a",
+          "reconstructed_sha256": "662143eb0a9f663bae0f3181973ed78e95090cc51cda5e1094d6daf4778864f7"
+        },
+        {
+          "path": "analysis/ai_packet_digest.json",
+          "current_sha256": "5e8080f689554660633620e924fff8e5840f08b693472c7176b8f3360bdad1a7",
+          "reconstructed_sha256": "85ed35c09cc00f297627d5bf63cd622dee74cd7e5ee0f39da82dd6fbd9498135"
+        }
+      ]
+    },
+    {
+      "experiment_id": "EXP-GEN-0047",
+      "source_commit": "5e726a7450061b25a2e82b53db1f56b6ac6c4e8d",
+      "manifest_sha256": "a417e1b32eb1a0d49fe6d2a07665b17e6a2cd445a4bb197b9f6eed19956699c7",
+      "expected_data_sha256": "cd0287f410220432a0238d3f79f92f318aeeedea42ee168d95106ae5c05879b9",
+      "status": "verified_exact_contract",
+      "contract": "historical Windows text writer CRLF reconstructed in memory only, binary JSON packet and gzip unchanged",
+      "historical_writer_sha256": "38c7d91921f0ead8aadd5b930e8a76303f4ec133d5849c4f758d3ce3e17a44de",
+      "historical_workflow_sha256": "fb7740bfcbd988531741cf2a82cf55bf173947d6258dd2e79f01b6cf5bb67687",
+      "computed_data_sha256": "cd0287f410220432a0238d3f79f92f318aeeedea42ee168d95106ae5c05879b9",
+      "raw_index_entries_verified": 18,
+      "current_files_unchanged": true,
+      "reconstructed_text_files": [
+        {
+          "path": "DATA/runs_compact.json",
+          "current_sha256": "9b62cedd87fc61af9ae2ff48de10bae2cc6a9ddf9d7125b2bb1e9c6fb4c6e999",
+          "reconstructed_sha256": "abe531d37ed7ef41bba2b73438647b977b11b0ccfc2bab72672d789cf7884935"
+        },
+        {
+          "path": "DATA/runs_index.json",
+          "current_sha256": "23199b88207a28ceb7c05fdf84a13573feaa456d4695f736cdfc4b61dcba3ca6",
+          "reconstructed_sha256": "1efd246646cdf357b80caf96008f3986724916a9757ffd118f7303b14a8054e9"
+        },
+        {
+          "path": "analysis/ai_packet_digest.json",
+          "current_sha256": "c990f5849e3c9d9d9874ebaa1272c56304de8accf521afa7f7ebc6b1550b23fc",
+          "reconstructed_sha256": "9d977771456a193deea1eb8cf9a3265a785b0d2e4f20c3e11ee871c0dac8808e"
+        }
+      ]
+    },
+    {
+      "experiment_id": "EXP-LOCAL-EMB1000-20270101-001",
+      "source_commit": "a83b5343be5d8e0d5f9031b91219eeacc371ab0d",
+      "manifest_sha256": "610b58297729f704c6cc37db603608aab480dc1787306901f3ea3125f3c1b796",
+      "expected_data_sha256": "cf3d7e4271e08b63c80b0dc1725dd6ae65618968eb8fda15ba87ebb033eca843",
+      "status": "verified_exact_contract",
+      "contract": "historical empirical campaign uncompressed JSON byte digest",
+      "historical_writer_sha256": "4396e575f5e11fcc23b664c38204027b569ed2501ca0a18f1d01b96c909e0629",
+      "computed_data_sha256": "cf3d7e4271e08b63c80b0dc1725dd6ae65618968eb8fda15ba87ebb033eca843",
+      "compressed_sha256": "f17156a4c65b9b784e67cf663ceb8eb303c9aaffa46a2a56bfdaacc663380b11",
+      "run_count": 9,
+      "current_files_unchanged": true
+    },
+    {
+      "experiment_id": "EXP-LOCAL-EMB1000-20270101-002",
+      "source_commit": "a83b5343be5d8e0d5f9031b91219eeacc371ab0d",
+      "manifest_sha256": "5da827684d7debe68de65b7c22fb712a7dcc474f1ebf20096b29aaf059effcda",
+      "expected_data_sha256": "bfaa82d6db75029fe303001309771f824793b95a831587ef5026a1febbe0cdc3",
+      "status": "verified_exact_contract",
+      "contract": "historical empirical campaign uncompressed JSON byte digest",
+      "historical_writer_sha256": "4396e575f5e11fcc23b664c38204027b569ed2501ca0a18f1d01b96c909e0629",
+      "computed_data_sha256": "bfaa82d6db75029fe303001309771f824793b95a831587ef5026a1febbe0cdc3",
+      "compressed_sha256": "beeeef37ca32902dc848a2a6d779e55a8374fd94f569294c6c5041a9f31c2936",
+      "run_count": 12,
+      "current_files_unchanged": true
+    },
+    {
+      "experiment_id": "EXP-LOCAL-EMB1000-20270101-003",
+      "source_commit": "a83b5343be5d8e0d5f9031b91219eeacc371ab0d",
+      "manifest_sha256": "b02ca614485dbb381f5eab37dbe6d862cb128642eb35fc239168a4bbc9bf4392",
+      "expected_data_sha256": "cc56cad610f2001580dc159d2060f4ab5ba872620f102ecfe23dfe351a10eda1",
+      "status": "verified_exact_contract",
+      "contract": "historical empirical campaign uncompressed JSON byte digest",
+      "historical_writer_sha256": "4396e575f5e11fcc23b664c38204027b569ed2501ca0a18f1d01b96c909e0629",
+      "computed_data_sha256": "cc56cad610f2001580dc159d2060f4ab5ba872620f102ecfe23dfe351a10eda1",
+      "compressed_sha256": "595b6d4170de1697e496e331c7c67eae9ea56b31674f3e602ac0517981a47ecc",
+      "run_count": 12,
+      "current_files_unchanged": true
+    },
+    {
+      "experiment_id": "EXP-LOCAL-EMB1000-20270101-004",
+      "source_commit": "a83b5343be5d8e0d5f9031b91219eeacc371ab0d",
+      "manifest_sha256": "7cab0af3c685b39e3d53d51a981701a45896513a0b97e96160129c14b1f0d69f",
+      "expected_data_sha256": "7f4848ff97ac3346f9eb40195b5041202e1a2d475029556ece5d4460270be371",
+      "status": "verified_exact_contract",
+      "contract": "historical empirical campaign uncompressed JSON byte digest",
+      "historical_writer_sha256": "4396e575f5e11fcc23b664c38204027b569ed2501ca0a18f1d01b96c909e0629",
+      "computed_data_sha256": "7f4848ff97ac3346f9eb40195b5041202e1a2d475029556ece5d4460270be371",
+      "compressed_sha256": "8cff2980eddb6bebbe30e37cac84a574352ac40163a938f045901cfd7f3dfb1b",
+      "run_count": 12,
+      "current_files_unchanged": true
+    },
+    {
+      "experiment_id": "EXP-LOCAL-EMB1000-20270101-005",
+      "source_commit": "a83b5343be5d8e0d5f9031b91219eeacc371ab0d",
+      "manifest_sha256": "8ab0dfdf7974ceaeb1ed3255d32f2fb26d26471053003e9329368495a1f70dcc",
+      "expected_data_sha256": "940fe2f5da508e9b6092e2d11b530b45aeeb98e5b9456902bdd7e212321aa7dd",
+      "status": "verified_exact_contract",
+      "contract": "historical empirical campaign uncompressed JSON byte digest",
+      "historical_writer_sha256": "4396e575f5e11fcc23b664c38204027b569ed2501ca0a18f1d01b96c909e0629",
+      "computed_data_sha256": "940fe2f5da508e9b6092e2d11b530b45aeeb98e5b9456902bdd7e212321aa7dd",
+      "compressed_sha256": "945cd21f751e6e5b36cc0d0b93b24c38585a0cf016c8fda5c6a98f12e98c878e",
+      "run_count": 12,
+      "current_files_unchanged": true
+    },
+    {
+      "experiment_id": "EXP-LOCAL-EMB1000-20270101-006",
+      "source_commit": "a83b5343be5d8e0d5f9031b91219eeacc371ab0d",
+      "manifest_sha256": "328caf2548aacd01e781a68ce592cec5ea845a37ac0f90428f0d14b377356759",
+      "expected_data_sha256": "ceadfd98f0d864f9c76bfc1c206de55246a4d54a7a666d77192389d6ecaa16fa",
+      "status": "verified_exact_contract",
+      "contract": "historical empirical campaign uncompressed JSON byte digest",
+      "historical_writer_sha256": "4396e575f5e11fcc23b664c38204027b569ed2501ca0a18f1d01b96c909e0629",
+      "computed_data_sha256": "ceadfd98f0d864f9c76bfc1c206de55246a4d54a7a666d77192389d6ecaa16fa",
+      "compressed_sha256": "e74e40a68366c1b6959d1d7954b48479356741deff0cbc4e84f2c139e369045b",
+      "run_count": 21,
+      "current_files_unchanged": true
+    },
+    {
+      "experiment_id": "EXP-LOCAL-EVAL003-V2-20270101",
+      "source_commit": "a83b5343be5d8e0d5f9031b91219eeacc371ab0d",
+      "manifest_sha256": "db49486b5b48b8804df3d9d933bd0fe96ab4157fe8cb6e4753027ab43ea29736",
+      "expected_data_sha256": "026bd08e645f386d1d4581ea726b6e5a036a1b5fb144b75ad6dbbdc3f0e40b3f",
+      "status": "verified_exact_contract",
+      "contract": "historical EVAL003 index byte hash plus all raw/code/statistics hashes",
+      "historical_writer_sha256": "46b32c6b46504ad8ddd9ec5b7ba28476eb9766116b04edeb049aff6b85b84258",
+      "computed_data_sha256": "026bd08e645f386d1d4581ea726b6e5a036a1b5fb144b75ad6dbbdc3f0e40b3f",
+      "raw_files_verified": 132,
+      "generated_code_files_verified": 60,
+      "current_files_unchanged": true
+    }
+  ]
+}

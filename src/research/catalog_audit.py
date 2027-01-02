@@ -8,6 +8,7 @@ reported as references but are never rewritten or promoted automatically.
 from __future__ import annotations
 
 import re
+import subprocess
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -142,6 +143,34 @@ def _reference_text(path: Path, text: str, root: Path, known: set[str]) -> str:
     )
 
 
+def _repository_paths(root: Path) -> list[Path]:
+    """Scan all tracked and nonignored worktree files, not local run caches.
+
+    A real checkout (including linked worktrees) must use Git's authoritative
+    inventory. Tracked ignored files remain in scope; an absent Git checkout,
+    such as a clean export or small synthetic fixture, is scanned directly.
+    """
+    if not (root / ".git").exists():
+        return sorted(root.rglob("*"))
+    result = subprocess.run(
+        [
+            "git",
+            "-C",
+            str(root),
+            "ls-files",
+            "--cached",
+            "--others",
+            "--exclude-standard",
+            "-z",
+        ],
+        check=True,
+        capture_output=True,
+        timeout=120,
+    )
+    paths = {root / name.decode("utf-8") for name in result.stdout.split(b"\0") if name}
+    return sorted(path for path in paths if path.resolve().is_relative_to(root))
+
+
 def audit_research_catalog(
     repo_root: Path,
     registry: ResearchRegistry | None = None,
@@ -157,7 +186,7 @@ def audit_research_catalog(
     found_hypotheses: set[str] = set()
     known_hypotheses = set(active_registry.hypotheses)
 
-    for path in sorted(root.rglob("*")):
+    for path in _repository_paths(root):
         if not path.is_file() or path.suffix.lower() not in _TEXT_SUFFIXES:
             continue
         if any(part in _SKIP_DIRS for part in path.parts):

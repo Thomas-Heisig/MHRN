@@ -1,3 +1,4 @@
+import subprocess
 from pathlib import Path
 
 from src.research.catalog_audit import audit_research_catalog
@@ -138,3 +139,22 @@ def test_catalog_resolves_local_path_and_explicit_hypothesis_family(
     audit = audit_research_catalog(tmp_path)
     assert audit.missing_questions == ("RQ-MISSING-001",)
     assert audit.missing_hypotheses == ("H-" "TEST-001",)
+
+
+def test_git_catalog_excludes_only_ignored_untracked_archives(tmp_path: Path) -> None:
+    subprocess.run(["git", "init", "-q", str(tmp_path)], check=True)
+    registry_dir = tmp_path / "research" / "registry"
+    _write(registry_dir / "questions.yaml", "[]\n")
+    _write(registry_dir / "hypotheses.yaml", "[]\n")
+    _write(tmp_path / ".gitignore", "artifacts/\n")
+    _write(tmp_path / "artifacts" / "local-copy.md", "RQ-" "IGNORED-001")
+    tracked = tmp_path / "artifacts" / "tracked.md"
+    _write(tracked, "H-" "TRACKED-001")
+    subprocess.run(
+        ["git", "-C", str(tmp_path), "add", "-f", "artifacts/tracked.md"],
+        check=True,
+    )
+    _write(tmp_path / "docs" / "new-source.md", "RQ-" "UNTRACKED-001")
+    audit = audit_research_catalog(tmp_path)
+    assert audit.missing_questions == ("RQ-" "UNTRACKED-001",)
+    assert audit.missing_hypotheses == ("H-" "TRACKED-001",)
