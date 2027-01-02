@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "protocol_id": "PREREG-5D-MATCHED-R2",
+  "execution_authorized": true,
+  "authorized_by": "Thomas Heisig",
+  "authorized_at": "2027-01-02T16:55:30+01:00",
+  "freeze_sha256": "748c8485eaa982d7a2db8188948f7b3eb3234358d941c8d9cbdff8593aed6615",
+  "source_commit": "b7553003ab588adc99d0f8f80d97ef3149d3f013",
+  "runner_sha256": "b5274025644a1d121fa9e42df11a77789d2aa1e74120116a92cf919de75d86d4",
+  "output_directory": "F:\\MHRN-matched-5d-r2-local-20270102",
+  "decision_literal": "Ja, Matched-5D R2 exakt so ausführen",
+  "scope": "180 registered arms, fixed seeds and parameters, local CPU, unchanged freeze. No EVID or publication authorization.",
+  "automatic_evidence_promotion": false
+}
