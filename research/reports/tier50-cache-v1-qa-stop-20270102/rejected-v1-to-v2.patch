@@ -1,0 +1,241 @@
+diff --git a/docs/08-roadmap/TIER50-DIRTY-SNAPSHOT-CACHE-OPTIMIZATION-20270102.md b/docs/08-roadmap/TIER50-DIRTY-SNAPSHOT-CACHE-OPTIMIZATION-20270102.md
+index b300cb04..a0e4baff 100644
+--- a/docs/08-roadmap/TIER50-DIRTY-SNAPSHOT-CACHE-OPTIMIZATION-20270102.md
++++ b/docs/08-roadmap/TIER50-DIRTY-SNAPSHOT-CACHE-OPTIMIZATION-20270102.md
+@@ -7,3 +7,8 @@ Die optionale Cache-Variante vergleicht den vollständigen Inhalt der unverände
+ Prospektiver gepaarter Benchmark (noch nicht ausgeführt): drei neue Seeds 42301–42303 (Kollisionsprüfung ausstehend), 5k und 10k Neuronen, vier Kanten pro Neuron, gleiches Eingangsschema und gleiche Debug-Invarianten, Cache aus/an, je zwei gegenbalancierte Wiederholungen, 24 Arme. 32 Warmup + 256 gemessene Ticks je Arm, getrennte untimed native Paritätsprüfung aller StepResult-Felder außer physischer Laufzeit, vollständige kanonische Zustandsdigests bei Start und Ticks 32/96/160/224/288. Keine tickweise Digest-Arbeit in der Zeitmessung, keine Veränderung der Firmware. Ziel: exakt gleiche Zustände/Spikes/Events/Dirty-Listen und messbare Laufzeitreduktion bei quantifiziertem RAM-Aufwand; Null-Deadline-Kriterium separat, keine 50-Hz-Behauptung vor neuem Lauf. Native CUDA getrennt. Noch nicht in Core aktiviert oder im bestehenden Release freigegeben.
+ 
+ Die konkrete Runner-Fassung verwendet pro gegenbalanciertem Arm ein frisches Netzwerk im selben lokalen Prozess; RSS enthält daher eventuell den zurückbehaltenen Python-Allocator. Zeitmessung und vollständige untimed Parität bleiben getrennt. Dies ist ein prospektiver Engineering-Vergleich, nicht der frühere Tier50-Originalbenchmark.
++
++
++## V2 alternative after V1 QA stop
++
++V1 was stopped before freeze and before any measurement by 14 existing locked benchmark checks, correctly rejecting changed src/core/network.py. The exact V1 commit and failed logs remain preserved. V2 restores the original locked file byte-for-byte, uses an explicit OrderedDirtySet adapter only in the experimental benchmark, and lets native sorted() run as before (still allocating the output). Fresh seeds 42401-42403, same matched design and strict criteria, new plan SHA 28246b743018b94c692fcad9e7cd130487b61a0a33ae897632c84a5c522ce490. No V1 seed or measurement reused. This is not a canonical runtime integration or a benchmark result.
+diff --git a/src/core/dirty_snapshot_cache.py b/src/core/dirty_snapshot_cache.py
+index bb7d2ce0..8f1a6f8c 100644
+--- a/src/core/dirty_snapshot_cache.py
++++ b/src/core/dirty_snapshot_cache.py
+@@ -2,7 +2,11 @@
+ 
+ from __future__ import annotations
+ 
+-from typing import Generic, TypeVar
++from collections.abc import Iterator
++from typing import TYPE_CHECKING, Generic, TypeVar
++
++if TYPE_CHECKING:
++    from src.core.network import NeuralNetwork
+ 
+ _T = TypeVar("_T", int, tuple[int, int])
+ 
+@@ -25,3 +29,41 @@ class SortedSetSnapshot(Generic[_T]):
+             self._ordered = tuple(sorted(copied))
+             self._previous = copied
+         return self._ordered
++
++
++class OrderedDirtySet(set[_T]):
++    """Set semantics unchanged; provide cached sorted iteration to native sorted().
++
++    This is an experimental adapter, not a change to the locked Core. The native
++    sorted() still allocates its output list/tuple; TimSort gets an ordered stream.
++    Membership, any mutation, equality and copy are inherited from built-in set.
++    """
++
++    def __init__(self, values: set[_T]) -> None:
++        super().__init__(values)
++        self._snapshot = SortedSetSnapshot[_T]()
++
++    def __iter__(self) -> Iterator[_T]:
++        return iter(self._snapshot.snapshot(self))
++
++
++def set_dirty_ordering(net: NeuralNetwork, enabled: bool) -> None:
++    """Explicit benchmark-only adapter; not persisted and off by default."""
++    if type(enabled) is not bool:
++        raise TypeError("enabled must be boolean")
++    # The locked native network keeps exactly these two set objects and consumes
++    # them exclusively through add() and sorted(). No global monkeypatch.
++    n = net._dirty_neuron_ids  # pyright: ignore[reportPrivateUsage]
++    s = net._dirty_synapse_ids  # pyright: ignore[reportPrivateUsage]
++    if enabled:
++        if not isinstance(n, OrderedDirtySet):
++            ordered_n = OrderedDirtySet(n)
++            net._dirty_neuron_ids = ordered_n  # pyright: ignore[reportPrivateUsage]
++        if not isinstance(s, OrderedDirtySet):
++            ordered_s = OrderedDirtySet(s)
++            net._dirty_synapse_ids = ordered_s  # pyright: ignore[reportPrivateUsage]
++    else:
++        if isinstance(n, OrderedDirtySet):
++            net._dirty_neuron_ids = n.copy()  # pyright: ignore[reportPrivateUsage]
++        if isinstance(s, OrderedDirtySet):
++            net._dirty_synapse_ids = s.copy()  # pyright: ignore[reportPrivateUsage]
+diff --git a/src/core/network.py b/src/core/network.py
+index 8f2ad787..090d5e0c 100644
+--- a/src/core/network.py
++++ b/src/core/network.py
+@@ -24,7 +24,6 @@ from collections.abc import Callable
+ from dataclasses import dataclass, field
+ from typing import Any, cast
+ 
+-from .dirty_snapshot_cache import SortedSetSnapshot
+ from .neuron import Neuron, NeuronConfig, NeuronType, create_neuron
+ from .spatial_index import (
+     DIM_NAMES,
+@@ -344,37 +343,6 @@ class NeuralNetwork:
+         self._step_count = 0
+         self._dirty_neuron_ids: set[int] = set()
+         self._dirty_synapse_ids: set[tuple[int, int]] = set()
+-        self._dirty_neuron_snapshot: SortedSetSnapshot[int] | None = None
+-        self._dirty_synapse_snapshot: SortedSetSnapshot[tuple[int, int]] | None = None
+-
+-    def set_dirty_snapshot_cache(self, enabled: bool) -> None:
+-        """Opt-in experimental memoization of identical dirty-set snapshots.
+-
+-        This changes neither logical state nor the set of pending dirty IDs.
+-        The cache is intentionally not persisted and is off by default.
+-        """
+-        if type(enabled) is not bool:
+-            raise TypeError("enabled must be boolean")
+-        self._dirty_neuron_snapshot = SortedSetSnapshot[int]() if enabled else None
+-        self._dirty_synapse_snapshot = (
+-            SortedSetSnapshot[tuple[int, int]]() if enabled else None
+-        )
+-
+-    def _snapshot_dirty_neurons(self) -> tuple[int, ...]:
+-        cache = self._dirty_neuron_snapshot
+-        return (
+-            cache.snapshot(self._dirty_neuron_ids)
+-            if cache is not None
+-            else tuple(sorted(self._dirty_neuron_ids))
+-        )
+-
+-    def _snapshot_dirty_synapses(self) -> tuple[tuple[int, int], ...]:
+-        cache = self._dirty_synapse_snapshot
+-        return (
+-            cache.snapshot(self._dirty_synapse_ids)
+-            if cache is not None
+-            else tuple(sorted(self._dirty_synapse_ids))
+-        )
+ 
+     # ========================================================================
+     # Configuration Access
+@@ -965,8 +933,8 @@ class NeuralNetwork:
+             core_step_ms=elapsed,
+             neuron_activity=neuron_activity,
+             total_synapses=self._synapse_count,
+-            dirty_neuron_ids=self._snapshot_dirty_neurons(),
+-            dirty_synapse_ids=self._snapshot_dirty_synapses(),
++            dirty_neuron_ids=tuple(sorted(self._dirty_neuron_ids)),
++            dirty_synapse_ids=tuple(sorted(self._dirty_synapse_ids)),
+         )
+ 
+         # 8. Run post-step hooks
+diff --git a/src/research/tier50_cache_comparison_plan.py b/src/research/tier50_cache_comparison_plan.py
+index c746e92b..e0d0201a 100644
+--- a/src/research/tier50_cache_comparison_plan.py
++++ b/src/research/tier50_cache_comparison_plan.py
+@@ -6,12 +6,12 @@ from typing import Any
+ 
+ from src.research import tier50_cpu_latency_plan as base
+ 
+-SEEDS = (42301, 42302, 42303)
++SEEDS = (42401, 42402, 42403)
+ SIZES = (5000, 10000)
+ MODES = ("off", "on")
+ REPEATS = (0, 1)
+ CHECKPOINT_TICKS = (0, 32, 96, 160, 224, 288)
+-SCHEMA = "MHRN_TIER50_DIRTY_CACHE_PAIRED_V1"
++SCHEMA = "MHRN_TIER50_DIRTY_ORDERED_ADAPTER_PAIRED_V2"
+ 
+ 
+ def order(seed: int, repeat: int) -> tuple[str, str]:
+@@ -24,6 +24,7 @@ def protocol() -> dict[str, Any]:
+     return {
+         "schema": SCHEMA,
+         "classification": "PROSPECTIVE_ENGINEERING_OPTIMIZATION_NOT_EVID",
++        "implementation": "OrderedDirtySet adapter; native locked core unchanged, native sorted still allocates, no global monkeypatch. V1 QA rejected before freeze; no V1 measurements.",
+         "seeds": list(SEEDS),
+         "sizes": list(SIZES),
+         "repeats": list(REPEATS),
+diff --git a/src/research/tier50_cache_comparison_runner.py b/src/research/tier50_cache_comparison_runner.py
+index a567f29a..814e557e 100644
+--- a/src/research/tier50_cache_comparison_runner.py
++++ b/src/research/tier50_cache_comparison_runner.py
+@@ -17,6 +17,7 @@ from typing import Any
+ import psutil
+ import yaml
+ 
++from src.core.dirty_snapshot_cache import set_dirty_ordering
+ from src.core.network import NeuralNetwork
+ from src.core.synapse import SynapseConfig
+ from src.research import d03_gain_diagnostic as d03
+@@ -29,7 +30,7 @@ from src.research.d01_topology_transfer_runner import require
+ from src.research.empirical_evaluation import build_empirical_network
+ 
+ ROOT = Path(__file__).resolve().parents[2]
+-PLAN_SHA = "c128f3ed32b82406a637171eaca0a7cf238822bc359d0bed0bda5cb91ad37078"
++PLAN_SHA = "28246b743018b94c692fcad9e7cd130487b61a0a33ae897632c84a5c522ce490"
+ SOURCE_PATHS = (
+     "src/core/network.py",
+     "src/core/dirty_snapshot_cache.py",
+@@ -131,7 +132,7 @@ def build(seed: int, n: int, enabled: bool) -> tuple[NeuralNetwork, list[int]]:
+         net.synapse_count == 4 * n and len(net.neurons) == n and net.debug_invariants,
+         "invalid graph or debug configuration",
+     )
+-    net.set_dirty_snapshot_cache(enabled)
++    set_dirty_ordering(net, enabled)
+     return net, random.Random(seed).sample(ids, 8)
+ 
+ 
+diff --git a/tests/test_dirty_snapshot_cache.py b/tests/test_dirty_snapshot_cache.py
+index f9e79337..bd0bcd4a 100644
+--- a/tests/test_dirty_snapshot_cache.py
++++ b/tests/test_dirty_snapshot_cache.py
+@@ -2,7 +2,11 @@
+ 
+ import random
+ 
+-from src.core.dirty_snapshot_cache import SortedSetSnapshot
++from src.core.dirty_snapshot_cache import (
++    OrderedDirtySet,
++    SortedSetSnapshot,
++    set_dirty_ordering,
++)
+ from src.core.network import NeuralNetwork
+ from src.research.canonical_state import canonical_state_digest
+ 
+@@ -20,6 +24,17 @@ def test_exact_sorted_snapshot_same_size_and_clear() -> None:
+     assert cache.snapshot(dirty) == ()
+     dirty.update((5, 1, 4))
+     assert cache.snapshot(dirty) == second
++    ordered = OrderedDirtySet[int]({3, 5, 1})
++    assert list(ordered) == [1, 3, 5] and sorted(ordered) == [1, 3, 5]
++    ordered.remove(3)
++    ordered.add(4)
++    assert (
++        list(ordered) == [1, 4, 5]
++        and ordered == {1, 4, 5}
++        and type(ordered.copy()) is set
++    )
++    ordered.clear()
++    assert list(ordered) == []
+ 
+ 
+ def test_dirty_cache_native_state_and_step_parity() -> None:
+@@ -33,7 +48,7 @@ def test_dirty_cache_native_state_and_step_parity() -> None:
+         ids = [n.add_neuron((i, 0, 0, 0, 0)) for i in range(8)]
+         for i, k in enumerate(ids):
+             n.connect(k, ids[(i + 1) % 8], 20.0, 1)
+-        n.set_dirty_snapshot_cache(enabled)
++        set_dirty_ordering(n, enabled)
+         return n, ids
+ 
+     a, aa = make(False)
+@@ -59,5 +74,5 @@ def test_dirty_cache_native_state_and_step_parity() -> None:
+             a._dirty_synapse_ids.clear()  # pyright: ignore[reportPrivateUsage]
+             b._dirty_neuron_ids.clear()  # pyright: ignore[reportPrivateUsage]
+             b._dirty_synapse_ids.clear()  # pyright: ignore[reportPrivateUsage]
+-    b.set_dirty_snapshot_cache(False)
++    set_dirty_ordering(b, False)
+     assert canonical_state_digest(a) == canonical_state_digest(b)

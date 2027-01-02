@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "C:\Users\T_hei\MHRN-Alpha7-Git-QA-20270101\overnight-qa-20270101\tier50-cache-queue-5f7956ea.py", line 23, in <module>
+    execute('pytest-tier50-cache-5f7956ea',['-m','pytest','-q','tests',f'--junitxml={junit}'],1000)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\T_hei\MHRN-Alpha7-Git-QA-20270101\overnight-qa-20270101\tier50-cache-queue-5f7956ea.py", line 13, in execute
+    if result.returncode:raise RuntimeError(f'{name} exit={result.returncode}')
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: pytest-tier50-cache-5f7956ea exit=1

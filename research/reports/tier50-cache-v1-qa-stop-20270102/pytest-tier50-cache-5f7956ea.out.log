@@ -1,0 +1,542 @@
+........................................................................ [  2%]
+.............................s.................................F..F..... [  4%]
+........................................................................ [  7%]
+........................................................................ [  9%]
+........................................................................ [ 11%]
+...................................................s...s................ [ 14%]
+.........ss............................................................. [ 16%]
+........................................................................ [ 18%]
+........................................................................ [ 21%]
+........................................................................ [ 23%]
+.......................................s................................ [ 25%]
+........................................................................ [ 28%]
+........................................................................ [ 30%]
+........................................................................ [ 32%]
+.......................................................s................ [ 35%]
+.s.......................................s......ss...................... [ 37%]
+........................................................................ [ 39%]
+........................................................................ [ 42%]
+........................................................................ [ 44%]
+...............................................................s........ [ 46%]
+........................................................................ [ 49%]
+........................................................................ [ 51%]
+........................................................................ [ 53%]
+..................................................s........s.s....s.s... [ 56%]
+..s..................................................................... [ 58%]
+........................................................................ [ 61%]
+.............................................sss......ss.ssssssss.ss.... [ 63%]
+.........................................................ss............. [ 65%]
+......s....s.....ssssss.s...........ssssssssssss.s.....................s [ 68%]
+ssssssssss.......................FF..................................... [ 70%]
+........................................................................ [ 72%]
+........................................................................ [ 75%]
+........................................................................ [ 77%]
+....FFF..FFFF.......s..s.s.............................................. [ 79%]
+........................................................................ [ 82%]
+.................sss.................................................... [ 84%]
+.FFF.................................................................... [ 86%]
+........................................................................ [ 89%]
+........................................................................ [ 91%]
+........................................................................ [ 93%]
+........................................................................ [ 96%]
+........................................s............................... [ 98%]
+...........................................                              [100%]
+================================== FAILURES ===================================
+__________________ test_locked_fixture_rejects_source_drift ___________________
+
+tmp_path = WindowsPath('C:/Users/T_hei/AppData/Local/Temp/pytest-of-T_hei/pytest-7317/test_locked_fixture_rejects_so0')
+
+    def test_locked_fixture_rejects_source_drift(tmp_path) -> None:
+        manifest = load_manifest()
+        for source in manifest["source_sha256"]:
+            target = tmp_path / source
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes((MANIFEST.parents[3] / source).read_bytes())
+>       verify_locked_sources(manifest, tmp_path)
+
+tests\test_brian2_reference_benchmark.py:43: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+manifest = {'schema_version': 1, 'workload_id': 'stage1-brian2-engineering-v1', 'classification': 'ENGINEERING_FIXTURE', 'framework': {'name': 'Brian2', 'version': '2.10.1', 'target': 'numpy'}, ...}
+root = WindowsPath('C:/Users/T_hei/AppData/Local/Temp/pytest-of-T_hei/pytest-7317/test_locked_fixture_rejects_so0')
+
+    def verify_locked_sources(manifest: dict[str, Any], root: Path = ROOT) -> None:
+        """Reject drift in the selected fixture implementations before execution."""
+        for path, expected in manifest["source_sha256"].items():
+            content = (root / path).read_text(encoding="utf-8").encode("utf-8")
+            if hashlib.sha256(content).hexdigest() != expected:
+>               raise ValueError(f"locked fixture source changed: {path}")
+E               ValueError: locked fixture source changed: src/core/network.py
+
+scripts\benchmark_brian2_reference.py:51: ValueError
+_______________ test_real_brian2_fixtures_are_engineering_only ________________
+
+    def test_real_brian2_fixtures_are_engineering_only() -> None:
+        pytest.importorskip("brian2")
+>       result = run_benchmark()
+                 ^^^^^^^^^^^^^^^
+
+tests\test_brian2_reference_benchmark.py:99: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+scripts\benchmark_brian2_reference.py:137: in run_benchmark
+    verify_locked_sources(manifest)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+manifest = {'schema_version': 1, 'workload_id': 'stage1-brian2-engineering-v1', 'classification': 'ENGINEERING_FIXTURE', 'framework': {'name': 'Brian2', 'version': '2.10.1', 'target': 'numpy'}, ...}
+root = WindowsPath('C:/Users/T_hei/MHRN-Alpha7-Git-QA-20270101/tier50-dirty-snapshot-cache-20270102')
+
+    def verify_locked_sources(manifest: dict[str, Any], root: Path = ROOT) -> None:
+        """Reject drift in the selected fixture implementations before execution."""
+        for path, expected in manifest["source_sha256"].items():
+            content = (root / path).read_text(encoding="utf-8").encode("utf-8")
+            if hashlib.sha256(content).hexdigest() != expected:
+>               raise ValueError(f"locked fixture source changed: {path}")
+E               ValueError: locked fixture source changed: src/core/network.py
+
+scripts\benchmark_brian2_reference.py:51: ValueError
+____________ test_prepare_report_is_engineering_only_and_bindable _____________
+
+    def test_prepare_report_is_engineering_only_and_bindable() -> None:
+>       report = prepare_report()
+                 ^^^^^^^^^^^^^^^^
+
+tests\test_prepare_simulator_benchmark_suite.py:48: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+scripts\prepare_simulator_benchmark_suite.py:108: in prepare_report
+    verify_locked_sources(fixture)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+manifest = {'schema_version': 1, 'workload_id': 'stage1-brian2-engineering-v1', 'classification': 'ENGINEERING_FIXTURE', 'framework': {'name': 'Brian2', 'version': '2.10.1', 'target': 'numpy'}, ...}
+root = WindowsPath('C:/Users/T_hei/MHRN-Alpha7-Git-QA-20270101/tier50-dirty-snapshot-cache-20270102')
+
+    def verify_locked_sources(manifest: dict[str, Any], root: Path = ROOT) -> None:
+        """Reject drift in the selected fixture implementations before execution."""
+        for path, expected in manifest["source_sha256"].items():
+            content = (root / path).read_text(encoding="utf-8").encode("utf-8")
+            if hashlib.sha256(content).hexdigest() != expected:
+>               raise ValueError(f"locked fixture source changed: {path}")
+E               ValueError: locked fixture source changed: src/core/network.py
+
+scripts\benchmark_brian2_reference.py:51: ValueError
+__________________ test_prepare_binds_actual_manifest_bytes ___________________
+
+tmp_path = WindowsPath('C:/Users/T_hei/AppData/Local/Temp/pytest-of-T_hei/pytest-7317/test_prepare_binds_actual_mani0')
+
+    def test_prepare_binds_actual_manifest_bytes(tmp_path) -> None:
+        alternate = tmp_path / "manifest.json"
+        alternate.write_text(json.dumps(load_manifest()), encoding="utf-8")
+>       report = prepare_report(alternate)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_prepare_simulator_benchmark_suite.py:63: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+scripts\prepare_simulator_benchmark_suite.py:108: in prepare_report
+    verify_locked_sources(fixture)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+manifest = {'schema_version': 1, 'workload_id': 'stage1-brian2-engineering-v1', 'classification': 'ENGINEERING_FIXTURE', 'framework': {'name': 'Brian2', 'version': '2.10.1', 'target': 'numpy'}, ...}
+root = WindowsPath('C:/Users/T_hei/MHRN-Alpha7-Git-QA-20270101/tier50-dirty-snapshot-cache-20270102')
+
+    def verify_locked_sources(manifest: dict[str, Any], root: Path = ROOT) -> None:
+        """Reject drift in the selected fixture implementations before execution."""
+        for path, expected in manifest["source_sha256"].items():
+            content = (root / path).read_text(encoding="utf-8").encode("utf-8")
+            if hashlib.sha256(content).hexdigest() != expected:
+>               raise ValueError(f"locked fixture source changed: {path}")
+E               ValueError: locked fixture source changed: src/core/network.py
+
+scripts\benchmark_brian2_reference.py:51: ValueError
+____ test_bounded_workloads_run_with_locked_parameters[bounded_recurrent] _____
+
+workload = 'bounded_recurrent'
+
+    @pytest.mark.parametrize("workload", runner.RUNNABLE_WORKLOADS)
+    def test_bounded_workloads_run_with_locked_parameters(workload: str) -> None:
+>       report = runner.run_workload(workload)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_run_early_simulator_benchmarks.py:14: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+scripts\run_early_simulator_benchmarks.py:112: in run_workload
+    preparation = prepare_report(manifest_path)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts\prepare_simulator_benchmark_suite.py:108: in prepare_report
+    verify_locked_sources(fixture)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+manifest = {'schema_version': 1, 'workload_id': 'stage1-brian2-engineering-v1', 'classification': 'ENGINEERING_FIXTURE', 'framework': {'name': 'Brian2', 'version': '2.10.1', 'target': 'numpy'}, ...}
+root = WindowsPath('C:/Users/T_hei/MHRN-Alpha7-Git-QA-20270101/tier50-dirty-snapshot-cache-20270102')
+
+    def verify_locked_sources(manifest: dict[str, Any], root: Path = ROOT) -> None:
+        """Reject drift in the selected fixture implementations before execution."""
+        for path, expected in manifest["source_sha256"].items():
+            content = (root / path).read_text(encoding="utf-8").encode("utf-8")
+            if hashlib.sha256(content).hexdigest() != expected:
+>               raise ValueError(f"locked fixture source changed: {path}")
+E               ValueError: locked fixture source changed: src/core/network.py
+
+scripts\benchmark_brian2_reference.py:51: ValueError
+_ test_bounded_workloads_run_with_locked_parameters[bounded_plastic_network] __
+
+workload = 'bounded_plastic_network'
+
+    @pytest.mark.parametrize("workload", runner.RUNNABLE_WORKLOADS)
+    def test_bounded_workloads_run_with_locked_parameters(workload: str) -> None:
+>       report = runner.run_workload(workload)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_run_early_simulator_benchmarks.py:14: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+scripts\run_early_simulator_benchmarks.py:112: in run_workload
+    preparation = prepare_report(manifest_path)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts\prepare_simulator_benchmark_suite.py:108: in prepare_report
+    verify_locked_sources(fixture)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+manifest = {'schema_version': 1, 'workload_id': 'stage1-brian2-engineering-v1', 'classification': 'ENGINEERING_FIXTURE', 'framework': {'name': 'Brian2', 'version': '2.10.1', 'target': 'numpy'}, ...}
+root = WindowsPath('C:/Users/T_hei/MHRN-Alpha7-Git-QA-20270101/tier50-dirty-snapshot-cache-20270102')
+
+    def verify_locked_sources(manifest: dict[str, Any], root: Path = ROOT) -> None:
+        """Reject drift in the selected fixture implementations before execution."""
+        for path, expected in manifest["source_sha256"].items():
+            content = (root / path).read_text(encoding="utf-8").encode("utf-8")
+            if hashlib.sha256(content).hexdigest() != expected:
+>               raise ValueError(f"locked fixture source changed: {path}")
+E               ValueError: locked fixture source changed: src/core/network.py
+
+scripts\benchmark_brian2_reference.py:51: ValueError
+_ test_bounded_workloads_run_with_locked_parameters[bounded_plastic_network_learning_on] _
+
+workload = 'bounded_plastic_network_learning_on'
+
+    @pytest.mark.parametrize("workload", runner.RUNNABLE_WORKLOADS)
+    def test_bounded_workloads_run_with_locked_parameters(workload: str) -> None:
+>       report = runner.run_workload(workload)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_run_early_simulator_benchmarks.py:14: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+scripts\run_early_simulator_benchmarks.py:112: in run_workload
+    preparation = prepare_report(manifest_path)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts\prepare_simulator_benchmark_suite.py:108: in prepare_report
+    verify_locked_sources(fixture)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+manifest = {'schema_version': 1, 'workload_id': 'stage1-brian2-engineering-v1', 'classification': 'ENGINEERING_FIXTURE', 'framework': {'name': 'Brian2', 'version': '2.10.1', 'target': 'numpy'}, ...}
+root = WindowsPath('C:/Users/T_hei/MHRN-Alpha7-Git-QA-20270101/tier50-dirty-snapshot-cache-20270102')
+
+    def verify_locked_sources(manifest: dict[str, Any], root: Path = ROOT) -> None:
+        """Reject drift in the selected fixture implementations before execution."""
+        for path, expected in manifest["source_sha256"].items():
+            content = (root / path).read_text(encoding="utf-8").encode("utf-8")
+            if hashlib.sha256(content).hexdigest() != expected:
+>               raise ValueError(f"locked fixture source changed: {path}")
+E               ValueError: locked fixture source changed: src/core/network.py
+
+scripts\benchmark_brian2_reference.py:51: ValueError
+__________ test_failed_plastic_invariant_is_not_reported_as_success ___________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000024561479080>
+
+    def test_failed_plastic_invariant_is_not_reported_as_success(monkeypatch) -> None:
+        original = runner.run_benchmark
+    
+        def failed_benchmark(**kwargs):
+            result = original(**kwargs)
+            result["numeric_stability_passed"] = False
+            return result
+    
+        monkeypatch.setattr(runner, "run_benchmark", failed_benchmark)
+>       report = runner.run_workload("bounded_plastic_network")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_run_early_simulator_benchmarks.py:61: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+scripts\run_early_simulator_benchmarks.py:112: in run_workload
+    preparation = prepare_report(manifest_path)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts\prepare_simulator_benchmark_suite.py:108: in prepare_report
+    verify_locked_sources(fixture)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+manifest = {'schema_version': 1, 'workload_id': 'stage1-brian2-engineering-v1', 'classification': 'ENGINEERING_FIXTURE', 'framework': {'name': 'Brian2', 'version': '2.10.1', 'target': 'numpy'}, ...}
+root = WindowsPath('C:/Users/T_hei/MHRN-Alpha7-Git-QA-20270101/tier50-dirty-snapshot-cache-20270102')
+
+    def verify_locked_sources(manifest: dict[str, Any], root: Path = ROOT) -> None:
+        """Reject drift in the selected fixture implementations before execution."""
+        for path, expected in manifest["source_sha256"].items():
+            content = (root / path).read_text(encoding="utf-8").encode("utf-8")
+            if hashlib.sha256(content).hexdigest() != expected:
+>               raise ValueError(f"locked fixture source changed: {path}")
+E               ValueError: locked fixture source changed: src/core/network.py
+
+scripts\benchmark_brian2_reference.py:51: ValueError
+_ test_learning_on_and_off_share_the_declared_topology_and_differ_in_updates __
+
+    def test_learning_on_and_off_share_the_declared_topology_and_differ_in_updates() -> (
+        None
+    ):
+>       off = runner.run_workload("bounded_plastic_network")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_run_early_simulator_benchmarks.py:69: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+scripts\run_early_simulator_benchmarks.py:112: in run_workload
+    preparation = prepare_report(manifest_path)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts\prepare_simulator_benchmark_suite.py:108: in prepare_report
+    verify_locked_sources(fixture)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+manifest = {'schema_version': 1, 'workload_id': 'stage1-brian2-engineering-v1', 'classification': 'ENGINEERING_FIXTURE', 'framework': {'name': 'Brian2', 'version': '2.10.1', 'target': 'numpy'}, ...}
+root = WindowsPath('C:/Users/T_hei/MHRN-Alpha7-Git-QA-20270101/tier50-dirty-snapshot-cache-20270102')
+
+    def verify_locked_sources(manifest: dict[str, Any], root: Path = ROOT) -> None:
+        """Reject drift in the selected fixture implementations before execution."""
+        for path, expected in manifest["source_sha256"].items():
+            content = (root / path).read_text(encoding="utf-8").encode("utf-8")
+            if hashlib.sha256(content).hexdigest() != expected:
+>               raise ValueError(f"locked fixture source changed: {path}")
+E               ValueError: locked fixture source changed: src/core/network.py
+
+scripts\benchmark_brian2_reference.py:51: ValueError
+_________ test_learning_on_without_updates_is_not_reported_as_success _________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000245841560B0>
+
+    def test_learning_on_without_updates_is_not_reported_as_success(monkeypatch) -> None:
+        original = runner.run_benchmark
+    
+        def failed_benchmark(**kwargs):
+            result = original(**kwargs)
+            result["learning_stats"]["reward_weight_updates"] = 0
+            return result
+    
+        monkeypatch.setattr(runner, "run_benchmark", failed_benchmark)
+>       report = runner.run_workload("bounded_plastic_network_learning_on")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_run_early_simulator_benchmarks.py:96: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+scripts\run_early_simulator_benchmarks.py:112: in run_workload
+    preparation = prepare_report(manifest_path)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts\prepare_simulator_benchmark_suite.py:108: in prepare_report
+    verify_locked_sources(fixture)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+manifest = {'schema_version': 1, 'workload_id': 'stage1-brian2-engineering-v1', 'classification': 'ENGINEERING_FIXTURE', 'framework': {'name': 'Brian2', 'version': '2.10.1', 'target': 'numpy'}, ...}
+root = WindowsPath('C:/Users/T_hei/MHRN-Alpha7-Git-QA-20270101/tier50-dirty-snapshot-cache-20270102')
+
+    def verify_locked_sources(manifest: dict[str, Any], root: Path = ROOT) -> None:
+        """Reject drift in the selected fixture implementations before execution."""
+        for path, expected in manifest["source_sha256"].items():
+            content = (root / path).read_text(encoding="utf-8").encode("utf-8")
+            if hashlib.sha256(content).hexdigest() != expected:
+>               raise ValueError(f"locked fixture source changed: {path}")
+E               ValueError: locked fixture source changed: src/core/network.py
+
+scripts\benchmark_brian2_reference.py:51: ValueError
+__________________ test_missing_required_metrics_fail_closed __________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000024584157C40>
+
+    def test_missing_required_metrics_fail_closed(monkeypatch) -> None:
+        monkeypatch.setattr(runner, "run_tier", lambda *_: {})
+>       with pytest.raises(ValueError, match="missing required metrics"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'missing required metrics'
+E         Actual message: 'locked fixture source changed: src/core/network.py'
+
+tests\test_run_early_simulator_benchmarks.py:103: AssertionError
+_____________ test_sparse_preflight_default_performs_no_execution _____________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000245614CA040>
+
+    def test_sparse_preflight_default_performs_no_execution(
+        monkeypatch: pytest.MonkeyPatch,
+    ) -> None:
+        monkeypatch.setattr(
+            sparse.psutil, "virtual_memory", lambda: SimpleNamespace(available=16 * 1024**3)
+        )
+        monkeypatch.setattr(sparse, "run_tier", lambda *_: pytest.fail("must not execute"))
+>       report = sparse.run_sparse_tier(5000, memory_budget_bytes=2 * 1024**3)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_sparse_simulator_candidate.py:18: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+scripts\run_sparse_simulator_benchmark.py:30: in run_sparse_tier
+    preparation = prepare_report(MANIFEST)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^
+scripts\prepare_simulator_benchmark_suite.py:108: in prepare_report
+    verify_locked_sources(fixture)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+manifest = {'schema_version': 1, 'workload_id': 'stage1-brian2-engineering-v1', 'classification': 'ENGINEERING_FIXTURE', 'framework': {'name': 'Brian2', 'version': '2.10.1', 'target': 'numpy'}, ...}
+root = WindowsPath('C:/Users/T_hei/MHRN-Alpha7-Git-QA-20270101/tier50-dirty-snapshot-cache-20270102')
+
+    def verify_locked_sources(manifest: dict[str, Any], root: Path = ROOT) -> None:
+        """Reject drift in the selected fixture implementations before execution."""
+        for path, expected in manifest["source_sha256"].items():
+            content = (root / path).read_text(encoding="utf-8").encode("utf-8")
+            if hashlib.sha256(content).hexdigest() != expected:
+>               raise ValueError(f"locked fixture source changed: {path}")
+E               ValueError: locked fixture source changed: src/core/network.py
+
+scripts\benchmark_brian2_reference.py:51: ValueError
+_____________________ test_sparse_preflight_fails_closed ______________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000024584411320>
+
+    def test_sparse_preflight_fails_closed(monkeypatch: pytest.MonkeyPatch) -> None:
+        monkeypatch.setattr(
+            sparse.psutil, "virtual_memory", lambda: SimpleNamespace(available=2 * 1024**3)
+        )
+        monkeypatch.setattr(sparse, "run_tier", lambda *_: pytest.fail("must not execute"))
+>       report = sparse.run_sparse_tier(
+            100000, memory_budget_bytes=2 * 1024**3, execute=True
+        )
+
+tests\test_sparse_simulator_candidate.py:29: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+scripts\run_sparse_simulator_benchmark.py:30: in run_sparse_tier
+    preparation = prepare_report(MANIFEST)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^
+scripts\prepare_simulator_benchmark_suite.py:108: in prepare_report
+    verify_locked_sources(fixture)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+manifest = {'schema_version': 1, 'workload_id': 'stage1-brian2-engineering-v1', 'classification': 'ENGINEERING_FIXTURE', 'framework': {'name': 'Brian2', 'version': '2.10.1', 'target': 'numpy'}, ...}
+root = WindowsPath('C:/Users/T_hei/MHRN-Alpha7-Git-QA-20270101/tier50-dirty-snapshot-cache-20270102')
+
+    def verify_locked_sources(manifest: dict[str, Any], root: Path = ROOT) -> None:
+        """Reject drift in the selected fixture implementations before execution."""
+        for path, expected in manifest["source_sha256"].items():
+            content = (root / path).read_text(encoding="utf-8").encode("utf-8")
+            if hashlib.sha256(content).hexdigest() != expected:
+>               raise ValueError(f"locked fixture source changed: {path}")
+E               ValueError: locked fixture source changed: src/core/network.py
+
+scripts\benchmark_brian2_reference.py:51: ValueError
+___ test_sparse_executor_checks_exact_requested_tier_and_returns_no_science ___
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000024584413CB0>
+
+    def test_sparse_executor_checks_exact_requested_tier_and_returns_no_science(
+        monkeypatch: pytest.MonkeyPatch,
+    ) -> None:
+        monkeypatch.setattr(
+            sparse.psutil, "virtual_memory", lambda: SimpleNamespace(available=16 * 1024**3)
+        )
+    
+        def fake(tier: int, ticks: int, seed: int, edges: int) -> dict[str, Any]:
+            assert (tier, ticks, seed, edges) == (5000, 20, 42, 2)
+            return dict(
+                neurons=tier,
+                synapses=10000,
+                ticks=ticks,
+                build_seconds=0.1,
+                initialization_seconds=0.1,
+                simulation_only_seconds=0.2,
+                codegen_seconds=None,
+                neurons_per_second=100.0,
+                synapses_per_second=100.0,
+                python_peak_memory_bytes=1000,
+                semantic_parity="not_applicable_scaling_workload",
+            )
+    
+        monkeypatch.setattr(sparse, "run_tier", fake)
+>       report = sparse.run_sparse_tier(5000, memory_budget_bytes=2 * 1024**3, execute=True)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_sparse_simulator_candidate.py:61: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+scripts\run_sparse_simulator_benchmark.py:30: in run_sparse_tier
+    preparation = prepare_report(MANIFEST)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^
+scripts\prepare_simulator_benchmark_suite.py:108: in prepare_report
+    verify_locked_sources(fixture)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+manifest = {'schema_version': 1, 'workload_id': 'stage1-brian2-engineering-v1', 'classification': 'ENGINEERING_FIXTURE', 'framework': {'name': 'Brian2', 'version': '2.10.1', 'target': 'numpy'}, ...}
+root = WindowsPath('C:/Users/T_hei/MHRN-Alpha7-Git-QA-20270101/tier50-dirty-snapshot-cache-20270102')
+
+    def verify_locked_sources(manifest: dict[str, Any], root: Path = ROOT) -> None:
+        """Reject drift in the selected fixture implementations before execution."""
+        for path, expected in manifest["source_sha256"].items():
+            content = (root / path).read_text(encoding="utf-8").encode("utf-8")
+            if hashlib.sha256(content).hexdigest() != expected:
+>               raise ValueError(f"locked fixture source changed: {path}")
+E               ValueError: locked fixture source changed: src/core/network.py
+
+scripts\benchmark_brian2_reference.py:51: ValueError
+============================== warnings summary ===============================
+tests/test_embedding_jobs.py::test_analysis_job_persists_method_and_provenance[umap]
+  F:\MHRN-runtime-20261230\Lib\site-packages\umap\umap_.py:4925: FutureWarning: compatibility_layout was not set, so UMAP is using the legacy (0.5.x) nearest-neighbor, initialization and layout pipeline. In a future release the default will change to compatibility_layout=False, which uses recursive initialization and the Adam optimizer and produces different embeddings. Set compatibility_layout=True to keep the current behavior and silence this warning, or compatibility_layout=False (or optimizer='adam') to adopt the new behavior now.
+    self.fit(X, y, ensure_all_finite, **kwargs)
+
+tests/test_embedding_jobs.py::test_analysis_job_persists_method_and_provenance[umap]
+  F:\MHRN-runtime-20261230\Lib\site-packages\umap\umap_.py:3774: UserWarning: n_jobs value -1 overridden to 1 by setting random_state. Use no seed for parallelism.
+    warn(
+
+tests/test_restricted_brian2_candidate.py: 26 warnings
+  F:\MHRN-runtime-20261230\Lib\site-packages\brian2\parsing\statements.py:51: PyparsingDeprecationWarning: 'parseAll' argument is deprecated, use 'parse_all'
+    parsed = STATEMENT.parse_string(code, parseAll=True)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+SKIPPED [1] tests\test_b5d_storage.py:380: set BRAIN5D_RUN_LARGE_STORAGE_TEST=1 for the 50k storage smoke test
+SKIPPED [1] tests\test_cuda_wave4_backend.py:206: opt-in physical CUDA test
+SKIPPED [1] tests\test_cuda_wave4_backend.py:302: opt-in physical CUDA cross-backend acceptance
+SKIPPED [1] tests\test_cuda_wave4_backend.py:426: opt-in physical CUDA cross-backend acceptance
+SKIPPED [1] tests\test_cuda_wave4_backend.py:450: opt-in physical CUDA cross-backend acceptance
+SKIPPED [1] tests\test_delta_journal.py:120: set BRAIN5D_RUN_LARGE_STORAGE_TESTS=1 to enable
+SKIPPED [1] tests\test_file_rendering.py:199: Host does not permit creating test symlinks
+SKIPPED [1] tests\test_file_rendering.py:510: Host cannot create symlinks
+SKIPPED [1] tests\test_frozen_environment_backend_adapter.py:123: opt-in physical CUDA FE-3 acceptance
+SKIPPED [1] tests\test_frozen_environment_backend_adapter.py:287: opt-in physical CUDA FE-3 acceptance
+SKIPPED [1] tests\test_frozen_environment_backend_adapter.py:306: opt-in physical CUDA FE-3 reward acceptance
+SKIPPED [1] tests\test_isolated_experiment_authorization.py:101: filesystem does not support symlinks
+SKIPPED [1] tests\test_neural_io_contracts.py:155: opt-in physical CUDA test
+SKIPPED [2] tests\test_neural_io_contracts.py:273: opt-in physical CUDA test
+SKIPPED [2] tests\test_neural_io_contracts.py:420: opt-in physical CUDA test
+SKIPPED [1] tests\test_neural_io_contracts.py:549: opt-in physical CUDA test
+SKIPPED [3] tests\test_playground_cuda_builder.py:58: opt-in physical CUDA test
+SKIPPED [2] tests\test_playground_cuda_builder_synapses.py:51: opt-in physical CUDA test
+SKIPPED [1] tests\test_playground_cuda_builder_synapses.py:172: opt-in physical CUDA test
+SKIPPED [7] tests\test_playground_cuda_builder_synapses.py:272: opt-in physical CUDA test
+SKIPPED [1] tests\test_playground_cuda_delay_queue.py:78: opt-in physical CUDA test
+SKIPPED [1] tests\test_playground_cuda_delay_queue.py:127: opt-in physical CUDA test
+SKIPPED [1] tests\test_playground_cuda_feedback_history.py:67: opt-in physical CUDA test
+SKIPPED [1] tests\test_playground_cuda_feedback_history.py:141: opt-in physical CUDA test
+SKIPPED [1] tests\test_playground_cuda_neuron_traces.py:78: opt-in physical CUDA test
+SKIPPED [1] tests\test_playground_cuda_pan_state.py:62: opt-in physical CUDA test
+SKIPPED [3] tests\test_playground_cuda_pan_state.py:168: opt-in physical CUDA test
+SKIPPED [3] tests\test_playground_cuda_pan_state.py:210: opt-in physical CUDA test
+SKIPPED [1] tests\test_playground_cuda_pan_state.py:279: opt-in physical CUDA test
+SKIPPED [12] tests\test_playground_cuda_plasticity.py:122: opt-in physical CUDA test
+SKIPPED [1] tests\test_playground_cuda_plasticity.py:178: opt-in physical CUDA test
+SKIPPED [8] tests\test_playground_cuda_recurrent.py:134: opt-in physical CUDA test
+SKIPPED [3] tests\test_playground_cuda_recurrent.py:151: opt-in physical CUDA test
+SKIPPED [1] tests\test_runtime_bundle.py:245: opt-in physical CUDA test
+SKIPPED [2] tests\test_runtime_bundle.py:324: opt-in physical CUDA test
+SKIPPED [3] tests\test_single_listener_linux_parser.py:109: /proc filesystem not available on this platform
+SKIPPED [1] tests\test_verification_publish_scope.py:110: This host does not permit symbolic link creation
+FAILED tests/test_brian2_reference_benchmark.py::test_locked_fixture_rejects_source_drift
+FAILED tests/test_brian2_reference_benchmark.py::test_real_brian2_fixtures_are_engineering_only
+FAILED tests/test_prepare_simulator_benchmark_suite.py::test_prepare_report_is_engineering_only_and_bindable
+FAILED tests/test_prepare_simulator_benchmark_suite.py::test_prepare_binds_actual_manifest_bytes
+FAILED tests/test_run_early_simulator_benchmarks.py::test_bounded_workloads_run_with_locked_parameters[bounded_recurrent]
+FAILED tests/test_run_early_simulator_benchmarks.py::test_bounded_workloads_run_with_locked_parameters[bounded_plastic_network]
+FAILED tests/test_run_early_simulator_benchmarks.py::test_bounded_workloads_run_with_locked_parameters[bounded_plastic_network_learning_on]
+FAILED tests/test_run_early_simulator_benchmarks.py::test_failed_plastic_invariant_is_not_reported_as_success
+FAILED tests/test_run_early_simulator_benchmarks.py::test_learning_on_and_off_share_the_declared_topology_and_differ_in_updates
+FAILED tests/test_run_early_simulator_benchmarks.py::test_learning_on_without_updates_is_not_reported_as_success
+FAILED tests/test_run_early_simulator_benchmarks.py::test_missing_required_metrics_fail_closed
+FAILED tests/test_sparse_simulator_candidate.py::test_sparse_preflight_default_performs_no_execution
+FAILED tests/test_sparse_simulator_candidate.py::test_sparse_preflight_fails_closed
+FAILED tests/test_sparse_simulator_candidate.py::test_sparse_executor_checks_exact_requested_tier_and_returns_no_science
+14 failed, 2978 passed, 75 skipped, 28 warnings in 308.58s (0:05:08)

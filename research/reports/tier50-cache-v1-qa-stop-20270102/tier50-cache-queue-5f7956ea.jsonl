@@ -1,0 +1,2 @@
+{"stage": "pytest-tier50-cache-5f7956ea", "status": "started", "detail": "", "utc": "2027-01-02T05:36:59.978923+00:00"}
+{"stage": "queue", "status": "failed", "detail": "RuntimeError('pytest-tier50-cache-5f7956ea exit=1')", "utc": "2027-01-02T05:42:10.120323+00:00"}
