@@ -22,10 +22,10 @@ pipeline_tag: reinforcement-learning
 
 MHRN is an experimental research framework for recurrent spiking neural networks, plasticity, self-organization, embodiment, memory and world-model mechanisms with explicit provenance and evidence boundaries.
 
-This Hugging Face repository is an **automatically generated mirror** of the canonical GitHub `main` branch:
+This Hugging Face repository is a **rolling discovery mirror**. Check `MIRROR_MANIFEST.json` for its exact source commit. The latest published software is [v0.6.0-alpha.10](https://github.com/Thomas-Heisig/MHRN/releases/tag/v0.6.0-alpha.10), DOI [10.5281/zenodo.25866616](https://doi.org/10.5281/zenodo.25866616), concept DOI [10.5281/zenodo.22860682](https://doi.org/10.5281/zenodo.22860682). Source candidate 0.7.0-alpha.1 is not a published release. A mirrored commit does not establish a release, review or evidence.
 
 - Canonical source: https://github.com/Thomas-Heisig/MHRN
-- Interactive Space: https://huggingface.co/spaces/ThomasHeisig/MHRN-Space
+- Dashboard Space (runtime paused): https://huggingface.co/spaces/ThomasHeisig/MHRN-Space
 - Research-data mirror: https://huggingface.co/datasets/ThomasHeisig/MHRN-Research-Data
 
 The Hugging Face username is installation-specific; the canonical identity and source commit are always defined by GitHub.

@@ -37,9 +37,9 @@ MHRN is an experimental framework for studying learning, self-organization and e
 
 The package version describes software, not validated cognition. GitHub main is canonical; this mirror is derived. Current verification must be checked against its exact source hashes in the repository. Historical reports remain dated records.
 
-## Live dashboard Space
+## Dashboard Space (runtime paused)
 
-The interactive operator and research dashboard is published separately as a Docker Space. The canonical Hugging Face target is `MHRN-Space`; the exact account URL is created from the configured `HF_USERNAME` by the GitHub publication workflow.
+The operator and research dashboard is hosted separately as a Docker Space; the runtime was observed paused on 2 January 2027, so no running demo is claimed. The latest published software is [v0.6.0-alpha.10](https://github.com/Thomas-Heisig/MHRN/releases/tag/v0.6.0-alpha.10), DOI [10.5281/zenodo.25866616](https://doi.org/10.5281/zenodo.25866616). Source candidate 0.7.0-alpha.1 is not a published release. The canonical Hugging Face target is `MHRN-Space`; the exact account URL is created from the configured `HF_USERNAME` by the GitHub publication workflow.
 
 ## Capabilities
 
@@ -61,7 +61,7 @@ The interactive operator and research dashboard is published separately as a Doc
 - **Bounded memory, prediction and behavior profile**: optional working/episodic memory, one-step transition predictor, operational behavior profile;
 - **Wesen Profile & Identitaet**: schema-v1 holistic technical profiles with canonical digest, revision history, import/export;
 - **Scientific Observatory**: 12-tab metrics workbench with live spike-window, topology, criticality, learning and provenance groups;
-- **Full API integration**: all 130 backend routes consumed by 7+ frontend panels with auto-refresh;
+- **API integration**: consult the source-specific [API reference](https://github.com/Thomas-Heisig/MHRN/blob/v0.6.0-alpha.10/docs/03-dashboard/API_REFERENCE.md) for the published version;
 - responsive dashboard centered on Overview, Control, Research, Settings, Wesen, Embodiment, Release/Gate;
 - natural German read-aloud controls for File Viewer previews, chat file cards and Research Chat answers.
 
@@ -92,7 +92,7 @@ Gateway plasticity is **disabled by default**. Pipeline reachability or area reg
 ## Quick start
 
 ```bash
-git clone https://github.com/Thomas-Heisig/MHRN.git
+git clone --branch v0.6.0-alpha.10 https://github.com/Thomas-Heisig/MHRN.git
 cd MHRN
 python -m venv .venv
 source .venv/bin/activate
@@ -152,19 +152,20 @@ Observed values remain distinct from inferred values. Missing telemetry remains 
 MIT License — see `LICENSE`.
 
 ```bibtex
-@software{heisig2026mhrn,
+@software{heisig2027mhrn,
   author  = {Thomas Heisig},
   title   = {Multi-Scale Homeostatic Recurrence Network (MHRN)},
-  year    = {2026},
-  version = {0.6.0a8},
-  url     = {https://github.com/Thomas-Heisig/MHRN},
+  year    = {2027},
+  version = {0.6.0-alpha.10},
+  doi     = {10.5281/zenodo.25866616},
+  url     = {https://doi.org/10.5281/zenodo.25866616},
   license = {MIT}
 }
 ```
 
 GitHub: https://github.com/Thomas-Heisig/MHRN
 
-## Empirical results / Messstand 2026-09-10
+## Historical empirical results / Historischer Messstand 2026-09-10
 
 Original campaign: 1272 seed/condition records; execution states `{'completed': 28, 'failed': 1}`. Addressing-only amendment: 15 records; states `{'completed': 1}`. Twenty-two human reviews remain pending; 43 questions still lack their own operational runner.
 

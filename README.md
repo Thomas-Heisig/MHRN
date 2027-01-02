@@ -19,6 +19,17 @@
 
 [Scientific state](research/CURRENT_SCIENTIFIC_STATE.md) · [Manuscript](research/publications/CURRENT.md) · [Research programme](research/README.md) · [Independent replication](INDEPENDENT_REPLICATION.md) · [Quick start](#quick-start)
 
+## Version and installation paths
+
+| Scope | Current status |
+| --- | --- |
+| Latest published software | [v0.6.0-alpha.10](https://github.com/Thomas-Heisig/MHRN/releases/tag/v0.6.0-alpha.10), [version DOI 10.5281/zenodo.25866616](https://doi.org/10.5281/zenodo.25866616), exact source `9411537cb83c67419003620b800a8afca039dc2c`. |
+| Current source candidate | **0.7.0-alpha.1**, [release register](releases/current.json); not a published release and no version DOI. |
+| Research workspace | Research data, review decisions and local experiments. Local source-bound verification and protocol authorization are distinct from public release approval. |
+| Clean distribution | Empty-start software template; no experimental results or private research data. |
+
+For a reproducible installation use the published tag. For development select the appropriate branch explicitly and check its exact commit and gates. A rolling mirror or a green local test is not a new release.
+
 ## Why MHRN exists
 
 **Can a recurrent spiking neural system acquire a verifiable function through its own internal adaptation, and can we reliably identify which mechanisms caused that function?**
@@ -169,7 +180,7 @@ Publication lineage: 1.8 current WIP → 1.7 predecessor → 1.5 frozen empirica
 | Scientific manuscript | [Publication citation metadata](research/publications/2026-09-17_recursive-epistemics_v1.8/CITATION.cff); separate publication DOI pending |
 | Research data | [Rolling research-data mirror](https://huggingface.co/datasets/ThomasHeisig/MHRN-Research-Data), not an immutable experiment DOI deposit |
 | Researcher identity | [Thomas Heisig, ORCID 0009-0002-9589-1872](https://orcid.org/0009-0002-9589-1872) |
-| Open science | [OSF author profile](https://osf.io/user/p34uq) (no public MHRN OSF project verified) · [Research network registry](research-network-registry.json) · [Hugging Face source mirror](https://huggingface.co/ThomasHeisig/MHRN) · [Public dashboard Space](https://huggingface.co/spaces/ThomasHeisig/MHRN-Space) |
+| Open science | [OSF author profile](https://osf.io/user/p34uq) (no public MHRN OSF project verified) · [Research network registry](research-network-registry.json) · [Hugging Face source mirror](https://huggingface.co/ThomasHeisig/MHRN) · [Dashboard Space (runtime paused)](https://huggingface.co/spaces/ThomasHeisig/MHRN-Space) |
 
 Cite the software, scientific manuscript and individual frozen dataset as distinct artefacts. Consult [CITATION.cff](CITATION.cff), [open-science information](OPEN_SCIENCE.md) and [third-party attribution](THIRD_PARTY_NOTICES.md) for precise version-bound metadata. The published software DOI, release mechanics and rolling mirrors do not confer scientific evidence or external peer review.
 
@@ -178,7 +189,7 @@ Cite the software, scientific manuscript and individual frozen dataset as distin
 MHRN is open-source research software, not a finished medical, behavioural or general-intelligence product. Python **3.11+** is required. The CPU path is the simplest starting point; optional reference comparisons and physical CUDA tests have additional requirements. Installing the software and interacting with the Playground does not authorise a scientific experiment.
 
 ```bash
-git clone https://github.com/Thomas-Heisig/MHRN.git
+git clone --branch v0.6.0-alpha.10 https://github.com/Thomas-Heisig/MHRN.git
 cd MHRN
 python -m venv .venv
 ```
