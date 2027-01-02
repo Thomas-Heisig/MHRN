@@ -5726,7 +5726,7 @@ Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questi
 
 ## RQ-MSBA-E01
 
-Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.msba.yaml](../../registry/questions.msba.yaml), JSON-Pointer `/0`.
+Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry/questions.msba.yaml](../../registry/questions.msba.yaml), JSON-Pointer `/0`.
 
 ```json
 {
@@ -5739,20 +5739,20 @@ Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questi
     "H-MSBA-E01-A"
   ],
   "evidence": [],
-  "status": "open",
+  "status": "in_progress",
   "answer": {
-    "current": null,
-    "confidence": "none",
-    "limitations": "Noch keine preregistrierten bestaetigenden MSBA-Laeufe."
+    "current": "Im deterministischen Komponentenmodell bei identischen Aufgaben (138/144 je Modalität) beträgt der mittlere normierte Aufwand pro korrekter Entscheidung Audio 19,394, Vision 45,096, Digital 10,775; modellierte Ereignisse 16,717 / 41,792 / 8,358. Unterschiede folgen den gewählten Kostenfaktoren.",
+    "confidence": "low",
+    "limitations": "Kein gemessener Energieverbrauch, keine reale Sensorleistung oder synaptische SNN-Aktivität; Modellkosten und Ereignisse aus Referenzadapter, drei Seeds. Dirty-Quellstand, nur gespeicherte Kennzahlen und Quotienten nachgerechnet. Quellen: research/reports/rq-msba-components-bounded-20270102/ANSWER-SOURCES.json."
   },
   "created": "2026-09-06",
-  "updated": "2026-09-06"
+  "updated": "2027-01-02"
 }
 ```
 
 ## RQ-MSBA-E02
 
-Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.msba.yaml](../../registry/questions.msba.yaml), JSON-Pointer `/1`.
+Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry/questions.msba.yaml](../../registry/questions.msba.yaml), JSON-Pointer `/1`.
 
 ```json
 {
@@ -5765,20 +5765,20 @@ Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questi
     "H-MSBA-E02-A"
   ],
   "evidence": [],
-  "status": "open",
+  "status": "in_progress",
   "answer": {
-    "current": null,
-    "confidence": "none",
-    "limitations": "Adaptive Allokation ist ausserhalb preregistrierter Experimente deaktiviert."
+    "current": "Nein im Komponentenvergleich: bei Obergrenze 120 liefert adaptiv 29,026 Nutzen (66 Kosten), fix 33,000 (80,4 Kosten), zufällig 32,152 (77,821 Kosten), je 3 Seeds. Die adaptive Regel verbraucht weniger, gewinnt aber nicht mehr Gesamtnutzen.",
+    "confidence": "low",
+    "limitations": "Modellierte Opportunitäten und Kosten, keine gleiche tatsächlich verbrauchte Energie; kein SNN, keine echte Hardware oder Lern-/Generalisationsergebnisse. Nur gespeicherte Armkennzahlen und Formelquotienten; dirty Quelle. Quellen: research/reports/rq-msba-components-bounded-20270102/ANSWER-SOURCES.json."
   },
   "created": "2026-09-06",
-  "updated": "2026-09-06"
+  "updated": "2027-01-02"
 }
 ```
 
 ## RQ-MSBA-E03
 
-Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.msba.yaml](../../registry/questions.msba.yaml), JSON-Pointer `/2`.
+Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry/questions.msba.yaml](../../registry/questions.msba.yaml), JSON-Pointer `/2`.
 
 ```json
 {
@@ -5791,20 +5791,20 @@ Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questi
     "H-MSBA-E03-A"
   ],
   "evidence": [],
-  "status": "open",
+  "status": "in_progress",
   "answer": {
-    "current": null,
-    "confidence": "none",
-    "limitations": "Der adaptive ROI-Lernpfad ist noch nicht als bestaetigender Runner operationalisiert."
+    "current": "Die adaptive Referenz erzielt 144/144 Treffer bei 144 modellierten Kosteneinheiten; volle Bilder ebenfalls 144/144 bei 2.304 Einheiten. Fixed-Center 39/144, Random 10/144. Referenzcode wählt die bekannte Ziel-ROI direkt; kein Nachweis entstehender Foveation.",
+    "confidence": "low",
+    "limitations": "Oracle-Kontrolle statt unbeaufsichtigter ROI-Bildung. Drei Seeds, gespeicherte Armaggregate; Referenzcode aus aktuellem gebundenem Stand erklärt die direkte Aufgabeninformation, historische Quelle dirty. Keine neuronale Aktivität oder reale Bild-/Energiemessung. Quellen: research/reports/rq-msba-components-bounded-20270102/ANSWER-SOURCES.json."
   },
   "created": "2026-09-06",
-  "updated": "2026-09-06"
+  "updated": "2027-01-02"
 }
 ```
 
 ## RQ-MSBA-E04
 
-Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.msba.yaml](../../registry/questions.msba.yaml), JSON-Pointer `/3`.
+Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry/questions.msba.yaml](../../registry/questions.msba.yaml), JSON-Pointer `/3`.
 
 ```json
 {
@@ -5817,20 +5817,20 @@ Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questi
     "H-MSBA-E04-A"
   ],
   "evidence": [],
-  "status": "open",
+  "status": "in_progress",
   "answer": {
-    "current": null,
-    "confidence": "none",
-    "limitations": "Mechanismus-Tests ersetzen noch keine preregistrierte End-to-End-Validierung."
+    "current": "In der synthetischen digitalen Referenz bleiben 450 zugelassene Prüfsummen exakt: gedrosselt und Replay je 129/192 zugelassen, ungedrosselt 192/192. Alle Eingabe-Hashwerte unabhängig aus Seed/Fixture-Bytes rekonstruiert, alle gespeicherten Ein-/Ausgabe-/Serialisierungs-Hashes identisch.",
+    "confidence": "low",
+    "limitations": "Original-Ausgabebytes nicht separat vorhanden; rekonstruierte deterministische Eingabe-Bytes und gespeicherte Digests, kein realer Netzwerktraffic, kein SNN-Codec. Drei Seeds, dirty Quelle. Keine Behauptung einer externen Replikation. Quellen: research/reports/rq-msba-components-bounded-20270102/ANSWER-SOURCES.json."
   },
   "created": "2026-09-06",
-  "updated": "2026-09-06"
+  "updated": "2027-01-02"
 }
 ```
 
 ## RQ-MSBA-E05
 
-Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.msba.yaml](../../registry/questions.msba.yaml), JSON-Pointer `/4`.
+Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry/questions.msba.yaml](../../registry/questions.msba.yaml), JSON-Pointer `/4`.
 
 ```json
 {
@@ -5844,14 +5844,14 @@ Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questi
     "H-MSBA-E05-B"
   ],
   "evidence": [],
-  "status": "open",
+  "status": "in_progress",
   "answer": {
-    "current": null,
-    "confidence": "none",
-    "limitations": "Kompensationslernen ist derzeit nur als experimentelles Ziel spezifiziert."
+    "current": "Im Referenzmodell wird Audio nach Vision-Ausfall explizit von 0,5 auf 1 gesetzt: modellierte Erholung 0,85 gegenüber fix/ohne 0,425 und Shuffle 0,298; Mehrkosten 0,1. Die Erholung ist durch die vorgegebene Formel bedingt, nicht durch nachgewiesenes Lernen.",
+    "confidence": "low",
+    "limitations": "Prüfbarer deterministischer Referenzvertrag; keine erlernte Kosten-Nutzen-Abwägung. Drei Seeds; historische Quelle dirty. Referenzcode aus aktuellem gebundenem Stand und gespeicherte Armwerte bestätigen die Formel, kein SNN oder biologische Aussage. Quellen: research/reports/rq-msba-components-bounded-20270102/ANSWER-SOURCES.json."
   },
   "created": "2026-09-06",
-  "updated": "2026-09-06"
+  "updated": "2027-01-02"
 }
 ```
 
