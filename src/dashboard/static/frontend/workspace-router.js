@@ -6,6 +6,7 @@ import { initBeginnerMode } from "./beginner-mode.js";
 import { renderReportOwnerDecisions } from "./report-owner-decisions.js";
 import { renderLocalDataReviews } from "./local-data-reviews.js";
 import { initCockpitOverview, cockpitQuestionEntries, focusCockpitQuestion } from "./cockpit-overview.js";
+import { initCentralResearch } from "./central-research.js";
 
 import { initCockpitExperimentPlayer } from "./cockpit-experiment-player.js";
 
@@ -1029,6 +1030,7 @@ export function initWorkspaceRouter() {
   initBeginnerMode(selectRoute);
   initCockpitOverview(selectRoute);
   initCockpitExperimentPlayer(selectRoute);
+  initCentralResearch(selectRoute);
 
   // MutationObserver: re-apply visibility after DOM changes (e.g. dynamically loaded modules)
   let observerRunning = false;
