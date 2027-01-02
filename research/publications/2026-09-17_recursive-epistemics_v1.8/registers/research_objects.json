@@ -4873,7 +4873,7 @@
       "status": "in_progress",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/14",
-      "source_sha256": "dba7b6e447455d4da3879b9c264f31a37edcf52f061338d94e8cf18630116451",
+      "source_sha256": "683b4742fc65e111129f5fc4c293ddc4638d6dceded640730b4ec906aeb5d152",
       "source_object": {
         "id": "RQ-5D-001",
         "domain": "5D Topology",
@@ -4910,7 +4910,7 @@
       "status": "in_progress",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/15",
-      "source_sha256": "dba7b6e447455d4da3879b9c264f31a37edcf52f061338d94e8cf18630116451",
+      "source_sha256": "683b4742fc65e111129f5fc4c293ddc4638d6dceded640730b4ec906aeb5d152",
       "source_object": {
         "id": "RQ-5D-002",
         "domain": "5D Topology",
@@ -4945,7 +4945,7 @@
       "status": "in_progress",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/16",
-      "source_sha256": "dba7b6e447455d4da3879b9c264f31a37edcf52f061338d94e8cf18630116451",
+      "source_sha256": "683b4742fc65e111129f5fc4c293ddc4638d6dceded640730b4ec906aeb5d152",
       "source_object": {
         "id": "RQ-5D-003",
         "domain": "5D Topology",
@@ -4980,7 +4980,7 @@
       "status": "in_progress",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/17",
-      "source_sha256": "dba7b6e447455d4da3879b9c264f31a37edcf52f061338d94e8cf18630116451",
+      "source_sha256": "683b4742fc65e111129f5fc4c293ddc4638d6dceded640730b4ec906aeb5d152",
       "source_object": {
         "id": "RQ-5D-004",
         "domain": "5D Topology",
@@ -5015,7 +5015,7 @@
       "status": "in_progress",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/38",
-      "source_sha256": "dba7b6e447455d4da3879b9c264f31a37edcf52f061338d94e8cf18630116451",
+      "source_sha256": "683b4742fc65e111129f5fc4c293ddc4638d6dceded640730b4ec906aeb5d152",
       "source_object": {
         "id": "RQ-5D-005",
         "domain": "5D Topology",
@@ -5050,7 +5050,7 @@
       "status": "open",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/33",
-      "source_sha256": "dba7b6e447455d4da3879b9c264f31a37edcf52f061338d94e8cf18630116451",
+      "source_sha256": "683b4742fc65e111129f5fc4c293ddc4638d6dceded640730b4ec906aeb5d152",
       "source_object": {
         "id": "RQ-AIR-001",
         "domain": "AI-Assisted Research",
@@ -5085,7 +5085,7 @@
       "status": "open",
       "source_path": "research/registry/questions.design-20270102.yaml",
       "source_pointer": "/14",
-      "source_sha256": "588ab01811c2c8ef65781607b2d009b35a582088d49122a1afaf1dde77cfc779",
+      "source_sha256": "e979abe52af5e95709b8f99e6bd34e303c72ef9ffb5c0122665cec3e15f436a1",
       "source_object": {
         "id": "RQ-BIO-001",
         "domain": "Biophysics",
@@ -5118,7 +5118,7 @@
       "status": "open",
       "source_path": "research/registry/questions.design-20270102.yaml",
       "source_pointer": "/15",
-      "source_sha256": "588ab01811c2c8ef65781607b2d009b35a582088d49122a1afaf1dde77cfc779",
+      "source_sha256": "e979abe52af5e95709b8f99e6bd34e303c72ef9ffb5c0122665cec3e15f436a1",
       "source_object": {
         "id": "RQ-BIO-002",
         "domain": "Biophysics",
@@ -5151,7 +5151,7 @@
       "status": "open",
       "source_path": "research/registry/questions.design-20270102.yaml",
       "source_pointer": "/16",
-      "source_sha256": "588ab01811c2c8ef65781607b2d009b35a582088d49122a1afaf1dde77cfc779",
+      "source_sha256": "e979abe52af5e95709b8f99e6bd34e303c72ef9ffb5c0122665cec3e15f436a1",
       "source_object": {
         "id": "RQ-BIO-003",
         "domain": "Biophysics",
@@ -5184,7 +5184,7 @@
       "status": "open",
       "source_path": "research/registry/questions.design-20270102.yaml",
       "source_pointer": "/17",
-      "source_sha256": "588ab01811c2c8ef65781607b2d009b35a582088d49122a1afaf1dde77cfc779",
+      "source_sha256": "e979abe52af5e95709b8f99e6bd34e303c72ef9ffb5c0122665cec3e15f436a1",
       "source_object": {
         "id": "RQ-BIO-004",
         "domain": "Biophysics",
@@ -5217,7 +5217,7 @@
       "status": "open",
       "source_path": "research/registry/questions.design-20270102.yaml",
       "source_pointer": "/18",
-      "source_sha256": "588ab01811c2c8ef65781607b2d009b35a582088d49122a1afaf1dde77cfc779",
+      "source_sha256": "e979abe52af5e95709b8f99e6bd34e303c72ef9ffb5c0122665cec3e15f436a1",
       "source_object": {
         "id": "RQ-BIO-005",
         "domain": "Biophysics",
@@ -5250,7 +5250,7 @@
       "status": "open",
       "source_path": "research/registry/questions.design-20270102.yaml",
       "source_pointer": "/19",
-      "source_sha256": "588ab01811c2c8ef65781607b2d009b35a582088d49122a1afaf1dde77cfc779",
+      "source_sha256": "e979abe52af5e95709b8f99e6bd34e303c72ef9ffb5c0122665cec3e15f436a1",
       "source_object": {
         "id": "RQ-BIO-006",
         "domain": "Biophysics",
@@ -5283,7 +5283,7 @@
       "status": "open",
       "source_path": "research/registry/questions.design-20270102.yaml",
       "source_pointer": "/20",
-      "source_sha256": "588ab01811c2c8ef65781607b2d009b35a582088d49122a1afaf1dde77cfc779",
+      "source_sha256": "e979abe52af5e95709b8f99e6bd34e303c72ef9ffb5c0122665cec3e15f436a1",
       "source_object": {
         "id": "RQ-BIO-007",
         "domain": "Biophysics",
@@ -6306,7 +6306,7 @@
       "status": "in_progress",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/2",
-      "source_sha256": "dba7b6e447455d4da3879b9c264f31a37edcf52f061338d94e8cf18630116451",
+      "source_sha256": "683b4742fc65e111129f5fc4c293ddc4638d6dceded640730b4ec906aeb5d152",
       "source_object": {
         "id": "RQ-DET-001",
         "domain": "Determinism",
@@ -6343,7 +6343,7 @@
       "status": "in_progress",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/27",
-      "source_sha256": "dba7b6e447455d4da3879b9c264f31a37edcf52f061338d94e8cf18630116451",
+      "source_sha256": "683b4742fc65e111129f5fc4c293ddc4638d6dceded640730b4ec906aeb5d152",
       "source_object": {
         "id": "RQ-EMB-001",
         "domain": "Embodiment",
@@ -6689,7 +6689,7 @@
       "status": "open",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/31",
-      "source_sha256": "dba7b6e447455d4da3879b9c264f31a37edcf52f061338d94e8cf18630116451",
+      "source_sha256": "683b4742fc65e111129f5fc4c293ddc4638d6dceded640730b4ec906aeb5d152",
       "source_object": {
         "id": "RQ-EPIST-001",
         "domain": "Epistemology",
@@ -6724,7 +6724,7 @@
       "status": "in_progress",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/32",
-      "source_sha256": "dba7b6e447455d4da3879b9c264f31a37edcf52f061338d94e8cf18630116451",
+      "source_sha256": "683b4742fc65e111129f5fc4c293ddc4638d6dceded640730b4ec906aeb5d152",
       "source_object": {
         "id": "RQ-EPIST-002",
         "domain": "Epistemology",
@@ -6759,7 +6759,7 @@
       "status": "open",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/29",
-      "source_sha256": "dba7b6e447455d4da3879b9c264f31a37edcf52f061338d94e8cf18630116451",
+      "source_sha256": "683b4742fc65e111129f5fc4c293ddc4638d6dceded640730b4ec906aeb5d152",
       "source_object": {
         "id": "RQ-ETH-001",
         "domain": "Ethics",
@@ -6798,7 +6798,7 @@
       "status": "open",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/30",
-      "source_sha256": "dba7b6e447455d4da3879b9c264f31a37edcf52f061338d94e8cf18630116451",
+      "source_sha256": "683b4742fc65e111129f5fc4c293ddc4638d6dceded640730b4ec906aeb5d152",
       "source_object": {
         "id": "RQ-ETH-002",
         "domain": "Ethics",
@@ -7123,10 +7123,10 @@
         "IV",
         "XI"
       ],
-      "status": "open",
+      "status": "in_progress",
       "source_path": "research/registry/questions.design-20270102.yaml",
       "source_pointer": "/0",
-      "source_sha256": "588ab01811c2c8ef65781607b2d009b35a582088d49122a1afaf1dde77cfc779",
+      "source_sha256": "e979abe52af5e95709b8f99e6bd34e303c72ef9ffb5c0122665cec3e15f436a1",
       "source_object": {
         "id": "RQ-FLUT-001",
         "domain": "Fuzzy LUT hierarchy",
@@ -7135,11 +7135,11 @@
         "literature": [],
         "hypotheses": [],
         "evidence": [],
-        "status": "open",
+        "status": "in_progress",
         "answer": {
-          "current": null,
-          "confidence": "none",
-          "limitations": "Design proposal only; protocol, falsification threshold, analysis and execution remain to be frozen independently."
+          "current": "FLUT001: 216 Referenzarme, 41.472 Abfragen. Analog MAE 75,61/65535, gegenüber binär 21.330,47, nearest 1.533,09; nahezu identisch linear. Alle drei Vergleichsschätzungen inkl. exact Holm-p=0,000732; aber 100 % Falschakzeptanz nahe außerhalb. Gesamtkriterien gescheitert.",
+          "confidence": "low",
+          "limitations": "Exact lookup enthielt sich auf ungesehenen Innenpunkten vollständig; MAE dort ist festgelegte Enthaltungskosten, keine bedingte Genauigkeit. Fuzzy-Guard extern und ebenfalls linear vergleichbar. 3 synthetische Funktionen, 12 Seeds, kein natives SNN oder kalibrierte Abstention, keine EVID / Review. Quellen: research/reports/rq-flut001-reference-boundary-20270102/ANSWER-SOURCES.json."
         },
         "created": "2027-01-02",
         "updated": "2027-01-02"
@@ -7159,7 +7159,7 @@
       "status": "open",
       "source_path": "research/registry/questions.design-20270102.yaml",
       "source_pointer": "/1",
-      "source_sha256": "588ab01811c2c8ef65781607b2d009b35a582088d49122a1afaf1dde77cfc779",
+      "source_sha256": "e979abe52af5e95709b8f99e6bd34e303c72ef9ffb5c0122665cec3e15f436a1",
       "source_object": {
         "id": "RQ-FLUT-002",
         "domain": "Fuzzy LUT hierarchy",
@@ -7192,7 +7192,7 @@
       "status": "in_progress",
       "source_path": "research/registry/questions.design-20270102.yaml",
       "source_pointer": "/2",
-      "source_sha256": "588ab01811c2c8ef65781607b2d009b35a582088d49122a1afaf1dde77cfc779",
+      "source_sha256": "e979abe52af5e95709b8f99e6bd34e303c72ef9ffb5c0122665cec3e15f436a1",
       "source_object": {
         "id": "RQ-FLUT-003",
         "domain": "Fuzzy LUT hierarchy",
@@ -7225,7 +7225,7 @@
       "status": "in_progress",
       "source_path": "research/registry/questions.design-20270102.yaml",
       "source_pointer": "/3",
-      "source_sha256": "588ab01811c2c8ef65781607b2d009b35a582088d49122a1afaf1dde77cfc779",
+      "source_sha256": "e979abe52af5e95709b8f99e6bd34e303c72ef9ffb5c0122665cec3e15f436a1",
       "source_object": {
         "id": "RQ-FLUT-004",
         "domain": "Fuzzy LUT hierarchy",
@@ -7258,7 +7258,7 @@
       "status": "open",
       "source_path": "research/registry/questions.design-20270102.yaml",
       "source_pointer": "/4",
-      "source_sha256": "588ab01811c2c8ef65781607b2d009b35a582088d49122a1afaf1dde77cfc779",
+      "source_sha256": "e979abe52af5e95709b8f99e6bd34e303c72ef9ffb5c0122665cec3e15f436a1",
       "source_object": {
         "id": "RQ-FLUT-005",
         "domain": "Fuzzy LUT hierarchy",
@@ -7291,7 +7291,7 @@
       "status": "in_progress",
       "source_path": "research/registry/questions.design-20270102.yaml",
       "source_pointer": "/5",
-      "source_sha256": "588ab01811c2c8ef65781607b2d009b35a582088d49122a1afaf1dde77cfc779",
+      "source_sha256": "e979abe52af5e95709b8f99e6bd34e303c72ef9ffb5c0122665cec3e15f436a1",
       "source_object": {
         "id": "RQ-FLUT-006",
         "domain": "Fuzzy LUT hierarchy",
@@ -7302,9 +7302,9 @@
         "evidence": [],
         "status": "in_progress",
         "answer": {
-          "current": "Ja als begrenzte Akquisitionssemantik: außerhalb der bekannten Stützen bleibt Recall zunächst unbekannt (nicht Wert Null). Neue Beobachtung wird im Archiv abgelegt und kann eine neue Kategorie erzeugen. Technische Fixtures trennen begrenzte Slope-Extrapolation, Novelty und Rückgabe None.",
+          "current": "Technisch kann Novelty neue Kategorien erzeugen, ohne unbekannt mit Null gleichzusetzen. FLUT001: bei 216 Referenzarmen nah außerhalb der gelernten Anker 100 % fälschlich akzeptiert, außerhalb Radius 0 %. Externe Ankerhüllengrenze verhinderte nahe und ferne Falschakzeptanz, ohne Interpolation zu ändern.",
           "confidence": "low",
-          "limitations": "Die weit außerhalb liegende Probe erzeugt ohne Ziel keinen bekannten Wert. Keine empirische Kalibrierung, OOD-Lernstudie oder Aussage über Extrapolationsgenauigkeit. 16 Referenzfixtures, keine DATA/EVID. Quellen: research/reports/rq-gate-fuzzy-contracts-bounded-20270102/ANSWER-SOURCES.json."
+          "limitations": "Synthetische 1D-Referenz, fester Radius, 12 Seeds, keine native SNN-Extrapolationskalibrierung oder autonomer Lernnachweis. Separater externer Guard ist kein gelerntes Novelty-Modul. Keine EVID, Human Review oder Überlegenheit zu linearem Guard. Quellen: research/reports/rq-flut001-reference-boundary-20270102/ANSWER-SOURCES.json."
         },
         "created": "2027-01-02",
         "updated": "2027-01-02"
@@ -7324,7 +7324,7 @@
       "status": "open",
       "source_path": "research/registry/questions.design-20270102.yaml",
       "source_pointer": "/6",
-      "source_sha256": "588ab01811c2c8ef65781607b2d009b35a582088d49122a1afaf1dde77cfc779",
+      "source_sha256": "e979abe52af5e95709b8f99e6bd34e303c72ef9ffb5c0122665cec3e15f436a1",
       "source_object": {
         "id": "RQ-FLUT-007",
         "domain": "Fuzzy LUT hierarchy",
@@ -7357,7 +7357,7 @@
       "status": "open",
       "source_path": "research/registry/questions.design-20270102.yaml",
       "source_pointer": "/7",
-      "source_sha256": "588ab01811c2c8ef65781607b2d009b35a582088d49122a1afaf1dde77cfc779",
+      "source_sha256": "e979abe52af5e95709b8f99e6bd34e303c72ef9ffb5c0122665cec3e15f436a1",
       "source_object": {
         "id": "RQ-FLUT-008",
         "domain": "Fuzzy LUT benchmarks",
@@ -7390,7 +7390,7 @@
       "status": "open",
       "source_path": "research/registry/questions.design-20270102.yaml",
       "source_pointer": "/8",
-      "source_sha256": "588ab01811c2c8ef65781607b2d009b35a582088d49122a1afaf1dde77cfc779",
+      "source_sha256": "e979abe52af5e95709b8f99e6bd34e303c72ef9ffb5c0122665cec3e15f436a1",
       "source_object": {
         "id": "RQ-FLUT-009",
         "domain": "Fuzzy LUT benchmarks",
@@ -7423,7 +7423,7 @@
       "status": "open",
       "source_path": "research/registry/questions.design-20270102.yaml",
       "source_pointer": "/9",
-      "source_sha256": "588ab01811c2c8ef65781607b2d009b35a582088d49122a1afaf1dde77cfc779",
+      "source_sha256": "e979abe52af5e95709b8f99e6bd34e303c72ef9ffb5c0122665cec3e15f436a1",
       "source_object": {
         "id": "RQ-FLUT-010",
         "domain": "Fuzzy LUT benchmarks",
@@ -7456,7 +7456,7 @@
       "status": "open",
       "source_path": "research/registry/questions.design-20270102.yaml",
       "source_pointer": "/10",
-      "source_sha256": "588ab01811c2c8ef65781607b2d009b35a582088d49122a1afaf1dde77cfc779",
+      "source_sha256": "e979abe52af5e95709b8f99e6bd34e303c72ef9ffb5c0122665cec3e15f436a1",
       "source_object": {
         "id": "RQ-FLUT-011",
         "domain": "Fuzzy LUT benchmarks",
@@ -7489,7 +7489,7 @@
       "status": "in_progress",
       "source_path": "research/registry/questions.design-20270102.yaml",
       "source_pointer": "/11",
-      "source_sha256": "588ab01811c2c8ef65781607b2d009b35a582088d49122a1afaf1dde77cfc779",
+      "source_sha256": "e979abe52af5e95709b8f99e6bd34e303c72ef9ffb5c0122665cec3e15f436a1",
       "source_object": {
         "id": "RQ-FLUT-012",
         "domain": "Fuzzy LUT benchmarks",
@@ -7522,7 +7522,7 @@
       "status": "open",
       "source_path": "research/registry/questions.design-20270102.yaml",
       "source_pointer": "/12",
-      "source_sha256": "588ab01811c2c8ef65781607b2d009b35a582088d49122a1afaf1dde77cfc779",
+      "source_sha256": "e979abe52af5e95709b8f99e6bd34e303c72ef9ffb5c0122665cec3e15f436a1",
       "source_object": {
         "id": "RQ-FLUT-013",
         "domain": "Fuzzy LUT benchmarks",
@@ -7555,7 +7555,7 @@
       "status": "open",
       "source_path": "research/registry/questions.design-20270102.yaml",
       "source_pointer": "/13",
-      "source_sha256": "588ab01811c2c8ef65781607b2d009b35a582088d49122a1afaf1dde77cfc779",
+      "source_sha256": "e979abe52af5e95709b8f99e6bd34e303c72ef9ffb5c0122665cec3e15f436a1",
       "source_object": {
         "id": "RQ-FLUT-014",
         "domain": "Fuzzy LUT benchmarks",
@@ -7588,7 +7588,7 @@
       "status": "in_progress",
       "source_path": "research/registry/questions.design-20270102.yaml",
       "source_pointer": "/21",
-      "source_sha256": "588ab01811c2c8ef65781607b2d009b35a582088d49122a1afaf1dde77cfc779",
+      "source_sha256": "e979abe52af5e95709b8f99e6bd34e303c72ef9ffb5c0122665cec3e15f436a1",
       "source_object": {
         "id": "RQ-GATE-001",
         "domain": "Signal gates",
@@ -7621,7 +7621,7 @@
       "status": "open",
       "source_path": "research/registry/questions.design-20270102.yaml",
       "source_pointer": "/22",
-      "source_sha256": "588ab01811c2c8ef65781607b2d009b35a582088d49122a1afaf1dde77cfc779",
+      "source_sha256": "e979abe52af5e95709b8f99e6bd34e303c72ef9ffb5c0122665cec3e15f436a1",
       "source_object": {
         "id": "RQ-GATE-002",
         "domain": "Signal gates",
@@ -7654,7 +7654,7 @@
       "status": "in_progress",
       "source_path": "research/registry/questions.design-20270102.yaml",
       "source_pointer": "/23",
-      "source_sha256": "588ab01811c2c8ef65781607b2d009b35a582088d49122a1afaf1dde77cfc779",
+      "source_sha256": "e979abe52af5e95709b8f99e6bd34e303c72ef9ffb5c0122665cec3e15f436a1",
       "source_object": {
         "id": "RQ-GATE-003",
         "domain": "Signal gates",
@@ -7687,7 +7687,7 @@
       "status": "open",
       "source_path": "research/registry/questions.design-20270102.yaml",
       "source_pointer": "/24",
-      "source_sha256": "588ab01811c2c8ef65781607b2d009b35a582088d49122a1afaf1dde77cfc779",
+      "source_sha256": "e979abe52af5e95709b8f99e6bd34e303c72ef9ffb5c0122665cec3e15f436a1",
       "source_object": {
         "id": "RQ-GATE-004",
         "domain": "Signal gates",
@@ -7759,7 +7759,7 @@
       "status": "in_progress",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/36",
-      "source_sha256": "dba7b6e447455d4da3879b9c264f31a37edcf52f061338d94e8cf18630116451",
+      "source_sha256": "683b4742fc65e111129f5fc4c293ddc4638d6dceded640730b4ec906aeb5d152",
       "source_object": {
         "id": "RQ-GEN-001",
         "domain": "Learning Generalization",
@@ -8074,7 +8074,7 @@
       "status": "in_progress",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/12",
-      "source_sha256": "dba7b6e447455d4da3879b9c264f31a37edcf52f061338d94e8cf18630116451",
+      "source_sha256": "683b4742fc65e111129f5fc4c293ddc4638d6dceded640730b4ec906aeb5d152",
       "source_object": {
         "id": "RQ-HOM-001",
         "domain": "Homeostasis",
@@ -8089,9 +8089,9 @@
         "evidence": [],
         "status": "in_progress",
         "answer": {
-          "current": "Drei native CPU-Versuche (20 Hz): HOM001 32 Zellen -76,62/60,89 %, HOM002 128 -74,83/59,86 %, HOM003 128 rekurrent -73,00/58,91 % Zielfehler vs fixed/yoked. Je 12 Seeds alle Kriterien. V7: Skalierung mit starker Dropout-Exposition C 576/576, aber A 0/576 und kein Vorteil gegen open-yoked.",
-          "confidence": "medium",
-          "limitations": "HOM001-003 kleine separate Rate-Control-Netze ohne STDP/Reward; V7 supervised XOR mit partiellem Graph, kein Nachweis geschlossener Überlegenheit. A zeigt erhöhte Hidden-Aktivität und Ausgabetie, C Wiederherstellung; retrospektive Lokalisation keine Kausalintervention. V6 C stumm. Keine übergreifende Unwirksamkeit noch autonome Aktivität, CUDA, externe Replikation, Human Review oder EVID. Quellen: research/reports/rq-hom-v7-boundary-20270102/ANSWER-SOURCES.json."
+          "current": "Drei native CPU-Versuche (20 Hz): HOM001 32 Zellen -76,62/60,89 %, HOM002 128 -74,83/59,86 %, HOM003 128 rekurrent -73,00/58,91 % Zielfehler vs fixed/yoked. V8 Encoder-Gain statt endogener Skalierung: XOR A/B/C 576/576 je Split. Externe Verfügbarkeit korrigiert Sättigung und Stille.",
+          "confidence": "low",
+          "limitations": "HOM001-003 kleine separate Rate-Control-Netze ohne STDP/Reward. V8 benutzt bekannte Sensoranzahl, feste Basisgewichte und externes Reward; Gain 4/n bleibt externe/metadatenabhängige Regel. Beobachtete Hidden-Spikes 4,01/4,22/4,19 A/B/C sind deskriptiv. Kein Nachweis endogener Selbststabilisierung, CUDA, externe Replikation, Review oder EVID. Quellen: research/reports/rq-hom-v8-boundary-20270102/ANSWER-SOURCES.json."
         },
         "created": "2026-08-23",
         "updated": "2027-01-02"
@@ -8111,7 +8111,7 @@
       "status": "in_progress",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/13",
-      "source_sha256": "dba7b6e447455d4da3879b9c264f31a37edcf52f061338d94e8cf18630116451",
+      "source_sha256": "683b4742fc65e111129f5fc4c293ddc4638d6dceded640730b4ec906aeb5d152",
       "source_object": {
         "id": "RQ-HOM-002",
         "domain": "Homeostasis",
@@ -8187,7 +8187,7 @@
       "status": "in_progress",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/43",
-      "source_sha256": "dba7b6e447455d4da3879b9c264f31a37edcf52f061338d94e8cf18630116451",
+      "source_sha256": "683b4742fc65e111129f5fc4c293ddc4638d6dceded640730b4ec906aeb5d152",
       "source_object": {
         "id": "RQ-LIFE-001",
         "domain": "Lifelong Learning",
@@ -8222,7 +8222,7 @@
       "status": "open",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/28",
-      "source_sha256": "dba7b6e447455d4da3879b9c264f31a37edcf52f061338d94e8cf18630116451",
+      "source_sha256": "683b4742fc65e111129f5fc4c293ddc4638d6dceded640730b4ec906aeb5d152",
       "source_object": {
         "id": "RQ-LLM-001",
         "domain": "Language Organ",
@@ -8257,7 +8257,7 @@
       "status": "in_progress",
       "source_path": "research/registry/questions.logic.yaml",
       "source_pointer": "/0",
-      "source_sha256": "f5709130125e1628d4b3197dd640680c7ad6df359f77101474d9f205ad7e2c1e",
+      "source_sha256": "9f5990f27c3e1b6fe50823da2ee989921199a2a319f3250cdb225f357c830c90",
       "source_object": {
         "id": "RQ-LOGIC-001",
         "domain": "Native spiking learning / logical functions",
@@ -8270,9 +8270,9 @@
         "evidence": [],
         "status": "in_progress",
         "answer": {
-          "current": "V4a AND/OR/XOR je 576/576 A/B (12 Seeds); V6 XOR auch minimal umverdrahtet 576/576 A/B, C stumm. V7: closed und open-yoked bei zwei Ausfällen je Rail C 576/576 vs native/no-severe 0/576; beide A 0/576 (keine eindeutige Ausgabe), B 576/576 bzw. 570/576. Robuste Gesamtfunktion fehlt.",
+          "current": "V4a AND/OR/XOR je 576/576 A/B, V6/7 Robustheitsgrenze. V8: native XOR bei bekanntem Sensorausfall (Gain 4/n), A/B/C jeweils 576/576, 1.728/1.728 (12 neue Seeds), alle drei Lern-Negativkontrollen 0/1.728, alle Kriterien erfüllt. Ohne Gain C 0/576.",
           "confidence": "low",
-          "limitations": "V7 primäres Kriterium nicht erfüllt; C Holm-p 0,000732 vs native/closed-no-severe, vs open-yoked p=1. A: alle sechs Output-Zellen aktiv im Mittel, kein eindeutiges Ergebnis; bedingte Genauigkeit nicht definiert. V6 und frühere Ergebnisse unverändert erhalten. Überwachtes Reward und vorstrukturierte Merkmale, keine autonome Merkmalsbildung, CUDA, externe Replikation, Human Review oder EVID. Quellen: research/reports/rq-logic-v7-bounded-20270102/ANSWER-SOURCES.json."
+          "limitations": "V8 gain aus vorab bekannter symmetrischer Sensorverfügbarkeit, nicht aus eigenen Spikes oder adaptivem Netzwerk. Worst-split-Verbesserung 48/47,67/48 vs native/fixed-high/shuffled, Holm-p=0,000732 je Vergleich. Vorstrukturierte Merkmale und externes Reward, kein autonomes System, CUDA, menschliche Review, EVID oder unabhängige externe Replikation. Frühere negative Befunde bleiben erhalten. Quellen: research/reports/rq-logic-v8-bounded-20270102/ANSWER-SOURCES.json."
         },
         "created": "2027-01-02",
         "updated": "2027-01-02"
@@ -8292,7 +8292,7 @@
       "status": "in_progress",
       "source_path": "research/registry/questions.logic.yaml",
       "source_pointer": "/1",
-      "source_sha256": "f5709130125e1628d4b3197dd640680c7ad6df359f77101474d9f205ad7e2c1e",
+      "source_sha256": "9f5990f27c3e1b6fe50823da2ee989921199a2a319f3250cdb225f357c830c90",
       "source_object": {
         "id": "RQ-LOGIC-002",
         "domain": "Native spiking learning / logical functions",
@@ -8306,9 +8306,9 @@
         "evidence": [],
         "status": "in_progress",
         "answer": {
-          "current": "V2 Ausgabekanten-Plastizität positiv (Holm-p 0,00048828), Tie-Penalty allein ohne Vorteil; V5 Aktivitäts-Credit ohne Vorteil (vier Holm-p=1). V7 Output-Reward + Afferenz-Skalierung C 576/576, aber A 0/576 und kein Vorteil gegen open-yoked. Robuste Credit-/Anti-Credit-Zuordnung bleibt offen.",
+          "current": "V2 Ausgabekanten-Plastizität positiv, Tie-Penalty allein ohne Vorteil; V5 Aktivitäts-Credit ohne Vorteil. V8: mit Encoder-Gain und nativem Output-Reward alle 1.728 Tests korrekt, learning-off, random-label und reward-yoked jeweils 0/1.728. Ursache der robusten Credit-Allokation bleibt einzugrenzen.",
           "confidence": "low",
-          "limitations": "V7 ist kein isolierter Creditvergleich; kein autonomes System. A zeigt im Mittel 11,58 Hidden-Spikes vs 4,00 native, alle sechs Output-Zellen aktiv im Mittel ohne eindeutige Entscheidung; nur retrospektiv beobachtete Aktivität, keine gesicherte Kausalität. Keine Human Review, CUDA oder EVID. Quellen: research/reports/rq-logic-v7-bounded-20270102/ANSWER-SOURCES.json."
+          "limitations": "V8 testet Input-Verfügbarkeit, keine neue isolierte Credit-/Anti-Credit-Regel. Negative Kontrollen zeigen dass Gain allein nicht reicht. Vorstrukturierte XOR-Features, kein autonomes Lernen, keine CUDA, Review oder EVID. Quellen: research/reports/rq-logic-v8-bounded-20270102/ANSWER-SOURCES.json."
         },
         "created": "2027-01-02",
         "updated": "2027-01-02"
@@ -8328,7 +8328,7 @@
       "status": "in_progress",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/26",
-      "source_sha256": "dba7b6e447455d4da3879b9c264f31a37edcf52f061338d94e8cf18630116451",
+      "source_sha256": "683b4742fc65e111129f5fc4c293ddc4638d6dceded640730b4ec906aeb5d152",
       "source_object": {
         "id": "RQ-MEM-001",
         "domain": "Memory",
@@ -8800,7 +8800,7 @@
       "status": "in_progress",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/41",
-      "source_sha256": "dba7b6e447455d4da3879b9c264f31a37edcf52f061338d94e8cf18630116451",
+      "source_sha256": "683b4742fc65e111129f5fc4c293ddc4638d6dceded640730b4ec906aeb5d152",
       "source_object": {
         "id": "RQ-PERF-001",
         "domain": "Runtime Performance",
@@ -8835,7 +8835,7 @@
       "status": "in_progress",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/6",
-      "source_sha256": "dba7b6e447455d4da3879b9c264f31a37edcf52f061338d94e8cf18630116451",
+      "source_sha256": "683b4742fc65e111129f5fc4c293ddc4638d6dceded640730b4ec906aeb5d152",
       "source_object": {
         "id": "RQ-PING-001",
         "domain": "Network Dynamics",
@@ -8905,7 +8905,7 @@
       "status": "in_progress",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/35",
-      "source_sha256": "dba7b6e447455d4da3879b9c264f31a37edcf52f061338d94e8cf18630116451",
+      "source_sha256": "683b4742fc65e111129f5fc4c293ddc4638d6dceded640730b4ec906aeb5d152",
       "source_object": {
         "id": "RQ-REC-001",
         "domain": "Recurrent Dynamics",
@@ -8940,7 +8940,7 @@
       "status": "in_progress",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/42",
-      "source_sha256": "dba7b6e447455d4da3879b9c264f31a37edcf52f061338d94e8cf18630116451",
+      "source_sha256": "683b4742fc65e111129f5fc4c293ddc4638d6dceded640730b4ec906aeb5d152",
       "source_object": {
         "id": "RQ-REC-002",
         "domain": "Recurrent Dynamics",
@@ -8975,7 +8975,7 @@
       "status": "in_progress",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/9",
-      "source_sha256": "dba7b6e447455d4da3879b9c264f31a37edcf52f061338d94e8cf18630116451",
+      "source_sha256": "683b4742fc65e111129f5fc4c293ddc4638d6dceded640730b4ec906aeb5d152",
       "source_object": {
         "id": "RQ-REG-001",
         "domain": "Regulation",
@@ -9010,7 +9010,7 @@
       "status": "in_progress",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/39",
-      "source_sha256": "dba7b6e447455d4da3879b9c264f31a37edcf52f061338d94e8cf18630116451",
+      "source_sha256": "683b4742fc65e111129f5fc4c293ddc4638d6dceded640730b4ec906aeb5d152",
       "source_object": {
         "id": "RQ-REG-002",
         "domain": "Closed-loop Regulation",
@@ -9046,7 +9046,7 @@
       "status": "in_progress",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/37",
-      "source_sha256": "dba7b6e447455d4da3879b9c264f31a37edcf52f061338d94e8cf18630116451",
+      "source_sha256": "683b4742fc65e111129f5fc4c293ddc4638d6dceded640730b4ec906aeb5d152",
       "source_object": {
         "id": "RQ-REPL-001",
         "domain": "Replication",
@@ -9493,7 +9493,7 @@
       "status": "in_progress",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/22",
-      "source_sha256": "dba7b6e447455d4da3879b9c264f31a37edcf52f061338d94e8cf18630116451",
+      "source_sha256": "683b4742fc65e111129f5fc4c293ddc4638d6dceded640730b4ec906aeb5d152",
       "source_object": {
         "id": "RQ-SCALE-001",
         "domain": "Scaling",
@@ -9528,7 +9528,7 @@
       "status": "open",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/23",
-      "source_sha256": "dba7b6e447455d4da3879b9c264f31a37edcf52f061338d94e8cf18630116451",
+      "source_sha256": "683b4742fc65e111129f5fc4c293ddc4638d6dceded640730b4ec906aeb5d152",
       "source_object": {
         "id": "RQ-SELF-001",
         "domain": "Self-Organization",
@@ -9565,7 +9565,7 @@
       "status": "open",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/24",
-      "source_sha256": "dba7b6e447455d4da3879b9c264f31a37edcf52f061338d94e8cf18630116451",
+      "source_sha256": "683b4742fc65e111129f5fc4c293ddc4638d6dceded640730b4ec906aeb5d152",
       "source_object": {
         "id": "RQ-SELF-002",
         "domain": "Self-Organization",
@@ -9642,7 +9642,7 @@
       "status": "in_progress",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/0",
-      "source_sha256": "dba7b6e447455d4da3879b9c264f31a37edcf52f061338d94e8cf18630116451",
+      "source_sha256": "683b4742fc65e111129f5fc4c293ddc4638d6dceded640730b4ec906aeb5d152",
       "source_object": {
         "id": "RQ-SNN-001",
         "domain": "Spiking Neural Networks",
@@ -9680,7 +9680,7 @@
       "status": "in_progress",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/1",
-      "source_sha256": "dba7b6e447455d4da3879b9c264f31a37edcf52f061338d94e8cf18630116451",
+      "source_sha256": "683b4742fc65e111129f5fc4c293ddc4638d6dceded640730b4ec906aeb5d152",
       "source_object": {
         "id": "RQ-SNN-002",
         "domain": "Spiking Neural Networks",
@@ -9718,7 +9718,7 @@
       "status": "inconclusive",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/3",
-      "source_sha256": "dba7b6e447455d4da3879b9c264f31a37edcf52f061338d94e8cf18630116451",
+      "source_sha256": "683b4742fc65e111129f5fc4c293ddc4638d6dceded640730b4ec906aeb5d152",
       "source_object": {
         "id": "RQ-SNN-003",
         "domain": "Spiking Neural Networks",
@@ -9760,7 +9760,7 @@
       "status": "in_progress",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/4",
-      "source_sha256": "dba7b6e447455d4da3879b9c264f31a37edcf52f061338d94e8cf18630116451",
+      "source_sha256": "683b4742fc65e111129f5fc4c293ddc4638d6dceded640730b4ec906aeb5d152",
       "source_object": {
         "id": "RQ-SNN-004",
         "domain": "Spiking Neural Networks",
@@ -9798,7 +9798,7 @@
       "status": "in_progress",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/5",
-      "source_sha256": "dba7b6e447455d4da3879b9c264f31a37edcf52f061338d94e8cf18630116451",
+      "source_sha256": "683b4742fc65e111129f5fc4c293ddc4638d6dceded640730b4ec906aeb5d152",
       "source_object": {
         "id": "RQ-SNN-005",
         "domain": "Spiking Neural Networks",
@@ -9836,7 +9836,7 @@
       "status": "in_progress",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/44",
-      "source_sha256": "dba7b6e447455d4da3879b9c264f31a37edcf52f061338d94e8cf18630116451",
+      "source_sha256": "683b4742fc65e111129f5fc4c293ddc4638d6dceded640730b4ec906aeb5d152",
       "source_object": {
         "id": "RQ-SNN-006",
         "domain": "Spiking Neural Networks",
@@ -9874,7 +9874,7 @@
       "status": "in_progress",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/10",
-      "source_sha256": "dba7b6e447455d4da3879b9c264f31a37edcf52f061338d94e8cf18630116451",
+      "source_sha256": "683b4742fc65e111129f5fc4c293ddc4638d6dceded640730b4ec906aeb5d152",
       "source_object": {
         "id": "RQ-STDP-001",
         "domain": "STDP",
@@ -9912,7 +9912,7 @@
       "status": "in_progress",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/11",
-      "source_sha256": "dba7b6e447455d4da3879b9c264f31a37edcf52f061338d94e8cf18630116451",
+      "source_sha256": "683b4742fc65e111129f5fc4c293ddc4638d6dceded640730b4ec906aeb5d152",
       "source_object": {
         "id": "RQ-STDP-002",
         "domain": "STDP",
@@ -9949,7 +9949,7 @@
       "status": "in_progress",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/18",
-      "source_sha256": "dba7b6e447455d4da3879b9c264f31a37edcf52f061338d94e8cf18630116451",
+      "source_sha256": "683b4742fc65e111129f5fc4c293ddc4638d6dceded640730b4ec906aeb5d152",
       "source_object": {
         "id": "RQ-STORAGE-001",
         "domain": "Storage",
@@ -9984,7 +9984,7 @@
       "status": "in_progress",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/19",
-      "source_sha256": "dba7b6e447455d4da3879b9c264f31a37edcf52f061338d94e8cf18630116451",
+      "source_sha256": "683b4742fc65e111129f5fc4c293ddc4638d6dceded640730b4ec906aeb5d152",
       "source_object": {
         "id": "RQ-STORAGE-002",
         "domain": "Storage",
@@ -10019,7 +10019,7 @@
       "status": "open",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/20",
-      "source_sha256": "dba7b6e447455d4da3879b9c264f31a37edcf52f061338d94e8cf18630116451",
+      "source_sha256": "683b4742fc65e111129f5fc4c293ddc4638d6dceded640730b4ec906aeb5d152",
       "source_object": {
         "id": "RQ-STORAGE-003",
         "domain": "Storage",
@@ -10054,7 +10054,7 @@
       "status": "open",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/21",
-      "source_sha256": "dba7b6e447455d4da3879b9c264f31a37edcf52f061338d94e8cf18630116451",
+      "source_sha256": "683b4742fc65e111129f5fc4c293ddc4638d6dceded640730b4ec906aeb5d152",
       "source_object": {
         "id": "RQ-STORAGE-004",
         "domain": "Storage",
@@ -10089,7 +10089,7 @@
       "status": "open",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/25",
-      "source_sha256": "dba7b6e447455d4da3879b9c264f31a37edcf52f061338d94e8cf18630116451",
+      "source_sha256": "683b4742fc65e111129f5fc4c293ddc4638d6dceded640730b4ec906aeb5d152",
       "source_object": {
         "id": "RQ-STRUCT-001",
         "domain": "Structural Plasticity",
@@ -10160,7 +10160,7 @@
       "status": "in_progress",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/34",
-      "source_sha256": "dba7b6e447455d4da3879b9c264f31a37edcf52f061338d94e8cf18630116451",
+      "source_sha256": "683b4742fc65e111129f5fc4c293ddc4638d6dceded640730b4ec906aeb5d152",
       "source_object": {
         "id": "RQ-SUITE-001",
         "domain": "Research Infrastructure",
@@ -10195,7 +10195,7 @@
       "status": "in_progress",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/7",
-      "source_sha256": "dba7b6e447455d4da3879b9c264f31a37edcf52f061338d94e8cf18630116451",
+      "source_sha256": "683b4742fc65e111129f5fc4c293ddc4638d6dceded640730b4ec906aeb5d152",
       "source_object": {
         "id": "RQ-TEMP-001",
         "domain": "Temporal State",
@@ -10230,7 +10230,7 @@
       "status": "inconclusive",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/40",
-      "source_sha256": "dba7b6e447455d4da3879b9c264f31a37edcf52f061338d94e8cf18630116451",
+      "source_sha256": "683b4742fc65e111129f5fc4c293ddc4638d6dceded640730b4ec906aeb5d152",
       "source_object": {
         "id": "RQ-TEMP-002",
         "domain": "Temporal Learning",
@@ -10267,7 +10267,7 @@
       "status": "open",
       "source_path": "research/registry/questions.design-20270102.yaml",
       "source_pointer": "/25",
-      "source_sha256": "588ab01811c2c8ef65781607b2d009b35a582088d49122a1afaf1dde77cfc779",
+      "source_sha256": "e979abe52af5e95709b8f99e6bd34e303c72ef9ffb5c0122665cec3e15f436a1",
       "source_object": {
         "id": "RQ-TIER-001",
         "domain": "Memory tiers / 50 Hz",
@@ -10300,7 +10300,7 @@
       "status": "in_progress",
       "source_path": "research/registry/questions.design-20270102.yaml",
       "source_pointer": "/26",
-      "source_sha256": "588ab01811c2c8ef65781607b2d009b35a582088d49122a1afaf1dde77cfc779",
+      "source_sha256": "e979abe52af5e95709b8f99e6bd34e303c72ef9ffb5c0122665cec3e15f436a1",
       "source_object": {
         "id": "RQ-TIER-002",
         "domain": "Memory tiers / 50 Hz",
@@ -10333,7 +10333,7 @@
       "status": "open",
       "source_path": "research/registry/questions.design-20270102.yaml",
       "source_pointer": "/27",
-      "source_sha256": "588ab01811c2c8ef65781607b2d009b35a582088d49122a1afaf1dde77cfc779",
+      "source_sha256": "e979abe52af5e95709b8f99e6bd34e303c72ef9ffb5c0122665cec3e15f436a1",
       "source_object": {
         "id": "RQ-TIER-003",
         "domain": "Memory tiers / 50 Hz",
@@ -10366,7 +10366,7 @@
       "status": "open",
       "source_path": "research/registry/questions.design-20270102.yaml",
       "source_pointer": "/28",
-      "source_sha256": "588ab01811c2c8ef65781607b2d009b35a582088d49122a1afaf1dde77cfc779",
+      "source_sha256": "e979abe52af5e95709b8f99e6bd34e303c72ef9ffb5c0122665cec3e15f436a1",
       "source_object": {
         "id": "RQ-TIER-004",
         "domain": "Memory tiers / 50 Hz",
@@ -10399,7 +10399,7 @@
       "status": "open",
       "source_path": "research/registry/questions.design-20270102.yaml",
       "source_pointer": "/29",
-      "source_sha256": "588ab01811c2c8ef65781607b2d009b35a582088d49122a1afaf1dde77cfc779",
+      "source_sha256": "e979abe52af5e95709b8f99e6bd34e303c72ef9ffb5c0122665cec3e15f436a1",
       "source_object": {
         "id": "RQ-TIER-005",
         "domain": "Memory tiers / 50 Hz",
@@ -10432,7 +10432,7 @@
       "status": "in_progress",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/8",
-      "source_sha256": "dba7b6e447455d4da3879b9c264f31a37edcf52f061338d94e8cf18630116451",
+      "source_sha256": "683b4742fc65e111129f5fc4c293ddc4638d6dceded640730b4ec906aeb5d152",
       "source_object": {
         "id": "RQ-TIME-001",
         "domain": "Learning Timescale",

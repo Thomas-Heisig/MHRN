@@ -4674,7 +4674,7 @@ Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry
 
 ## RQ-FLUT-001
 
-Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.design-20270102.yaml](../../registry/questions.design-20270102.yaml), JSON-Pointer `/0`.
+Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry/questions.design-20270102.yaml](../../registry/questions.design-20270102.yaml), JSON-Pointer `/0`.
 
 ```json
 {
@@ -4685,11 +4685,11 @@ Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questi
   "literature": [],
   "hypotheses": [],
   "evidence": [],
-  "status": "open",
+  "status": "in_progress",
   "answer": {
-    "current": null,
-    "confidence": "none",
-    "limitations": "Design proposal only; protocol, falsification threshold, analysis and execution remain to be frozen independently."
+    "current": "FLUT001: 216 Referenzarme, 41.472 Abfragen. Analog MAE 75,61/65535, gegenüber binär 21.330,47, nearest 1.533,09; nahezu identisch linear. Alle drei Vergleichsschätzungen inkl. exact Holm-p=0,000732; aber 100 % Falschakzeptanz nahe außerhalb. Gesamtkriterien gescheitert.",
+    "confidence": "low",
+    "limitations": "Exact lookup enthielt sich auf ungesehenen Innenpunkten vollständig; MAE dort ist festgelegte Enthaltungskosten, keine bedingte Genauigkeit. Fuzzy-Guard extern und ebenfalls linear vergleichbar. 3 synthetische Funktionen, 12 Seeds, kein natives SNN oder kalibrierte Abstention, keine EVID / Review. Quellen: research/reports/rq-flut001-reference-boundary-20270102/ANSWER-SOURCES.json."
   },
   "created": "2027-01-02",
   "updated": "2027-01-02"
@@ -4807,9 +4807,9 @@ Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry
   "evidence": [],
   "status": "in_progress",
   "answer": {
-    "current": "Ja als begrenzte Akquisitionssemantik: außerhalb der bekannten Stützen bleibt Recall zunächst unbekannt (nicht Wert Null). Neue Beobachtung wird im Archiv abgelegt und kann eine neue Kategorie erzeugen. Technische Fixtures trennen begrenzte Slope-Extrapolation, Novelty und Rückgabe None.",
+    "current": "Technisch kann Novelty neue Kategorien erzeugen, ohne unbekannt mit Null gleichzusetzen. FLUT001: bei 216 Referenzarmen nah außerhalb der gelernten Anker 100 % fälschlich akzeptiert, außerhalb Radius 0 %. Externe Ankerhüllengrenze verhinderte nahe und ferne Falschakzeptanz, ohne Interpolation zu ändern.",
     "confidence": "low",
-    "limitations": "Die weit außerhalb liegende Probe erzeugt ohne Ziel keinen bekannten Wert. Keine empirische Kalibrierung, OOD-Lernstudie oder Aussage über Extrapolationsgenauigkeit. 16 Referenzfixtures, keine DATA/EVID. Quellen: research/reports/rq-gate-fuzzy-contracts-bounded-20270102/ANSWER-SOURCES.json."
+    "limitations": "Synthetische 1D-Referenz, fester Radius, 12 Seeds, keine native SNN-Extrapolationskalibrierung oder autonomer Lernnachweis. Separater externer Guard ist kein gelerntes Novelty-Modul. Keine EVID, Human Review oder Überlegenheit zu linearem Guard. Quellen: research/reports/rq-flut001-reference-boundary-20270102/ANSWER-SOURCES.json."
   },
   "created": "2027-01-02",
   "updated": "2027-01-02"
@@ -5387,9 +5387,9 @@ Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry
   "evidence": [],
   "status": "in_progress",
   "answer": {
-    "current": "Drei native CPU-Versuche (20 Hz): HOM001 32 Zellen -76,62/60,89 %, HOM002 128 -74,83/59,86 %, HOM003 128 rekurrent -73,00/58,91 % Zielfehler vs fixed/yoked. Je 12 Seeds alle Kriterien. V7: Skalierung mit starker Dropout-Exposition C 576/576, aber A 0/576 und kein Vorteil gegen open-yoked.",
-    "confidence": "medium",
-    "limitations": "HOM001-003 kleine separate Rate-Control-Netze ohne STDP/Reward; V7 supervised XOR mit partiellem Graph, kein Nachweis geschlossener Überlegenheit. A zeigt erhöhte Hidden-Aktivität und Ausgabetie, C Wiederherstellung; retrospektive Lokalisation keine Kausalintervention. V6 C stumm. Keine übergreifende Unwirksamkeit noch autonome Aktivität, CUDA, externe Replikation, Human Review oder EVID. Quellen: research/reports/rq-hom-v7-boundary-20270102/ANSWER-SOURCES.json."
+    "current": "Drei native CPU-Versuche (20 Hz): HOM001 32 Zellen -76,62/60,89 %, HOM002 128 -74,83/59,86 %, HOM003 128 rekurrent -73,00/58,91 % Zielfehler vs fixed/yoked. V8 Encoder-Gain statt endogener Skalierung: XOR A/B/C 576/576 je Split. Externe Verfügbarkeit korrigiert Sättigung und Stille.",
+    "confidence": "low",
+    "limitations": "HOM001-003 kleine separate Rate-Control-Netze ohne STDP/Reward. V8 benutzt bekannte Sensoranzahl, feste Basisgewichte und externes Reward; Gain 4/n bleibt externe/metadatenabhängige Regel. Beobachtete Hidden-Spikes 4,01/4,22/4,19 A/B/C sind deskriptiv. Kein Nachweis endogener Selbststabilisierung, CUDA, externe Replikation, Review oder EVID. Quellen: research/reports/rq-hom-v8-boundary-20270102/ANSWER-SOURCES.json."
   },
   "created": "2026-08-23",
   "updated": "2027-01-02"
@@ -5523,9 +5523,9 @@ Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry
   "evidence": [],
   "status": "in_progress",
   "answer": {
-    "current": "V4a AND/OR/XOR je 576/576 A/B (12 Seeds); V6 XOR auch minimal umverdrahtet 576/576 A/B, C stumm. V7: closed und open-yoked bei zwei Ausfällen je Rail C 576/576 vs native/no-severe 0/576; beide A 0/576 (keine eindeutige Ausgabe), B 576/576 bzw. 570/576. Robuste Gesamtfunktion fehlt.",
+    "current": "V4a AND/OR/XOR je 576/576 A/B, V6/7 Robustheitsgrenze. V8: native XOR bei bekanntem Sensorausfall (Gain 4/n), A/B/C jeweils 576/576, 1.728/1.728 (12 neue Seeds), alle drei Lern-Negativkontrollen 0/1.728, alle Kriterien erfüllt. Ohne Gain C 0/576.",
     "confidence": "low",
-    "limitations": "V7 primäres Kriterium nicht erfüllt; C Holm-p 0,000732 vs native/closed-no-severe, vs open-yoked p=1. A: alle sechs Output-Zellen aktiv im Mittel, kein eindeutiges Ergebnis; bedingte Genauigkeit nicht definiert. V6 und frühere Ergebnisse unverändert erhalten. Überwachtes Reward und vorstrukturierte Merkmale, keine autonome Merkmalsbildung, CUDA, externe Replikation, Human Review oder EVID. Quellen: research/reports/rq-logic-v7-bounded-20270102/ANSWER-SOURCES.json."
+    "limitations": "V8 gain aus vorab bekannter symmetrischer Sensorverfügbarkeit, nicht aus eigenen Spikes oder adaptivem Netzwerk. Worst-split-Verbesserung 48/47,67/48 vs native/fixed-high/shuffled, Holm-p=0,000732 je Vergleich. Vorstrukturierte Merkmale und externes Reward, kein autonomes System, CUDA, menschliche Review, EVID oder unabhängige externe Replikation. Frühere negative Befunde bleiben erhalten. Quellen: research/reports/rq-logic-v8-bounded-20270102/ANSWER-SOURCES.json."
   },
   "created": "2027-01-02",
   "updated": "2027-01-02"
@@ -5550,9 +5550,9 @@ Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry
   "evidence": [],
   "status": "in_progress",
   "answer": {
-    "current": "V2 Ausgabekanten-Plastizität positiv (Holm-p 0,00048828), Tie-Penalty allein ohne Vorteil; V5 Aktivitäts-Credit ohne Vorteil (vier Holm-p=1). V7 Output-Reward + Afferenz-Skalierung C 576/576, aber A 0/576 und kein Vorteil gegen open-yoked. Robuste Credit-/Anti-Credit-Zuordnung bleibt offen.",
+    "current": "V2 Ausgabekanten-Plastizität positiv, Tie-Penalty allein ohne Vorteil; V5 Aktivitäts-Credit ohne Vorteil. V8: mit Encoder-Gain und nativem Output-Reward alle 1.728 Tests korrekt, learning-off, random-label und reward-yoked jeweils 0/1.728. Ursache der robusten Credit-Allokation bleibt einzugrenzen.",
     "confidence": "low",
-    "limitations": "V7 ist kein isolierter Creditvergleich; kein autonomes System. A zeigt im Mittel 11,58 Hidden-Spikes vs 4,00 native, alle sechs Output-Zellen aktiv im Mittel ohne eindeutige Entscheidung; nur retrospektiv beobachtete Aktivität, keine gesicherte Kausalität. Keine Human Review, CUDA oder EVID. Quellen: research/reports/rq-logic-v7-bounded-20270102/ANSWER-SOURCES.json."
+    "limitations": "V8 testet Input-Verfügbarkeit, keine neue isolierte Credit-/Anti-Credit-Regel. Negative Kontrollen zeigen dass Gain allein nicht reicht. Vorstrukturierte XOR-Features, kein autonomes Lernen, keine CUDA, Review oder EVID. Quellen: research/reports/rq-logic-v8-bounded-20270102/ANSWER-SOURCES.json."
   },
   "created": "2027-01-02",
   "updated": "2027-01-02"
