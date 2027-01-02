@@ -1,0 +1,143 @@
+{
+  "schema_version": 1,
+  "kind": "BOUNDED_RQ_ANSWER_SYNTHESIS_NOT_NEW_EVID",
+  "source_commit_before_answers": "90dd21098e131c12ab2092df0b554340b513fff2",
+  "answers": [
+    {
+      "rq": "RQ-MSBA-E01",
+      "file": "questions.msba.yaml",
+      "confidence": "low",
+      "status": "in_progress",
+      "basis": "ai_verified_data_human_review_pending",
+      "answer": "Im deterministischen Komponentenmodell bei identischen Aufgaben (138/144 je Modalität) beträgt der mittlere normierte Aufwand pro korrekter Entscheidung Audio 19,394, Vision 45,096, Digital 10,775; modellierte Ereignisse 16,717 / 41,792 / 8,358. Unterschiede folgen den gewählten Kostenfaktoren.",
+      "limit": "Kein gemessener Energieverbrauch, keine reale Sensorleistung oder synaptische SNN-Aktivität; Modellkosten und Ereignisse aus Referenzadapter, drei Seeds. Dirty-Quellstand, nur gespeicherte Kennzahlen und Quotienten nachgerechnet. Quellen: research/reports/rq-msba-components-bounded-20270102/ANSWER-SOURCES.json.",
+      "source_files": [
+        {
+          "path": "research/experiments/EXP-BATCH-20260914074039-90/manifest.json",
+          "sha256": "f0a251bef033dda7c2b255d6daabedd14ba9924472589172edc1a5d142b9f714"
+        },
+        {
+          "path": "research/experiments/EXP-BATCH-20260914074039-90/DATA/runs_index.json",
+          "sha256": "9d0515ca35077cf09722c061fc99b27b13b5d41bb9f2bcd6807f7fd49ee533f1"
+        },
+        {
+          "path": "research/reports/rq-msba-components-bounded-20270102/MSBA-COMPONENT-RAW-RECOUNT-20270102.json",
+          "sha256": "83f57c2157117a25871734bc0ce2e08590606a3be7cd144c3cdc4ebc7bf6ed16"
+        },
+        {
+          "path": "research/reports/rq-msba-components-bounded-20270102/reference-msba-lab.py",
+          "sha256": "6497ece2397b29827cce3187b83398f80120899154a91f546afef9c6e0d937be"
+        }
+      ]
+    },
+    {
+      "rq": "RQ-MSBA-E02",
+      "file": "questions.msba.yaml",
+      "confidence": "low",
+      "status": "in_progress",
+      "basis": "ai_verified_data_human_review_pending",
+      "answer": "Nein im Komponentenvergleich: bei Obergrenze 120 liefert adaptiv 29,026 Nutzen (66 Kosten), fix 33,000 (80,4 Kosten), zufällig 32,152 (77,821 Kosten), je 3 Seeds. Die adaptive Regel verbraucht weniger, gewinnt aber nicht mehr Gesamtnutzen.",
+      "limit": "Modellierte Opportunitäten und Kosten, keine gleiche tatsächlich verbrauchte Energie; kein SNN, keine echte Hardware oder Lern-/Generalisationsergebnisse. Nur gespeicherte Armkennzahlen und Formelquotienten; dirty Quelle. Quellen: research/reports/rq-msba-components-bounded-20270102/ANSWER-SOURCES.json.",
+      "source_files": [
+        {
+          "path": "research/experiments/EXP-BATCH-20260914074039-91/manifest.json",
+          "sha256": "4d5fc88626fc20da8867b61ff9cbda082ee1e557c39a10a2b56bb2ac861fae9c"
+        },
+        {
+          "path": "research/experiments/EXP-BATCH-20260914074039-91/DATA/runs_index.json",
+          "sha256": "c9a529ed68e490b1c9b1f313d59903e3ded63238364471676d96835656f75853"
+        },
+        {
+          "path": "research/reports/rq-msba-components-bounded-20270102/MSBA-COMPONENT-RAW-RECOUNT-20270102.json",
+          "sha256": "83f57c2157117a25871734bc0ce2e08590606a3be7cd144c3cdc4ebc7bf6ed16"
+        },
+        {
+          "path": "research/reports/rq-msba-components-bounded-20270102/reference-msba-lab.py",
+          "sha256": "6497ece2397b29827cce3187b83398f80120899154a91f546afef9c6e0d937be"
+        }
+      ]
+    },
+    {
+      "rq": "RQ-MSBA-E03",
+      "file": "questions.msba.yaml",
+      "confidence": "low",
+      "status": "in_progress",
+      "basis": "ai_verified_data_human_review_pending",
+      "answer": "Die adaptive Referenz erzielt 144/144 Treffer bei 144 modellierten Kosteneinheiten; volle Bilder ebenfalls 144/144 bei 2.304 Einheiten. Fixed-Center 39/144, Random 10/144. Referenzcode wählt die bekannte Ziel-ROI direkt; kein Nachweis entstehender Foveation.",
+      "limit": "Oracle-Kontrolle statt unbeaufsichtigter ROI-Bildung. Drei Seeds, gespeicherte Armaggregate; Referenzcode aus aktuellem gebundenem Stand erklärt die direkte Aufgabeninformation, historische Quelle dirty. Keine neuronale Aktivität oder reale Bild-/Energiemessung. Quellen: research/reports/rq-msba-components-bounded-20270102/ANSWER-SOURCES.json.",
+      "source_files": [
+        {
+          "path": "research/experiments/EXP-LOCAL-MSBAE03-20270101/manifest.json",
+          "sha256": "2ba00b93c8e9188e68d158cf24741e450cc42a091819fbbf22cb18aabe61f619"
+        },
+        {
+          "path": "research/experiments/EXP-LOCAL-MSBAE03-20270101/DATA/runs_index.json",
+          "sha256": "6fead5bde179c31588d49365ebc71c50907fe19db89f75137f46205ec0028e44"
+        },
+        {
+          "path": "research/reports/rq-msba-components-bounded-20270102/MSBA-COMPONENT-RAW-RECOUNT-20270102.json",
+          "sha256": "83f57c2157117a25871734bc0ce2e08590606a3be7cd144c3cdc4ebc7bf6ed16"
+        },
+        {
+          "path": "research/reports/rq-msba-components-bounded-20270102/reference-msba-lab.py",
+          "sha256": "6497ece2397b29827cce3187b83398f80120899154a91f546afef9c6e0d937be"
+        }
+      ]
+    },
+    {
+      "rq": "RQ-MSBA-E04",
+      "file": "questions.msba.yaml",
+      "confidence": "low",
+      "status": "in_progress",
+      "basis": "ai_verified_data_human_review_pending",
+      "answer": "In der synthetischen digitalen Referenz bleiben 450 zugelassene Prüfsummen exakt: gedrosselt und Replay je 129/192 zugelassen, ungedrosselt 192/192. Alle Eingabe-Hashwerte unabhängig aus Seed/Fixture-Bytes rekonstruiert, alle gespeicherten Ein-/Ausgabe-/Serialisierungs-Hashes identisch.",
+      "limit": "Original-Ausgabebytes nicht separat vorhanden; rekonstruierte deterministische Eingabe-Bytes und gespeicherte Digests, kein realer Netzwerktraffic, kein SNN-Codec. Drei Seeds, dirty Quelle. Keine Behauptung einer externen Replikation. Quellen: research/reports/rq-msba-components-bounded-20270102/ANSWER-SOURCES.json.",
+      "source_files": [
+        {
+          "path": "research/experiments/EXP-LOCAL-MSBAE04-20270101/manifest.json",
+          "sha256": "6047beb3d8454805d518038074026428890ee52c31370812d1b20cb0ec08f633"
+        },
+        {
+          "path": "research/experiments/EXP-LOCAL-MSBAE04-20270101/DATA/runs_index.json",
+          "sha256": "ef95042bd3e7fddcf4739f2280747b9743e5b18ad8a78c59fd8a74ab45c9bedf"
+        },
+        {
+          "path": "research/reports/rq-msba-components-bounded-20270102/MSBA-COMPONENT-RAW-RECOUNT-20270102.json",
+          "sha256": "83f57c2157117a25871734bc0ce2e08590606a3be7cd144c3cdc4ebc7bf6ed16"
+        },
+        {
+          "path": "research/reports/rq-msba-components-bounded-20270102/reference-msba-lab.py",
+          "sha256": "6497ece2397b29827cce3187b83398f80120899154a91f546afef9c6e0d937be"
+        }
+      ]
+    },
+    {
+      "rq": "RQ-MSBA-E05",
+      "file": "questions.msba.yaml",
+      "confidence": "low",
+      "status": "in_progress",
+      "basis": "ai_verified_data_human_review_pending",
+      "answer": "Im Referenzmodell wird Audio nach Vision-Ausfall explizit von 0,5 auf 1 gesetzt: modellierte Erholung 0,85 gegenüber fix/ohne 0,425 und Shuffle 0,298; Mehrkosten 0,1. Die Erholung ist durch die vorgegebene Formel bedingt, nicht durch nachgewiesenes Lernen.",
+      "limit": "Prüfbarer deterministischer Referenzvertrag; keine erlernte Kosten-Nutzen-Abwägung. Drei Seeds; historische Quelle dirty. Referenzcode aus aktuellem gebundenem Stand und gespeicherte Armwerte bestätigen die Formel, kein SNN oder biologische Aussage. Quellen: research/reports/rq-msba-components-bounded-20270102/ANSWER-SOURCES.json.",
+      "source_files": [
+        {
+          "path": "research/experiments/EXP-BATCH-20260914074039-94/manifest.json",
+          "sha256": "d12679b996a8f15babbc2291b0e1562c8a869be930bdc8994cda7173b18d2bed"
+        },
+        {
+          "path": "research/experiments/EXP-BATCH-20260914074039-94/DATA/runs_index.json",
+          "sha256": "2de9bbc40ccc9ca40f5097362a0fdf0e357dd3cb4a1bf62121ca9c7e294a7540"
+        },
+        {
+          "path": "research/reports/rq-msba-components-bounded-20270102/MSBA-COMPONENT-RAW-RECOUNT-20270102.json",
+          "sha256": "83f57c2157117a25871734bc0ce2e08590606a3be7cd144c3cdc4ebc7bf6ed16"
+        },
+        {
+          "path": "research/reports/rq-msba-components-bounded-20270102/reference-msba-lab.py",
+          "sha256": "6497ece2397b29827cce3187b83398f80120899154a91f546afef9c6e0d937be"
+        }
+      ]
+    }
+  ],
+  "evidence_promoted": false
+}

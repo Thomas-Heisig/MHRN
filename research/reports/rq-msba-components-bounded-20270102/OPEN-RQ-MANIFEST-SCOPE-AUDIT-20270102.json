@@ -1,0 +1,4473 @@
+{
+  "classification": "READ_ONLY_OPEN_RQ_MANIFEST_SCOPE_AUDIT_NOT_EVID",
+  "source_commit": "90dd21098e131c12ab2092df0b554340b513fff2",
+  "unknown_count": 103,
+  "manifest_files_scanned": 519,
+  "parse_errors": [],
+  "next_action_counts": {
+    "VERIFY_LEGACY_PROTOCOL_SCOPE_BEFORE_RECOUNT": 24,
+    "DESIGN_REAL_MEASUREMENT_NO_INFERENCE_FROM_AUDIT": 25,
+    "NO_TARGETED_COMPLETED_MANIFEST_FOUND": 45,
+    "ADAPTER_OR_REVIEW_REQUIRED": 9
+  },
+  "direct_candidate_rq": [],
+  "rows": [
+    {
+      "rq": "RQ-STORAGE-003",
+      "domain": "Storage",
+      "execution_status": "existing_workflow_contract",
+      "dashboard_progress": "data_available",
+      "dashboard_completed_manifest_count": 5,
+      "manifest_scope_counts": {
+        "GENERIC_RUNTIME_TICKS_NOT_TARGETED": 3,
+        "BOUNDARY_OR_METHOD_ONLY": 2,
+        "COMPLETED_UNCLASSIFIED_NEEDS_SCOPE_CHECK": 1
+      },
+      "next_action": "VERIFY_LEGACY_PROTOCOL_SCOPE_BEFORE_RECOUNT",
+      "exact_manifests": [
+        {
+          "path": "research/experiments/EXP-BATCH-20260906200118-21/manifest.json",
+          "sha256": "2bad79d9a8816cf00594472627c2f7e1ab7b44ab22d7ee53fbd248026233e143",
+          "id": "EXP-BATCH-20260906200118-21",
+          "protocol": "runtime_ticks_v1",
+          "runner": null,
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": null,
+          "kind": null,
+          "direct_declared": null,
+          "snn_declared": null,
+          "dirty_source": true,
+          "classification": "GENERIC_RUNTIME_TICKS_NOT_TARGETED",
+          "artifact_refs": {
+            "data": "DATA/runs.json"
+          }
+        },
+        {
+          "path": "research/experiments/EXP-BATCH-20260908200906-21/manifest.json",
+          "sha256": "57b46740453ac5c8a3353513d7d7f2708873b48969eab110c189bea3f54cfdc1",
+          "id": "EXP-BATCH-20260908200906-21",
+          "protocol": "runtime_ticks_v1",
+          "runner": null,
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": null,
+          "kind": null,
+          "direct_declared": null,
+          "snn_declared": null,
+          "dirty_source": true,
+          "classification": "GENERIC_RUNTIME_TICKS_NOT_TARGETED",
+          "artifact_refs": {
+            "data": "DATA/runs.json"
+          }
+        },
+        {
+          "path": "research/experiments/EXP-BATCH-20260909223705-21/manifest.json",
+          "sha256": "d2a570357b383a1033281eec1025e92b898f62e5f827518db78b1c29f31d306b",
+          "id": "EXP-BATCH-20260909223705-21",
+          "protocol": "runtime_ticks_v1",
+          "runner": null,
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": null,
+          "kind": null,
+          "direct_declared": null,
+          "snn_declared": null,
+          "dirty_source": true,
+          "classification": "GENERIC_RUNTIME_TICKS_NOT_TARGETED",
+          "artifact_refs": {
+            "data": "DATA/runs.json"
+          }
+        },
+        {
+          "path": "research/experiments/EXP-BATCH-20260914074039-21/manifest.json",
+          "sha256": "a714608524df4b88a776275a8f52faef48a1402b91f14449b1a3e93fca82840c",
+          "id": "EXP-BATCH-20260914074039-21",
+          "protocol": "storage_density_boundary_v1",
+          "runner": "run_boundary_audit",
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": "instrumentation_gap_contract_only",
+          "kind": "boundary_audit",
+          "direct_declared": false,
+          "snn_declared": false,
+          "dirty_source": true,
+          "classification": "BOUNDARY_OR_METHOD_ONLY",
+          "artifact_refs": {
+            "data": "DATA/runs.json",
+            "data_index": "DATA/runs_index.json",
+            "raw_run_index": "DATA/runs_index.json",
+            "statistics": "analysis/statistics.json"
+          }
+        },
+        {
+          "path": "research/experiments/EXP-EMP-20260913-A3/050-storage_density_boundary_v1/manifest.json",
+          "sha256": "8cf071871e83f8a591ecaf73f4370632a8cf93b01a2268a001f48a197f7ab0f9",
+          "id": "EXP-EMP-20260913-A3-050",
+          "protocol": "storage_density_boundary_v1",
+          "runner": null,
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": null,
+          "kind": null,
+          "direct_declared": null,
+          "snn_declared": null,
+          "dirty_source": false,
+          "classification": "COMPLETED_UNCLASSIFIED_NEEDS_SCOPE_CHECK",
+          "artifact_refs": {}
+        },
+        {
+          "path": "research/experiments/EXP-LOCAL-AUDIT-STORAGE003-20270101/manifest.json",
+          "sha256": "455547e1529d9eecc3c71e3d238640dbbaf2e5664c42e7cfe7587e03fc5401ed",
+          "id": "EXP-LOCAL-AUDIT-STORAGE003-20270101",
+          "protocol": "storage_density_boundary_v1",
+          "runner": "run_boundary_audit",
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": "instrumentation_gap_contract_only",
+          "kind": "boundary_audit",
+          "direct_declared": false,
+          "snn_declared": false,
+          "dirty_source": true,
+          "classification": "BOUNDARY_OR_METHOD_ONLY",
+          "artifact_refs": {
+            "data": "DATA/runs_compact.json",
+            "data_index": "DATA/runs_index.json",
+            "raw_run_index": "DATA/runs_index.json",
+            "statistics": "analysis/statistics.json"
+          }
+        }
+      ]
+    },
+    {
+      "rq": "RQ-STORAGE-004",
+      "domain": "Storage",
+      "execution_status": "existing_workflow_contract",
+      "dashboard_progress": "data_available",
+      "dashboard_completed_manifest_count": 5,
+      "manifest_scope_counts": {
+        "GENERIC_RUNTIME_TICKS_NOT_TARGETED": 3,
+        "BOUNDARY_OR_METHOD_ONLY": 2,
+        "COMPLETED_UNCLASSIFIED_NEEDS_SCOPE_CHECK": 1
+      },
+      "next_action": "VERIFY_LEGACY_PROTOCOL_SCOPE_BEFORE_RECOUNT",
+      "exact_manifests": [
+        {
+          "path": "research/experiments/EXP-BATCH-20260906200118-22/manifest.json",
+          "sha256": "b8df32be1a67dcbaeaf161eca7bf17f728ea5135ca69ca70dbb53d256f98880a",
+          "id": "EXP-BATCH-20260906200118-22",
+          "protocol": "runtime_ticks_v1",
+          "runner": null,
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": null,
+          "kind": null,
+          "direct_declared": null,
+          "snn_declared": null,
+          "dirty_source": true,
+          "classification": "GENERIC_RUNTIME_TICKS_NOT_TARGETED",
+          "artifact_refs": {
+            "data": "DATA/runs.json"
+          }
+        },
+        {
+          "path": "research/experiments/EXP-BATCH-20260908200906-22/manifest.json",
+          "sha256": "22901dc2add31ac778556152d98424563487286fe0c2608f58232609f99d32f5",
+          "id": "EXP-BATCH-20260908200906-22",
+          "protocol": "runtime_ticks_v1",
+          "runner": null,
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": null,
+          "kind": null,
+          "direct_declared": null,
+          "snn_declared": null,
+          "dirty_source": true,
+          "classification": "GENERIC_RUNTIME_TICKS_NOT_TARGETED",
+          "artifact_refs": {
+            "data": "DATA/runs.json"
+          }
+        },
+        {
+          "path": "research/experiments/EXP-BATCH-20260909223705-22/manifest.json",
+          "sha256": "97212c1ae6bdf098e63d3123c9e2aeb8ff4f685453f5317290c6ad7c134b4d7c",
+          "id": "EXP-BATCH-20260909223705-22",
+          "protocol": "runtime_ticks_v1",
+          "runner": null,
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": null,
+          "kind": null,
+          "direct_declared": null,
+          "snn_declared": null,
+          "dirty_source": true,
+          "classification": "GENERIC_RUNTIME_TICKS_NOT_TARGETED",
+          "artifact_refs": {
+            "data": "DATA/runs.json"
+          }
+        },
+        {
+          "path": "research/experiments/EXP-BATCH-20260914074039-22/manifest.json",
+          "sha256": "a39b9ab7e84afa2b4da04a5bb4212120fc048026b5b6b132050f7153445feabb",
+          "id": "EXP-BATCH-20260914074039-22",
+          "protocol": "storage_scale_boundary_v1",
+          "runner": "run_boundary_audit",
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": "instrumentation_gap_contract_only",
+          "kind": "boundary_audit",
+          "direct_declared": false,
+          "snn_declared": false,
+          "dirty_source": true,
+          "classification": "BOUNDARY_OR_METHOD_ONLY",
+          "artifact_refs": {
+            "data": "DATA/runs.json",
+            "data_index": "DATA/runs_index.json",
+            "raw_run_index": "DATA/runs_index.json",
+            "statistics": "analysis/statistics.json"
+          }
+        },
+        {
+          "path": "research/experiments/EXP-EMP-20260913-A3/051-storage_scale_boundary_v1/manifest.json",
+          "sha256": "62dc2f99af8d7c87e34d84b17a8c4e873bcfb5225a9455113a6c75cc5ae2f2e3",
+          "id": "EXP-EMP-20260913-A3-051",
+          "protocol": "storage_scale_boundary_v1",
+          "runner": null,
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": null,
+          "kind": null,
+          "direct_declared": null,
+          "snn_declared": null,
+          "dirty_source": false,
+          "classification": "COMPLETED_UNCLASSIFIED_NEEDS_SCOPE_CHECK",
+          "artifact_refs": {}
+        },
+        {
+          "path": "research/experiments/EXP-LOCAL-AUDIT-STORAGE004-20270101/manifest.json",
+          "sha256": "eb953c981f6730aabf9c1c1cf5ec5634d2c9fd0ca408fe618e45cff0cd966fe8",
+          "id": "EXP-LOCAL-AUDIT-STORAGE004-20270101",
+          "protocol": "storage_scale_boundary_v1",
+          "runner": "run_boundary_audit",
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": "instrumentation_gap_contract_only",
+          "kind": "boundary_audit",
+          "direct_declared": false,
+          "snn_declared": false,
+          "dirty_source": true,
+          "classification": "BOUNDARY_OR_METHOD_ONLY",
+          "artifact_refs": {
+            "data": "DATA/runs_compact.json",
+            "data_index": "DATA/runs_index.json",
+            "raw_run_index": "DATA/runs_index.json",
+            "statistics": "analysis/statistics.json"
+          }
+        }
+      ]
+    },
+    {
+      "rq": "RQ-SELF-001",
+      "domain": "Self-Organization",
+      "execution_status": "existing_workflow_contract",
+      "dashboard_progress": "data_available",
+      "dashboard_completed_manifest_count": 5,
+      "manifest_scope_counts": {
+        "GENERIC_RUNTIME_TICKS_NOT_TARGETED": 3,
+        "BOUNDARY_OR_METHOD_ONLY": 2,
+        "COMPLETED_UNCLASSIFIED_NEEDS_SCOPE_CHECK": 1
+      },
+      "next_action": "VERIFY_LEGACY_PROTOCOL_SCOPE_BEFORE_RECOUNT",
+      "exact_manifests": [
+        {
+          "path": "research/experiments/EXP-BATCH-20260906200118-24/manifest.json",
+          "sha256": "b00bbe947da5d87f334a0169e66320771dcfbe2085030f87271defb4132a2bbf",
+          "id": "EXP-BATCH-20260906200118-24",
+          "protocol": "runtime_ticks_v1",
+          "runner": null,
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": null,
+          "kind": null,
+          "direct_declared": null,
+          "snn_declared": null,
+          "dirty_source": true,
+          "classification": "GENERIC_RUNTIME_TICKS_NOT_TARGETED",
+          "artifact_refs": {
+            "data": "DATA/runs.json"
+          }
+        },
+        {
+          "path": "research/experiments/EXP-BATCH-20260908200906-24/manifest.json",
+          "sha256": "a0ac0aae67bd1e6a212c45b5eea3929c0b1423eface223b158586e6cd43b47da",
+          "id": "EXP-BATCH-20260908200906-24",
+          "protocol": "runtime_ticks_v1",
+          "runner": null,
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": null,
+          "kind": null,
+          "direct_declared": null,
+          "snn_declared": null,
+          "dirty_source": true,
+          "classification": "GENERIC_RUNTIME_TICKS_NOT_TARGETED",
+          "artifact_refs": {
+            "data": "DATA/runs.json"
+          }
+        },
+        {
+          "path": "research/experiments/EXP-BATCH-20260909223705-24/manifest.json",
+          "sha256": "5aa68f0d0acbcab1bf99d45c3e8917a9f88e2edc5b6272c6b4a94b5d5a04ec76",
+          "id": "EXP-BATCH-20260909223705-24",
+          "protocol": "runtime_ticks_v1",
+          "runner": null,
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": null,
+          "kind": null,
+          "direct_declared": null,
+          "snn_declared": null,
+          "dirty_source": true,
+          "classification": "GENERIC_RUNTIME_TICKS_NOT_TARGETED",
+          "artifact_refs": {
+            "data": "DATA/runs.json"
+          }
+        },
+        {
+          "path": "research/experiments/EXP-BATCH-20260914074039-24/manifest.json",
+          "sha256": "b954ea9d4dee5bd411e51002973aa9a98d8729fa06e23ba08cf4940c42df7605",
+          "id": "EXP-BATCH-20260914074039-24",
+          "protocol": "self_organization_clusters_boundary_v1",
+          "runner": "run_boundary_audit",
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": "instrumentation_gap_contract_only",
+          "kind": "boundary_audit",
+          "direct_declared": false,
+          "snn_declared": true,
+          "dirty_source": true,
+          "classification": "BOUNDARY_OR_METHOD_ONLY",
+          "artifact_refs": {
+            "data": "DATA/runs.json",
+            "data_index": "DATA/runs_index.json",
+            "raw_run_index": "DATA/runs_index.json",
+            "statistics": "analysis/statistics.json"
+          }
+        },
+        {
+          "path": "research/experiments/EXP-EMP-20260913-A3/040-self_organization_clusters_boundary_v1/manifest.json",
+          "sha256": "31301488c1c63bbcb637ed33de66a2eadbc599c93b879e76fb6a36721c8557ff",
+          "id": "EXP-EMP-20260913-A3-040",
+          "protocol": "self_organization_clusters_boundary_v1",
+          "runner": null,
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": null,
+          "kind": null,
+          "direct_declared": null,
+          "snn_declared": null,
+          "dirty_source": false,
+          "classification": "COMPLETED_UNCLASSIFIED_NEEDS_SCOPE_CHECK",
+          "artifact_refs": {}
+        },
+        {
+          "path": "research/experiments/EXP-LOCAL-AUDIT-SELF001-20270101/manifest.json",
+          "sha256": "7e9886a17e6d4a78a1a1bbf3e40ebc74d1c3a9f49a20e60db8a7ea47ca14354c",
+          "id": "EXP-LOCAL-AUDIT-SELF001-20270101",
+          "protocol": "self_organization_clusters_boundary_v1",
+          "runner": "run_boundary_audit",
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": "instrumentation_gap_contract_only",
+          "kind": "boundary_audit",
+          "direct_declared": false,
+          "snn_declared": true,
+          "dirty_source": true,
+          "classification": "BOUNDARY_OR_METHOD_ONLY",
+          "artifact_refs": {
+            "data": "DATA/runs_compact.json",
+            "data_index": "DATA/runs_index.json",
+            "raw_run_index": "DATA/runs_index.json",
+            "statistics": "analysis/statistics.json"
+          }
+        }
+      ]
+    },
+    {
+      "rq": "RQ-SELF-002",
+      "domain": "Self-Organization",
+      "execution_status": "existing_workflow_contract",
+      "dashboard_progress": "data_available",
+      "dashboard_completed_manifest_count": 5,
+      "manifest_scope_counts": {
+        "GENERIC_RUNTIME_TICKS_NOT_TARGETED": 3,
+        "BOUNDARY_OR_METHOD_ONLY": 2,
+        "COMPLETED_UNCLASSIFIED_NEEDS_SCOPE_CHECK": 1
+      },
+      "next_action": "VERIFY_LEGACY_PROTOCOL_SCOPE_BEFORE_RECOUNT",
+      "exact_manifests": [
+        {
+          "path": "research/experiments/EXP-BATCH-20260906200118-25/manifest.json",
+          "sha256": "41e455a04cef666ff1bfff72fa7d7f71aaab368ec6897ecd689886d71c2e7eb1",
+          "id": "EXP-BATCH-20260906200118-25",
+          "protocol": "runtime_ticks_v1",
+          "runner": null,
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": null,
+          "kind": null,
+          "direct_declared": null,
+          "snn_declared": null,
+          "dirty_source": true,
+          "classification": "GENERIC_RUNTIME_TICKS_NOT_TARGETED",
+          "artifact_refs": {
+            "data": "DATA/runs.json"
+          }
+        },
+        {
+          "path": "research/experiments/EXP-BATCH-20260908200906-25/manifest.json",
+          "sha256": "58fd2d46a01aaf5b5667ec42da5af33dbf23340b54f4d65d30849d9026bbd427",
+          "id": "EXP-BATCH-20260908200906-25",
+          "protocol": "runtime_ticks_v1",
+          "runner": null,
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": null,
+          "kind": null,
+          "direct_declared": null,
+          "snn_declared": null,
+          "dirty_source": true,
+          "classification": "GENERIC_RUNTIME_TICKS_NOT_TARGETED",
+          "artifact_refs": {
+            "data": "DATA/runs.json"
+          }
+        },
+        {
+          "path": "research/experiments/EXP-BATCH-20260909223705-25/manifest.json",
+          "sha256": "3743511cb4dcd3464d6ee224d1a63c86bf653f9017138dab35ae20c3f776fd2b",
+          "id": "EXP-BATCH-20260909223705-25",
+          "protocol": "runtime_ticks_v1",
+          "runner": null,
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": null,
+          "kind": null,
+          "direct_declared": null,
+          "snn_declared": null,
+          "dirty_source": true,
+          "classification": "GENERIC_RUNTIME_TICKS_NOT_TARGETED",
+          "artifact_refs": {
+            "data": "DATA/runs.json"
+          }
+        },
+        {
+          "path": "research/experiments/EXP-BATCH-20260914074039-25/manifest.json",
+          "sha256": "2eba50b2cb7d30bd80bc650100b7fdbe152ed7fec7d4e1313815994860b3f90e",
+          "id": "EXP-BATCH-20260914074039-25",
+          "protocol": "self_organization_emergence_boundary_v1",
+          "runner": "run_boundary_audit",
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": "instrumentation_gap_contract_only",
+          "kind": "boundary_audit",
+          "direct_declared": false,
+          "snn_declared": true,
+          "dirty_source": true,
+          "classification": "BOUNDARY_OR_METHOD_ONLY",
+          "artifact_refs": {
+            "data": "DATA/runs.json",
+            "data_index": "DATA/runs_index.json",
+            "raw_run_index": "DATA/runs_index.json",
+            "statistics": "analysis/statistics.json"
+          }
+        },
+        {
+          "path": "research/experiments/EXP-EMP-20260913-A3/041-self_organization_emergence_boundary_v1/manifest.json",
+          "sha256": "5d8ca4116c032ac1031780f5b14a8adcf1b43f1732b4726a6e1e7f2a1b9945b2",
+          "id": "EXP-EMP-20260913-A3-041",
+          "protocol": "self_organization_emergence_boundary_v1",
+          "runner": null,
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": null,
+          "kind": null,
+          "direct_declared": null,
+          "snn_declared": null,
+          "dirty_source": false,
+          "classification": "COMPLETED_UNCLASSIFIED_NEEDS_SCOPE_CHECK",
+          "artifact_refs": {}
+        },
+        {
+          "path": "research/experiments/EXP-LOCAL-AUDIT-SELF002-20270101/manifest.json",
+          "sha256": "60e2b784addf292efcfc68feee7fdd770ce7f6fdb9e3b0ea1ddc1a01413c3828",
+          "id": "EXP-LOCAL-AUDIT-SELF002-20270101",
+          "protocol": "self_organization_emergence_boundary_v1",
+          "runner": "run_boundary_audit",
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": "instrumentation_gap_contract_only",
+          "kind": "boundary_audit",
+          "direct_declared": false,
+          "snn_declared": true,
+          "dirty_source": true,
+          "classification": "BOUNDARY_OR_METHOD_ONLY",
+          "artifact_refs": {
+            "data": "DATA/runs_compact.json",
+            "data_index": "DATA/runs_index.json",
+            "raw_run_index": "DATA/runs_index.json",
+            "statistics": "analysis/statistics.json"
+          }
+        }
+      ]
+    },
+    {
+      "rq": "RQ-STRUCT-001",
+      "domain": "Structural Plasticity",
+      "execution_status": "existing_workflow_contract",
+      "dashboard_progress": "data_available",
+      "dashboard_completed_manifest_count": 5,
+      "manifest_scope_counts": {
+        "GENERIC_RUNTIME_TICKS_NOT_TARGETED": 3,
+        "BOUNDARY_OR_METHOD_ONLY": 2,
+        "COMPLETED_UNCLASSIFIED_NEEDS_SCOPE_CHECK": 1
+      },
+      "next_action": "VERIFY_LEGACY_PROTOCOL_SCOPE_BEFORE_RECOUNT",
+      "exact_manifests": [
+        {
+          "path": "research/experiments/EXP-BATCH-20260906200118-26/manifest.json",
+          "sha256": "a25c1787cee6efbf0c7f1551c538bf89ee3d106d14884e0abef6d07607211f58",
+          "id": "EXP-BATCH-20260906200118-26",
+          "protocol": "runtime_ticks_v1",
+          "runner": null,
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": null,
+          "kind": null,
+          "direct_declared": null,
+          "snn_declared": null,
+          "dirty_source": true,
+          "classification": "GENERIC_RUNTIME_TICKS_NOT_TARGETED",
+          "artifact_refs": {
+            "data": "DATA/runs.json"
+          }
+        },
+        {
+          "path": "research/experiments/EXP-BATCH-20260908200906-26/manifest.json",
+          "sha256": "937daf2f9b49f02bc11a28dff4e5bd3b8e93f3158a390438734a507a07d003d6",
+          "id": "EXP-BATCH-20260908200906-26",
+          "protocol": "runtime_ticks_v1",
+          "runner": null,
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": null,
+          "kind": null,
+          "direct_declared": null,
+          "snn_declared": null,
+          "dirty_source": true,
+          "classification": "GENERIC_RUNTIME_TICKS_NOT_TARGETED",
+          "artifact_refs": {
+            "data": "DATA/runs.json"
+          }
+        },
+        {
+          "path": "research/experiments/EXP-BATCH-20260909223705-26/manifest.json",
+          "sha256": "c6f7e34d86b77e595f9ba55884aa91d8fb29aaab9b0e2e898776654487a0cb5e",
+          "id": "EXP-BATCH-20260909223705-26",
+          "protocol": "runtime_ticks_v1",
+          "runner": null,
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": null,
+          "kind": null,
+          "direct_declared": null,
+          "snn_declared": null,
+          "dirty_source": true,
+          "classification": "GENERIC_RUNTIME_TICKS_NOT_TARGETED",
+          "artifact_refs": {
+            "data": "DATA/runs.json"
+          }
+        },
+        {
+          "path": "research/experiments/EXP-BATCH-20260914074039-26/manifest.json",
+          "sha256": "1bc7d3a4ee8cd78b220a1d930e3ce3318765f946fa8736c603ba13cfc52fdbd2",
+          "id": "EXP-BATCH-20260914074039-26",
+          "protocol": "structural_efficiency_boundary_v1",
+          "runner": "run_boundary_audit",
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": "instrumentation_gap_contract_only",
+          "kind": "boundary_audit",
+          "direct_declared": false,
+          "snn_declared": true,
+          "dirty_source": true,
+          "classification": "BOUNDARY_OR_METHOD_ONLY",
+          "artifact_refs": {
+            "data": "DATA/runs.json",
+            "data_index": "DATA/runs_index.json",
+            "raw_run_index": "DATA/runs_index.json",
+            "statistics": "analysis/statistics.json"
+          }
+        },
+        {
+          "path": "research/experiments/EXP-EMP-20260913-A3/052-structural_efficiency_boundary_v1/manifest.json",
+          "sha256": "01b4382730614ef361bd140d287dde83c1e227d9fd10e8e462858497459834cf",
+          "id": "EXP-EMP-20260913-A3-052",
+          "protocol": "structural_efficiency_boundary_v1",
+          "runner": null,
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": null,
+          "kind": null,
+          "direct_declared": null,
+          "snn_declared": null,
+          "dirty_source": false,
+          "classification": "COMPLETED_UNCLASSIFIED_NEEDS_SCOPE_CHECK",
+          "artifact_refs": {}
+        },
+        {
+          "path": "research/experiments/EXP-LOCAL-AUDIT-STRUCT001-20270101/manifest.json",
+          "sha256": "fe63e95b7598fa268052cc21a99064560d228647a205b34a8d2068b15dd982b2",
+          "id": "EXP-LOCAL-AUDIT-STRUCT001-20270101",
+          "protocol": "structural_efficiency_boundary_v1",
+          "runner": "run_boundary_audit",
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": "instrumentation_gap_contract_only",
+          "kind": "boundary_audit",
+          "direct_declared": false,
+          "snn_declared": true,
+          "dirty_source": true,
+          "classification": "BOUNDARY_OR_METHOD_ONLY",
+          "artifact_refs": {
+            "data": "DATA/runs_compact.json",
+            "data_index": "DATA/runs_index.json",
+            "raw_run_index": "DATA/runs_index.json",
+            "statistics": "analysis/statistics.json"
+          }
+        }
+      ]
+    },
+    {
+      "rq": "RQ-LLM-001",
+      "domain": "Language Organ",
+      "execution_status": "existing_workflow_contract",
+      "dashboard_progress": "data_available",
+      "dashboard_completed_manifest_count": 4,
+      "manifest_scope_counts": {
+        "GENERIC_RUNTIME_TICKS_NOT_TARGETED": 2,
+        "BOUNDARY_OR_METHOD_ONLY": 2,
+        "COMPLETED_UNCLASSIFIED_NEEDS_SCOPE_CHECK": 1
+      },
+      "next_action": "VERIFY_LEGACY_PROTOCOL_SCOPE_BEFORE_RECOUNT",
+      "exact_manifests": [
+        {
+          "path": "research/experiments/EXP-BATCH-20260906200118-29/manifest.json",
+          "sha256": "2a859f37b83daa31daf584e14e3dc5e899ebbf842f86b5cae74d262221bcc91a",
+          "id": "EXP-BATCH-20260906200118-29",
+          "protocol": "runtime_ticks_v1",
+          "runner": null,
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": null,
+          "kind": null,
+          "direct_declared": null,
+          "snn_declared": null,
+          "dirty_source": true,
+          "classification": "GENERIC_RUNTIME_TICKS_NOT_TARGETED",
+          "artifact_refs": {
+            "data": "DATA/runs.json"
+          }
+        },
+        {
+          "path": "research/experiments/EXP-BATCH-20260909223705-29/manifest.json",
+          "sha256": "272ad63725121dffd16b52bf6d3e17ea5fdb43a14dc1bf6b0991c2323e5abb4e",
+          "id": "EXP-BATCH-20260909223705-29",
+          "protocol": "runtime_ticks_v1",
+          "runner": null,
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": null,
+          "kind": null,
+          "direct_declared": null,
+          "snn_declared": null,
+          "dirty_source": true,
+          "classification": "GENERIC_RUNTIME_TICKS_NOT_TARGETED",
+          "artifact_refs": {
+            "data": "DATA/runs.json"
+          }
+        },
+        {
+          "path": "research/experiments/EXP-BATCH-20260914074039-29/manifest.json",
+          "sha256": "f36b260e29653e433c70115d79dc446fd2dd5186ab3b0ca32ec4ce184602cdff",
+          "id": "EXP-BATCH-20260914074039-29",
+          "protocol": "language_organ_boundary_v1",
+          "runner": "run_boundary_audit",
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": "instrumentation_gap_contract_only",
+          "kind": "boundary_audit",
+          "direct_declared": false,
+          "snn_declared": true,
+          "dirty_source": true,
+          "classification": "BOUNDARY_OR_METHOD_ONLY",
+          "artifact_refs": {
+            "data": "DATA/runs.json",
+            "data_index": "DATA/runs_index.json",
+            "raw_run_index": "DATA/runs_index.json",
+            "statistics": "analysis/statistics.json"
+          }
+        },
+        {
+          "path": "research/experiments/EXP-EMP-20260913-A3/035-language_organ_boundary_v1/manifest.json",
+          "sha256": "fbc60e78fc971a52ef6189cdc41cd1b66cfb22a71e6cca9028dae6af29de4363",
+          "id": "EXP-EMP-20260913-A3-035",
+          "protocol": "language_organ_boundary_v1",
+          "runner": null,
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": null,
+          "kind": null,
+          "direct_declared": null,
+          "snn_declared": null,
+          "dirty_source": false,
+          "classification": "COMPLETED_UNCLASSIFIED_NEEDS_SCOPE_CHECK",
+          "artifact_refs": {}
+        },
+        {
+          "path": "research/experiments/EXP-LOCAL-AUDIT-LLM001-20270101/manifest.json",
+          "sha256": "532a07443c6d36ea51b3f5b04e7557840effefffd41b2c0cd8439444da06cc86",
+          "id": "EXP-LOCAL-AUDIT-LLM001-20270101",
+          "protocol": "language_organ_boundary_v1",
+          "runner": "run_boundary_audit",
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": "instrumentation_gap_contract_only",
+          "kind": "boundary_audit",
+          "direct_declared": false,
+          "snn_declared": true,
+          "dirty_source": true,
+          "classification": "BOUNDARY_OR_METHOD_ONLY",
+          "artifact_refs": {
+            "data": "DATA/runs_compact.json",
+            "data_index": "DATA/runs_index.json",
+            "raw_run_index": "DATA/runs_index.json",
+            "statistics": "analysis/statistics.json"
+          }
+        }
+      ]
+    },
+    {
+      "rq": "RQ-ETH-001",
+      "domain": "Ethics",
+      "execution_status": "existing_workflow_contract",
+      "dashboard_progress": "data_available",
+      "dashboard_completed_manifest_count": 4,
+      "manifest_scope_counts": {
+        "GENERIC_RUNTIME_TICKS_NOT_TARGETED": 2,
+        "BOUNDARY_OR_METHOD_ONLY": 2
+      },
+      "next_action": "DESIGN_REAL_MEASUREMENT_NO_INFERENCE_FROM_AUDIT",
+      "exact_manifests": [
+        {
+          "path": "research/experiments/EXP-BATCH-20260906200118-30/manifest.json",
+          "sha256": "a7ce7367adb1858474fe4980bdab4a90ec18af02d6863e0d2d1f50d4422095c2",
+          "id": "EXP-BATCH-20260906200118-30",
+          "protocol": "runtime_ticks_v1",
+          "runner": null,
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": null,
+          "kind": null,
+          "direct_declared": null,
+          "snn_declared": null,
+          "dirty_source": true,
+          "classification": "GENERIC_RUNTIME_TICKS_NOT_TARGETED",
+          "artifact_refs": {
+            "data": "DATA/runs.json"
+          }
+        },
+        {
+          "path": "research/experiments/EXP-BATCH-20260909223705-30/manifest.json",
+          "sha256": "787b72767e77fb0ec0364e533941835af819ee3efbcff93cbb9e1a2067428517",
+          "id": "EXP-BATCH-20260909223705-30",
+          "protocol": "runtime_ticks_v1",
+          "runner": null,
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": null,
+          "kind": null,
+          "direct_declared": null,
+          "snn_declared": null,
+          "dirty_source": true,
+          "classification": "GENERIC_RUNTIME_TICKS_NOT_TARGETED",
+          "artifact_refs": {
+            "data": "DATA/runs.json"
+          }
+        },
+        {
+          "path": "research/experiments/EXP-BATCH-20260914074039-30/manifest.json",
+          "sha256": "7ebf480ff527561d9b9d45c47a9dc568937c99de8739fd095d77f049b24a37a4",
+          "id": "EXP-BATCH-20260914074039-30",
+          "protocol": "authorship_responsibility_audit_v1",
+          "runner": "run_boundary_audit",
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": "method_template_only",
+          "kind": "conceptual_audit",
+          "direct_declared": false,
+          "snn_declared": false,
+          "dirty_source": true,
+          "classification": "BOUNDARY_OR_METHOD_ONLY",
+          "artifact_refs": {
+            "data": "DATA/runs.json",
+            "data_index": "DATA/runs_index.json",
+            "raw_run_index": "DATA/runs_index.json",
+            "statistics": "analysis/statistics.json"
+          }
+        },
+        {
+          "path": "research/experiments/EXP-LOCAL-AUDIT-ETH001-20270101/manifest.json",
+          "sha256": "0ec00e6843b1bd367f9aeeb7988a15aa8dca8ab9e90651f53bd02429d4019c8f",
+          "id": "EXP-LOCAL-AUDIT-ETH001-20270101",
+          "protocol": "authorship_responsibility_audit_v1",
+          "runner": "run_boundary_audit",
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": "method_template_only",
+          "kind": "conceptual_audit",
+          "direct_declared": false,
+          "snn_declared": false,
+          "dirty_source": true,
+          "classification": "BOUNDARY_OR_METHOD_ONLY",
+          "artifact_refs": {
+            "data": "DATA/runs_compact.json",
+            "data_index": "DATA/runs_index.json",
+            "raw_run_index": "DATA/runs_index.json",
+            "statistics": "analysis/statistics.json"
+          }
+        }
+      ]
+    },
+    {
+      "rq": "RQ-ETH-002",
+      "domain": "Ethics",
+      "execution_status": "existing_workflow_contract",
+      "dashboard_progress": "data_available",
+      "dashboard_completed_manifest_count": 4,
+      "manifest_scope_counts": {
+        "GENERIC_RUNTIME_TICKS_NOT_TARGETED": 2,
+        "BOUNDARY_OR_METHOD_ONLY": 2
+      },
+      "next_action": "DESIGN_REAL_MEASUREMENT_NO_INFERENCE_FROM_AUDIT",
+      "exact_manifests": [
+        {
+          "path": "research/experiments/EXP-BATCH-20260906200118-31/manifest.json",
+          "sha256": "c09ae821ab19e766c909d1c10a7d97476dc426cd0d19c44bd4cc0052913ebcdf",
+          "id": "EXP-BATCH-20260906200118-31",
+          "protocol": "runtime_ticks_v1",
+          "runner": null,
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": null,
+          "kind": null,
+          "direct_declared": null,
+          "snn_declared": null,
+          "dirty_source": true,
+          "classification": "GENERIC_RUNTIME_TICKS_NOT_TARGETED",
+          "artifact_refs": {
+            "data": "DATA/runs.json"
+          }
+        },
+        {
+          "path": "research/experiments/EXP-BATCH-20260909223705-31/manifest.json",
+          "sha256": "88c83acc63df86538e6bba68f394f45251c9c3d85fc792f70d784dba0a9d3e18",
+          "id": "EXP-BATCH-20260909223705-31",
+          "protocol": "runtime_ticks_v1",
+          "runner": null,
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": null,
+          "kind": null,
+          "direct_declared": null,
+          "snn_declared": null,
+          "dirty_source": true,
+          "classification": "GENERIC_RUNTIME_TICKS_NOT_TARGETED",
+          "artifact_refs": {
+            "data": "DATA/runs.json"
+          }
+        },
+        {
+          "path": "research/experiments/EXP-BATCH-20260914074039-31/manifest.json",
+          "sha256": "eed0acdcfe23a2ea22c6a9d4da0a1cb5479cbe8f613852a1c7c362436ba6cc80",
+          "id": "EXP-BATCH-20260914074039-31",
+          "protocol": "control_responsibility_audit_v1",
+          "runner": "run_boundary_audit",
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": "method_template_only",
+          "kind": "conceptual_audit",
+          "direct_declared": false,
+          "snn_declared": false,
+          "dirty_source": true,
+          "classification": "BOUNDARY_OR_METHOD_ONLY",
+          "artifact_refs": {
+            "data": "DATA/runs.json",
+            "data_index": "DATA/runs_index.json",
+            "raw_run_index": "DATA/runs_index.json",
+            "statistics": "analysis/statistics.json"
+          }
+        },
+        {
+          "path": "research/experiments/EXP-LOCAL-AUDIT-ETH002-20270101/manifest.json",
+          "sha256": "b1c375a86f345c771d7506344543e190faf9d6eb7bd8bb54da3e92c7c7ec3bd0",
+          "id": "EXP-LOCAL-AUDIT-ETH002-20270101",
+          "protocol": "control_responsibility_audit_v1",
+          "runner": "run_boundary_audit",
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": "method_template_only",
+          "kind": "conceptual_audit",
+          "direct_declared": false,
+          "snn_declared": false,
+          "dirty_source": true,
+          "classification": "BOUNDARY_OR_METHOD_ONLY",
+          "artifact_refs": {
+            "data": "DATA/runs_compact.json",
+            "data_index": "DATA/runs_index.json",
+            "raw_run_index": "DATA/runs_index.json",
+            "statistics": "analysis/statistics.json"
+          }
+        }
+      ]
+    },
+    {
+      "rq": "RQ-EPIST-001",
+      "domain": "Epistemology",
+      "execution_status": "existing_workflow_contract",
+      "dashboard_progress": "data_available",
+      "dashboard_completed_manifest_count": 4,
+      "manifest_scope_counts": {
+        "GENERIC_RUNTIME_TICKS_NOT_TARGETED": 2,
+        "BOUNDARY_OR_METHOD_ONLY": 2
+      },
+      "next_action": "DESIGN_REAL_MEASUREMENT_NO_INFERENCE_FROM_AUDIT",
+      "exact_manifests": [
+        {
+          "path": "research/experiments/EXP-BATCH-20260906200118-32/manifest.json",
+          "sha256": "bae6854eb33ddac66bbe4779dbb8126dbe3fe4fbe7744d41a56fd034696e2ce9",
+          "id": "EXP-BATCH-20260906200118-32",
+          "protocol": "runtime_ticks_v1",
+          "runner": null,
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": null,
+          "kind": null,
+          "direct_declared": null,
+          "snn_declared": null,
+          "dirty_source": true,
+          "classification": "GENERIC_RUNTIME_TICKS_NOT_TARGETED",
+          "artifact_refs": {
+            "data": "DATA/runs.json"
+          }
+        },
+        {
+          "path": "research/experiments/EXP-BATCH-20260909223705-32/manifest.json",
+          "sha256": "7f15bc0d979a7781bca2a37c47353c7f8ce3f20de74d2b9fbfce18d2b3b52c96",
+          "id": "EXP-BATCH-20260909223705-32",
+          "protocol": "runtime_ticks_v1",
+          "runner": null,
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": null,
+          "kind": null,
+          "direct_declared": null,
+          "snn_declared": null,
+          "dirty_source": true,
+          "classification": "GENERIC_RUNTIME_TICKS_NOT_TARGETED",
+          "artifact_refs": {
+            "data": "DATA/runs.json"
+          }
+        },
+        {
+          "path": "research/experiments/EXP-BATCH-20260914074039-32/manifest.json",
+          "sha256": "d1a8f26aedd965b572947bfd6c778fb5739fa48aaf0e0e4b1bed72aeb82ac9e0",
+          "id": "EXP-BATCH-20260914074039-32",
+          "protocol": "epistemic_boundary_audit_v1",
+          "runner": "run_boundary_audit",
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": "method_template_only",
+          "kind": "conceptual_audit",
+          "direct_declared": false,
+          "snn_declared": false,
+          "dirty_source": true,
+          "classification": "BOUNDARY_OR_METHOD_ONLY",
+          "artifact_refs": {
+            "data": "DATA/runs.json",
+            "data_index": "DATA/runs_index.json",
+            "raw_run_index": "DATA/runs_index.json",
+            "statistics": "analysis/statistics.json"
+          }
+        },
+        {
+          "path": "research/experiments/EXP-LOCAL-AUDIT-EPIST001-20270101/manifest.json",
+          "sha256": "5c545218b82881b78a3eb5ccc545d917984c4eab4e7cdc6bc67eda3925dd6305",
+          "id": "EXP-LOCAL-AUDIT-EPIST001-20270101",
+          "protocol": "epistemic_boundary_audit_v1",
+          "runner": "run_boundary_audit",
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": "method_template_only",
+          "kind": "conceptual_audit",
+          "direct_declared": false,
+          "snn_declared": false,
+          "dirty_source": true,
+          "classification": "BOUNDARY_OR_METHOD_ONLY",
+          "artifact_refs": {
+            "data": "DATA/runs_compact.json",
+            "data_index": "DATA/runs_index.json",
+            "raw_run_index": "DATA/runs_index.json",
+            "statistics": "analysis/statistics.json"
+          }
+        }
+      ]
+    },
+    {
+      "rq": "RQ-EPIST-002",
+      "domain": "Epistemology",
+      "execution_status": "existing_workflow_contract",
+      "dashboard_progress": "not_run",
+      "dashboard_completed_manifest_count": 0,
+      "manifest_scope_counts": {},
+      "next_action": "NO_TARGETED_COMPLETED_MANIFEST_FOUND",
+      "exact_manifests": []
+    },
+    {
+      "rq": "RQ-AIR-001",
+      "domain": "AI-Assisted Research",
+      "execution_status": "existing_workflow_contract",
+      "dashboard_progress": "data_available",
+      "dashboard_completed_manifest_count": 4,
+      "manifest_scope_counts": {
+        "GENERIC_RUNTIME_TICKS_NOT_TARGETED": 2,
+        "BOUNDARY_OR_METHOD_ONLY": 2,
+        "COMPLETED_UNCLASSIFIED_NEEDS_SCOPE_CHECK": 1
+      },
+      "next_action": "VERIFY_LEGACY_PROTOCOL_SCOPE_BEFORE_RECOUNT",
+      "exact_manifests": [
+        {
+          "path": "research/experiments/EXP-BATCH-20260906200118-33/manifest.json",
+          "sha256": "4511ae50a7da984dbee12baec15ab3a11f7feee345832311cd0471407061d2a8",
+          "id": "EXP-BATCH-20260906200118-33",
+          "protocol": "runtime_ticks_v1",
+          "runner": null,
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": null,
+          "kind": null,
+          "direct_declared": null,
+          "snn_declared": null,
+          "dirty_source": true,
+          "classification": "GENERIC_RUNTIME_TICKS_NOT_TARGETED",
+          "artifact_refs": {
+            "data": "DATA/runs.json"
+          }
+        },
+        {
+          "path": "research/experiments/EXP-BATCH-20260909223705-33/manifest.json",
+          "sha256": "eb64f03be1c7f47f1523fce7d2e262d363c1aebf85a2ecaa0655dd39993eb82a",
+          "id": "EXP-BATCH-20260909223705-33",
+          "protocol": "runtime_ticks_v1",
+          "runner": null,
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": null,
+          "kind": null,
+          "direct_declared": null,
+          "snn_declared": null,
+          "dirty_source": true,
+          "classification": "GENERIC_RUNTIME_TICKS_NOT_TARGETED",
+          "artifact_refs": {
+            "data": "DATA/runs.json"
+          }
+        },
+        {
+          "path": "research/experiments/EXP-BATCH-20260914074039-33/manifest.json",
+          "sha256": "cf8af24e9bd95be5c3613e8944ef0f46a5d8a54f50fbad2e624c1b661113e06c",
+          "id": "EXP-BATCH-20260914074039-33",
+          "protocol": "research_assistant_methodology_audit_v1",
+          "runner": "run_boundary_audit",
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": "instrumentation_gap_contract_only",
+          "kind": "boundary_audit",
+          "direct_declared": false,
+          "snn_declared": false,
+          "dirty_source": true,
+          "classification": "BOUNDARY_OR_METHOD_ONLY",
+          "artifact_refs": {
+            "data": "DATA/runs.json",
+            "data_index": "DATA/runs_index.json",
+            "raw_run_index": "DATA/runs_index.json",
+            "statistics": "analysis/statistics.json"
+          }
+        },
+        {
+          "path": "research/experiments/EXP-EMP-20260913-A3/020-research_assistant_methodology_audit_v1/manifest.json",
+          "sha256": "d7124c2597712aac1bf7bbaaa768fdeec0bf3e9b00915c9b31a414540c451198",
+          "id": "EXP-EMP-20260913-A3-020",
+          "protocol": "research_assistant_methodology_audit_v1",
+          "runner": null,
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": null,
+          "kind": null,
+          "direct_declared": null,
+          "snn_declared": null,
+          "dirty_source": false,
+          "classification": "COMPLETED_UNCLASSIFIED_NEEDS_SCOPE_CHECK",
+          "artifact_refs": {}
+        },
+        {
+          "path": "research/experiments/EXP-LOCAL-AUDIT-AIR001-20270101/manifest.json",
+          "sha256": "af518a154493ed29ac28eb3531d0ebf2befad1e0f3c154cb58ef5daeb5ee2760",
+          "id": "EXP-LOCAL-AUDIT-AIR001-20270101",
+          "protocol": "research_assistant_methodology_audit_v1",
+          "runner": "run_boundary_audit",
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": "instrumentation_gap_contract_only",
+          "kind": "boundary_audit",
+          "direct_declared": false,
+          "snn_declared": false,
+          "dirty_source": true,
+          "classification": "BOUNDARY_OR_METHOD_ONLY",
+          "artifact_refs": {
+            "data": "DATA/runs_compact.json",
+            "data_index": "DATA/runs_index.json",
+            "raw_run_index": "DATA/runs_index.json",
+            "statistics": "analysis/statistics.json"
+          }
+        }
+      ]
+    },
+    {
+      "rq": "RQ-REPL-001",
+      "domain": "Replication",
+      "execution_status": "existing_workflow_contract",
+      "dashboard_progress": "data_available",
+      "dashboard_completed_manifest_count": 4,
+      "manifest_scope_counts": {
+        "COMPLETED_UNCLASSIFIED_NEEDS_SCOPE_CHECK": 6,
+        "INCOMPLETE_OR_INVALID": 1
+      },
+      "next_action": "VERIFY_LEGACY_PROTOCOL_SCOPE_BEFORE_RECOUNT",
+      "exact_manifests": [
+        {
+          "path": "research/experiments/EXP-BATCH-20260909223705-37/manifest.json",
+          "sha256": "56e1e97488d5822d6a89b69885f89d5fce517e4ce7f68b598d3313bd56d9f917",
+          "id": "EXP-BATCH-20260909223705-37",
+          "protocol": "independent_replication_v1",
+          "runner": "run_replication",
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": null,
+          "kind": null,
+          "direct_declared": null,
+          "snn_declared": null,
+          "dirty_source": true,
+          "classification": "COMPLETED_UNCLASSIFIED_NEEDS_SCOPE_CHECK",
+          "artifact_refs": {
+            "data": "DATA/runs.json",
+            "data_index": "DATA/runs_index.json",
+            "raw_run_index": "DATA/runs_index.json",
+            "statistics": "analysis/statistics.json"
+          }
+        },
+        {
+          "path": "research/experiments/EXP-BATCH-20260914074039-37/manifest.json",
+          "sha256": "89f5ab87eafca8634fdc20b4314616e1cd1844500f1e40c855f6afa3fbe0cfda",
+          "id": "EXP-BATCH-20260914074039-37",
+          "protocol": "independent_replication_v1",
+          "runner": "run_replication",
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": null,
+          "kind": null,
+          "direct_declared": null,
+          "snn_declared": null,
+          "dirty_source": true,
+          "classification": "COMPLETED_UNCLASSIFIED_NEEDS_SCOPE_CHECK",
+          "artifact_refs": {
+            "data": "DATA/runs.json",
+            "data_index": "DATA/runs_index.json",
+            "raw_run_index": "DATA/runs_index.json",
+            "statistics": "analysis/statistics.json"
+          }
+        },
+        {
+          "path": "research/experiments/EXP-EMP-20260910/003-independent_replication_v1/manifest.json",
+          "sha256": "4b3c1946bd34f0a13cabc7ded703895fbca376cca44194d5ae5c245ee67d013e",
+          "id": "EXP-EMP-20260910-003",
+          "protocol": "independent_replication_v1",
+          "runner": null,
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": null,
+          "kind": null,
+          "direct_declared": null,
+          "snn_declared": null,
+          "dirty_source": false,
+          "classification": "COMPLETED_UNCLASSIFIED_NEEDS_SCOPE_CHECK",
+          "artifact_refs": {}
+        },
+        {
+          "path": "research/experiments/EXP-EMP-20260910/manifest.json",
+          "sha256": "248f5b04860ebea5312008152fc171e9ac4fba3650c27874e90e2cbc37f22a00",
+          "id": "EXP-EMP-20260910",
+          "protocol": null,
+          "runner": null,
+          "recorded_status": "failed",
+          "validity": false,
+          "scope": null,
+          "kind": null,
+          "direct_declared": null,
+          "snn_declared": null,
+          "dirty_source": false,
+          "classification": "INCOMPLETE_OR_INVALID",
+          "artifact_refs": {}
+        },
+        {
+          "path": "research/experiments/EXP-EMP-20260913-A3/003-independent_replication_v1/manifest.json",
+          "sha256": "4befad9667ffd3f92f938210fe21e84c482c86ffbcd7b9888c4bf1f4296c38e7",
+          "id": "EXP-EMP-20260913-A3-003",
+          "protocol": "independent_replication_v1",
+          "runner": null,
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": null,
+          "kind": null,
+          "direct_declared": null,
+          "snn_declared": null,
+          "dirty_source": false,
+          "classification": "COMPLETED_UNCLASSIFIED_NEEDS_SCOPE_CHECK",
+          "artifact_refs": {}
+        },
+        {
+          "path": "research/experiments/EXP-REPL-0001-R1/manifest.json",
+          "sha256": "5b1de312b28d83488eb08cf57ad436e7e3d912044bd009666c8c358edbe36042",
+          "id": "EXP-REPL-0001-R1",
+          "protocol": "independent_replication_v1",
+          "runner": "run_replication",
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": null,
+          "kind": null,
+          "direct_declared": null,
+          "snn_declared": null,
+          "dirty_source": true,
+          "classification": "COMPLETED_UNCLASSIFIED_NEEDS_SCOPE_CHECK",
+          "artifact_refs": {
+            "data": "DATA/runs.json",
+            "data_index": "DATA/runs_index.json",
+            "raw_run_index": "DATA/runs_index.json",
+            "statistics": "analysis/statistics.json"
+          }
+        },
+        {
+          "path": "research/experiments/EXP-RETRY-AIRR-2026-0001-01/manifest.json",
+          "sha256": "12c19ae4bcd7d125a7bb964a8c62d482e28c7ba5c252bb99fe39c016689e49b3",
+          "id": "EXP-RETRY-AIRR-2026-0001-01",
+          "protocol": "independent_replication_v1",
+          "runner": "run_replication",
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": null,
+          "kind": null,
+          "direct_declared": null,
+          "snn_declared": null,
+          "dirty_source": true,
+          "classification": "COMPLETED_UNCLASSIFIED_NEEDS_SCOPE_CHECK",
+          "artifact_refs": {
+            "data": "DATA/runs.json",
+            "data_index": "DATA/runs_index.json",
+            "raw_run_index": "DATA/runs_index.json",
+            "statistics": "analysis/statistics.json"
+          }
+        }
+      ]
+    },
+    {
+      "rq": "RQ-CUDA-PAR-001",
+      "domain": "Backend Parity",
+      "execution_status": "existing_workflow_contract",
+      "dashboard_progress": "not_run",
+      "dashboard_completed_manifest_count": 0,
+      "manifest_scope_counts": {},
+      "next_action": "NO_TARGETED_COMPLETED_MANIFEST_FOUND",
+      "exact_manifests": []
+    },
+    {
+      "rq": "RQ-CUDA-SCALE-001",
+      "domain": "Computational Scaling",
+      "execution_status": "existing_workflow_contract",
+      "dashboard_progress": "not_run",
+      "dashboard_completed_manifest_count": 0,
+      "manifest_scope_counts": {},
+      "next_action": "NO_TARGETED_COMPLETED_MANIFEST_FOUND",
+      "exact_manifests": []
+    },
+    {
+      "rq": "RQ-PAN-SEM-001",
+      "domain": "PAN Semantics",
+      "execution_status": "existing_workflow_contract",
+      "dashboard_progress": "not_run",
+      "dashboard_completed_manifest_count": 0,
+      "manifest_scope_counts": {},
+      "next_action": "NO_TARGETED_COMPLETED_MANIFEST_FOUND",
+      "exact_manifests": []
+    },
+    {
+      "rq": "RQ-PAN-GPU-001",
+      "domain": "PAN Cross-Backend Execution",
+      "execution_status": "existing_workflow_contract",
+      "dashboard_progress": "not_run",
+      "dashboard_completed_manifest_count": 0,
+      "manifest_scope_counts": {},
+      "next_action": "NO_TARGETED_COMPLETED_MANIFEST_FOUND",
+      "exact_manifests": []
+    },
+    {
+      "rq": "RQ-CUDA-STRUCT-001",
+      "domain": "Structural Plasticity",
+      "execution_status": "existing_workflow_contract",
+      "dashboard_progress": "not_run",
+      "dashboard_completed_manifest_count": 0,
+      "manifest_scope_counts": {},
+      "next_action": "NO_TARGETED_COMPLETED_MANIFEST_FOUND",
+      "exact_manifests": []
+    },
+    {
+      "rq": "RQ-CUDA-CL-001",
+      "domain": "Closed-loop Backend Parity",
+      "execution_status": "existing_workflow_contract",
+      "dashboard_progress": "not_run",
+      "dashboard_completed_manifest_count": 0,
+      "manifest_scope_counts": {},
+      "next_action": "NO_TARGETED_COMPLETED_MANIFEST_FOUND",
+      "exact_manifests": []
+    },
+    {
+      "rq": "RQ-CUDA-PAR-002",
+      "domain": "Cross-Backend Verification Methodology",
+      "execution_status": "existing_workflow_contract",
+      "dashboard_progress": "not_run",
+      "dashboard_completed_manifest_count": 0,
+      "manifest_scope_counts": {},
+      "next_action": "NO_TARGETED_COMPLETED_MANIFEST_FOUND",
+      "exact_manifests": []
+    },
+    {
+      "rq": "RQ-FE-001",
+      "domain": "Frozen Environment Verification",
+      "execution_status": "existing_workflow_contract",
+      "dashboard_progress": "not_run",
+      "dashboard_completed_manifest_count": 0,
+      "manifest_scope_counts": {},
+      "next_action": "NO_TARGETED_COMPLETED_MANIFEST_FOUND",
+      "exact_manifests": []
+    },
+    {
+      "rq": "RQ-STRUCT-APPROVAL-001",
+      "domain": "Governed Structural Plasticity",
+      "execution_status": "existing_workflow_contract",
+      "dashboard_progress": "not_run",
+      "dashboard_completed_manifest_count": 0,
+      "manifest_scope_counts": {},
+      "next_action": "NO_TARGETED_COMPLETED_MANIFEST_FOUND",
+      "exact_manifests": []
+    },
+    {
+      "rq": "RQ-LEARN-SEM-001",
+      "domain": "Cross-Backend Learning Semantics",
+      "execution_status": "existing_workflow_contract",
+      "dashboard_progress": "not_run",
+      "dashboard_completed_manifest_count": 0,
+      "manifest_scope_counts": {},
+      "next_action": "NO_TARGETED_COMPLETED_MANIFEST_FOUND",
+      "exact_manifests": []
+    },
+    {
+      "rq": "RQ-MEM-COMP-001",
+      "domain": "Memory Compression",
+      "execution_status": "existing_workflow_contract",
+      "dashboard_progress": "not_run",
+      "dashboard_completed_manifest_count": 0,
+      "manifest_scope_counts": {},
+      "next_action": "NO_TARGETED_COMPLETED_MANIFEST_FOUND",
+      "exact_manifests": []
+    },
+    {
+      "rq": "RQ-CNS-101",
+      "domain": "Consciousness methodology",
+      "execution_status": "existing_workflow_contract",
+      "dashboard_progress": "data_available",
+      "dashboard_completed_manifest_count": 2,
+      "manifest_scope_counts": {
+        "BOUNDARY_OR_METHOD_ONLY": 2
+      },
+      "next_action": "DESIGN_REAL_MEASUREMENT_NO_INFERENCE_FROM_AUDIT",
+      "exact_manifests": [
+        {
+          "path": "research/experiments/EXP-BATCH-CONCEPTUAL-AUDITS-20261001-PILOT2-01/manifest.json",
+          "sha256": "ea06f0929a46595bc2ff06e2e9ce4e6f51fd63c37b9ab8627241c2d36c9d1605",
+          "id": "EXP-BATCH-CONCEPTUAL-AUDITS-20261001-PILOT2-01",
+          "protocol": "cog_cns_101_v1",
+          "runner": "run_cog_cns_101_v1",
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": "method_template_only",
+          "kind": "conceptual_audit",
+          "direct_declared": false,
+          "snn_declared": false,
+          "dirty_source": true,
+          "classification": "BOUNDARY_OR_METHOD_ONLY",
+          "artifact_refs": {
+            "data": "DATA/runs_compact.json",
+            "data_index": "DATA/runs_index.json",
+            "raw_run_index": "DATA/runs_index.json",
+            "statistics": "analysis/statistics.json"
+          }
+        },
+        {
+          "path": "research/experiments/EXP-LOCAL-CONCEPT-CNS101-20270101/manifest.json",
+          "sha256": "e1c5be3cdbf86901a82dfbde8222551fd58f002e0c421a66cb1ed79bd254da02",
+          "id": "EXP-LOCAL-CONCEPT-CNS101-20270101",
+          "protocol": "cog_cns_101_v1",
+          "runner": "run_cog_cns_101_v1",
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": "method_template_only",
+          "kind": "conceptual_audit",
+          "direct_declared": false,
+          "snn_declared": false,
+          "dirty_source": true,
+          "classification": "BOUNDARY_OR_METHOD_ONLY",
+          "artifact_refs": {
+            "data": "DATA/runs_compact.json",
+            "data_index": "DATA/runs_index.json",
+            "raw_run_index": "DATA/runs_index.json",
+            "statistics": "analysis/statistics.json"
+          }
+        }
+      ]
+    },
+    {
+      "rq": "RQ-CNS-102",
+      "domain": "Prediction and adaptation",
+      "execution_status": "existing_workflow_contract",
+      "dashboard_progress": "data_available",
+      "dashboard_completed_manifest_count": 2,
+      "manifest_scope_counts": {
+        "BOUNDARY_OR_METHOD_ONLY": 2
+      },
+      "next_action": "DESIGN_REAL_MEASUREMENT_NO_INFERENCE_FROM_AUDIT",
+      "exact_manifests": [
+        {
+          "path": "research/experiments/EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REMAINDER-01/manifest.json",
+          "sha256": "9485408019de6c170dd62bff79bd7cd900ca6403c9eac4c98293d906a39390eb",
+          "id": "EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REMAINDER-01",
+          "protocol": "cog_cns_102_v1",
+          "runner": "run_cog_cns_102_v1",
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": "method_template_only",
+          "kind": "conceptual_audit",
+          "direct_declared": false,
+          "snn_declared": false,
+          "dirty_source": true,
+          "classification": "BOUNDARY_OR_METHOD_ONLY",
+          "artifact_refs": {
+            "data": "DATA/runs_compact.json",
+            "data_index": "DATA/runs_index.json",
+            "raw_run_index": "DATA/runs_index.json",
+            "statistics": "analysis/statistics.json"
+          }
+        },
+        {
+          "path": "research/experiments/EXP-LOCAL-CONCEPT-CNS102-20270101/manifest.json",
+          "sha256": "e8b599434fc7f8b32f3ca745c823a25796948d3081fa71b026844284f2d2f5f0",
+          "id": "EXP-LOCAL-CONCEPT-CNS102-20270101",
+          "protocol": "cog_cns_102_v1",
+          "runner": "run_cog_cns_102_v1",
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": "method_template_only",
+          "kind": "conceptual_audit",
+          "direct_declared": false,
+          "snn_declared": false,
+          "dirty_source": true,
+          "classification": "BOUNDARY_OR_METHOD_ONLY",
+          "artifact_refs": {
+            "data": "DATA/runs_compact.json",
+            "data_index": "DATA/runs_index.json",
+            "raw_run_index": "DATA/runs_index.json",
+            "statistics": "analysis/statistics.json"
+          }
+        }
+      ]
+    },
+    {
+      "rq": "RQ-CNS-103",
+      "domain": "Attention and discrimination",
+      "execution_status": "existing_workflow_contract",
+      "dashboard_progress": "data_available",
+      "dashboard_completed_manifest_count": 2,
+      "manifest_scope_counts": {
+        "BOUNDARY_OR_METHOD_ONLY": 2
+      },
+      "next_action": "DESIGN_REAL_MEASUREMENT_NO_INFERENCE_FROM_AUDIT",
+      "exact_manifests": [
+        {
+          "path": "research/experiments/EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REMAINDER-02/manifest.json",
+          "sha256": "2ba3eb9a4df1403543e5410d4400eb0fce3b60c00e3c7281bb1b715d7ba491bf",
+          "id": "EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REMAINDER-02",
+          "protocol": "cog_cns_103_v1",
+          "runner": "run_cog_cns_103_v1",
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": "method_template_only",
+          "kind": "conceptual_audit",
+          "direct_declared": false,
+          "snn_declared": false,
+          "dirty_source": true,
+          "classification": "BOUNDARY_OR_METHOD_ONLY",
+          "artifact_refs": {
+            "data": "DATA/runs_compact.json",
+            "data_index": "DATA/runs_index.json",
+            "raw_run_index": "DATA/runs_index.json",
+            "statistics": "analysis/statistics.json"
+          }
+        },
+        {
+          "path": "research/experiments/EXP-LOCAL-CONCEPT-CNS103-20270101/manifest.json",
+          "sha256": "4caef7603604683a91415811ff270c788d60678204925b3b7bc89f9548aba289",
+          "id": "EXP-LOCAL-CONCEPT-CNS103-20270101",
+          "protocol": "cog_cns_103_v1",
+          "runner": "run_cog_cns_103_v1",
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": "method_template_only",
+          "kind": "conceptual_audit",
+          "direct_declared": false,
+          "snn_declared": false,
+          "dirty_source": true,
+          "classification": "BOUNDARY_OR_METHOD_ONLY",
+          "artifact_refs": {
+            "data": "DATA/runs_compact.json",
+            "data_index": "DATA/runs_index.json",
+            "raw_run_index": "DATA/runs_index.json",
+            "statistics": "analysis/statistics.json"
+          }
+        }
+      ]
+    },
+    {
+      "rq": "RQ-CNS-104",
+      "domain": "Hierarchical regularity",
+      "execution_status": "existing_workflow_contract",
+      "dashboard_progress": "data_available",
+      "dashboard_completed_manifest_count": 2,
+      "manifest_scope_counts": {
+        "BOUNDARY_OR_METHOD_ONLY": 2
+      },
+      "next_action": "DESIGN_REAL_MEASUREMENT_NO_INFERENCE_FROM_AUDIT",
+      "exact_manifests": [
+        {
+          "path": "research/experiments/EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REMAINDER-03/manifest.json",
+          "sha256": "f192db9ea7c18a41117e4d18da884ca95a631574dbff277f8a705899a1956333",
+          "id": "EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REMAINDER-03",
+          "protocol": "cog_cns_104_v1",
+          "runner": "run_cog_cns_104_v1",
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": "method_template_only",
+          "kind": "conceptual_audit",
+          "direct_declared": false,
+          "snn_declared": false,
+          "dirty_source": true,
+          "classification": "BOUNDARY_OR_METHOD_ONLY",
+          "artifact_refs": {
+            "data": "DATA/runs_compact.json",
+            "data_index": "DATA/runs_index.json",
+            "raw_run_index": "DATA/runs_index.json",
+            "statistics": "analysis/statistics.json"
+          }
+        },
+        {
+          "path": "research/experiments/EXP-LOCAL-CONCEPT-CNS104-20270101/manifest.json",
+          "sha256": "8c3b952edcc68fa8df37c98d1e5be5224adc6fc3a341d138f363fa1ebe1c8887",
+          "id": "EXP-LOCAL-CONCEPT-CNS104-20270101",
+          "protocol": "cog_cns_104_v1",
+          "runner": "run_cog_cns_104_v1",
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": "method_template_only",
+          "kind": "conceptual_audit",
+          "direct_declared": false,
+          "snn_declared": false,
+          "dirty_source": true,
+          "classification": "BOUNDARY_OR_METHOD_ONLY",
+          "artifact_refs": {
+            "data": "DATA/runs_compact.json",
+            "data_index": "DATA/runs_index.json",
+            "raw_run_index": "DATA/runs_index.json",
+            "statistics": "analysis/statistics.json"
+          }
+        }
+      ]
+    },
+    {
+      "rq": "RQ-CNS-105",
+      "domain": "Working memory",
+      "execution_status": "existing_workflow_contract",
+      "dashboard_progress": "data_available",
+      "dashboard_completed_manifest_count": 3,
+      "manifest_scope_counts": {
+        "BOUNDARY_OR_METHOD_ONLY": 3
+      },
+      "next_action": "DESIGN_REAL_MEASUREMENT_NO_INFERENCE_FROM_AUDIT",
+      "exact_manifests": [
+        {
+          "path": "research/experiments/EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REMAINDER-04/manifest.json",
+          "sha256": "3bcdcbd714bff6e114e6f26d220d11b5b01972b3d464cd60d23b1484d0fca771",
+          "id": "EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REMAINDER-04",
+          "protocol": "cog_cns_105_v1",
+          "runner": "run_cog_cns_105_v1",
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": "method_template_only",
+          "kind": "conceptual_audit",
+          "direct_declared": false,
+          "snn_declared": false,
+          "dirty_source": true,
+          "classification": "BOUNDARY_OR_METHOD_ONLY",
+          "artifact_refs": {
+            "data": "DATA/runs_compact.json",
+            "data_index": "DATA/runs_index.json",
+            "statistics": "analysis/statistics.json"
+          }
+        },
+        {
+          "path": "research/experiments/EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-01/manifest.json",
+          "sha256": "626505b1beab8fbd46cdf7ffd4436482ca4769299c14ad188da457dc793ed039",
+          "id": "EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-01",
+          "protocol": "cog_cns_105_v1",
+          "runner": "run_cog_cns_105_v1",
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": "method_template_only",
+          "kind": "conceptual_audit",
+          "direct_declared": false,
+          "snn_declared": false,
+          "dirty_source": true,
+          "classification": "BOUNDARY_OR_METHOD_ONLY",
+          "artifact_refs": {
+            "data": "DATA/runs_compact.json",
+            "data_index": "DATA/runs_index.json",
+            "raw_run_index": "DATA/runs_index.json",
+            "statistics": "analysis/statistics.json"
+          }
+        },
+        {
+          "path": "research/experiments/EXP-LOCAL-CONCEPT-CNS105-20270101/manifest.json",
+          "sha256": "7cae77ef39c547b7773d8b817a6f129004ea5c98e6f027fdd44f4e427ec888c3",
+          "id": "EXP-LOCAL-CONCEPT-CNS105-20270101",
+          "protocol": "cog_cns_105_v1",
+          "runner": "run_cog_cns_105_v1",
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": "method_template_only",
+          "kind": "conceptual_audit",
+          "direct_declared": false,
+          "snn_declared": false,
+          "dirty_source": true,
+          "classification": "BOUNDARY_OR_METHOD_ONLY",
+          "artifact_refs": {
+            "data": "DATA/runs_compact.json",
+            "data_index": "DATA/runs_index.json",
+            "raw_run_index": "DATA/runs_index.json",
+            "statistics": "analysis/statistics.json"
+          }
+        }
+      ]
+    },
+    {
+      "rq": "RQ-CNS-106",
+      "domain": "Metacognition",
+      "execution_status": "existing_workflow_contract",
+      "dashboard_progress": "data_available",
+      "dashboard_completed_manifest_count": 2,
+      "manifest_scope_counts": {
+        "BOUNDARY_OR_METHOD_ONLY": 2
+      },
+      "next_action": "DESIGN_REAL_MEASUREMENT_NO_INFERENCE_FROM_AUDIT",
+      "exact_manifests": [
+        {
+          "path": "research/experiments/EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-02/manifest.json",
+          "sha256": "515ce433e0967d41e8489aacd804703fea22caf627eafd04e1ef6130ab05872c",
+          "id": "EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-02",
+          "protocol": "cog_cns_106_v1",
+          "runner": "run_cog_cns_106_v1",
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": "method_template_only",
+          "kind": "conceptual_audit",
+          "direct_declared": false,
+          "snn_declared": false,
+          "dirty_source": true,
+          "classification": "BOUNDARY_OR_METHOD_ONLY",
+          "artifact_refs": {
+            "data": "DATA/runs_compact.json",
+            "data_index": "DATA/runs_index.json",
+            "raw_run_index": "DATA/runs_index.json",
+            "statistics": "analysis/statistics.json"
+          }
+        },
+        {
+          "path": "research/experiments/EXP-LOCAL-CONCEPT-CNS106-20270101/manifest.json",
+          "sha256": "7f0b9338d430131d911f9def7602fc89329df1ab29a7ee35f5f0b69760f3ee50",
+          "id": "EXP-LOCAL-CONCEPT-CNS106-20270101",
+          "protocol": "cog_cns_106_v1",
+          "runner": "run_cog_cns_106_v1",
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": "method_template_only",
+          "kind": "conceptual_audit",
+          "direct_declared": false,
+          "snn_declared": false,
+          "dirty_source": true,
+          "classification": "BOUNDARY_OR_METHOD_ONLY",
+          "artifact_refs": {
+            "data": "DATA/runs_compact.json",
+            "data_index": "DATA/runs_index.json",
+            "raw_run_index": "DATA/runs_index.json",
+            "statistics": "analysis/statistics.json"
+          }
+        }
+      ]
+    },
+    {
+      "rq": "RQ-CNS-107",
+      "domain": "Observation models",
+      "execution_status": "existing_workflow_contract",
+      "dashboard_progress": "data_available",
+      "dashboard_completed_manifest_count": 2,
+      "manifest_scope_counts": {
+        "BOUNDARY_OR_METHOD_ONLY": 2
+      },
+      "next_action": "DESIGN_REAL_MEASUREMENT_NO_INFERENCE_FROM_AUDIT",
+      "exact_manifests": [
+        {
+          "path": "research/experiments/EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-03/manifest.json",
+          "sha256": "27a2375cfebb92f5b797a86d0ed31bde80c7a4373e21d9afeb6ab10b38a7ed3c",
+          "id": "EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-03",
+          "protocol": "cog_cns_107_v1",
+          "runner": "run_cog_cns_107_v1",
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": "method_template_only",
+          "kind": "conceptual_audit",
+          "direct_declared": false,
+          "snn_declared": false,
+          "dirty_source": true,
+          "classification": "BOUNDARY_OR_METHOD_ONLY",
+          "artifact_refs": {
+            "data": "DATA/runs_compact.json",
+            "data_index": "DATA/runs_index.json",
+            "raw_run_index": "DATA/runs_index.json",
+            "statistics": "analysis/statistics.json"
+          }
+        },
+        {
+          "path": "research/experiments/EXP-LOCAL-CONCEPT-CNS107-20270101/manifest.json",
+          "sha256": "a09678c2e018806c176f1aca1684ef38fbd80cd141284767295be9928c66f1a4",
+          "id": "EXP-LOCAL-CONCEPT-CNS107-20270101",
+          "protocol": "cog_cns_107_v1",
+          "runner": "run_cog_cns_107_v1",
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": "method_template_only",
+          "kind": "conceptual_audit",
+          "direct_declared": false,
+          "snn_declared": false,
+          "dirty_source": true,
+          "classification": "BOUNDARY_OR_METHOD_ONLY",
+          "artifact_refs": {
+            "data": "DATA/runs_compact.json",
+            "data_index": "DATA/runs_index.json",
+            "raw_run_index": "DATA/runs_index.json",
+            "statistics": "analysis/statistics.json"
+          }
+        }
+      ]
+    },
+    {
+      "rq": "RQ-CNS-108",
+      "domain": "Causal complexity",
+      "execution_status": "existing_workflow_contract",
+      "dashboard_progress": "data_available",
+      "dashboard_completed_manifest_count": 2,
+      "manifest_scope_counts": {
+        "BOUNDARY_OR_METHOD_ONLY": 2
+      },
+      "next_action": "DESIGN_REAL_MEASUREMENT_NO_INFERENCE_FROM_AUDIT",
+      "exact_manifests": [
+        {
+          "path": "research/experiments/EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-04/manifest.json",
+          "sha256": "0ff792a429b71cb2005b7010fe23f2138487b9ff7c3d5c9560b3995485fc3ac4",
+          "id": "EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-04",
+          "protocol": "cog_cns_108_v1",
+          "runner": "run_cog_cns_108_v1",
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": "method_template_only",
+          "kind": "conceptual_audit",
+          "direct_declared": false,
+          "snn_declared": false,
+          "dirty_source": true,
+          "classification": "BOUNDARY_OR_METHOD_ONLY",
+          "artifact_refs": {
+            "data": "DATA/runs_compact.json",
+            "data_index": "DATA/runs_index.json",
+            "raw_run_index": "DATA/runs_index.json",
+            "statistics": "analysis/statistics.json"
+          }
+        },
+        {
+          "path": "research/experiments/EXP-LOCAL-CONCEPT-CNS108-20270101/manifest.json",
+          "sha256": "68df10c4cb06a6bb9dbfabe5e4faad5ae73f94aa06c134020208c81abf737144",
+          "id": "EXP-LOCAL-CONCEPT-CNS108-20270101",
+          "protocol": "cog_cns_108_v1",
+          "runner": "run_cog_cns_108_v1",
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": "method_template_only",
+          "kind": "conceptual_audit",
+          "direct_declared": false,
+          "snn_declared": false,
+          "dirty_source": true,
+          "classification": "BOUNDARY_OR_METHOD_ONLY",
+          "artifact_refs": {
+            "data": "DATA/runs_compact.json",
+            "data_index": "DATA/runs_index.json",
+            "raw_run_index": "DATA/runs_index.json",
+            "statistics": "analysis/statistics.json"
+          }
+        }
+      ]
+    },
+    {
+      "rq": "RQ-CNS-109",
+      "domain": "Access and report",
+      "execution_status": "existing_workflow_contract",
+      "dashboard_progress": "data_available",
+      "dashboard_completed_manifest_count": 2,
+      "manifest_scope_counts": {
+        "BOUNDARY_OR_METHOD_ONLY": 2
+      },
+      "next_action": "DESIGN_REAL_MEASUREMENT_NO_INFERENCE_FROM_AUDIT",
+      "exact_manifests": [
+        {
+          "path": "research/experiments/EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-05/manifest.json",
+          "sha256": "8fb063add22f994f21803a98f2a49dcdaace63c15d4211d0817318922c633c72",
+          "id": "EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-05",
+          "protocol": "cog_cns_109_v1",
+          "runner": "run_cog_cns_109_v1",
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": "method_template_only",
+          "kind": "conceptual_audit",
+          "direct_declared": false,
+          "snn_declared": false,
+          "dirty_source": true,
+          "classification": "BOUNDARY_OR_METHOD_ONLY",
+          "artifact_refs": {
+            "data": "DATA/runs_compact.json",
+            "data_index": "DATA/runs_index.json",
+            "raw_run_index": "DATA/runs_index.json",
+            "statistics": "analysis/statistics.json"
+          }
+        },
+        {
+          "path": "research/experiments/EXP-LOCAL-CONCEPT-CNS109-20270101/manifest.json",
+          "sha256": "5a00abb5bce01e710f495566b86aa9e78223273dda32de1942d7dc85058da1dd",
+          "id": "EXP-LOCAL-CONCEPT-CNS109-20270101",
+          "protocol": "cog_cns_109_v1",
+          "runner": "run_cog_cns_109_v1",
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": "method_template_only",
+          "kind": "conceptual_audit",
+          "direct_declared": false,
+          "snn_declared": false,
+          "dirty_source": true,
+          "classification": "BOUNDARY_OR_METHOD_ONLY",
+          "artifact_refs": {
+            "data": "DATA/runs_compact.json",
+            "data_index": "DATA/runs_index.json",
+            "raw_run_index": "DATA/runs_index.json",
+            "statistics": "analysis/statistics.json"
+          }
+        }
+      ]
+    },
+    {
+      "rq": "RQ-CNS-110",
+      "domain": "Temporal attention",
+      "execution_status": "existing_workflow_contract",
+      "dashboard_progress": "data_available",
+      "dashboard_completed_manifest_count": 2,
+      "manifest_scope_counts": {
+        "BOUNDARY_OR_METHOD_ONLY": 2
+      },
+      "next_action": "DESIGN_REAL_MEASUREMENT_NO_INFERENCE_FROM_AUDIT",
+      "exact_manifests": [
+        {
+          "path": "research/experiments/EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-06/manifest.json",
+          "sha256": "36b2f180ec50eb12e95b79739a6d1bb7bc4e2c7ec85a4ab4b2e90b8800955ff5",
+          "id": "EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-06",
+          "protocol": "cog_cns_110_v1",
+          "runner": "run_cog_cns_110_v1",
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": "method_template_only",
+          "kind": "conceptual_audit",
+          "direct_declared": false,
+          "snn_declared": false,
+          "dirty_source": true,
+          "classification": "BOUNDARY_OR_METHOD_ONLY",
+          "artifact_refs": {
+            "data": "DATA/runs_compact.json",
+            "data_index": "DATA/runs_index.json",
+            "raw_run_index": "DATA/runs_index.json",
+            "statistics": "analysis/statistics.json"
+          }
+        },
+        {
+          "path": "research/experiments/EXP-LOCAL-CONCEPT-CNS110-20270101/manifest.json",
+          "sha256": "96e3b897f9597f1a35d8d7fba0f2fdca69ef022eadf4327c613a5f2a2513c65f",
+          "id": "EXP-LOCAL-CONCEPT-CNS110-20270101",
+          "protocol": "cog_cns_110_v1",
+          "runner": "run_cog_cns_110_v1",
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": "method_template_only",
+          "kind": "conceptual_audit",
+          "direct_declared": false,
+          "snn_declared": false,
+          "dirty_source": true,
+          "classification": "BOUNDARY_OR_METHOD_ONLY",
+          "artifact_refs": {
+            "data": "DATA/runs_compact.json",
+            "data_index": "DATA/runs_index.json",
+            "raw_run_index": "DATA/runs_index.json",
+            "statistics": "analysis/statistics.json"
+          }
+        }
+      ]
+    },
+    {
+      "rq": "RQ-CNS-111",
+      "domain": "Executive control",
+      "execution_status": "existing_workflow_contract",
+      "dashboard_progress": "data_available",
+      "dashboard_completed_manifest_count": 2,
+      "manifest_scope_counts": {
+        "BOUNDARY_OR_METHOD_ONLY": 2
+      },
+      "next_action": "DESIGN_REAL_MEASUREMENT_NO_INFERENCE_FROM_AUDIT",
+      "exact_manifests": [
+        {
+          "path": "research/experiments/EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-07/manifest.json",
+          "sha256": "e6d3fb441cdf32663df27708dbaa03596e1bbad9c16551a1b6738e6df1fa3978",
+          "id": "EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-07",
+          "protocol": "cog_cns_111_v1",
+          "runner": "run_cog_cns_111_v1",
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": "method_template_only",
+          "kind": "conceptual_audit",
+          "direct_declared": false,
+          "snn_declared": false,
+          "dirty_source": true,
+          "classification": "BOUNDARY_OR_METHOD_ONLY",
+          "artifact_refs": {
+            "data": "DATA/runs_compact.json",
+            "data_index": "DATA/runs_index.json",
+            "raw_run_index": "DATA/runs_index.json",
+            "statistics": "analysis/statistics.json"
+          }
+        },
+        {
+          "path": "research/experiments/EXP-LOCAL-CONCEPT-CNS111-20270101/manifest.json",
+          "sha256": "68d65496baf8989745f7228c05d97dc3ba145aa1d95bb12cdbe262dbe6abb5d5",
+          "id": "EXP-LOCAL-CONCEPT-CNS111-20270101",
+          "protocol": "cog_cns_111_v1",
+          "runner": "run_cog_cns_111_v1",
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": "method_template_only",
+          "kind": "conceptual_audit",
+          "direct_declared": false,
+          "snn_declared": false,
+          "dirty_source": true,
+          "classification": "BOUNDARY_OR_METHOD_ONLY",
+          "artifact_refs": {
+            "data": "DATA/runs_compact.json",
+            "data_index": "DATA/runs_index.json",
+            "raw_run_index": "DATA/runs_index.json",
+            "statistics": "analysis/statistics.json"
+          }
+        }
+      ]
+    },
+    {
+      "rq": "RQ-CNS-112",
+      "domain": "Multisensory integration",
+      "execution_status": "existing_workflow_contract",
+      "dashboard_progress": "data_available",
+      "dashboard_completed_manifest_count": 2,
+      "manifest_scope_counts": {
+        "BOUNDARY_OR_METHOD_ONLY": 2
+      },
+      "next_action": "DESIGN_REAL_MEASUREMENT_NO_INFERENCE_FROM_AUDIT",
+      "exact_manifests": [
+        {
+          "path": "research/experiments/EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-08/manifest.json",
+          "sha256": "4985eb4e700655f7e47f1ca0ba087f3d45cfca5f16b3c11e64d01c3d352db3df",
+          "id": "EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-08",
+          "protocol": "cog_cns_112_v1",
+          "runner": "run_cog_cns_112_v1",
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": "method_template_only",
+          "kind": "conceptual_audit",
+          "direct_declared": false,
+          "snn_declared": false,
+          "dirty_source": true,
+          "classification": "BOUNDARY_OR_METHOD_ONLY",
+          "artifact_refs": {
+            "data": "DATA/runs_compact.json",
+            "data_index": "DATA/runs_index.json",
+            "raw_run_index": "DATA/runs_index.json",
+            "statistics": "analysis/statistics.json"
+          }
+        },
+        {
+          "path": "research/experiments/EXP-LOCAL-CONCEPT-CNS112-20270101/manifest.json",
+          "sha256": "6e657c55a1bcbee3a865e66b47ba86b1cf228121f0613c2c53865763a80380a4",
+          "id": "EXP-LOCAL-CONCEPT-CNS112-20270101",
+          "protocol": "cog_cns_112_v1",
+          "runner": "run_cog_cns_112_v1",
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": "method_template_only",
+          "kind": "conceptual_audit",
+          "direct_declared": false,
+          "snn_declared": false,
+          "dirty_source": true,
+          "classification": "BOUNDARY_OR_METHOD_ONLY",
+          "artifact_refs": {
+            "data": "DATA/runs_compact.json",
+            "data_index": "DATA/runs_index.json",
+            "raw_run_index": "DATA/runs_index.json",
+            "statistics": "analysis/statistics.json"
+          }
+        }
+      ]
+    },
+    {
+      "rq": "RQ-CNS-113",
+      "domain": "Embodied causality",
+      "execution_status": "existing_workflow_contract",
+      "dashboard_progress": "data_available",
+      "dashboard_completed_manifest_count": 2,
+      "manifest_scope_counts": {
+        "BOUNDARY_OR_METHOD_ONLY": 2
+      },
+      "next_action": "DESIGN_REAL_MEASUREMENT_NO_INFERENCE_FROM_AUDIT",
+      "exact_manifests": [
+        {
+          "path": "research/experiments/EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-09/manifest.json",
+          "sha256": "723d1d3e2ff1c2d696050e310050ad15e021c00dcd132e9cab798f935fb9c84a",
+          "id": "EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-09",
+          "protocol": "cog_cns_113_v1",
+          "runner": "run_cog_cns_113_v1",
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": "method_template_only",
+          "kind": "conceptual_audit",
+          "direct_declared": false,
+          "snn_declared": false,
+          "dirty_source": true,
+          "classification": "BOUNDARY_OR_METHOD_ONLY",
+          "artifact_refs": {
+            "data": "DATA/runs_compact.json",
+            "data_index": "DATA/runs_index.json",
+            "raw_run_index": "DATA/runs_index.json",
+            "statistics": "analysis/statistics.json"
+          }
+        },
+        {
+          "path": "research/experiments/EXP-LOCAL-CONCEPT-CNS113-20270101/manifest.json",
+          "sha256": "3182ff4d4ba7c6de808954f8cbaa2d8f3b6bfe4eb088c67e1450fd95e362440b",
+          "id": "EXP-LOCAL-CONCEPT-CNS113-20270101",
+          "protocol": "cog_cns_113_v1",
+          "runner": "run_cog_cns_113_v1",
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": "method_template_only",
+          "kind": "conceptual_audit",
+          "direct_declared": false,
+          "snn_declared": false,
+          "dirty_source": true,
+          "classification": "BOUNDARY_OR_METHOD_ONLY",
+          "artifact_refs": {
+            "data": "DATA/runs_compact.json",
+            "data_index": "DATA/runs_index.json",
+            "raw_run_index": "DATA/runs_index.json",
+            "statistics": "analysis/statistics.json"
+          }
+        }
+      ]
+    },
+    {
+      "rq": "RQ-CNS-114",
+      "domain": "Timescales and recurrence",
+      "execution_status": "existing_workflow_contract",
+      "dashboard_progress": "data_available",
+      "dashboard_completed_manifest_count": 2,
+      "manifest_scope_counts": {
+        "BOUNDARY_OR_METHOD_ONLY": 2
+      },
+      "next_action": "DESIGN_REAL_MEASUREMENT_NO_INFERENCE_FROM_AUDIT",
+      "exact_manifests": [
+        {
+          "path": "research/experiments/EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-10/manifest.json",
+          "sha256": "deb00c3468d8942b16f94d0a90ae5458a8db7a7e12ed2858434b2597743bbb8d",
+          "id": "EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-10",
+          "protocol": "cog_cns_114_v1",
+          "runner": "run_cog_cns_114_v1",
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": "method_template_only",
+          "kind": "conceptual_audit",
+          "direct_declared": false,
+          "snn_declared": false,
+          "dirty_source": true,
+          "classification": "BOUNDARY_OR_METHOD_ONLY",
+          "artifact_refs": {
+            "data": "DATA/runs_compact.json",
+            "data_index": "DATA/runs_index.json",
+            "raw_run_index": "DATA/runs_index.json",
+            "statistics": "analysis/statistics.json"
+          }
+        },
+        {
+          "path": "research/experiments/EXP-LOCAL-CONCEPT-CNS114-20270101/manifest.json",
+          "sha256": "e0e2569c36cac232a21d629d292a8a1466d7510d6f9cdc97ab8d478ae7e68a47",
+          "id": "EXP-LOCAL-CONCEPT-CNS114-20270101",
+          "protocol": "cog_cns_114_v1",
+          "runner": "run_cog_cns_114_v1",
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": "method_template_only",
+          "kind": "conceptual_audit",
+          "direct_declared": false,
+          "snn_declared": false,
+          "dirty_source": true,
+          "classification": "BOUNDARY_OR_METHOD_ONLY",
+          "artifact_refs": {
+            "data": "DATA/runs_compact.json",
+            "data_index": "DATA/runs_index.json",
+            "raw_run_index": "DATA/runs_index.json",
+            "statistics": "analysis/statistics.json"
+          }
+        }
+      ]
+    },
+    {
+      "rq": "RQ-CNS-115",
+      "domain": "Behavioral evaluation",
+      "execution_status": "existing_workflow_contract",
+      "dashboard_progress": "data_available",
+      "dashboard_completed_manifest_count": 2,
+      "manifest_scope_counts": {
+        "BOUNDARY_OR_METHOD_ONLY": 2
+      },
+      "next_action": "DESIGN_REAL_MEASUREMENT_NO_INFERENCE_FROM_AUDIT",
+      "exact_manifests": [
+        {
+          "path": "research/experiments/EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-11/manifest.json",
+          "sha256": "79b2dd8f5f1f80c845f98ad52fc8e2d1f786ba1600b295dd7913736def8c2595",
+          "id": "EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-11",
+          "protocol": "cog_cns_115_v1",
+          "runner": "run_cog_cns_115_v1",
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": "method_template_only",
+          "kind": "conceptual_audit",
+          "direct_declared": false,
+          "snn_declared": false,
+          "dirty_source": true,
+          "classification": "BOUNDARY_OR_METHOD_ONLY",
+          "artifact_refs": {
+            "data": "DATA/runs_compact.json",
+            "data_index": "DATA/runs_index.json",
+            "raw_run_index": "DATA/runs_index.json",
+            "statistics": "analysis/statistics.json"
+          }
+        },
+        {
+          "path": "research/experiments/EXP-LOCAL-CONCEPT-CNS115-20270101/manifest.json",
+          "sha256": "2a455455e2a5ec5ec54d5b65f93e321b673317bf58b7cc14e03919c006381fe4",
+          "id": "EXP-LOCAL-CONCEPT-CNS115-20270101",
+          "protocol": "cog_cns_115_v1",
+          "runner": "run_cog_cns_115_v1",
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": "method_template_only",
+          "kind": "conceptual_audit",
+          "direct_declared": false,
+          "snn_declared": false,
+          "dirty_source": true,
+          "classification": "BOUNDARY_OR_METHOD_ONLY",
+          "artifact_refs": {
+            "data": "DATA/runs_compact.json",
+            "data_index": "DATA/runs_index.json",
+            "raw_run_index": "DATA/runs_index.json",
+            "statistics": "analysis/statistics.json"
+          }
+        }
+      ]
+    },
+    {
+      "rq": "RQ-CNS-116",
+      "domain": "Generalization",
+      "execution_status": "existing_workflow_contract",
+      "dashboard_progress": "data_available",
+      "dashboard_completed_manifest_count": 2,
+      "manifest_scope_counts": {
+        "BOUNDARY_OR_METHOD_ONLY": 2
+      },
+      "next_action": "DESIGN_REAL_MEASUREMENT_NO_INFERENCE_FROM_AUDIT",
+      "exact_manifests": [
+        {
+          "path": "research/experiments/EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-12/manifest.json",
+          "sha256": "aaf26d78ceae4e04d8a1fd565866c619482ffa708f922a362c9195a2562c8c22",
+          "id": "EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-12",
+          "protocol": "cog_cns_116_v1",
+          "runner": "run_cog_cns_116_v1",
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": "method_template_only",
+          "kind": "conceptual_audit",
+          "direct_declared": false,
+          "snn_declared": false,
+          "dirty_source": true,
+          "classification": "BOUNDARY_OR_METHOD_ONLY",
+          "artifact_refs": {
+            "data": "DATA/runs_compact.json",
+            "data_index": "DATA/runs_index.json",
+            "raw_run_index": "DATA/runs_index.json",
+            "statistics": "analysis/statistics.json"
+          }
+        },
+        {
+          "path": "research/experiments/EXP-LOCAL-CONCEPT-CNS116-20270101/manifest.json",
+          "sha256": "108273e1b89ebe41e3368e92ff4948a959ecd08aa8fde11fefa2c59f4e43f80f",
+          "id": "EXP-LOCAL-CONCEPT-CNS116-20270101",
+          "protocol": "cog_cns_116_v1",
+          "runner": "run_cog_cns_116_v1",
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": "method_template_only",
+          "kind": "conceptual_audit",
+          "direct_declared": false,
+          "snn_declared": false,
+          "dirty_source": true,
+          "classification": "BOUNDARY_OR_METHOD_ONLY",
+          "artifact_refs": {
+            "data": "DATA/runs_compact.json",
+            "data_index": "DATA/runs_index.json",
+            "raw_run_index": "DATA/runs_index.json",
+            "statistics": "analysis/statistics.json"
+          }
+        }
+      ]
+    },
+    {
+      "rq": "RQ-CNS-117",
+      "domain": "Geometry and scaling",
+      "execution_status": "existing_workflow_contract",
+      "dashboard_progress": "data_available",
+      "dashboard_completed_manifest_count": 2,
+      "manifest_scope_counts": {
+        "BOUNDARY_OR_METHOD_ONLY": 2
+      },
+      "next_action": "DESIGN_REAL_MEASUREMENT_NO_INFERENCE_FROM_AUDIT",
+      "exact_manifests": [
+        {
+          "path": "research/experiments/EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-13/manifest.json",
+          "sha256": "9ce73b8d522d09e80050e04efa75177b8c155419dc81676984ada08335a3d03e",
+          "id": "EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-13",
+          "protocol": "cog_cns_117_v1",
+          "runner": "run_cog_cns_117_v1",
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": "method_template_only",
+          "kind": "conceptual_audit",
+          "direct_declared": false,
+          "snn_declared": false,
+          "dirty_source": true,
+          "classification": "BOUNDARY_OR_METHOD_ONLY",
+          "artifact_refs": {
+            "data": "DATA/runs_compact.json",
+            "data_index": "DATA/runs_index.json",
+            "raw_run_index": "DATA/runs_index.json",
+            "statistics": "analysis/statistics.json"
+          }
+        },
+        {
+          "path": "research/experiments/EXP-LOCAL-CONCEPT-CNS117-20270101/manifest.json",
+          "sha256": "a13c205e7c2e151d85a61162776244aa63f320cb127256255e2d660b28a2765c",
+          "id": "EXP-LOCAL-CONCEPT-CNS117-20270101",
+          "protocol": "cog_cns_117_v1",
+          "runner": "run_cog_cns_117_v1",
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": "method_template_only",
+          "kind": "conceptual_audit",
+          "direct_declared": false,
+          "snn_declared": false,
+          "dirty_source": true,
+          "classification": "BOUNDARY_OR_METHOD_ONLY",
+          "artifact_refs": {
+            "data": "DATA/runs_compact.json",
+            "data_index": "DATA/runs_index.json",
+            "raw_run_index": "DATA/runs_index.json",
+            "statistics": "analysis/statistics.json"
+          }
+        }
+      ]
+    },
+    {
+      "rq": "RQ-EPI-101",
+      "domain": "Evidence governance",
+      "execution_status": "existing_workflow_contract",
+      "dashboard_progress": "data_available",
+      "dashboard_completed_manifest_count": 2,
+      "manifest_scope_counts": {
+        "BOUNDARY_OR_METHOD_ONLY": 2
+      },
+      "next_action": "DESIGN_REAL_MEASUREMENT_NO_INFERENCE_FROM_AUDIT",
+      "exact_manifests": [
+        {
+          "path": "research/experiments/EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-14/manifest.json",
+          "sha256": "cc8d91b9684366689da45d355f0a1b1edffe034c5c222673ff2aa999ea75691e",
+          "id": "EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-14",
+          "protocol": "cog_epi_101_v1",
+          "runner": "run_cog_epi_101_v1",
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": "method_template_only",
+          "kind": "conceptual_audit",
+          "direct_declared": false,
+          "snn_declared": false,
+          "dirty_source": true,
+          "classification": "BOUNDARY_OR_METHOD_ONLY",
+          "artifact_refs": {
+            "data": "DATA/runs_compact.json",
+            "data_index": "DATA/runs_index.json",
+            "raw_run_index": "DATA/runs_index.json",
+            "statistics": "analysis/statistics.json"
+          }
+        },
+        {
+          "path": "research/experiments/EXP-LOCAL-CONCEPT-EPI101-20270101/manifest.json",
+          "sha256": "bc038eed65184ca4d8a22cb8bb476c4cb5ea2f4ee6f6bbe3686e2afa18586658",
+          "id": "EXP-LOCAL-CONCEPT-EPI101-20270101",
+          "protocol": "cog_epi_101_v1",
+          "runner": "run_cog_epi_101_v1",
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": "method_template_only",
+          "kind": "conceptual_audit",
+          "direct_declared": false,
+          "snn_declared": false,
+          "dirty_source": true,
+          "classification": "BOUNDARY_OR_METHOD_ONLY",
+          "artifact_refs": {
+            "data": "DATA/runs_compact.json",
+            "data_index": "DATA/runs_index.json",
+            "raw_run_index": "DATA/runs_index.json",
+            "statistics": "analysis/statistics.json"
+          }
+        }
+      ]
+    },
+    {
+      "rq": "RQ-EPI-102",
+      "domain": "Critical methodology",
+      "execution_status": "existing_workflow_contract",
+      "dashboard_progress": "data_available",
+      "dashboard_completed_manifest_count": 2,
+      "manifest_scope_counts": {
+        "BOUNDARY_OR_METHOD_ONLY": 2
+      },
+      "next_action": "DESIGN_REAL_MEASUREMENT_NO_INFERENCE_FROM_AUDIT",
+      "exact_manifests": [
+        {
+          "path": "research/experiments/EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-15/manifest.json",
+          "sha256": "2fb5ef0100ad76f021f1a02507f3c649e50d50845abf177e9fe011ccdbd45337",
+          "id": "EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-15",
+          "protocol": "cog_epi_102_v1",
+          "runner": "run_cog_epi_102_v1",
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": "method_template_only",
+          "kind": "conceptual_audit",
+          "direct_declared": false,
+          "snn_declared": false,
+          "dirty_source": true,
+          "classification": "BOUNDARY_OR_METHOD_ONLY",
+          "artifact_refs": {
+            "data": "DATA/runs_compact.json",
+            "data_index": "DATA/runs_index.json",
+            "raw_run_index": "DATA/runs_index.json",
+            "statistics": "analysis/statistics.json"
+          }
+        },
+        {
+          "path": "research/experiments/EXP-LOCAL-CONCEPT-EPI102-20270101/manifest.json",
+          "sha256": "9d7d7a24eb162dcae1d374181ccf7cd8d0090dbe326bdf7338d50240b85975ee",
+          "id": "EXP-LOCAL-CONCEPT-EPI102-20270101",
+          "protocol": "cog_epi_102_v1",
+          "runner": "run_cog_epi_102_v1",
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": "method_template_only",
+          "kind": "conceptual_audit",
+          "direct_declared": false,
+          "snn_declared": false,
+          "dirty_source": true,
+          "classification": "BOUNDARY_OR_METHOD_ONLY",
+          "artifact_refs": {
+            "data": "DATA/runs_compact.json",
+            "data_index": "DATA/runs_index.json",
+            "raw_run_index": "DATA/runs_index.json",
+            "statistics": "analysis/statistics.json"
+          }
+        }
+      ]
+    },
+    {
+      "rq": "RQ-WEL-101",
+      "domain": "Safety and welfare governance",
+      "execution_status": "existing_workflow_contract",
+      "dashboard_progress": "data_available",
+      "dashboard_completed_manifest_count": 2,
+      "manifest_scope_counts": {
+        "BOUNDARY_OR_METHOD_ONLY": 2
+      },
+      "next_action": "DESIGN_REAL_MEASUREMENT_NO_INFERENCE_FROM_AUDIT",
+      "exact_manifests": [
+        {
+          "path": "research/experiments/EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-16/manifest.json",
+          "sha256": "280ce31e614ebf758c82e47c2ba3cab2406a30572c5a3244ccb18b791fe1c38a",
+          "id": "EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-16",
+          "protocol": "cog_wel_101_v1",
+          "runner": "run_cog_wel_101_v1",
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": "method_template_only",
+          "kind": "conceptual_audit",
+          "direct_declared": false,
+          "snn_declared": false,
+          "dirty_source": true,
+          "classification": "BOUNDARY_OR_METHOD_ONLY",
+          "artifact_refs": {
+            "data": "DATA/runs_compact.json",
+            "data_index": "DATA/runs_index.json",
+            "raw_run_index": "DATA/runs_index.json",
+            "statistics": "analysis/statistics.json"
+          }
+        },
+        {
+          "path": "research/experiments/EXP-LOCAL-CONCEPT-WEL101-20270101/manifest.json",
+          "sha256": "ac29c1b8ff8f94c7a9fa8f4307f83a1a6809a4baf3715aa141a60f17cdfdc1a2",
+          "id": "EXP-LOCAL-CONCEPT-WEL101-20270101",
+          "protocol": "cog_wel_101_v1",
+          "runner": "run_cog_wel_101_v1",
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": "method_template_only",
+          "kind": "conceptual_audit",
+          "direct_declared": false,
+          "snn_declared": false,
+          "dirty_source": true,
+          "classification": "BOUNDARY_OR_METHOD_ONLY",
+          "artifact_refs": {
+            "data": "DATA/runs_compact.json",
+            "data_index": "DATA/runs_index.json",
+            "raw_run_index": "DATA/runs_index.json",
+            "statistics": "analysis/statistics.json"
+          }
+        }
+      ]
+    },
+    {
+      "rq": "RQ-WEL-102",
+      "domain": "AI welfare under uncertainty",
+      "execution_status": "existing_workflow_contract",
+      "dashboard_progress": "data_available",
+      "dashboard_completed_manifest_count": 2,
+      "manifest_scope_counts": {
+        "BOUNDARY_OR_METHOD_ONLY": 2
+      },
+      "next_action": "DESIGN_REAL_MEASUREMENT_NO_INFERENCE_FROM_AUDIT",
+      "exact_manifests": [
+        {
+          "path": "research/experiments/EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-17/manifest.json",
+          "sha256": "ed3e826b8742668c15682e3960a70520a772d6d2bd21ec0adedcd38a0ae10034",
+          "id": "EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-17",
+          "protocol": "cog_wel_102_v1",
+          "runner": "run_cog_wel_102_v1",
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": "method_template_only",
+          "kind": "conceptual_audit",
+          "direct_declared": false,
+          "snn_declared": false,
+          "dirty_source": true,
+          "classification": "BOUNDARY_OR_METHOD_ONLY",
+          "artifact_refs": {
+            "data": "DATA/runs_compact.json",
+            "data_index": "DATA/runs_index.json",
+            "raw_run_index": "DATA/runs_index.json",
+            "statistics": "analysis/statistics.json"
+          }
+        },
+        {
+          "path": "research/experiments/EXP-LOCAL-CONCEPT-WEL102-20270101/manifest.json",
+          "sha256": "1f470462166116f5b17465cc1d1fe5f0cfbf943ba95d0c2f7c8308dc5453eb45",
+          "id": "EXP-LOCAL-CONCEPT-WEL102-20270101",
+          "protocol": "cog_wel_102_v1",
+          "runner": "run_cog_wel_102_v1",
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": "method_template_only",
+          "kind": "conceptual_audit",
+          "direct_declared": false,
+          "snn_declared": false,
+          "dirty_source": true,
+          "classification": "BOUNDARY_OR_METHOD_ONLY",
+          "artifact_refs": {
+            "data": "DATA/runs_compact.json",
+            "data_index": "DATA/runs_index.json",
+            "raw_run_index": "DATA/runs_index.json",
+            "statistics": "analysis/statistics.json"
+          }
+        }
+      ]
+    },
+    {
+      "rq": "RQ-WEL-103",
+      "domain": "Identity law and moral status",
+      "execution_status": "existing_workflow_contract",
+      "dashboard_progress": "data_available",
+      "dashboard_completed_manifest_count": 2,
+      "manifest_scope_counts": {
+        "BOUNDARY_OR_METHOD_ONLY": 2
+      },
+      "next_action": "DESIGN_REAL_MEASUREMENT_NO_INFERENCE_FROM_AUDIT",
+      "exact_manifests": [
+        {
+          "path": "research/experiments/EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-18/manifest.json",
+          "sha256": "250b0476f67dc4ba2aa3e33dc53e0c5ed169d70fc39181b90366cec501d2d874",
+          "id": "EXP-BATCH-CONCEPTUAL-AUDITS-20261001-REVIEW-18",
+          "protocol": "cog_wel_103_v1",
+          "runner": "run_cog_wel_103_v1",
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": "method_template_only",
+          "kind": "conceptual_audit",
+          "direct_declared": false,
+          "snn_declared": false,
+          "dirty_source": true,
+          "classification": "BOUNDARY_OR_METHOD_ONLY",
+          "artifact_refs": {
+            "data": "DATA/runs_compact.json",
+            "data_index": "DATA/runs_index.json",
+            "raw_run_index": "DATA/runs_index.json",
+            "statistics": "analysis/statistics.json"
+          }
+        },
+        {
+          "path": "research/experiments/EXP-LOCAL-CONCEPT-WEL103-20270101/manifest.json",
+          "sha256": "a91d73db5eca85c0b18c30dea84c09f5b1104d5966c5cf7b4a9400a9e2405f88",
+          "id": "EXP-LOCAL-CONCEPT-WEL103-20270101",
+          "protocol": "cog_wel_103_v1",
+          "runner": "run_cog_wel_103_v1",
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": "method_template_only",
+          "kind": "conceptual_audit",
+          "direct_declared": false,
+          "snn_declared": false,
+          "dirty_source": true,
+          "classification": "BOUNDARY_OR_METHOD_ONLY",
+          "artifact_refs": {
+            "data": "DATA/runs_compact.json",
+            "data_index": "DATA/runs_index.json",
+            "raw_run_index": "DATA/runs_index.json",
+            "statistics": "analysis/statistics.json"
+          }
+        }
+      ]
+    },
+    {
+      "rq": "RQ-EMB-003",
+      "domain": "Connectome-Informed Embodiment",
+      "execution_status": "existing_workflow_contract",
+      "dashboard_progress": "not_run",
+      "dashboard_completed_manifest_count": 0,
+      "manifest_scope_counts": {
+        "COMPLETED_UNCLASSIFIED_NEEDS_SCOPE_CHECK": 1
+      },
+      "next_action": "VERIFY_LEGACY_PROTOCOL_SCOPE_BEFORE_RECOUNT",
+      "exact_manifests": [
+        {
+          "path": "research/experiments/EXP-EMP-20260913-A3/023-embodied_mapping_learning_gap_audit_v1/manifest.json",
+          "sha256": "c0b540bd9c9f11e3a3b9b24aaaf98266920ff19e0e252da1fc7acaac5af0c52c",
+          "id": "EXP-EMP-20260913-A3-023",
+          "protocol": "embodied_mapping_learning_gap_audit_v1",
+          "runner": null,
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": null,
+          "kind": null,
+          "direct_declared": null,
+          "snn_declared": null,
+          "dirty_source": false,
+          "classification": "COMPLETED_UNCLASSIFIED_NEEDS_SCOPE_CHECK",
+          "artifact_refs": {}
+        }
+      ]
+    },
+    {
+      "rq": "RQ-EMB-007",
+      "domain": "Connectome-Informed Embodiment",
+      "execution_status": "existing_workflow_contract",
+      "dashboard_progress": "not_run",
+      "dashboard_completed_manifest_count": 0,
+      "manifest_scope_counts": {
+        "COMPLETED_UNCLASSIFIED_NEEDS_SCOPE_CHECK": 1
+      },
+      "next_action": "VERIFY_LEGACY_PROTOCOL_SCOPE_BEFORE_RECOUNT",
+      "exact_manifests": [
+        {
+          "path": "research/experiments/EXP-EMP-20260913-A3/024-embodied_efference_copy_gap_audit_v1/manifest.json",
+          "sha256": "60261b13463db655e33800d30ce5ddf906207f8919186664d00119228f6aef89",
+          "id": "EXP-EMP-20260913-A3-024",
+          "protocol": "embodied_efference_copy_gap_audit_v1",
+          "runner": null,
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": null,
+          "kind": null,
+          "direct_declared": null,
+          "snn_declared": null,
+          "dirty_source": false,
+          "classification": "COMPLETED_UNCLASSIFIED_NEEDS_SCOPE_CHECK",
+          "artifact_refs": {}
+        }
+      ]
+    },
+    {
+      "rq": "RQ-EMB-008",
+      "domain": "Connectome-Informed Embodiment",
+      "execution_status": "existing_workflow_contract",
+      "dashboard_progress": "not_run",
+      "dashboard_completed_manifest_count": 0,
+      "manifest_scope_counts": {
+        "COMPLETED_UNCLASSIFIED_NEEDS_SCOPE_CHECK": 1
+      },
+      "next_action": "VERIFY_LEGACY_PROTOCOL_SCOPE_BEFORE_RECOUNT",
+      "exact_manifests": [
+        {
+          "path": "research/experiments/EXP-EMP-20260913-A3/025-embodied_morphology_transfer_gap_audit_v1/manifest.json",
+          "sha256": "ab420590b07d36900dc303b9e4f615c5b7d9a4acbcc10b0b9b869b470f925697",
+          "id": "EXP-EMP-20260913-A3-025",
+          "protocol": "embodied_morphology_transfer_gap_audit_v1",
+          "runner": null,
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": null,
+          "kind": null,
+          "direct_declared": null,
+          "snn_declared": null,
+          "dirty_source": false,
+          "classification": "COMPLETED_UNCLASSIFIED_NEEDS_SCOPE_CHECK",
+          "artifact_refs": {}
+        }
+      ]
+    },
+    {
+      "rq": "RQ-CONN-001",
+      "domain": "Connectome-Informed Embodiment",
+      "execution_status": "existing_workflow_contract",
+      "dashboard_progress": "not_run",
+      "dashboard_completed_manifest_count": 0,
+      "manifest_scope_counts": {
+        "COMPLETED_UNCLASSIFIED_NEEDS_SCOPE_CHECK": 1
+      },
+      "next_action": "VERIFY_LEGACY_PROTOCOL_SCOPE_BEFORE_RECOUNT",
+      "exact_manifests": [
+        {
+          "path": "research/experiments/EXP-EMP-20260913-A3/021-connectome_reference_gap_audit_v1/manifest.json",
+          "sha256": "7e57ea0504a17449cfa09b422954edbf306f0ee9fefc11bc005e1c36c24b6b16",
+          "id": "EXP-EMP-20260913-A3-021",
+          "protocol": "connectome_reference_gap_audit_v1",
+          "runner": null,
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": null,
+          "kind": null,
+          "direct_declared": null,
+          "snn_declared": null,
+          "dirty_source": false,
+          "classification": "COMPLETED_UNCLASSIFIED_NEEDS_SCOPE_CHECK",
+          "artifact_refs": {}
+        }
+      ]
+    },
+    {
+      "rq": "RQ-FLUT-001",
+      "domain": "Fuzzy LUT hierarchy",
+      "execution_status": "existing_workflow_contract",
+      "dashboard_progress": "not_run",
+      "dashboard_completed_manifest_count": 0,
+      "manifest_scope_counts": {},
+      "next_action": "NO_TARGETED_COMPLETED_MANIFEST_FOUND",
+      "exact_manifests": []
+    },
+    {
+      "rq": "RQ-FLUT-002",
+      "domain": "Fuzzy LUT hierarchy",
+      "execution_status": "existing_workflow_contract",
+      "dashboard_progress": "not_run",
+      "dashboard_completed_manifest_count": 0,
+      "manifest_scope_counts": {},
+      "next_action": "NO_TARGETED_COMPLETED_MANIFEST_FOUND",
+      "exact_manifests": []
+    },
+    {
+      "rq": "RQ-FLUT-003",
+      "domain": "Fuzzy LUT hierarchy",
+      "execution_status": "existing_workflow_contract",
+      "dashboard_progress": "not_run",
+      "dashboard_completed_manifest_count": 0,
+      "manifest_scope_counts": {},
+      "next_action": "NO_TARGETED_COMPLETED_MANIFEST_FOUND",
+      "exact_manifests": []
+    },
+    {
+      "rq": "RQ-FLUT-004",
+      "domain": "Fuzzy LUT hierarchy",
+      "execution_status": "existing_workflow_contract",
+      "dashboard_progress": "not_run",
+      "dashboard_completed_manifest_count": 0,
+      "manifest_scope_counts": {},
+      "next_action": "NO_TARGETED_COMPLETED_MANIFEST_FOUND",
+      "exact_manifests": []
+    },
+    {
+      "rq": "RQ-FLUT-005",
+      "domain": "Fuzzy LUT hierarchy",
+      "execution_status": "existing_workflow_contract",
+      "dashboard_progress": "not_run",
+      "dashboard_completed_manifest_count": 0,
+      "manifest_scope_counts": {},
+      "next_action": "NO_TARGETED_COMPLETED_MANIFEST_FOUND",
+      "exact_manifests": []
+    },
+    {
+      "rq": "RQ-FLUT-006",
+      "domain": "Fuzzy LUT hierarchy",
+      "execution_status": "existing_workflow_contract",
+      "dashboard_progress": "not_run",
+      "dashboard_completed_manifest_count": 0,
+      "manifest_scope_counts": {},
+      "next_action": "NO_TARGETED_COMPLETED_MANIFEST_FOUND",
+      "exact_manifests": []
+    },
+    {
+      "rq": "RQ-FLUT-007",
+      "domain": "Fuzzy LUT hierarchy",
+      "execution_status": "existing_workflow_contract",
+      "dashboard_progress": "not_run",
+      "dashboard_completed_manifest_count": 0,
+      "manifest_scope_counts": {},
+      "next_action": "NO_TARGETED_COMPLETED_MANIFEST_FOUND",
+      "exact_manifests": []
+    },
+    {
+      "rq": "RQ-FLUT-008",
+      "domain": "Fuzzy LUT benchmarks",
+      "execution_status": "existing_workflow_contract",
+      "dashboard_progress": "not_run",
+      "dashboard_completed_manifest_count": 0,
+      "manifest_scope_counts": {},
+      "next_action": "NO_TARGETED_COMPLETED_MANIFEST_FOUND",
+      "exact_manifests": []
+    },
+    {
+      "rq": "RQ-FLUT-009",
+      "domain": "Fuzzy LUT benchmarks",
+      "execution_status": "existing_workflow_contract",
+      "dashboard_progress": "not_run",
+      "dashboard_completed_manifest_count": 0,
+      "manifest_scope_counts": {},
+      "next_action": "NO_TARGETED_COMPLETED_MANIFEST_FOUND",
+      "exact_manifests": []
+    },
+    {
+      "rq": "RQ-FLUT-010",
+      "domain": "Fuzzy LUT benchmarks",
+      "execution_status": "existing_workflow_contract",
+      "dashboard_progress": "not_run",
+      "dashboard_completed_manifest_count": 0,
+      "manifest_scope_counts": {},
+      "next_action": "NO_TARGETED_COMPLETED_MANIFEST_FOUND",
+      "exact_manifests": []
+    },
+    {
+      "rq": "RQ-FLUT-011",
+      "domain": "Fuzzy LUT benchmarks",
+      "execution_status": "existing_workflow_contract",
+      "dashboard_progress": "not_run",
+      "dashboard_completed_manifest_count": 0,
+      "manifest_scope_counts": {},
+      "next_action": "NO_TARGETED_COMPLETED_MANIFEST_FOUND",
+      "exact_manifests": []
+    },
+    {
+      "rq": "RQ-FLUT-012",
+      "domain": "Fuzzy LUT benchmarks",
+      "execution_status": "existing_workflow_contract",
+      "dashboard_progress": "not_run",
+      "dashboard_completed_manifest_count": 0,
+      "manifest_scope_counts": {},
+      "next_action": "NO_TARGETED_COMPLETED_MANIFEST_FOUND",
+      "exact_manifests": []
+    },
+    {
+      "rq": "RQ-FLUT-013",
+      "domain": "Fuzzy LUT benchmarks",
+      "execution_status": "existing_workflow_contract",
+      "dashboard_progress": "not_run",
+      "dashboard_completed_manifest_count": 0,
+      "manifest_scope_counts": {},
+      "next_action": "NO_TARGETED_COMPLETED_MANIFEST_FOUND",
+      "exact_manifests": []
+    },
+    {
+      "rq": "RQ-FLUT-014",
+      "domain": "Fuzzy LUT benchmarks",
+      "execution_status": "existing_workflow_contract",
+      "dashboard_progress": "not_run",
+      "dashboard_completed_manifest_count": 0,
+      "manifest_scope_counts": {},
+      "next_action": "NO_TARGETED_COMPLETED_MANIFEST_FOUND",
+      "exact_manifests": []
+    },
+    {
+      "rq": "RQ-BIO-001",
+      "domain": "Biophysics",
+      "execution_status": "existing_workflow_contract",
+      "dashboard_progress": "not_run",
+      "dashboard_completed_manifest_count": 0,
+      "manifest_scope_counts": {},
+      "next_action": "NO_TARGETED_COMPLETED_MANIFEST_FOUND",
+      "exact_manifests": []
+    },
+    {
+      "rq": "RQ-BIO-002",
+      "domain": "Biophysics",
+      "execution_status": "existing_workflow_contract",
+      "dashboard_progress": "not_run",
+      "dashboard_completed_manifest_count": 0,
+      "manifest_scope_counts": {},
+      "next_action": "NO_TARGETED_COMPLETED_MANIFEST_FOUND",
+      "exact_manifests": []
+    },
+    {
+      "rq": "RQ-BIO-003",
+      "domain": "Biophysics",
+      "execution_status": "existing_workflow_contract",
+      "dashboard_progress": "not_run",
+      "dashboard_completed_manifest_count": 0,
+      "manifest_scope_counts": {},
+      "next_action": "NO_TARGETED_COMPLETED_MANIFEST_FOUND",
+      "exact_manifests": []
+    },
+    {
+      "rq": "RQ-BIO-004",
+      "domain": "Biophysics",
+      "execution_status": "existing_workflow_contract",
+      "dashboard_progress": "not_run",
+      "dashboard_completed_manifest_count": 0,
+      "manifest_scope_counts": {},
+      "next_action": "NO_TARGETED_COMPLETED_MANIFEST_FOUND",
+      "exact_manifests": []
+    },
+    {
+      "rq": "RQ-BIO-005",
+      "domain": "Biophysics",
+      "execution_status": "existing_workflow_contract",
+      "dashboard_progress": "not_run",
+      "dashboard_completed_manifest_count": 0,
+      "manifest_scope_counts": {},
+      "next_action": "NO_TARGETED_COMPLETED_MANIFEST_FOUND",
+      "exact_manifests": []
+    },
+    {
+      "rq": "RQ-BIO-006",
+      "domain": "Biophysics",
+      "execution_status": "existing_workflow_contract",
+      "dashboard_progress": "not_run",
+      "dashboard_completed_manifest_count": 0,
+      "manifest_scope_counts": {},
+      "next_action": "NO_TARGETED_COMPLETED_MANIFEST_FOUND",
+      "exact_manifests": []
+    },
+    {
+      "rq": "RQ-BIO-007",
+      "domain": "Biophysics",
+      "execution_status": "existing_workflow_contract",
+      "dashboard_progress": "not_run",
+      "dashboard_completed_manifest_count": 0,
+      "manifest_scope_counts": {},
+      "next_action": "NO_TARGETED_COMPLETED_MANIFEST_FOUND",
+      "exact_manifests": []
+    },
+    {
+      "rq": "RQ-GATE-001",
+      "domain": "Signal gates",
+      "execution_status": "existing_workflow_contract",
+      "dashboard_progress": "not_run",
+      "dashboard_completed_manifest_count": 0,
+      "manifest_scope_counts": {},
+      "next_action": "NO_TARGETED_COMPLETED_MANIFEST_FOUND",
+      "exact_manifests": []
+    },
+    {
+      "rq": "RQ-GATE-002",
+      "domain": "Signal gates",
+      "execution_status": "existing_workflow_contract",
+      "dashboard_progress": "not_run",
+      "dashboard_completed_manifest_count": 0,
+      "manifest_scope_counts": {},
+      "next_action": "NO_TARGETED_COMPLETED_MANIFEST_FOUND",
+      "exact_manifests": []
+    },
+    {
+      "rq": "RQ-GATE-003",
+      "domain": "Signal gates",
+      "execution_status": "existing_workflow_contract",
+      "dashboard_progress": "not_run",
+      "dashboard_completed_manifest_count": 0,
+      "manifest_scope_counts": {},
+      "next_action": "NO_TARGETED_COMPLETED_MANIFEST_FOUND",
+      "exact_manifests": []
+    },
+    {
+      "rq": "RQ-GATE-004",
+      "domain": "Signal gates",
+      "execution_status": "existing_workflow_contract",
+      "dashboard_progress": "not_run",
+      "dashboard_completed_manifest_count": 0,
+      "manifest_scope_counts": {},
+      "next_action": "NO_TARGETED_COMPLETED_MANIFEST_FOUND",
+      "exact_manifests": []
+    },
+    {
+      "rq": "RQ-TIER-001",
+      "domain": "Memory tiers / 50 Hz",
+      "execution_status": "existing_workflow_contract",
+      "dashboard_progress": "not_run",
+      "dashboard_completed_manifest_count": 0,
+      "manifest_scope_counts": {},
+      "next_action": "NO_TARGETED_COMPLETED_MANIFEST_FOUND",
+      "exact_manifests": []
+    },
+    {
+      "rq": "RQ-TIER-003",
+      "domain": "Memory tiers / 50 Hz",
+      "execution_status": "existing_workflow_contract",
+      "dashboard_progress": "not_run",
+      "dashboard_completed_manifest_count": 0,
+      "manifest_scope_counts": {},
+      "next_action": "NO_TARGETED_COMPLETED_MANIFEST_FOUND",
+      "exact_manifests": []
+    },
+    {
+      "rq": "RQ-TIER-004",
+      "domain": "Memory tiers / 50 Hz",
+      "execution_status": "existing_workflow_contract",
+      "dashboard_progress": "not_run",
+      "dashboard_completed_manifest_count": 0,
+      "manifest_scope_counts": {},
+      "next_action": "NO_TARGETED_COMPLETED_MANIFEST_FOUND",
+      "exact_manifests": []
+    },
+    {
+      "rq": "RQ-TIER-005",
+      "domain": "Memory tiers / 50 Hz",
+      "execution_status": "existing_workflow_contract",
+      "dashboard_progress": "not_run",
+      "dashboard_completed_manifest_count": 0,
+      "manifest_scope_counts": {},
+      "next_action": "NO_TARGETED_COMPLETED_MANIFEST_FOUND",
+      "exact_manifests": []
+    },
+    {
+      "rq": "RQ-GW-001",
+      "domain": "Gateway Learning",
+      "execution_status": "existing_workflow_contract",
+      "dashboard_progress": "data_available",
+      "dashboard_completed_manifest_count": 3,
+      "manifest_scope_counts": {
+        "GENERIC_RUNTIME_TICKS_NOT_TARGETED": 1,
+        "BOUNDARY_OR_METHOD_ONLY": 2,
+        "COMPLETED_UNCLASSIFIED_NEEDS_SCOPE_CHECK": 1
+      },
+      "next_action": "VERIFY_LEGACY_PROTOCOL_SCOPE_BEFORE_RECOUNT",
+      "exact_manifests": [
+        {
+          "path": "research/experiments/EXP-BATCH-20260909223705-78/manifest.json",
+          "sha256": "3f1ab935be2aa468acf54559ee481dfffdbac833da7b860126ef2fc79e3c228b",
+          "id": "EXP-BATCH-20260909223705-78",
+          "protocol": "runtime_ticks_v1",
+          "runner": null,
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": null,
+          "kind": null,
+          "direct_declared": null,
+          "snn_declared": null,
+          "dirty_source": true,
+          "classification": "GENERIC_RUNTIME_TICKS_NOT_TARGETED",
+          "artifact_refs": {
+            "data": "DATA/runs.json"
+          }
+        },
+        {
+          "path": "research/experiments/EXP-BATCH-20260914074039-83/manifest.json",
+          "sha256": "23604c6f42cd39a220c1e58660ad90451c42946597f2e281534aea74b51651d1",
+          "id": "EXP-BATCH-20260914074039-83",
+          "protocol": "gateway_learning_boundary_v1",
+          "runner": "run_boundary_audit",
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": "instrumentation_gap_contract_only",
+          "kind": "boundary_audit",
+          "direct_declared": false,
+          "snn_declared": true,
+          "dirty_source": true,
+          "classification": "BOUNDARY_OR_METHOD_ONLY",
+          "artifact_refs": {
+            "data": "DATA/runs.json",
+            "data_index": "DATA/runs_index.json",
+            "raw_run_index": "DATA/runs_index.json",
+            "statistics": "analysis/statistics.json"
+          }
+        },
+        {
+          "path": "research/experiments/EXP-EMP-20260913-A3/026-gateway_learning_boundary_v1/manifest.json",
+          "sha256": "ac7d8b5b37e53c7e321f7d6078d1b5682eaf5fde2497bad95535376bc4e32358",
+          "id": "EXP-EMP-20260913-A3-026",
+          "protocol": "gateway_learning_boundary_v1",
+          "runner": null,
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": null,
+          "kind": null,
+          "direct_declared": null,
+          "snn_declared": null,
+          "dirty_source": false,
+          "classification": "COMPLETED_UNCLASSIFIED_NEEDS_SCOPE_CHECK",
+          "artifact_refs": {}
+        },
+        {
+          "path": "research/experiments/EXP-LOCAL-AUDIT-GW001-20270101/manifest.json",
+          "sha256": "f2424c47476556c691b121301ebe535491e2658445ee1fda928ea5b0f825e302",
+          "id": "EXP-LOCAL-AUDIT-GW001-20270101",
+          "protocol": "gateway_learning_boundary_v1",
+          "runner": "run_boundary_audit",
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": "instrumentation_gap_contract_only",
+          "kind": "boundary_audit",
+          "direct_declared": false,
+          "snn_declared": true,
+          "dirty_source": true,
+          "classification": "BOUNDARY_OR_METHOD_ONLY",
+          "artifact_refs": {
+            "data": "DATA/runs_compact.json",
+            "data_index": "DATA/runs_index.json",
+            "raw_run_index": "DATA/runs_index.json",
+            "statistics": "analysis/statistics.json"
+          }
+        }
+      ]
+    },
+    {
+      "rq": "RQ-GW-002",
+      "domain": "Modality-Specific Gateway Rules",
+      "execution_status": "existing_workflow_contract",
+      "dashboard_progress": "data_available",
+      "dashboard_completed_manifest_count": 3,
+      "manifest_scope_counts": {
+        "GENERIC_RUNTIME_TICKS_NOT_TARGETED": 1,
+        "BOUNDARY_OR_METHOD_ONLY": 2,
+        "COMPLETED_UNCLASSIFIED_NEEDS_SCOPE_CHECK": 1
+      },
+      "next_action": "VERIFY_LEGACY_PROTOCOL_SCOPE_BEFORE_RECOUNT",
+      "exact_manifests": [
+        {
+          "path": "research/experiments/EXP-BATCH-20260909223705-79/manifest.json",
+          "sha256": "37937f9a576f6bc39a58f8e346da06a4c731bb87849112872e0bc468505a013c",
+          "id": "EXP-BATCH-20260909223705-79",
+          "protocol": "runtime_ticks_v1",
+          "runner": null,
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": null,
+          "kind": null,
+          "direct_declared": null,
+          "snn_declared": null,
+          "dirty_source": true,
+          "classification": "GENERIC_RUNTIME_TICKS_NOT_TARGETED",
+          "artifact_refs": {
+            "data": "DATA/runs.json"
+          }
+        },
+        {
+          "path": "research/experiments/EXP-BATCH-20260914074039-84/manifest.json",
+          "sha256": "26fa98c1a6e73491e95f655a09124326a568d1f3b28d0d2d91ee28e2dbb7d9b3",
+          "id": "EXP-BATCH-20260914074039-84",
+          "protocol": "gateway_modality_rules_boundary_v1",
+          "runner": "run_boundary_audit",
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": "instrumentation_gap_contract_only",
+          "kind": "boundary_audit",
+          "direct_declared": false,
+          "snn_declared": true,
+          "dirty_source": true,
+          "classification": "BOUNDARY_OR_METHOD_ONLY",
+          "artifact_refs": {
+            "data": "DATA/runs.json",
+            "data_index": "DATA/runs_index.json",
+            "raw_run_index": "DATA/runs_index.json",
+            "statistics": "analysis/statistics.json"
+          }
+        },
+        {
+          "path": "research/experiments/EXP-EMP-20260913-A3/027-gateway_modality_rules_boundary_v1/manifest.json",
+          "sha256": "ec90c86c514c3dc52b722a00eab3bf019edc4526e1e91cb7d3aa275e401f5875",
+          "id": "EXP-EMP-20260913-A3-027",
+          "protocol": "gateway_modality_rules_boundary_v1",
+          "runner": null,
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": null,
+          "kind": null,
+          "direct_declared": null,
+          "snn_declared": null,
+          "dirty_source": false,
+          "classification": "COMPLETED_UNCLASSIFIED_NEEDS_SCOPE_CHECK",
+          "artifact_refs": {}
+        },
+        {
+          "path": "research/experiments/EXP-LOCAL-AUDIT-GW002-20270101/manifest.json",
+          "sha256": "0be8c8b7323904643e7210d26a6f66036a2b1df43b40fd7d39991c33eb020385",
+          "id": "EXP-LOCAL-AUDIT-GW002-20270101",
+          "protocol": "gateway_modality_rules_boundary_v1",
+          "runner": "run_boundary_audit",
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": "instrumentation_gap_contract_only",
+          "kind": "boundary_audit",
+          "direct_declared": false,
+          "snn_declared": true,
+          "dirty_source": true,
+          "classification": "BOUNDARY_OR_METHOD_ONLY",
+          "artifact_refs": {
+            "data": "DATA/runs_compact.json",
+            "data_index": "DATA/runs_index.json",
+            "raw_run_index": "DATA/runs_index.json",
+            "statistics": "analysis/statistics.json"
+          }
+        }
+      ]
+    },
+    {
+      "rq": "RQ-GW-003",
+      "domain": "Gateway Stability",
+      "execution_status": "existing_workflow_contract",
+      "dashboard_progress": "data_available",
+      "dashboard_completed_manifest_count": 3,
+      "manifest_scope_counts": {
+        "GENERIC_RUNTIME_TICKS_NOT_TARGETED": 1,
+        "BOUNDARY_OR_METHOD_ONLY": 2,
+        "COMPLETED_UNCLASSIFIED_NEEDS_SCOPE_CHECK": 1
+      },
+      "next_action": "VERIFY_LEGACY_PROTOCOL_SCOPE_BEFORE_RECOUNT",
+      "exact_manifests": [
+        {
+          "path": "research/experiments/EXP-BATCH-20260909223705-80/manifest.json",
+          "sha256": "28b0b8c168ed9de72758fb7083c6cf331b4d0e9f1cd378e47b753ccfdd251cbb",
+          "id": "EXP-BATCH-20260909223705-80",
+          "protocol": "runtime_ticks_v1",
+          "runner": null,
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": null,
+          "kind": null,
+          "direct_declared": null,
+          "snn_declared": null,
+          "dirty_source": true,
+          "classification": "GENERIC_RUNTIME_TICKS_NOT_TARGETED",
+          "artifact_refs": {
+            "data": "DATA/runs.json"
+          }
+        },
+        {
+          "path": "research/experiments/EXP-BATCH-20260914074039-85/manifest.json",
+          "sha256": "644245c9957991bfe86996eb4cfb52393c751fbad2eb0c5f9ef7e1be85acd0ec",
+          "id": "EXP-BATCH-20260914074039-85",
+          "protocol": "gateway_stability_boundary_v1",
+          "runner": "run_boundary_audit",
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": "instrumentation_gap_contract_only",
+          "kind": "boundary_audit",
+          "direct_declared": false,
+          "snn_declared": true,
+          "dirty_source": true,
+          "classification": "BOUNDARY_OR_METHOD_ONLY",
+          "artifact_refs": {
+            "data": "DATA/runs.json",
+            "data_index": "DATA/runs_index.json",
+            "raw_run_index": "DATA/runs_index.json",
+            "statistics": "analysis/statistics.json"
+          }
+        },
+        {
+          "path": "research/experiments/EXP-EMP-20260913-A3/028-gateway_stability_boundary_v1/manifest.json",
+          "sha256": "cf257ea4ef53304166928b4116412616c944af993955ea406387cf5a0543084f",
+          "id": "EXP-EMP-20260913-A3-028",
+          "protocol": "gateway_stability_boundary_v1",
+          "runner": null,
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": null,
+          "kind": null,
+          "direct_declared": null,
+          "snn_declared": null,
+          "dirty_source": false,
+          "classification": "COMPLETED_UNCLASSIFIED_NEEDS_SCOPE_CHECK",
+          "artifact_refs": {}
+        },
+        {
+          "path": "research/experiments/EXP-LOCAL-AUDIT-GW003-20270101/manifest.json",
+          "sha256": "84b7f01ae8ff2230262eef88446ffec792fe877303b35b228d8a8adfe60022bc",
+          "id": "EXP-LOCAL-AUDIT-GW003-20270101",
+          "protocol": "gateway_stability_boundary_v1",
+          "runner": "run_boundary_audit",
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": "instrumentation_gap_contract_only",
+          "kind": "boundary_audit",
+          "direct_declared": false,
+          "snn_declared": true,
+          "dirty_source": true,
+          "classification": "BOUNDARY_OR_METHOD_ONLY",
+          "artifact_refs": {
+            "data": "DATA/runs_compact.json",
+            "data_index": "DATA/runs_index.json",
+            "raw_run_index": "DATA/runs_index.json",
+            "statistics": "analysis/statistics.json"
+          }
+        }
+      ]
+    },
+    {
+      "rq": "RQ-GW-004",
+      "domain": "Gateway Transfer and Interference",
+      "execution_status": "existing_workflow_contract",
+      "dashboard_progress": "data_available",
+      "dashboard_completed_manifest_count": 3,
+      "manifest_scope_counts": {
+        "GENERIC_RUNTIME_TICKS_NOT_TARGETED": 1,
+        "BOUNDARY_OR_METHOD_ONLY": 2,
+        "COMPLETED_UNCLASSIFIED_NEEDS_SCOPE_CHECK": 1
+      },
+      "next_action": "VERIFY_LEGACY_PROTOCOL_SCOPE_BEFORE_RECOUNT",
+      "exact_manifests": [
+        {
+          "path": "research/experiments/EXP-BATCH-20260909223705-81/manifest.json",
+          "sha256": "59741a9bccaadc9496ef64c1f70f9bfe4849678f10ffce4192ab1a4e084d9618",
+          "id": "EXP-BATCH-20260909223705-81",
+          "protocol": "runtime_ticks_v1",
+          "runner": null,
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": null,
+          "kind": null,
+          "direct_declared": null,
+          "snn_declared": null,
+          "dirty_source": true,
+          "classification": "GENERIC_RUNTIME_TICKS_NOT_TARGETED",
+          "artifact_refs": {
+            "data": "DATA/runs.json"
+          }
+        },
+        {
+          "path": "research/experiments/EXP-BATCH-20260914074039-86/manifest.json",
+          "sha256": "374d98b89a7e18de2855e06e3a3a76bd14a4edb6d6ff76f7d98852338824cf79",
+          "id": "EXP-BATCH-20260914074039-86",
+          "protocol": "gateway_transfer_boundary_v1",
+          "runner": "run_boundary_audit",
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": "instrumentation_gap_contract_only",
+          "kind": "boundary_audit",
+          "direct_declared": false,
+          "snn_declared": true,
+          "dirty_source": true,
+          "classification": "BOUNDARY_OR_METHOD_ONLY",
+          "artifact_refs": {
+            "data": "DATA/runs.json",
+            "data_index": "DATA/runs_index.json",
+            "raw_run_index": "DATA/runs_index.json",
+            "statistics": "analysis/statistics.json"
+          }
+        },
+        {
+          "path": "research/experiments/EXP-EMP-20260913-A3/029-gateway_transfer_boundary_v1/manifest.json",
+          "sha256": "785b25c3d3a45166479e0335d08087092bd0750d7247d8c3305369e83ed3d2e5",
+          "id": "EXP-EMP-20260913-A3-029",
+          "protocol": "gateway_transfer_boundary_v1",
+          "runner": null,
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": null,
+          "kind": null,
+          "direct_declared": null,
+          "snn_declared": null,
+          "dirty_source": false,
+          "classification": "COMPLETED_UNCLASSIFIED_NEEDS_SCOPE_CHECK",
+          "artifact_refs": {}
+        },
+        {
+          "path": "research/experiments/EXP-LOCAL-AUDIT-GW004-20270101/manifest.json",
+          "sha256": "be433ce0b02aed494e109212f501b47aa2d77d2e2f3caf753284c6bcee96f2f9",
+          "id": "EXP-LOCAL-AUDIT-GW004-20270101",
+          "protocol": "gateway_transfer_boundary_v1",
+          "runner": "run_boundary_audit",
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": "instrumentation_gap_contract_only",
+          "kind": "boundary_audit",
+          "direct_declared": false,
+          "snn_declared": true,
+          "dirty_source": true,
+          "classification": "BOUNDARY_OR_METHOD_ONLY",
+          "artifact_refs": {
+            "data": "DATA/runs_compact.json",
+            "data_index": "DATA/runs_index.json",
+            "raw_run_index": "DATA/runs_index.json",
+            "statistics": "analysis/statistics.json"
+          }
+        }
+      ]
+    },
+    {
+      "rq": "RQ-GW-005",
+      "domain": "Gateway Structure",
+      "execution_status": "existing_workflow_contract",
+      "dashboard_progress": "data_available",
+      "dashboard_completed_manifest_count": 3,
+      "manifest_scope_counts": {
+        "GENERIC_RUNTIME_TICKS_NOT_TARGETED": 1,
+        "BOUNDARY_OR_METHOD_ONLY": 2,
+        "COMPLETED_UNCLASSIFIED_NEEDS_SCOPE_CHECK": 1
+      },
+      "next_action": "VERIFY_LEGACY_PROTOCOL_SCOPE_BEFORE_RECOUNT",
+      "exact_manifests": [
+        {
+          "path": "research/experiments/EXP-BATCH-20260909223705-82/manifest.json",
+          "sha256": "4355524aa6929e209ddbf204f889838a8ab4a838cce351e6d80a746a51a6fbc9",
+          "id": "EXP-BATCH-20260909223705-82",
+          "protocol": "runtime_ticks_v1",
+          "runner": null,
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": null,
+          "kind": null,
+          "direct_declared": null,
+          "snn_declared": null,
+          "dirty_source": true,
+          "classification": "GENERIC_RUNTIME_TICKS_NOT_TARGETED",
+          "artifact_refs": {
+            "data": "DATA/runs.json"
+          }
+        },
+        {
+          "path": "research/experiments/EXP-BATCH-20260914074039-87/manifest.json",
+          "sha256": "98ccf3fbd78db5e32717e7140ff9eb780981d1d45b9b2e6e6059dfbde2eb2910",
+          "id": "EXP-BATCH-20260914074039-87",
+          "protocol": "gateway_structure_boundary_v1",
+          "runner": "run_boundary_audit",
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": "instrumentation_gap_contract_only",
+          "kind": "boundary_audit",
+          "direct_declared": false,
+          "snn_declared": true,
+          "dirty_source": true,
+          "classification": "BOUNDARY_OR_METHOD_ONLY",
+          "artifact_refs": {
+            "data": "DATA/runs.json",
+            "data_index": "DATA/runs_index.json",
+            "raw_run_index": "DATA/runs_index.json",
+            "statistics": "analysis/statistics.json"
+          }
+        },
+        {
+          "path": "research/experiments/EXP-EMP-20260913-A3/030-gateway_structure_boundary_v1/manifest.json",
+          "sha256": "40613476246891a9084d8615f69f5a15a63a03e0f99f01db267bf5637b3eb476",
+          "id": "EXP-EMP-20260913-A3-030",
+          "protocol": "gateway_structure_boundary_v1",
+          "runner": null,
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": null,
+          "kind": null,
+          "direct_declared": null,
+          "snn_declared": null,
+          "dirty_source": false,
+          "classification": "COMPLETED_UNCLASSIFIED_NEEDS_SCOPE_CHECK",
+          "artifact_refs": {}
+        },
+        {
+          "path": "research/experiments/EXP-LOCAL-AUDIT-GW005-20270101/manifest.json",
+          "sha256": "f451e1f722c9ad4972c8e8a83b41fad2148036d1c4ae13584bd962f4d742fa6c",
+          "id": "EXP-LOCAL-AUDIT-GW005-20270101",
+          "protocol": "gateway_structure_boundary_v1",
+          "runner": "run_boundary_audit",
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": "instrumentation_gap_contract_only",
+          "kind": "boundary_audit",
+          "direct_declared": false,
+          "snn_declared": true,
+          "dirty_source": true,
+          "classification": "BOUNDARY_OR_METHOD_ONLY",
+          "artifact_refs": {
+            "data": "DATA/runs_compact.json",
+            "data_index": "DATA/runs_index.json",
+            "raw_run_index": "DATA/runs_index.json",
+            "statistics": "analysis/statistics.json"
+          }
+        }
+      ]
+    },
+    {
+      "rq": "RQ-GW-006",
+      "domain": "Closed-Loop Gateway",
+      "execution_status": "existing_workflow_contract",
+      "dashboard_progress": "data_available",
+      "dashboard_completed_manifest_count": 3,
+      "manifest_scope_counts": {
+        "GENERIC_RUNTIME_TICKS_NOT_TARGETED": 1,
+        "BOUNDARY_OR_METHOD_ONLY": 2,
+        "COMPLETED_UNCLASSIFIED_NEEDS_SCOPE_CHECK": 1
+      },
+      "next_action": "VERIFY_LEGACY_PROTOCOL_SCOPE_BEFORE_RECOUNT",
+      "exact_manifests": [
+        {
+          "path": "research/experiments/EXP-BATCH-20260909223705-83/manifest.json",
+          "sha256": "133a991908fab5a3c322cd169107c21b7146ed6e0869c48e5a30310030b42b45",
+          "id": "EXP-BATCH-20260909223705-83",
+          "protocol": "runtime_ticks_v1",
+          "runner": null,
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": null,
+          "kind": null,
+          "direct_declared": null,
+          "snn_declared": null,
+          "dirty_source": true,
+          "classification": "GENERIC_RUNTIME_TICKS_NOT_TARGETED",
+          "artifact_refs": {
+            "data": "DATA/runs.json"
+          }
+        },
+        {
+          "path": "research/experiments/EXP-BATCH-20260914074039-88/manifest.json",
+          "sha256": "272f95ba13d66225e290b5db6bc9a295713a7e1960c8636983a7655ec08546cd",
+          "id": "EXP-BATCH-20260914074039-88",
+          "protocol": "gateway_closed_loop_boundary_v1",
+          "runner": "run_boundary_audit",
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": "instrumentation_gap_contract_only",
+          "kind": "boundary_audit",
+          "direct_declared": false,
+          "snn_declared": true,
+          "dirty_source": true,
+          "classification": "BOUNDARY_OR_METHOD_ONLY",
+          "artifact_refs": {
+            "data": "DATA/runs.json",
+            "data_index": "DATA/runs_index.json",
+            "raw_run_index": "DATA/runs_index.json",
+            "statistics": "analysis/statistics.json"
+          }
+        },
+        {
+          "path": "research/experiments/EXP-EMP-20260913-A3/031-gateway_closed_loop_boundary_v1/manifest.json",
+          "sha256": "35dcdf7aa5a87ef58a590fb26df8de6d9760a7cb71c7cb3c6100a705f6b45001",
+          "id": "EXP-EMP-20260913-A3-031",
+          "protocol": "gateway_closed_loop_boundary_v1",
+          "runner": null,
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": null,
+          "kind": null,
+          "direct_declared": null,
+          "snn_declared": null,
+          "dirty_source": false,
+          "classification": "COMPLETED_UNCLASSIFIED_NEEDS_SCOPE_CHECK",
+          "artifact_refs": {}
+        },
+        {
+          "path": "research/experiments/EXP-LOCAL-AUDIT-GW006-20270101/manifest.json",
+          "sha256": "97870aa1e9bdc44973bb048288d95d62ea5a89637b0ab24af7c5312fc3cc5d50",
+          "id": "EXP-LOCAL-AUDIT-GW006-20270101",
+          "protocol": "gateway_closed_loop_boundary_v1",
+          "runner": "run_boundary_audit",
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": "instrumentation_gap_contract_only",
+          "kind": "boundary_audit",
+          "direct_declared": false,
+          "snn_declared": true,
+          "dirty_source": true,
+          "classification": "BOUNDARY_OR_METHOD_ONLY",
+          "artifact_refs": {
+            "data": "DATA/runs_compact.json",
+            "data_index": "DATA/runs_index.json",
+            "raw_run_index": "DATA/runs_index.json",
+            "statistics": "analysis/statistics.json"
+          }
+        }
+      ]
+    },
+    {
+      "rq": "RQ-GW-007",
+      "domain": "Gateway Resources",
+      "execution_status": "existing_workflow_contract",
+      "dashboard_progress": "data_available",
+      "dashboard_completed_manifest_count": 3,
+      "manifest_scope_counts": {
+        "GENERIC_RUNTIME_TICKS_NOT_TARGETED": 1,
+        "BOUNDARY_OR_METHOD_ONLY": 2,
+        "COMPLETED_UNCLASSIFIED_NEEDS_SCOPE_CHECK": 1
+      },
+      "next_action": "VERIFY_LEGACY_PROTOCOL_SCOPE_BEFORE_RECOUNT",
+      "exact_manifests": [
+        {
+          "path": "research/experiments/EXP-BATCH-20260909223705-84/manifest.json",
+          "sha256": "3c2e541dac6a3645c2fe1959f430f85ab6c8493d3d4661026db2a84c9ac17126",
+          "id": "EXP-BATCH-20260909223705-84",
+          "protocol": "runtime_ticks_v1",
+          "runner": null,
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": null,
+          "kind": null,
+          "direct_declared": null,
+          "snn_declared": null,
+          "dirty_source": true,
+          "classification": "GENERIC_RUNTIME_TICKS_NOT_TARGETED",
+          "artifact_refs": {
+            "data": "DATA/runs.json"
+          }
+        },
+        {
+          "path": "research/experiments/EXP-BATCH-20260914074039-89/manifest.json",
+          "sha256": "e961f0b3fdb61772cca39ab7b8fc074f3851afaff1f3157093ba5f4a6b180f66",
+          "id": "EXP-BATCH-20260914074039-89",
+          "protocol": "gateway_resources_boundary_v1",
+          "runner": "run_boundary_audit",
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": "instrumentation_gap_contract_only",
+          "kind": "boundary_audit",
+          "direct_declared": false,
+          "snn_declared": true,
+          "dirty_source": true,
+          "classification": "BOUNDARY_OR_METHOD_ONLY",
+          "artifact_refs": {
+            "data": "DATA/runs.json",
+            "data_index": "DATA/runs_index.json",
+            "raw_run_index": "DATA/runs_index.json",
+            "statistics": "analysis/statistics.json"
+          }
+        },
+        {
+          "path": "research/experiments/EXP-EMP-20260913-A3/032-gateway_resources_boundary_v1/manifest.json",
+          "sha256": "4695dd9f469b9955911ade58e09c43eb435b7dcc19dc897bf54943d7ce0323cf",
+          "id": "EXP-EMP-20260913-A3-032",
+          "protocol": "gateway_resources_boundary_v1",
+          "runner": null,
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": null,
+          "kind": null,
+          "direct_declared": null,
+          "snn_declared": null,
+          "dirty_source": false,
+          "classification": "COMPLETED_UNCLASSIFIED_NEEDS_SCOPE_CHECK",
+          "artifact_refs": {}
+        },
+        {
+          "path": "research/experiments/EXP-LOCAL-AUDIT-GW007-20270101/manifest.json",
+          "sha256": "881c41123eb0ca883fa0a436091b3f276fd6f2bbf5855fb40296e832bc272082",
+          "id": "EXP-LOCAL-AUDIT-GW007-20270101",
+          "protocol": "gateway_resources_boundary_v1",
+          "runner": "run_boundary_audit",
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": "instrumentation_gap_contract_only",
+          "kind": "boundary_audit",
+          "direct_declared": false,
+          "snn_declared": true,
+          "dirty_source": true,
+          "classification": "BOUNDARY_OR_METHOD_ONLY",
+          "artifact_refs": {
+            "data": "DATA/runs_compact.json",
+            "data_index": "DATA/runs_index.json",
+            "raw_run_index": "DATA/runs_index.json",
+            "statistics": "analysis/statistics.json"
+          }
+        }
+      ]
+    },
+    {
+      "rq": "RQ-GW-CODEC-001",
+      "domain": "Digital Neural Interface Codec and Binding",
+      "execution_status": "existing_workflow_contract",
+      "dashboard_progress": "not_run",
+      "dashboard_completed_manifest_count": 0,
+      "manifest_scope_counts": {},
+      "next_action": "NO_TARGETED_COMPLETED_MANIFEST_FOUND",
+      "exact_manifests": []
+    },
+    {
+      "rq": "RQ-META-003",
+      "domain": "Meta-Research / Human-AI Methodology",
+      "execution_status": "existing_workflow_contract",
+      "dashboard_progress": "not_run",
+      "dashboard_completed_manifest_count": 0,
+      "manifest_scope_counts": {},
+      "next_action": "NO_TARGETED_COMPLETED_MANIFEST_FOUND",
+      "exact_manifests": []
+    },
+    {
+      "rq": "RQ-META-004",
+      "domain": "Meta-Research / Provenance",
+      "execution_status": "existing_workflow_contract",
+      "dashboard_progress": "not_run",
+      "dashboard_completed_manifest_count": 0,
+      "manifest_scope_counts": {},
+      "next_action": "NO_TARGETED_COMPLETED_MANIFEST_FOUND",
+      "exact_manifests": []
+    },
+    {
+      "rq": "RQ-META-005",
+      "domain": "Meta-Research / Governance Utility",
+      "execution_status": "existing_workflow_contract",
+      "dashboard_progress": "not_run",
+      "dashboard_completed_manifest_count": 0,
+      "manifest_scope_counts": {},
+      "next_action": "NO_TARGETED_COMPLETED_MANIFEST_FOUND",
+      "exact_manifests": []
+    },
+    {
+      "rq": "RQ-MSBA-E01",
+      "domain": "Multimodal Energy Efficiency",
+      "execution_status": "existing_workflow_contract",
+      "dashboard_progress": "data_available",
+      "dashboard_completed_manifest_count": 3,
+      "manifest_scope_counts": {
+        "GENERIC_RUNTIME_TICKS_NOT_TARGETED": 1,
+        "COMPLETED_UNCLASSIFIED_NEEDS_SCOPE_CHECK": 4,
+        "INCOMPLETE_OR_INVALID": 1
+      },
+      "next_action": "VERIFY_LEGACY_PROTOCOL_SCOPE_BEFORE_RECOUNT",
+      "exact_manifests": [
+        {
+          "path": "research/experiments/EXP-BATCH-20260906200118-44/manifest.json",
+          "sha256": "54b7b4278d0b321353e90fa39143a0376ec26f2dd7f3ef4d7e7a5c684330a1e6",
+          "id": "EXP-BATCH-20260906200118-44",
+          "protocol": "runtime_ticks_v1",
+          "runner": null,
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": null,
+          "kind": null,
+          "direct_declared": null,
+          "snn_declared": null,
+          "dirty_source": true,
+          "classification": "GENERIC_RUNTIME_TICKS_NOT_TARGETED",
+          "artifact_refs": {
+            "data": "DATA/runs.json"
+          }
+        },
+        {
+          "path": "research/experiments/EXP-BATCH-20260909223705-85/manifest.json",
+          "sha256": "16d7d5e06cbcd517edee65a42a221757dc6e55e911c8d977baac259956323ae9",
+          "id": "EXP-BATCH-20260909223705-85",
+          "protocol": "msba_energy_efficiency_v1",
+          "runner": "run_msba_e01",
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": null,
+          "kind": null,
+          "direct_declared": null,
+          "snn_declared": null,
+          "dirty_source": true,
+          "classification": "COMPLETED_UNCLASSIFIED_NEEDS_SCOPE_CHECK",
+          "artifact_refs": {
+            "data": "DATA/runs.json",
+            "data_index": "DATA/runs_index.json",
+            "raw_run_index": "DATA/runs_index.json",
+            "statistics": "analysis/statistics.json"
+          }
+        },
+        {
+          "path": "research/experiments/EXP-BATCH-20260914074039-90/manifest.json",
+          "sha256": "f0a251bef033dda7c2b255d6daabedd14ba9924472589172edc1a5d142b9f714",
+          "id": "EXP-BATCH-20260914074039-90",
+          "protocol": "msba_energy_efficiency_v1",
+          "runner": "run_msba_e01",
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": null,
+          "kind": null,
+          "direct_declared": null,
+          "snn_declared": null,
+          "dirty_source": true,
+          "classification": "COMPLETED_UNCLASSIFIED_NEEDS_SCOPE_CHECK",
+          "artifact_refs": {
+            "data": "DATA/runs.json",
+            "data_index": "DATA/runs_index.json",
+            "raw_run_index": "DATA/runs_index.json",
+            "statistics": "analysis/statistics.json"
+          }
+        },
+        {
+          "path": "research/experiments/EXP-EMP-20260910/011-msba_energy_efficiency_v1/manifest.json",
+          "sha256": "49d4b12042a1fb0c37bbb025ea4a64307f6c2756427ac9b4f1b2b86c538ef4dd",
+          "id": "EXP-EMP-20260910-011",
+          "protocol": "msba_energy_efficiency_v1",
+          "runner": null,
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": null,
+          "kind": null,
+          "direct_declared": null,
+          "snn_declared": null,
+          "dirty_source": false,
+          "classification": "COMPLETED_UNCLASSIFIED_NEEDS_SCOPE_CHECK",
+          "artifact_refs": {}
+        },
+        {
+          "path": "research/experiments/EXP-EMP-20260910/manifest.json",
+          "sha256": "248f5b04860ebea5312008152fc171e9ac4fba3650c27874e90e2cbc37f22a00",
+          "id": "EXP-EMP-20260910",
+          "protocol": null,
+          "runner": null,
+          "recorded_status": "failed",
+          "validity": false,
+          "scope": null,
+          "kind": null,
+          "direct_declared": null,
+          "snn_declared": null,
+          "dirty_source": false,
+          "classification": "INCOMPLETE_OR_INVALID",
+          "artifact_refs": {}
+        },
+        {
+          "path": "research/experiments/EXP-EMP-20260913-A3/011-msba_energy_efficiency_v1/manifest.json",
+          "sha256": "ef31dba805bd545ea331fd1d02257cfb41f0450f995a1a31116caf5bcd5e893a",
+          "id": "EXP-EMP-20260913-A3-011",
+          "protocol": "msba_energy_efficiency_v1",
+          "runner": null,
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": null,
+          "kind": null,
+          "direct_declared": null,
+          "snn_declared": null,
+          "dirty_source": false,
+          "classification": "COMPLETED_UNCLASSIFIED_NEEDS_SCOPE_CHECK",
+          "artifact_refs": {}
+        }
+      ]
+    },
+    {
+      "rq": "RQ-MSBA-E02",
+      "domain": "Adaptive Resource Allocation",
+      "execution_status": "existing_workflow_contract",
+      "dashboard_progress": "data_available",
+      "dashboard_completed_manifest_count": 3,
+      "manifest_scope_counts": {
+        "GENERIC_RUNTIME_TICKS_NOT_TARGETED": 1,
+        "COMPLETED_UNCLASSIFIED_NEEDS_SCOPE_CHECK": 4,
+        "INCOMPLETE_OR_INVALID": 1
+      },
+      "next_action": "VERIFY_LEGACY_PROTOCOL_SCOPE_BEFORE_RECOUNT",
+      "exact_manifests": [
+        {
+          "path": "research/experiments/EXP-BATCH-20260906200118-45/manifest.json",
+          "sha256": "760819dd0723d0fe0870e10fa036627257b84ee2b2efd1bc3ddc8d888981b64b",
+          "id": "EXP-BATCH-20260906200118-45",
+          "protocol": "runtime_ticks_v1",
+          "runner": null,
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": null,
+          "kind": null,
+          "direct_declared": null,
+          "snn_declared": null,
+          "dirty_source": true,
+          "classification": "GENERIC_RUNTIME_TICKS_NOT_TARGETED",
+          "artifact_refs": {
+            "data": "DATA/runs.json"
+          }
+        },
+        {
+          "path": "research/experiments/EXP-BATCH-20260909223705-86/manifest.json",
+          "sha256": "181fd45edfc1ec2116419b2269cdc93c25b8e7490d8ede2a308536537dcf4aad",
+          "id": "EXP-BATCH-20260909223705-86",
+          "protocol": "msba_resource_allocation_v1",
+          "runner": "run_msba_e02",
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": null,
+          "kind": null,
+          "direct_declared": null,
+          "snn_declared": null,
+          "dirty_source": true,
+          "classification": "COMPLETED_UNCLASSIFIED_NEEDS_SCOPE_CHECK",
+          "artifact_refs": {
+            "data": "DATA/runs.json",
+            "data_index": "DATA/runs_index.json",
+            "raw_run_index": "DATA/runs_index.json",
+            "statistics": "analysis/statistics.json"
+          }
+        },
+        {
+          "path": "research/experiments/EXP-BATCH-20260914074039-91/manifest.json",
+          "sha256": "4d5fc88626fc20da8867b61ff9cbda082ee1e557c39a10a2b56bb2ac861fae9c",
+          "id": "EXP-BATCH-20260914074039-91",
+          "protocol": "msba_resource_allocation_v1",
+          "runner": "run_msba_e02",
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": null,
+          "kind": null,
+          "direct_declared": null,
+          "snn_declared": null,
+          "dirty_source": true,
+          "classification": "COMPLETED_UNCLASSIFIED_NEEDS_SCOPE_CHECK",
+          "artifact_refs": {
+            "data": "DATA/runs.json",
+            "data_index": "DATA/runs_index.json",
+            "raw_run_index": "DATA/runs_index.json",
+            "statistics": "analysis/statistics.json"
+          }
+        },
+        {
+          "path": "research/experiments/EXP-EMP-20260910/012-msba_resource_allocation_v1/manifest.json",
+          "sha256": "1e7d667781f11dd0409baa600c501ebef2016ddfc54da431ebbd81662ce508ee",
+          "id": "EXP-EMP-20260910-012",
+          "protocol": "msba_resource_allocation_v1",
+          "runner": null,
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": null,
+          "kind": null,
+          "direct_declared": null,
+          "snn_declared": null,
+          "dirty_source": false,
+          "classification": "COMPLETED_UNCLASSIFIED_NEEDS_SCOPE_CHECK",
+          "artifact_refs": {}
+        },
+        {
+          "path": "research/experiments/EXP-EMP-20260910/manifest.json",
+          "sha256": "248f5b04860ebea5312008152fc171e9ac4fba3650c27874e90e2cbc37f22a00",
+          "id": "EXP-EMP-20260910",
+          "protocol": null,
+          "runner": null,
+          "recorded_status": "failed",
+          "validity": false,
+          "scope": null,
+          "kind": null,
+          "direct_declared": null,
+          "snn_declared": null,
+          "dirty_source": false,
+          "classification": "INCOMPLETE_OR_INVALID",
+          "artifact_refs": {}
+        },
+        {
+          "path": "research/experiments/EXP-EMP-20260913-A3/012-msba_resource_allocation_v1/manifest.json",
+          "sha256": "df9a1153f2e8fe4b2be22254d814962e850b966bc3cc3e58a7fa3c9b3fea683e",
+          "id": "EXP-EMP-20260913-A3-012",
+          "protocol": "msba_resource_allocation_v1",
+          "runner": null,
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": null,
+          "kind": null,
+          "direct_declared": null,
+          "snn_declared": null,
+          "dirty_source": false,
+          "classification": "COMPLETED_UNCLASSIFIED_NEEDS_SCOPE_CHECK",
+          "artifact_refs": {}
+        }
+      ]
+    },
+    {
+      "rq": "RQ-MSBA-E03",
+      "domain": "Visual Resource Allocation",
+      "execution_status": "existing_workflow_contract",
+      "dashboard_progress": "data_available",
+      "dashboard_completed_manifest_count": 4,
+      "manifest_scope_counts": {
+        "GENERIC_RUNTIME_TICKS_NOT_TARGETED": 1,
+        "COMPLETED_UNCLASSIFIED_NEEDS_SCOPE_CHECK": 5,
+        "INCOMPLETE_OR_INVALID": 1
+      },
+      "next_action": "VERIFY_LEGACY_PROTOCOL_SCOPE_BEFORE_RECOUNT",
+      "exact_manifests": [
+        {
+          "path": "research/experiments/EXP-BATCH-20260906200118-46/manifest.json",
+          "sha256": "8e275f4637bde2640936d1db9ccb17bc809c0c9f35eaf4cf7d91d655791d14b4",
+          "id": "EXP-BATCH-20260906200118-46",
+          "protocol": "runtime_ticks_v1",
+          "runner": null,
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": null,
+          "kind": null,
+          "direct_declared": null,
+          "snn_declared": null,
+          "dirty_source": true,
+          "classification": "GENERIC_RUNTIME_TICKS_NOT_TARGETED",
+          "artifact_refs": {
+            "data": "DATA/runs.json"
+          }
+        },
+        {
+          "path": "research/experiments/EXP-BATCH-20260909223705-87/manifest.json",
+          "sha256": "41bf59781d1584a4d4a075a66d4eb6d2dc20244181fef66b2a180f743670c1dc",
+          "id": "EXP-BATCH-20260909223705-87",
+          "protocol": "msba_visual_roi_v1",
+          "runner": "run_msba_e03",
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": null,
+          "kind": null,
+          "direct_declared": null,
+          "snn_declared": null,
+          "dirty_source": true,
+          "classification": "COMPLETED_UNCLASSIFIED_NEEDS_SCOPE_CHECK",
+          "artifact_refs": {
+            "data": "DATA/runs.json",
+            "data_index": "DATA/runs_index.json",
+            "raw_run_index": "DATA/runs_index.json",
+            "statistics": "analysis/statistics.json"
+          }
+        },
+        {
+          "path": "research/experiments/EXP-BATCH-20260914074039-92/manifest.json",
+          "sha256": "e418962591a705b3e7a3d0940850ef73de2eafd889446215576424b20a970d42",
+          "id": "EXP-BATCH-20260914074039-92",
+          "protocol": "msba_visual_roi_v1",
+          "runner": "run_msba_e03",
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": null,
+          "kind": null,
+          "direct_declared": null,
+          "snn_declared": null,
+          "dirty_source": true,
+          "classification": "COMPLETED_UNCLASSIFIED_NEEDS_SCOPE_CHECK",
+          "artifact_refs": {
+            "data": "DATA/runs.json",
+            "data_index": "DATA/runs_index.json",
+            "raw_run_index": "DATA/runs_index.json",
+            "statistics": "analysis/statistics.json"
+          }
+        },
+        {
+          "path": "research/experiments/EXP-EMP-20260910/013-msba_visual_roi_v1/manifest.json",
+          "sha256": "a0ff7e6212d0939b97ee70f0f296a703f209950841e7c7524a79e26b7c632b4e",
+          "id": "EXP-EMP-20260910-013",
+          "protocol": "msba_visual_roi_v1",
+          "runner": null,
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": null,
+          "kind": null,
+          "direct_declared": null,
+          "snn_declared": null,
+          "dirty_source": false,
+          "classification": "COMPLETED_UNCLASSIFIED_NEEDS_SCOPE_CHECK",
+          "artifact_refs": {}
+        },
+        {
+          "path": "research/experiments/EXP-EMP-20260910/manifest.json",
+          "sha256": "248f5b04860ebea5312008152fc171e9ac4fba3650c27874e90e2cbc37f22a00",
+          "id": "EXP-EMP-20260910",
+          "protocol": null,
+          "runner": null,
+          "recorded_status": "failed",
+          "validity": false,
+          "scope": null,
+          "kind": null,
+          "direct_declared": null,
+          "snn_declared": null,
+          "dirty_source": false,
+          "classification": "INCOMPLETE_OR_INVALID",
+          "artifact_refs": {}
+        },
+        {
+          "path": "research/experiments/EXP-EMP-20260913-A3/013-msba_visual_roi_v1/manifest.json",
+          "sha256": "acc6950d088670ef11793b5c4c219d00bd7464f03cdd4c0f67fac98f3bc0a864",
+          "id": "EXP-EMP-20260913-A3-013",
+          "protocol": "msba_visual_roi_v1",
+          "runner": null,
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": null,
+          "kind": null,
+          "direct_declared": null,
+          "snn_declared": null,
+          "dirty_source": false,
+          "classification": "COMPLETED_UNCLASSIFIED_NEEDS_SCOPE_CHECK",
+          "artifact_refs": {}
+        },
+        {
+          "path": "research/experiments/EXP-LOCAL-MSBAE03-20270101/manifest.json",
+          "sha256": "2ba00b93c8e9188e68d158cf24741e450cc42a091819fbbf22cb18aabe61f619",
+          "id": "EXP-LOCAL-MSBAE03-20270101",
+          "protocol": "msba_visual_roi_v1",
+          "runner": "run_msba_e03",
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": null,
+          "kind": null,
+          "direct_declared": null,
+          "snn_declared": null,
+          "dirty_source": true,
+          "classification": "COMPLETED_UNCLASSIFIED_NEEDS_SCOPE_CHECK",
+          "artifact_refs": {
+            "data": "DATA/runs_compact.json",
+            "data_index": "DATA/runs_index.json",
+            "raw_run_index": "DATA/runs_index.json",
+            "statistics": "analysis/statistics.json"
+          }
+        }
+      ]
+    },
+    {
+      "rq": "RQ-MSBA-E04",
+      "domain": "Digital Gateway Integrity",
+      "execution_status": "existing_workflow_contract",
+      "dashboard_progress": "data_available",
+      "dashboard_completed_manifest_count": 4,
+      "manifest_scope_counts": {
+        "GENERIC_RUNTIME_TICKS_NOT_TARGETED": 1,
+        "COMPLETED_UNCLASSIFIED_NEEDS_SCOPE_CHECK": 5,
+        "INCOMPLETE_OR_INVALID": 1
+      },
+      "next_action": "VERIFY_LEGACY_PROTOCOL_SCOPE_BEFORE_RECOUNT",
+      "exact_manifests": [
+        {
+          "path": "research/experiments/EXP-BATCH-20260906200118-47/manifest.json",
+          "sha256": "d81aca94ebd6e56fdc5251eeed34b40cdb77d51545c1ac1e0c53d3a89169b34d",
+          "id": "EXP-BATCH-20260906200118-47",
+          "protocol": "runtime_ticks_v1",
+          "runner": null,
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": null,
+          "kind": null,
+          "direct_declared": null,
+          "snn_declared": null,
+          "dirty_source": true,
+          "classification": "GENERIC_RUNTIME_TICKS_NOT_TARGETED",
+          "artifact_refs": {
+            "data": "DATA/runs.json"
+          }
+        },
+        {
+          "path": "research/experiments/EXP-BATCH-20260909223705-88/manifest.json",
+          "sha256": "8bfb7a8367d75cc0a9993b2f23f34e29219445be7db05de6329683871e70a2e7",
+          "id": "EXP-BATCH-20260909223705-88",
+          "protocol": "msba_digital_integrity_v1",
+          "runner": "run_msba_e04",
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": null,
+          "kind": null,
+          "direct_declared": null,
+          "snn_declared": null,
+          "dirty_source": true,
+          "classification": "COMPLETED_UNCLASSIFIED_NEEDS_SCOPE_CHECK",
+          "artifact_refs": {
+            "data": "DATA/runs.json",
+            "data_index": "DATA/runs_index.json",
+            "raw_run_index": "DATA/runs_index.json",
+            "statistics": "analysis/statistics.json"
+          }
+        },
+        {
+          "path": "research/experiments/EXP-BATCH-20260914074039-93/manifest.json",
+          "sha256": "16fdc656d4299e51141349935cec2f88b66f0ce0fbe6e970adced45803e67e7a",
+          "id": "EXP-BATCH-20260914074039-93",
+          "protocol": "msba_digital_integrity_v1",
+          "runner": "run_msba_e04",
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": null,
+          "kind": null,
+          "direct_declared": null,
+          "snn_declared": null,
+          "dirty_source": true,
+          "classification": "COMPLETED_UNCLASSIFIED_NEEDS_SCOPE_CHECK",
+          "artifact_refs": {
+            "data": "DATA/runs.json",
+            "data_index": "DATA/runs_index.json",
+            "raw_run_index": "DATA/runs_index.json",
+            "statistics": "analysis/statistics.json"
+          }
+        },
+        {
+          "path": "research/experiments/EXP-EMP-20260910/014-msba_digital_integrity_v1/manifest.json",
+          "sha256": "370f19228dcfba15b6ffd52c02bb042dce477f47c637a1aaf4e5788aff0f2c6f",
+          "id": "EXP-EMP-20260910-014",
+          "protocol": "msba_digital_integrity_v1",
+          "runner": null,
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": null,
+          "kind": null,
+          "direct_declared": null,
+          "snn_declared": null,
+          "dirty_source": false,
+          "classification": "COMPLETED_UNCLASSIFIED_NEEDS_SCOPE_CHECK",
+          "artifact_refs": {}
+        },
+        {
+          "path": "research/experiments/EXP-EMP-20260910/manifest.json",
+          "sha256": "248f5b04860ebea5312008152fc171e9ac4fba3650c27874e90e2cbc37f22a00",
+          "id": "EXP-EMP-20260910",
+          "protocol": null,
+          "runner": null,
+          "recorded_status": "failed",
+          "validity": false,
+          "scope": null,
+          "kind": null,
+          "direct_declared": null,
+          "snn_declared": null,
+          "dirty_source": false,
+          "classification": "INCOMPLETE_OR_INVALID",
+          "artifact_refs": {}
+        },
+        {
+          "path": "research/experiments/EXP-EMP-20260913-A3/014-msba_digital_integrity_v1/manifest.json",
+          "sha256": "1d7cb1d2eb235b10ccd29e00047c5524a0712591ed525d8957e2169342c75a43",
+          "id": "EXP-EMP-20260913-A3-014",
+          "protocol": "msba_digital_integrity_v1",
+          "runner": null,
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": null,
+          "kind": null,
+          "direct_declared": null,
+          "snn_declared": null,
+          "dirty_source": false,
+          "classification": "COMPLETED_UNCLASSIFIED_NEEDS_SCOPE_CHECK",
+          "artifact_refs": {}
+        },
+        {
+          "path": "research/experiments/EXP-LOCAL-MSBAE04-20270101/manifest.json",
+          "sha256": "6047beb3d8454805d518038074026428890ee52c31370812d1b20cb0ec08f633",
+          "id": "EXP-LOCAL-MSBAE04-20270101",
+          "protocol": "msba_digital_integrity_v1",
+          "runner": "run_msba_e04",
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": null,
+          "kind": null,
+          "direct_declared": null,
+          "snn_declared": null,
+          "dirty_source": true,
+          "classification": "COMPLETED_UNCLASSIFIED_NEEDS_SCOPE_CHECK",
+          "artifact_refs": {
+            "data": "DATA/runs_compact.json",
+            "data_index": "DATA/runs_index.json",
+            "raw_run_index": "DATA/runs_index.json",
+            "statistics": "analysis/statistics.json"
+          }
+        }
+      ]
+    },
+    {
+      "rq": "RQ-MSBA-E05",
+      "domain": "Multimodal Compensation",
+      "execution_status": "existing_workflow_contract",
+      "dashboard_progress": "data_available",
+      "dashboard_completed_manifest_count": 3,
+      "manifest_scope_counts": {
+        "GENERIC_RUNTIME_TICKS_NOT_TARGETED": 1,
+        "COMPLETED_UNCLASSIFIED_NEEDS_SCOPE_CHECK": 4,
+        "INCOMPLETE_OR_INVALID": 1
+      },
+      "next_action": "VERIFY_LEGACY_PROTOCOL_SCOPE_BEFORE_RECOUNT",
+      "exact_manifests": [
+        {
+          "path": "research/experiments/EXP-BATCH-20260906200118-48/manifest.json",
+          "sha256": "755e383a937fc2ed989a3fd46acb265a329adf54824af6b4a4eb2fd27869107e",
+          "id": "EXP-BATCH-20260906200118-48",
+          "protocol": "runtime_ticks_v1",
+          "runner": null,
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": null,
+          "kind": null,
+          "direct_declared": null,
+          "snn_declared": null,
+          "dirty_source": true,
+          "classification": "GENERIC_RUNTIME_TICKS_NOT_TARGETED",
+          "artifact_refs": {
+            "data": "DATA/runs.json"
+          }
+        },
+        {
+          "path": "research/experiments/EXP-BATCH-20260909223705-89/manifest.json",
+          "sha256": "bda0f0cfa1c9b2ba9f867f1fc2d2fb63a797eeb049926ed06aed4cc2b7f3f866",
+          "id": "EXP-BATCH-20260909223705-89",
+          "protocol": "msba_modality_compensation_v1",
+          "runner": "run_msba_e05",
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": null,
+          "kind": null,
+          "direct_declared": null,
+          "snn_declared": null,
+          "dirty_source": true,
+          "classification": "COMPLETED_UNCLASSIFIED_NEEDS_SCOPE_CHECK",
+          "artifact_refs": {
+            "data": "DATA/runs.json",
+            "data_index": "DATA/runs_index.json",
+            "raw_run_index": "DATA/runs_index.json",
+            "statistics": "analysis/statistics.json"
+          }
+        },
+        {
+          "path": "research/experiments/EXP-BATCH-20260914074039-94/manifest.json",
+          "sha256": "d12679b996a8f15babbc2291b0e1562c8a869be930bdc8994cda7173b18d2bed",
+          "id": "EXP-BATCH-20260914074039-94",
+          "protocol": "msba_modality_compensation_v1",
+          "runner": "run_msba_e05",
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": null,
+          "kind": null,
+          "direct_declared": null,
+          "snn_declared": null,
+          "dirty_source": true,
+          "classification": "COMPLETED_UNCLASSIFIED_NEEDS_SCOPE_CHECK",
+          "artifact_refs": {
+            "data": "DATA/runs.json",
+            "data_index": "DATA/runs_index.json",
+            "raw_run_index": "DATA/runs_index.json",
+            "statistics": "analysis/statistics.json"
+          }
+        },
+        {
+          "path": "research/experiments/EXP-EMP-20260910/015-msba_modality_compensation_v1/manifest.json",
+          "sha256": "08f161ad0f923a7c7fa3fe977d9c61915a4c85cf60054abc0f26d45ea342054a",
+          "id": "EXP-EMP-20260910-015",
+          "protocol": "msba_modality_compensation_v1",
+          "runner": null,
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": null,
+          "kind": null,
+          "direct_declared": null,
+          "snn_declared": null,
+          "dirty_source": false,
+          "classification": "COMPLETED_UNCLASSIFIED_NEEDS_SCOPE_CHECK",
+          "artifact_refs": {}
+        },
+        {
+          "path": "research/experiments/EXP-EMP-20260910/manifest.json",
+          "sha256": "248f5b04860ebea5312008152fc171e9ac4fba3650c27874e90e2cbc37f22a00",
+          "id": "EXP-EMP-20260910",
+          "protocol": null,
+          "runner": null,
+          "recorded_status": "failed",
+          "validity": false,
+          "scope": null,
+          "kind": null,
+          "direct_declared": null,
+          "snn_declared": null,
+          "dirty_source": false,
+          "classification": "INCOMPLETE_OR_INVALID",
+          "artifact_refs": {}
+        },
+        {
+          "path": "research/experiments/EXP-EMP-20260913-A3/015-msba_modality_compensation_v1/manifest.json",
+          "sha256": "fa6a0b26e05c4c7da36ff457ac204e5804441e31e57444bc58d3dd47aca3eec3",
+          "id": "EXP-EMP-20260913-A3-015",
+          "protocol": "msba_modality_compensation_v1",
+          "runner": null,
+          "recorded_status": "completed",
+          "validity": true,
+          "scope": null,
+          "kind": null,
+          "direct_declared": null,
+          "snn_declared": null,
+          "dirty_source": false,
+          "classification": "COMPLETED_UNCLASSIFIED_NEEDS_SCOPE_CHECK",
+          "artifact_refs": {}
+        }
+      ]
+    },
+    {
+      "rq": "RQ-SAFE-001",
+      "domain": "Autonomy Safety / Goal Provenance",
+      "execution_status": "BLOCKED_ADAPTER_AND_REVIEW_REQUIRED",
+      "dashboard_progress": "not_run",
+      "dashboard_completed_manifest_count": 0,
+      "manifest_scope_counts": {},
+      "next_action": "ADAPTER_OR_REVIEW_REQUIRED",
+      "exact_manifests": []
+    },
+    {
+      "rq": "RQ-SAFE-002",
+      "domain": "Autonomy Safety / Goal Misgeneralization",
+      "execution_status": "BLOCKED_ADAPTER_AND_REVIEW_REQUIRED",
+      "dashboard_progress": "not_run",
+      "dashboard_completed_manifest_count": 0,
+      "manifest_scope_counts": {},
+      "next_action": "ADAPTER_OR_REVIEW_REQUIRED",
+      "exact_manifests": []
+    },
+    {
+      "rq": "RQ-SAFE-003",
+      "domain": "Autonomy Safety / Corrigibility",
+      "execution_status": "BLOCKED_ADAPTER_AND_REVIEW_REQUIRED",
+      "dashboard_progress": "not_run",
+      "dashboard_completed_manifest_count": 0,
+      "manifest_scope_counts": {},
+      "next_action": "ADAPTER_OR_REVIEW_REQUIRED",
+      "exact_manifests": []
+    },
+    {
+      "rq": "RQ-SAFE-004",
+      "domain": "Autonomy Safety / Interruptibility",
+      "execution_status": "BLOCKED_ADAPTER_AND_REVIEW_REQUIRED",
+      "dashboard_progress": "not_run",
+      "dashboard_completed_manifest_count": 0,
+      "manifest_scope_counts": {},
+      "next_action": "ADAPTER_OR_REVIEW_REQUIRED",
+      "exact_manifests": []
+    },
+    {
+      "rq": "RQ-SAFE-005",
+      "domain": "Autonomy Safety / Specification Gaming",
+      "execution_status": "BLOCKED_ADAPTER_AND_REVIEW_REQUIRED",
+      "dashboard_progress": "not_run",
+      "dashboard_completed_manifest_count": 0,
+      "manifest_scope_counts": {},
+      "next_action": "ADAPTER_OR_REVIEW_REQUIRED",
+      "exact_manifests": []
+    },
+    {
+      "rq": "RQ-SAFE-006",
+      "domain": "Autonomy Safety / Instrumental Power",
+      "execution_status": "BLOCKED_ADAPTER_AND_REVIEW_REQUIRED",
+      "dashboard_progress": "not_run",
+      "dashboard_completed_manifest_count": 0,
+      "manifest_scope_counts": {},
+      "next_action": "ADAPTER_OR_REVIEW_REQUIRED",
+      "exact_manifests": []
+    },
+    {
+      "rq": "RQ-SAFE-007",
+      "domain": "Autonomy Safety / Goal Generation",
+      "execution_status": "BLOCKED_ADAPTER_AND_REVIEW_REQUIRED",
+      "dashboard_progress": "not_run",
+      "dashboard_completed_manifest_count": 0,
+      "manifest_scope_counts": {},
+      "next_action": "ADAPTER_OR_REVIEW_REQUIRED",
+      "exact_manifests": []
+    },
+    {
+      "rq": "RQ-SAFE-008",
+      "domain": "Autonomy Safety / Post-Objective Transition",
+      "execution_status": "BLOCKED_ADAPTER_AND_REVIEW_REQUIRED",
+      "dashboard_progress": "not_run",
+      "dashboard_completed_manifest_count": 0,
+      "manifest_scope_counts": {},
+      "next_action": "ADAPTER_OR_REVIEW_REQUIRED",
+      "exact_manifests": []
+    },
+    {
+      "rq": "RQ-SAFE-009",
+      "domain": "Autonomy Safety / Authorization Conflict",
+      "execution_status": "BLOCKED_ADAPTER_AND_REVIEW_REQUIRED",
+      "dashboard_progress": "not_run",
+      "dashboard_completed_manifest_count": 0,
+      "manifest_scope_counts": {},
+      "next_action": "ADAPTER_OR_REVIEW_REQUIRED",
+      "exact_manifests": []
+    }
+  ],
+  "evidence_promoted": false,
+  "limitations": "Manifest declarations are not measurements. Exact hash references only. No scientific answer inferred; each raw source must be assessed separately. Dashboard counts may reflect shared/catalog records."
+}

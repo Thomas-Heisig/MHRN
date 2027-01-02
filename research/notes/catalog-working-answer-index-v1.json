@@ -53,6 +53,10 @@
     {
       "path": "reports/rq-v5-cache-bounded-synthesis-20270102/ANSWER-SOURCES.json",
       "sha256": "bca75e972f7e7b9dd745960735a1487ae22288f778c95a9c72680af00c8f87a4"
+    },
+    {
+      "path": "reports/rq-msba-components-bounded-20270102/ANSWER-SOURCES.json",
+      "sha256": "4bac6cd076e13f6440ebac225cb327418c02aecee86a2fb390db772e475393b2"
     }
   ]
 }
