@@ -364,8 +364,16 @@ def test_working_answer_requires_exact_registry_and_sources(source_tree):
     assert row["answer_state"] == "bounded_working_answer"
     assert row["answer_outcome"] is None and row["answer_evidence_ids"] == []
     assert row["answer_human_review_recorded"] is False
+    assert row["answer_verified_source_files"] == [
+        {
+            "path": "research/" + src.relative_to(source_tree).as_posix(),
+            "sha256": hashlib.sha256(src.read_bytes()).hexdigest(),
+        }
+    ]
     src.write_bytes(src.read_bytes() + b"\n")
-    assert _rows(source_tree)["RQ-GEN-001"]["answer_state"] == "unknown"
+    rejected = _rows(source_tree)["RQ-GEN-001"]
+    assert rejected["answer_state"] == "unknown"
+    assert not rejected.get("answer_verified_source_files")
 
 
 def test_working_owner_basis_without_actual_owner_record_is_unknown(source_tree):

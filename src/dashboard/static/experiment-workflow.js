@@ -414,6 +414,7 @@ export class ExperimentWorkflowPanel extends BaseExperimentWorkflowPanel {
             <span><small>Fortschritt</small><strong>${escapeHtml(facetLabel("experiment_progress", question.experiment_progress))}</strong></span>
             <span><small>Ausführung</small><strong>${escapeHtml(question.execution_status || (operational ? "Research Contract" : "exploratory"))}</strong></span>
           </span>
+          <span class="research-rq-hypothesis-block"><small>Literatur / Protokoll</small><span>${Array.isArray(question.literature_sources) ? question.literature_sources.length : 0} ${question.literature_sources?.length === 1 ? "Quelle" : "Quellen"} · ${question.protocol_binding_status === "registered_native_protocol" ? "Registriertes Protokoll" : "Kein registriertes natives Protokoll"}</span></span>
           <span class="research-rq-hypothesis-block"><small>Hypothesen</small>${hypothesisRows}</span>
           <span class="research-rq-foot"><span>${renderRunStatus(question.experiment_counts)}</span><strong>Details öffnen →</strong></span>
         </button>`;
@@ -480,6 +481,19 @@ export class ExperimentWorkflowPanel extends BaseExperimentWorkflowPanel {
       <div><dt>Entscheidungsumfang</dt><dd>${escapeHtml(record.decision_scope || "Nicht dokumentiert")}</dd></div>
       <div><dt>Unabhängige Replikation durch andere Forschende</dt><dd>${escapeHtml(independenceLabel(record.independent_authorship_replication))}</dd></div>
     </dl></article>`).join("") : '<p class="research-rq-empty">Keine lesbaren EVID-Review-Datensätze vorhanden. Offene Review-Anfragen gehören in die separate Review Inbox.</p>';
+    const literature = Array.isArray(question.literature_sources) ? question.literature_sources : [];
+    const sourceMarkup = literature.length ? literature.map(source => {
+      let url = null;
+      try {
+        const candidate = new URL(source.url || (source.doi ? `https://doi.org/${source.doi}` : ""));
+        if (candidate.protocol === "https:" && !candidate.username && !candidate.password) url = candidate.href;
+      } catch { /* Missing or unsafe URL is displayed as plain source metadata. */ }
+      const title = `${source.title || source.id} (${source.year || "unbekannt"})`;
+      const link = url ? `<a href="${escapeHtml(url).replace(/"/g, "&quot;")}" target="_blank" rel="noopener noreferrer">${escapeHtml(title)}</a>` : escapeHtml(title);
+      return `<article class="research-rq-protocol"><div><strong>${escapeHtml(source.id)}</strong><span>${link}</span></div><p>${escapeHtml((source.authors || []).join(", "))}</p><small>${escapeHtml(source.doi || "")}</small></article>`;
+    }).join("") : '<p class="research-rq-empty">Keine Literaturverweise im Register verknüpft.</p>';
+    const verifiedSources = Array.isArray(question.answer_verified_source_files) ? question.answer_verified_source_files : [];
+    const verifiedSourceMarkup = verifiedSources.length ? `<ul>${verifiedSources.map(item => `<li>${escapeHtml(item.path)}<br><small>SHA-256 ${escapeHtml(item.sha256)}</small></li>`).join("")}</ul>` : '<p class="research-rq-empty">Keine einzeln hash-geprüften Arbeitsantwort-Quellen in dieser Katalogprojektion.</p>';
     const rawContext = { question, hypotheses, protocols };
 
     if (title) title.textContent = `${question.id} · ${question.label}`;
@@ -500,6 +514,12 @@ export class ExperimentWorkflowPanel extends BaseExperimentWorkflowPanel {
       <section class="research-rq-detail-section">
         <h5>Hypothesen</h5>
         ${hypotheses.length ? `<div class="research-rq-detail-hypotheses">${hypotheses.map((item) => `<article><strong>${escapeHtml(item.id)}</strong><p>${escapeHtml(item.label)}</p></article>`).join("")}</div>` : '<p class="research-rq-empty">Keine Hypothese verknüpft.</p>'}
+      </section>
+      <section class="research-rq-detail-section">
+        <h5>Literatur und nachvollziehbare Antwortquellen</h5>
+        <p>Literatur ist Kontext oder Vergleichsreferenz, kein MHRN-Messbeweis.</p>
+        <div class="research-rq-protocols">${sourceMarkup}</div>
+        <h6>Geprüfte Quellen der Arbeitsantwort (keine zusätzliche EVID)</h6>${verifiedSourceMarkup}
       </section>
       <section class="research-rq-detail-section">
         <h5>Research Contracts / Protokolle</h5>

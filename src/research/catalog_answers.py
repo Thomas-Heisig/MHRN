@@ -574,6 +574,10 @@ def catalog_working_answers(
                 "answer_human_review_recorded": False,
                 "answer_independent_authorship_replication": False,
                 "answer_source_sha256": digest,
+                "answer_verified_source_files": [
+                    {"path": relative, "sha256": _digest(payload)}
+                    for relative, payload in checked.items()
+                ],
             }
     return result
 

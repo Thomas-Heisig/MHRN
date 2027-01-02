@@ -260,6 +260,24 @@ def question_facets(root: Path, registry: ResearchRegistry) -> list[dict[str, An
                 "label": question.question,
                 "domain": question.domain,
                 "status": question.status,
+                "literature_ids": list(question.literature),
+                "literature_sources": [
+                    {
+                        "id": source.source_id,
+                        "title": source.title,
+                        "year": source.year,
+                        "authors": source.authors,
+                        "doi": source.doi,
+                        "url": source.metadata.get("url"),
+                    }
+                    for source in registry.sources_for_question(question.id)
+                ],
+                "literature_is_not_evidence": True,
+                "protocol_binding_status": (
+                    "registered_native_protocol"
+                    if is_operational
+                    else "no_registered_native_protocol"
+                ),
                 "operational": is_operational,
                 "workflow_selectable": not blocked_design,
                 "execution_status": (

@@ -57,6 +57,18 @@ def test_catalog_facets_preserve_evidence_boundary(tmp_path: Path) -> None:
     assert rows["RQ-DET-001"]["evidence_status"] == "review_required"
     assert rows["RQ-SNN-001"]["operational"] is True
     assert all(row["progress_is_not_evidence"] for row in rows.values())
+    assert all(row["literature_is_not_evidence"] for row in rows.values())
+    for q in registry.questions.values():
+        row = rows[q.id]
+        assert row["literature_ids"] == q.literature
+        assert [x["id"] for x in row["literature_sources"]] == [
+            v.source_id for v in registry.sources_for_question(q.id)
+        ]
+        assert row["protocol_binding_status"] == (
+            "registered_native_protocol"
+            if row["operational"]
+            else "no_registered_native_protocol"
+        )
 
     msba = rows["RQ-MSBA-E01"]
     assert msba["completed_manifest_count"] == 4
