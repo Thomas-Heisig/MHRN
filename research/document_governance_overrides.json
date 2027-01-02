@@ -1568,6 +1568,15 @@
       "citation": "cite_exact_frozen_protocol_and_original_artifact_hashes",
       "evidence_role": "development_calibration_not_scientific_evidence",
       "rationale": "Independent activity confirmation with prespecified minimal partial-1, all original outputs preserved, no learning or EVID."
+    },
+    "research/reports/rq-bounded-propagation-components-20270102": {
+      "kind": "research_question_answer_synthesis",
+      "status": "current_wip",
+      "authority": "source_bound_descriptive_legacy_artifact",
+      "mutability": "append_only_reviews_and_source_bound_updates",
+      "citation": "cite_exact_original_source_hashes_dirty_manifest_limits",
+      "evidence_role": "working_answers_not_new_evidence",
+      "rationale": "Five bounded historical propagation, regulation, and component answers; explicit audit-only homeostasis gap; no new EVID."
     }
   }
 }

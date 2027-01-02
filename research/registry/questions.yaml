@@ -270,13 +270,13 @@
   hypotheses:
   - H-5D-002-A
   evidence: []
-  status: open
+  status: in_progress
   answer:
-    current: null
-    confidence: none
-    limitations: null
+    current: 'Im sehr kleinen Propagationsaufbau kein Dimensionsunterschied: 18/18 lokale Arme (3 Seeds, 6 Bedingungen, 256 Ticks) je 3 Spikes, 3 aktivierte Neuronen, Tiefe 1. Alle 18 Spike-Sequenzen stimmen mit dem historischen Lauf überein.'
+    confidence: low
+    limitations: 'Nur der getestete Drei-Neuronen-Aufbau; Dirty-Quellstände, keine allgemeine 5D-Überlegenheit oder Widerlegung, kein Lernen. Quellen: research/reports/rq-bounded-propagation-components-20270102/ANSWER-SOURCES.json.'
   created: '2026-08-23'
-  updated: '2026-08-23'
+  updated: '2027-01-02'
 - id: RQ-5D-003
   domain: 5D Topology
   question: Entsteht in 5D eine andere Modularität als in niedrigeren Dimensionen?
@@ -677,14 +677,13 @@
   - H-REG-002-B
   - H-REG-002-A
   evidence: []
-  status: open
+  status: in_progress
   answer:
-    current: null
-    confidence: none
-    limitations: Der Feedbackpfad muss als technische Intervention und nicht als Emotion
-      interpretiert werden.
+    current: 'Regulation-on: Druckphase 5, Erholung 25 Spikes; off 15 bzw. 21. Verhältnis 5,0 statt 1,4, bei 20/20 Seeds je Arm identisch. 40 lokale und seedgleiche historische Aggregatfelder-Sätze stimmen überein.'
+    confidence: low
+    limitations: 'Nur gespeicherte Phasenaggregate, keine Einzeltickspuren; Dirty-Quellstände. Quotient wird auch durch geringere Druckphase größer. Kein Nachweis stabilerer Dynamik oder allgemeiner Recovery. R1 abweichende Seeds separat, nicht gepaart. Feedback ist technische Intervention, keine Emotion. Quellen: research/reports/rq-bounded-propagation-components-20270102/ANSWER-SOURCES.json.'
   created: '2026-09-05'
-  updated: '2026-09-05'
+  updated: '2027-01-02'
 - id: RQ-TEMP-002
   domain: Temporal Learning
   question: Reagiert Brain-5D auf spike-tragende zeitliche Reihenfolge anders als

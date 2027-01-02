@@ -6,13 +6,13 @@
   hypotheses:
   - H-MEM-002-A
   evidence: []
-  status: open
+  status: in_progress
   answer:
-    current: null
-    confidence: none
-    limitations: Engineering implementation exists; no registered confirmatory run has been executed.
+    current: 'Die explizite MemoryStore-Komponente erzielt 72/72 korrekte verzögerte Abrufe (8 Ticks); read-off und write-off je 30/72, zeitlich gemischt 35/72. Alle zwölf Arm-Genauigkeiten aus gespeicherten Zählern nachgerechnet.'
+    confidence: low
+    limitations: 'Drei Seeds; nur gespeicherte Aggregatwerte, keine einzelnen Entscheidungen/Originalspikes. Dirty-Quellstand, Engineering-Screen ohne SNN, keine native Gedächtnis- oder Lernbestätigung; kein registrierter konfirmatorischer Lauf. Quellen: research/reports/rq-bounded-propagation-components-20270102/ANSWER-SOURCES.json.'
   created: '2026-09-10'
-  updated: '2026-09-10'
+  updated: '2027-01-02'
 - id: RQ-MEM-COMP-001
   domain: Memory Compression
   question: Kann semantisches Prototyp-Replay bei 10 Prozent des kanonischen Bytebudgets mindestens 95 Prozent der Retention von Full-Raw-Replay erhalten und zugleich matched-byte sowie randomisierte Kontrollen dominieren?
@@ -36,13 +36,13 @@
   hypotheses:
   - H-WM-001-A
   evidence: []
-  status: open
+  status: in_progress
   answer:
-    current: null
-    confidence: none
-    limitations: The current predictor is observational and is not connected to action selection.
+    current: 'Kein Zusatznutzen gegenüber frozen: adaptive und frozen haben je 0 mittleren Fehler bei 72 berichteten Vorhersagen; Persistenz 0,75694. Adaptive ist prequential (held_out=false); no_model hat null ausgewertete Vorhersagen.'
+    confidence: low
+    limitations: 'Drei Seeds, nur gespeicherte Armaggregate; keine einzelne Vorhersage erneut bewertet. Dirty-Quellstand; adaptiver Arm nicht held-out, Komponenten-Screen ohne SNN und ohne Rückwirkung auf Aktionswahl. Keine Generalisierungsbestätigung. Quellen: research/reports/rq-bounded-propagation-components-20270102/ANSWER-SOURCES.json.'
   created: '2026-09-10'
-  updated: '2026-09-10'
+  updated: '2027-01-02'
 - id: RQ-PROFILE-001
   domain: Behavioral Profile
   question: Verändert ein operationales adaptives Verhaltensprofil die Auswahl expliziter Handlungsalternativen reproduzierbar unter gleichen Seeds und Aufgaben?

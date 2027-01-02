@@ -1,0 +1,155 @@
+{
+  "schema_version": 1,
+  "kind": "BOUNDED_RQ_ANSWER_SYNTHESIS_NOT_NEW_EVID",
+  "source_commit_before_answers": "ebfefa2f092098644451e2b306b62f3191399328",
+  "answers": [
+    {
+      "rq": "RQ-5D-002",
+      "file": "questions.yaml",
+      "confidence": "low",
+      "status": "in_progress",
+      "basis": "ai_verified_data_human_review_pending",
+      "answer": "Im sehr kleinen Propagationsaufbau kein Dimensionsunterschied: 18/18 lokale Arme (3 Seeds, 6 Bedingungen, 256 Ticks) je 3 Spikes, 3 aktivierte Neuronen, Tiefe 1. Alle 18 Spike-Sequenzen stimmen mit dem historischen Lauf überein.",
+      "limit": "Nur der getestete Drei-Neuronen-Aufbau; Dirty-Quellstände, keine allgemeine 5D-Überlegenheit oder Widerlegung, kein Lernen. Quellen: research/reports/rq-bounded-propagation-components-20270102/ANSWER-SOURCES.json.",
+      "source_files": [
+        {
+          "path": "research/experiments/EXP-BATCH-20260914074039-16/manifest.json",
+          "sha256": "71eeccf818c93065bf66c30f8cc588f183aff4c7081a98288a2209bcb6424975"
+        },
+        {
+          "path": "research/experiments/EXP-BATCH-20260914074039-16/DATA/runs_index.json",
+          "sha256": "b133a6bcae41d3517e458786d495ddd18e7f45f46670ad0f8945c8144e6f6619"
+        },
+        {
+          "path": "research/experiments/EXP-LOCAL-5D002-20270101/manifest.json",
+          "sha256": "2ca074444acbee4b44cac756a5ea3bdfbc31f203f40bacb5eab01b719d6be3b9"
+        },
+        {
+          "path": "research/experiments/EXP-LOCAL-5D002-20270101/DATA/runs_index.json",
+          "sha256": "54db04f8e428c15dd9cd453e4cf341fad4e0ff877b70bfc2c9e454eadce07c1b"
+        },
+        {
+          "path": "research/reports/rq-bounded-propagation-components-20270102/RQ-SIX-LEGACY-RAW-RECOUNT-20270102.json",
+          "sha256": "4b0769366cda305e804211f8af60f8d2565c3059730605b4ebf0530390a80ef8"
+        }
+      ]
+    },
+    {
+      "rq": "RQ-EVAL-001",
+      "file": "questions.empirical.yaml",
+      "confidence": "low",
+      "status": "in_progress",
+      "basis": "ai_verified_data_human_review_pending",
+      "answer": "Bei 128 Neuronen/1.024 Synapsen unterscheiden sich die mittleren Ausgabe-Spikes lokal (2D/3D/4D/5D/6D/8D: 71,7/80/74,8/77/76,2/74,2; Zufall 69,6). Alle 130 Originalspuren nachgerechnet. 10/10 reine Dimensionslabel-Kontrollen identisch.",
+      "limit": "Deskriptiv 10 gepaarte Seeds, Dirty-Quellstände; 130/130 Graphhashes, aber nur 28/130 historische Spike-Trace-Hashes und 72/130 Ausgabeanzahlen gleich. Keine Replikations- oder 5D-Superioritätsbehauptung, Motive/Eingangsgrade nicht gematcht; 5D-Core-IDs bleiben unverändert, keine Lernmessung. Quellen: research/reports/rq-bounded-propagation-components-20270102/ANSWER-SOURCES.json.",
+      "source_files": [
+        {
+          "path": "research/experiments/EXP-BATCH-20260914074039-78/manifest.json",
+          "sha256": "1d7036a82b72c444127c9b42d17c6a87bb613848eb4e1d2c41ada3e47f33ae5f"
+        },
+        {
+          "path": "research/experiments/EXP-BATCH-20260914074039-78/DATA/runs_index.json",
+          "sha256": "2af608008f3acfcfbe3b15566240ea7ae79817fcbb43e0f545d8c8624dbb19e4"
+        },
+        {
+          "path": "research/experiments/EXP-LOCAL-EVAL001-20270101/manifest.json",
+          "sha256": "616d8494633dbb0184eb4e961dca3bd19e3140d32bca48dc0457795068a5e7ab"
+        },
+        {
+          "path": "research/experiments/EXP-LOCAL-EVAL001-20270101/DATA/runs_index.json",
+          "sha256": "0892e5c6cb4d7ab06e5cd1cd2a707911828c1b90af4c45f75e764f3d72cc6b86"
+        },
+        {
+          "path": "research/reports/rq-bounded-propagation-components-20270102/RQ-SIX-LEGACY-RAW-RECOUNT-20270102.json",
+          "sha256": "4b0769366cda305e804211f8af60f8d2565c3059730605b4ebf0530390a80ef8"
+        }
+      ]
+    },
+    {
+      "rq": "RQ-REG-002",
+      "file": "questions.yaml",
+      "confidence": "low",
+      "status": "in_progress",
+      "basis": "ai_verified_data_human_review_pending",
+      "answer": "Regulation-on: Druckphase 5, Erholung 25 Spikes; off 15 bzw. 21. Verhältnis 5,0 statt 1,4, bei 20/20 Seeds je Arm identisch. 40 lokale und seedgleiche historische Aggregatfelder-Sätze stimmen überein.",
+      "limit": "Nur gespeicherte Phasenaggregate, keine Einzeltickspuren; Dirty-Quellstände. Quotient wird auch durch geringere Druckphase größer. Kein Nachweis stabilerer Dynamik oder allgemeiner Recovery. R1 abweichende Seeds separat, nicht gepaart. Feedback ist technische Intervention, keine Emotion. Quellen: research/reports/rq-bounded-propagation-components-20270102/ANSWER-SOURCES.json.",
+      "source_files": [
+        {
+          "path": "research/experiments/EXP-BATCH-20260914074039-39/manifest.json",
+          "sha256": "5c1fcf0e1e34c75ebe8c6c3d2496cba9c537717519da6ac6bde762201ceecdf0"
+        },
+        {
+          "path": "research/experiments/EXP-BATCH-20260914074039-39/DATA/runs_index.json",
+          "sha256": "02efe210687eb59fc135ed4906e93f2c789834ce81c69f245260fc71806423c4"
+        },
+        {
+          "path": "research/experiments/EXP-LOCAL-REG002-20270101/manifest.json",
+          "sha256": "995ba09fd3380ed86ee3f87836fddcddc3324683b40983dab61aebba31010fcc"
+        },
+        {
+          "path": "research/experiments/EXP-LOCAL-REG002-20270101/DATA/runs_index.json",
+          "sha256": "6d5300e5a8d7f61db07e13723f43e8988e6678d7244277b21df62f0122109707"
+        },
+        {
+          "path": "research/experiments/EXP-REG-0002-R1/manifest.json",
+          "sha256": "2737a808d91a75ce3e62f94c489097f97ecb3ed44b81ff7d0687638737018db4"
+        },
+        {
+          "path": "research/experiments/EXP-REG-0002-R1/DATA/runs_index.json",
+          "sha256": "5aedb10291d214e44159235fda716b62864d1fc8a84f7a1bfe31a8486b1c71b3"
+        },
+        {
+          "path": "research/reports/rq-bounded-propagation-components-20270102/RQ-SIX-LEGACY-RAW-RECOUNT-20270102.json",
+          "sha256": "4b0769366cda305e804211f8af60f8d2565c3059730605b4ebf0530390a80ef8"
+        }
+      ]
+    },
+    {
+      "rq": "RQ-MEM-002",
+      "file": "questions.behavior_memory.yaml",
+      "confidence": "low",
+      "status": "in_progress",
+      "basis": "ai_verified_data_human_review_pending",
+      "answer": "Die explizite MemoryStore-Komponente erzielt 72/72 korrekte verzögerte Abrufe (8 Ticks); read-off und write-off je 30/72, zeitlich gemischt 35/72. Alle zwölf Arm-Genauigkeiten aus gespeicherten Zählern nachgerechnet.",
+      "limit": "Drei Seeds; nur gespeicherte Aggregatwerte, keine einzelnen Entscheidungen/Originalspikes. Dirty-Quellstand, Engineering-Screen ohne SNN, keine native Gedächtnis- oder Lernbestätigung; kein registrierter konfirmatorischer Lauf. Quellen: research/reports/rq-bounded-propagation-components-20270102/ANSWER-SOURCES.json.",
+      "source_files": [
+        {
+          "path": "research/experiments/EXP-LOCAL-MEM002-20270101/manifest.json",
+          "sha256": "2f317bf2b9a939a627c18e2a9908f0789eac5d4bcc67e6f118fadbc48cd3a973"
+        },
+        {
+          "path": "research/experiments/EXP-LOCAL-MEM002-20270101/DATA/runs_index.json",
+          "sha256": "6b25db135e748f32bc54043a68dce7bc9d8573d2b73c09a3e22c78e75638113a"
+        },
+        {
+          "path": "research/reports/rq-bounded-propagation-components-20270102/RQ-SIX-LEGACY-RAW-RECOUNT-20270102.json",
+          "sha256": "4b0769366cda305e804211f8af60f8d2565c3059730605b4ebf0530390a80ef8"
+        }
+      ]
+    },
+    {
+      "rq": "RQ-WM-001",
+      "file": "questions.behavior_memory.yaml",
+      "confidence": "low",
+      "status": "in_progress",
+      "basis": "ai_verified_data_human_review_pending",
+      "answer": "Kein Zusatznutzen gegenüber frozen: adaptive und frozen haben je 0 mittleren Fehler bei 72 berichteten Vorhersagen; Persistenz 0,75694. Adaptive ist prequential (held_out=false); no_model hat null ausgewertete Vorhersagen.",
+      "limit": "Drei Seeds, nur gespeicherte Armaggregate; keine einzelne Vorhersage erneut bewertet. Dirty-Quellstand; adaptiver Arm nicht held-out, Komponenten-Screen ohne SNN und ohne Rückwirkung auf Aktionswahl. Keine Generalisierungsbestätigung. Quellen: research/reports/rq-bounded-propagation-components-20270102/ANSWER-SOURCES.json.",
+      "source_files": [
+        {
+          "path": "research/experiments/EXP-LOCAL-WM001-20270101/manifest.json",
+          "sha256": "9abf20d363c8ad076c0c634fd8ea7d6a826eeef7c0967a7be2de0805176a1545"
+        },
+        {
+          "path": "research/experiments/EXP-LOCAL-WM001-20270101/DATA/runs_index.json",
+          "sha256": "506ae9d6c9a09eed63e11e301e58827179c62000f5f359f3262f40ba2f6165bb"
+        },
+        {
+          "path": "research/reports/rq-bounded-propagation-components-20270102/RQ-SIX-LEGACY-RAW-RECOUNT-20270102.json",
+          "sha256": "4b0769366cda305e804211f8af60f8d2565c3059730605b4ebf0530390a80ef8"
+        }
+      ]
+    }
+  ],
+  "evidence_promoted": false
+}

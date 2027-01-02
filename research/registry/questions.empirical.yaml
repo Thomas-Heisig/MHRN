@@ -8,13 +8,13 @@
   hypotheses:
   - H-EVAL-001-A
   evidence: []
-  status: open
+  status: in_progress
   answer:
-    current: null
-    confidence: none
-    limitations: Protocol/data availability does not mean accepted EVID.
+    current: 'Bei 128 Neuronen/1.024 Synapsen unterscheiden sich die mittleren Ausgabe-Spikes lokal (2D/3D/4D/5D/6D/8D: 71,7/80/74,8/77/76,2/74,2; Zufall 69,6). Alle 130 Originalspuren nachgerechnet. 10/10 reine Dimensionslabel-Kontrollen identisch.'
+    confidence: low
+    limitations: 'Deskriptiv 10 gepaarte Seeds, Dirty-Quellstände; 130/130 Graphhashes, aber nur 28/130 historische Spike-Trace-Hashes und 72/130 Ausgabeanzahlen gleich. Keine Replikations- oder 5D-Superioritätsbehauptung, Motive/Eingangsgrade nicht gematcht; 5D-Core-IDs bleiben unverändert, keine Lernmessung. Quellen: research/reports/rq-bounded-propagation-components-20270102/ANSWER-SOURCES.json.'
   created: '2026-09-10'
-  updated: '2026-09-10'
+  updated: '2027-01-02'
 - id: RQ-EVAL-002
   domain: Empirical Evaluation
   question: Does native reward/eligibility acquisition improve teacher-free frozen

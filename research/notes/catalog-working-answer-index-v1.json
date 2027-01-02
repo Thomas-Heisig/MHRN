@@ -41,6 +41,10 @@
     {
       "path": "reports/rq-bounded-scaling-dirty-20270102/ANSWER-SOURCES.json",
       "sha256": "710e95eb28b2d6fe19ecbc6463cc9d71db8edc11c580886a00999d10de4f9b42"
+    },
+    {
+      "path": "reports/rq-bounded-propagation-components-20270102/ANSWER-SOURCES.json",
+      "sha256": "d054f372824a623710fd8e7bd7c64e7dda2420d4009859a9cabc72123f28b3bd"
     }
   ]
 }
