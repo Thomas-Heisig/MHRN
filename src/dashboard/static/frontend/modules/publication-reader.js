@@ -173,6 +173,7 @@ function renderReader(container) {
           <span class="pub-reader-eyebrow">WISSENSCHAFTLICHE HAUPTARBEIT</span>
           <h1>${escapeHtml(view.root ? scientificTitle : view.title)}</h1>
           ${view.root && data.title && data.title !== data.document_title ? `<p class="pub-reader-catalog-title">${escapeHtml(data.title)}</p>` : ""}
+          <p role="note" class="pub-reader-catalog-title">Leichte Sprache: geplant (keine geprüfte Fassung)</p>
           <div class="pub-reader-badges" aria-label="Publikationsmetadaten">
             ${data.edition ? `<span>Edition ${escapeHtml(data.edition)}</span>` : ""}
             ${data.publication ? `<span>${escapeHtml(data.publication)}</span>` : ""}
@@ -183,6 +184,8 @@ function renderReader(container) {
           </div>
         </div>
         <div class="pub-reader-primary-actions">
+          ${nextChapter ? `<button type="button" class="pub-reader-button" data-pub-reader-link="${escapeHtml(nextChapter.path)}" data-pub-source="${escapeHtml(nextChapter.source)}" title="${escapeHtml(nextChapter.label || basename(nextChapter.path))}">${chapterIndex < 0 ? "Erstes Kapitel" : "Nächstes Kapitel"}</button>` : ""}
+          <button type="button" class="pub-reader-button" data-pub-action="simple-overview">Einfach erklärt</button>
           <button type="button" class="pub-reader-button pub-reader-button-primary" data-pub-action="open-file">Im File Viewer</button>
           <button type="button" class="pub-reader-button" data-pub-action="print">Drucken</button>
           <button type="button" class="pub-reader-button" data-pub-action="refresh">Aktualisieren</button>
@@ -194,7 +197,6 @@ function renderReader(container) {
           <button type="button" class="pub-reader-icon-button" data-pub-action="back" ${state.index <= 0 ? "disabled" : ""} aria-label="Zurück" title="Im bereits gelesenen Dokumentverlauf zurück">←</button>
           <button type="button" class="pub-reader-icon-button" data-pub-action="home" aria-label="Zum Publikationsindex" title="Inhaltsverzeichnis des Gesamtmanuskripts öffnen">⌂</button>
           <button type="button" class="pub-reader-icon-button" data-pub-action="forward" ${state.index >= state.views.length - 1 ? "disabled" : ""} aria-label="Vorwärts" title="Im bereits gelesenen Dokumentverlauf vorwärts">→</button>
-          ${nextChapter ? `<button type="button" class="pub-reader-button" data-pub-reader-link="${escapeHtml(nextChapter.path)}" data-pub-source="${escapeHtml(nextChapter.source)}" title="${escapeHtml(nextChapter.label || basename(nextChapter.path))}">${chapterIndex < 0 ? "Erstes Kapitel" : "Nächstes Kapitel"}</button>` : ""}
         </div>
         <div class="pub-reader-speech" id="pub-reader-speech-mount"></div>
         <div class="pub-reader-location" title="${escapeHtml(`${sourceLabel}/${view.path}`)}">

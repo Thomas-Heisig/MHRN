@@ -185,11 +185,11 @@ def test_file_viewer_bridge_uses_public_workspace_router_contract() -> None:
 
 
 def test_easy_language_is_reserved_as_separate_future_mode() -> None:
-    scholar = _read(MODULES / "publication-scholar-tools.js")
+    reader = _read(MODULES / "publication-reader.js")
 
-    assert "Leichte Sprache" in scholar
-    assert "noch nicht veröffentlicht" in scholar
-    assert "disabled" in scholar
+    assert "Leichte Sprache: geplant (keine geprüfte Fassung)" in reader
+    assert 'data-pub-action="simple-overview"' in reader
+    assert 'selectRoute?.("publication", "overview")' in reader
 
 
 def test_frontend_initializes_scholar_tools_after_publication_reader() -> None:

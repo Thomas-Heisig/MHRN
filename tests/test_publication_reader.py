@@ -90,13 +90,12 @@ def test_publication_reader_shows_title_author_date_and_edition_metadata() -> No
 
 def test_reader_initial_index_and_chapter_navigation_are_available() -> None:
     reader = _read("frontend/modules/publication-reader.js")
-    scholar = _read("frontend/modules/publication-scholar-tools.js")
     assert 'data-pub-action="home" aria-label="Zum Publikationsindex"' in reader
     assert 'data-pub-action="home" ${isRoot ? "disabled"' not in reader
     assert "Erstes Kapitel" in reader
     assert "data.chapters" in reader
-    assert 'data-pub-action="simple-overview"' in scholar
-    assert "keine geprüfte Fassung" in scholar
+    assert 'data-pub-action="simple-overview"' in reader
+    assert "keine geprüfte Fassung" in reader
     assert 'selectRoute?.("publication", "overview")' in reader
 
 

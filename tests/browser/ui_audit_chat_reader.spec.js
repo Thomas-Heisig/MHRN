@@ -1,0 +1,72 @@
+import { test, expect } from '@playwright/test';
+import { selectRoute } from './routes.js';
+
+test.use({ baseURL: process.env.MHRN_AUDIT_BROWSER_URL || 'http://127.0.0.1:4175' });
+
+test('UI audit: publication index, chapter flow and simple introduction from initial view', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Deutsch', exact: true }).click();
+  await selectRoute(page, 'publication', 'reader');
+  const pub = page.locator('#publication-panel');
+  const article = pub.locator('#pub-reader-article');
+  const index = pub.getByRole('button', { name: 'Zum Publikationsindex', exact: true });
+  const firstChapter = pub.getByRole('button', { name: 'Erstes Kapitel', exact: true });
+  await expect(index).toBeEnabled();
+  await expect(firstChapter).toBeVisible();
+  await index.click();
+  const rootPath = await article.getAttribute('data-path');
+  const chapterPath = await firstChapter.getAttribute('data-pub-reader-link');
+  expect(chapterPath).toBeTruthy();
+  await firstChapter.click();
+  await expect(article).toHaveAttribute('data-path', chapterPath);
+  await expect(pub.getByRole('button', { name: 'Nächstes Kapitel', exact: true })).toBeVisible();
+  await pub.locator('[data-pub-action="home"]').first().click();
+  await expect(article).toHaveAttribute('data-path', rootPath);
+  await expect(pub.getByText('Leichte Sprache: geplant (keine geprüfte Fassung)')).toBeVisible();
+  await pub.getByRole('button', { name: 'Einfach erklärt', exact: true }).click();
+  await expect(page.locator('#publication-simple-panel')).toBeVisible();
+});
+
+test('UI audit: web option defaults off, supports only one confirmed question', async ({ page }) => {
+  let provider = 'local-fallback';
+  const payloads = [];
+  await page.route('**/api/research/chat/settings', route => route.fulfill({ json: { provider, web_search_enabled: true }}));
+  await page.route('**/api/research/chat', async route => {
+    payloads.push(route.request().postDataJSON());
+    await route.fulfill({ json: { answer: 'Test fixture, no network', metadata: {} }});
+  });
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Deutsch', exact: true }).click();
+  await page.locator('#chat-toggle').click();
+  const web = page.locator('#chat-web-search');
+  const field = page.locator('#research-chat-input');
+  const form = page.locator('#research-chat-form');
+  await expect(web).not.toBeChecked();
+  await expect(web).toBeDisabled();
+  await field.fill('Lokale Frage');
+  await form.getByRole('button', { name: 'Senden' }).click();
+  await expect.poll(() => payloads.length).toBe(1);
+  expect(payloads[0].web_search).toBe(false);
+  expect(payloads[0].web_search_confirmed).toBe(false);
+  await expect(page.locator('#research-chat-log')).toContainText('Test fixture, no network');
+  provider = 'ollama';
+  await page.locator('#chat-close').click();
+  await page.locator('#chat-toggle').click();
+  await expect(web).toBeEnabled();
+  await expect(web).not.toBeChecked();
+  await web.check();
+  await field.fill('Abgelehnte Webfrage');
+  page.once('dialog', dialog => dialog.dismiss());
+  await form.getByRole('button', { name: 'Senden' }).click();
+  await expect(field).toHaveValue('Abgelehnte Webfrage');
+  expect(payloads).toHaveLength(1);
+  await expect(web).not.toBeChecked();
+  await web.check();
+  await field.fill('Ausdrücklich bestätigte Webfrage');
+  page.once('dialog', dialog => dialog.accept());
+  await form.getByRole('button', { name: 'Senden' }).click();
+  await expect.poll(() => payloads.length).toBe(2);
+  expect(payloads[1].web_search).toBe(true);
+  expect(payloads[1].web_search_confirmed).toBe(true);
+  await expect(web).not.toBeChecked();
+});
