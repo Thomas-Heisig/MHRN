@@ -4873,7 +4873,7 @@
       "status": "in_progress",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/14",
-      "source_sha256": "be0cb922f7fcf6e0793f977bfabf8ce7c0a13104db9f46913cdd1fae8358ee66",
+      "source_sha256": "967b3989d4fd00ebcf53392f9204510dd1c3f86f75d710b565b016545909aa0a",
       "source_object": {
         "id": "RQ-5D-001",
         "domain": "5D Topology",
@@ -4910,7 +4910,7 @@
       "status": "in_progress",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/15",
-      "source_sha256": "be0cb922f7fcf6e0793f977bfabf8ce7c0a13104db9f46913cdd1fae8358ee66",
+      "source_sha256": "967b3989d4fd00ebcf53392f9204510dd1c3f86f75d710b565b016545909aa0a",
       "source_object": {
         "id": "RQ-5D-002",
         "domain": "5D Topology",
@@ -4945,7 +4945,7 @@
       "status": "in_progress",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/16",
-      "source_sha256": "be0cb922f7fcf6e0793f977bfabf8ce7c0a13104db9f46913cdd1fae8358ee66",
+      "source_sha256": "967b3989d4fd00ebcf53392f9204510dd1c3f86f75d710b565b016545909aa0a",
       "source_object": {
         "id": "RQ-5D-003",
         "domain": "5D Topology",
@@ -4980,7 +4980,7 @@
       "status": "in_progress",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/17",
-      "source_sha256": "be0cb922f7fcf6e0793f977bfabf8ce7c0a13104db9f46913cdd1fae8358ee66",
+      "source_sha256": "967b3989d4fd00ebcf53392f9204510dd1c3f86f75d710b565b016545909aa0a",
       "source_object": {
         "id": "RQ-5D-004",
         "domain": "5D Topology",
@@ -5015,7 +5015,7 @@
       "status": "in_progress",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/38",
-      "source_sha256": "be0cb922f7fcf6e0793f977bfabf8ce7c0a13104db9f46913cdd1fae8358ee66",
+      "source_sha256": "967b3989d4fd00ebcf53392f9204510dd1c3f86f75d710b565b016545909aa0a",
       "source_object": {
         "id": "RQ-5D-005",
         "domain": "5D Topology",
@@ -5050,7 +5050,7 @@
       "status": "open",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/33",
-      "source_sha256": "be0cb922f7fcf6e0793f977bfabf8ce7c0a13104db9f46913cdd1fae8358ee66",
+      "source_sha256": "967b3989d4fd00ebcf53392f9204510dd1c3f86f75d710b565b016545909aa0a",
       "source_object": {
         "id": "RQ-AIR-001",
         "domain": "AI-Assisted Research",
@@ -6306,7 +6306,7 @@
       "status": "in_progress",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/2",
-      "source_sha256": "be0cb922f7fcf6e0793f977bfabf8ce7c0a13104db9f46913cdd1fae8358ee66",
+      "source_sha256": "967b3989d4fd00ebcf53392f9204510dd1c3f86f75d710b565b016545909aa0a",
       "source_object": {
         "id": "RQ-DET-001",
         "domain": "Determinism",
@@ -6343,7 +6343,7 @@
       "status": "in_progress",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/27",
-      "source_sha256": "be0cb922f7fcf6e0793f977bfabf8ce7c0a13104db9f46913cdd1fae8358ee66",
+      "source_sha256": "967b3989d4fd00ebcf53392f9204510dd1c3f86f75d710b565b016545909aa0a",
       "source_object": {
         "id": "RQ-EMB-001",
         "domain": "Embodiment",
@@ -6689,7 +6689,7 @@
       "status": "open",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/31",
-      "source_sha256": "be0cb922f7fcf6e0793f977bfabf8ce7c0a13104db9f46913cdd1fae8358ee66",
+      "source_sha256": "967b3989d4fd00ebcf53392f9204510dd1c3f86f75d710b565b016545909aa0a",
       "source_object": {
         "id": "RQ-EPIST-001",
         "domain": "Epistemology",
@@ -6724,7 +6724,7 @@
       "status": "open",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/32",
-      "source_sha256": "be0cb922f7fcf6e0793f977bfabf8ce7c0a13104db9f46913cdd1fae8358ee66",
+      "source_sha256": "967b3989d4fd00ebcf53392f9204510dd1c3f86f75d710b565b016545909aa0a",
       "source_object": {
         "id": "RQ-EPIST-002",
         "domain": "Epistemology",
@@ -6759,7 +6759,7 @@
       "status": "open",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/29",
-      "source_sha256": "be0cb922f7fcf6e0793f977bfabf8ce7c0a13104db9f46913cdd1fae8358ee66",
+      "source_sha256": "967b3989d4fd00ebcf53392f9204510dd1c3f86f75d710b565b016545909aa0a",
       "source_object": {
         "id": "RQ-ETH-001",
         "domain": "Ethics",
@@ -6798,7 +6798,7 @@
       "status": "open",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/30",
-      "source_sha256": "be0cb922f7fcf6e0793f977bfabf8ce7c0a13104db9f46913cdd1fae8358ee66",
+      "source_sha256": "967b3989d4fd00ebcf53392f9204510dd1c3f86f75d710b565b016545909aa0a",
       "source_object": {
         "id": "RQ-ETH-002",
         "domain": "Ethics",
@@ -7759,7 +7759,7 @@
       "status": "in_progress",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/36",
-      "source_sha256": "be0cb922f7fcf6e0793f977bfabf8ce7c0a13104db9f46913cdd1fae8358ee66",
+      "source_sha256": "967b3989d4fd00ebcf53392f9204510dd1c3f86f75d710b565b016545909aa0a",
       "source_object": {
         "id": "RQ-GEN-001",
         "domain": "Learning Generalization",
@@ -8074,7 +8074,7 @@
       "status": "in_progress",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/12",
-      "source_sha256": "be0cb922f7fcf6e0793f977bfabf8ce7c0a13104db9f46913cdd1fae8358ee66",
+      "source_sha256": "967b3989d4fd00ebcf53392f9204510dd1c3f86f75d710b565b016545909aa0a",
       "source_object": {
         "id": "RQ-HOM-001",
         "domain": "Homeostasis",
@@ -8111,7 +8111,7 @@
       "status": "in_progress",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/13",
-      "source_sha256": "be0cb922f7fcf6e0793f977bfabf8ce7c0a13104db9f46913cdd1fae8358ee66",
+      "source_sha256": "967b3989d4fd00ebcf53392f9204510dd1c3f86f75d710b565b016545909aa0a",
       "source_object": {
         "id": "RQ-HOM-002",
         "domain": "Homeostasis",
@@ -8187,7 +8187,7 @@
       "status": "in_progress",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/43",
-      "source_sha256": "be0cb922f7fcf6e0793f977bfabf8ce7c0a13104db9f46913cdd1fae8358ee66",
+      "source_sha256": "967b3989d4fd00ebcf53392f9204510dd1c3f86f75d710b565b016545909aa0a",
       "source_object": {
         "id": "RQ-LIFE-001",
         "domain": "Lifelong Learning",
@@ -8222,7 +8222,7 @@
       "status": "open",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/28",
-      "source_sha256": "be0cb922f7fcf6e0793f977bfabf8ce7c0a13104db9f46913cdd1fae8358ee66",
+      "source_sha256": "967b3989d4fd00ebcf53392f9204510dd1c3f86f75d710b565b016545909aa0a",
       "source_object": {
         "id": "RQ-LLM-001",
         "domain": "Language Organ",
@@ -8328,7 +8328,7 @@
       "status": "in_progress",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/26",
-      "source_sha256": "be0cb922f7fcf6e0793f977bfabf8ce7c0a13104db9f46913cdd1fae8358ee66",
+      "source_sha256": "967b3989d4fd00ebcf53392f9204510dd1c3f86f75d710b565b016545909aa0a",
       "source_object": {
         "id": "RQ-MEM-001",
         "domain": "Memory",
@@ -8800,7 +8800,7 @@
       "status": "in_progress",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/41",
-      "source_sha256": "be0cb922f7fcf6e0793f977bfabf8ce7c0a13104db9f46913cdd1fae8358ee66",
+      "source_sha256": "967b3989d4fd00ebcf53392f9204510dd1c3f86f75d710b565b016545909aa0a",
       "source_object": {
         "id": "RQ-PERF-001",
         "domain": "Runtime Performance",
@@ -8835,7 +8835,7 @@
       "status": "in_progress",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/6",
-      "source_sha256": "be0cb922f7fcf6e0793f977bfabf8ce7c0a13104db9f46913cdd1fae8358ee66",
+      "source_sha256": "967b3989d4fd00ebcf53392f9204510dd1c3f86f75d710b565b016545909aa0a",
       "source_object": {
         "id": "RQ-PING-001",
         "domain": "Network Dynamics",
@@ -8905,7 +8905,7 @@
       "status": "in_progress",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/35",
-      "source_sha256": "be0cb922f7fcf6e0793f977bfabf8ce7c0a13104db9f46913cdd1fae8358ee66",
+      "source_sha256": "967b3989d4fd00ebcf53392f9204510dd1c3f86f75d710b565b016545909aa0a",
       "source_object": {
         "id": "RQ-REC-001",
         "domain": "Recurrent Dynamics",
@@ -8940,7 +8940,7 @@
       "status": "in_progress",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/42",
-      "source_sha256": "be0cb922f7fcf6e0793f977bfabf8ce7c0a13104db9f46913cdd1fae8358ee66",
+      "source_sha256": "967b3989d4fd00ebcf53392f9204510dd1c3f86f75d710b565b016545909aa0a",
       "source_object": {
         "id": "RQ-REC-002",
         "domain": "Recurrent Dynamics",
@@ -8975,7 +8975,7 @@
       "status": "in_progress",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/9",
-      "source_sha256": "be0cb922f7fcf6e0793f977bfabf8ce7c0a13104db9f46913cdd1fae8358ee66",
+      "source_sha256": "967b3989d4fd00ebcf53392f9204510dd1c3f86f75d710b565b016545909aa0a",
       "source_object": {
         "id": "RQ-REG-001",
         "domain": "Regulation",
@@ -9010,7 +9010,7 @@
       "status": "in_progress",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/39",
-      "source_sha256": "be0cb922f7fcf6e0793f977bfabf8ce7c0a13104db9f46913cdd1fae8358ee66",
+      "source_sha256": "967b3989d4fd00ebcf53392f9204510dd1c3f86f75d710b565b016545909aa0a",
       "source_object": {
         "id": "RQ-REG-002",
         "domain": "Closed-loop Regulation",
@@ -9043,10 +9043,10 @@
         "IV",
         "XI"
       ],
-      "status": "open",
+      "status": "in_progress",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/37",
-      "source_sha256": "be0cb922f7fcf6e0793f977bfabf8ce7c0a13104db9f46913cdd1fae8358ee66",
+      "source_sha256": "967b3989d4fd00ebcf53392f9204510dd1c3f86f75d710b565b016545909aa0a",
       "source_object": {
         "id": "RQ-REPL-001",
         "domain": "Replication",
@@ -9057,14 +9057,14 @@
           "H-REPL-001-A"
         ],
         "evidence": [],
-        "status": "open",
+        "status": "in_progress",
         "answer": {
-          "current": null,
-          "confidence": "none",
-          "limitations": "Replikation erfordert echte Variation der Initialisierung und einen Clean Freeze."
+          "current": "Begrenzt für Rekurrenz: 240 gespeicherte 256-Tick-Arme aus sechs Serien, 60 verschiedene Seeds/120 Seed-Bedingungs-Paare. Je Bedingung identische Spike-Folge (3 vs 33 Spikes, 0 vs 10 Rückkehrspikes), je 60 Anfangsdigests. Zwei clean deklarierte Serien nutzen dieselben 20 Seeds. Learning-Effekt nicht repliziert.",
+          "confidence": "low",
+          "limitations": "Fixe Drei-Neuronen-Kette/Ring, nicht 240 unabhängige Initialisierungen. Vier Quellen dirty; zwei clean deklarierte Quellen und Code geprüft, keine extern unabhängigen Autoren. Digests können RNG enthalten; keine separat nachgewiesene unterschiedliche physische Initialisierung. GEN0021 Original-Rohdatei lokal fehlt, nur Aggregate 3 vs 33; kein Lernarm im Replikationsprotokoll. Kein EVID. Quellen: research/reports/rq-repl001-bounded-historical-20270102/ANSWER-SOURCES.json."
         },
         "created": "2026-09-05",
-        "updated": "2026-09-05"
+        "updated": "2027-01-02"
       }
     },
     {
@@ -9493,7 +9493,7 @@
       "status": "in_progress",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/22",
-      "source_sha256": "be0cb922f7fcf6e0793f977bfabf8ce7c0a13104db9f46913cdd1fae8358ee66",
+      "source_sha256": "967b3989d4fd00ebcf53392f9204510dd1c3f86f75d710b565b016545909aa0a",
       "source_object": {
         "id": "RQ-SCALE-001",
         "domain": "Scaling",
@@ -9528,7 +9528,7 @@
       "status": "open",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/23",
-      "source_sha256": "be0cb922f7fcf6e0793f977bfabf8ce7c0a13104db9f46913cdd1fae8358ee66",
+      "source_sha256": "967b3989d4fd00ebcf53392f9204510dd1c3f86f75d710b565b016545909aa0a",
       "source_object": {
         "id": "RQ-SELF-001",
         "domain": "Self-Organization",
@@ -9565,7 +9565,7 @@
       "status": "open",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/24",
-      "source_sha256": "be0cb922f7fcf6e0793f977bfabf8ce7c0a13104db9f46913cdd1fae8358ee66",
+      "source_sha256": "967b3989d4fd00ebcf53392f9204510dd1c3f86f75d710b565b016545909aa0a",
       "source_object": {
         "id": "RQ-SELF-002",
         "domain": "Self-Organization",
@@ -9642,7 +9642,7 @@
       "status": "in_progress",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/0",
-      "source_sha256": "be0cb922f7fcf6e0793f977bfabf8ce7c0a13104db9f46913cdd1fae8358ee66",
+      "source_sha256": "967b3989d4fd00ebcf53392f9204510dd1c3f86f75d710b565b016545909aa0a",
       "source_object": {
         "id": "RQ-SNN-001",
         "domain": "Spiking Neural Networks",
@@ -9680,7 +9680,7 @@
       "status": "in_progress",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/1",
-      "source_sha256": "be0cb922f7fcf6e0793f977bfabf8ce7c0a13104db9f46913cdd1fae8358ee66",
+      "source_sha256": "967b3989d4fd00ebcf53392f9204510dd1c3f86f75d710b565b016545909aa0a",
       "source_object": {
         "id": "RQ-SNN-002",
         "domain": "Spiking Neural Networks",
@@ -9718,7 +9718,7 @@
       "status": "inconclusive",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/3",
-      "source_sha256": "be0cb922f7fcf6e0793f977bfabf8ce7c0a13104db9f46913cdd1fae8358ee66",
+      "source_sha256": "967b3989d4fd00ebcf53392f9204510dd1c3f86f75d710b565b016545909aa0a",
       "source_object": {
         "id": "RQ-SNN-003",
         "domain": "Spiking Neural Networks",
@@ -9760,7 +9760,7 @@
       "status": "in_progress",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/4",
-      "source_sha256": "be0cb922f7fcf6e0793f977bfabf8ce7c0a13104db9f46913cdd1fae8358ee66",
+      "source_sha256": "967b3989d4fd00ebcf53392f9204510dd1c3f86f75d710b565b016545909aa0a",
       "source_object": {
         "id": "RQ-SNN-004",
         "domain": "Spiking Neural Networks",
@@ -9798,7 +9798,7 @@
       "status": "in_progress",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/5",
-      "source_sha256": "be0cb922f7fcf6e0793f977bfabf8ce7c0a13104db9f46913cdd1fae8358ee66",
+      "source_sha256": "967b3989d4fd00ebcf53392f9204510dd1c3f86f75d710b565b016545909aa0a",
       "source_object": {
         "id": "RQ-SNN-005",
         "domain": "Spiking Neural Networks",
@@ -9836,7 +9836,7 @@
       "status": "in_progress",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/44",
-      "source_sha256": "be0cb922f7fcf6e0793f977bfabf8ce7c0a13104db9f46913cdd1fae8358ee66",
+      "source_sha256": "967b3989d4fd00ebcf53392f9204510dd1c3f86f75d710b565b016545909aa0a",
       "source_object": {
         "id": "RQ-SNN-006",
         "domain": "Spiking Neural Networks",
@@ -9874,7 +9874,7 @@
       "status": "in_progress",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/10",
-      "source_sha256": "be0cb922f7fcf6e0793f977bfabf8ce7c0a13104db9f46913cdd1fae8358ee66",
+      "source_sha256": "967b3989d4fd00ebcf53392f9204510dd1c3f86f75d710b565b016545909aa0a",
       "source_object": {
         "id": "RQ-STDP-001",
         "domain": "STDP",
@@ -9912,7 +9912,7 @@
       "status": "in_progress",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/11",
-      "source_sha256": "be0cb922f7fcf6e0793f977bfabf8ce7c0a13104db9f46913cdd1fae8358ee66",
+      "source_sha256": "967b3989d4fd00ebcf53392f9204510dd1c3f86f75d710b565b016545909aa0a",
       "source_object": {
         "id": "RQ-STDP-002",
         "domain": "STDP",
@@ -9949,7 +9949,7 @@
       "status": "in_progress",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/18",
-      "source_sha256": "be0cb922f7fcf6e0793f977bfabf8ce7c0a13104db9f46913cdd1fae8358ee66",
+      "source_sha256": "967b3989d4fd00ebcf53392f9204510dd1c3f86f75d710b565b016545909aa0a",
       "source_object": {
         "id": "RQ-STORAGE-001",
         "domain": "Storage",
@@ -9984,7 +9984,7 @@
       "status": "in_progress",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/19",
-      "source_sha256": "be0cb922f7fcf6e0793f977bfabf8ce7c0a13104db9f46913cdd1fae8358ee66",
+      "source_sha256": "967b3989d4fd00ebcf53392f9204510dd1c3f86f75d710b565b016545909aa0a",
       "source_object": {
         "id": "RQ-STORAGE-002",
         "domain": "Storage",
@@ -10019,7 +10019,7 @@
       "status": "open",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/20",
-      "source_sha256": "be0cb922f7fcf6e0793f977bfabf8ce7c0a13104db9f46913cdd1fae8358ee66",
+      "source_sha256": "967b3989d4fd00ebcf53392f9204510dd1c3f86f75d710b565b016545909aa0a",
       "source_object": {
         "id": "RQ-STORAGE-003",
         "domain": "Storage",
@@ -10054,7 +10054,7 @@
       "status": "open",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/21",
-      "source_sha256": "be0cb922f7fcf6e0793f977bfabf8ce7c0a13104db9f46913cdd1fae8358ee66",
+      "source_sha256": "967b3989d4fd00ebcf53392f9204510dd1c3f86f75d710b565b016545909aa0a",
       "source_object": {
         "id": "RQ-STORAGE-004",
         "domain": "Storage",
@@ -10089,7 +10089,7 @@
       "status": "open",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/25",
-      "source_sha256": "be0cb922f7fcf6e0793f977bfabf8ce7c0a13104db9f46913cdd1fae8358ee66",
+      "source_sha256": "967b3989d4fd00ebcf53392f9204510dd1c3f86f75d710b565b016545909aa0a",
       "source_object": {
         "id": "RQ-STRUCT-001",
         "domain": "Structural Plasticity",
@@ -10160,7 +10160,7 @@
       "status": "in_progress",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/34",
-      "source_sha256": "be0cb922f7fcf6e0793f977bfabf8ce7c0a13104db9f46913cdd1fae8358ee66",
+      "source_sha256": "967b3989d4fd00ebcf53392f9204510dd1c3f86f75d710b565b016545909aa0a",
       "source_object": {
         "id": "RQ-SUITE-001",
         "domain": "Research Infrastructure",
@@ -10195,7 +10195,7 @@
       "status": "in_progress",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/7",
-      "source_sha256": "be0cb922f7fcf6e0793f977bfabf8ce7c0a13104db9f46913cdd1fae8358ee66",
+      "source_sha256": "967b3989d4fd00ebcf53392f9204510dd1c3f86f75d710b565b016545909aa0a",
       "source_object": {
         "id": "RQ-TEMP-001",
         "domain": "Temporal State",
@@ -10230,7 +10230,7 @@
       "status": "inconclusive",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/40",
-      "source_sha256": "be0cb922f7fcf6e0793f977bfabf8ce7c0a13104db9f46913cdd1fae8358ee66",
+      "source_sha256": "967b3989d4fd00ebcf53392f9204510dd1c3f86f75d710b565b016545909aa0a",
       "source_object": {
         "id": "RQ-TEMP-002",
         "domain": "Temporal Learning",
@@ -10432,7 +10432,7 @@
       "status": "in_progress",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/8",
-      "source_sha256": "be0cb922f7fcf6e0793f977bfabf8ce7c0a13104db9f46913cdd1fae8358ee66",
+      "source_sha256": "967b3989d4fd00ebcf53392f9204510dd1c3f86f75d710b565b016545909aa0a",
       "source_object": {
         "id": "RQ-TIME-001",
         "domain": "Learning Timescale",

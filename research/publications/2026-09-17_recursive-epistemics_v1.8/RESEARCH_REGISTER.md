@@ -6099,7 +6099,7 @@ Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry
 
 ## RQ-REPL-001
 
-Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.yaml](../../registry/questions.yaml), JSON-Pointer `/37`.
+Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry/questions.yaml](../../registry/questions.yaml), JSON-Pointer `/37`.
 
 ```json
 {
@@ -6112,14 +6112,14 @@ Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questi
     "H-REPL-001-A"
   ],
   "evidence": [],
-  "status": "open",
+  "status": "in_progress",
   "answer": {
-    "current": null,
-    "confidence": "none",
-    "limitations": "Replikation erfordert echte Variation der Initialisierung und einen Clean Freeze."
+    "current": "Begrenzt für Rekurrenz: 240 gespeicherte 256-Tick-Arme aus sechs Serien, 60 verschiedene Seeds/120 Seed-Bedingungs-Paare. Je Bedingung identische Spike-Folge (3 vs 33 Spikes, 0 vs 10 Rückkehrspikes), je 60 Anfangsdigests. Zwei clean deklarierte Serien nutzen dieselben 20 Seeds. Learning-Effekt nicht repliziert.",
+    "confidence": "low",
+    "limitations": "Fixe Drei-Neuronen-Kette/Ring, nicht 240 unabhängige Initialisierungen. Vier Quellen dirty; zwei clean deklarierte Quellen und Code geprüft, keine extern unabhängigen Autoren. Digests können RNG enthalten; keine separat nachgewiesene unterschiedliche physische Initialisierung. GEN0021 Original-Rohdatei lokal fehlt, nur Aggregate 3 vs 33; kein Lernarm im Replikationsprotokoll. Kein EVID. Quellen: research/reports/rq-repl001-bounded-historical-20270102/ANSWER-SOURCES.json."
   },
   "created": "2026-09-05",
-  "updated": "2026-09-05"
+  "updated": "2027-01-02"
 }
 ```
 
