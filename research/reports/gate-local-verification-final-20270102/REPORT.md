@@ -1,0 +1,5 @@
+# Lokale Verifikation und Branch-Integration, 2. Januar 2027
+
+Main 119ccc53671ca22fdc327b91535529a6e233c49d und Develop c2ce1bab23af139d79f74bf550ae90992be6d92d: je 2.974 bestanden, 75 bedingte Skips, keine Fehler. Research df899b65248c99761a5ef55b73e38617fc9b1329: vollständige wiederholte Suite, 2.974 bestanden, 75 bedingte Skips, keine Fehler; exakt 110/110 erforderliche lokale Gate-A-Nodes gegen Original-JUnit und Receipt nachgewiesen. Determinismus 7/7 sowie Dokumentation, Reifegrad und Connectome-Integrität bestanden.
+
+Offizielle Gate-Status: {'gate_a': {'pending': 14, 'passed': 8}, 'gate_b': {'passed': 24}, 'gate_c': {'passed': 17}}. Unabhängige Hosted-CI nicht bestätigt, Release nicht freigegeben. Der erste Research-Lauf lieferte eine vollständige JUnit-Datei, aber die Nachweiserstellung wurde unterbrochen; Originaldateien in interrupted-original erhalten und nicht als abgeschlossener Baseline-Nachweis gewertet. Keine neue wissenschaftliche DATA/EVID oder menschliche Begutachtung.

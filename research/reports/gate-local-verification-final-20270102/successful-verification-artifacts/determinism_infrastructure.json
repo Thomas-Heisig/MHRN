@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "status": "verified",
+  "test_run_head": "df899b65248c99761a5ef55b73e38617fc9b1329",
+  "tested_commit": "df899b65248c99761a5ef55b73e38617fc9b1329",
+  "tested_tree_digest": "f08bbf8dfca7b7b93f9d3d8f49b32d411ebe27143d3b3ee405ce21fdf8c09ff0",
+  "scope": "restore_determinism",
+  "scope_digest": "f3a19ef124f8f5c71ee13481346831352d7a16b696a8849ec0209d93b7b5c31a",
+  "timestamp": "2027-01-02T03:40:27+0100",
+  "python": "3.13.14",
+  "test_files": [
+    "tests/test_rng_persistence.py",
+    "tests/test_iteration_determinism.py",
+    "tests/test_structural_determinism.py",
+    "tests/test_canonical_state.py",
+    "tests/test_checkpoint_v4.py",
+    "tests/test_engine_restore.py",
+    "tests/test_production_restore.py",
+    "tests/test_experiment_validity.py"
+  ],
+  "test_results": {
+    "tests/test_rng_persistence.py": "passed",
+    "tests/test_iteration_determinism.py": "passed",
+    "tests/test_structural_determinism.py": "passed",
+    "tests/test_canonical_state.py": "passed",
+    "tests/test_checkpoint_v4.py": "passed",
+    "tests/test_engine_restore.py": "passed",
+    "tests/test_production_restore.py": "passed",
+    "tests/test_experiment_validity.py": "passed"
+  },
+  "proofs": {
+    "rng_state_persistence": true,
+    "explicit_iteration_order": true,
+    "canonical_state_digest": true,
+    "structural_determinism": true,
+    "checkpoint_v4_roundtrip": true,
+    "engine_state_roundtrip": true,
+    "experiment_validity": true
+  }
+}

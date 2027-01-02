@@ -1,7 +1,7 @@
 {
   "schema_version": 3,
-  "tested_commit": "023f49a3e751faf23db6003d98ff89a51df4fee9",
-  "tested_tree_digest": "884a7a125782a1242e5dfe7b096023ebdf167cc7428f9bde0190c108cc335fdc",
+  "tested_commit": "df899b65248c99761a5ef55b73e38617fc9b1329",
+  "tested_tree_digest": "f08bbf8dfca7b7b93f9d3d8f49b32d411ebe27143d3b3ee405ce21fdf8c09ff0",
   "tree_digest_paths": [
     "src/",
     "configs/",
@@ -12,113 +12,113 @@
   "tree_digest_excludes": [
     "tests/test_baseline.json"
   ],
-  "timestamp": "2027-01-02T01:29:03.154828+00:00",
+  "timestamp": "2027-01-02T02:39:55.842719+00:00",
   "python": "3.13.14",
   "platform": "Windows-11-10.0.26300-SP0",
   "source_unchanged_during_run": true,
   "full_collection": {
     "status": "passed",
-    "collected": 3035,
+    "collected": 3049,
     "collection_errors": 0
   },
   "full_suite": {
     "command": "python -m pytest tests/ -q -ra -p scripts.baseline_nodeids --junitxml=<temporary-report>",
     "status": "passed",
     "exit_code": 0,
-    "passed": 2960,
+    "passed": 2974,
     "failed": 0,
     "errors": 0,
     "skipped": 75,
     "xfailed": 0,
     "xpassed": 0,
     "skipped_reasons": [
-      "F:\\MHRN\\tests\\test_b5d_storage.py:380: set BRAIN5D_RUN_LARGE_STORAGE_TEST=1 for the 50k storage smoke test",
-      "F:\\MHRN\\tests\\test_cuda_wave4_backend.py:206: opt-in physical CUDA test",
-      "F:\\MHRN\\tests\\test_cuda_wave4_backend.py:302: opt-in physical CUDA cross-backend acceptance",
-      "F:\\MHRN\\tests\\test_cuda_wave4_backend.py:426: opt-in physical CUDA cross-backend acceptance",
-      "F:\\MHRN\\tests\\test_cuda_wave4_backend.py:450: opt-in physical CUDA cross-backend acceptance",
-      "F:\\MHRN\\tests\\test_delta_journal.py:120: set BRAIN5D_RUN_LARGE_STORAGE_TESTS=1 to enable",
-      "F:\\MHRN\\tests\\test_file_rendering.py:199: Host does not permit creating test symlinks",
-      "F:\\MHRN\\tests\\test_file_rendering.py:510: Host cannot create symlinks",
-      "F:\\MHRN\\tests\\test_frozen_environment_backend_adapter.py:123: opt-in physical CUDA FE-3 acceptance",
-      "F:\\MHRN\\tests\\test_frozen_environment_backend_adapter.py:287: opt-in physical CUDA FE-3 acceptance",
-      "F:\\MHRN\\tests\\test_frozen_environment_backend_adapter.py:306: opt-in physical CUDA FE-3 reward acceptance",
-      "F:\\MHRN\\tests\\test_isolated_experiment_authorization.py:101: filesystem does not support symlinks",
-      "F:\\MHRN\\tests\\test_neural_io_contracts.py:155: opt-in physical CUDA test",
-      "F:\\MHRN\\tests\\test_neural_io_contracts.py:273: opt-in physical CUDA test",
-      "F:\\MHRN\\tests\\test_neural_io_contracts.py:273: opt-in physical CUDA test",
-      "F:\\MHRN\\tests\\test_neural_io_contracts.py:420: opt-in physical CUDA test",
-      "F:\\MHRN\\tests\\test_neural_io_contracts.py:420: opt-in physical CUDA test",
-      "F:\\MHRN\\tests\\test_neural_io_contracts.py:549: opt-in physical CUDA test",
-      "F:\\MHRN\\tests\\test_playground_cuda_builder.py:58: opt-in physical CUDA test",
-      "F:\\MHRN\\tests\\test_playground_cuda_builder.py:58: opt-in physical CUDA test",
-      "F:\\MHRN\\tests\\test_playground_cuda_builder.py:58: opt-in physical CUDA test",
-      "F:\\MHRN\\tests\\test_playground_cuda_builder_synapses.py:51: opt-in physical CUDA test",
-      "F:\\MHRN\\tests\\test_playground_cuda_builder_synapses.py:51: opt-in physical CUDA test",
-      "F:\\MHRN\\tests\\test_playground_cuda_builder_synapses.py:172: opt-in physical CUDA test",
-      "F:\\MHRN\\tests\\test_playground_cuda_builder_synapses.py:272: opt-in physical CUDA test",
-      "F:\\MHRN\\tests\\test_playground_cuda_builder_synapses.py:272: opt-in physical CUDA test",
-      "F:\\MHRN\\tests\\test_playground_cuda_builder_synapses.py:272: opt-in physical CUDA test",
-      "F:\\MHRN\\tests\\test_playground_cuda_builder_synapses.py:272: opt-in physical CUDA test",
-      "F:\\MHRN\\tests\\test_playground_cuda_builder_synapses.py:272: opt-in physical CUDA test",
-      "F:\\MHRN\\tests\\test_playground_cuda_builder_synapses.py:272: opt-in physical CUDA test",
-      "F:\\MHRN\\tests\\test_playground_cuda_builder_synapses.py:272: opt-in physical CUDA test",
-      "F:\\MHRN\\tests\\test_playground_cuda_delay_queue.py:78: opt-in physical CUDA test",
-      "F:\\MHRN\\tests\\test_playground_cuda_delay_queue.py:127: opt-in physical CUDA test",
-      "F:\\MHRN\\tests\\test_playground_cuda_feedback_history.py:67: opt-in physical CUDA test",
-      "F:\\MHRN\\tests\\test_playground_cuda_feedback_history.py:141: opt-in physical CUDA test",
-      "F:\\MHRN\\tests\\test_playground_cuda_neuron_traces.py:78: opt-in physical CUDA test",
-      "F:\\MHRN\\tests\\test_playground_cuda_pan_state.py:62: opt-in physical CUDA test",
-      "F:\\MHRN\\tests\\test_playground_cuda_pan_state.py:168: opt-in physical CUDA test",
-      "F:\\MHRN\\tests\\test_playground_cuda_pan_state.py:168: opt-in physical CUDA test",
-      "F:\\MHRN\\tests\\test_playground_cuda_pan_state.py:168: opt-in physical CUDA test",
-      "F:\\MHRN\\tests\\test_playground_cuda_pan_state.py:210: opt-in physical CUDA test",
-      "F:\\MHRN\\tests\\test_playground_cuda_pan_state.py:210: opt-in physical CUDA test",
-      "F:\\MHRN\\tests\\test_playground_cuda_pan_state.py:210: opt-in physical CUDA test",
-      "F:\\MHRN\\tests\\test_playground_cuda_pan_state.py:279: opt-in physical CUDA test",
-      "F:\\MHRN\\tests\\test_playground_cuda_plasticity.py:122: opt-in physical CUDA test",
-      "F:\\MHRN\\tests\\test_playground_cuda_plasticity.py:122: opt-in physical CUDA test",
-      "F:\\MHRN\\tests\\test_playground_cuda_plasticity.py:122: opt-in physical CUDA test",
-      "F:\\MHRN\\tests\\test_playground_cuda_plasticity.py:122: opt-in physical CUDA test",
-      "F:\\MHRN\\tests\\test_playground_cuda_plasticity.py:122: opt-in physical CUDA test",
-      "F:\\MHRN\\tests\\test_playground_cuda_plasticity.py:122: opt-in physical CUDA test",
-      "F:\\MHRN\\tests\\test_playground_cuda_plasticity.py:122: opt-in physical CUDA test",
-      "F:\\MHRN\\tests\\test_playground_cuda_plasticity.py:122: opt-in physical CUDA test",
-      "F:\\MHRN\\tests\\test_playground_cuda_plasticity.py:122: opt-in physical CUDA test",
-      "F:\\MHRN\\tests\\test_playground_cuda_plasticity.py:122: opt-in physical CUDA test",
-      "F:\\MHRN\\tests\\test_playground_cuda_plasticity.py:122: opt-in physical CUDA test",
-      "F:\\MHRN\\tests\\test_playground_cuda_plasticity.py:122: opt-in physical CUDA test",
-      "F:\\MHRN\\tests\\test_playground_cuda_plasticity.py:178: opt-in physical CUDA test",
-      "F:\\MHRN\\tests\\test_playground_cuda_recurrent.py:134: opt-in physical CUDA test",
-      "F:\\MHRN\\tests\\test_playground_cuda_recurrent.py:134: opt-in physical CUDA test",
-      "F:\\MHRN\\tests\\test_playground_cuda_recurrent.py:134: opt-in physical CUDA test",
-      "F:\\MHRN\\tests\\test_playground_cuda_recurrent.py:134: opt-in physical CUDA test",
-      "F:\\MHRN\\tests\\test_playground_cuda_recurrent.py:134: opt-in physical CUDA test",
-      "F:\\MHRN\\tests\\test_playground_cuda_recurrent.py:134: opt-in physical CUDA test",
-      "F:\\MHRN\\tests\\test_playground_cuda_recurrent.py:134: opt-in physical CUDA test",
-      "F:\\MHRN\\tests\\test_playground_cuda_recurrent.py:134: opt-in physical CUDA test",
-      "F:\\MHRN\\tests\\test_playground_cuda_recurrent.py:151: opt-in physical CUDA test",
-      "F:\\MHRN\\tests\\test_playground_cuda_recurrent.py:151: opt-in physical CUDA test",
-      "F:\\MHRN\\tests\\test_playground_cuda_recurrent.py:151: opt-in physical CUDA test",
-      "F:\\MHRN\\tests\\test_runtime_bundle.py:245: opt-in physical CUDA test",
-      "F:\\MHRN\\tests\\test_runtime_bundle.py:324: opt-in physical CUDA test",
-      "F:\\MHRN\\tests\\test_runtime_bundle.py:324: opt-in physical CUDA test",
-      "F:\\MHRN\\tests\\test_single_listener_linux_parser.py:109: /proc filesystem not available on this platform",
-      "F:\\MHRN\\tests\\test_single_listener_linux_parser.py:109: /proc filesystem not available on this platform",
-      "F:\\MHRN\\tests\\test_single_listener_linux_parser.py:109: /proc filesystem not available on this platform",
-      "F:\\MHRN\\tests\\test_verification_publish_scope.py:110: This host does not permit symbolic link creation"
+      "C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_b5d_storage.py:380: set BRAIN5D_RUN_LARGE_STORAGE_TEST=1 for the 50k storage smoke test",
+      "C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_cuda_wave4_backend.py:206: opt-in physical CUDA test",
+      "C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_cuda_wave4_backend.py:302: opt-in physical CUDA cross-backend acceptance",
+      "C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_cuda_wave4_backend.py:426: opt-in physical CUDA cross-backend acceptance",
+      "C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_cuda_wave4_backend.py:450: opt-in physical CUDA cross-backend acceptance",
+      "C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_delta_journal.py:120: set BRAIN5D_RUN_LARGE_STORAGE_TESTS=1 to enable",
+      "C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_file_rendering.py:199: Host does not permit creating test symlinks",
+      "C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_file_rendering.py:510: Host cannot create symlinks",
+      "C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_frozen_environment_backend_adapter.py:123: opt-in physical CUDA FE-3 acceptance",
+      "C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_frozen_environment_backend_adapter.py:287: opt-in physical CUDA FE-3 acceptance",
+      "C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_frozen_environment_backend_adapter.py:306: opt-in physical CUDA FE-3 reward acceptance",
+      "C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_isolated_experiment_authorization.py:101: filesystem does not support symlinks",
+      "C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_neural_io_contracts.py:155: opt-in physical CUDA test",
+      "C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_neural_io_contracts.py:273: opt-in physical CUDA test",
+      "C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_neural_io_contracts.py:273: opt-in physical CUDA test",
+      "C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_neural_io_contracts.py:420: opt-in physical CUDA test",
+      "C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_neural_io_contracts.py:420: opt-in physical CUDA test",
+      "C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_neural_io_contracts.py:549: opt-in physical CUDA test",
+      "C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_playground_cuda_builder.py:58: opt-in physical CUDA test",
+      "C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_playground_cuda_builder.py:58: opt-in physical CUDA test",
+      "C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_playground_cuda_builder.py:58: opt-in physical CUDA test",
+      "C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_playground_cuda_builder_synapses.py:51: opt-in physical CUDA test",
+      "C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_playground_cuda_builder_synapses.py:51: opt-in physical CUDA test",
+      "C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_playground_cuda_builder_synapses.py:172: opt-in physical CUDA test",
+      "C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_playground_cuda_builder_synapses.py:272: opt-in physical CUDA test",
+      "C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_playground_cuda_builder_synapses.py:272: opt-in physical CUDA test",
+      "C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_playground_cuda_builder_synapses.py:272: opt-in physical CUDA test",
+      "C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_playground_cuda_builder_synapses.py:272: opt-in physical CUDA test",
+      "C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_playground_cuda_builder_synapses.py:272: opt-in physical CUDA test",
+      "C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_playground_cuda_builder_synapses.py:272: opt-in physical CUDA test",
+      "C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_playground_cuda_builder_synapses.py:272: opt-in physical CUDA test",
+      "C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_playground_cuda_delay_queue.py:78: opt-in physical CUDA test",
+      "C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_playground_cuda_delay_queue.py:127: opt-in physical CUDA test",
+      "C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_playground_cuda_feedback_history.py:67: opt-in physical CUDA test",
+      "C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_playground_cuda_feedback_history.py:141: opt-in physical CUDA test",
+      "C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_playground_cuda_neuron_traces.py:78: opt-in physical CUDA test",
+      "C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_playground_cuda_pan_state.py:62: opt-in physical CUDA test",
+      "C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_playground_cuda_pan_state.py:168: opt-in physical CUDA test",
+      "C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_playground_cuda_pan_state.py:168: opt-in physical CUDA test",
+      "C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_playground_cuda_pan_state.py:168: opt-in physical CUDA test",
+      "C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_playground_cuda_pan_state.py:210: opt-in physical CUDA test",
+      "C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_playground_cuda_pan_state.py:210: opt-in physical CUDA test",
+      "C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_playground_cuda_pan_state.py:210: opt-in physical CUDA test",
+      "C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_playground_cuda_pan_state.py:279: opt-in physical CUDA test",
+      "C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_playground_cuda_plasticity.py:122: opt-in physical CUDA test",
+      "C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_playground_cuda_plasticity.py:122: opt-in physical CUDA test",
+      "C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_playground_cuda_plasticity.py:122: opt-in physical CUDA test",
+      "C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_playground_cuda_plasticity.py:122: opt-in physical CUDA test",
+      "C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_playground_cuda_plasticity.py:122: opt-in physical CUDA test",
+      "C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_playground_cuda_plasticity.py:122: opt-in physical CUDA test",
+      "C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_playground_cuda_plasticity.py:122: opt-in physical CUDA test",
+      "C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_playground_cuda_plasticity.py:122: opt-in physical CUDA test",
+      "C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_playground_cuda_plasticity.py:122: opt-in physical CUDA test",
+      "C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_playground_cuda_plasticity.py:122: opt-in physical CUDA test",
+      "C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_playground_cuda_plasticity.py:122: opt-in physical CUDA test",
+      "C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_playground_cuda_plasticity.py:122: opt-in physical CUDA test",
+      "C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_playground_cuda_plasticity.py:178: opt-in physical CUDA test",
+      "C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_playground_cuda_recurrent.py:134: opt-in physical CUDA test",
+      "C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_playground_cuda_recurrent.py:134: opt-in physical CUDA test",
+      "C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_playground_cuda_recurrent.py:134: opt-in physical CUDA test",
+      "C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_playground_cuda_recurrent.py:134: opt-in physical CUDA test",
+      "C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_playground_cuda_recurrent.py:134: opt-in physical CUDA test",
+      "C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_playground_cuda_recurrent.py:134: opt-in physical CUDA test",
+      "C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_playground_cuda_recurrent.py:134: opt-in physical CUDA test",
+      "C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_playground_cuda_recurrent.py:134: opt-in physical CUDA test",
+      "C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_playground_cuda_recurrent.py:151: opt-in physical CUDA test",
+      "C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_playground_cuda_recurrent.py:151: opt-in physical CUDA test",
+      "C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_playground_cuda_recurrent.py:151: opt-in physical CUDA test",
+      "C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_runtime_bundle.py:245: opt-in physical CUDA test",
+      "C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_runtime_bundle.py:324: opt-in physical CUDA test",
+      "C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_runtime_bundle.py:324: opt-in physical CUDA test",
+      "C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_single_listener_linux_parser.py:109: /proc filesystem not available on this platform",
+      "C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_single_listener_linux_parser.py:109: /proc filesystem not available on this platform",
+      "C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_single_listener_linux_parser.py:109: /proc filesystem not available on this platform",
+      "C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_verification_publish_scope.py:110: This host does not permit symbolic link creation"
     ]
   },
   "node_receipt": {
     "schema_version": 1,
-    "tested_commit": "023f49a3e751faf23db6003d98ff89a51df4fee9",
-    "tested_tree_digest": "884a7a125782a1242e5dfe7b096023ebdf167cc7428f9bde0190c108cc335fdc",
-    "scope_digest": "c7a85ce6d118e919a2f6340291d46619e12d3c2789367448142f53cf84072e45",
+    "tested_commit": "df899b65248c99761a5ef55b73e38617fc9b1329",
+    "tested_tree_digest": "f08bbf8dfca7b7b93f9d3d8f49b32d411ebe27143d3b3ee405ce21fdf8c09ff0",
+    "scope_digest": "e52be53b28798ed7ba6e1969b2b4bc36ab727491d0aae0d5faaed357acb9540a",
     "clean_input": true,
     "source_unchanged_during_run": true,
     "command": "python -m pytest tests/ -q -ra -p scripts.baseline_nodeids --junitxml=<temporary-report>",
     "selection": "complete tests/; no filters or ignored paths",
-    "junit_sha256": "2ffce0af02a0f1a824f4ebcae227e466a73b56f6a80c54299d7514a4954facd8",
+    "junit_sha256": "2da833035d94c3e906ca5a2f582c2211efe64d1ccd81b69a88009c3ae4b81905",
     "nodes": [
       {
         "node_id": "tests/test_5d_matched_r2.py::test_exhausted_budget_stops_before_spawning",
@@ -573,7 +573,7 @@
       {
         "node_id": "tests/test_b5d_storage.py::test_large_storage_50k_neurons",
         "outcome": "skipped",
-        "skip_reason": "set BRAIN5D_RUN_LARGE_STORAGE_TEST=1 for the 50k storage smoke test F:\\MHRN\\tests\\test_b5d_storage.py:380: set BRAIN5D_RUN_LARGE_STORAGE_TEST=1 for the 50k storage smoke test"
+        "skip_reason": "set BRAIN5D_RUN_LARGE_STORAGE_TEST=1 for the 50k storage smoke test C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_b5d_storage.py:380: set BRAIN5D_RUN_LARGE_STORAGE_TEST=1 for the 50k storage smoke test"
       },
       {
         "node_id": "tests/test_b5d_storage.py::test_metadata_limit_and_invalid_json_are_rejected",
@@ -2288,7 +2288,7 @@
       {
         "node_id": "tests/test_cuda_wave4_backend.py::test_live_reward_matches_fixed_replay_and_survives_checkpoint[CUDABackend]",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_cuda_wave4_backend.py:206: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_cuda_wave4_backend.py:206: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_cuda_wave4_backend.py::test_live_reward_validation_is_fail_closed[CPUReferenceBackend]",
@@ -2303,17 +2303,17 @@
       {
         "node_id": "tests/test_cuda_wave4_backend.py::test_physical_cpu_cuda_cross_backend_d1_d2_parity",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA cross-backend acceptance F:\\MHRN\\tests\\test_cuda_wave4_backend.py:450: opt-in physical CUDA cross-backend acceptance"
+        "skip_reason": "opt-in physical CUDA cross-backend acceptance C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_cuda_wave4_backend.py:450: opt-in physical CUDA cross-backend acceptance"
       },
       {
         "node_id": "tests/test_cuda_wave4_backend.py::test_physical_explicit_ids_parallel_edges_and_delayed_replay",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA cross-backend acceptance F:\\MHRN\\tests\\test_cuda_wave4_backend.py:426: opt-in physical CUDA cross-backend acceptance"
+        "skip_reason": "opt-in physical CUDA cross-backend acceptance C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_cuda_wave4_backend.py:426: opt-in physical CUDA cross-backend acceptance"
       },
       {
         "node_id": "tests/test_cuda_wave4_backend.py::test_physical_versioned_bounded_plasticity_parity",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA cross-backend acceptance F:\\MHRN\\tests\\test_cuda_wave4_backend.py:302: opt-in physical CUDA cross-backend acceptance"
+        "skip_reason": "opt-in physical CUDA cross-backend acceptance C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_cuda_wave4_backend.py:302: opt-in physical CUDA cross-backend acceptance"
       },
       {
         "node_id": "tests/test_cuda_wave4_backend.py::test_playground_recurrent_and_plasticity_paths_are_compatibility_consumers",
@@ -2407,6 +2407,21 @@
       },
       {
         "node_id": "tests/test_d01_native_runner.py::test_verification_receipt_requires_actual_matching_cases_and_gates",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_d01_topology_transfer_plan.py::test_d01v3_analysis_requires_both_holdouts_and_primary_not_best_variant",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_d01_topology_transfer_plan.py::test_d01v3_frozen_seed_design_and_stronger_dropout",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_d01_topology_transfer_runner.py::test_d01v3_native_raw_recount_binds_topology_and_both_holdouts",
         "outcome": "passed",
         "skip_reason": ""
       },
@@ -3833,7 +3848,7 @@
       {
         "node_id": "tests/test_delta_journal.py::test_large_journal_100k_entries_opt_in",
         "outcome": "skipped",
-        "skip_reason": "set BRAIN5D_RUN_LARGE_STORAGE_TESTS=1 to enable F:\\MHRN\\tests\\test_delta_journal.py:120: set BRAIN5D_RUN_LARGE_STORAGE_TESTS=1 to enable"
+        "skip_reason": "set BRAIN5D_RUN_LARGE_STORAGE_TESTS=1 to enable C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_delta_journal.py:120: set BRAIN5D_RUN_LARGE_STORAGE_TESTS=1 to enable"
       },
       {
         "node_id": "tests/test_delta_journal.py::test_partial_payload_is_recoverable_tail",
@@ -5306,6 +5321,46 @@
         "skip_reason": ""
       },
       {
+        "node_id": "tests/test_file_rendering.py::test_denied_body_discard_bounded_and_fails_closed[lengths0-extra0-payload-7]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_file_rendering.py::test_denied_body_discard_bounded_and_fails_closed[lengths1-extra1-dataextra-4]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_file_rendering.py::test_denied_body_discard_bounded_and_fails_closed[lengths2-extra2-body-0]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_file_rendering.py::test_denied_body_discard_bounded_and_fails_closed[lengths3-extra3-x-0]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_file_rendering.py::test_denied_body_discard_bounded_and_fails_closed[lengths4-extra4-x-0]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_file_rendering.py::test_denied_body_discard_bounded_and_fails_closed[lengths5-extra5-data-0]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_file_rendering.py::test_denied_body_discard_bounded_and_fails_closed[lengths6-extra6-data-0]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_file_rendering.py::test_denied_http_mutations_return_forbidden_with_body_intact",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
         "node_id": "tests/test_file_rendering.py::test_encoded_office_dtd_is_rejected[docx-word/document.xml-utf-16-be]",
         "outcome": "passed",
         "skip_reason": ""
@@ -5383,7 +5438,7 @@
       {
         "node_id": "tests/test_file_rendering.py::test_internal_symlink_cannot_bypass_research_protection",
         "outcome": "skipped",
-        "skip_reason": "Host cannot create symlinks F:\\MHRN\\tests\\test_file_rendering.py:510: Host cannot create symlinks"
+        "skip_reason": "Host cannot create symlinks C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_file_rendering.py:510: Host cannot create symlinks"
       },
       {
         "node_id": "tests/test_file_rendering.py::test_json_pretty_preview_keeps_exact_editor_source",
@@ -5518,7 +5573,7 @@
       {
         "node_id": "tests/test_file_rendering.py::test_symlink_escape_and_backup_symlink_rejected",
         "outcome": "skipped",
-        "skip_reason": "Host does not permit creating test symlinks F:\\MHRN\\tests\\test_file_rendering.py:199: Host does not permit creating test symlinks"
+        "skip_reason": "Host does not permit creating test symlinks C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_file_rendering.py:199: Host does not permit creating test symlinks"
       },
       {
         "node_id": "tests/test_file_rendering.py::test_unsafe_document_xml_never_expands_entities",
@@ -5628,7 +5683,7 @@
       {
         "node_id": "tests/test_frozen_environment_backend_adapter.py::test_fe3_reward_feedback_is_causal_and_changes_learning[CUDABackend]",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA FE-3 acceptance F:\\MHRN\\tests\\test_frozen_environment_backend_adapter.py:123: opt-in physical CUDA FE-3 acceptance"
+        "skip_reason": "opt-in physical CUDA FE-3 acceptance C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_frozen_environment_backend_adapter.py:123: opt-in physical CUDA FE-3 acceptance"
       },
       {
         "node_id": "tests/test_frozen_environment_backend_adapter.py::test_fe3_reward_feedback_rejects_backend_that_discards_rewards",
@@ -5648,12 +5703,12 @@
       {
         "node_id": "tests/test_frozen_environment_backend_adapter.py::test_physical_fe3_cpu_cuda_d3c_exact",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA FE-3 acceptance F:\\MHRN\\tests\\test_frozen_environment_backend_adapter.py:287: opt-in physical CUDA FE-3 acceptance"
+        "skip_reason": "opt-in physical CUDA FE-3 acceptance C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_frozen_environment_backend_adapter.py:287: opt-in physical CUDA FE-3 acceptance"
       },
       {
         "node_id": "tests/test_frozen_environment_backend_adapter.py::test_physical_fe3_live_reward_cpu_cuda_parity",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA FE-3 reward acceptance F:\\MHRN\\tests\\test_frozen_environment_backend_adapter.py:306: opt-in physical CUDA FE-3 reward acceptance"
+        "skip_reason": "opt-in physical CUDA FE-3 reward acceptance C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_frozen_environment_backend_adapter.py:306: opt-in physical CUDA FE-3 reward acceptance"
       },
       {
         "node_id": "tests/test_frozen_environment_contract.py::test_fe1_boundary_replay_roundtrip_is_exact_and_ordered",
@@ -7158,7 +7213,7 @@
       {
         "node_id": "tests/test_isolated_experiment_authorization.py::test_reject_modified_preregistration_and_symlink_paths",
         "outcome": "skipped",
-        "skip_reason": "filesystem does not support symlinks F:\\MHRN\\tests\\test_isolated_experiment_authorization.py:101: filesystem does not support symlinks"
+        "skip_reason": "filesystem does not support symlinks C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_isolated_experiment_authorization.py:101: filesystem does not support symlinks"
       },
       {
         "node_id": "tests/test_isolated_experiment_authorization.py::test_reject_unregistered_runner_id_or_regression_injection[../../untrusted.py-scripts/verify_snn005_holdout_r2.py-EXP-SNN005-HOLDOUT-R2-20260919-tests0]",
@@ -8336,6 +8391,21 @@
         "skip_reason": ""
       },
       {
+        "node_id": "tests/test_native_hidden_topology.py::test_degree_matched_wiring_is_seed_deterministic_and_target_blind",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_native_hidden_topology.py::test_original_default_graph_and_explicit_original_are_identical",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_native_hidden_topology.py::test_random_graph_real_native_edges_and_output_only_scope",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
         "node_id": "tests/test_native_logic_gate.py::test_acquisition_preserves_same_topology_and_initial_weights",
         "outcome": "passed",
         "skip_reason": ""
@@ -8503,7 +8573,7 @@
       {
         "node_id": "tests/test_neural_io_contracts.py::test_backend_neural_io_can_advance_through_controller[CUDABackend]",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_neural_io_contracts.py:549: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_neural_io_contracts.py:549: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_neural_io_contracts.py::test_backend_neural_io_continuation_can_use_restored_controller",
@@ -8523,7 +8593,7 @@
       {
         "node_id": "tests/test_neural_io_contracts.py::test_backend_neural_io_maps_logical_ids_and_decodes_actual_spikes[CUDABackend]",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_neural_io_contracts.py:155: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_neural_io_contracts.py:155: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_neural_io_contracts.py::test_backend_neural_io_rejects_bad_configuration_before_mutation[overrides0-remaining backend ticks]",
@@ -8588,7 +8658,7 @@
       {
         "node_id": "tests/test_neural_io_contracts.py::test_backend_neural_io_restores_session_and_delayed_output[1-CUDABackend]",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_neural_io_contracts.py:420: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_neural_io_contracts.py:420: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_neural_io_contracts.py::test_backend_neural_io_restores_session_and_delayed_output[2-CPUReferenceBackend]",
@@ -8598,7 +8668,7 @@
       {
         "node_id": "tests/test_neural_io_contracts.py::test_backend_neural_io_restores_session_and_delayed_output[2-CUDABackend]",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_neural_io_contracts.py:420: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_neural_io_contracts.py:420: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_neural_io_contracts.py::test_backend_neural_io_reward_continues_through_controller_and_checkpoint[False-CPUReferenceBackend]",
@@ -8608,7 +8678,7 @@
       {
         "node_id": "tests/test_neural_io_contracts.py::test_backend_neural_io_reward_continues_through_controller_and_checkpoint[False-CUDABackend]",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_neural_io_contracts.py:273: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_neural_io_contracts.py:273: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_neural_io_contracts.py::test_backend_neural_io_reward_continues_through_controller_and_checkpoint[True-CPUReferenceBackend]",
@@ -8618,7 +8688,7 @@
       {
         "node_id": "tests/test_neural_io_contracts.py::test_backend_neural_io_reward_continues_through_controller_and_checkpoint[True-CUDABackend]",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_neural_io_contracts.py:273: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_neural_io_contracts.py:273: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_neural_io_contracts.py::test_backend_neural_io_supports_legacy_dense_neuron_ids",
@@ -9578,17 +9648,17 @@
       {
         "node_id": "tests/test_playground_cuda_builder.py::test_full_pan_builder_hardware_d3[12345]",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_playground_cuda_builder.py:58: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_playground_cuda_builder.py:58: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_playground_cuda_builder.py::test_full_pan_builder_hardware_d3[42]",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_playground_cuda_builder.py:58: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_playground_cuda_builder.py:58: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_playground_cuda_builder.py::test_full_pan_builder_hardware_d3[777]",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_playground_cuda_builder.py:58: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_playground_cuda_builder.py:58: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_playground_cuda_builder.py::test_live_session_rejects_unsupported_cuda_selection",
@@ -9618,37 +9688,37 @@
       {
         "node_id": "tests/test_playground_cuda_builder_synapses.py::test_actual_builder_plasticity_modes_hardware[eligibility_trace]",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_playground_cuda_builder_synapses.py:272: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_playground_cuda_builder_synapses.py:272: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_playground_cuda_builder_synapses.py::test_actual_builder_plasticity_modes_hardware[homeostatic]",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_playground_cuda_builder_synapses.py:272: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_playground_cuda_builder_synapses.py:272: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_playground_cuda_builder_synapses.py::test_actual_builder_plasticity_modes_hardware[metaplasticity]",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_playground_cuda_builder_synapses.py:272: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_playground_cuda_builder_synapses.py:272: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_playground_cuda_builder_synapses.py::test_actual_builder_plasticity_modes_hardware[none]",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_playground_cuda_builder_synapses.py:272: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_playground_cuda_builder_synapses.py:272: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_playground_cuda_builder_synapses.py::test_actual_builder_plasticity_modes_hardware[stdp]",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_playground_cuda_builder_synapses.py:272: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_playground_cuda_builder_synapses.py:272: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_playground_cuda_builder_synapses.py::test_actual_builder_plasticity_modes_hardware[three_factor]",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_playground_cuda_builder_synapses.py:272: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_playground_cuda_builder_synapses.py:272: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_playground_cuda_builder_synapses.py::test_actual_builder_plasticity_modes_hardware[triplet_stdp]",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_playground_cuda_builder_synapses.py:272: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_playground_cuda_builder_synapses.py:272: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_playground_cuda_builder_synapses.py::test_cuda_preset_inherits_pan_with_explicit_backend",
@@ -9663,17 +9733,17 @@
       {
         "node_id": "tests/test_playground_cuda_builder_synapses.py::test_emission_inhibition_recovery_and_frozen_amplitude[False]",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_playground_cuda_builder_synapses.py:51: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_playground_cuda_builder_synapses.py:51: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_playground_cuda_builder_synapses.py::test_emission_inhibition_recovery_and_frozen_amplitude[True]",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_playground_cuda_builder_synapses.py:51: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_playground_cuda_builder_synapses.py:51: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_playground_cuda_builder_synapses.py::test_plasticity_gpu_preserves_event_order_and_clamps",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_playground_cuda_builder_synapses.py:172: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_playground_cuda_builder_synapses.py:172: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_playground_cuda_delay_queue.py::test_queue_validation_precedes_transfer_and_partial_allocation_cleans",
@@ -9683,12 +9753,12 @@
       {
         "node_id": "tests/test_playground_cuda_delay_queue.py::test_resident_queue_preserves_builder_execution_transition",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_playground_cuda_delay_queue.py:127: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_playground_cuda_delay_queue.py:127: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_playground_cuda_delay_queue.py::test_resident_queue_wrap_order_restore_and_overflow",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_playground_cuda_delay_queue.py:78: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_playground_cuda_delay_queue.py:78: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_playground_cuda_determinism.py::test_cpu_determinism_projection_ignores_session_identity_and_wall_clock",
@@ -9983,12 +10053,12 @@
       {
         "node_id": "tests/test_playground_cuda_feedback_history.py::test_builder_delayed_hypervector_feedback",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_playground_cuda_feedback_history.py:141: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_playground_cuda_feedback_history.py:141: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_playground_cuda_feedback_history.py::test_feedback_ring_wrap_retention_and_external_edits",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_playground_cuda_feedback_history.py:67: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_playground_cuda_feedback_history.py:67: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_playground_cuda_feedback_history.py::test_invalid_initial_feedback_never_transfers_and_cleans[delay]",
@@ -10098,7 +10168,7 @@
       {
         "node_id": "tests/test_playground_cuda_neuron_traces.py::test_device_owned_trace_order_and_history",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_playground_cuda_neuron_traces.py:78: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_playground_cuda_neuron_traces.py:78: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_playground_cuda_neuron_traces.py::test_trace_validation_and_partial_allocation_cleanup",
@@ -10113,27 +10183,27 @@
       {
         "node_id": "tests/test_playground_cuda_pan_state.py::test_gpu_feedback_projection_all_modes",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_playground_cuda_pan_state.py:279: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_playground_cuda_pan_state.py:279: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_playground_cuda_pan_state.py::test_gpu_population_order_and_overflow",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_playground_cuda_pan_state.py:62: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_playground_cuda_pan_state.py:62: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_playground_cuda_pan_state.py::test_pan_gpu_state_and_apoptosis_match_cpu[10-80.0]",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_playground_cuda_pan_state.py:168: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_playground_cuda_pan_state.py:168: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_playground_cuda_pan_state.py::test_pan_gpu_state_and_apoptosis_match_cpu[32-0.0]",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_playground_cuda_pan_state.py:168: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_playground_cuda_pan_state.py:168: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_playground_cuda_pan_state.py::test_pan_gpu_state_and_apoptosis_match_cpu[5-0.0]",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_playground_cuda_pan_state.py:168: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_playground_cuda_pan_state.py:168: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_playground_cuda_pan_state.py::test_pan_parity_requires_full_finite_state_and_gpu_ticks",
@@ -10168,17 +10238,17 @@
       {
         "node_id": "tests/test_playground_cuda_pan_state.py::test_pan_state_real_builder_d3[12345]",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_playground_cuda_pan_state.py:210: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_playground_cuda_pan_state.py:210: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_playground_cuda_pan_state.py::test_pan_state_real_builder_d3[42]",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_playground_cuda_pan_state.py:210: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_playground_cuda_pan_state.py:210: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_playground_cuda_pan_state.py::test_pan_state_real_builder_d3[777]",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_playground_cuda_pan_state.py:210: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_playground_cuda_pan_state.py:210: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_playground_cuda_pan_state.py::test_population_order_retains_dead_vectors_and_rejects_overflow[10]",
@@ -10213,67 +10283,67 @@
       {
         "node_id": "tests/test_playground_cuda_plasticity.py::test_physical_plastic_delay_64_keeps_send_time_amplitudes",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_playground_cuda_plasticity.py:178: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_playground_cuda_plasticity.py:178: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_playground_cuda_plasticity.py::test_physical_stp_stdp_trace_and_weight_parity[-1.0-1000]",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_playground_cuda_plasticity.py:122: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_playground_cuda_plasticity.py:122: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_playground_cuda_plasticity.py::test_physical_stp_stdp_trace_and_weight_parity[-1.0-100]",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_playground_cuda_plasticity.py:122: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_playground_cuda_plasticity.py:122: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_playground_cuda_plasticity.py::test_physical_stp_stdp_trace_and_weight_parity[-1.0-10]",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_playground_cuda_plasticity.py:122: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_playground_cuda_plasticity.py:122: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_playground_cuda_plasticity.py::test_physical_stp_stdp_trace_and_weight_parity[-1.0-2000]",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_playground_cuda_plasticity.py:122: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_playground_cuda_plasticity.py:122: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_playground_cuda_plasticity.py::test_physical_stp_stdp_trace_and_weight_parity[0.0-1000]",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_playground_cuda_plasticity.py:122: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_playground_cuda_plasticity.py:122: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_playground_cuda_plasticity.py::test_physical_stp_stdp_trace_and_weight_parity[0.0-100]",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_playground_cuda_plasticity.py:122: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_playground_cuda_plasticity.py:122: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_playground_cuda_plasticity.py::test_physical_stp_stdp_trace_and_weight_parity[0.0-10]",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_playground_cuda_plasticity.py:122: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_playground_cuda_plasticity.py:122: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_playground_cuda_plasticity.py::test_physical_stp_stdp_trace_and_weight_parity[0.0-2000]",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_playground_cuda_plasticity.py:122: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_playground_cuda_plasticity.py:122: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_playground_cuda_plasticity.py::test_physical_stp_stdp_trace_and_weight_parity[1.0-1000]",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_playground_cuda_plasticity.py:122: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_playground_cuda_plasticity.py:122: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_playground_cuda_plasticity.py::test_physical_stp_stdp_trace_and_weight_parity[1.0-100]",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_playground_cuda_plasticity.py:122: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_playground_cuda_plasticity.py:122: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_playground_cuda_plasticity.py::test_physical_stp_stdp_trace_and_weight_parity[1.0-10]",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_playground_cuda_plasticity.py:122: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_playground_cuda_plasticity.py:122: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_playground_cuda_plasticity.py::test_physical_stp_stdp_trace_and_weight_parity[1.0-2000]",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_playground_cuda_plasticity.py:122: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_playground_cuda_plasticity.py:122: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_playground_cuda_plasticity.py::test_plasticity_configuration_fails_closed[config0]",
@@ -10328,57 +10398,57 @@
       {
         "node_id": "tests/test_playground_cuda_recurrent.py::test_physical_multiblock_delay_parity[10-lif]",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_playground_cuda_recurrent.py:134: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_playground_cuda_recurrent.py:134: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_playground_cuda_recurrent.py::test_physical_multiblock_delay_parity[10-pan_adex_5d]",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_playground_cuda_recurrent.py:134: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_playground_cuda_recurrent.py:134: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_playground_cuda_recurrent.py::test_physical_multiblock_delay_parity[100-lif]",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_playground_cuda_recurrent.py:134: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_playground_cuda_recurrent.py:134: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_playground_cuda_recurrent.py::test_physical_multiblock_delay_parity[100-pan_adex_5d]",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_playground_cuda_recurrent.py:134: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_playground_cuda_recurrent.py:134: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_playground_cuda_recurrent.py::test_physical_multiblock_delay_parity[1000-lif]",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_playground_cuda_recurrent.py:134: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_playground_cuda_recurrent.py:134: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_playground_cuda_recurrent.py::test_physical_multiblock_delay_parity[1000-pan_adex_5d]",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_playground_cuda_recurrent.py:134: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_playground_cuda_recurrent.py:134: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_playground_cuda_recurrent.py::test_physical_multiblock_delay_parity[2000-lif]",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_playground_cuda_recurrent.py:134: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_playground_cuda_recurrent.py:134: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_playground_cuda_recurrent.py::test_physical_multiblock_delay_parity[2000-pan_adex_5d]",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_playground_cuda_recurrent.py:134: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_playground_cuda_recurrent.py:134: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_playground_cuda_recurrent.py::test_physical_ring_wrap_and_partial_blocks[128]",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_playground_cuda_recurrent.py:151: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_playground_cuda_recurrent.py:151: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_playground_cuda_recurrent.py::test_physical_ring_wrap_and_partial_blocks[256]",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_playground_cuda_recurrent.py:151: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_playground_cuda_recurrent.py:151: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_playground_cuda_recurrent.py::test_physical_ring_wrap_and_partial_blocks[32]",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_playground_cuda_recurrent.py:151: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_playground_cuda_recurrent.py:151: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_playground_cuda_recurrent.py::test_recurrent_boundary_rejects_invalid_inputs[updates0]",
@@ -11953,7 +12023,7 @@
       {
         "node_id": "tests/test_runtime_bundle.py::test_replay_checkpoint_bundle_restores_delayed_plasticity_suffix[CUDABackend]",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_runtime_bundle.py:245: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_runtime_bundle.py:245: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_runtime_bundle.py::test_replay_checkpoint_fingerprint_includes_updated_live_input",
@@ -12033,7 +12103,7 @@
       {
         "node_id": "tests/test_runtime_bundle.py::test_runtime_bundle_restores_bounded_neural_io_session[False-CUDABackend]",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_runtime_bundle.py:324: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_runtime_bundle.py:324: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_runtime_bundle.py::test_runtime_bundle_restores_bounded_neural_io_session[True-CPUReferenceBackend]",
@@ -12043,7 +12113,7 @@
       {
         "node_id": "tests/test_runtime_bundle.py::test_runtime_bundle_restores_bounded_neural_io_session[True-CUDABackend]",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_runtime_bundle.py:324: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_runtime_bundle.py:324: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_runtime_bundle.py::test_runtime_bundle_roundtrip_binds_checkpoint_and_cognition",
@@ -12678,17 +12748,17 @@
       {
         "node_id": "tests/test_single_listener_linux_parser.py::test_resolve_inode_to_pid_negative_inode",
         "outcome": "skipped",
-        "skip_reason": "/proc filesystem not available on this platform F:\\MHRN\\tests\\test_single_listener_linux_parser.py:109: /proc filesystem not available on this platform"
+        "skip_reason": "/proc filesystem not available on this platform C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_single_listener_linux_parser.py:109: /proc filesystem not available on this platform"
       },
       {
         "node_id": "tests/test_single_listener_linux_parser.py::test_resolve_inode_to_pid_returns_none_for_nonexistent_inode",
         "outcome": "skipped",
-        "skip_reason": "/proc filesystem not available on this platform F:\\MHRN\\tests\\test_single_listener_linux_parser.py:109: /proc filesystem not available on this platform"
+        "skip_reason": "/proc filesystem not available on this platform C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_single_listener_linux_parser.py:109: /proc filesystem not available on this platform"
       },
       {
         "node_id": "tests/test_single_listener_linux_parser.py::test_resolve_inode_to_pid_with_brain_pid_hint",
         "outcome": "skipped",
-        "skip_reason": "/proc filesystem not available on this platform F:\\MHRN\\tests\\test_single_listener_linux_parser.py:109: /proc filesystem not available on this platform"
+        "skip_reason": "/proc filesystem not available on this platform C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_single_listener_linux_parser.py:109: /proc filesystem not available on this platform"
       },
       {
         "node_id": "tests/test_single_neuron_contract.py::test_current_components_are_kept_separate",
@@ -14908,7 +14978,7 @@
       {
         "node_id": "tests/test_verification_publish_scope.py::test_missing_or_symlink_receipt_fails_closed",
         "outcome": "skipped",
-        "skip_reason": "This host does not permit symbolic link creation F:\\MHRN\\tests\\test_verification_publish_scope.py:110: This host does not permit symbolic link creation"
+        "skip_reason": "This host does not permit symbolic link creation C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\tests\\test_verification_publish_scope.py:110: This host does not permit symbolic link creation"
       },
       {
         "node_id": "tests/test_verification_publish_scope.py::test_receipt_bundle_retains_only_exact_seven_public_paths",
@@ -15297,7 +15367,7 @@
       }
     ]
   },
-  "node_receipt_sha256": "11938b47d6a7c0d3be157f90e71ddc021a6c9bf3c680f3fe443eb9cff754ffce",
+  "node_receipt_sha256": "08dafb9393b5b06516e8e6749fe85972c9ce16f036754ddb548cce11797f5aac",
   "source_files": {
     "src/__init__.py": "d4338ff560ef4f0b3c7ef71a523cb7ed096448286b8643966ec94af43b8ffb6e",
     "src/acceleration/__init__.py": "9d5d763130bcdf7508bcc01ca025dd7f25d3f06501a6a6d4b76f52bb0f4eddf2",
@@ -15362,8 +15432,8 @@
     "src/dashboard/experiment_resources.py": "402596ae0b8a81daa947d0ad13e13d21e008ef45b9504d58cf5a3cb6b27c0fdf",
     "src/dashboard/experiment_workflow.py": "d30900494603798dd14fed9a41750b05b64581966ad77820fc8d583a575397c0",
     "src/dashboard/external_review.py": "007541a2cc63e73c2ef6d3a04ac01909672247fefca014c2b14853da7187c952",
-    "src/dashboard/file_manager.py": "94451bd8e396f35bacdccb9f658dd2b98fa4cdc85e7138e1e9fba33af77355fe",
-    "src/dashboard/file_rendering.py": "79676dd469f811c8d1d203fd60eebfb33e0acba46060012d7a2a886c4aca8016",
+    "src/dashboard/file_manager.py": "cec226343b1b9ad6b9a2ee6e64cf89e76c2ca6582c051fadfe32e3ea00e1cb58",
+    "src/dashboard/file_rendering.py": "0720ca37d6cebd3d2072e1f5905921dd1fa3a23c5f342502286512f13f2f2eb8",
     "src/dashboard/gate_a_receipt.py": "bfe1d087dcd5d08e66ca550b08b7e7597f91e3cea618ddfda71f94711452b64a",
     "src/dashboard/gate_status.py": "684d18fc34de490f89736bb5d3c2b5eeb519a4bdd5883c1c2eaaa4e7d87cb6d4",
     "src/dashboard/health_builder.py": "f48a333cab5b0ecd18f795664688b3b68204387da113040912740b70bc43e6e3",
@@ -15660,8 +15730,9 @@
     "src/playground/lut_reference.py": "6daed7e618d5db8784da5cbbbc4e379018e90f66d14b1c5b813db87e8ab1958f",
     "src/playground/meta_learning.py": "8b39208aa794c8b6f6e66ed72bcd50e8eff54865a5c769e30cca90d2ea640fe1",
     "src/playground/models.py": "8325876d3bb4d855eb9cbd304edec117bd315c5574f43c8e19a7029a2f649e64",
-    "src/playground/native_hidden_coincidence.py": "e50946879bc9e199aa7fefd67a9018a86fdfba84635f0b41eece1930aca2b613",
+    "src/playground/native_hidden_coincidence.py": "57f7acc67705757dfecfdf5cb9147f6e227040c1a7aa33044de1c66669314fbd",
     "src/playground/native_hidden_preview.py": "ba4470a5b31e46b66e4cdcd4b75d438ee646eb82c605ec2163c22021c98f7f64",
+    "src/playground/native_hidden_topology.py": "14c2d24898d486d5fd9c4a6255c041d81f1fcb0b77d2b341dd6f815f5fdb37a2",
     "src/playground/network_configurator.py": "5b32940689a6253cbfac60a54db0709210ee90dea785de621c4c1221b080f9e6",
     "src/playground/neural_io/__init__.py": "3b974b0856177cc12628634466df634079d1dd50f8b8b1f882e58b272ebf358a",
     "src/playground/neural_io/adapter.py": "387961eebbf986a9aadceacd850e9845dd7a32430c916ee4825313db82b7d919",
@@ -15742,6 +15813,8 @@
     "src/research/d01_factorial_runner.py": "70b1c36eda861462078579c729affa81685790d88441c4d322a1ce66a3f1ef2f",
     "src/research/d01_native_plan.py": "0eccbf29acec22c2f018ce2911f1e0800d809496c958e611f6e8a9d6be8aef07",
     "src/research/d01_native_runner.py": "f7e7039172e29baa2cb9e9eeb34471a6a27ec6d995d23012ee346ec388a917fd",
+    "src/research/d01_topology_transfer_plan.py": "a48697fb26b36cbaea008abb76febc630ada01d1a2fcfcfcc38b463555bfec37",
+    "src/research/d01_topology_transfer_runner.py": "1370f0bd25fe5413b9ef28036058314c39982fe55c99f65df747251906743ab1",
     "src/research/d03_gain_diagnostic.py": "d5ae2bf333f1158a1203196da6b8c59ef67b4d4db3ede80b7c86ca95c54530d9",
     "src/research/data_v2.py": "3a8fcc42fe1f7649f2611bf240c690fd52436a3b7195d1dd0ca9e727bb298131",
     "src/research/embodied_candidate.py": "a1d0f319f235499a2e607071636ddcd091995bebedd6f99724f37ff6aeb8f527",
@@ -15997,6 +16070,8 @@
     "tests/test_d01_local_progress.py": "6e53ea038d1acbba0908680b3de92d2e3bd9f5ad6c0d8d12528600805d721104",
     "tests/test_d01_native_plan.py": "8d684f582139e26a5acf3cdd0cc3ec8fd3c53a3ae9e43cf9335034fa2f10a312",
     "tests/test_d01_native_runner.py": "4e750c8d8973e51389eefba16ea92d3cf944e3d5ef5d345128972dd05d471705",
+    "tests/test_d01_topology_transfer_plan.py": "980b226ee4e575ddb63d317be58323dc6455901dba4503701554e477669df250",
+    "tests/test_d01_topology_transfer_runner.py": "ddf60c86047eb0622f13f74881aac2b587059d28b3cb1da9b114bf7920b5a13f",
     "tests/test_d03_gain_diagnostic.py": "bec7bfbe85f8db282a027a10e87941a385b93d72668e95a5ff0adc514a1a723b",
     "tests/test_dashboard.py": "ba9ee183a4433c90b4c1d72f4ad02fceae0a45b1a012f67a84b9e01f1b1041f3",
     "tests/test_dashboard_acceleration_frontend.py": "1e3a3582edf7d710755878e966b41223e12cf335d740f767a0f7a28c355dffa1",
@@ -16076,7 +16151,7 @@
     "tests/test_external_review_integration.py": "877462fc7096a31dd1bf827d4460c558a3e96fa2f3e161388315dac95ddcacb8",
     "tests/test_external_snn_benchmark_contract.py": "d27f72bb968acc0c12788b3d10031de253d12f4b750db9657ba6f6abb17ec616",
     "tests/test_failed_protocol_recovery_regression.py": "7b174829457cb1f1c956692d21ccd6092dcd11bc42678cd250a3f19aee6f2637",
-    "tests/test_file_rendering.py": "611e7a5586687019ae053cd233d6340e107995b7ba4760790fca4fbeb62b1d84",
+    "tests/test_file_rendering.py": "190912219cae3193f7254c1f51d480688fb2d6cb6828ec641b8c69b044d79f8d",
     "tests/test_final_integration_20260911.py": "a9478b930a6a7d0d4e9dc299a45ccc755a5e2a66a878004fc8205891b724728f",
     "tests/test_followup_experiment_failures.py": "dfc56d72db50c2edf7d45b85b057de0171d02b85e8806d028d3621cfc7411f67",
     "tests/test_frozen_environment_backend_adapter.py": "8e60a3c2ee1b3380e7b1208bbc4779ca9b894c95ea5ed0e5e7add30f6a62009f",
@@ -16128,6 +16203,7 @@
     "tests/test_msba_variable_dimensions.py": "eb4188aac6ca546d07b766048d04dcce033d6b6836e552f33b5a619d9f5a89d4",
     "tests/test_multistep_world_model.py": "29e7213d9a9cdb0477b32268ce9a8e6a305b8023189b52cf2ecfef7ea061baa6",
     "tests/test_native_hidden_preview.py": "86e70c1ad56f4d62eb8f62cd5d3a421601ccf2e994c301cf8b23299c9d9d661d",
+    "tests/test_native_hidden_topology.py": "404352ef0dc89d41b978e10b49e2a3f6aca29b790d27b0b92911f9d9ec58d879",
     "tests/test_native_logic_gate.py": "bcb211710370f7b939ef63dafc18695bb805ac69437859947ffdc7493ba2713c",
     "tests/test_native_plasticity_scope.py": "ff24d43b6f972274ce2f6d5c71a1e8edb9608f5d89f03510c15d75e2ee69b159",
     "tests/test_network.py": "cdfdfea506e9bafd435d3c4c3994204729ec2b7b488c60724846fea7fd71e98f",
