@@ -883,14 +883,15 @@ def load_config(
     # Experience is opt-in. Preserve explicit configuration and reject truthy
     # strings so an invalid profile cannot accidentally activate host sensors.
     if "experience" in raw_dict:
-        experience = raw_dict["experience"]
-        if not isinstance(experience, dict):
+        experience_value = raw_dict["experience"]
+        if not isinstance(experience_value, dict):
             raise ValueError("experience section must be a dictionary")
+        experience = cast(dict[str, Any], experience_value)
         if not isinstance(experience.get("enabled", False), bool):
             raise ValueError("experience.enabled must be a boolean")
-        memory = experience.get("memory", {})
-        if not isinstance(memory, dict) or not isinstance(
-            memory.get("enabled", False), bool
+        memory_value = experience.get("memory", {})
+        if not isinstance(memory_value, dict) or not isinstance(
+            cast(dict[str, Any], memory_value).get("enabled", False), bool
         ):
             raise ValueError(
                 "experience.memory must be a dictionary with boolean enabled"
