@@ -10,6 +10,8 @@ let lastPayload = null;
 let lastSlowAt = 0;
 let slowResults = null;
 let refreshing = false;
+let gateRefreshing = false;
+let lastGateReceipt = null;
 
 function runtimeState(status) {
   return status?.status || status?.runtime?.state || status?.runtime?.controller_state || "unknown";
@@ -28,6 +30,46 @@ function ageLabel() {
 }
 
 /** The footer already exists in the HTML — just query it. */
+function gateAgeLabel() {
+  if (lastGateReceipt?.error) return "nicht verfügbar";
+  const observed = lastGateReceipt?.observedAt;
+  if (!observed) return "unbekannt";
+  const seconds = Math.max(0, Math.floor((Date.now() - observed) / 1000));
+  return seconds > 30 ? `veraltet ${seconds}s` : `${seconds}s`;
+}
+
+function renderGateAge(bar) {
+  const age = gateAgeLabel();
+  set(bar, "gate-age", age, /veraltet|nicht verfügbar|unbekannt/.test(age) ? "pending" : null);
+}
+
+function publishStatus() {
+  if (!lastPayload) return;
+  const receipt = lastGateReceipt;
+  window.dispatchEvent(new CustomEvent("mhrn:global-status", { detail: {
+    ...lastPayload, gate: receipt?.value ?? null, gateObservedAt: receipt?.observedAt ?? 0,
+    failures: [...lastPayload.failures, ...(receipt?.error ? [receipt.error] : [])],
+  } }));
+}
+
+function refreshVerification(bar) {
+  if (gateRefreshing) return;
+  gateRefreshing = true;
+  const maxAge = isPollVisible("#mhrn-beginner-status-ci") ? 3000 : 15000;
+  fetchSharedGateStatus(maxAge).then(receipt => {
+    const changed = receipt !== lastGateReceipt;
+    lastGateReceipt = receipt;
+    renderVerificationFooter(bar, receipt.value, receipt.observedAt, receipt.error);
+    renderGateAge(bar);
+    if (changed) publishStatus();
+  }).catch(error => {
+    lastGateReceipt = {value: null, observedAt: 0, error: String(error)};
+    renderVerificationFooter(bar, null, 0, lastGateReceipt.error);
+    renderGateAge(bar);
+    publishStatus();
+  }).finally(() => { gateRefreshing = false; });
+}
+
 function getBar() {
   return document.getElementById("mhrn-global-status");
 }
@@ -57,10 +99,10 @@ export function renderVerificationFooter(bar, gate, observedAt, error = null) {
   if (localSegment) localSegment.title = localOK
     ? `Lokale QA (kein Hosted-CI): ${format(audited.passed)} bestanden, ${format(audited.skipped)} übersprungen; ${format(audited.required_nodes_passed)}/${format(audited.required_nodes_total)} erforderliche Testknoten; lokale A-Kriterien ${format(audited.local_gate_a_criteria_passed)}/${format(audited.local_gate_a_criteria_total)}. Geprüfter Commit ${audited.tested_commit || "–"}; Quellbaum stimmt überein.`
     : `Lokaler Prüfnachweis nicht bestätigt: ${audited?.reason || error || "noch nicht verfügbar"}`;
-  set(bar, "ci", ci.sourceStatus === "passed" ? "bestätigt" : ci.sourceStatus === "stale" ? "veraltet" : "offen", ci.sourceStatus === "passed" ? "ok" : "pending");
+  set(bar, "ci", error ? "nicht verfügbar" : ci.sourceStatus === "passed" ? "bestätigt" : ci.sourceStatus === "stale" ? "veraltet" : "offen", ci.sourceStatus === "passed" ? "ok" : "pending");
   const ciSegment = bar.querySelector('[data-gs-wrap="ci"]');
   if (ciSegment) ciSegment.title = `Unabhängige Hosted-CI: ${ci.sourceStatus}; geprüfter SHA ${ci.testedCommit || "–"}; aktueller HEAD ${gate?.source_freeze?.current_commit || "–"}; HEAD-CI ${ci.headStatus}. Lokale Prüfungen sind kein CI-Ersatz.`;
-  set(bar, "gate", `A ${count("gate_a")} · B ${count("gate_b")} · C ${count("gate_c")}`, gateState === "passed" ? "ok" : gateState === "failed" || gateState === "blocked" ? "failed" : "pending");
+  set(bar, "gate", error ? "nicht verfügbar" : `A ${count("gate_a")} · B ${count("gate_b")} · C ${count("gate_c")}`, gateState === "passed" && !error ? "ok" : gateState === "failed" || gateState === "blocked" ? "failed" : "pending");
   const gateSegment = bar.querySelector('[data-gs-wrap="gate"]');
   if (gateSegment) gateSegment.title = `Kanonische Gates: ${gateState}; letzte erfolgreiche Abfrage ${observedAt ? new Date(observedAt).toLocaleTimeString("de-DE") : "nicht vorhanden"}. ${error ? `Fehler: ${error}` : "Gate-Status setzt unabhängige CI voraus."}`;
   const release = gate?.release_readiness;
@@ -80,17 +122,15 @@ async function refresh() {
   const slow = !slowResults || Date.now() - lastSlowAt >= 15000
     ? Promise.allSettled([apiGet("/api/integration/status")]).then(results => { slowResults = results; lastSlowAt = Date.now(); return results; })
     : Promise.resolve(slowResults);
-  // Only the visible Beginner gate summary needs promptly refreshed gate
-  // state; every other workspace retains the slow 15s shared receipt cadence.
-  const gateProbe = fetchSharedGateStatus(isPollVisible("#mhrn-beginner-status-ci") ? 3000 : 15000);
-  const [[statusResult, modeResult], [integrationResult], gateReceipt] = await Promise.all([fast, slow, gateProbe]);
+  // Verification has its own request/age. A slow gate cannot block runtime ticks.
+  refreshVerification(bar);
+  const [[statusResult, modeResult], [integrationResult]] = await Promise.all([fast, slow]);
   const status = statusResult.status === "fulfilled" ? statusResult.value : null;
   const integration = integrationResult.status === "fulfilled" ? integrationResult.value : null;
-  const gate = gateReceipt.value;
   const mode = modeResult.status === "fulfilled" ? modeResult.value : null;
   if (statusResult.status === "fulfilled") lastRefreshAt = Date.now();
-  lastPayload = { status, integration, gate, mode, gateObservedAt: gateReceipt.observedAt,
-    failures: [...[statusResult, integrationResult, modeResult].filter((r) => r.status === "rejected").map((r) => String(r.reason?.message || r.reason)), ...(gateReceipt.error ? [gateReceipt.error] : [])] };
+  lastPayload = { status, integration, mode,
+    failures: [statusResult, integrationResult, modeResult].filter((r) => r.status === "rejected").map((r) => String(r.reason?.message || r.reason)) };
 
   // Update footer status-pill + tick
   const statusEl = document.getElementById("system-status");
@@ -102,9 +142,9 @@ async function refresh() {
   const tickEl = document.getElementById("footer-runtime-tick");
   if (tickEl) tickEl.textContent = runtimeTick(status);
 
-  // Update footer CI / Gate / Age
-  renderVerificationFooter(bar, gate, gateReceipt.observedAt, gateReceipt.error);
+  // Runtime age and gate age refer to independent successful reads.
   set(bar, "age", ageLabel());
+  renderGateAge(bar);
 
   // Update mode badge (top-right)
   const modeBadge = document.getElementById("mhrn-mode-badge");
@@ -128,7 +168,7 @@ async function refresh() {
     if (expSeg) expSeg.dataset.active = String(Boolean(currentMode && currentMode !== "operator"));
   }
 
-  window.dispatchEvent(new CustomEvent("mhrn:global-status", { detail: lastPayload }));
+  publishStatus();
   } finally { refreshing = false; }
 }
 
@@ -136,6 +176,7 @@ function tickAge() {
   const bar = getBar();
   if (!bar) return;
   set(bar, "age", ageLabel());
+  renderGateAge(bar);
 }
 
 export function initStatusBar() {
