@@ -1110,16 +1110,24 @@ def _claim_coverage(repo_root: Path, registry: ResearchRegistry) -> ClaimCoverag
     directory = repo_root / "research" / "registry" / "evidence"
     retired: set[str] = set()
     try:
-        retired_records = json.loads(
+        retired_raw: object = json.loads(
             (directory / "retired_ids.json").read_text(encoding="utf-8")
         )
-        retired = {
-            entry["evidence_id"]
-            for entry in retired_records.get("retired_evidence_ids", [])
-            if isinstance(entry, dict) and isinstance(entry.get("evidence_id"), str)
-        }
-    except (OSError, ValueError, AttributeError):
+        retired_records = (
+            cast(dict[str, object], retired_raw)
+            if isinstance(retired_raw, dict)
+            else {}
+        )
+        entries = retired_records.get("retired_evidence_ids")
+        if isinstance(entries, list):
+            for entry in cast(list[object], entries):
+                if isinstance(entry, dict):
+                    eid = cast(dict[str, object], entry).get("evidence_id")
+                    if isinstance(eid, str):
+                        retired.add(eid)
+    except (OSError, ValueError):
         pass
+
     linked_claims: set[str] = set()
     linked_records: set[str] = set()
     stochastic_claims: set[str] = set()
@@ -1127,27 +1135,27 @@ def _claim_coverage(repo_root: Path, registry: ResearchRegistry) -> ClaimCoverag
     for claim in registry.claims.values():
         for evidence_id in claim.evidence:
             if (
-                not isinstance(evidence_id, str)
-                or not evidence_id.startswith("EVID-")
+                not evidence_id.startswith("EVID-")
                 or not evidence_id.replace("-", "").isalnum()
                 or evidence_id in retired
             ):
                 continue
             try:
-                evidence = json.loads(
+                raw_evidence: object = json.loads(
                     (directory / f"{evidence_id}.json").read_text(encoding="utf-8")
                 )
             except (OSError, ValueError):
                 continue
-            if not isinstance(evidence, dict):
+            if not isinstance(raw_evidence, dict):
                 continue
+            evidence = cast(dict[str, object], raw_evidence)
             validity = evidence.get("experiment_validity")
             if (
                 evidence.get("evidence_id") != evidence_id
                 or evidence.get("claim_id") != claim.id
-                or evidence.get("status") not in {"supports", "refutes", "inconclusive"}
+                or evidence.get("status") not in ("supports", "refutes", "inconclusive")
                 or not isinstance(validity, dict)
-                or validity.get("valid") is not True
+                or cast(dict[str, object], validity).get("valid") is not True
             ):
                 continue
             linked_claims.add(claim.id)
@@ -1157,7 +1165,10 @@ def _claim_coverage(repo_root: Path, registry: ResearchRegistry) -> ClaimCoverag
             verification = evidence.get("verification")
             if (
                 isinstance(verification, dict)
-                and verification.get("independent_authorship_replication") is True
+                and cast(dict[str, object], verification).get(
+                    "independent_authorship_replication"
+                )
+                is True
             ):
                 independent_claims.add(claim.id)
     return {
