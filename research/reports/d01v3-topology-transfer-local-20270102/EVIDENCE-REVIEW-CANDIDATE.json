@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "kind": "LOCAL_EVIDENCE_REVIEW_CANDIDATE_NOT_EVID",
+  "experiment_id": "EXP-LOCAL-D01V3-TOPOLOGY-20270102",
+  "research_question": "RQ-LOGIC-001",
+  "related_question": "RQ-LOGIC-002",
+  "review_state": "AI_TECHNICAL_VERIFIED_HUMAN_REVIEW_PENDING",
+  "evidence_id": null,
+  "evidence_promoted": false,
+  "external_independent_authorship_replication": false,
+  "source_commit": "21a367ced3f65f9984f39b891a15b4e2fd44d248",
+  "freeze_sha256": "b750e41f50964b085620753df85282b7f0bc07a3915627e8ed721f7db8ffdbd8",
+  "analysis_sha256": "17d5646963ab8a4cb524fcfbdd801b9e2496b3707140875dfd3782055706c9dd",
+  "recount_sha256": "470dffe7d4bcb6ea8d4a268d856f7360b43770dfdf5e995868aa7234bd3bd268",
+  "arms": 720,
+  "episodes": 299520,
+  "all_primary_requirements_met": false,
+  "primary_threshold_failure": [
+    {
+      "condition": "learn",
+      "correct": 36,
+      "covered": 36,
+      "seed": 41308,
+      "split": "A",
+      "task": "AND",
+      "trials": 48,
+      "variant": "original/output_only"
+    }
+  ],
+  "primary_holm_p": {
+    "learning-off": 0.0009765625,
+    "random-label": 0.0009765625,
+    "yoked": 0.0009765625,
+    "zero": 0.0009765625
+  },
+  "secondary_holm_p": {
+    "original_vs_random": 0.00146484375,
+    "random_all_vs_output_two_sided": 1.0,
+    "strong_B_learning-off": 0.00146484375,
+    "strong_B_random-label": 0.00146484375,
+    "strong_B_yoked": 0.00146484375,
+    "strong_B_zero": 0.00146484375
+  },
+  "reviewer": null,
+  "decision": null
+}

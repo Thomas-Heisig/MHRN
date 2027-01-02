@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "kind": "BOUNDED_RQ_ANSWER_SYNTHESIS_NOT_NEW_EVID",
+  "source_commit_before_answers": "7fca30762b1b0c83af926d500f8d3cba2332aee4",
+  "answers": [
+    {
+      "rq": "RQ-LOGIC-001",
+      "answer": "D01-V2: AND/OR/XOR je 576/576. D01-V3 mit 12 neuen Seeds: A und stärkerer Holdout B je AND 564/576, OR/XOR 576/576; AND-Seed 41308 nur 36/48. Gesamtprimärkriterium verfehlt; XOR alle vier Kontrollen Holm-p 0,00097656 (A), 0,00146484 (B). Begrenzter Transfer einer vorstrukturierten Architektur, keine autonome Merkmalsbildung.",
+      "basis": "ai_verified_data_human_review_pending",
+      "source_files": [
+        {
+          "path": "research/reports/d01v2-factorial-local-20270102/original-run/analysis.json",
+          "sha256": "ae39350d5901e55ab9212d0ad0068e03b04dc515dc80b39fb7415a6b2f14d095"
+        },
+        {
+          "path": "research/reports/d01v2-factorial-local-20270102/original-run/frozen.json",
+          "sha256": "18d3f785e3d7a2c9dbca92f02b2c3566c9b682287f043c87adf4551357fb51cb"
+        },
+        {
+          "path": "research/reports/d01v2-factorial-local-20270102/D01V2-RECOUNT-20270102.json",
+          "sha256": "7ff93c0a21bed960be799b69cff340aa1898ce635182e6a152c4a230133b5d47"
+        },
+        {
+          "path": "research/reports/d01v2-factorial-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+          "sha256": "9b7e35ab83c4870c4aee629d35711d2255188d077d18d41abae0d33f806169b1"
+        },
+        {
+          "path": "research/reports/d01v2-factorial-local-20270102/EVIDENCE-REVIEW-CANDIDATE.json",
+          "sha256": "1df86288db22ed4ad0e5daabec94fbab506c006588592dd512f82db834b312f2"
+        },
+        {
+          "path": "research/reports/d01-v2-factorial-proposal-20270102/PLAN.md",
+          "sha256": "18bb4c72991d208e5b1d663632d088c6175d7940c8f3f245ada1b8442d48b5b4"
+        },
+        {
+          "path": "research/reports/d01v3-topology-transfer-local-20270102/original-run/analysis.json",
+          "sha256": "17d5646963ab8a4cb524fcfbdd801b9e2496b3707140875dfd3782055706c9dd"
+        },
+        {
+          "path": "research/reports/d01v3-topology-transfer-local-20270102/D01V3-RECOUNT-20270102.json",
+          "sha256": "470dffe7d4bcb6ea8d4a268d856f7360b43770dfdf5e995868aa7234bd3bd268"
+        },
+        {
+          "path": "research/reports/d01v3-topology-transfer-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+          "sha256": "bec14e60b8a83ae82f7ac4399865bf6fb19a25fe4727ba228d0f20f56a7aedef"
+        },
+        {
+          "path": "research/reports/d01v3-topology-transfer-local-20270102/EVIDENCE-REVIEW-CANDIDATE.json",
+          "sha256": "3b25414e45223cb1d7ee5d5cb629de9f4e2c446ba6b53504daa889d82c5481e3"
+        }
+      ],
+      "limit": "Neue Reizrealisierungen bekannter Wahrheitstabellen, feste Koinzidenztopologie, lokales belohnungsmoduliertes CPU-Lernen. Kein positives V3-Gesamturteil, keine autonome Struktur, keine externe Replikation oder EVID. Menschliche Review offen."
+    },
+    {
+      "rq": "RQ-LOGIC-002",
+      "answer": "D01-V2: Ausgabekanten-Plastizität positiv (Holm-p 0,00048828), Tie-Penalty allein ohne Vorteil (p=1). V3: XOR Original/output-only 576/576 vs gradgleich zufällig 1/576 (A; Holm-p 0,00146484); Original/all 12/576 deskriptiv. Random/all vs Random/output-only nicht unterschieden (p=1). Keine allgemeine Topologieüberlegenheit.",
+      "basis": "ai_verified_data_human_review_pending",
+      "source_files": [
+        {
+          "path": "research/reports/d01v2-factorial-local-20270102/original-run/analysis.json",
+          "sha256": "ae39350d5901e55ab9212d0ad0068e03b04dc515dc80b39fb7415a6b2f14d095"
+        },
+        {
+          "path": "research/reports/d01v2-factorial-local-20270102/original-run/frozen.json",
+          "sha256": "18d3f785e3d7a2c9dbca92f02b2c3566c9b682287f043c87adf4551357fb51cb"
+        },
+        {
+          "path": "research/reports/d01v2-factorial-local-20270102/D01V2-RECOUNT-20270102.json",
+          "sha256": "7ff93c0a21bed960be799b69cff340aa1898ce635182e6a152c4a230133b5d47"
+        },
+        {
+          "path": "research/reports/d01v2-factorial-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+          "sha256": "9b7e35ab83c4870c4aee629d35711d2255188d077d18d41abae0d33f806169b1"
+        },
+        {
+          "path": "research/reports/d01v2-factorial-local-20270102/EVIDENCE-REVIEW-CANDIDATE.json",
+          "sha256": "1df86288db22ed4ad0e5daabec94fbab506c006588592dd512f82db834b312f2"
+        },
+        {
+          "path": "research/reports/d01-v2-factorial-proposal-20270102/PLAN.md",
+          "sha256": "18bb4c72991d208e5b1d663632d088c6175d7940c8f3f245ada1b8442d48b5b4"
+        },
+        {
+          "path": "research/reports/d01v3-topology-transfer-local-20270102/original-run/analysis.json",
+          "sha256": "17d5646963ab8a4cb524fcfbdd801b9e2496b3707140875dfd3782055706c9dd"
+        },
+        {
+          "path": "research/reports/d01v3-topology-transfer-local-20270102/D01V3-RECOUNT-20270102.json",
+          "sha256": "470dffe7d4bcb6ea8d4a268d856f7360b43770dfdf5e995868aa7234bd3bd268"
+        },
+        {
+          "path": "research/reports/d01v3-topology-transfer-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+          "sha256": "bec14e60b8a83ae82f7ac4399865bf6fb19a25fe4727ba228d0f20f56a7aedef"
+        },
+        {
+          "path": "research/reports/d01v3-topology-transfer-local-20270102/EVIDENCE-REVIEW-CANDIDATE.json",
+          "sha256": "3b25414e45223cb1d7ee5d5cb629de9f4e2c446ba6b53504daa889d82c5481e3"
+        }
+      ],
+      "limit": "V2 und V3 getrennte Designs; V3 vergleicht feste Topologien und hält Tie-Policy konstant. Keine kausale Zerlegung einzelner Motive oder allgemeine Maskenwirkung. Menschliche Review/EVID offen."
+    }
+  ],
+  "evidence_promoted": false,
+  "supersedes_bundle": {
+    "path": "research/reports/d01v2-factorial-local-20270102/ANSWER-SOURCES.json",
+    "sha256": "5b1fcfa9792b58d2177f88288c20677c357b5c2420effc201971520adc945366"
+  }
+}
