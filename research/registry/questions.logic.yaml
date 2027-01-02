@@ -12,9 +12,9 @@
   evidence: []
   status: in_progress
   answer:
-    current: 'V4a AND/OR/XOR 576/576 A/B; V8 mit Ausfallprofil 1.728/1.728, V9 mit Spike-Replay 1.692/1.728 (negativer Verbund). V10 mit vorher beobachteten nativen Spikes und zeitlich ausstehenden Ereignissen: 1.728/1.728 XOR, 12/12 Seeds, alle vorab festgelegten Kriterien erfüllt.'
+    current: 'V4a AND/OR/XOR 576/576 A/B; V10 XOR 1.728/1.728 mit explizitem Gain. V11 externe gelernte Gain-Auswahl: 1.689/1.728 (97,74 %), Oracle 1.692/1.728; Kontraste gegen blind/off/shuffle erfüllt, Gesamtverbund negativ wegen Seed 43501 A/B je 36/48.'
     confidence: low
-    limitations: 'V10 ein durchgehender nativer 15-Tick-Lauf je Episode, 75.264 Signaltransaktionen; kein Replay innerhalb der Episode, explizite Gain-Regel und entworfene Merkmale, externer Reward. Kein autonomes Gatter, gelernte Gain-Regel, durchgehender Zustand über Episoden, beliebige Topologie, CUDA, Human Review, neuer EVID oder externe Replikation. Quellen: research/reports/rq-logic-v10-bounded-20270102/ANSWER-SOURCES.json.'
+    limitations: 'V11 12 Seeds, 322.560 native Ticks, externer gelernter Gain und vorstrukturierter kalibrierter Readout. Seed43501 auch mit Oracle stumme Ausgaben trotz vier korrekter Hidden-Spikes; Seed43502 drei zusätzliche Fehler mit niedrigerem Gain bei Kontext 2. Keine autonome Funktion, endogene Gain-Regel, CUDA, Human Review, neue EVID oder Replikation. Quellen: research/reports/rq-logic-v11-bounded-20270102/ANSWER-SOURCES.json.'
   created: '2027-01-02'
   updated: '2027-01-02'
 - id: RQ-LOGIC-002
@@ -33,8 +33,8 @@
   evidence: []
   status: in_progress
   answer:
-    current: 'V2 Ausgabekanten-Plastizität positiv, Tie-Penalty allein ohne Vorteil, V5 Aktivitäts-Credit ohne Vorteil. V10 kontinuierliche Signal-Gain-Regel plus native Output-Rewards: 1.728/1.728, drei Negativkontrollen je 0/1.728. V9 36 Stille-Fehler, nicht revidiert.'
+    current: 'V2 Outputkanten-Plastizität positiv, Tie-Penalty allein ohne Vorteil; V5 Aktivitäts-Credit ohne Vorteil. V10 1.728/1.728 XOR, drei Negativkontrollen je 0/1.728. V11 externe gelernte Gain-Tabelle 1.689/1.728, Kontraste positiv, Komposit negativ.'
     confidence: low
-    limitations: 'V10 kein isolierter Creditvergleich und keine gelernte Gain-Regel; engineered XOR-Netz, 895.162 native Updates exakt nachgerechnet. Kein autonomes System, CUDA, Human Review oder EVID. Quellen: research/reports/rq-logic-v10-bounded-20270102/ANSWER-SOURCES.json.'
+    limitations: 'V11 kein isolierter Credit- oder Tie-Penalty-Vergleich; 139.997 native Gewichtsänderungen in Kalibrierung, eingefrorene Gewichte in Probes/Holdout. Externe skalare Rückmeldung und entworfene Topologie, kein autonomes System, CUDA, Human Review oder EVID. Quellen: research/reports/rq-logic-v11-bounded-20270102/ANSWER-SOURCES.json.'
   created: '2027-01-02'
   updated: '2027-01-02'
