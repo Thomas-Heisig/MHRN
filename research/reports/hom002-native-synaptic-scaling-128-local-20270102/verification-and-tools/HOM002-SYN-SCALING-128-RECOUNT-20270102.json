@@ -1,0 +1,35 @@
+{
+  "all_primary_requirements_met": true,
+  "analysis_sha256": "8d2e07c7a412609fbae0c2f62aeab44854a549f7bf21a66de3e770b8098cd420",
+  "classification": "AI_TECHNICAL_DATA_RECOUNT_NOT_EVID",
+  "comparisons": {
+    "off_fixed": {
+      "mean_control_error": 9.766589506172838,
+      "mean_gain_hz": 7.308063271604938,
+      "mean_live_error": 2.4585262345679006,
+      "p_holm": 0.00048828125,
+      "p_one_sided_exact_signflip": 0.000244140625,
+      "paired_seed_n": 12,
+      "relative_reduction": 0.7482717756270987
+    },
+    "open_yoked": {
+      "mean_control_error": 6.125578703703703,
+      "mean_gain_hz": 3.6670524691358026,
+      "mean_live_error": 2.4585262345679006,
+      "p_holm": 0.00048828125,
+      "p_one_sided_exact_signflip": 0.000244140625,
+      "paired_seed_n": 12,
+      "relative_reduction": 0.5986458825381831
+    }
+  },
+  "complete_arms": 36,
+  "evidence_promoted": false,
+  "freeze_sha256": "f84d9839be299d7f7ec474ac698cdd898cf173f2466c5240da14e00a23ae65cc",
+  "independent_raw_recount": true,
+  "native_ticks": 64800,
+  "non_silence_all_closed_seeds": true,
+  "source_commit": "d5a16b078eb85cb21cf99ac7d7a68476adc10efc",
+  "total_spikes": 236299,
+  "weight_rows": 248832,
+  "windows": 648
+}
