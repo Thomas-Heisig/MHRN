@@ -6,6 +6,7 @@ from __future__ import annotations
 import copy
 import subprocess
 import sys
+import zipfile
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, cast
@@ -20,8 +21,41 @@ from src.research import a0_comparison_local as local
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def test_exact_plan_and_552_cpu_arms() -> None:
-    arms = a0.reviewed_arms(ROOT)
+def test_exact_plan_and_552_cpu_arms(tmp_path: Path) -> None:
+    # The historical protocol is immutable, whereas the research register evolves.
+    # Test the original reviewed bytes, never relax the live execution binding.
+    package = ROOT / a0.PACKAGE_PATH
+    payload = a0.decode(package.read_bytes())
+    frozen = tmp_path / a0.PACKAGE_PATH
+    frozen.parent.mkdir(parents=True)
+    frozen.write_bytes(package.read_bytes())
+    sources = payload["source"]["files"]
+    with zipfile.ZipFile(
+        ROOT / "tests/verification/a0-reviewed-source-v1.zip"
+    ) as archive:
+        assert set(archive.namelist()) == set(sources)
+        for name, binding in sources.items():
+            target = tmp_path / name
+            assert target.resolve().is_relative_to(tmp_path.resolve())
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(archive.read(name))
+            assert a0.file_digest(target) == binding["main_sha256"]
+    arms = a0.reviewed_arms(tmp_path)
+    # A changed live source must still reject the old research authorization.
+    divergences = [
+        name
+        for name, binding in sources.items()
+        if a0.file_digest(ROOT / name) != binding["main_sha256"]
+    ]
+    if divergences:
+        with pytest.raises(ValueError, match="review-bound source changed"):
+            a0.reviewed_arms(ROOT)
+    else:
+        assert arms == a0.reviewed_arms(ROOT)
+    changed = tmp_path / next(iter(sources))
+    changed.write_bytes(changed.read_bytes() + b"\n")
+    with pytest.raises(ValueError, match="review-bound source changed"):
+        a0.reviewed_arms(tmp_path)
     assert len(arms) == 552 and len({arm.arm_id for arm in arms}) == 552
     assert {arm.seed for arm in arms} == set(a0.SEEDS)
     assert len([arm for arm in arms if arm.path == "playground_cpu"]) == 336
