@@ -1,3 +1,4 @@
+import { refreshRuntimeAfterCommand } from "./runtime-status.js";
 /**
  * MHRN Operator Console — ES Module
  *
@@ -152,11 +153,13 @@ export class OperatorAPI {
    */
   static async sendCommand(command, params = {}) {
     const body = { command, ...params };
-    return this.fetchJSON('/api/control', {
+    const result = await this.fetchJSON('/api/control', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(body),
     });
+    await refreshRuntimeAfterCommand();
+    return result;
   }
 
   /**

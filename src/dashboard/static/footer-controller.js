@@ -7,6 +7,7 @@
 import { readJson } from "./api-client.js";
 
 import { dashboardStore } from "./state-store.js";
+import { refreshRuntimeAfterCommand } from "./runtime-status.js";
 
 const COMMANDS = {
   "footer-runtime-start": "start",
@@ -106,15 +107,10 @@ async function execute(id) {
     if (command === "start") await ensureResponsiveStart();
     const result = await control(command);
     const runtime = result.runtime || {};
-    const state = String(runtime.controller_state || runtime.status || command);
-    setText("footer-runtime-state-value", state);
-    const ss = byId("system-status");
-    if (ss) {
-      ss.textContent = state;
-      ss.dataset.state = /failed|blocked|error/.test(state) ? "failed" : /stale|pending|unknown/.test(state) ? "pending" : /passed|running|idle|operator|debug/.test(state) ? "ok" : "neutral";
-    }
+    const state = String(runtime.controller_state || runtime.state || runtime.status || "acknowledged");
     feedback(`${command} bestätigt · ${state}`, "success");
-    await dashboardStore.refresh();
+    await refreshRuntimeAfterCommand();
+    void dashboardStore.refresh();
   } catch (error) {
     feedback(`${command} fehlgeschlagen: ${error.message}`, "error");
   } finally {
@@ -125,17 +121,6 @@ async function execute(id) {
 
 function render(state) {
   ensureControls();
-  const runtime = state?.runtime || {};
-  setText("footer-runtime-state-value", runtime.controller_state || runtime.status || state?.status || "unknown");
-  if (!byId("footer-runtime-state-value")) {
-    const ss = byId("system-status");
-    if (ss) {
-      const state2 = String(runtime.controller_state || runtime.status || state?.status || "unknown");
-      ss.textContent = state2;
-      ss.dataset.state = /failed|blocked|error/.test(state2) ? "failed" : /stale|pending|unknown/.test(state2) ? "pending" : /passed|running|idle|operator|debug/.test(state2) ? "ok" : "neutral";
-    }
-  }
-  setText("footer-runtime-tick", runtime.tick ?? state?.system?.tick ?? "—");
   const mode = state?.experiment_state?.current_mode || state?.experiment_state?.mode;
   if (mode) setText("footer-mode-value", mode);
   if (!commandInFlight && lastFeedbackKind === "working") feedback("bereit", "idle");

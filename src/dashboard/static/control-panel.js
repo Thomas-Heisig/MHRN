@@ -1,3 +1,4 @@
+import { refreshRuntimeAfterCommand } from "./runtime-status.js";
 /**
  * MHRN Control Panel — ES Module
  *
@@ -163,11 +164,13 @@ export class ControlAPI {
    * @returns {Promise<Object>} Command result
    */
   static async executeCommand(command, params = {}) {
-    return this.fetchJSON('/api/control', {
+    const result = await this.fetchJSON('/api/control', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ command, ...params }),
     });
+    await refreshRuntimeAfterCommand();
+    return result;
   }
 
   /**

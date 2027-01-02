@@ -418,7 +418,6 @@ function renderStatus(state) {
   }
 
   // Status badge
-  const statusEl = $('system-status');
   setText('footer-version', data.version || 'unknown');
   const network = data.network || {};
   const neuronCount = network.neuron_count ?? system.neurons;
@@ -435,11 +434,6 @@ function renderStatus(state) {
   setText('footer-spikes-value', spikes == null ? '—' : formatNumber(spikes));
   setText('footer-pressure-value', pressure == null ? '—' : `${Math.min(100, pressure * 100).toFixed(1)}%`);
   renderExperimentRunFooter();
-  if (statusEl) {
-    statusEl.textContent = `${data.status || 'idle'}`;
-    statusEl.dataset.state = data.status === 'idle' || data.status === 'running' ? 'ok' : 'pending';
-  }
-
   // Integration status badges (dashboard tab)
   refreshIntegrationStatus();
 
@@ -2276,11 +2270,11 @@ function setupAutoRefreshToggle() {
       clearInterval(heatmapInterval);
       refreshInterval = null;
       heatmapInterval = null;
-      statusEl.textContent += ' (paused)';
+      statusEl.title = 'Legacy metrics polling paused; global runtime receipt remains live.';
     } else {
       refreshInterval = setInterval(refreshStatus, pollInterval(3000));
       heatmapInterval = setInterval(heatmapPoll, pollInterval(5000));
-      statusEl.textContent = statusEl.textContent.replace(' (paused)', '');
+      statusEl.title = 'Legacy metrics polling resumed; global runtime receipt remains live.';
     }
   });
 }

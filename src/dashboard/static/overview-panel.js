@@ -140,12 +140,7 @@ function renderSystemMetrics(state) {
     setText('synapses-pruned', formatNumber(selfOrg.synapses_pruned));
   }
 
-  const statusEl = $('system-status');
-  if (statusEl) {
-    statusEl.textContent = `${data.status || 'idle'}`;
-    statusEl.dataset.state = data.status === 'idle' || data.status === 'running' ? 'ok' : 'pending';
-  }
-  setText('overview-system-status', data.status || 'idle');
+
 }
 
 /**
@@ -385,11 +380,9 @@ export function renderOverviewCommandCenter(state) {
   const scientific = gate.scientific_gate?.overall || gate.overall || 'unknown';
   const ci = gate.ci_status?.status || 'unknown';
   const release = gate.release_readiness?.overall || 'not_ready';
-  const runtimeStatus = state.status || 'unknown';
   const healthStatus = health.overall || 'unknown';
   const mode = state.experiment_state?.current_mode || state.experiment_state?.mode || 'operator';
 
-  setOverviewStatus('overview-runtime-status', runtimeStatus, runtimeStatus);
   setOverviewStatus('overview-health-status', healthStatus, healthStatus === 'ok' ? 'passed' : healthStatus);
   setOverviewStatus('overview-scientific-status', scientific, scientific);
   setOverviewStatus('overview-ci-status', ci, ci);

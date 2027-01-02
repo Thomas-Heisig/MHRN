@@ -3,6 +3,7 @@ import { apiGet } from "../core/api.js";
 import { ciPresentation } from "../core/ci-presentation.js";
 import { isPollVisible } from "../core/polling-governor.js";
 import { fetchSharedGateStatus } from "../../state-store.js";
+import { currentRuntimeReceipt, fetchSharedRuntimeStatus, projectRuntime, RUNTIME_FRESH_MS } from "../../runtime-status.js";
 
 let timer = null;
 let lastRefreshAt = 0;
@@ -13,11 +14,25 @@ let refreshing = false;
 let gateRefreshing = false;
 let lastGateReceipt = null;
 
-function runtimeState(status) {
-  return status?.status || status?.runtime?.state || status?.runtime?.controller_state || "unknown";
-}
-function runtimeTick(status) {
-  return status?.system?.tick ?? status?.runtime?.tick ?? "unknown";
+// The global snapshot is the sole writer of the header and footer runtime fields.
+export function renderRuntimeStatus(receipt, now=Date.now()) {
+  const age = receipt?.observedAt ? now-receipt.observedAt : Infinity;
+  const stale = Boolean(receipt?.value && age>RUNTIME_FRESH_MS);
+  const status = stale ? null : receipt?.value;
+  const {state,tick}=projectRuntime(status);
+  const info = state==="unknown" ? (stale?"stale":"unknown") : state;
+  const source = receipt?.observedAt
+    ? `/api/status - received ${new Date(receipt.observedAt).toLocaleTimeString("de-DE")}; published snapshot tick${stale?" (stale)":""}`
+    : "/api/status - no current observation";
+  for(const id of ["system-status","overview-header-status","overview-system-status","overview-runtime-status","footer-runtime-state-value"]){
+    const node=document.getElementById(id);
+    if(node){node.textContent=info;node.title=source;node.dataset.state=info==="unknown"||info==="stale"?"pending":/failed|blocked|error|faulted/.test(info)?"failed":/running|idle|stopped|paused/.test(info)?"ok":"neutral";}
+  }
+  for(const id of ["footer-runtime-tick","overview-header-tick"]){
+    const node=document.getElementById(id);
+    if(node){node.textContent=tick??"unknown";node.title=source;}
+  }
+  return status;
 }
 function activeExperiment(mode) {
   const session = mode?.active_session;
@@ -111,12 +126,13 @@ export function renderVerificationFooter(bar, gate, observedAt, error = null) {
   if (releaseSegment) releaseSegment.title = release?.ready === true ? "Release-Reife bestätigt" : `Keine Release-Freigabe: ${(release?.blockers || []).join("; ") || "Prüfstand unbekannt"}`;
 }
 
-async function refresh() {
+async function refresh(force=true) {
   const bar = getBar();
   if (!bar || refreshing) return;
   refreshing = true;
   try {
-  const fast = Promise.allSettled([apiGet("/api/status"), apiGet("/api/experiment/mode")]);
+  const runtimeProbe=fetchSharedRuntimeStatus(force?0:1000);
+  const fast = Promise.allSettled([apiGet("/api/experiment/mode")]);
   // Gate and integration facts change more slowly than runtime ticks. A real
   // fresh probe every 15s, with no synthetic status in between.
   const slow = !slowResults || Date.now() - lastSlowAt >= 15000
@@ -124,24 +140,14 @@ async function refresh() {
     : Promise.resolve(slowResults);
   // Verification has its own request/age. A slow gate cannot block runtime ticks.
   refreshVerification(bar);
-  const [[statusResult, modeResult], [integrationResult]] = await Promise.all([fast, slow]);
-  const status = statusResult.status === "fulfilled" ? statusResult.value : null;
+  const [[modeResult], [integrationResult]] = await Promise.all([fast, slow, runtimeProbe]);
+  const current = currentRuntimeReceipt();
+  const status = renderRuntimeStatus(current);
   const integration = integrationResult.status === "fulfilled" ? integrationResult.value : null;
   const mode = modeResult.status === "fulfilled" ? modeResult.value : null;
-  if (statusResult.status === "fulfilled") lastRefreshAt = Date.now();
-  lastPayload = { status, integration, mode,
-    failures: [statusResult, integrationResult, modeResult].filter((r) => r.status === "rejected").map((r) => String(r.reason?.message || r.reason)) };
-
-  // Update footer status-pill + tick
-  const statusEl = document.getElementById("system-status");
-  if (statusEl) {
-    const state = runtimeState(status);
-    statusEl.textContent = state;
-    statusEl.dataset.state = /failed|blocked|error/.test(state) ? "failed" : /stale|pending|unknown/.test(state) ? "pending" : /passed|running|idle|operator|debug/.test(state) ? "ok" : "neutral";
-  }
-  const tickEl = document.getElementById("footer-runtime-tick");
-  if (tickEl) tickEl.textContent = runtimeTick(status);
-
+  lastRefreshAt = current.observedAt;
+  lastPayload = { status, statusObservedAt:current.observedAt, integration, mode,
+    failures: [...[integrationResult,modeResult].filter(r=>r.status==="rejected").map(r=>String(r.reason?.message||r.reason)),...(current.error?[current.error]:[])] };
   // Runtime age and gate age refer to independent successful reads.
   set(bar, "age", ageLabel());
   renderGateAge(bar);
@@ -172,7 +178,16 @@ async function refresh() {
   } finally { refreshing = false; }
 }
 
+function onRuntimeStatus({detail}) {
+  const status=renderRuntimeStatus(detail);
+  lastRefreshAt=detail.observedAt;
+  lastPayload={...(lastPayload||{integration:null,mode:null,failures:[]}),status,statusObservedAt:detail.observedAt};
+  const bar=getBar();if(bar)set(bar,"age",ageLabel());
+  publishStatus();
+}
 function tickAge() {
+  const current=currentRuntimeReceipt();
+  if(current.value && Date.now()-current.observedAt>RUNTIME_FRESH_MS && lastPayload?.status) onRuntimeStatus({detail:current});
   const bar = getBar();
   if (!bar) return;
   set(bar, "age", ageLabel());
@@ -180,8 +195,12 @@ function tickAge() {
 }
 
 export function initStatusBar() {
+  window.addEventListener("mhrn:runtime-status",onRuntimeStatus);
+  window.addEventListener("mhrn:route",()=>{ void fetchSharedRuntimeStatus(0); });
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden){tickAge();void fetchSharedRuntimeStatus(0);}});
+  onRuntimeStatus({detail:currentRuntimeReceipt()});
   refresh();
   if (timer) clearInterval(timer);
-  timer = setInterval(async () => { tickAge(); await refresh(); }, 3000);
+  timer = setInterval(async () => { tickAge(); void fetchSharedRuntimeStatus(); await refresh(false); }, 3000);
 }
 export { refresh as refreshStatusBar };

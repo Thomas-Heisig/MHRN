@@ -13,6 +13,7 @@
 "use strict";
 
 import { pollInterval, readJson } from "./api-client.js";
+import { fetchSharedRuntimeStatus, projectRuntime } from "./runtime-status.js";
 
 const POLL_INTERVAL_MS = pollInterval(3000);
 
@@ -90,7 +91,7 @@ export class DashboardStateStore {
       change_history: [],
       system: {},
       structural_errors: { errors: [] },
-      status: "idle",
+      status: "unknown",
       version: "unknown",
     };
     this.subscribers = [];
@@ -139,15 +140,15 @@ export class DashboardStateStore {
    */
   _updateFromStatus(payload) {
     const next = {
-      status: payload.status || this.state.status,
+      status: projectRuntime(payload).state,
       version: payload.version || this.state.version,
       system: payload.system || {},
       runtime: {
         ...(payload.runtime || {}),
-        tick: payload.system?.tick ?? this.state.runtime.tick,
+        tick: projectRuntime(payload).tick,
         neurons: payload.system?.neurons ?? this.state.runtime.neurons,
         synapses: payload.system?.synapses ?? this.state.runtime.synapses,
-        status: payload.status ?? this.state.runtime.status,
+        status: projectRuntime(payload).state,
       },
       network: payload.network || {},
       learning: payload.learning || {},
@@ -161,6 +162,7 @@ export class DashboardStateStore {
       health: payload.health || {},
       verification: payload.verification || {},
       gate: this.state.gate || {},
+      gate_observed_at: this.state.gate_observed_at ?? 0,
       research: this.state.research || {},
       experiment_state: payload.experiment_state || this.state.experiment_state || {},
       embodiment: payload.embodiment || {},
@@ -183,9 +185,9 @@ export class DashboardStateStore {
     if (this.fetching) return;
     this.fetching = true;
     try {
-      const statusRes = await fetch("/api/status", { cache: "no-store" });
-      if (!statusRes.ok) throw new Error(`HTTP ${statusRes.status}`);
-      const status = await readJson(statusRes);
+      const receipt = await fetchSharedRuntimeStatus();
+      if (!receipt.value) { this._updateFromStatus({}); throw new Error(receipt.error || "Status unavailable"); }
+      const status = receipt.value;
       this._updateFromStatus(status);
       this.lastError = null;
       // Do not wait for slow research/embodiment supplements to show live status.
@@ -248,6 +250,7 @@ export class DashboardStateStore {
         ]);
         this.state.gate = gateResult.status === "fulfilled" && gateResult.value.value
           ? gateResult.value.value : {};
+        this.state.gate_observed_at = gateResult.status === "fulfilled" ? gateResult.value.observedAt : 0;
         if (modeResult.status === "fulfilled" && modeResult.value.ok) {
           const modeData = await readJson(modeResult.value);
           this.state.experiment_state = {
