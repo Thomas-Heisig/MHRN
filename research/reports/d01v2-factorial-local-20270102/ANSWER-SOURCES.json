@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "kind": "BOUNDED_RQ_ANSWER_SYNTHESIS_NOT_NEW_EVID",
+  "source_commit_before_answers": "a2490836f01b6bdd59686b85a545154ad163bc99",
+  "answers": [
+    {
+      "rq": "RQ-LOGIC-001",
+      "answer": "D01-V2 erreicht im vorab fixierten nativen CPU-SNN für AND, OR und XOR jeweils 576/576 auf Holdout-Reizvarianten. Alle 36 Lerner-Seed-Arme 48/48; Off/Zero/Random-Labels jeweils 0; XOR-Yoked 96/576. Alle primären Abnahmekriterien erfüllt.",
+      "basis": "ai_verified_data_human_review_pending",
+      "source_files": [
+        {
+          "path": "research/reports/d01v2-factorial-local-20270102/original-run/analysis.json",
+          "sha256": "ae39350d5901e55ab9212d0ad0068e03b04dc515dc80b39fb7415a6b2f14d095"
+        },
+        {
+          "path": "research/reports/d01v2-factorial-local-20270102/original-run/frozen.json",
+          "sha256": "18d3f785e3d7a2c9dbca92f02b2c3566c9b682287f043c87adf4551357fb51cb"
+        },
+        {
+          "path": "research/reports/d01v2-factorial-local-20270102/D01V2-RECOUNT-20270102.json",
+          "sha256": "7ff93c0a21bed960be799b69cff340aa1898ce635182e6a152c4a230133b5d47"
+        },
+        {
+          "path": "research/reports/d01v2-factorial-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+          "sha256": "9b7e35ab83c4870c4aee629d35711d2255188d077d18d41abae0d33f806169b1"
+        },
+        {
+          "path": "research/reports/d01v2-factorial-local-20270102/EVIDENCE-REVIEW-CANDIDATE.json",
+          "sha256": "1df86288db22ed4ad0e5daabec94fbab506c006588592dd512f82db834b312f2"
+        },
+        {
+          "path": "research/reports/d01-v2-factorial-proposal-20270102/PLAN.md",
+          "sha256": "18bb4c72991d208e5b1d663632d088c6175d7940c8f3f245ada1b8442d48b5b4"
+        }
+      ]
+    },
+    {
+      "rq": "RQ-LOGIC-002",
+      "answer": "D01-V2: selektive Ausgabekanten-Plastizität erhöhte die XOR-Leistung, Holm-p 0,00048828125; nur Ausgabekanten ergaben in beiden Tie-Varianten 576/576. Negative Tie-Penalty allein zeigte keinen positiven Haupteffekt (Holm-p 1,0), bei allen plastischen Kanten deskriptiv schlechter.",
+      "basis": "ai_verified_data_human_review_pending",
+      "source_files": [
+        {
+          "path": "research/reports/d01v2-factorial-local-20270102/original-run/analysis.json",
+          "sha256": "ae39350d5901e55ab9212d0ad0068e03b04dc515dc80b39fb7415a6b2f14d095"
+        },
+        {
+          "path": "research/reports/d01v2-factorial-local-20270102/original-run/frozen.json",
+          "sha256": "18d3f785e3d7a2c9dbca92f02b2c3566c9b682287f043c87adf4551357fb51cb"
+        },
+        {
+          "path": "research/reports/d01v2-factorial-local-20270102/D01V2-RECOUNT-20270102.json",
+          "sha256": "7ff93c0a21bed960be799b69cff340aa1898ce635182e6a152c4a230133b5d47"
+        },
+        {
+          "path": "research/reports/d01v2-factorial-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+          "sha256": "9b7e35ab83c4870c4aee629d35711d2255188d077d18d41abae0d33f806169b1"
+        },
+        {
+          "path": "research/reports/d01v2-factorial-local-20270102/EVIDENCE-REVIEW-CANDIDATE.json",
+          "sha256": "1df86288db22ed4ad0e5daabec94fbab506c006588592dd512f82db834b312f2"
+        },
+        {
+          "path": "research/reports/d01-v2-factorial-proposal-20270102/PLAN.md",
+          "sha256": "18bb4c72991d208e5b1d663632d088c6175d7940c8f3f245ada1b8442d48b5b4"
+        }
+      ]
+    }
+  ],
+  "evidence_promoted": false
+}

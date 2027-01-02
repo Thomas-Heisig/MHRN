@@ -1,0 +1,26 @@
+- id: H-LOGIC-001-A
+  research_question: RQ-LOGIC-001
+  hypothesis: Die vorab fixierte output_only/tie_penalty-Variante erreicht AND/OR/XOR
+    jeweils >=44/48 pro Seed, Off <=23/48, Random-Labels <=28/48 und vier gepaarte
+    XOR-Holm-Tests p<=0,05, auf allen 12 vorher festgelegten Seeds.
+  status: inconclusive
+  evidence: []
+  created: '2027-01-02'
+  updated: '2027-01-02'
+- id: H-LOGIC-002-A
+  research_question: RQ-LOGIC-002
+  hypothesis: Der prospektiv fixierte XOR-Masken-Haupteffekt ist positiv bei gematchten
+    Seeds, Aufgaben und Budgets.
+  status: inconclusive
+  evidence: []
+  created: '2027-01-02'
+  updated: '2027-01-02'
+- id: H-LOGIC-002-B
+  research_question: RQ-LOGIC-002
+  hypothesis: Der prospektiv fixierte negative Gleichstands-Reward verbessert XOR-Lernleistung
+    als separaten Faktor; getrennte Holm-Korrektur mit H-LOGIC-002-A. DATA liefert
+    keinen Support.
+  status: inconclusive
+  evidence: []
+  created: '2027-01-02'
+  updated: '2027-01-02'

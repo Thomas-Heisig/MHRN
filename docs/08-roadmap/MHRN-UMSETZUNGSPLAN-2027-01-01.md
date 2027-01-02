@@ -215,3 +215,8 @@ Alle 79 eindeutigen Positionen mit individuellen Abnahmebedingungen, Rollen und 
 
 - **A01/I03:** GEN16-Quellstand 505e24c4, vollständige lokale Regression 2.933 bestanden, 75 dokumentierte Skips und vier statische Prüfer erfolgreich; exakter prospektiver Protokollhash und einmaliger Freeze verifiziert. Remote CI und Release nicht abgenommen.
 - **D03/D06 (begrenzte konfirmatorische Messabnahme):** 562/576 (97,57 %) richtig, alle vorab festgelegten Schwellen und vier Kontrollen bestanden, 24 neue Seeds, 5.280 Episoden, 1.008 Replays. [GEN16-Originaldaten/Review](../../research/reports/gen16-confirmation-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md); vorläufige Antwort RQ-GEN-001, kein autonomes XOR, keine neue EVID, menschliche Review offen. D06 als Gesamtposition weiterhin offen; D01-V2 prospektiv getrennt.
+
+
+### Abnahmejournal – Stand 02.01.2027, 00:58 MEZ
+
+- **D01 (vorab definierte absolute DATA-Funktionskriterien erreicht):** D01-V2 exakt 720/720 Arme, 36/36 Lerner-Seed-Arme 48/48 für AND, OR, XOR; alle ursprünglichen Kontrollschwellen und vier Holm-Vergleiche erfüllt. Masken-Effekt positiv; negative Tie-Penalty nicht separat bestätigt. [Originaldaten und wissenschaftliche Grenze](../../research/reports/d01v2-factorial-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md). Lokaler DATA-Kandidat, menschliche Review und EVID offen, vorstrukturierte Featurebasis, kein autonomes Denken. RQ-LOGIC-001/002 nachträglich zu vorher eingefrorenem D01-V2 zugeordnet. Vollständige lokale Regression 2.942 bestanden, 75 Skips; keine Remote-CI oder Release-Freigabe.

@@ -2,7 +2,7 @@
   "schema_version": 1,
   "kind": "planning_only_not_evidence",
   "source": "MHRN-UMSETZUNGSPLAN-2027-01-01.md",
-  "source_sha256": "f4493538290d5e1de4a844308915ceb948726b6fce29212dfec779967bacd110",
+  "source_sha256": "d655b4f045fc56057cedd4fb478ce18bb29b7d24f268d73c6f687f2bbd060db3",
   "count": 79,
   "dependency_edges": 164,
   "person_days_total": {

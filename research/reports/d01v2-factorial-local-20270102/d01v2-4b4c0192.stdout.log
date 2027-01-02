@@ -1,0 +1,405 @@
+{
+  "classification": "LOCAL_FACTORIAL_DATA_CANDIDATE_REQUIRES_REVIEW",
+  "all_primary_requirements_met": true,
+  "primary_candidate": "output_only/tie_penalty",
+  "numeric_flags_by_variant": {
+    "all/tie_zero": false,
+    "all/tie_penalty": false,
+    "output_only/tie_zero": true,
+    "output_only/tie_penalty": true
+  },
+  "primary_holm_p": {
+    "learning-off": 0.0009765625,
+    "random-label": 0.0009765625,
+    "yoked": 0.0009765625,
+    "zero": 0.0009765625
+  },
+  "descriptive_by_variant": {
+    "all/tie_zero": {
+      "AND": {
+        "learn": {
+          "correct": 288,
+          "covered": 288,
+          "trials": 576
+        },
+        "learning-off": {
+          "correct": 0,
+          "covered": 0,
+          "trials": 576
+        },
+        "zero": {
+          "correct": 0,
+          "covered": 0,
+          "trials": 576
+        },
+        "yoked": {
+          "correct": 0,
+          "covered": 0,
+          "trials": 576
+        },
+        "random-label": {
+          "correct": 36,
+          "covered": 53,
+          "trials": 576
+        }
+      },
+      "OR": {
+        "learn": {
+          "correct": 288,
+          "covered": 288,
+          "trials": 576
+        },
+        "learning-off": {
+          "correct": 0,
+          "covered": 0,
+          "trials": 576
+        },
+        "zero": {
+          "correct": 0,
+          "covered": 0,
+          "trials": 576
+        },
+        "yoked": {
+          "correct": 0,
+          "covered": 0,
+          "trials": 576
+        },
+        "random-label": {
+          "correct": 29,
+          "covered": 53,
+          "trials": 576
+        }
+      },
+      "XOR": {
+        "learn": {
+          "correct": 264,
+          "covered": 264,
+          "trials": 576
+        },
+        "learning-off": {
+          "correct": 0,
+          "covered": 0,
+          "trials": 576
+        },
+        "zero": {
+          "correct": 0,
+          "covered": 0,
+          "trials": 576
+        },
+        "yoked": {
+          "correct": 12,
+          "covered": 24,
+          "trials": 576
+        },
+        "random-label": {
+          "correct": 17,
+          "covered": 53,
+          "trials": 576
+        }
+      }
+    },
+    "all/tie_penalty": {
+      "AND": {
+        "learn": {
+          "correct": 216,
+          "covered": 220,
+          "trials": 576
+        },
+        "learning-off": {
+          "correct": 0,
+          "covered": 0,
+          "trials": 576
+        },
+        "zero": {
+          "correct": 0,
+          "covered": 0,
+          "trials": 576
+        },
+        "yoked": {
+          "correct": 21,
+          "covered": 33,
+          "trials": 576
+        },
+        "random-label": {
+          "correct": 0,
+          "covered": 0,
+          "trials": 576
+        }
+      },
+      "OR": {
+        "learn": {
+          "correct": 276,
+          "covered": 278,
+          "trials": 576
+        },
+        "learning-off": {
+          "correct": 0,
+          "covered": 0,
+          "trials": 576
+        },
+        "zero": {
+          "correct": 0,
+          "covered": 0,
+          "trials": 576
+        },
+        "yoked": {
+          "correct": 13,
+          "covered": 21,
+          "trials": 576
+        },
+        "random-label": {
+          "correct": 0,
+          "covered": 0,
+          "trials": 576
+        }
+      },
+      "XOR": {
+        "learn": {
+          "correct": 0,
+          "covered": 3,
+          "trials": 576
+        },
+        "learning-off": {
+          "correct": 0,
+          "covered": 0,
+          "trials": 576
+        },
+        "zero": {
+          "correct": 0,
+          "covered": 0,
+          "trials": 576
+        },
+        "yoked": {
+          "correct": 0,
+          "covered": 0,
+          "trials": 576
+        },
+        "random-label": {
+          "correct": 0,
+          "covered": 0,
+          "trials": 576
+        }
+      }
+    },
+    "output_only/tie_zero": {
+      "AND": {
+        "learn": {
+          "correct": 576,
+          "covered": 576,
+          "trials": 576
+        },
+        "learning-off": {
+          "correct": 0,
+          "covered": 0,
+          "trials": 576
+        },
+        "zero": {
+          "correct": 0,
+          "covered": 0,
+          "trials": 576
+        },
+        "yoked": {
+          "correct": 0,
+          "covered": 0,
+          "trials": 576
+        },
+        "random-label": {
+          "correct": 48,
+          "covered": 72,
+          "trials": 576
+        }
+      },
+      "OR": {
+        "learn": {
+          "correct": 576,
+          "covered": 576,
+          "trials": 576
+        },
+        "learning-off": {
+          "correct": 0,
+          "covered": 0,
+          "trials": 576
+        },
+        "zero": {
+          "correct": 0,
+          "covered": 0,
+          "trials": 576
+        },
+        "yoked": {
+          "correct": 24,
+          "covered": 24,
+          "trials": 576
+        },
+        "random-label": {
+          "correct": 48,
+          "covered": 72,
+          "trials": 576
+        }
+      },
+      "XOR": {
+        "learn": {
+          "correct": 576,
+          "covered": 576,
+          "trials": 576
+        },
+        "learning-off": {
+          "correct": 0,
+          "covered": 0,
+          "trials": 576
+        },
+        "zero": {
+          "correct": 0,
+          "covered": 0,
+          "trials": 576
+        },
+        "yoked": {
+          "correct": 12,
+          "covered": 36,
+          "trials": 576
+        },
+        "random-label": {
+          "correct": 36,
+          "covered": 72,
+          "trials": 576
+        }
+      }
+    },
+    "output_only/tie_penalty": {
+      "AND": {
+        "learn": {
+          "correct": 576,
+          "covered": 576,
+          "trials": 576
+        },
+        "learning-off": {
+          "correct": 0,
+          "covered": 0,
+          "trials": 576
+        },
+        "zero": {
+          "correct": 0,
+          "covered": 0,
+          "trials": 576
+        },
+        "yoked": {
+          "correct": 72,
+          "covered": 192,
+          "trials": 576
+        },
+        "random-label": {
+          "correct": 0,
+          "covered": 0,
+          "trials": 576
+        }
+      },
+      "OR": {
+        "learn": {
+          "correct": 576,
+          "covered": 576,
+          "trials": 576
+        },
+        "learning-off": {
+          "correct": 0,
+          "covered": 0,
+          "trials": 576
+        },
+        "zero": {
+          "correct": 0,
+          "covered": 0,
+          "trials": 576
+        },
+        "yoked": {
+          "correct": 96,
+          "covered": 168,
+          "trials": 576
+        },
+        "random-label": {
+          "correct": 0,
+          "covered": 0,
+          "trials": 576
+        }
+      },
+      "XOR": {
+        "learn": {
+          "correct": 576,
+          "covered": 576,
+          "trials": 576
+        },
+        "learning-off": {
+          "correct": 0,
+          "covered": 0,
+          "trials": 576
+        },
+        "zero": {
+          "correct": 0,
+          "covered": 0,
+          "trials": 576
+        },
+        "yoked": {
+          "correct": 96,
+          "covered": 204,
+          "trials": 576
+        },
+        "random-label": {
+          "correct": 0,
+          "covered": 0,
+          "trials": 576
+        }
+      }
+    }
+  },
+  "secondary_holm_p": {
+    "mask": 0.00048828125,
+    "tie": 1.0
+  },
+  "paired_contrasts": {
+    "mask": [
+      72,
+      72,
+      72,
+      72,
+      84,
+      84,
+      72,
+      72,
+      72,
+      72,
+      72,
+      72
+    ],
+    "tie": [
+      -24,
+      -24,
+      -24,
+      -24,
+      -12,
+      -12,
+      -24,
+      -24,
+      -24,
+      -24,
+      -24,
+      -24
+    ],
+    "interaction": [
+      24,
+      24,
+      24,
+      24,
+      12,
+      12,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24
+    ]
+  },
+  "scope": "fixed prestructured native CPU feature basis; no autonomous topology, no CUDA learning, no EVID promotion",
+  "evidence_promoted": false,
+  "source_commit": "4b4c01926edfc762da01508dc5418fdb3e36d36e",
+  "frozen_sha256": "18d3f785e3d7a2c9dbca92f02b2c3566c9b682287f043c87adf4551357fb51cb",
+  "train_episodes": 230400,
+  "holdout_episodes": 34560
+}

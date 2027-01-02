@@ -1,0 +1,44 @@
+- id: RQ-LOGIC-001
+  domain: Native spiking learning / logical functions
+  question: Kann ein vorstrukturiertes natives CPU-SNN mit belohnungsmodulierter lokaler
+    Gewichtsplastizität AND, OR und XOR auf neuen Reizvarianten zuverlässig erlernen?
+  relevance: Formale Nachtragszuordnung der vor dem Lauf eingefrorenen D01-V2-Primärhypothese;
+    registriert nach Datenerhebung, keine rückdatierte Preregistrierung.
+  literature: []
+  hypotheses:
+  - H-LOGIC-001-A
+  evidence: []
+  status: in_progress
+  answer:
+    current: D01-V2 erreicht im vorab fixierten nativen CPU-SNN für AND, OR und XOR
+      jeweils 576/576 auf Holdout-Reizvarianten. Alle 36 Lerner-Seed-Arme 48/48; Off/Zero/Random-Labels
+      jeweils 0; XOR-Yoked 96/576. Alle primären Abnahmekriterien erfüllt.
+    confidence: low
+    limitations: 'Native Gewichtsanpassung in einer vorstrukturierten 38-Zellen-Koinzidenzarchitektur;
+      bekannte Wahrheitstabellen-Zeilen, keine autonome Merkmalsbildung oder Denken.
+      Menschliche Review/EVID und externe Replikation offen. Quelle: research/reports/d01v2-factorial-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md'
+  created: '2027-01-02'
+  updated: '2027-01-02'
+- id: RQ-LOGIC-002
+  domain: Native spiking learning / logical functions
+  question: Verbessern selektive Ausgabekanten-Plastizität und negative Gleichstands-Rückmeldung
+    die XOR-Lernleistung bei gleicher nativer Architektur, Eingängen und Seed-Budgets?
+  relevance: Nachtragszuordnung der getrennt vorab fixierten sekundären D01-V2-Faktorvergleiche;
+    Masken- und Tie-Hypothesen separat.
+  literature: []
+  hypotheses:
+  - H-LOGIC-002-A
+  - H-LOGIC-002-B
+  evidence: []
+  status: in_progress
+  answer:
+    current: 'D01-V2: selektive Ausgabekanten-Plastizität erhöhte die XOR-Leistung,
+      Holm-p 0,00048828125; nur Ausgabekanten ergaben in beiden Tie-Varianten 576/576.
+      Negative Tie-Penalty allein zeigte keinen positiven Haupteffekt (Holm-p 1,0),
+      bei allen plastischen Kanten deskriptiv schlechter.'
+    confidence: low
+    limitations: 'Nichtprimäre Varianten bleiben deskriptiv; keine Verallgemeinerung
+      der Maskenwirkung über andere Architektur, Modelle oder Aufgaben. Menschliche
+      Review/EVID offen. Quelle: research/reports/d01v2-factorial-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md'
+  created: '2027-01-02'
+  updated: '2027-01-02'
