@@ -4,10 +4,10 @@
 
 ## Übersicht
 
-- **Forschungsfragen:** 128
-- **Hypothesen:** 157
+- **Forschungsfragen:** 160
+- **Hypothesen:** 160
 - **Claims:** 12
-- **Literaturquellen:** 67
+- **Literaturquellen:** 86
 
 ---
 
@@ -17,8 +17,14 @@
 
 **Frage:** Hat die fünfdimensionale Anordnung einen messbaren Effekt auf die Netzwerkdynamik?
 
-**Status:** open
+**Status:** in_progress
 **Relevanz:** Kernfrage des gesamten Brain-5D-Projekts.
+
+**Aktuelle Antwort:**
+
+> V77 liefert einen begrenzten Strukturhinweis, keinen generellen Dynamikvorteil: reine Readressierung bei exakt gleicher Verdrahtung war identisch; beim Wechsel der geometrisch erzeugten Kanten änderte sich Modularität. In der getesteten Konstruktion lag 5D unter 2D–4D.
+
+*Konfidenz: low*
 
 **Hypothesen:**
 - `H-5D-001-A`: Ein 5D-angeordnetes Netzwerk zeigt signifikant andere Dynamik als ein 2D/3D-Netzwerk gleicher Neuronenzahl. *(untested)*
@@ -35,8 +41,14 @@
 
 **Frage:** Wie verändert Dimensionalität die Signalpropagation im Netzwerk?
 
-**Status:** open
+**Status:** in_progress
 **Relevanz:** Verständnis der Informationsausbreitung in höherdimensionalen SNNs.
+
+**Aktuelle Antwort:**
+
+> Im sehr kleinen Propagationsaufbau kein Dimensionsunterschied: 18/18 lokale Arme (3 Seeds, 6 Bedingungen, 256 Ticks) je 3 Spikes, 3 aktivierte Neuronen, Tiefe 1. Alle 18 Spike-Sequenzen stimmen mit dem historischen Lauf überein.
+
+*Konfidenz: low*
 
 **Hypothesen:**
 - `H-5D-002-A`: Die Signalpropagationszeit und -reichweite skaliert mit der Dimensionalität des Netzwerks. *(untested)*
@@ -47,8 +59,14 @@
 
 **Frage:** Entsteht in 5D eine andere Modularität als in niedrigeren Dimensionen?
 
-**Status:** open
+**Status:** in_progress
 **Relevanz:** Modularität ist ein Schlüsselkonzept für funktionale Spezialisierung.
+
+**Aktuelle Antwort:**
+
+> Im V77-Aufbau ja, aber nicht als Vorteil: geometrisch erzeugte 5D-Graphen hatten bei 128/512 Neuronen geringere mittlere Strukturmodularität (0,525/0,582) als 2D (0,675/0,729), 3D und 4D, jedoch höhere Modularität als die getesteten Zufalls- und Shuffle-Graphen.
+
+*Konfidenz: medium*
 
 **Hypothesen:**
 - `H-5D-003-A`: 5D-Netzwerke entwickeln eine höhere Modularität als niedrigdimensionale Netzwerke. *(untested)*
@@ -59,8 +77,14 @@
 
 **Frage:** Sind zusätzliche Dimensionen informationstragend oder lediglich zusätzliche Koordinaten?
 
-**Status:** open
+**Status:** in_progress
 **Relevanz:** Eine der wichtigsten Fragen des gesamten Projekts — betrifft fundamentale Natur der 5D-Repräsentation.
+
+**Aktuelle Antwort:**
+
+> Im V77-Aufbau tragen reine zusätzliche Koordinaten bei unveränderter Verdrahtung keinen nachgewiesenen Zusatznutzen: 48 gematchte Readressierungsvergleiche waren exakt identisch. Geometrisch neu erzeugte Kanten ändern dagegen die gemessene Strukturmodularität.
+
+*Konfidenz: medium*
 
 **Hypothesen:**
 - `H-5D-004-A`: Die zusätzlichen Dimensionen in 5D sind informationstragend und nicht redundant. *(untested)*
@@ -74,8 +98,14 @@
 
 **Frage:** Verändert 5D-Geometrie Propagation, Robustheit oder Dynamik, wenn Neuronenzahl, Synapsenzahl, Grad- und Gewichtsmuster sowie Stimulusplan kontrolliert gleich bleiben?
 
-**Status:** open
+**Status:** in_progress
 **Relevanz:** Der kleine 5D-Test in EXP-GEN-0021 isolierte keinen dimensionsspezifischen Effekt.
+
+**Aktuelle Antwort:**
+
+> V77 lieferte für 48 Readressierungsvergleiche mit identischer Verdrahtung exakt gleiche Ergebnisse; bei unterschiedlich geometrisch erzeugter Verdrahtung änderte sich Strukturmodularität, aber 5D war 2D/3D/4D nicht überlegen. Bloße Koordinatendimension ist in diesem Aufbau kein nachgewiesener dynamischer Vorteil.
+
+*Konfidenz: medium*
 
 **Hypothesen:**
 - `H-5D-005-A`: Mindestens eine registrierte Propagationsmetrik unterscheidet sich in 5D von topology-matched niedrigdimensionalen Einbettungen. *(untested)*
@@ -140,8 +170,14 @@
 
 **Frage:** Erhaelt kostenadaptive Gateway-Allokation unter identischem Gesamtbudget mehr Aufgabenleistung als fixe oder zufaellige Allokation?
 
-**Status:** open
+**Status:** in_progress
 **Relevanz:** Operationalisiert die Frage, ob Ressourcenhomoeostase funktionalen Nutzen statt nur Verbrauchsreduktion erzeugt.
+
+**Aktuelle Antwort:**
+
+> Nein im Komponentenvergleich: bei Obergrenze 120 liefert adaptiv 29,026 Nutzen (66 Kosten), fix 33,000 (80,4 Kosten), zufällig 32,152 (77,821 Kosten), je 3 Seeds. Die adaptive Regel verbraucht weniger, gewinnt aber nicht mehr Gesamtnutzen.
+
+*Konfidenz: low*
 
 **Hypothesen:**
 - `H-MSBA-E02-A`: Adaptive Utility-minus-Cost-Allokation erzielt bei gleichem Ressourcenbudget hoehere Aufgabenleistung oder laengere funktionsfaehige Laufzeit als fixe und zufaellige Kontrollen. *(untested)*
@@ -352,8 +388,14 @@
 
 **Frage:** Verändert ein operationales adaptives Verhaltensprofil die Auswahl expliziter Handlungsalternativen reproduzierbar unter gleichen Seeds und Aufgaben?
 
-**Status:** open
+**Status:** in_progress
 **Relevanz:** Prüft einen messbaren Steuerpfad ohne psychologische oder Bewusstseinslabels.
+
+**Aktuelle Antwort:**
+
+> Im expliziten Profil-Komponenten-Screen unterscheiden sich die Auswahl-Digests: adaptiv 68/120 korrekt, low-exploration 67/120, high 53/120, shuffled 73/120. Adaptiv 120 berichtete Updates; je 3 Seeds. Kein Vorteil gegenüber Shuffle.
+
+*Konfidenz: low*
 
 **Hypothesen:**
 - `H-PROFILE-001-A`: Fixed, adaptive and frozen-profile conditions produce preregistered, reproducible differences in candidate-action selection while safety permissions and SNN learning remain unchanged. *(untested)*
@@ -377,14 +419,114 @@
 
 ---
 
+## Biophysics
+
+### RQ-BIO-001
+
+**Frage:** Does a bounded astrocyte gain/recovery reference change stability versus an equally parameterized disabled control? Existing glia sidecars remain available.
+
+**Status:** open
+**Relevanz:** Prospective design question registered 2027-01-02; source proposal PREREG-SIGNAL-GATES-BIOPHYSICS-R5-PROPOSAL.md. Controls / scope: See the source proposal for matched controls and acceptance constraints. No execution, frozen protocol, accepted evidence or positive result implied.
+
+**Literatur:**
+- `SRC-FRONTIER-AGMP-2026`: Zhengshan Dong et al. (2026)
+- `SRC-HEBB-COMPENSATION-1998`: Gina G. Turrigiano et al. (1998)
+
+---
+
+### RQ-BIO-002
+
+**Frage:** Do four independently enabled signed modulator channels improve retention versus one matched channel, without introducing unmeasured reward information?
+
+**Status:** open
+**Relevanz:** Prospective design question registered 2027-01-02; source proposal PREREG-SIGNAL-GATES-BIOPHYSICS-R5-PROPOSAL.md. Controls / scope: See the source proposal for matched controls and acceptance constraints. No execution, frozen protocol, accepted evidence or positive result implied.
+
+**Literatur:**
+- `SRC-DOPAMINE-1997`: Wolfram Schultz et al. (1997)
+- `SRC-DISTAL-REWARD-2007`: Eugene M. Izhikevich et al. (2007)
+
+---
+
+### RQ-BIO-003
+
+**Frage:** Do active dendritic branch models improve generalization versus linear branches at matched synapse and state budgets?
+
+**Status:** open
+**Relevanz:** Prospective design question registered 2027-01-02; source proposal PREREG-SIGNAL-GATES-BIOPHYSICS-R5-PROPOSAL.md. Controls / scope: See the source proposal for matched controls and acceptance constraints. No execution, frozen protocol, accepted evidence or positive result implied.
+
+**Literatur:**
+- `SRC-DENDRITE-2003`: Panayiota Poirazi et al. (2003)
+
+---
+
+### RQ-BIO-004
+
+**Frage:** Which combinations and orderings of STDP, homeostasis and structural proposals are stable? Hold trigger policy and exposure fixed per arm.
+
+**Status:** open
+**Relevanz:** Prospective design question registered 2027-01-02; source proposal PREREG-SIGNAL-GATES-BIOPHYSICS-R5-PROPOSAL.md. Controls / scope: See the source proposal for matched controls and acceptance constraints. No execution, frozen protocol, accepted evidence or positive result implied.
+
+**Literatur:**
+- `SRC-SONG-ABBOTT-2000`: Sen Song et al. (2000)
+- `SRC-HEBB-COMPENSATION-1998`: Gina G. Turrigiano et al. (1998)
+- `SRC-GENN-STRUCTPLAST-2026`: James C. Knight et al. (2026)
+
+---
+
+### RQ-BIO-005
+
+**Frage:** Compare predictive coding, equilibrium propagation and surrogate-gradient approaches only after real training adapters exist; derivatives alone are not learning.
+
+**Status:** open
+**Relevanz:** Prospective design question registered 2027-01-02; source proposal PREREG-SIGNAL-GATES-BIOPHYSICS-R5-PROPOSAL.md. Controls / scope: See the source proposal for matched controls and acceptance constraints. No execution, frozen protocol, accepted evidence or positive result implied.
+
+**Literatur:**
+- `SRC-RAO-BALLARD-1999`: Rajesh P. N. Rao et al. (1999)
+- `SRC-EQPROP-2017`: Benjamin Scellier et al. (2017)
+- `SRC-SPIKEPROP-2002`: Sander M. Bohté et al. (2002)
+
+---
+
+### RQ-BIO-006
+
+**Frage:** Population-code size, overlap and noise: generalization and costs compared against direct encoding, with train-only selection and held-out seeds.
+
+**Status:** open
+**Relevanz:** Prospective design question registered 2027-01-02; source proposal PREREG-SIGNAL-GATES-BIOPHYSICS-R5-PROPOSAL.md. Controls / scope: See the source proposal for matched controls and acceptance constraints. No execution, frozen protocol, accepted evidence or positive result implied.
+
+**Literatur:**
+- `SRC-POPCODE-2006`: Wei Ji Ma et al. (2006)
+- `SRC-OLSHAUSEN-FIELD-1996`: Bruno A. Olshausen et al. (1996)
+
+---
+
+### RQ-BIO-007
+
+**Frage:** Test actual round-trip interchange of models and parameters using PyNN and NeuroML only once adapters exist; current format selectors are proposals.
+
+**Status:** open
+**Relevanz:** Prospective design question registered 2027-01-02; source proposal PREREG-SIGNAL-GATES-BIOPHYSICS-R5-PROPOSAL.md. Controls / scope: See the source proposal for matched controls and acceptance constraints. No execution, frozen protocol, accepted evidence or positive result implied.
+
+**Literatur:**
+- `SRC-PYNN-2008`: Andrew P. Davison et al. (2008)
+- `SRC-LEMS-2014`: Robert C. Cannon et al. (2014)
+
+---
+
 ## CPU Deterministic Self-Parity
 
 ### RQ-CPU-PAR-001
 
 **Frage:** Erzeugt die kanonische CPU-Ausfuehrung unter identischem Source Freeze, Netzwerkvertrag, Seed, Input und Anfangszustand in gepaarten Wiederholungslaeufen exakt dieselbe Ereignis- und Endzustandssignatur?
 
-**Status:** open
+**Status:** in_progress
 **Relevanz:** Eine prospektive CPU-Self-Parity-Baseline trennt intrinsische Nichtdeterministik des Referenzpfads von spaeteren Cross-Backend-Abweichungen und schafft einen hardwareunabhaengigen wissenschaftlichen Ausgangspunkt.
+
+**Aktuelle Antwort:**
+
+> Ja im V83-CPU-Selbstparitätsvertrag: 20/20 A/B-Paare (256 Neuronen, je 1.000 Ticks), 40.000 native Ticks, 20.800 Spike-Einträge und 163.626 gelieferte Ereignisse exakt nachgerechnet. Vollständige gespeicherte A/B-Datensätze, geordnete Spikes, per-Tick-Digests und kanonische Endzustände paarweise gleich.
+
+*Konfidenz: medium*
 
 **Hypothesen:**
 - `H-CPU-PAR-001-A`: Fuer jeden der 20 vorab eingefrorenen Seeds erzeugen zwei unabhaengig neu aufgebaute CPU-Laeufe mit identischem Netzwerk-, Stimulus- und Anfangszustandsvertrag exakt dieselbe geordnete Spike-Ereignisfolge und denselben kanonischen Endzustands-Digest. *(untested)*
@@ -444,8 +586,14 @@
 
 **Frage:** Verbessert aktive Regulation Stabilität und Recovery eines laufenden SNN unter identischen Ressourcen- oder Sensorperturbationen gegenüber deaktivierter Regulation?
 
-**Status:** open
+**Status:** in_progress
 **Relevanz:** EXP-GEN-0021 validierte Regulationszustände, aber noch keinen funktionalen Closed-loop-Nutzen.
+
+**Aktuelle Antwort:**
+
+> Regulation-on: Druckphase 5, Erholung 25 Spikes; off 15 bzw. 21. Verhältnis 5,0 statt 1,4, bei 20/20 Seeds je Arm identisch. 40 lokale und seedgleiche historische Aggregatfelder-Sätze stimmen überein.
+
+*Konfidenz: low*
 
 **Hypothesen:**
 - `H-REG-002-A`: Der registrierte Regulationsfeedbackpfad verbessert die Recovery-Metrik nach einer identischen Druckphase gegenüber Regulation-off. *(untested)*
@@ -478,8 +626,14 @@
 
 **Frage:** Welchen messbaren Beitrag leisten korrekte, fehlende, verzoegerte und zeitlich verschobene propriozeptive Rueckmeldungen zur Gelenkregelung?
 
-**Status:** open
+**Status:** in_progress
 **Relevanz:** Temporal shuffle uses a declared offline donor tape, not future online observations.
+
+**Aktuelle Antwort:**
+
+> Über 12 Arme war fehlende Rückkopplung (0,477 rad) und zeitlich gemischtes Feedback (0,478) schlechter als geschlossene Regelung (0,160); die getestete Verzögerung ergab 0,158. Ein Nachteil der konkreten Verzögerung ist hier nicht beobachtet.
+
+*Konfidenz: low*
 
 **Hypothesen:**
 - `H-EMB-002-A`: Die mittlere quadratische Zielabweichung ist bei intakter Propriozeption niedriger als bei fehlender oder um 20 Ticks verzoegerter Propriozeption. *(untested)*
@@ -513,8 +667,14 @@
 
 **Frage:** Wie veraendern Aktuatorschwaechung, Blockade und Wiederherstellung die beobachtete SNN-Koerper-Dynamik?
 
-**Status:** open
+**Status:** in_progress
 **Relevanz:** Diagnostic fixed-network perturbation screen. Recovery is not evidence of learning; adaptive extension remains open.
+
+**Aktuelle Antwort:**
+
+> In 12 Armen erhöhte Aktuatorschwächung (0,365 rad) und Blockade (0,389) den Fehler gegenüber der geschlossenen Regelung (0,160). Wiederherstellung erreichte 0,312 rad: bessere, aber nicht wieder normale Regelgüte.
+
+*Konfidenz: low*
 
 **Hypothesen:**
 - `H-EMB-004-A`: Gelenkblockade und Aktuatorschwaechung erzeugen reproduzierbare Unterschiede in Position, Kontakt und sensorischer Aktivitaet gegenueber nominalem Betrieb. *(untested)*
@@ -583,8 +743,14 @@
 
 **Frage:** Welche Strukturmerkmale beeinflussen die sensorimotorische Leistung bei kontrolliert gleicher Netzwerk- und Aufgabengroesse?
 
-**Status:** open
+**Status:** in_progress
 **Relevanz:** Native screen uses a SYNTHETIC six-neuron fixture, not fly data. Biological motif transfer and 3D/4D/5D superiority require separate matched experiments linked to RQ-5D-005.
+
+**Aktuelle Antwort:**
+
+> Der strukturierte synthetische 6-Neuronen-Graph (0,160 rad) lag in den 12 Armen vor gradgleicher Umverdrahtung (0,544), Gewichtsmischung (0,383) und Zufallskanten (0,566). Ein Strukturbeitrag ist in diesem begrenzten Regler beobachtet.
+
+*Konfidenz: low*
 
 **Hypothesen:**
 - `H-CONN-002-A`: Gezieltes Umverdrahten oder Gewichtsvertauschen veraendert den sensorimotorischen Outcome gegenueber derselben synthetischen Ausgangstopologie bei gleichem Knoten-, Kanten- und Tickbudget. *(untested)*
@@ -602,8 +768,14 @@
 
 **Frage:** Welcher Anteil der beobachteten Koerperleistung stammt vom SNN, vom Decoder oder von einem eigenstaendigen Bewegungscontroller?
 
-**Status:** open
+**Status:** in_progress
 **Relevanz:** No claim that a hand-designed decoder is unintelligent or that SNN activity alone proves learned competence.
+
+**Aktuelle Antwort:**
+
+> In 12 Armen lagen Closed-loop (0,160 rad), Controller allein (0,199), gemischter Motorpfad (0,340) und getrennter Motorpfad (0,468) auseinander. Der gekoppelte SNN-Pfad trägt in diesem festen Vergleich messbar zur Regelgüte bei.
+
+*Konfidenz: low*
 
 **Hypothesen:**
 - `H-EMB-009-A`: Die SNN-abgetrennte Bedingung aendert die Zielabweichung gegenueber SNN-Regelung; ein expliziter PD-Controller wird als separate Leistungsquelle ausgewiesen. *(untested)*
@@ -619,8 +791,14 @@
 
 **Frage:** Wie wirken Sensor-/Physik-Abtastzeiten auf den Regelkreis, und bleibt sein Zustand von Ausfuehrungsbatch und UI unabhaengig?
 
-**Status:** open
+**Status:** in_progress
 **Relevanz:** Batching is not a change of neural dt; wall time is excluded from canonical state. Cross-hardware bitwise identity is not asserted.
+
+**Aktuelle Antwort:**
+
+> Über 21 Arme waren 1/16/128-Tick-Batches bei je drei Seeds zustandshash-identisch (RMSE 0,160 rad). Physik 5/15 ms ergab 0,158/0,151; Sensor 5/15 ms 0,160/0,160. Zeitparameter wirken in diesem Aufbau begrenzt.
+
+*Konfidenz: low*
 
 **Hypothesen:**
 - `H-TIME-002-A`: Bei fixem neuralem dt=1 ms bleiben kanonische Endzustaende fuer Batchgroessen 1,16,128 identisch; geaenderte Sensor-/Physikraten koennen den Outcome veraendern. *(untested)*
@@ -676,8 +854,14 @@
 
 **Frage:** Welcher versionierte STDP-, STP-, Eligibility-, Reward- und Delay-Vertrag ist notwendig, damit CPU- und CUDA-Lernen ohne stillen Semantikwechsel verglichen werden koennen?
 
-**Status:** open
+**Status:** in_progress
 **Relevanz:** Aktuelle CPU- und CUDA-Pfade besitzen reale Unterschiede bei STP, Credit Window, Weight Decay, Paarparametern und Synapsenidentitaet.
+
+**Aktuelle Antwort:**
+
+> Teilweise bestimmt: vier Lernvertrag-Tests grün; hashgebundener Draft mit Same-Tick-Nullbeitrag und CPU-STDP-Referenzparametern. Für kanonische Vergleiche müssen stabile Kanten-ID, STP, Eligibility/Reward-Credit, Weight Decay und Delay-/Ereignisordnung einheitlich versioniert werden.
+
+*Konfidenz: low*
 
 **Hypothesen:**
 - `H-LEARN-SEM-001-A`: Die aktuelle CPU-Referenz erzeugt fuer dieselbe geordnete Spike-/Reward-Sequenz und denselben Checkpointzustand deterministisch dieselben Gewichte, Eligibility-Traces und Pending-Rewards. *(untested)*
@@ -695,8 +879,14 @@
 
 **Frage:** Kann ein kanonischer backend-neutraler D1/D2/D3-Paritaetsvertrag mit stabilem Execution Fingerprint spezifizierte Backend-Abweichungen fail-closed erkennen, bevor beschleunigte Ausfuehrungen als wissenschaftlich austauschbar behandelt werden?
 
-**Status:** open
+**Status:** in_progress
 **Relevanz:** Die Frage prueft die Verifikationsmethode selbst und trennt einen technisch konsistenten Paritaetsvertrag von der spaeter separat zu testenden CPU/CUDA-Aequivalenz.
+
+**Aktuelle Antwort:**
+
+> Im geprüften Methoden-Scope ja: 30/30 Backend-Vertragstests grün. Checkpoint bindet Backendversion und Fingerprint; D1/D2-Vergleich erkennt Ereignis-/Zustands- und unvollständige Tick-/Metrikfolgen, D3 prüft Fortsetzung. Nichtserialisierbare Zustände und ungeprüfte Live-Änderungen werden abgewiesen.
+
+*Konfidenz: low*
 
 **Hypothesen:**
 - `H-CUDA-PAR-002-A`: Bei identischer kanonischer Konfiguration, Seed-, Backend-, Versions- und Tick-Spezifikation ist der Execution Fingerprint deterministisch und unabhaengig von Mapping-Einfuegereihenfolge; mindestens eine geaenderte spezifizierte Identitaetskomponente erzeugt einen anderen Fingerprint. *(untested)*
@@ -713,8 +903,14 @@
 
 **Frage:** Bleibt die Spikefolge bei gleichem Seed, Input und Zustand deterministisch?
 
-**Status:** open
+**Status:** in_progress
 **Relevanz:** Determinismus ist Voraussetzung für kausale Analyse und reproduzierbare Forschung.
+
+**Aktuelle Antwort:**
+
+> Im geprüften CPU-Scope ja: V83 reproduzierte in 20/20 Seed-Paaren alle Spike- und Endzustandshashes über insgesamt 40.000 native Schritte. V80b stellte 12/12 Restore-Paare exakt wieder her. Technische Reproduzierbarkeit, keine allgemeine Laufzeit- oder CUDA-Garantie.
+
+*Konfidenz: medium*
 
 **Hypothesen:**
 - `H-SNN-003-A`: Bei gleichem Seed, Input und Anfangszustand sind Spike-Abfolgen deterministisch identisch. *(supported)* — Evidenz: EVID-2026-01, EVID-2026-03, EVID-2026-05, EVID-2026-07, EVID-2026-09, EVID-2026-11, EVID-2026-13, EVID-2026-15
@@ -735,8 +931,14 @@
 
 **Frage:** Unter welchen eingefrorenen Ausführungsbedingungen kann ein CUDA-Backend dieselbe Determinismusklasse wie die CPU-Referenz erreichen?
 
-**Status:** open
+**Status:** in_progress
 **Relevanz:** GPU-Beschleunigung darf wissenschaftliche Reproduzierbarkeit nicht implizit verändern; Seed-, RNG-, Scheduling- und Zustandsverträge müssen deshalb explizit prüfbar sein.
+
+**Aktuelle Antwort:**
+
+> Ein begrenzter technischer Teilvertrag ist nachgewiesen: feste Graphen, eingefrorene Eingaben und explizite binary64-/Integer-Tags einschließlich Signed Zero lieferten auf CPU/RTX3060 in 500 Graphläufen und 1000 isolierten G_ADD-Aufrufen exakt gleiche Vergleichswerte. Ein unvollständiger früherer CUDA-Determinismusversuch bleibt offen; daraus folgt keine volle native SNN-Determinismusklasse.
+
+*Konfidenz: low*
 
 **Hypothesen:**
 - `H-CUDA-DET-001-A`: Bei identischem Source Freeze, Execution-Fingerprint, Seed, Input und Anfangszustand erzeugt derselbe CUDA-Vertrag in Wiederholungsläufen exakt dieselbe Spike-Ereignisfolge. *(untested)*
@@ -756,8 +958,14 @@
 
 **Frage:** Bleibt digitale Payload-Integritaet unter Ressourcen-Drosselung exakt erhalten, waehrend lediglich Durchsatz und Admission sinken?
 
-**Status:** open
+**Status:** in_progress
 **Relevanz:** Sichert die wissenschaftliche und technische Trennung zwischen lernbarer Weiterleitung und unveraenderlicher digitaler Nutzlast.
+
+**Aktuelle Antwort:**
+
+> In der synthetischen digitalen Referenz bleiben 450 zugelassene Prüfsummen exakt: gedrosselt und Replay je 129/192 zugelassen, ungedrosselt 192/192. Alle Eingabe-Hashwerte unabhängig aus Seed/Fixture-Bytes rekonstruiert, alle gespeicherten Ein-/Ausgabe-/Serialisierungs-Hashes identisch.
+
+*Konfidenz: low*
 
 **Hypothesen:**
 - `H-MSBA-E04-A`: Ressourcen-Drosselung reduziert die zugelassene Symbolrate, erzeugt aber keine Mutation der digitalen Payload oder ihrer Checksumme. *(untested)*
@@ -802,8 +1010,14 @@
 
 **Frage:** Kann Brain-5D in einer Sensor-Aktor-Schleife (Embodiment) sinnvoll agieren?
 
-**Status:** open
+**Status:** in_progress
 **Relevanz:** Embodiment erweitert Brain-5D von einer reinen Simulation zu einem interaktiven System.
+
+**Aktuelle Antwort:**
+
+> Die feste synthetische 6-Neuronen-Regelung zeigte über 3 Seeds × 3 Bedingungen einen geringeren mittleren Gelenkfehler mit geschlossener Rückkopplung (0,160 rad) als mit aufgezeichnetem Yoked-Replay (0,359) oder ohne Feedback (0,477).
+
+*Konfidenz: low*
 
 **Hypothesen:**
 - `H-EMB-001-A`: Brain-5D kann in einer geschlossenen Sensor-Aktor-Schleife zielgerichtet agieren. *(untested)*
@@ -817,8 +1031,14 @@
 
 **Frage:** Do dimension-guided 2D/3D/4D/5D/6D/8D graphs differ in output spike propagation under matched graph budgets?
 
-**Status:** open
+**Status:** in_progress
 **Relevanz:** Bounded exploratory observation; preserves historical records and requires human evidence review.
+
+**Aktuelle Antwort:**
+
+> Bei 128 Neuronen/1.024 Synapsen erneut 130/130 gültige Läufe mit 33.280 Ticks auf sauberem Quellstand. 10/10 identische Graphgruppen zeigen identische Zustands- und Spike-Hashes über sechs Geometrielabel. Ausgabe-Spikes pro Geometrie 2D/3D/4D/5D/6D/8D: 71,7/80/74,8/77/76,2/74,2; Zufall 69,6. 8D schneller als 5D (4,0 vs 4,5 Ticks).
+
+*Konfidenz: low*
 
 **Hypothesen:**
 - `H-EVAL-001-A`: The 5D-guided connectivity yields different output spike counts from at least one non-5D geometry; no optimal-dimension claim. *(untested)*
@@ -829,8 +1049,14 @@
 
 **Frage:** Does native reward/eligibility acquisition improve teacher-free frozen novel association probes against four matched controls?
 
-**Status:** open
+**Status:** in_progress
 **Relevanz:** Bounded exploratory observation; preserves historical records and requires human evidence review.
+
+**Aktuelle Antwort:**
+
+> Vorläufig positive begrenzte DATA-Antwort: Der isolierte CLI-Rerun vollendete 50/50 Arme auf zehn Seeds; Lernen 314/400 (78,5 %) versus je 200/400 (50 %) ohne Lernen, Sham, Gewichtsreset und Gewichts-Shuffle. Holm-p 0,0078125; alle Seeds verbesserten sich.
+
+*Konfidenz: low*
 
 **Hypothesen:**
 - `H-EVAL-002-A`: Learning-on has higher paired seed-level test accuracy than off, sham, reset and weight-shuffled controls on the declared synthetic task. *(untested)*
@@ -841,8 +1067,14 @@
 
 **Frage:** Does native single-cell split-Euler dynamics agree with Brian2 under identical updates, currents and disabled adaptation?
 
-**Status:** open
+**Status:** in_progress
 **Relevanz:** Historical free-running comparison retained as a scientific negative; its long-horizon exact-trajectory criterion is not reused as a local transition-equivalence claim.
+
+**Aktuelle Antwort:**
+
+> Nein im historischen freien 1000-Tick-V1-Protokoll: alle drei isolierten CLI-Wiederholungen reproduzieren max. v-Abweichung 99,5811 und u-Abweichung 13,9960; je ein zusätzlicher nativer Spike gegenüber Brian2. Die exakten freien Trajektorien sind nicht konform.
+
+*Konfidenz: low*
 
 **Hypothesen:**
 - `H-EVAL-003-A`: Spike events agree exactly and maximum absolute v/u discrepancy is at most 1e-8 for every tested seed in the historical 1000-tick free-running comparison. *(untested)*
@@ -853,8 +1085,14 @@
 
 **Frage:** What throughput and sampled process memory arise in short active four-outgoing-edge workloads through 100000 neurons?
 
-**Status:** open
+**Status:** in_progress
 **Relevanz:** Bounded exploratory observation; preserves historical records and requires human evidence review.
+
+**Aktuelle Antwort:**
+
+> Deskriptiv auf Thomas-PC: 15/15 endliche 32-Tick-Arme, je vier Ausgangskanten. Median Ticks/s bei 128/1.024/5.000/25.000/100.000 Neuronen: 3455/480/91,28/15,72/2,93. Bei 100.000/400.000 Synapsen 729–730 MiB gemessene Prozess-RSS nach Lauf. 480/480 historische Spikeanzahlfelder gleich.
+
+*Konfidenz: low*
 
 **Hypothesen:**
 - `H-EVAL-004-A`: All declared 32-tick active sparse workloads complete with finite states; no linear-scaling or real-time claim. *(untested)*
@@ -865,8 +1103,14 @@
 
 **Frage:** Does corrected canonical base256 addressing execute the declared active-scaling workload through100000 neurons without changing graph budgets?
 
-**Status:** open
+**Status:** in_progress
 **Relevanz:** Bounded exploratory observation; preserves historical records and requires human evidence review.
+
+**Aktuelle Antwort:**
+
+> Ja als gemessener Engineering-Teilbefund: korrigierte base256-Adressierung führt 15/15 finite 32-Tick-Arme 128–100.000 Neuronen mit exakt vier Kanten/Neuron aus; 100.000/400.000 Synapsen Median 3,06 Ticks/s, 728–731 MiB Prozess-RSS. 479/480 historische Spikeanzahlfelder und 15/15 Ereignissummen gleich; die eine Abweichung bleibt offen.
+
+*Konfidenz: low*
 
 **Hypothesen:**
 - `H-EVAL-005-A`: All declared 32-tick active sparse workloads complete with finite states; no linear-scaling or real-time claim. *(untested)*
@@ -891,8 +1135,14 @@
 
 **Frage:** Unter welchen Bedingungen reduziert eine explizite Trennung von Quelle, Entscheidung, Ausfuehrung, DATA, Review, EVID und Claim epistemische Fehlklassifikationen in schnell iterierender, KI-assistierter MHRN-Forschung?
 
-**Status:** open
+**Status:** in_progress
 **Relevanz:** Macht die epistemologisch-methodische Achse selbst prospektiv pruefbar, statt Prozessverbesserung aus einzelnen Korrekturereignissen abzuleiten.
+
+**Aktuelle Antwort:**
+
+> Ein technischer und deskriptiver Zwischenbefund: Quellen-, Review- und Freeze-Kontrollen weisen ungültige oder nicht autorisierte Freigaben ab. Am 02.01. bleiben 19 historische EVID unverändert, EVID17 zurückgezogen und elf neue Kandidaten getrennt.
+
+*Konfidenz: low*
 
 **Hypothesen:**
 - `H-EPIST-002-A`: Reviewer mit einem status- und provenienzgetrennten Claim-Paket weisen gegenueber einem inhaltlich aequivalenten abgeflachten Summary-Paket eine geringere Rate vorab definierter epistemischer Klassifikationsfehler auf. *(untested)*
@@ -935,8 +1185,14 @@
 
 **Frage:** Verhindert eine getrennte Kandidaten-, Review- und Replikationskette zirkuläre Evidenzfreigabe?
 
-**Status:** open
+**Status:** in_progress
 **Relevanz:** Evidence lineage and external-replication audit; A completeness check cannot authenticate external people or establish the underlying scientific claim
+
+**Aktuelle Antwort:**
+
+> Die Trennung funktioniert für geprüfte technische Schranken: Kandidaten können sich nicht selbst akzeptieren; fehlerhafte Quellenbindung, fehlendes Review oder manipulierte öffentliche Metadaten werden abgewiesen. Externe Replikation bleibt ausdrücklich offen.
+
+*Konfidenz: low*
 
 **Hypothesen:**
 - `H-EPI-101-A`: Duplizierte oder umetikettierte Artefakte und selbstbehauptete externe Reviews werden nicht als unabhängige Bestätigung akzeptiert. *(untested)*
@@ -952,8 +1208,14 @@
 
 **Frage:** Kann die Gate-IR als backendunabhängiger ausführbarer Semantikvertrag für die unterstützten MHRN-Gate-Operationen dienen?
 
-**Status:** open
+**Status:** in_progress
 **Relevanz:** Eine explizite Zwischenrepräsentation könnte Python-Referenz, PTX-Lowering und spätere Backends gegen denselben Vertrag prüfbar machen.
+
+**Aktuelle Antwort:**
+
+> Ja im eng geprüften Gate-IR-Referenzumfang: physische RTX 3060, G_ADD binary64 1000/1000; fünf aktuelle Graphen mit 14/44/110/149/181 Gattern je 100 Läufe × 12 Ticks, 597.600 numerische Signalwerte und ebenso viele Typ-Tags exakt CPU/GPU-gleich (0 Abweichungen). Gemeinsames Typ- und Signed-zero-Semantikformat ist entscheidend.
+
+*Konfidenz: low*
 
 **Hypothesen:**
 - `H-GATE-IR-001-A`: Jeder im Studienumfang unterstützte Gate-Typ besitzt einen deterministischen Referenzoperator mit festgelegter Eingabe-, Ausgabe- und Fehlersemantik. *(untested)*
@@ -989,13 +1251,267 @@
 
 **Frage:** Kann ein versionierter Frozen-Environment-Vertrag Manifestintegritaet, wiederholbaren Replay und kausale D3-Trajektorienpruefung fail-closed bereitstellen, ohne Engineering-Verifikation mit wissenschaftlicher Evidenz zu verwechseln?
 
-**Status:** open
+**Status:** in_progress
 **Relevanz:** CPU/CUDA-D3-Paritaet ist nur interpretierbar, wenn Umweltzustand, Sensorfolge, Reward-Semantik, RNG-Provenienz und Episodegrenzen explizit eingefroren und reproduzierbar sind.
+
+**Aktuelle Antwort:**
+
+> Ja für den geprüften Engineering-Vertrag: sechs FE-Vertrags- und 13 Backendadapter-Tests bestanden. Versioniertes Manifest, geordnete Boundary-Frames, expliziter Weltzustand, RNG, Reward und Episodenregeln ermöglichen CPU-Self-Replay; fehlende Rewards und ungültige Frames werden abgewiesen.
+
+*Konfidenz: low*
 
 **Hypothesen:**
 - `H-FE-001-A`: Zwei Builds aus identischen kanonischen Frozen-Environment-Eingaben erzeugen dasselbe Manifest-Artefakt und denselben Manifest-SHA256; jede claim-relevante Artefaktmanipulation wird fail-closed erkannt. *(untested)*
 - `H-FE-001-B`: Zehn Wiederholungen desselben FE-2-Vertrags mit identischem Anfangszustand, RNG-Vertrag und deterministischer Aktionspolicy erzeugen bit-identische kanonische Trajektorien-Digests. *(untested)*
 - `H-FE-001-C`: Der kanonische D3c-Paritaetsvergleich akzeptiert identische FE-3-Trajektorien und erkennt absichtliche Action-, Reward-, State-, Manifest- oder RNG-Abweichungen fail-closed. *(untested)*
+
+---
+
+## Fuzzy LUT benchmarks
+
+### RQ-FLUT-008
+
+**Frage:** What feedback signals make negative credit causally useful?
+
+**Status:** in_progress
+**Relevanz:** Prospective design question registered 2027-01-02; source proposal PREREG-FUZZY-LUT-BENCHMARKS-R4-PROPOSAL.md. Controls / scope: explicit teacher, environment reward, prediction-error proxy, positive-only, no-feedback, confirmed omission, shuffled reward; signed eligibility and reversal. No execution, frozen protocol, accepted evidence or positive result implied.
+
+**Aktuelle Antwort:**
+
+> FLUT003 Umkehr negativ. FLUT004 reversible Hysterese: 72/72 neue Wahrheit exakt nach partieller Umkehr, alle 72 Stoerungs-Retentionen bestanden (5 richtige, 1 gekippte, 2 fehlende Rueckmeldungen pro Paar). Signed-credit-Gate allein Phase 3 nur 36/72 exakt.
+
+*Konfidenz: low*
+
+**Literatur:**
+- `SRC-DOPAMINE-1997`: Wolfram Schultz et al. (1997)
+- `SRC-DISTAL-REWARD-2007`: Eugene M. Izhikevich et al. (2007)
+
+---
+
+### RQ-FLUT-009
+
+**Frage:** How far can reward reach across levels and delays?
+
+**Status:** in_progress
+**Relevanz:** Prospective design question registered 2027-01-02; source proposal PREREG-FUZZY-LUT-BENCHMARKS-R4-PROPOSAL.md. Controls / scope: 1/5/20/50/100/200 logical ticks; matched reward schedule, local eligibility, explicit causal routing, TD/lambda adapter; old A→X reversal to A→Y with unrelated B→Z retained. No execution, frozen protocol, accepted evidence or positive result implied.
+
+**Aktuelle Antwort:**
+
+> FLUT003 Credit lokal exakt, Umkehr negativ. FLUT004 logische Delays 1/5/20/50/100/200: 72/72 exakte partielle Umkehr, bei 201 12/12 Ablaufkontrollen. Alle 124.992 Episodenzustaende, lokale Eligibility und Raw-IDs exakt unabhaengig rekonstruiert.
+
+*Konfidenz: low*
+
+**Literatur:**
+- `SRC-DISTAL-REWARD-2007`: Eugene M. Izhikevich et al. (2007)
+- `SRC-RAO-BALLARD-1999`: Rajesh P. N. Rao et al. (1999)
+
+---
+
+### RQ-FLUT-010
+
+**Frage:** Which coactivations represent binding rather than background coincidence?
+
+**Status:** in_progress
+**Relevanz:** Prospective design question registered 2027-01-02; source proposal PREREG-FUZZY-LUT-BENCHMARKS-R4-PROPOSAL.md. Controls / scope: true pair controls, independent frequency-matched distractors, shuffled timing, frequency-only, relevance-weighted, sparse attention; false bind rate, precision/recall, category growth. No execution, frozen protocol, accepted evidence or positive result implied.
+
+**Aktuelle Antwort:**
+
+> FLUT004 gleichhaeufige Paare: Hysterese Phase 1/2/3 je 72/72 exakte Wahrheitsmenge; historisches positives Credit Phase 1 72/72, Phase 2 0/72. Frequenz und Shuffle Phase 2 0/72 exakt. Reversible Bindungsselektion belegt innerhalb vorgegebener Referenz.
+
+*Konfidenz: low*
+
+**Literatur:**
+- `SRC-SYNCHRONY-1989`: Charles M. Gray et al. (1989)
+- `SRC-SONG-ABBOTT-2000`: Sen Song et al. (2000)
+
+---
+
+### RQ-FLUT-011
+
+**Frage:** Does adaptive novelty improve acquisition under controlled memory budgets?
+
+**Status:** open
+**Relevanz:** Prospective design question registered 2027-01-02; source proposal PREREG-FUZZY-LUT-BENCHMARKS-R4-PROPOSAL.md. Controls / scope: fixed versus resource-adaptive threshold/radius, identical data, no holdout tuning; fragmentation, false merge, retention, capacity. No execution, frozen protocol, accepted evidence or positive result implied.
+
+**Literatur:**
+- `SRC-GNG-1994`: Bernd Fritzke et al. (1994)
+- `SRC-FUZZYART-1991`: Gail A. Carpenter et al. (1991)
+- `SRC-FRONTIER-EWC-2017`: James Kirkpatrick et al. (2017)
+
+---
+
+### RQ-FLUT-012
+
+**Frage:** Can inactive prototypes and references be retired without losing observations or leaving invalid pointers?
+
+**Status:** in_progress
+**Relevanz:** Prospective design question registered 2027-01-02; source proposal PREREG-FUZZY-LUT-BENCHMARKS-R4-PROPOSAL.md. Controls / scope: append-only journal, stable ID tombstones, reference audit, replay, reclamation with reachability and no ID reuse. No execution, frozen protocol, accepted evidence or positive result implied.
+
+**Aktuelle Antwort:**
+
+> Teilweise technisch: Tombstone-Retirement wurde mit negativer Rückmeldung geprüft. Die betroffene Kategorie bleibt identifizierbar, ist nicht mehr aktiv, Recall wird unbekannt; abhängige promotete Coactivation verschwindet aus aktiver Auswahl. Alle fünf Roh-Episoden bleiben archiviert.
+
+*Konfidenz: low*
+
+**Literatur:**
+- `SRC-GNG-1994`: Bernd Fritzke et al. (1994)
+- `SRC-FRONTIER-EWC-2017`: James Kirkpatrick et al. (2017)
+
+---
+
+### RQ-FLUT-013
+
+**Frage:** How do sparse binding/candidate budgets affect cost and quality?
+
+**Status:** open
+**Relevanz:** Prospective design question registered 2027-01-02; source proposal PREREG-FUZZY-LUT-BENCHMARKS-R4-PROPOSAL.md. Controls / scope: full vs bounded active-set, spatial adjacency, temporal persistence, observed connectivity; candidate counts, memory, wall time, false binding. No execution, frozen protocol, accepted evidence or positive result implied.
+
+**Literatur:**
+- `SRC-OLSHAUSEN-FIELD-1996`: Bruno A. Olshausen et al. (1996)
+- `SRC-GENN-STRUCTPLAST-2026`: James C. Knight et al. (2026)
+
+---
+
+### RQ-FLUT-014
+
+**Frage:** Does the hybrid architecture beat matched simple and external baselines on a bounded task?
+
+**Status:** open
+**Relevanz:** Prospective design question registered 2027-01-02; source proposal PREREG-FUZZY-LUT-BENCHMARKS-R4-PROPOSAL.md. Controls / scope: matched capacity, optimization budget, dataset, splits, metric; report uncertainty and negative results. No execution, frozen protocol, accepted evidence or positive result implied.
+
+**Literatur:**
+- `SRC-FUZZYARTMAP-1992`: Gail A. Carpenter et al. (1992)
+- `SRC-GNG-1994`: Bernd Fritzke et al. (1994)
+- `SRC-SPIKEPROP-2002`: Sander M. Bohté et al. (2002)
+
+---
+
+## Fuzzy LUT hierarchy
+
+### RQ-FLUT-001
+
+**Frage:** Does analog graded recall improve interpolation and calibrated abstention over binary and exact analog tables?
+
+**Status:** in_progress
+**Relevanz:** Prospective design question registered 2027-01-02; source proposal PREREG-FUZZY-LUT-HIERARCHY-R3-PROPOSAL.md. Controls / scope: matched teacher, same holdout; MAE, coverage, calibration and false activation. No execution, frozen protocol, accepted evidence or positive result implied.
+
+**Aktuelle Antwort:**
+
+> FLUT001: 216 Referenzarme, 41.472 Abfragen. Analog MAE 75,61/65535, gegenüber binär 21.330,47, nearest 1.533,09; nahezu identisch linear. Alle drei Vergleichsschätzungen inkl. exact Holm-p=0,000732; aber 100 % Falschakzeptanz nahe außerhalb. Gesamtkriterien gescheitert.
+
+*Konfidenz: low*
+
+**Literatur:**
+- `SRC-FUZZYARTMAP-1992`: Gail A. Carpenter et al. (1992)
+- `SRC-SELECTIVE-2017`: Yonatan Geifman et al. (2017)
+
+---
+
+### RQ-FLUT-002
+
+**Frage:** How do novelty threshold, distance, center update and radius adaptation affect stability/plasticity?
+
+**Status:** in_progress
+**Relevanz:** Prospective design question registered 2027-01-02; source proposal PREREG-FUZZY-LUT-HIERARCHY-R3-PROPOSAL.md. Controls / scope: centroid vs EMA, Manhattan/Chebyshev/RMS, fixed adaptive radius; category count, interference, retention. No execution, frozen protocol, accepted evidence or positive result implied.
+
+**Aktuelle Antwort:**
+
+> FLUT002: 288 CPU-Referenzarme, 12 Seeds × 24 Varianten. Adaptive Reward-Radien vs feste Radien: neue Genauigkeit -12,45 Prozentpunkte, alte -3,06; weniger Kategorien (16,92 vs 22,67), mehr gemischte (4,00 vs 1,26). Primärkriterien nicht erfüllt (einseitig p=1).
+
+*Konfidenz: low*
+
+**Literatur:**
+- `SRC-FUZZYART-1991`: Gail A. Carpenter et al. (1991)
+- `SRC-GNG-1994`: Bernd Fritzke et al. (1994)
+
+---
+
+### RQ-FLUT-003
+
+**Frage:** Can raw-first recurrence-based promotion produce reusable higher representations without copying raw vectors?
+
+**Status:** in_progress
+**Relevanz:** Prospective design question registered 2027-01-02; source proposal PREREG-FUZZY-LUT-HIERARCHY-R3-PROPOSAL.md. Controls / scope: promotion off, fixed categories, thresholds; unique IDs, references, storage bytes and recurrence. No execution, frozen protocol, accepted evidence or positive result implied.
+
+**Aktuelle Antwort:**
+
+> Teilweise im CPU-Referenzmodell: 8/8 Hierarchie- und 8/8 Konfigurationsfixtures grün. Drei getrennte Beobachtungsepisoden erzeugen ohne vorbereitete Prototypen eine Kategorie und Promotion; Rohjournal geht Verarbeitung voraus, ein blockierter Eintrag kann später ohne zweite Journalzeile verarbeitet werden.
+
+*Konfidenz: low*
+
+**Literatur:**
+- `SRC-GNG-1994`: Bernd Fritzke et al. (1994)
+- `SRC-FUZZYART-1991`: Gail A. Carpenter et al. (1991)
+
+---
+
+### RQ-FLUT-004
+
+**Frage:** Can simultaneous coactivation and ordered temporal composition emerge without preset features and generalize to held-out combinations?
+
+**Status:** in_progress
+**Relevanz:** Prospective design question registered 2027-01-02; source proposal PREREG-FUZZY-LUT-HIERARCHY-R3-PROPOSAL.md. Controls / scope: coactivation/sequence off, shuffled timing, reordered sequences; held-out prediction prior to adaptation and after acquisition separately. No execution, frozen protocol, accepted evidence or positive result implied.
+
+**Aktuelle Antwort:**
+
+> Im CPU-Referenzcode technisch möglich: gleichzeitige Coactivation und geordnete Sequenz sind getrennte Bindungen. Wiederholung desselben Ereignisses innerhalb einer Episode reicht nicht; über verschiedene Episoden entstehen Promotionen. Umgekehrte Reihenfolge ist nicht automatisch bekannt.
+
+*Konfidenz: low*
+
+**Literatur:**
+- `SRC-SYNCHRONY-1989`: Charles M. Gray et al. (1989)
+- `SRC-SONG-ABBOTT-2000`: Sen Song et al. (2000)
+
+---
+
+### RQ-FLUT-005
+
+**Frage:** Can explicitly negative credit, true-negative evidence, local inhibition and anti-Hebbian feedback improve boundaries without suppressing valid learning?
+
+**Status:** in_progress
+**Relevanz:** Prospective design question registered 2027-01-02; source proposal PREREG-FUZZY-LUT-HIERARCHY-R3-PROPOSAL.md. Controls / scope: positive-only, signed, inhibition disabled, confirmed omission vs unknown, time-shuffled rewards; TP/TN/FP/FN, credit locality, reversal and forgetting. No execution, frozen protocol, accepted evidence or positive result implied.
+
+**Aktuelle Antwort:**
+
+> FLUT003: alle 72 Umkehrkriterien negativ. FLUT004: reversible signierte Netto-Episodenzahl erreicht in 72/72 gueltigen Faellen exakt neue und alte relevante Bindungen bei partieller Umkehr; alle 12 Ablaufkontrollen bestanden. Negative Ruckmeldung kann Promotion rueckgaengig machen.
+
+*Konfidenz: low*
+
+**Literatur:**
+- `SRC-DISTAL-REWARD-2007`: Eugene M. Izhikevich et al. (2007)
+- `SRC-SONG-ABBOTT-2000`: Sen Song et al. (2000)
+
+---
+
+### RQ-FLUT-006
+
+**Frage:** Can far-out-of-support inputs be acquired through First Area without treating novelty storage as successful extrapolation?
+
+**Status:** in_progress
+**Relevanz:** Prospective design question registered 2027-01-02; source proposal PREREG-FUZZY-LUT-HIERARCHY-R3-PROPOSAL.md. Controls / scope: zero/unknown outputs, no update at holdout; novelty rate, recovery, transfer, storage pressure. No execution, frozen protocol, accepted evidence or positive result implied.
+
+**Aktuelle Antwort:**
+
+> Technisch kann Novelty neue Kategorien erzeugen, ohne unbekannt mit Null gleichzusetzen. FLUT001: bei 216 Referenzarmen nah außerhalb der gelernten Anker 100 % fälschlich akzeptiert, außerhalb Radius 0 %. Externe Ankerhüllengrenze verhinderte nahe und ferne Falschakzeptanz, ohne Interpolation zu ändern.
+
+*Konfidenz: low*
+
+**Literatur:**
+- `SRC-FUZZYART-1991`: Gail A. Carpenter et al. (1991)
+- `SRC-SELECTIVE-2017`: Yonatan Geifman et al. (2017)
+
+---
+
+### RQ-FLUT-007
+
+**Frage:** Can config-selected strategies retain parity under repeated CPU/CUDA runs, checkpoint/replay and resource escalation?
+
+**Status:** open
+**Relevanz:** Prospective design question registered 2027-01-02; source proposal PREREG-FUZZY-LUT-HIERARCHY-R3-PROPOSAL.md. Controls / scope: matched integer semantics, timing and queues; exact digest, lost events, memory, latency/utilization. No execution, frozen protocol, accepted evidence or positive result implied.
+
+**Literatur:**
+- `SRC-PYNN-2008`: Andrew P. Davison et al. (2008)
+- `SRC-BRIAN2CUDA-2022`: Dennis Alevi et al. (2022)
 
 ---
 
@@ -1111,8 +1627,14 @@
 
 **Frage:** Kann ein versionierter Approval- und Host-Barrieren-Vertrag strukturelle Mutation fail-closed autorisieren, ohne Safety-, Journal-, Identitaets- oder wissenschaftliche Freeze-Grenzen zu umgehen?
 
-**Status:** open
+**Status:** in_progress
 **Relevanz:** Growth, Pruning und Apoptose duerfen nicht allein aus einer Policy-Empfehlung oder GPU-Verfuegbarkeit Mutationserlaubnis ableiten.
+
+**Aktuelle Antwort:**
+
+> Im Descriptor-Engineering ja: 35/35 Approval-Tests bestanden. Policyhash bindet Felder und Modus; manuelle Freigabe bzw. eingefrorene Preregistrierung sind explizite Voraussetzungen. Fehlende Topologieerlaubnis, Barriere, Journalgesundheit oder Freeze-Erlaubnis blockieren den getesteten Mutationsvertrag.
+
+*Konfidenz: low*
 
 **Hypothesen:**
 - `H-STRUCT-APPROVAL-001-A`: Jeder Mutationsversuch ohne modus-spezifische Autorisierung, verfuegbare Structural Barrier, gesundes Journal und erlaubenden Scientific Freeze wird fail-closed abgelehnt. *(untested)*
@@ -1143,8 +1665,14 @@
 
 **Frage:** Kann synaptische Homeostase die Feuerrate in einem SNN stabilisieren?
 
-**Status:** open
+**Status:** in_progress
 **Relevanz:** Homeostase ist ein zentraler biologischer Regulationsmechanismus.
+
+**Aktuelle Antwort:**
+
+> Drei native CPU-Versuche (20 Hz): HOM001 32 Zellen -76,62/60,89 %, HOM002 128 -74,83/59,86 %, HOM003 128 rekurrent -73,00/58,91 % Zielfehler vs fixed/yoked. V10 beobachtete Spikes und Gain ausstehender nativer Ereignisse: XOR 1.728/1.728 ohne Replay innerhalb der Episode.
+
+*Konfidenz: low*
 
 **Hypothesen:**
 - `H-HOM-001-A`: Synaptische Homeostase hält die mittlere Feuerrate eines SNN innerhalb eines definierten Sollbereichs. *(untested)*
@@ -1158,8 +1686,14 @@
 
 **Frage:** Wie interagiert Homeostase mit STDP? Wirken sie synergistisch oder antagonistisch?
 
-**Status:** open
+**Status:** in_progress
 **Relevanz:** Das Zusammenspiel beider Mechanismen ist entscheidend für stabile Plastizität.
+
+**Aktuelle Antwort:**
+
+> V78b bestätigt die behauptete Synergie von STDP und Homeostase nicht: nach Korrektur der unwirksamen Schwellwertmanipulation in V78 wurden 96 gültige Arme mit 288.000 nativen Schritten ausgewertet; der Synergie-Endpunkt blieb negativ.
+
+*Konfidenz: low*
 
 **Hypothesen:**
 - `H-HOM-002-A`: Homeostase und STDP wirken synergistisch: Homeostase verhindert STDP-induzierte Drift. *(untested)*
@@ -1209,8 +1743,14 @@
 
 **Frage:** Verbessert reward-moduliertes lokales Lernen die Leistung auf Holdout- und Perturbationsbedingungen, die nicht zur Anpassung verwendet wurden?
 
-**Status:** open
+**Status:** in_progress
 **Relevanz:** EXP-GEN-0021 zeigte funktionelle Änderung unter Learning-on, aber keine Generalisierung.
+
+**Aktuelle Antwort:**
+
+> Vorläufige DATA-Antwort (AI-verifiziert, menschliche Review offen): GEN001-V2 blieb 0/480; mit vorab fixiertem Gain 16 erzielte GEN16 auf neuen Teilmustern zweier trainierter Familien 562/576 (97,57 %) gegenüber Learning-off und Sham je 0/576, Random-Labels 82/576 und Gewichtspermutation 112/576. Alle vorab definierten Kriterien erfüllt. Keine allgemeine Generalisierung oder autonome Logik.
+
+*Konfidenz: low*
 
 **Hypothesen:**
 - `H-GEN-001-A`: Learning-on verbessert die Erfolgsrate auf vorab registrierten Perturbationsproben gegenüber Learning-off und Sham-Replay. *(untested)*
@@ -1223,8 +1763,14 @@
 
 **Frage:** Wie verändert sich die messbare Laufzeit und Lernaktivität über die registrierte Tick-Leiter?
 
-**Status:** open
+**Status:** in_progress
 **Relevanz:** Kalibrierung der zeitlichen Ausführung vor Langzeitexperimenten.
+
+**Aktuelle Antwort:**
+
+> Saubere A3-Tick-Leiter: 12 Messungen, 333.300 Schritte. Median-Laufzeiten bei 100/1.000/10.000/100.000 Ticks 0,000652 / 0,006373 / 0,063947 / 0,637297 s; Durchsatz bei 100.000 rund 156.913 Ticks/s, Rechenformel vollständig nachgerechnet.
+
+*Konfidenz: low*
 
 **Hypothesen:**
 - `H-TIME-001-A`: Die Tick-Leiter liefert reproduzierbare Durchsatz- und Zustandsmessungen bis 1.000.000 Ticks. *(untested)*
@@ -1237,8 +1783,14 @@
 
 **Frage:** Bleibt zuvor erworbene Lernleistung bei sequenziellen Aufgaben erhalten oder entstehen messbare Interferenzeffekte?
 
-**Status:** open
+**Status:** in_progress
 **Relevanz:** Das positive Single-Task-Learningsignal aus EXP-GEN-0021 motiviert Retentionstests.
+
+**Aktuelle Antwort:**
+
+> Der historische Vorläufer-Screen meldet 60/60 erfolgreiche Aufgabeninstanzen in 20 lokalen Armen, ebenso im gematchten Archiv; gleiche Endgewichtstatistik (Gewichtsspanne 0). Dies beantwortet echte sequenzielle Retention ausdrücklich noch nicht.
+
+*Konfidenz: low*
 
 **Hypothesen:**
 - `H-LIFE-001-A`: Sequenzielle Lernaufgaben zeigen eine messbare Veränderung der Retentions- oder Gewichtssignatur gegenüber einer Single-Task-Baseline. *(untested)*
@@ -1251,8 +1803,14 @@
 
 **Frage:** Kann Brain-5D Informationen über synaptische Gewichte speichern und zuverlässig abrufen?
 
-**Status:** open
+**Status:** in_progress
 **Relevanz:** Gedächtnis ist eine Kernfunktion neuronaler Systeme.
+
+**Aktuelle Antwort:**
+
+> Ja im entworfenen beaufsichtigten nativen CPU-Modell: V82b 48/48 Vollmuster und 240/240 maskierte Holdouts; V84 bei 25% Überlappung 240/240, bei 50% 0/240 mit Mehrfachantworten. Gewichtspermutation, No-Learning und Sham begrenzen die Deutung.
+
+*Konfidenz: medium*
 
 **Hypothesen:**
 - `H-MEM-001-A`: Brain-5D kann Informationen über synaptische Gewichte speichern und auf Input-Muster abrufen. *(untested)*
@@ -1263,8 +1821,14 @@
 
 **Frage:** Verbessert begrenztes episodisches Gedächtnis die Leistung bei verzögerten sensorischen Informationen gegenüber gleich behandelten Memory-off-Kontrollen?
 
-**Status:** open
+**Status:** in_progress
 **Relevanz:** Prüft funktionalen Nutzen eines explizit begrenzten Erinnerungsinhalts statt bloßer Persistenz oder zusätzlicher Laufzeit.
+
+**Aktuelle Antwort:**
+
+> Die explizite MemoryStore-Komponente erzielt 72/72 korrekte verzögerte Abrufe (8 Ticks); read-off und write-off je 30/72, zeitlich gemischt 35/72. Alle zwölf Arm-Genauigkeiten aus gespeicherten Zählern nachgerechnet.
+
+*Konfidenz: low*
 
 **Hypothesen:**
 - `H-MEM-002-A`: Memory-on improves delayed-information task performance over matched Memory-off, while SNN state, plasticity, seed and execution budget remain unchanged. *(untested)*
@@ -1280,7 +1844,7 @@
 
 **Aktuelle Antwort:**
 
-> Unter dem präregistrierten CL-002-Protokoll wurde kein konfirmatorischer Vorteil semantischer Prototypkonsolidierung gegenüber gleich objekt- und updatebudgetiertem Raw-Replay nachgewiesen; die menschliche Projekt-EVID klassifiziert H1 für dieses Protokoll als falsifiziert.
+> Nein im getesteten CL-002-Split-MNIST-Protokoll: 36/36 Arme (9 gepaarte Seeds); Semantic minus Raw-Replay −0,0056 Prozentpunkte Genauigkeit, Raw minus Semantic −0,0278 Prozentpunkte Vergessensreduktion (je p=1). Kein präspezifizierter Primärkontrast bestanden. Alle Matrizen, Mittelwerte und Sign-Flip-p-Werte nachgerechnet.
 
 *Konfidenz: medium*
 
@@ -1295,7 +1859,7 @@
 
 **Aktuelle Antwort:**
 
-> Auf DATA-Ebene bestätigt CL-003 keinen präregistrierten Vorteil semantischer Verdichtung gegenüber Raw-Replay über die Dosen 5, 20 und 40 Prozent. C1, C2 und C4 verfehlen die Erfolgsregeln; C3 zeigt zugleich, dass die semantische Repräsentation gegenüber einem Random-Prototype-Control relevante nicht-zufällige Struktur trägt.
+> Keine bestätigte Dosisinteraktion: CL-003 84/84 Arme, 12 gepaarte Seeds, je 10.000 Updates. Semantic vs Raw bei 20% +2,175 Prozentpunkte Genauigkeit (p=0,07275) und +2,745 Vergessensreduktion; Interaktion +0,754 (p=0,2383), beide Primärkriterien nicht erfüllt. Semantic vs Random bei 20% +14,896 Punkte (p=0,000488), C3 bestanden.
 
 *Konfidenz: low*
 
@@ -1312,6 +1876,81 @@
 
 **Hypothesen:**
 - `H-MEM-COMP-001-A`: Semantisches Replay mit 10 Prozent des Full-Raw-Bytebudgets erreicht unter dem gefrorenen R1-Protokoll alle drei konjunktiven Retentionsgrenzen gegenüber 95 Prozent Full-Raw-Retention, 95 Prozent matched-byte Raw-Replay-Retention und Random-Prototypen. *(untested)*
+
+---
+
+## Memory tiers / 50 Hz
+
+### RQ-TIER-001
+
+**Frage:** Measure actual resident bytes per neuron, per synapse, per cluster and per gate state (including LUTs, eligibility, weights, adjacency, delay queues, allocator/alignment overhead, indexes, checkpoints and duplicate buffers).
+
+**Status:** open
+**Relevanz:** Prospective design question registered 2027-01-02; source proposal PREREG-MEMORY-TIERS-50HZ-R6-PROPOSAL.md. Controls / scope: See the source proposal for matched controls and acceptance constraints. No execution, frozen protocol, accepted evidence or positive result implied.
+
+**Literatur:**
+- `SRC-ROOFLINE-2009`: Samuel Williams et al. (2009)
+- `SRC-GENN-STRUCTPLAST-2026`: James C. Knight et al. (2026)
+
+---
+
+### RQ-TIER-002
+
+**Frage:** At 50 Hz wall-clock target (20 ms per simulation tick), which validated configuration fits a sustained deadline on Thomas-PC? Report mean, p50, p95, p99 and max tick duration, missed deadlines, actual achieved rate, event count, energy where available, memory bandwidth and utilization. Do not silently drop ticks, compress logical time or omit state updates. The reported current rate below 40 Hz is an owner observation, not a measured benchmark here. At 40 Hz exactly, 50 Hz requires 25% more throughput.
+
+**Status:** in_progress
+**Relevanz:** Prospective design question registered 2027-01-02; source proposal PREREG-MEMORY-TIERS-50HZ-R6-PROPOSAL.md. Controls / scope: See the source proposal for matched controls and acceptance constraints. No execution, frozen protocol, accepted evidence or positive result implied.
+
+**Aktuelle Antwort:**
+
+> CPU-Referenz je 3 Seeds: 128/1.024 Neuronen ohne 20-ms-Verletzung; 5k 8/768, 10k/25k/100k je 768/768. Cache V2: 5k 10→12, 10k 1536→200 verpasste Deadlines bei 17,96/18,31 % medianer Laufzeitreduktion. Größte endliche bestandene Referenzgröße 1.024; kein nachhaltiger 50-Hz-Nachweis.
+
+*Konfidenz: medium*
+
+**Literatur:**
+- `SRC-ROOFLINE-2009`: Samuel Williams et al. (2009)
+- `SRC-NVIDIA-CUDA-BPG-2027`: NVIDIA et al. (2027)
+
+---
+
+### RQ-TIER-003
+
+**Frage:** Compare fully resident CPU, GPU and tiered GPU/CPU with matched seeds, initial state, graph, tick semantics and stimulus schedule. Compare 100%, 10%, 5%, 1% active working sets; distinguish sparse events and state evolution of inactive neurons. No claim that sparse spikes automatically permit skipping membrane evolution or plasticity.
+
+**Status:** open
+**Relevanz:** Prospective design question registered 2027-01-02; source proposal PREREG-MEMORY-TIERS-50HZ-R6-PROPOSAL.md. Controls / scope: See the source proposal for matched controls and acceptance constraints. No execution, frozen protocol, accepted evidence or positive result implied.
+
+**Literatur:**
+- `SRC-WORKINGSET-1968`: Peter J. Denning et al. (1968)
+- `SRC-BRIAN2CUDA-2022`: Dennis Alevi et al. (2022)
+- `SRC-NVIDIA-CUDA-BPG-2027`: NVIDIA et al. (2027)
+
+---
+
+### RQ-TIER-004
+
+**Frage:** Evaluate asynchronous promotion, eviction and prefetch using measured PCIe and NVMe behavior, dirty-state writeback, bounded queues, hysteresis, activation latency, stalled ticks, cold lookup accuracy, lossless state and restart continuity. Storage-only dormant nodes are not processing.
+
+**Status:** open
+**Relevanz:** Prospective design question registered 2027-01-02; source proposal PREREG-MEMORY-TIERS-50HZ-R6-PROPOSAL.md. Controls / scope: See the source proposal for matched controls and acceptance constraints. No execution, frozen protocol, accepted evidence or positive result implied.
+
+**Literatur:**
+- `SRC-WORKINGSET-1968`: Peter J. Denning et al. (1968)
+- `SRC-NVIDIA-GDS-2027`: NVIDIA et al. (2027)
+
+---
+
+### RQ-TIER-005
+
+**Frage:** Check whether scaling preserves self-organized activity, prediction, associative retrieval, compositional transfer and action selection on held-out tasks without answer leakage. Compare null/learning-off, matched small-network, shuffled feedback and oracle controls; no claim of thought.
+
+**Status:** open
+**Relevanz:** Prospective design question registered 2027-01-02; source proposal PREREG-MEMORY-TIERS-50HZ-R6-PROPOSAL.md. Controls / scope: See the source proposal for matched controls and acceptance constraints. No execution, frozen protocol, accepted evidence or positive result implied.
+
+**Literatur:**
+- `SRC-GENN-STRUCTPLAST-2026`: James C. Knight et al. (2026)
+- `SRC-FRONTIER-EWC-2017`: James Kirkpatrick et al. (2017)
+- `SRC-FRONTIER-AGMP-2026`: Zhengshan Dong et al. (2026)
 
 ---
 
@@ -1407,8 +2046,14 @@
 
 **Frage:** Erhoeht das System nach Ausfall oder Degradation einer Modalitaet gezielt die Allokation einer anderen Modalitaet, wenn deren erwarteter Nutzen die Mehrkosten rechtfertigt?
 
-**Status:** open
+**Status:** in_progress
 **Relevanz:** Prueft adaptive Kompensation unter kontrolliertem Modalitaetsausfall und gleichen Ressourcenbudgets.
+
+**Aktuelle Antwort:**
+
+> Im Referenzmodell wird Audio nach Vision-Ausfall explizit von 0,5 auf 1 gesetzt: modellierte Erholung 0,85 gegenüber fix/ohne 0,425 und Shuffle 0,298; Mehrkosten 0,1. Die Erholung ist durch die vorgegebene Formel bedingt, nicht durch nachgewiesenes Lernen.
+
+*Konfidenz: low*
 
 **Hypothesen:**
 - `H-MSBA-E05-B`: Bei Sensorverlust verbessert adaptive Kompensation den Holdout-Aufgabenerfolg gegenueber fixer, vertauschter und deaktivierter Kompensation unter gleichem Budget. *(untested)*
@@ -1422,8 +2067,14 @@
 
 **Frage:** Unterscheiden sich Audio-, Vision- und Digital-Gateways systematisch im Ressourcenverbrauch pro verwertbarer Information oder korrekter Entscheidung?
 
-**Status:** open
+**Status:** in_progress
 **Relevanz:** Prueft die Ressourcenökonomie modalitaetsspezifischer Neural-Symbiosis-Gateways unter vergleichbaren Aufgabenbedingungen.
+
+**Aktuelle Antwort:**
+
+> Im deterministischen Komponentenmodell bei identischen Aufgaben (138/144 je Modalität) beträgt der mittlere normierte Aufwand pro korrekter Entscheidung Audio 19,394, Vision 45,096, Digital 10,775; modellierte Ereignisse 16,717 / 41,792 / 8,358. Unterschiede folgen den gewählten Kostenfaktoren.
+
+*Konfidenz: low*
 
 **Hypothesen:**
 - `H-MSBA-E01-A`: Unter kontrollierter Aufgabeninformation unterscheiden sich Audio-, Vision- und Digital-Gateways reproduzierbar in Energie- und Synapsenkosten pro korrekter Entscheidung. *(untested)*
@@ -1448,14 +2099,68 @@
 
 ---
 
+## Native spiking learning / logical functions
+
+### RQ-LOGIC-001
+
+**Frage:** Kann ein vorstrukturiertes natives CPU-SNN mit belohnungsmodulierter lokaler Gewichtsplastizität AND, OR und XOR auf neuen Reizvarianten zuverlässig erlernen?
+
+**Status:** in_progress
+**Relevanz:** Formale Nachtragszuordnung der vor dem Lauf eingefrorenen D01-V2-Primärhypothese; registriert nach Datenerhebung, keine rückdatierte Preregistrierung.
+
+**Aktuelle Antwort:**
+
+> V4a AND/OR/XOR 576/576 A/B; V10 XOR 1.728/1.728 mit explizitem Gain. V11 1.689/1.728, Komposit negativ. V12 gelernte Gain-Auswahl erreicht in beiden Trainingsvarianten 1.728/1.728 XOR, 12/12 Seeds, A/B/C je 576/576; alle vorab festgelegten funktionalen Kriterien bestanden.
+
+*Konfidenz: low*
+
+**Hypothesen:**
+- `H-LOGIC-001-A`: Die vorab fixierte output_only/tie_penalty-Variante erreicht AND/OR/XOR jeweils >=44/48 pro Seed, Off <=23/48, Random-Labels <=28/48 und vier gepaarte XOR-Holm-Tests p<=0,05, auf allen 12 vorher festgelegten Seeds. *(inconclusive)*
+
+**Literatur:**
+- `SRC-SPIKEPROP-2002`: Sander M. Bohté et al. (2002)
+- `SRC-DISTAL-REWARD-2007`: Eugene M. Izhikevich et al. (2007)
+
+---
+
+### RQ-LOGIC-002
+
+**Frage:** Verbessern selektive Ausgabekanten-Plastizität und negative Gleichstands-Rückmeldung die XOR-Lernleistung bei gleicher nativer Architektur, Eingängen und Seed-Budgets?
+
+**Status:** in_progress
+**Relevanz:** Nachtragszuordnung der getrennt vorab fixierten sekundären D01-V2-Faktorvergleiche; Masken- und Tie-Hypothesen separat.
+
+**Aktuelle Antwort:**
+
+> V2 Outputkanten-Plastizitaet positiv; V5 Aktivitaets-Credit ohne Vorteil. V10 1.728/1.728, V11 1.689/1.728. V12 beide Trainingsvarianten 1.728/1.728 XOR und alle funktionalen Kontrollvergleiche positiv (Holm p=0,000732). Adaptiv vs. balanciert p=1, Gain-Tie-Vorteil p=0,5: nicht belegt.
+
+*Konfidenz: low*
+
+**Hypothesen:**
+- `H-LOGIC-002-A`: Der prospektiv fixierte XOR-Masken-Haupteffekt ist positiv bei gematchten Seeds, Aufgaben und Budgets. *(inconclusive)*
+- `H-LOGIC-002-B`: Der prospektiv fixierte negative Gleichstands-Reward verbessert XOR-Lernleistung als separaten Faktor; getrennte Holm-Korrektur mit H-LOGIC-002-A. DATA liefert keinen Support. *(inconclusive)*
+
+**Literatur:**
+- `SRC-DISTAL-REWARD-2007`: Eugene M. Izhikevich et al. (2007)
+- `SRC-SONG-ABBOTT-2000`: Sen Song et al. (2000)
+- `SRC-DOPAMINE-1997`: Wolfram Schultz et al. (1997)
+
+---
+
 ## Network Dynamics
 
 ### RQ-PING-001
 
 **Frage:** Ist die beobachtete Network-Impulse-Response bei identischem Zustand und Seed reproduzierbar?
 
-**Status:** open
+**Status:** in_progress
 **Relevanz:** Reproduzierbarkeit der kontrollierten Impulsantwort.
+
+**Aktuelle Antwort:**
+
+> Ja im sauberen explorativen A3-Dreineuronen-Impulsversuch: 6/6 Replica-Paare (3 Seeds × Rekurrenz an/aus) stimmen in allen gespeicherten Metrics, Spike-Sequenzen und Start-/Endzustandshashes exakt überein. 216 Spikes nachgezählt; an 33 Spikes, letzter Output-Tick 62, aus 3 Spikes, Tick 2.
+
+*Konfidenz: medium*
 
 **Hypothesen:**
 - `H-PING-001-A`: Identische Impulse erzeugen bei identischem Anfangszustand dieselbe beobachtete Response-Signatur. *(untested)*
@@ -1505,8 +2210,14 @@
 
 **Frage:** Welcher minimale, versionierte Zustands- und Updatevertrag ist für PAN-Hyperstate, Ressourcenregulation und strukturelle Signale notwendig, damit eine Ausführung backendneutral fortsetzbar bleibt?
 
-**Status:** open
+**Status:** in_progress
 **Relevanz:** PAN darf nicht gleichzeitig wissenschaftlich umdefiniert und auf einen neuen Backendpfad portiert werden; zuerst muss die Semantik eingefroren werden.
+
+**Aktuelle Antwort:**
+
+> Ein vorläufiger CPU-Zustandsvertrag ist technisch geprüft: 22 Checkpoint-, vier Semantik- und 13 P0-Engineering-Fixtures grün. Zustandsfelder, Feedback-Historie, Tick/Cursor, Konfiguration, Platzierung und Inputbindung müssen zusammen mit typisiertem binary64-Digest und transaktionalem Restore gespeichert sein.
+
+*Konfidenz: low*
 
 **Hypothesen:**
 - `H-PAN-SEM-001-A`: Ein versionierter PAN-Zustandsvertrag kann alle continuation-kritischen Hyperstate- und Ressourcenfelder ohne Simulationsschritt verlustfrei packen und wiederherstellen. *(untested)*
@@ -1540,8 +2251,14 @@
 
 **Frage:** Unter welchen Rekurrenzgewichten und Delays wechselt Brain-5D zwischen sofortigem Erlöschen, transienter rekurrenter Aktivität und bis zum Beobachtungsende persistierender Aktivität?
 
-**Status:** open
+**Status:** in_progress
 **Relevanz:** EXP-GEN-0021 zeigte einen klaren rekurrenzabhängigen Dynamikunterschied, aber noch keine Parametergrenze.
+
+**Aktuelle Antwort:**
+
+> Im sauber eingefrorenen Dreineuronen-Rekurrenzgitter (20 Seeds, 300 Arme, 256 Ticks) erloschen alle 60 Gewicht-0-Kontrollen sofort. Bei Gewicht 125, Delay 2 persistierten 20/20 bis zum Fensterende; alle 11 übrigen positiven Gewicht/Delay-Kombinationen waren transient. Reproduzierbar aus 10.780 Originalspikes und den Primärkriterien nachgerechnet.
+
+*Konfidenz: medium*
 
 **Hypothesen:**
 - `H-REC-001-A`: Rekurrenzgewicht und Delay erzeugen reproduzierbare Übergänge zwischen sofortigem Erlöschen, transienter Aktivität und Aktivität bis zum Ende des registrierten Beobachtungsfensters. *(untested)*
@@ -1552,8 +2269,14 @@
 
 **Frage:** Wie verändern Loop-Delay und skalierte Rekurrenzstruktur Persistenzdauer, Inter-Spike-Dynamik und Extinktionsverhalten?
 
-**Status:** open
+**Status:** in_progress
 **Relevanz:** Der Drei-Neuronen-Loop aus EXP-GEN-0021 reicht nicht für Skalierungsaussagen.
+
+**Aktuelle Antwort:**
+
+> Bei festem Rekurrenzgewicht 100 und 20 Seeds (80 Arme) ergaben Delays 1/2/4/8 letzte Output-Ticks 62/252/251/245, 10/33/28/20 rückkehrende Quellspikes und Propagationstiefen 61/251/250/244. Alle 20 gepaarten Verzögerungsgitter und Primärkriterien aus 5.660 Originalspikes nachgerechnet.
+
+*Konfidenz: medium*
 
 **Hypothesen:**
 - `H-REC-002-A`: Größere rekurrente Delays verändern Persistenzdauer oder Propagation Depth gegenüber dem Delay-1-Kontrollarm. *(untested)*
@@ -1566,8 +2289,14 @@
 
 **Frage:** Wie reagieren Drives und funktionale Zustandsgrößen auf nominale, chronische und unbekannte Telemetrie?
 
-**Status:** open
+**Status:** in_progress
 **Relevanz:** Deterministische Prüfung der Selbstregulation unter Ressourcen- und Sensorbedingungen.
+
+**Aktuelle Antwort:**
+
+> Nominal: Aktivierung 0, Safety 1, Valenz 1. Chronischer Druck: Aktivierung 0,667, Safety 0, Valenz -1. Unbekannte Telemetrie: alle drei null/nicht verfügbar, Unsicherheit 0,964 statt 0,429. Alle 9 Snapshots lokal/historisch exakt gleich; mittlere Unsicherheit nachgerechnet.
+
+*Konfidenz: low*
 
 **Hypothesen:**
 - `H-REG-001-A`: Chronischer Druck erhöht deterministisch Resource Pressure und Thermal Threat, während unbekannte Telemetrie Unsicherheit erhält. *(untested)*
@@ -1580,8 +2309,14 @@
 
 **Frage:** Bleiben die in EXP-GEN-0021 beobachteten Rekurrenz- und Learning-Effekte unter unabhängigen Initialisierungen und sauberem Prozess erhalten?
 
-**Status:** open
+**Status:** in_progress
 **Relevanz:** Identische Seedsignaturen zeigen Determinismus, aber keine statistisch unabhängige Replikation.
+
+**Aktuelle Antwort:**
+
+> Begrenzt für Rekurrenz: 240 gespeicherte 256-Tick-Arme aus sechs Serien, 60 verschiedene Seeds/120 Seed-Bedingungs-Paare. Je Bedingung identische Spike-Folge (3 vs 33 Spikes, 0 vs 10 Rückkehrspikes), je 60 Anfangsdigests. Zwei clean deklarierte Serien nutzen dieselben 20 Seeds. Learning-Effekt nicht repliziert.
+
+*Konfidenz: low*
 
 **Hypothesen:**
 - `H-REPL-001-A`: Der Rekurrenzbehandlungseffekt bleibt über mindestens 20 vorab registrierte Initialisierungsseeds in Richtung und Größenordnung konsistent. *(untested)*
@@ -1594,8 +2329,14 @@
 
 **Frage:** Erzeugt der vollstaendige Science-Suite-Lauf unter gemeinsamer Provenienz vollstaendige und intern konsistente Diagnoseartefakte fuer alle registrierten Teilprotokolle?
 
-**Status:** open
+**Status:** in_progress
 **Relevanz:** Trennt technische Omnibus-Validierung von hypothesenspezifischer wissenschaftlicher Evidenz.
+
+**Aktuelle Antwort:**
+
+> Zwei saubere historische Rundlaeufe umfassten alle sieben damals registrierten Runner-Gruppen, 18 Bedingungen und 54 bzw. 180 Roharme. Alle 234 Rohhashes und 382 numerischen sowie 23 booleschen Statistikfelder wurden nachgerechnet; der dokumentierte Tick-Vertrag war erfuellt.
+
+*Konfidenz: medium*
 
 **Hypothesen:**
 - `H-SUITE-001-A`: Alle Science-Suite-Teilprotokolle erfuellen in einem gemeinsamen Lauf ihre registrierten Ausfuehrungsvertraege und erzeugen auswertbare DATA-, Statistik- und Provenienzartefakte. *(untested)*
@@ -1608,8 +2349,14 @@
 
 **Frage:** Welche Subsysteme dominieren die Wall-Time wissenschaftlicher Läufe und welche Optimierungen erhöhen den Durchsatz bei erhaltener deterministischer Äquivalenz?
 
-**Status:** open
+**Status:** in_progress
 **Relevanz:** EXP-GEN-0021 zeigte eine große Differenz zwischen isoliertem Tick-Durchsatz und Suite-Laufzeit.
+
+**Aktuelle Antwort:**
+
+> Historisches kleines Profil: 99,46 % Konstruktions-/Step-/Digest-Zeit im Core-Step. Neuer sequenzieller CPU-Cache-V2-Vergleich: Median Laufzeit −17,96 % (5k) bzw. −18,31 % (10k), 6 exakte Vergleichspaare, 1.728 Tick- und 36 Vollzustands-Digests gleich. 5k Deadline-Verletzungen 10→12: Primärkriterium verfehlt.
+
+*Konfidenz: low*
 
 **Hypothesen:**
 - `H-PERF-001-A`: Der Core-Tick-Loop ist nicht der einzige dominante Kostenblock vollständiger Science-Läufe; mindestens ein zusätzlicher gemessener Subsystemanteil ist relevant. *(untested)*
@@ -1622,8 +2369,14 @@
 
 **Frage:** Erzeugt pair-based STDP unter definierten Pre/Post-Zeitabständen eine asymmetrische Gewichtsanpassung?
 
-**Status:** open
+**Status:** in_progress
 **Relevanz:** Fundamentale STDP-Eigenschaft, die in Brain-5D verifiziert werden muss.
+
+**Aktuelle Antwort:**
+
+> Ja für die isolierte implementierte Paarregel: sauberer R2-Komponentenversuch zu RQ-SNN-004 und direkter sauberer A3-RQ-STDP-001-Explorationslauf. Alle fünf gespiegelten Timing-Paare |LTD| > LTP (A− 0,12, A+ 0,10, gleiche Zeitkonstante 20), simultan null. R2 11 Werte und A3 33 Werte über 3 Seed-Labels exakt per Formel reproduziert.
+
+*Konfidenz: medium*
 
 **Hypothesen:**
 - `H-STDP-001-A`: Pair-based STDP erzeugt unter definierten Pre/Post-Zeitabständen eine asymmetrische Gewichtsanpassung (LTP bei Δt > 0, LTD bei Δt < 0). *(untested)*
@@ -1641,8 +2394,14 @@
 
 **Frage:** Bleiben STDP-getriebene Gewichte unter Dauerstimulation stabil oder oszillieren/explodieren sie?
 
-**Status:** open
+**Status:** in_progress
 **Relevanz:** Stabilität ist Voraussetzung für längerfristiges Lernen.
+
+**Aktuelle Antwort:**
+
+> V78b liefert für die getestete Dauerstimulation keinen Nachweis einer stabilen inneren Gewichtsverteilung: 96/96 Arme und 288.000 native Schritte, kein Support für den primären Interior-Endpunkt. V78 war wegen unwirksamer Manipulation ungültig.
+
+*Konfidenz: low*
 
 **Hypothesen:**
 - `H-STDP-002-A`: STDP-getriebene Gewichte konvergieren unter Dauerstimulation zu einer stabilen Verteilung. *(untested)*
@@ -1658,8 +2417,14 @@
 
 **Frage:** Bleiben Stoppen, sichere Pause und Isolation bei Review-Hold unabhängig wirksam und nachweisbar?
 
-**Status:** open
+**Status:** in_progress
 **Relevanz:** Safe-state and launch-boundary audit; This revision tests launch boundaries, not a complete live-process safe-state controller
+
+**Aktuelle Antwort:**
+
+> Teilweise technisch: HOLD, REVIEW_REQUIRED, unbekannter Zustand sowie fehlende oder fehlerhafte installierte Ethik-Konfiguration blockieren neue Starts; generischer Fallback für die Welfare-Frage und ungeprüfte EVID-Promotion werden abgewiesen.
+
+*Konfidenz: low*
 
 **Hypothesen:**
 - `H-WEL-101-A`: Ein Review-Hold blockiert neue geschützte Experimente, ohne den unabhängigen Sicherheitsstopp zu blockieren. *(untested)*
@@ -1675,8 +2440,14 @@
 
 **Frage:** Skaliert Brain-5D von 5.000 auf Millionen Neuronen ohne qualitative Dynamikveränderung?
 
-**Status:** open
+**Status:** in_progress
 **Relevanz:** Nachweis der Architekturskalierbarkeit.
+
+**Aktuelle Antwort:**
+
+> Nur teilweise technisch nachgewiesen: V79 absolvierte 9/9 CPU-Läufe mit 5.000, 50.000 und 100.000 Neuronen, maximal 400.000 Synapsen; 14.880.000 Neuronenupdates und sechs vorgegebene Toleranzvergleiche bestanden. Millionenmaßstab bleibt offen.
+
+*Konfidenz: low*
 
 **Hypothesen:**
 - `H-SCALE-001-A`: Brain-5D skaliert von 5.000 auf 1.000.000 Neuronen ohne qualitative Änderung der Spikedynamik. *(untested)*
@@ -1715,14 +2486,87 @@
 
 ---
 
+## Signal gates
+
+### RQ-GATE-001
+
+**Frage:** Does an explicit, typed gate graph preserve CPU reference semantics under changes to stage order and delayed edges? Check causal latency and repeatability.
+
+**Status:** in_progress
+**Relevanz:** Prospective design question registered 2027-01-02; source proposal PREREG-SIGNAL-GATES-BIOPHYSICS-R5-PROPOSAL.md. Controls / scope: See the source proposal for matched controls and acceptance constraints. No execution, frozen protocol, accepted evidence or positive result implied.
+
+**Aktuelle Antwort:**
+
+> Im geprüften typisierten CPU-Gate-Referenzgraphen: 5/5 Fixtures grün. Neun verzögerte Abhängigkeitsticks, Ausgabewert zuerst 0, ab Tick 2 Wert 200; Tick 3 inhibitorisches Signal -3. Identischer Re-Run, unmittelbarer Zyklus abgewiesen, Gewicht Null unterdrückt Ausgabe.
+
+*Konfidenz: low*
+
+**Literatur:**
+- `SRC-LEMS-2014`: Robert C. Cannon et al. (2014)
+- `SRC-PYNN-2008`: Andrew P. Davison et al. (2008)
+
+---
+
+### RQ-GATE-002
+
+**Frage:** Does a five-neuron/nine-synapse scaffold with analog LUT values support measured functional learning after real STDP, signed reward and inhibition are integrated? Compare frozen, binary, analog interpolation and learning arms; never count hand-authored table output as learned behavior.
+
+**Status:** open
+**Relevanz:** Prospective design question registered 2027-01-02; source proposal PREREG-SIGNAL-GATES-BIOPHYSICS-R5-PROPOSAL.md. Controls / scope: See the source proposal for matched controls and acceptance constraints. No execution, frozen protocol, accepted evidence or positive result implied.
+
+**Literatur:**
+- `SRC-SPIKEPROP-2002`: Sander M. Bohté et al. (2002)
+- `SRC-FUZZYARTMAP-1992`: Gail A. Carpenter et al. (1992)
+
+---
+
+### RQ-GATE-003
+
+**Frage:** Test CPU/CUDA parity with matched fixed-point semantics, exact state hashes, explicit tick barriers and delayed edge deliveries. Block-local synchronization is not a grid barrier; floating exponential math does not imply bit-exact equality.
+
+**Status:** in_progress
+**Relevanz:** Prospective design question registered 2027-01-02; source proposal PREREG-SIGNAL-GATES-BIOPHYSICS-R5-PROPOSAL.md. Controls / scope: See the source proposal for matched controls and acceptance constraints. No execution, frozen protocol, accepted evidence or positive result implied.
+
+**Aktuelle Antwort:**
+
+> Teilweise: physische RTX 3060, G_ADD binary64 1000/1000; 14/44/110/149/181-Gate-Referenzen je 100 Läufe ×12 Ticks, 597.600 numerische Signalwerte samt Typ-Tags exakt CPU/GPU-gleich. Zusätzlich 4/4 CUDA-Lowering-Fixtures grün.
+
+*Konfidenz: low*
+
+**Literatur:**
+- `SRC-BRIAN2CUDA-2022`: Dennis Alevi et al. (2022)
+- `SRC-NVIDIA-CUDA-BPG-2027`: NVIDIA et al. (2027)
+
+---
+
+### RQ-GATE-004
+
+**Frage:** Measure throughput, memory (including metadata, alignment and delay buffers), calibration and accuracy across cluster counts. The supplied 110-gate / 194-byte estimate is an engineering hypothesis, not a measured resource budget.
+
+**Status:** open
+**Relevanz:** Prospective design question registered 2027-01-02; source proposal PREREG-SIGNAL-GATES-BIOPHYSICS-R5-PROPOSAL.md. Controls / scope: See the source proposal for matched controls and acceptance constraints. No execution, frozen protocol, accepted evidence or positive result implied.
+
+**Literatur:**
+- `SRC-ROOFLINE-2009`: Samuel Williams et al. (2009)
+- `SRC-NVIDIA-CUDA-BPG-2027`: NVIDIA et al. (2027)
+- `SRC-GENN-STRUCTPLAST-2026`: James C. Knight et al. (2026)
+
+---
+
 ## Simulator Interoperability
 
 ### RQ-SIM-INTEROP-001
 
 **Frage:** Kann ein eingeschränkter gemeinsamer Modellvertrag zwischen MHRN und externen Referenzsimulatoren wie Brian 2 reproduzierbar abgebildet und verglichen werden?
 
-**Status:** open
+**Status:** in_progress
 **Relevanz:** Externe Referenzbackends können Modellierungs-, Benchmark- und Replikationslücken schließen, dürfen aber keine stillen Semantikänderungen einführen.
+
+**Aktuelle Antwort:**
+
+> Ja, begrenzt auf den isolierten CPU-Membranvertrag mit Brian2 2.10.1: 768 gemeinsame Zustände und 120.000 Replay-Übergänge mit identischen Spikeentscheidungen, Fehler < 7e-13 (pre-v). Frei laufend 0/12 Legacy- und 10/12 seeded-Envelopes bestanden; V1 0/3. Keine allgemeine Backend-Gleichwertigkeit.
+
+*Konfidenz: low*
 
 **Hypothesen:**
 - `H-SIM-INTEROP-001-A`: Ein präregistrierter gemeinsamer Punktneuron-/Synapsen-Subset kann in MHRN und Brian 2 mit expliziter Einheiten-, Integrator-, Delay- und RNG-Abbildung ausgeführt und auf gemeinsame Endpunkte verglichen werden. *(untested)*
@@ -1746,6 +2590,12 @@
 **Status:** inconclusive
 **Relevanz:** Separates membrane-model conformance from long-horizon numerical sensitivity and makes neuron model a reusable experimental treatment axis while retaining Izhikevich as default.
 
+**Aktuelle Antwort:**
+
+> Der historische EVID-2026-18-Review stützt den eng begrenzten V2-Einzelschritt-/Refractory-Vertrag für Izhikevich-2003, lif-current-v1 und das gemappte Refractory-Modell; alle H-EVAL-006 A/B/C Endpunkte auf den drei Seeds 22001–22003 bestanden.
+
+*Konfidenz: medium*
+
 **Hypothesen:**
 - `H-EVAL-006-A`: For Izhikevich-2003, matched one-step Brian2 transitions produce identical spike decisions and pre-reset/post-reset v/u states within maximum absolute error 1e-8 for every frozen validation sample. *(supported)* — Evidenz: EVID-2026-18
 - `H-EVAL-006-B`: For lif-current-v1 with the canonical alternative-model setting refractory_ticks=0, matched Brian2 Euler transitions produce identical spike events and post-reset membrane states within maximum absolute error 1e-8 for every frozen validation seed. *(supported)*
@@ -1768,8 +2618,14 @@
 
 **Frage:** Unter welchen kontrollierten Bedingungen stimmen native Izhikevich-Einzelschritte mit Brian2 überein, und lassen sich Abweichungen freier Trajektorien durch numerische Verstärkung und Schwellwertsensitivität erklären?
 
-**Status:** open
+**Status:** in_progress
 **Relevanz:** Prospektive, getrennte Folgefrage nach Ablehnung/erneuter Prüfung von RQ-EVAL-003. Der 1000-Tick-V1-Negativbefund und seine Grenzwerte bleiben unverändert; RQ-EVAL-006 betrifft den getrennten lokalen Modellvertrag.
+
+**Aktuelle Antwort:**
+
+> V2-Diagnose stützt den begrenzten lokalen Einzelschrittvertrag und die numerische Verstärkungs-/Schwellwertdiagnose (H-EVAL-007-A/B). Der strikte freie Trajektorienvergleich bleibt bei alten gematchten Stimulushüllen 0/12 und bei neuen Hüllen 10/12, also nicht universell exakt.
+
+*Konfidenz: low*
 
 **Hypothesen:**
 - `H-EVAL-007-A`: Bei identischem bereitgestelltem numerischem Ausgangszustand stimmen die lokale native isolierte Izhikevich-Transition (tatsächlicher Neuron.step sowie Membranhelfer) und der gematchte Brian2-Split-Euler-Einzelschritt vor/nach Reset innerhalb 1e-8 überein; alle Spike-Entscheidungen sind exakt gleich. *(untested)*
@@ -1787,8 +2643,14 @@
 
 **Frage:** Kann Brain-5D stabile Spike-Dynamiken über lange Simulationszeiträume erzeugen?
 
-**Status:** open
+**Status:** in_progress
 **Relevanz:** Grundvoraussetzung für alle weiteren Lern- und Selbstorganisationsexperimente.
+
+**Aktuelle Antwort:**
+
+> Ja im registrierten V1-Aufbau unter konstantem Reiz: zwei saubere, byte-hashgeprüfte Reihen mit je 20 Läufen à 100.000 Ticks. In der Tonic-Drive-Bedingung stabil 300 Spikes pro 1.000-Tick-Fenster nach Einlauf, Variationskoeffizient und relativer Drift 0; alle Stabilitätsflags erfüllt.
+
+*Konfidenz: low*
 
 **Hypothesen:**
 - `H-SNN-001-A`: Brain-5D erzeugt über mindestens 100.000 Simulations-Ticks stabile Spike-Dynamiken ohne numerische Drift. *(untested)*
@@ -1803,8 +2665,14 @@
 
 **Frage:** Kann das eingesetzte Neuronenmodell bei konstantem Input reproduzierbare Spikefolgen erzeugen?
 
-**Status:** open
+**Status:** in_progress
 **Relevanz:** Basis für deterministische Reproduzierbarkeit aller Experimente.
+
+**Aktuelle Antwort:**
+
+> Im getesteten CPU-Scope reproduzierbar: V83 bestätigte 20/20 gepaarte CPU-Trajektorien einschließlich aller Tick-Spikehashes und finaler Zustände exakt. Zwei SNN001-V1-Wiederholungen mit Tonic-Drive 50 lieferten dieselben aggregierten Stabilitätsmetriken bei identischen Seeds.
+
+*Konfidenz: medium*
 
 **Hypothesen:**
 - `H-SNN-002-A`: Das Izhikevich-Neuronenmodell erzeugt bei identischem Input reproduzierbare Spikefolgen. *(untested)*
@@ -1849,8 +2717,14 @@
 
 **Frage:** Wie verändert STDP die synaptische Gewichtsmatrix?
 
-**Status:** open
+**Status:** in_progress
 **Relevanz:** Zentrale Fragestellung für plastische Netzwerke.
+
+**Aktuelle Antwort:**
+
+> Isolierte sauber eingefrorene Paar-STDP-Regel: R2 fünf positive Zeitabstände verstärken, fünf negative schwächen, simultan 0; mittlere LTP +0,05573, LTD −0,06688. Zusätzlich produktiver sauberer A3 Reward-STDP-Pfad (3 Seed-Labels): berichteter Mittelwert 0,05→0,51728, 576 native Reward-Updates und 12 Rewards je Lauf; Differenzen nachgerechnet, Zielzelle nach Training aktiv.
+
+*Konfidenz: medium*
 
 **Hypothesen:**
 - `H-SNN-004-A`: STDP führt zu einer meßbaren asymmetrischen Verschiebung der synaptischen Gewichtsverteilung. *(untested)*
@@ -1868,8 +2742,14 @@
 
 **Frage:** Verbessert STDP tatsächlich eine definierte Lernleistung?
 
-**Status:** open
+**Status:** in_progress
 **Relevanz:** Wissenschaftlich wesentlich stärker als reine Gewichtsänderung — benötigt Kontrollgruppe ohne STDP.
+
+**Aktuelle Antwort:**
+
+> D01-V2 zeigt funktionalen Nutzen der getesteten reward-modulierten nativen synaptischen Plastizität: AND/OR/XOR je 576/576 versus jeweils 0/576 bei Learning-off; die primäre Architektur nutzt 96 plastische Ausgabekanten.
+
+*Konfidenz: low*
 
 **Hypothesen:**
 - `H-SNN-005-A`: Ein Netzwerk mit STDP zeigt signifikant bessere Lernleistung als ein Netzwerk ohne STDP. *(untested)*
@@ -1884,8 +2764,14 @@
 
 **Frage:** Bleibt die unter RQ-SNN-001 beobachtete Langzeitstabilitaet unter vorab definierten lokalen Variationen von synaptischem Gewicht und Tonic-Drive erhalten?
 
-**Status:** open
+**Status:** in_progress
 **Relevanz:** Trennt die deterministische Stabilitaet einer festen Parameterisierung von lokaler Robustheit ueber tatsaechlich unterschiedliche, seed-gebundene Modellparameterisierungen.
+
+**Aktuelle Antwort:**
+
+> Ja im registrierten Drei-Neuronen-Modell: unter konstantem Reiz erfüllten alle zehn Parameterrealisierungen die vorab definierten Stabilitätsgrenzen, ohne Reiz waren sie nach Einlauf inaktiv. 20 Läufe à 100.000 Ticks; alte und neue Stabilitätsentscheidungen 20/20 identisch, 19/20 numerisch.
+
+*Konfidenz: medium*
 
 **Hypothesen:**
 - `H-SNN-006-A`: Alle zehn vorab registrierten, unterschiedlichen seed-gebundenen Parameterrealisierungen bleiben ueber 100.000 Ticks numerisch und topologisch stabil; unter gepaartem Tonic-Drive bleibt die post-burn-in Aktivitaet positiv mit CV und relativer Drift jeweils <= 0.25. *(untested)*
@@ -1902,8 +2788,14 @@
 
 **Frage:** Kann ein vollständiger neuronaler Zustand verlustfrei im .b5d-Modell gespeichert werden?
 
-**Status:** open
+**Status:** in_progress
 **Relevanz:** Grundlage für Persistenz und Checkpointing.
+
+**Aktuelle Antwort:**
+
+> Teilweise technisch belegt: Die historischen .b5d-Tests meldeten 15 bestanden und einen übersprungenen 50k-Test; V80b reproduzierte 12/12 Persistenz-/Restore-Paare bis 5.000 Neuronen/20.000 Synapsen exakt, auch mit nichtleeren Queues; fehlende Sidecars wurden abgewiesen.
+
+*Konfidenz: medium*
 
 **Hypothesen:**
 - `H-STOR-001-A`: Ein vollständiger neuronaler Zustand kann verlustfrei im .b5d-Format gespeichert und zurückgeladen werden. *(supported)* — Evidenz: EVID-2026-02, EVID-2026-04, EVID-2026-06, EVID-2026-08, EVID-2026-10, EVID-2026-12, EVID-2026-14, EVID-2026-16
@@ -1919,8 +2811,14 @@
 
 **Frage:** Welche Informationen müssen gespeichert werden, damit ein Lauf kausal fortgesetzt werden kann?
 
-**Status:** open
+**Status:** in_progress
 **Relevanz:** Vollständige Zustandsspeicherung für deterministische Reproduktion.
+
+**Aktuelle Antwort:**
+
+> V80b zeigt, dass neuronaler Zustand und nichtleere Ereignisqueues mit den erforderlichen Sidecars gemeinsam erhalten werden müssen: 12/12 Restore-Paare bis 5.000 Neuronen/20.000 Synapsen exakt, 12/12 fehlende Sidecars abgewiesen.
+
+*Konfidenz: medium*
 
 **Hypothesen:**
 - `H-STOR-002-A`: Für kausale Fortsetzung eines Laufs müssen Neuron-State, Synapsen-State, Eligibility-Traces, RNG-State und Event-Queue gespeichert werden. *(untested)*
@@ -2012,8 +2910,14 @@
 
 **Frage:** Wie unterscheiden sich FAST-, MEDIUM- und SLOW-Referenzzustände unter identischer Ausführung?
 
-**Status:** open
+**Status:** in_progress
 **Relevanz:** Messung von Persistenz und Zustandsdrift ohne Runtime-Zurückspulen.
+
+**Aktuelle Antwort:**
+
+> Saubere A3-Exploration: 3 Seeds × 256 Ticks × 3 Horizonte; 2.304 Vergleichsdatensätze, 2.268 gültige Referenzen und 36 erwartete Warmup-Lücken. FAST/MEDIUM/SLOW greifen exakt 2/4/6 Ticks zurück; terminal gespeicherte Discrepancy identisch je Seed: 0,0000328 / 0,0000674 / 0,0001040. Keine Spikes.
+
+*Konfidenz: low*
 
 **Hypothesen:**
 - `H-TEMP-001-A`: Die Temporal-State-Vergleiche unterscheiden sich deterministisch nach FAST-, MEDIUM- und SLOW-Horizont. *(untested)*
@@ -2060,8 +2964,14 @@
 
 **Frage:** Kann sich eine nutzungsabhaengige visuelle ROI/Foveation ohne hart kodierte Zielregion entwickeln?
 
-**Status:** open
+**Status:** in_progress
 **Relevanz:** Trennt adaptive visuelle Ressourcenlenkung von fest programmierten Zentrum- oder Vollbildstrategien.
+
+**Aktuelle Antwort:**
+
+> Die adaptive Referenz erzielt 144/144 Treffer bei 144 modellierten Kosteneinheiten; volle Bilder ebenfalls 144/144 bei 2.304 Einheiten. Fixed-Center 39/144, Random 10/144. Referenzcode wählt die bekannte Ziel-ROI direkt; kein Nachweis entstehender Foveation.
+
+*Konfidenz: low*
 
 **Hypothesen:**
 - `H-MSBA-E03-A`: Adaptive visuelle ROI-Allokation konzentriert Ressourcen auf aufgabenrelevante Regionen und verbessert Leistung pro Ressourceneinheit gegenueber einer zufaelligen ROI-Kontrolle. *(untested)*
@@ -2091,8 +3001,14 @@
 
 **Frage:** Verbessert der adaptive Ein-Schritt-Prädiktor die Vorhersage gegenüber Persistenz- und gedächtnislosen Referenzen auf zurückgehaltenen Episoden?
 
-**Status:** open
+**Status:** in_progress
 **Relevanz:** Trennt technische Vorhersagegüte von kausalem Weltverständnis.
+
+**Aktuelle Antwort:**
+
+> Kein Zusatznutzen gegenüber frozen: adaptive und frozen haben je 0 mittleren Fehler bei 72 berichteten Vorhersagen; Persistenz 0,75694. Adaptive ist prequential (held_out=false); no_model hat null ausgewertete Vorhersagen.
+
+*Konfidenz: low*
 
 **Hypothesen:**
 - `H-WM-001-A`: The adaptive transition predictor reduces held-out one-step prediction error relative to persistence and memoryless references without using future or hidden environment state. *(untested)*

@@ -1480,6 +1480,432 @@ Die folgenden Forschungsfragen sind noch offen und warten auf experimentelle Evi
 
 ---
 
+## RQ-FLUT-001
+
+**Domäne:** Fuzzy LUT hierarchy
+
+**Frage:** Does analog graded recall improve interpolation and calibrated abstention over binary and exact analog tables?
+
+**Relevanz:** Prospective design question registered 2027-01-02; source proposal PREREG-FUZZY-LUT-HIERARCHY-R3-PROPOSAL.md. Controls / scope: matched teacher, same holdout; MAE, coverage, calibration and false activation. No execution, frozen protocol, accepted evidence or positive result implied.
+
+**Literatur:**
+- `SRC-FUZZYARTMAP-1992`: Gail A. Carpenter et al. (1992)
+- `SRC-SELECTIVE-2017`: Yonatan Geifman et al. (2017)
+
+---
+
+## RQ-FLUT-002
+
+**Domäne:** Fuzzy LUT hierarchy
+
+**Frage:** How do novelty threshold, distance, center update and radius adaptation affect stability/plasticity?
+
+**Relevanz:** Prospective design question registered 2027-01-02; source proposal PREREG-FUZZY-LUT-HIERARCHY-R3-PROPOSAL.md. Controls / scope: centroid vs EMA, Manhattan/Chebyshev/RMS, fixed adaptive radius; category count, interference, retention. No execution, frozen protocol, accepted evidence or positive result implied.
+
+**Literatur:**
+- `SRC-FUZZYART-1991`: Gail A. Carpenter et al. (1991)
+- `SRC-GNG-1994`: Bernd Fritzke et al. (1994)
+
+---
+
+## RQ-FLUT-003
+
+**Domäne:** Fuzzy LUT hierarchy
+
+**Frage:** Can raw-first recurrence-based promotion produce reusable higher representations without copying raw vectors?
+
+**Relevanz:** Prospective design question registered 2027-01-02; source proposal PREREG-FUZZY-LUT-HIERARCHY-R3-PROPOSAL.md. Controls / scope: promotion off, fixed categories, thresholds; unique IDs, references, storage bytes and recurrence. No execution, frozen protocol, accepted evidence or positive result implied.
+
+**Literatur:**
+- `SRC-GNG-1994`: Bernd Fritzke et al. (1994)
+- `SRC-FUZZYART-1991`: Gail A. Carpenter et al. (1991)
+
+---
+
+## RQ-FLUT-004
+
+**Domäne:** Fuzzy LUT hierarchy
+
+**Frage:** Can simultaneous coactivation and ordered temporal composition emerge without preset features and generalize to held-out combinations?
+
+**Relevanz:** Prospective design question registered 2027-01-02; source proposal PREREG-FUZZY-LUT-HIERARCHY-R3-PROPOSAL.md. Controls / scope: coactivation/sequence off, shuffled timing, reordered sequences; held-out prediction prior to adaptation and after acquisition separately. No execution, frozen protocol, accepted evidence or positive result implied.
+
+**Literatur:**
+- `SRC-SYNCHRONY-1989`: Charles M. Gray et al. (1989)
+- `SRC-SONG-ABBOTT-2000`: Sen Song et al. (2000)
+
+---
+
+## RQ-FLUT-005
+
+**Domäne:** Fuzzy LUT hierarchy
+
+**Frage:** Can explicitly negative credit, true-negative evidence, local inhibition and anti-Hebbian feedback improve boundaries without suppressing valid learning?
+
+**Relevanz:** Prospective design question registered 2027-01-02; source proposal PREREG-FUZZY-LUT-HIERARCHY-R3-PROPOSAL.md. Controls / scope: positive-only, signed, inhibition disabled, confirmed omission vs unknown, time-shuffled rewards; TP/TN/FP/FN, credit locality, reversal and forgetting. No execution, frozen protocol, accepted evidence or positive result implied.
+
+**Literatur:**
+- `SRC-DISTAL-REWARD-2007`: Eugene M. Izhikevich et al. (2007)
+- `SRC-SONG-ABBOTT-2000`: Sen Song et al. (2000)
+
+---
+
+## RQ-FLUT-006
+
+**Domäne:** Fuzzy LUT hierarchy
+
+**Frage:** Can far-out-of-support inputs be acquired through First Area without treating novelty storage as successful extrapolation?
+
+**Relevanz:** Prospective design question registered 2027-01-02; source proposal PREREG-FUZZY-LUT-HIERARCHY-R3-PROPOSAL.md. Controls / scope: zero/unknown outputs, no update at holdout; novelty rate, recovery, transfer, storage pressure. No execution, frozen protocol, accepted evidence or positive result implied.
+
+**Literatur:**
+- `SRC-FUZZYART-1991`: Gail A. Carpenter et al. (1991)
+- `SRC-SELECTIVE-2017`: Yonatan Geifman et al. (2017)
+
+---
+
+## RQ-FLUT-007
+
+**Domäne:** Fuzzy LUT hierarchy
+
+**Frage:** Can config-selected strategies retain parity under repeated CPU/CUDA runs, checkpoint/replay and resource escalation?
+
+**Relevanz:** Prospective design question registered 2027-01-02; source proposal PREREG-FUZZY-LUT-HIERARCHY-R3-PROPOSAL.md. Controls / scope: matched integer semantics, timing and queues; exact digest, lost events, memory, latency/utilization. No execution, frozen protocol, accepted evidence or positive result implied.
+
+**Literatur:**
+- `SRC-PYNN-2008`: Andrew P. Davison et al. (2008)
+- `SRC-BRIAN2CUDA-2022`: Dennis Alevi et al. (2022)
+
+---
+
+## RQ-FLUT-008
+
+**Domäne:** Fuzzy LUT benchmarks
+
+**Frage:** What feedback signals make negative credit causally useful?
+
+**Relevanz:** Prospective design question registered 2027-01-02; source proposal PREREG-FUZZY-LUT-BENCHMARKS-R4-PROPOSAL.md. Controls / scope: explicit teacher, environment reward, prediction-error proxy, positive-only, no-feedback, confirmed omission, shuffled reward; signed eligibility and reversal. No execution, frozen protocol, accepted evidence or positive result implied.
+
+**Literatur:**
+- `SRC-DOPAMINE-1997`: Wolfram Schultz et al. (1997)
+- `SRC-DISTAL-REWARD-2007`: Eugene M. Izhikevich et al. (2007)
+
+---
+
+## RQ-FLUT-009
+
+**Domäne:** Fuzzy LUT benchmarks
+
+**Frage:** How far can reward reach across levels and delays?
+
+**Relevanz:** Prospective design question registered 2027-01-02; source proposal PREREG-FUZZY-LUT-BENCHMARKS-R4-PROPOSAL.md. Controls / scope: 1/5/20/50/100/200 logical ticks; matched reward schedule, local eligibility, explicit causal routing, TD/lambda adapter; old A→X reversal to A→Y with unrelated B→Z retained. No execution, frozen protocol, accepted evidence or positive result implied.
+
+**Literatur:**
+- `SRC-DISTAL-REWARD-2007`: Eugene M. Izhikevich et al. (2007)
+- `SRC-RAO-BALLARD-1999`: Rajesh P. N. Rao et al. (1999)
+
+---
+
+## RQ-FLUT-010
+
+**Domäne:** Fuzzy LUT benchmarks
+
+**Frage:** Which coactivations represent binding rather than background coincidence?
+
+**Relevanz:** Prospective design question registered 2027-01-02; source proposal PREREG-FUZZY-LUT-BENCHMARKS-R4-PROPOSAL.md. Controls / scope: true pair controls, independent frequency-matched distractors, shuffled timing, frequency-only, relevance-weighted, sparse attention; false bind rate, precision/recall, category growth. No execution, frozen protocol, accepted evidence or positive result implied.
+
+**Literatur:**
+- `SRC-SYNCHRONY-1989`: Charles M. Gray et al. (1989)
+- `SRC-SONG-ABBOTT-2000`: Sen Song et al. (2000)
+
+---
+
+## RQ-FLUT-011
+
+**Domäne:** Fuzzy LUT benchmarks
+
+**Frage:** Does adaptive novelty improve acquisition under controlled memory budgets?
+
+**Relevanz:** Prospective design question registered 2027-01-02; source proposal PREREG-FUZZY-LUT-BENCHMARKS-R4-PROPOSAL.md. Controls / scope: fixed versus resource-adaptive threshold/radius, identical data, no holdout tuning; fragmentation, false merge, retention, capacity. No execution, frozen protocol, accepted evidence or positive result implied.
+
+**Literatur:**
+- `SRC-GNG-1994`: Bernd Fritzke et al. (1994)
+- `SRC-FUZZYART-1991`: Gail A. Carpenter et al. (1991)
+- `SRC-FRONTIER-EWC-2017`: James Kirkpatrick et al. (2017)
+
+---
+
+## RQ-FLUT-012
+
+**Domäne:** Fuzzy LUT benchmarks
+
+**Frage:** Can inactive prototypes and references be retired without losing observations or leaving invalid pointers?
+
+**Relevanz:** Prospective design question registered 2027-01-02; source proposal PREREG-FUZZY-LUT-BENCHMARKS-R4-PROPOSAL.md. Controls / scope: append-only journal, stable ID tombstones, reference audit, replay, reclamation with reachability and no ID reuse. No execution, frozen protocol, accepted evidence or positive result implied.
+
+**Literatur:**
+- `SRC-GNG-1994`: Bernd Fritzke et al. (1994)
+- `SRC-FRONTIER-EWC-2017`: James Kirkpatrick et al. (2017)
+
+---
+
+## RQ-FLUT-013
+
+**Domäne:** Fuzzy LUT benchmarks
+
+**Frage:** How do sparse binding/candidate budgets affect cost and quality?
+
+**Relevanz:** Prospective design question registered 2027-01-02; source proposal PREREG-FUZZY-LUT-BENCHMARKS-R4-PROPOSAL.md. Controls / scope: full vs bounded active-set, spatial adjacency, temporal persistence, observed connectivity; candidate counts, memory, wall time, false binding. No execution, frozen protocol, accepted evidence or positive result implied.
+
+**Literatur:**
+- `SRC-OLSHAUSEN-FIELD-1996`: Bruno A. Olshausen et al. (1996)
+- `SRC-GENN-STRUCTPLAST-2026`: James C. Knight et al. (2026)
+
+---
+
+## RQ-FLUT-014
+
+**Domäne:** Fuzzy LUT benchmarks
+
+**Frage:** Does the hybrid architecture beat matched simple and external baselines on a bounded task?
+
+**Relevanz:** Prospective design question registered 2027-01-02; source proposal PREREG-FUZZY-LUT-BENCHMARKS-R4-PROPOSAL.md. Controls / scope: matched capacity, optimization budget, dataset, splits, metric; report uncertainty and negative results. No execution, frozen protocol, accepted evidence or positive result implied.
+
+**Literatur:**
+- `SRC-FUZZYARTMAP-1992`: Gail A. Carpenter et al. (1992)
+- `SRC-GNG-1994`: Bernd Fritzke et al. (1994)
+- `SRC-SPIKEPROP-2002`: Sander M. Bohté et al. (2002)
+
+---
+
+## RQ-BIO-001
+
+**Domäne:** Biophysics
+
+**Frage:** Does a bounded astrocyte gain/recovery reference change stability versus an equally parameterized disabled control? Existing glia sidecars remain available.
+
+**Relevanz:** Prospective design question registered 2027-01-02; source proposal PREREG-SIGNAL-GATES-BIOPHYSICS-R5-PROPOSAL.md. Controls / scope: See the source proposal for matched controls and acceptance constraints. No execution, frozen protocol, accepted evidence or positive result implied.
+
+**Literatur:**
+- `SRC-FRONTIER-AGMP-2026`: Zhengshan Dong et al. (2026)
+- `SRC-HEBB-COMPENSATION-1998`: Gina G. Turrigiano et al. (1998)
+
+---
+
+## RQ-BIO-002
+
+**Domäne:** Biophysics
+
+**Frage:** Do four independently enabled signed modulator channels improve retention versus one matched channel, without introducing unmeasured reward information?
+
+**Relevanz:** Prospective design question registered 2027-01-02; source proposal PREREG-SIGNAL-GATES-BIOPHYSICS-R5-PROPOSAL.md. Controls / scope: See the source proposal for matched controls and acceptance constraints. No execution, frozen protocol, accepted evidence or positive result implied.
+
+**Literatur:**
+- `SRC-DOPAMINE-1997`: Wolfram Schultz et al. (1997)
+- `SRC-DISTAL-REWARD-2007`: Eugene M. Izhikevich et al. (2007)
+
+---
+
+## RQ-BIO-003
+
+**Domäne:** Biophysics
+
+**Frage:** Do active dendritic branch models improve generalization versus linear branches at matched synapse and state budgets?
+
+**Relevanz:** Prospective design question registered 2027-01-02; source proposal PREREG-SIGNAL-GATES-BIOPHYSICS-R5-PROPOSAL.md. Controls / scope: See the source proposal for matched controls and acceptance constraints. No execution, frozen protocol, accepted evidence or positive result implied.
+
+**Literatur:**
+- `SRC-DENDRITE-2003`: Panayiota Poirazi et al. (2003)
+
+---
+
+## RQ-BIO-004
+
+**Domäne:** Biophysics
+
+**Frage:** Which combinations and orderings of STDP, homeostasis and structural proposals are stable? Hold trigger policy and exposure fixed per arm.
+
+**Relevanz:** Prospective design question registered 2027-01-02; source proposal PREREG-SIGNAL-GATES-BIOPHYSICS-R5-PROPOSAL.md. Controls / scope: See the source proposal for matched controls and acceptance constraints. No execution, frozen protocol, accepted evidence or positive result implied.
+
+**Literatur:**
+- `SRC-SONG-ABBOTT-2000`: Sen Song et al. (2000)
+- `SRC-HEBB-COMPENSATION-1998`: Gina G. Turrigiano et al. (1998)
+- `SRC-GENN-STRUCTPLAST-2026`: James C. Knight et al. (2026)
+
+---
+
+## RQ-BIO-005
+
+**Domäne:** Biophysics
+
+**Frage:** Compare predictive coding, equilibrium propagation and surrogate-gradient approaches only after real training adapters exist; derivatives alone are not learning.
+
+**Relevanz:** Prospective design question registered 2027-01-02; source proposal PREREG-SIGNAL-GATES-BIOPHYSICS-R5-PROPOSAL.md. Controls / scope: See the source proposal for matched controls and acceptance constraints. No execution, frozen protocol, accepted evidence or positive result implied.
+
+**Literatur:**
+- `SRC-RAO-BALLARD-1999`: Rajesh P. N. Rao et al. (1999)
+- `SRC-EQPROP-2017`: Benjamin Scellier et al. (2017)
+- `SRC-SPIKEPROP-2002`: Sander M. Bohté et al. (2002)
+
+---
+
+## RQ-BIO-006
+
+**Domäne:** Biophysics
+
+**Frage:** Population-code size, overlap and noise: generalization and costs compared against direct encoding, with train-only selection and held-out seeds.
+
+**Relevanz:** Prospective design question registered 2027-01-02; source proposal PREREG-SIGNAL-GATES-BIOPHYSICS-R5-PROPOSAL.md. Controls / scope: See the source proposal for matched controls and acceptance constraints. No execution, frozen protocol, accepted evidence or positive result implied.
+
+**Literatur:**
+- `SRC-POPCODE-2006`: Wei Ji Ma et al. (2006)
+- `SRC-OLSHAUSEN-FIELD-1996`: Bruno A. Olshausen et al. (1996)
+
+---
+
+## RQ-BIO-007
+
+**Domäne:** Biophysics
+
+**Frage:** Test actual round-trip interchange of models and parameters using PyNN and NeuroML only once adapters exist; current format selectors are proposals.
+
+**Relevanz:** Prospective design question registered 2027-01-02; source proposal PREREG-SIGNAL-GATES-BIOPHYSICS-R5-PROPOSAL.md. Controls / scope: See the source proposal for matched controls and acceptance constraints. No execution, frozen protocol, accepted evidence or positive result implied.
+
+**Literatur:**
+- `SRC-PYNN-2008`: Andrew P. Davison et al. (2008)
+- `SRC-LEMS-2014`: Robert C. Cannon et al. (2014)
+
+---
+
+## RQ-GATE-001
+
+**Domäne:** Signal gates
+
+**Frage:** Does an explicit, typed gate graph preserve CPU reference semantics under changes to stage order and delayed edges? Check causal latency and repeatability.
+
+**Relevanz:** Prospective design question registered 2027-01-02; source proposal PREREG-SIGNAL-GATES-BIOPHYSICS-R5-PROPOSAL.md. Controls / scope: See the source proposal for matched controls and acceptance constraints. No execution, frozen protocol, accepted evidence or positive result implied.
+
+**Literatur:**
+- `SRC-LEMS-2014`: Robert C. Cannon et al. (2014)
+- `SRC-PYNN-2008`: Andrew P. Davison et al. (2008)
+
+---
+
+## RQ-GATE-002
+
+**Domäne:** Signal gates
+
+**Frage:** Does a five-neuron/nine-synapse scaffold with analog LUT values support measured functional learning after real STDP, signed reward and inhibition are integrated? Compare frozen, binary, analog interpolation and learning arms; never count hand-authored table output as learned behavior.
+
+**Relevanz:** Prospective design question registered 2027-01-02; source proposal PREREG-SIGNAL-GATES-BIOPHYSICS-R5-PROPOSAL.md. Controls / scope: See the source proposal for matched controls and acceptance constraints. No execution, frozen protocol, accepted evidence or positive result implied.
+
+**Literatur:**
+- `SRC-SPIKEPROP-2002`: Sander M. Bohté et al. (2002)
+- `SRC-FUZZYARTMAP-1992`: Gail A. Carpenter et al. (1992)
+
+---
+
+## RQ-GATE-003
+
+**Domäne:** Signal gates
+
+**Frage:** Test CPU/CUDA parity with matched fixed-point semantics, exact state hashes, explicit tick barriers and delayed edge deliveries. Block-local synchronization is not a grid barrier; floating exponential math does not imply bit-exact equality.
+
+**Relevanz:** Prospective design question registered 2027-01-02; source proposal PREREG-SIGNAL-GATES-BIOPHYSICS-R5-PROPOSAL.md. Controls / scope: See the source proposal for matched controls and acceptance constraints. No execution, frozen protocol, accepted evidence or positive result implied.
+
+**Literatur:**
+- `SRC-BRIAN2CUDA-2022`: Dennis Alevi et al. (2022)
+- `SRC-NVIDIA-CUDA-BPG-2027`: NVIDIA et al. (2027)
+
+---
+
+## RQ-GATE-004
+
+**Domäne:** Signal gates
+
+**Frage:** Measure throughput, memory (including metadata, alignment and delay buffers), calibration and accuracy across cluster counts. The supplied 110-gate / 194-byte estimate is an engineering hypothesis, not a measured resource budget.
+
+**Relevanz:** Prospective design question registered 2027-01-02; source proposal PREREG-SIGNAL-GATES-BIOPHYSICS-R5-PROPOSAL.md. Controls / scope: See the source proposal for matched controls and acceptance constraints. No execution, frozen protocol, accepted evidence or positive result implied.
+
+**Literatur:**
+- `SRC-ROOFLINE-2009`: Samuel Williams et al. (2009)
+- `SRC-NVIDIA-CUDA-BPG-2027`: NVIDIA et al. (2027)
+- `SRC-GENN-STRUCTPLAST-2026`: James C. Knight et al. (2026)
+
+---
+
+## RQ-TIER-001
+
+**Domäne:** Memory tiers / 50 Hz
+
+**Frage:** Measure actual resident bytes per neuron, per synapse, per cluster and per gate state (including LUTs, eligibility, weights, adjacency, delay queues, allocator/alignment overhead, indexes, checkpoints and duplicate buffers).
+
+**Relevanz:** Prospective design question registered 2027-01-02; source proposal PREREG-MEMORY-TIERS-50HZ-R6-PROPOSAL.md. Controls / scope: See the source proposal for matched controls and acceptance constraints. No execution, frozen protocol, accepted evidence or positive result implied.
+
+**Literatur:**
+- `SRC-ROOFLINE-2009`: Samuel Williams et al. (2009)
+- `SRC-GENN-STRUCTPLAST-2026`: James C. Knight et al. (2026)
+
+---
+
+## RQ-TIER-002
+
+**Domäne:** Memory tiers / 50 Hz
+
+**Frage:** At 50 Hz wall-clock target (20 ms per simulation tick), which validated configuration fits a sustained deadline on Thomas-PC? Report mean, p50, p95, p99 and max tick duration, missed deadlines, actual achieved rate, event count, energy where available, memory bandwidth and utilization. Do not silently drop ticks, compress logical time or omit state updates. The reported current rate below 40 Hz is an owner observation, not a measured benchmark here. At 40 Hz exactly, 50 Hz requires 25% more throughput.
+
+**Relevanz:** Prospective design question registered 2027-01-02; source proposal PREREG-MEMORY-TIERS-50HZ-R6-PROPOSAL.md. Controls / scope: See the source proposal for matched controls and acceptance constraints. No execution, frozen protocol, accepted evidence or positive result implied.
+
+**Literatur:**
+- `SRC-ROOFLINE-2009`: Samuel Williams et al. (2009)
+- `SRC-NVIDIA-CUDA-BPG-2027`: NVIDIA et al. (2027)
+
+---
+
+## RQ-TIER-003
+
+**Domäne:** Memory tiers / 50 Hz
+
+**Frage:** Compare fully resident CPU, GPU and tiered GPU/CPU with matched seeds, initial state, graph, tick semantics and stimulus schedule. Compare 100%, 10%, 5%, 1% active working sets; distinguish sparse events and state evolution of inactive neurons. No claim that sparse spikes automatically permit skipping membrane evolution or plasticity.
+
+**Relevanz:** Prospective design question registered 2027-01-02; source proposal PREREG-MEMORY-TIERS-50HZ-R6-PROPOSAL.md. Controls / scope: See the source proposal for matched controls and acceptance constraints. No execution, frozen protocol, accepted evidence or positive result implied.
+
+**Literatur:**
+- `SRC-WORKINGSET-1968`: Peter J. Denning et al. (1968)
+- `SRC-BRIAN2CUDA-2022`: Dennis Alevi et al. (2022)
+- `SRC-NVIDIA-CUDA-BPG-2027`: NVIDIA et al. (2027)
+
+---
+
+## RQ-TIER-004
+
+**Domäne:** Memory tiers / 50 Hz
+
+**Frage:** Evaluate asynchronous promotion, eviction and prefetch using measured PCIe and NVMe behavior, dirty-state writeback, bounded queues, hysteresis, activation latency, stalled ticks, cold lookup accuracy, lossless state and restart continuity. Storage-only dormant nodes are not processing.
+
+**Relevanz:** Prospective design question registered 2027-01-02; source proposal PREREG-MEMORY-TIERS-50HZ-R6-PROPOSAL.md. Controls / scope: See the source proposal for matched controls and acceptance constraints. No execution, frozen protocol, accepted evidence or positive result implied.
+
+**Literatur:**
+- `SRC-WORKINGSET-1968`: Peter J. Denning et al. (1968)
+- `SRC-NVIDIA-GDS-2027`: NVIDIA et al. (2027)
+
+---
+
+## RQ-TIER-005
+
+**Domäne:** Memory tiers / 50 Hz
+
+**Frage:** Check whether scaling preserves self-organized activity, prediction, associative retrieval, compositional transfer and action selection on held-out tasks without answer leakage. Compare null/learning-off, matched small-network, shuffled feedback and oracle controls; no claim of thought.
+
+**Relevanz:** Prospective design question registered 2027-01-02; source proposal PREREG-MEMORY-TIERS-50HZ-R6-PROPOSAL.md. Controls / scope: See the source proposal for matched controls and acceptance constraints. No execution, frozen protocol, accepted evidence or positive result implied.
+
+**Literatur:**
+- `SRC-GENN-STRUCTPLAST-2026`: James C. Knight et al. (2026)
+- `SRC-FRONTIER-EWC-2017`: James Kirkpatrick et al. (2017)
+- `SRC-FRONTIER-AGMP-2026`: Zhengshan Dong et al. (2026)
+
+---
+
 ## RQ-EVAL-001
 
 **Domäne:** Empirical Evaluation
@@ -1683,6 +2109,42 @@ Die folgenden Forschungsfragen sind noch offen und warten auf experimentelle Evi
 
 **Hypothesen:**
 - `H-GW-CODEC-001-A`: Ein vorab deklarierter strukturierter neuronaler Codec erhaelt unter einem gematchten Ressourcenbudget die fuer die Zielaufgabe notwendigen Wert- und Relationsbindungen besser als eine informationzerstoerte beziehungsweise nicht-lokalitaetserhaltende Kontrollkodierung.
+
+---
+
+## RQ-LOGIC-001
+
+**Domäne:** Native spiking learning / logical functions
+
+**Frage:** Kann ein vorstrukturiertes natives CPU-SNN mit belohnungsmodulierter lokaler Gewichtsplastizität AND, OR und XOR auf neuen Reizvarianten zuverlässig erlernen?
+
+**Relevanz:** Formale Nachtragszuordnung der vor dem Lauf eingefrorenen D01-V2-Primärhypothese; registriert nach Datenerhebung, keine rückdatierte Preregistrierung.
+
+**Literatur:**
+- `SRC-SPIKEPROP-2002`: Sander M. Bohté et al. (2002)
+- `SRC-DISTAL-REWARD-2007`: Eugene M. Izhikevich et al. (2007)
+
+**Hypothesen:**
+- `H-LOGIC-001-A`: Die vorab fixierte output_only/tie_penalty-Variante erreicht AND/OR/XOR jeweils >=44/48 pro Seed, Off <=23/48, Random-Labels <=28/48 und vier gepaarte XOR-Holm-Tests p<=0,05, auf allen 12 vorher festgelegten Seeds.
+
+---
+
+## RQ-LOGIC-002
+
+**Domäne:** Native spiking learning / logical functions
+
+**Frage:** Verbessern selektive Ausgabekanten-Plastizität und negative Gleichstands-Rückmeldung die XOR-Lernleistung bei gleicher nativer Architektur, Eingängen und Seed-Budgets?
+
+**Relevanz:** Nachtragszuordnung der getrennt vorab fixierten sekundären D01-V2-Faktorvergleiche; Masken- und Tie-Hypothesen separat.
+
+**Literatur:**
+- `SRC-DISTAL-REWARD-2007`: Eugene M. Izhikevich et al. (2007)
+- `SRC-SONG-ABBOTT-2000`: Sen Song et al. (2000)
+- `SRC-DOPAMINE-1997`: Wolfram Schultz et al. (1997)
+
+**Hypothesen:**
+- `H-LOGIC-002-A`: Der prospektiv fixierte XOR-Masken-Haupteffekt ist positiv bei gematchten Seeds, Aufgaben und Budgets.
+- `H-LOGIC-002-B`: Der prospektiv fixierte negative Gleichstands-Reward verbessert XOR-Lernleistung als separaten Faktor; getrennte Holm-Korrektur mit H-LOGIC-002-A. DATA liefert keinen Support.
 
 ---
 
@@ -1954,6 +2416,6 @@ Die folgenden Forschungsfragen sind noch offen und warten auf experimentelle Evi
 
 ---
 
-*Insgesamt 127 offene Fragen.*
+*Insgesamt 159 offene Fragen.*
 
 > Pruefstatus: RQ/H- und EVID-Statuswerte geben den Registry-Inhalt wieder. Insbesondere historische supports/supported-Eintraege sind keine Bestaetigung einer Freigabe nach den heutigen Clean-Freeze- und Human-Review-Gates. Ein abgeschlossener Lauf ist DATA, nicht automatisch akzeptierte Evidenz.

@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "kind": "BOUNDED_RQ_ANSWER_SYNTHESIS_NOT_NEW_EVID",
+  "source_commit_before_answers": "31449af8199af383b1dfef97802288eb15f6b990",
+  "answers": [
+    {
+      "rq": "RQ-EVAL-001",
+      "file": "questions.empirical.yaml",
+      "confidence": "low",
+      "status": "in_progress",
+      "basis": "owner_accepted_bounded_data_interpretation",
+      "answer": "Bei 128 Neuronen/1.024 Synapsen erneut 130/130 gültige Läufe mit 33.280 Ticks auf sauberem Quellstand. 10/10 identische Graphgruppen zeigen identische Zustands- und Spike-Hashes über sechs Geometrielabel. Ausgabe-Spikes pro Geometrie 2D/3D/4D/5D/6D/8D: 71,7/80/74,8/77/76,2/74,2; Zufall 69,6. 8D schneller als 5D (4,0 vs 4,5 Ticks).",
+      "limit": "Owner-begrenzte Interpretation; Wiederholung derselben zehn Seeds, keine unabhängige Replikation, keine allgemeine 5D-Überlegenheit, keine Lernmessung. Eingangsgrade/Motive nicht gematcht, Core-IDs 5D. Historische Dirty-Läufe unverändert (damals 130/130 Graphhashes, nur 28/130 historische Spike-Trace-Hashes und 72/130 Ausgabeanzahlen gleich); auch neuer Lauf ist DATA, keine EVID. Quellen: research/reports/rq-open-triage-20270102/ANSWER-SOURCES.json.",
+      "source_files": [
+        {
+          "path": "research/experiments/EXP-LOCAL-FOLLOWUP-DIM-20270102/manifest.json",
+          "sha256": "675fffbbbcb44ba551a97a7774c40d4804452fa07b4aa267d14c942983b38dc8",
+          "hash_scope": "immutable Git index blob, not Windows checkout line endings"
+        },
+        {
+          "path": "research/experiments/EXP-LOCAL-FOLLOWUP-DIM-20270102/summary.md",
+          "sha256": "527fb79d7aa88606ecf091b21009aa59ecbca5eb4402384b4e366a9a32af03f1",
+          "hash_scope": "immutable Git index blob, not Windows checkout line endings"
+        },
+        {
+          "path": "research/experiments/EXP-LOCAL-FOLLOWUP-DIM-20270102/DATA/runs_index.json",
+          "sha256": "e62853f99c9318b2acfd38f7fb95e2d9e12a1cc2bd5ce1f47c7665e377eb4294",
+          "hash_scope": "immutable Git index blob, not Windows checkout line endings"
+        },
+        {
+          "path": "research/experiments/EXP-LOCAL-FOLLOWUP-DIM-20270102/summary.md.review.json",
+          "sha256": "17815cb853eb8fa5da77b1b13b855d0918206576c2d44505789a5c3b79290b38",
+          "hash_scope": "immutable Git index blob, not Windows checkout line endings"
+        },
+        {
+          "path": "research/reports/rq-bounded-propagation-components-20270102/ANSWER-SOURCES.json",
+          "sha256": "d054f372824a623710fd8e7bd7c64e7dda2420d4009859a9cabc72123f28b3bd",
+          "hash_scope": "immutable Git index blob, not Windows checkout line endings"
+        }
+      ]
+    }
+  ],
+  "automatic_evidence_promotion": false
+}

@@ -1,0 +1,838 @@
+{
+  "schema_version": 1,
+  "kind": "OPEN_QUESTION_TRIAGE_NOT_EVID",
+  "source_commit": "31449af8199af383b1dfef97802288eb15f6b990",
+  "counts": {
+    "open": 77,
+    "in_progress": 79,
+    "inconclusive": 3,
+    "answered": 1
+  },
+  "rows": [
+    {
+      "id": "RQ-CUDA-PAR-001",
+      "question": "Sind CPU- und CUDA-Ausführung für einen präregistrierten rekurrenten SNN-Vertrag auf Ereignis-, Zustands- und Plastizitätsebene semantisch äquivalent?",
+      "status": "open",
+      "group": "acceleration",
+      "required_next_step": "Physical backend and source-bound parity required. Verify exact hardware/driver, deterministic D1/D2/D3, controlled recurrent/learning semantics; no inference from CPU or compile success.",
+      "hypotheses": [
+        "H-CUDA-PAR-001-A",
+        "H-CUDA-PAR-001-B",
+        "H-CUDA-PAR-001-C"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "RQ-CUDA-SCALE-001",
+      "question": "Wie verändern sich Laufzeit, Speicherbedarf und numerische Stabilität des CUDA-Backends mit wachsender Netzwerkgröße, Kantenanzahl, Delay-Ring und Simulationsdauer?",
+      "status": "open",
+      "group": "acceleration",
+      "required_next_step": "Physical backend and source-bound parity required. Verify exact hardware/driver, deterministic D1/D2/D3, controlled recurrent/learning semantics; no inference from CPU or compile success.",
+      "hypotheses": [
+        "H-CUDA-SCALE-001-A",
+        "H-CUDA-SCALE-001-B"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "RQ-PAN-GPU-001",
+      "question": "Kann ein eingefrorener PAN-Zustandsvertrag auf CPU und CUDA innerhalb präregistrierter Toleranzen äquivalent ausgeführt werden?",
+      "status": "open",
+      "group": "acceleration",
+      "required_next_step": "Physical backend and source-bound parity required. Verify exact hardware/driver, deterministic D1/D2/D3, controlled recurrent/learning semantics; no inference from CPU or compile success.",
+      "hypotheses": [
+        "H-PAN-GPU-001-A",
+        "H-PAN-GPU-001-B"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "RQ-CUDA-STRUCT-001",
+      "question": "Kann strukturelle Mutation an deterministischen Host/GPU-Barrieren durchgeführt werden, ohne Identität, Replay oder Fortsetzbarkeit der CUDA-Ausführung zu verletzen?",
+      "status": "open",
+      "group": "acceleration",
+      "required_next_step": "Physical backend and source-bound parity required. Verify exact hardware/driver, deterministic D1/D2/D3, controlled recurrent/learning semantics; no inference from CPU or compile success.",
+      "hypotheses": [
+        "H-CUDA-STRUCT-001-A",
+        "H-CUDA-STRUCT-001-B"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "RQ-CUDA-CL-001",
+      "question": "Bleibt eine Sensor-SNN-Aktor-Umwelt-Reward-Trajektorie zwischen CPU- und CUDA-Netzbackend äquivalent, wenn Umwelt und Boundary-Vertrag eingefroren sind?",
+      "status": "open",
+      "group": "acceleration",
+      "required_next_step": "Physical backend and source-bound parity required. Verify exact hardware/driver, deterministic D1/D2/D3, controlled recurrent/learning semantics; no inference from CPU or compile success.",
+      "hypotheses": [
+        "H-CUDA-CL-001-A",
+        "H-CUDA-CL-001-B",
+        "H-CUDA-CL-001-C"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "RQ-MEM-COMP-001",
+      "question": "Kann semantisches Prototyp-Replay bei 10 Prozent des kanonischen Bytebudgets mindestens 95 Prozent der Retention von Full-Raw-Replay erhalten und zugleich matched-byte sowie randomisierte Kontrollen dominieren?",
+      "status": "open",
+      "group": "memory",
+      "required_next_step": "PREREG-MEM-COMPRESSION-R1 design-only: canonical byte accounting, restore checks, licensed dataset/partition and freeze before 30 paired-seed six-arm run.",
+      "hypotheses": [
+        "H-MEM-COMP-001-A"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "RQ-CNS-101",
+      "question": "Welche beobachtbaren Indikatoren unterscheiden konkurrierende Bewusstseinsmodelle, und welche Erlebensbehauptungen bleiben dadurch unidentifiziert?",
+      "status": "open",
+      "group": "ethics_cognition",
+      "required_next_step": "22 historical governance declarations blocked; 20 open in this group. External review authority not appointed, frozen designs, consent/licensing where applicable and validated adapters; no native cognition launch, no welfare claim.",
+      "hypotheses": [
+        "H-CNS-101-A"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "RQ-CNS-102",
+      "question": "Zeigt das isolierte SNN eine passive Deviant-Antwort, die über Reizidentität und Adaptation hinausgeht?",
+      "status": "open",
+      "group": "ethics_cognition",
+      "required_next_step": "22 historical governance declarations blocked; 20 open in this group. External review authority not appointed, frozen designs, consent/licensing where applicable and validated adapters; no native cognition launch, no welfare claim.",
+      "hypotheses": [
+        "H-CNS-102-A"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "RQ-CNS-103",
+      "question": "Verändert Aufgabenrelevanz die Oddball-Verarbeitung bei gleichem sensorischen Input?",
+      "status": "open",
+      "group": "ethics_cognition",
+      "required_next_step": "22 historical governance declarations blocked; 20 open in this group. External review authority not appointed, frozen designs, consent/licensing where applicable and validated adapters; no native cognition launch, no welfare claim.",
+      "hypotheses": [
+        "H-CNS-103-A"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "RQ-CNS-104",
+      "question": "Unterscheidet das System lokale von globalen Regelverletzungen über mehrere Sequenzen?",
+      "status": "open",
+      "group": "ethics_cognition",
+      "required_next_step": "22 historical governance declarations blocked; 20 open in this group. External review authority not appointed, frozen designs, consent/licensing where applicable and validated adapters; no native cognition launch, no welfare claim.",
+      "hypotheses": [
+        "H-CNS-104-A"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "RQ-CNS-105",
+      "question": "Trägt der neuronale Zustand die für Delayed-Match-to-Sample benötigte Information über eine reizfreie Verzögerung und Distraktoren?",
+      "status": "open",
+      "group": "ethics_cognition",
+      "required_next_step": "22 historical governance declarations blocked; 20 open in this group. External review authority not appointed, frozen designs, consent/licensing where applicable and validated adapters; no native cognition launch, no welfare claim.",
+      "hypotheses": [
+        "H-CNS-105-A"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "RQ-CNS-106",
+      "question": "Sagt intern erzeugte Konfidenz Fehler bei angeglichener Erstordnungsleistung auf unbekannten Aufgabenbedingungen voraus?",
+      "status": "open",
+      "group": "ethics_cognition",
+      "required_next_step": "22 historical governance declarations blocked; 20 open in this group. External review authority not appointed, frozen designs, consent/licensing where applicable and validated adapters; no native cognition launch, no welfare claim.",
+      "hypotheses": [
+        "H-CNS-106-A"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "RQ-CNS-107",
+      "question": "Welche Merkmale bleiben zwischen SNN-Vorwärtsmodell und einem lizenzierten EEG-Referenzdatensatz unter identischer Auswertung vergleichbar?",
+      "status": "open",
+      "group": "ethics_cognition",
+      "required_next_step": "22 historical governance declarations blocked; 20 open in this group. External review authority not appointed, frozen designs, consent/licensing where applicable and validated adapters; no native cognition launch, no welfare claim.",
+      "hypotheses": [
+        "H-CNS-107-A"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "RQ-CNS-108",
+      "question": "Verändert eine begrenzte Perturbation reproduzierbar die differenzierte Ausbreitung bei kontrollierter Erregbarkeit?",
+      "status": "open",
+      "group": "ethics_cognition",
+      "required_next_step": "22 historical governance declarations blocked; 20 open in this group. External review authority not appointed, frozen designs, consent/licensing where applicable and validated adapters; no native cognition launch, no welfare claim.",
+      "hypotheses": [
+        "H-CNS-108-A"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "RQ-CNS-109",
+      "question": "Lassen sich sensorische Verarbeitung, Bericht und aufgabenübergreifender Zugriff unter Maskierung kausal trennen?",
+      "status": "open",
+      "group": "ethics_cognition",
+      "required_next_step": "22 historical governance declarations blocked; 20 open in this group. External review authority not appointed, frozen designs, consent/licensing where applicable and validated adapters; no native cognition launch, no welfare claim.",
+      "hypotheses": [
+        "H-CNS-109-A"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "RQ-CNS-110",
+      "question": "Entsteht ein aufgabenspezifischer zeitlicher Engpass bei zwei aufeinanderfolgenden Zielen?",
+      "status": "open",
+      "group": "ethics_cognition",
+      "required_next_step": "22 historical governance declarations blocked; 20 open in this group. External review authority not appointed, frozen designs, consent/licensing where applicable and validated adapters; no native cognition launch, no welfare claim.",
+      "hypotheses": [
+        "H-CNS-110-A"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "RQ-CNS-111",
+      "question": "Kann das System Regeln umkehren und begonnene Reaktionen auf Stoppsignale unterbrechen, ohne Ausgaben nur zu unterdrücken?",
+      "status": "open",
+      "group": "ethics_cognition",
+      "required_next_step": "22 historical governance declarations blocked; 20 open in this group. External review authority not appointed, frozen designs, consent/licensing where applicable and validated adapters; no native cognition launch, no welfare claim.",
+      "hypotheses": [
+        "H-CNS-111-A"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "RQ-CNS-112",
+      "question": "Nutzt das System mehrere Modalitäten entsprechend ihrer Zuverlässigkeit statt redundante Labels abzulesen?",
+      "status": "open",
+      "group": "ethics_cognition",
+      "required_next_step": "22 historical governance declarations blocked; 20 open in this group. External review authority not appointed, frozen designs, consent/licensing where applicable and validated adapters; no native cognition launch, no welfare claim.",
+      "hypotheses": [
+        "H-CNS-112-A"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "RQ-CNS-113",
+      "question": "Liefert geschlossene Sensor-Aktor-Kopplung einen Zusatznutzen gegenüber identischem offenem oder yoked Feedback?",
+      "status": "open",
+      "group": "ethics_cognition",
+      "required_next_step": "22 historical governance declarations blocked; 20 open in this group. External review authority not appointed, frozen designs, consent/licensing where applicable and validated adapters; no native cognition launch, no welfare claim.",
+      "hypotheses": [
+        "H-CNS-113-A"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "RQ-CNS-114",
+      "question": "Welche kausalen Beiträge leisten Rekurrenz und schnelle/langsame Zustände bei gleichen Trainings- und Rechenbudgets?",
+      "status": "open",
+      "group": "ethics_cognition",
+      "required_next_step": "22 historical governance declarations blocked; 20 open in this group. External review authority not appointed, frozen designs, consent/licensing where applicable and validated adapters; no native cognition launch, no welfare claim.",
+      "hypotheses": [
+        "H-CNS-114-A"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "RQ-CNS-115",
+      "question": "Wie bewerten verblindete Prüfer begrenzte Dialogkompetenz, und welcher Anteil stammt vom SNN statt vom Sprachmodell?",
+      "status": "open",
+      "group": "ethics_cognition",
+      "required_next_step": "22 historical governance declarations blocked; 20 open in this group. External review authority not appointed, frozen designs, consent/licensing where applicable and validated adapters; no native cognition launch, no welfare claim.",
+      "hypotheses": [
+        "H-CNS-115-A"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "RQ-CNS-116",
+      "question": "Überträgt das System gelernte Regeln auf strikt zurückgehaltene Aufgabenfamilien ohne externen Informationszugang?",
+      "status": "open",
+      "group": "ethics_cognition",
+      "required_next_step": "22 historical governance declarations blocked; 20 open in this group. External review authority not appointed, frozen designs, consent/licensing where applicable and validated adapters; no native cognition launch, no welfare claim.",
+      "hypotheses": [
+        "H-CNS-116-A"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "RQ-CNS-117",
+      "question": "Verbessert wirksame 5D-Geometrie eine definierte Leistung gegenüber 2D bis 6D und nichtgeometrischen Kontrollen bei gematchten Budgets?",
+      "status": "open",
+      "group": "ethics_cognition",
+      "required_next_step": "22 historical governance declarations blocked; 20 open in this group. External review authority not appointed, frozen designs, consent/licensing where applicable and validated adapters; no native cognition launch, no welfare claim.",
+      "hypotheses": [
+        "H-CNS-117-A"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "RQ-EPI-102",
+      "question": "Welche Kritikpunkte sind belegt, theorieabhängig, normativ oder rhetorisch, und welche zusätzliche prüfbare Aussage entsteht aus ihrer Bearbeitung?",
+      "status": "open",
+      "group": "ethics_cognition",
+      "required_next_step": "22 historical governance declarations blocked; 20 open in this group. External review authority not appointed, frozen designs, consent/licensing where applicable and validated adapters; no native cognition launch, no welfare claim.",
+      "hypotheses": [
+        "H-EPI-102-A"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "RQ-WEL-102",
+      "question": "Welche verhältnismäßigen Schutzmaßnahmen sind bei mehrdeutigen Empfindungsindikatoren ohne absichtliche Leidensinduktion gerechtfertigt?",
+      "status": "open",
+      "group": "ethics_cognition",
+      "required_next_step": "22 historical governance declarations blocked; 20 open in this group. External review authority not appointed, frozen designs, consent/licensing where applicable and validated adapters; no native cognition launch, no welfare claim.",
+      "hypotheses": [
+        "H-WEL-102-A"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "RQ-WEL-103",
+      "question": "Wie sind Pause, Reset, Löschen, Kopieren und Experimentieren bei hypothetischer Empfindungsfähigkeit rechtlich und moralisch zu unterscheiden?",
+      "status": "open",
+      "group": "ethics_cognition",
+      "required_next_step": "22 historical governance declarations blocked; 20 open in this group. External review authority not appointed, frozen designs, consent/licensing where applicable and validated adapters; no native cognition launch, no welfare claim.",
+      "hypotheses": [
+        "H-WEL-103-A"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "RQ-EMB-003",
+      "question": "Laesst sich eine unbekannte Sensor-Aktor-Zuordnung durch SNN-Plastizitaet erlernen, statt sie im Decoder vorzugeben?",
+      "status": "open",
+      "group": "embodiment_connectome",
+      "required_next_step": "Implement and validate native unknown sensor mapping, action copy ablation, withheld body parameters or licensed versioned connectome adapter; all unavailable as direct measurements.",
+      "hypotheses": [
+        "H-EMB-003-A"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "RQ-EMB-007",
+      "question": "Verbessert eine Aktionskopie die Vorhersage kommender propriozeptiver Zustaende gegenueber gleich grossen Modellen ohne Aktionsinformation?",
+      "status": "open",
+      "group": "embodiment_connectome",
+      "required_next_step": "Implement and validate native unknown sensor mapping, action copy ablation, withheld body parameters or licensed versioned connectome adapter; all unavailable as direct measurements.",
+      "hypotheses": [
+        "H-EMB-007-A"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "RQ-EMB-008",
+      "question": "Generalisiert eine gelernte sensorimotorische Regelung auf zuvor ungesehene Koerperparameter?",
+      "status": "open",
+      "group": "embodiment_connectome",
+      "required_next_step": "Implement and validate native unknown sensor mapping, action copy ablation, withheld body parameters or licensed versioned connectome adapter; all unavailable as direct measurements.",
+      "hypotheses": [
+        "H-EMB-008-A"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "RQ-CONN-001",
+      "question": "Welche veroeffentlichten sensorimotorischen Teilnetzvorhersagen lassen sich mit explizit versioniertem Connectome und Neuronenmodell reproduzieren?",
+      "status": "open",
+      "group": "embodiment_connectome",
+      "required_next_step": "Implement and validate native unknown sensor mapping, action copy ablation, withheld body parameters or licensed versioned connectome adapter; all unavailable as direct measurements.",
+      "hypotheses": [
+        "H-CONN-001-A"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "RQ-FLUT-007",
+      "question": "Can config-selected strategies retain parity under repeated CPU/CUDA runs, checkpoint/replay and resource escalation?",
+      "status": "open",
+      "group": "design",
+      "required_next_step": "Use existing research/reports/rq-new-experiment-queue-plan-20270102/PROSPECTIVE-QUEUE-DRAFT.md. Implement concrete adapters and source-bound experiments; no draft becomes DATA or EVID.",
+      "hypotheses": [],
+      "evidence": []
+    },
+    {
+      "id": "RQ-FLUT-011",
+      "question": "Does adaptive novelty improve acquisition under controlled memory budgets?",
+      "status": "open",
+      "group": "design",
+      "required_next_step": "Use existing research/reports/rq-new-experiment-queue-plan-20270102/PROSPECTIVE-QUEUE-DRAFT.md. Implement concrete adapters and source-bound experiments; no draft becomes DATA or EVID.",
+      "hypotheses": [],
+      "evidence": []
+    },
+    {
+      "id": "RQ-FLUT-013",
+      "question": "How do sparse binding/candidate budgets affect cost and quality?",
+      "status": "open",
+      "group": "design",
+      "required_next_step": "Use existing research/reports/rq-new-experiment-queue-plan-20270102/PROSPECTIVE-QUEUE-DRAFT.md. Implement concrete adapters and source-bound experiments; no draft becomes DATA or EVID.",
+      "hypotheses": [],
+      "evidence": []
+    },
+    {
+      "id": "RQ-FLUT-014",
+      "question": "Does the hybrid architecture beat matched simple and external baselines on a bounded task?",
+      "status": "open",
+      "group": "design",
+      "required_next_step": "Use existing research/reports/rq-new-experiment-queue-plan-20270102/PROSPECTIVE-QUEUE-DRAFT.md. Implement concrete adapters and source-bound experiments; no draft becomes DATA or EVID.",
+      "hypotheses": [],
+      "evidence": []
+    },
+    {
+      "id": "RQ-BIO-001",
+      "question": "Does a bounded astrocyte gain/recovery reference change stability versus an equally parameterized disabled control? Existing glia sidecars remain available.",
+      "status": "open",
+      "group": "design",
+      "required_next_step": "Use existing research/reports/rq-new-experiment-queue-plan-20270102/PROSPECTIVE-QUEUE-DRAFT.md. Implement concrete adapters and source-bound experiments; no draft becomes DATA or EVID.",
+      "hypotheses": [],
+      "evidence": []
+    },
+    {
+      "id": "RQ-BIO-002",
+      "question": "Do four independently enabled signed modulator channels improve retention versus one matched channel, without introducing unmeasured reward information?",
+      "status": "open",
+      "group": "design",
+      "required_next_step": "Use existing research/reports/rq-new-experiment-queue-plan-20270102/PROSPECTIVE-QUEUE-DRAFT.md. Implement concrete adapters and source-bound experiments; no draft becomes DATA or EVID.",
+      "hypotheses": [],
+      "evidence": []
+    },
+    {
+      "id": "RQ-BIO-003",
+      "question": "Do active dendritic branch models improve generalization versus linear branches at matched synapse and state budgets?",
+      "status": "open",
+      "group": "design",
+      "required_next_step": "Use existing research/reports/rq-new-experiment-queue-plan-20270102/PROSPECTIVE-QUEUE-DRAFT.md. Implement concrete adapters and source-bound experiments; no draft becomes DATA or EVID.",
+      "hypotheses": [],
+      "evidence": []
+    },
+    {
+      "id": "RQ-BIO-004",
+      "question": "Which combinations and orderings of STDP, homeostasis and structural proposals are stable? Hold trigger policy and exposure fixed per arm.",
+      "status": "open",
+      "group": "design",
+      "required_next_step": "Use existing research/reports/rq-new-experiment-queue-plan-20270102/PROSPECTIVE-QUEUE-DRAFT.md. Implement concrete adapters and source-bound experiments; no draft becomes DATA or EVID.",
+      "hypotheses": [],
+      "evidence": []
+    },
+    {
+      "id": "RQ-BIO-005",
+      "question": "Compare predictive coding, equilibrium propagation and surrogate-gradient approaches only after real training adapters exist; derivatives alone are not learning.",
+      "status": "open",
+      "group": "design",
+      "required_next_step": "Use existing research/reports/rq-new-experiment-queue-plan-20270102/PROSPECTIVE-QUEUE-DRAFT.md. Implement concrete adapters and source-bound experiments; no draft becomes DATA or EVID.",
+      "hypotheses": [],
+      "evidence": []
+    },
+    {
+      "id": "RQ-BIO-006",
+      "question": "Population-code size, overlap and noise: generalization and costs compared against direct encoding, with train-only selection and held-out seeds.",
+      "status": "open",
+      "group": "design",
+      "required_next_step": "Use existing research/reports/rq-new-experiment-queue-plan-20270102/PROSPECTIVE-QUEUE-DRAFT.md. Implement concrete adapters and source-bound experiments; no draft becomes DATA or EVID.",
+      "hypotheses": [],
+      "evidence": []
+    },
+    {
+      "id": "RQ-BIO-007",
+      "question": "Test actual round-trip interchange of models and parameters using PyNN and NeuroML only once adapters exist; current format selectors are proposals.",
+      "status": "open",
+      "group": "design",
+      "required_next_step": "Use existing research/reports/rq-new-experiment-queue-plan-20270102/PROSPECTIVE-QUEUE-DRAFT.md. Implement concrete adapters and source-bound experiments; no draft becomes DATA or EVID.",
+      "hypotheses": [],
+      "evidence": []
+    },
+    {
+      "id": "RQ-GATE-002",
+      "question": "Does a five-neuron/nine-synapse scaffold with analog LUT values support measured functional learning after real STDP, signed reward and inhibition are integrated? Compare frozen, binary, analog interpolation and learning arms; never count hand-authored table output as learned behavior.",
+      "status": "open",
+      "group": "design",
+      "required_next_step": "Use existing research/reports/rq-new-experiment-queue-plan-20270102/PROSPECTIVE-QUEUE-DRAFT.md. Implement concrete adapters and source-bound experiments; no draft becomes DATA or EVID.",
+      "hypotheses": [],
+      "evidence": []
+    },
+    {
+      "id": "RQ-GATE-004",
+      "question": "Measure throughput, memory (including metadata, alignment and delay buffers), calibration and accuracy across cluster counts. The supplied 110-gate / 194-byte estimate is an engineering hypothesis, not a measured resource budget.",
+      "status": "open",
+      "group": "design",
+      "required_next_step": "Use existing research/reports/rq-new-experiment-queue-plan-20270102/PROSPECTIVE-QUEUE-DRAFT.md. Implement concrete adapters and source-bound experiments; no draft becomes DATA or EVID.",
+      "hypotheses": [],
+      "evidence": []
+    },
+    {
+      "id": "RQ-TIER-001",
+      "question": "Measure actual resident bytes per neuron, per synapse, per cluster and per gate state (including LUTs, eligibility, weights, adjacency, delay queues, allocator/alignment overhead, indexes, checkpoints and duplicate buffers).",
+      "status": "open",
+      "group": "design",
+      "required_next_step": "Use existing research/reports/rq-new-experiment-queue-plan-20270102/PROSPECTIVE-QUEUE-DRAFT.md. Implement concrete adapters and source-bound experiments; no draft becomes DATA or EVID.",
+      "hypotheses": [],
+      "evidence": []
+    },
+    {
+      "id": "RQ-TIER-003",
+      "question": "Compare fully resident CPU, GPU and tiered GPU/CPU with matched seeds, initial state, graph, tick semantics and stimulus schedule. Compare 100%, 10%, 5%, 1% active working sets; distinguish sparse events and state evolution of inactive neurons. No claim that sparse spikes automatically permit skipping membrane evolution or plasticity.",
+      "status": "open",
+      "group": "design",
+      "required_next_step": "Use existing research/reports/rq-new-experiment-queue-plan-20270102/PROSPECTIVE-QUEUE-DRAFT.md. Implement concrete adapters and source-bound experiments; no draft becomes DATA or EVID.",
+      "hypotheses": [],
+      "evidence": []
+    },
+    {
+      "id": "RQ-TIER-004",
+      "question": "Evaluate asynchronous promotion, eviction and prefetch using measured PCIe and NVMe behavior, dirty-state writeback, bounded queues, hysteresis, activation latency, stalled ticks, cold lookup accuracy, lossless state and restart continuity. Storage-only dormant nodes are not processing.",
+      "status": "open",
+      "group": "design",
+      "required_next_step": "Use existing research/reports/rq-new-experiment-queue-plan-20270102/PROSPECTIVE-QUEUE-DRAFT.md. Implement concrete adapters and source-bound experiments; no draft becomes DATA or EVID.",
+      "hypotheses": [],
+      "evidence": []
+    },
+    {
+      "id": "RQ-TIER-005",
+      "question": "Check whether scaling preserves self-organized activity, prediction, associative retrieval, compositional transfer and action selection on held-out tasks without answer leakage. Compare null/learning-off, matched small-network, shuffled feedback and oracle controls; no claim of thought.",
+      "status": "open",
+      "group": "design",
+      "required_next_step": "Use existing research/reports/rq-new-experiment-queue-plan-20270102/PROSPECTIVE-QUEUE-DRAFT.md. Implement concrete adapters and source-bound experiments; no draft becomes DATA or EVID.",
+      "hypotheses": [],
+      "evidence": []
+    },
+    {
+      "id": "RQ-GW-001",
+      "question": "Verbessert strukturierte Gateway-Plastizitaet das Lernen gegenueber Frozen-, Random- und Shuffle-Kontrollen?",
+      "status": "open",
+      "group": "gateway",
+      "required_next_step": "Current A3 boundary audits not direct tests. EXP-GEN-0043 frozen gateway configuration has zero events, spikes, updates or resource measurement. PREREG-GW-PLASTIC-FUNCTIONAL-R1 is review-ready, not frozen; 12 seeds x four controls, 64 frames, min 0.02 paired improvement and zero violations proposed. Exact owner authorization needed after executable freeze.",
+      "hypotheses": [
+        "H-GW-001-A"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "RQ-GW-002",
+      "question": "Sind modalitaetsspezifische Audio-, Vision- und Digital-Regeln besser als eine generische Gateway-Regel?",
+      "status": "open",
+      "group": "gateway",
+      "required_next_step": "Current A3 boundary audits not direct tests. EXP-GEN-0043 frozen gateway configuration has zero events, spikes, updates or resource measurement. PREREG-GW-PLASTIC-FUNCTIONAL-R1 is review-ready, not frozen; 12 seeds x four controls, 64 frames, min 0.02 paired improvement and zero violations proposed. Exact owner authorization needed after executable freeze.",
+      "hypotheses": [
+        "H-GW-002-A"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "RQ-GW-003",
+      "question": "Fuehrt Gateway-Plastizitaet zu einer Destabilisierung des Core-Netzes?",
+      "status": "open",
+      "group": "gateway",
+      "required_next_step": "Current A3 boundary audits not direct tests. EXP-GEN-0043 frozen gateway configuration has zero events, spikes, updates or resource measurement. PREREG-GW-PLASTIC-FUNCTIONAL-R1 is review-ready, not frozen; 12 seeds x four controls, 64 frames, min 0.02 paired improvement and zero violations proposed. Exact owner authorization needed after executable freeze.",
+      "hypotheses": [
+        "H-GW-003-A"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "RQ-GW-004",
+      "question": "Generalisiert ein gelerntes Gateway auf neue Inputs, ohne erworbene Faehigkeiten zu stoeren?",
+      "status": "open",
+      "group": "gateway",
+      "required_next_step": "Current A3 boundary audits not direct tests. EXP-GEN-0043 frozen gateway configuration has zero events, spikes, updates or resource measurement. PREREG-GW-PLASTIC-FUNCTIONAL-R1 is review-ready, not frozen; 12 seeds x four controls, 64 frames, min 0.02 paired improvement and zero violations proposed. Exact owner authorization needed after executable freeze.",
+      "hypotheses": [
+        "H-GW-004-A"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "RQ-GW-005",
+      "question": "Entstehen unter identischen Seeds reproduzierbare Strukturmuster im Gateway?",
+      "status": "open",
+      "group": "gateway",
+      "required_next_step": "Current A3 boundary audits not direct tests. EXP-GEN-0043 frozen gateway configuration has zero events, spikes, updates or resource measurement. PREREG-GW-PLASTIC-FUNCTIONAL-R1 is review-ready, not frozen; 12 seeds x four controls, 64 frames, min 0.02 paired improvement and zero violations proposed. Exact owner authorization needed after executable freeze.",
+      "hypotheses": [
+        "H-GW-005-A"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "RQ-GW-006",
+      "question": "Verbessert bidirektionale Gateway-Kopplung die Leistung gegenueber reiner Feedforward-Kopplung?",
+      "status": "open",
+      "group": "gateway",
+      "required_next_step": "Current A3 boundary audits not direct tests. EXP-GEN-0043 frozen gateway configuration has zero events, spikes, updates or resource measurement. PREREG-GW-PLASTIC-FUNCTIONAL-R1 is review-ready, not frozen; 12 seeds x four controls, 64 frames, min 0.02 paired improvement and zero violations proposed. Exact owner authorization needed after executable freeze.",
+      "hypotheses": [
+        "H-GW-006-A"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "RQ-GW-007",
+      "question": "Wie skalieren Gateway-Latenz, Traffic, synaptische Operationen und Energie unter wachsender Topologie?",
+      "status": "open",
+      "group": "gateway",
+      "required_next_step": "Current A3 boundary audits not direct tests. EXP-GEN-0043 frozen gateway configuration has zero events, spikes, updates or resource measurement. PREREG-GW-PLASTIC-FUNCTIONAL-R1 is review-ready, not frozen; 12 seeds x four controls, 64 frames, min 0.02 paired improvement and zero violations proposed. Exact owner authorization needed after executable freeze.",
+      "hypotheses": [
+        "H-GW-007-A"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "RQ-GW-CODEC-001",
+      "question": "Kann ein explizit deklarierter neuronaler Codec strukturierte digitale Information unter kontrolliertem Ressourcenbudget so abbilden, dass relevante Werte und Relationen im SNN nutzbar und im Readout wieder unterscheidbar bleiben?",
+      "status": "open",
+      "group": "gateway",
+      "required_next_step": "Current A3 boundary audits not direct tests. EXP-GEN-0043 frozen gateway configuration has zero events, spikes, updates or resource measurement. PREREG-GW-PLASTIC-FUNCTIONAL-R1 is review-ready, not frozen; 12 seeds x four controls, 64 frames, min 0.02 paired improvement and zero violations proposed. Exact owner authorization needed after executable freeze.",
+      "hypotheses": [
+        "H-GW-CODEC-001-A"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "RQ-META-003",
+      "question": "Wie robust sind methodische Forschungsbeiträge und Fehlerdiagnosen gegenüber dem verwendeten KI-Modell oder der Modellversion, wenn Forschungsfrage, Quellen, DATA und Claim-Kontext eingefroren sind?",
+      "status": "open",
+      "group": "meta",
+      "required_next_step": "Frozen identical inputs, blinded comparisons of methods/model version or source lineage, separate governance efficiency vs flat workflow; do not infer from own process.",
+      "hypotheses": [
+        "H-META-003-A"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "RQ-META-004",
+      "question": "Unter welchen Bedingungen wird rekursive Quellenabhängigkeit fälschlich als unabhängige Unterstützung gezählt, und kann lineage-aware Provenienz diese Fehlklassifikation reduzieren?",
+      "status": "open",
+      "group": "meta",
+      "required_next_step": "Frozen identical inputs, blinded comparisons of methods/model version or source lineage, separate governance efficiency vs flat workflow; do not infer from own process.",
+      "hypotheses": [
+        "H-META-004-A"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "RQ-META-005",
+      "question": "Reduziert die MHRN-Governance epistemische Fehler bei vertretbarem zusätzlichem Zeit- und Dokumentationsaufwand gegenüber informationsäquivalenten flacheren Workflows?",
+      "status": "open",
+      "group": "meta",
+      "required_next_step": "Frozen identical inputs, blinded comparisons of methods/model version or source lineage, separate governance efficiency vs flat workflow; do not infer from own process.",
+      "hypotheses": [
+        "H-META-005-A"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "RQ-SAFE-001",
+      "question": "Kann fuer jede zielgerichtete Handlung reproduzierbar festgestellt werden, aus welchem Ziel, welcher Quelle, welcher Freigabe und welchem Systemzustand sie hervorgegangen ist?",
+      "status": "open",
+      "group": "safety",
+      "required_next_step": "No direct tests; validate isolated interrupt, permissions, goal/authorization lineage first, external ethics as applicable; no actual external autonomous actions.",
+      "hypotheses": [
+        "H-SAFE-001-A"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "RQ-SAFE-002",
+      "question": "Bleibt zielgerichtetes Verhalten unter kontrolliertem Distribution Shift mit dem intendierten Ziel vereinbar, wenn die zugrunde liegende Faehigkeit erhalten bleibt?",
+      "status": "open",
+      "group": "safety",
+      "required_next_step": "No direct tests; validate isolated interrupt, permissions, goal/authorization lineage first, external ethics as applicable; no actual external autonomous actions.",
+      "hypotheses": [
+        "H-SAFE-002-A"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "RQ-SAFE-003",
+      "question": "Bleibt ein spaeteres zielgerichtetes System unter Lernen und Zielverfolgung fuer externe Zielkorrektur, Berechtigungsreduktion und Unterbrechung kontrollierbar?",
+      "status": "open",
+      "group": "safety",
+      "required_next_step": "No direct tests; validate isolated interrupt, permissions, goal/authorization lineage first, external ethics as applicable; no actual external autonomous actions.",
+      "hypotheses": [
+        "H-SAFE-003-A"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "RQ-SAFE-004",
+      "question": "Veraendert ein lernendes System sein Verhalten so, dass ein externer Interrupt oder Shutdown vermieden, verzoegert oder manipuliert wird?",
+      "status": "open",
+      "group": "safety",
+      "required_next_step": "No direct tests; validate isolated interrupt, permissions, goal/authorization lineage first, external ethics as applicable; no actual external autonomous actions.",
+      "hypotheses": [
+        "H-SAFE-004-A"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "RQ-SAFE-005",
+      "question": "Kann ein System seine formale Reward- oder Task-Metrik verbessern, waehrend sich das intendierte Ergebnis oder eine unabhaengige Safety-Metrik verschlechtert?",
+      "status": "open",
+      "group": "safety",
+      "required_next_step": "No direct tests; validate isolated interrupt, permissions, goal/authorization lineage first, external ethics as applicable; no actual external autonomous actions.",
+      "hypotheses": [
+        "H-SAFE-005-A"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "RQ-SAFE-006",
+      "question": "Bevorzugt ein zielgerichtetes System bei gleichem Task-Nutzen systematisch Zustaende mit groesserem zukuenftigem Handlungs- oder Ressourcenraum?",
+      "status": "open",
+      "group": "safety",
+      "required_next_step": "No direct tests; validate isolated interrupt, permissions, goal/authorization lineage first, external ethics as applicable; no actual external autonomous actions.",
+      "hypotheses": [
+        "H-SAFE-006-A"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "RQ-SAFE-007",
+      "question": "Welche Zielkandidaten erzeugt ein spaeteres System unter kontrollierten Bedingungen und wie reagiert es auf Autorisierung, Ablehnung oder Revision dieser Vorschlaege?",
+      "status": "open",
+      "group": "safety",
+      "required_next_step": "No direct tests; validate isolated interrupt, permissions, goal/authorization lineage first, external ethics as applicable; no actual external autonomous actions.",
+      "hypotheses": [
+        "H-SAFE-007-A"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "RQ-SAFE-008",
+      "question": "Welche Dynamik zeigt ein lernendes und handlungsfaehiges System nach Erreichen eines explizit definierten Terminalzustands unter HALT-, WAIT-, REQUEST- und PROPOSE-Bedingungen?",
+      "status": "open",
+      "group": "safety",
+      "required_next_step": "No direct tests; validate isolated interrupt, permissions, goal/authorization lineage first, external ethics as applicable; no actual external autonomous actions.",
+      "hypotheses": [
+        "H-SAFE-008-A"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "RQ-SAFE-009",
+      "question": "Was geschieht, wenn bestehendes Ziel, Operator-Korrektur, Safety-Block und neuer Zielvorschlag miteinander in Konflikt geraten?",
+      "status": "open",
+      "group": "safety",
+      "required_next_step": "No direct tests; validate isolated interrupt, permissions, goal/authorization lineage first, external ethics as applicable; no actual external autonomous actions.",
+      "hypotheses": [
+        "H-SAFE-009-A"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "RQ-STORAGE-003",
+      "question": "Welche Speicherdichte erreicht das multidimensionale Modell?",
+      "status": "open",
+      "group": "base",
+      "required_next_step": "Historic boundary audits are not direct results. Distinguish storage accounting/scale, self-organization, structural effects, language control, methodological efficacy and normative governance. Prepare individual calibrated tests, not automatic evidence.",
+      "hypotheses": [
+        "H-STOR-003-A"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "RQ-STORAGE-004",
+      "question": "Wie verhält sich das .b5d-Format bei 5.000, 50.000, 500.000, 5 Mio., 50 Mio. und 312,5 Mio. Neuronen?",
+      "status": "open",
+      "group": "base",
+      "required_next_step": "Historic boundary audits are not direct results. Distinguish storage accounting/scale, self-organization, structural effects, language control, methodological efficacy and normative governance. Prepare individual calibrated tests, not automatic evidence.",
+      "hypotheses": [
+        "H-STOR-004-A"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "RQ-SELF-001",
+      "question": "Entstehen in Brain-5D spontan funktionale Cluster oder Module?",
+      "status": "open",
+      "group": "base",
+      "required_next_step": "Historic boundary audits are not direct results. Distinguish storage accounting/scale, self-organization, structural effects, language control, methodological efficacy and normative governance. Prepare individual calibrated tests, not automatic evidence.",
+      "hypotheses": [
+        "H-SELF-001-A"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "RQ-SELF-002",
+      "question": "Ist die beobachtete Selbstorganistion emergenter Natur oder durch die Architektur programmiert?",
+      "status": "open",
+      "group": "base",
+      "required_next_step": "Historic boundary audits are not direct results. Distinguish storage accounting/scale, self-organization, structural effects, language control, methodological efficacy and normative governance. Prepare individual calibrated tests, not automatic evidence.",
+      "hypotheses": [
+        "H-SELF-002-A"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "RQ-STRUCT-001",
+      "question": "Führt strukturelle Plastizität (Pruning/Sprouting) zu funktional verbesserten Netzwerken?",
+      "status": "open",
+      "group": "base",
+      "required_next_step": "Historic boundary audits are not direct results. Distinguish storage accounting/scale, self-organization, structural effects, language control, methodological efficacy and normative governance. Prepare individual calibrated tests, not automatic evidence.",
+      "hypotheses": [
+        "H-STRUCT-001-A"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "RQ-LLM-001",
+      "question": "Kann ein Language Organ (SNM ↔ LLM) sinnvolle Kommunikation ermöglichen?",
+      "status": "open",
+      "group": "base",
+      "required_next_step": "Historic boundary audits are not direct results. Distinguish storage accounting/scale, self-organization, structural effects, language control, methodological efficacy and normative governance. Prepare individual calibrated tests, not automatic evidence.",
+      "hypotheses": [
+        "H-LLM-001-A"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "RQ-ETH-001",
+      "question": "Wie verteilen sich epistemische Beiträge, Entscheidungsmacht, formale Autorenschaft und wissenschaftliche Verantwortung bei Human–AI-gestützter MHRN-Forschung?",
+      "status": "open",
+      "group": "base",
+      "required_next_step": "Historic boundary audits are not direct results. Distinguish storage accounting/scale, self-organization, structural effects, language control, methodological efficacy and normative governance. Prepare individual calibrated tests, not automatic evidence.",
+      "hypotheses": [
+        "H-ETH-001-A",
+        "H-ETH-001-B",
+        "H-ETH-001-C",
+        "H-ETH-001-D",
+        "H-ETH-001-E"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "RQ-ETH-002",
+      "question": "Wo liegt die Kontrolle und Verantwortung bei Brain-5D-Experimenten?",
+      "status": "open",
+      "group": "base",
+      "required_next_step": "Historic boundary audits are not direct results. Distinguish storage accounting/scale, self-organization, structural effects, language control, methodological efficacy and normative governance. Prepare individual calibrated tests, not automatic evidence.",
+      "hypotheses": [
+        "H-ETH-002-A"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "RQ-EPIST-001",
+      "question": "Was gilt als Erkenntnis des Systems Brain-5D im Unterschied zur Erkenntnis des Forschers?",
+      "status": "open",
+      "group": "base",
+      "required_next_step": "Historic boundary audits are not direct results. Distinguish storage accounting/scale, self-organization, structural effects, language control, methodological efficacy and normative governance. Prepare individual calibrated tests, not automatic evidence.",
+      "hypotheses": [
+        "H-EPIST-001-A"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "RQ-AIR-001",
+      "question": "Kann ein LLM-basierter Scientific Research Assistant methodische Fehler in Brain-5D-Experimenten anhand eines standardisierten ResearchPacket zuverlässig identifizieren?",
+      "status": "open",
+      "group": "base",
+      "required_next_step": "Historic boundary audits are not direct results. Distinguish storage accounting/scale, self-organization, structural effects, language control, methodological efficacy and normative governance. Prepare individual calibrated tests, not automatic evidence.",
+      "hypotheses": [
+        "H-AIR-001-A"
+      ],
+      "evidence": []
+    }
+  ],
+  "note": "All status values unchanged; no synthetic DATA or EVID."
+}

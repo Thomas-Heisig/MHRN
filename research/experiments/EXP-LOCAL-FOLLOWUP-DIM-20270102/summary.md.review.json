@@ -1,0 +1,8 @@
+{
+  "artifact_path": "experiments/EXP-LOCAL-FOLLOWUP-DIM-20270102/summary.md",
+  "review_status": "accepted_as_interpretation",
+  "reviewer": "Thomas Heisig",
+  "reviewed_at": "2027-01-02T15:50:53.588230+00:00",
+  "comments": "Explicit owner decision 2027-01-02T16:50:04+01:00: Begrenzte Interpretation akzeptieren. AI assistant transcribed the exact decision, not reviewer authorship. Registered exploratory repeat on clean source b4335cd5: 130/130 valid arms, 33280 ticks, all raw SHA-256 verified; 10/10 fixed-graph seed groups have identical edges, graph and response digests, spike traces and before/after state digests across 2D–8D labels. Geometric arms differ descriptively, output-spikes means 2D/3D/4D/5D/6D/8D 71.7/80/74.8/77/76.2/74.2; random 69.6; 8D first-output mean 4.0 vs 5D 4.5. Fixed core IDs, no degree/motif matching beyond equal out-degree, no learning or general superiority, no independent replication, no EVID. Historical DATA and frozen manifest unchanged.",
+  "artifact_content_digest": "754485621ff6d1b40c422ff1ac6afd0d87c3104c7790e38ce0307d978295b888"
+}
