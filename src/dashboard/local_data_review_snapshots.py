@@ -9,7 +9,7 @@ from datetime import datetime
 from pathlib import Path, PurePosixPath
 from typing import Any, cast
 
-_NAME = re.compile(r"owner-data-review-snapshot-(\d{8})-(\d{2})")
+_NAME = re.compile(r"owner-data-review-snapshot-(\d{8})(?:-(v\d+))?-(\d{2})")
 _ID = re.compile(r"EXP-LOCAL-[A-Z0-9-]+")
 _HASH = re.compile(r"[a-f0-9]{64}")
 _DECISIONS = {
@@ -67,7 +67,9 @@ def _rows(value: object) -> list[dict[str, Any]]:
     return cast(list[dict[str, Any]], value)
 
 
-def read_local_data_reviews(research_root: Path) -> dict[str, Any]:
+def _read_local_data_review_batch(
+    research_root: Path, batch: str | None
+) -> dict[str, Any]:
     root = research_root.resolve()
     reports = root / "reports"
     result: dict[str, Any] = {
@@ -87,8 +89,8 @@ def read_local_data_reviews(research_root: Path) -> dict[str, Any]:
         folders: list[tuple[str, int, str]] = []
         for p in reports.iterdir():
             match = _NAME.fullmatch(p.name)
-            if match:
-                folders.append((match[1], int(match[2]), p.name))
+            if match and match[2] == batch:
+                folders.append((match[1], int(match[3]), p.name))
         if not folders:
             return result
         _, count, name = max(folders)
@@ -260,3 +262,49 @@ def read_local_data_reviews(research_root: Path) -> dict[str, Any]:
         }
     except (OSError, ValueError, TypeError, KeyError, UnicodeError):
         return {**result, "status": "invalid"}
+
+
+def read_local_data_reviews(research_root: Path) -> dict[str, Any]:
+    root = research_root.resolve()
+    reports = root / "reports"
+    legacy = _read_local_data_review_batch(root, None)
+    if not reports.is_dir() or reports.is_symlink():
+        return legacy
+    batches: set[str] = set()
+    try:
+        for p in reports.iterdir():
+            match = _NAME.fullmatch(p.name)
+            if match and match[2] is not None:
+                batches.add(match[2])
+    except OSError:
+        return {**legacy, "status": "invalid"}
+    if not batches:
+        return legacy
+    results = [
+        legacy,
+        *(_read_local_data_review_batch(root, batch) for batch in sorted(batches)),
+    ]
+    if any(x["status"] == "invalid" for x in results):
+        return {**legacy, "status": "invalid"}
+    verified = [x for x in results if x["status"] == "verified"]
+    if not verified:
+        return legacy
+    items: list[dict[str, Any]] = []
+    ids: set[str] = set()
+    for result in verified:
+        for item in _rows(result["items"]):
+            eid = str(item["experiment_id"])
+            if eid in ids:
+                return {**legacy, "status": "invalid"}
+            ids.add(eid)
+            items.append(item)
+    decisions = sum(item["owner_decision"] is not None for item in items)
+    return {
+        **legacy,
+        "status": "verified",
+        "items": items,
+        "candidate_count": len(items),
+        "owner_decisions": decisions,
+        "pending_owner_count": len(items) - decisions,
+        "snapshot_hashes": [x["snapshot_sha256"] for x in verified],
+    }

@@ -15,6 +15,7 @@ def completed_review_row(
     root: Path, artifact: Path, review: Path, experiment_id: str, kind: str
 ) -> dict[str, Any]:
     """Project only local canonical record metadata and source-file locators."""
+
     def relative(p: Path) -> str | None:
         try:
             return p.resolve().relative_to(root.resolve()).as_posix()
@@ -39,8 +40,10 @@ def completed_review_row(
         "review_path": relative(review),
         "review_status": r.get("review_status"),
         "reviewed_at": r.get("reviewed_at"),
-        "research_question_id": t.get("research_question_id") or t.get("research_question"),
+        "research_question_id": t.get("research_question_id")
+        or t.get("research_question"),
         "report_id": r.get("report_id"),
-        "recorded_target_digest": r.get("artifact_content_digest") or r.get("report_content_digest"),
+        "recorded_target_digest": r.get("artifact_content_digest")
+        or r.get("report_content_digest"),
         "classification": "recorded_canonical_review_not_automatic_evidence",
     }
