@@ -1766,6 +1766,15 @@
       "citation": "cite_exact_frozen_protocol_and_original_artifact_hashes",
       "evidence_role": "data_candidate_not_scientific_evidence",
       "rationale": "HOM003 positive bounded native synaptic rate control in a fixed recurrent circuit; exact raw recount, no human review or promotion."
+    },
+    "research/reports/rq-hom003-bounded-native-recurrent-20270102": {
+      "kind": "research_question_answer_synthesis",
+      "status": "current_wip",
+      "authority": "source_bound_local_development_data",
+      "mutability": "append_only_reviews_and_source_bound_updates",
+      "citation": "cite_exact_original_source_hashes_and_predeclared_limits",
+      "evidence_role": "working_answers_not_new_evidence",
+      "rationale": "Bounded HOM001/HOM002 and fresh HOM003 direct synaptic control in recurrent circuit, owner scientific review pending."
     }
   }
 }

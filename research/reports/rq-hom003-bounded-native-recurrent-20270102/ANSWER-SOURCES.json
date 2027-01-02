@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "kind": "BOUNDED_RQ_ANSWER_SYNTHESIS_NOT_NEW_EVID",
+  "source_commit_before_answers": "eaf9964e0aec4a5d1523ae57bc9a74fd29b34090",
+  "supersedes_source_bundle": "research/reports/rq-hom002-bounded-native-scaling-20270102/ANSWER-SOURCES.json",
+  "superseded_sha256": "12ff662e88933833a4a6e0a9c647f94b2342c1f60ab79b66698005d649834f33",
+  "answers": [
+    {
+      "rq": "RQ-HOM-001",
+      "answer": "Ja in drei nativen CPU-Versuchen (20 Hz): HOM001 32 Zellen −76,62/60,89 %, HOM002 128 Zellen −74,83/59,86 %, HOM003 128 Zellen, 576 Synapsen, 198.989 rekurrent zugestellte Events −73,00/58,91 % Zielfehler vs fixed/yoked. Je 12 frische Seeds, alle Primärkriterien und sechs Holm-p 0,00048828 erfüllt",
+      "limit": "Drei getrennte kleine CPU-Netze, je 36 Arme/64.800 Ticks; zwei feedforward, eines fest rekurrent mit nur 384 adaptiven Afferenzen, 192 feste Rückkopplungskanten. Keine kausale Topologie-/Größenvergleichsstudie, kein STDP/Reward, intrinsische Homeostase, nachhaltige autonome Aktivität, CUDA, biologische oder unabhängige externe Replikation. Originale erhalten; keine menschliche Review oder EVID. Quellen: research/reports/rq-hom003-bounded-native-recurrent-20270102/ANSWER-SOURCES.json.",
+      "basis": "ai_verified_data_human_review_pending",
+      "source_files": [
+        {
+          "path": "research/reports/rq-hom002-bounded-native-scaling-20270102/ANSWER-SOURCES.json",
+          "sha256": "12ff662e88933833a4a6e0a9c647f94b2342c1f60ab79b66698005d649834f33"
+        },
+        {
+          "path": "research/reports/hom003-native-recurrent-scaling-128-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+          "sha256": "dc910afeab125e6a0c84ca5e226b29f991c2f9ce35390482cf54717ce25d3c08"
+        },
+        {
+          "path": "research/reports/hom003-native-recurrent-scaling-128-local-20270102/verification-and-tools/HOM003-RECURRENT-128-RECOUNT-20270102.json",
+          "sha256": "4fc618b3272f55bec9ebea03ddd969c5132a1df46474738c90a62c067cbd01f9"
+        },
+        {
+          "path": "research/reports/hom003-native-recurrent-scaling-128-local-20270102/original-run/analysis.json",
+          "sha256": "0f0e13aca39ec970d6b4405d8d2fcb75f5dc93fde134a67f8dfb970ce7cfbc9a"
+        },
+        {
+          "path": "research/reports/hom003-native-recurrent-scaling-128-local-20270102/original-run/frozen.json",
+          "sha256": "9a991d54e5ef9cef79e8647ef6694fda53108fc78296f040021def1ebf69b17c"
+        },
+        {
+          "path": "research/reports/hom003-native-recurrent-scaling-128-local-20270102/EVIDENCE-REVIEW-CANDIDATE.json",
+          "sha256": "0ac0a144ea796112c5081aa07e70ad1d2075da7447da2b4d06355a4e586ad7e8"
+        },
+        {
+          "path": "research/reports/hom003-native-recurrent-scaling-128-local-20270102/archive-index.json",
+          "sha256": "fbb13aa2198a7fcd982975fc3ca8dfa65a3d1f462624c3624eb708cb323f5483"
+        }
+      ]
+    }
+  ],
+  "evidence_promoted": false
+}
