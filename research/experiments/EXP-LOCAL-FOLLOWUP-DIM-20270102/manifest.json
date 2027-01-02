@@ -1,0 +1,56 @@
+{
+  "experiment_id": "EXP-LOCAL-FOLLOWUP-DIM-20270102",
+  "experiment_status": "running",
+  "ai_exposure": "none",
+  "ai_reproducibility": "R0",
+  "ai_protocol": {
+    "version": 1,
+    "bump_reason": "initial registration"
+  },
+  "causal_taint": "PURE",
+  "ai_interactions": [],
+  "causal_card": {
+    "classification": "PURE",
+    "interaction_ids": [],
+    "roles": []
+  },
+  "timestamp": "2027-01-02T16:48:36.773861",
+  "created_at": "2027-01-02T15:48:36.773871+00:00",
+  "git": {
+    "commit": "b4335cd5a5a60fc99348f2a82e60fde3452bf734",
+    "dirty": false,
+    "branch": "research"
+  },
+  "software": {
+    "python": "3.13.14",
+    "os": "Windows 11",
+    "brain5d_version": "0.7.0a1"
+  },
+  "simulation": {},
+  "artifacts": {},
+  "research_questions": [
+    "RQ-EVAL-001"
+  ],
+  "hypotheses": [
+    "H-EVAL-001-A"
+  ],
+  "config": {},
+  "validity": {
+    "valid": true,
+    "reason": null,
+    "runtime_error_count": 0,
+    "fatal_error_count": 0
+  },
+  "runtime_errors": [],
+  "research_run_mode": "EXPLORATORY",
+  "data_partitions": [],
+  "network_mode": "OFFLINE",
+  "workflow_submission": {
+    "protocol": "dimensional_connectivity_v1",
+    "requested_ticks": 256,
+    "requested_seeds": "20001,20002,20003,20004,20005,20006,20007,20008,20009,20010",
+    "source_freeze_commit": null,
+    "lineage": null,
+    "scientific_evidence": false
+  }
+}
