@@ -1,0 +1,13 @@
+{
+  "all_primary_requirements_met": false,
+  "analysis_sha256": "89ded912564d2e135fef48dcda58f0b8aa44d5055e59a051e50a4eb6668c43cf",
+  "evidence_id": null,
+  "evidence_promoted": false,
+  "experiment_id": "EXP-LOCAL-D01V7-SEVERE-EXPOSURE-20270102",
+  "freeze_sha256": "9fab3c2a334abaf2cbbb9f77f7124a809f983fd9e17e0798549068fe2a9c9660",
+  "kind": "LOCAL_EVIDENCE_REVIEW_CANDIDATE_NOT_EVID",
+  "recount_sha256": "6c8fcee3d50d5cdd7393f88c04f7d9bd09b8ee8c5be2621f48ed8674e3da2cf0",
+  "review_state": "AI_TECHNICAL_VERIFIED_HUMAN_REVIEW_PENDING",
+  "scope": "negative composite: C restoration 576/576 versus native/no-severe 0/576; equally successful open-yoked; intact A loses uniqueness, no closed-loop superiority or autonomous learning",
+  "source_commit": "6b023e20224467526d289ea3f3a777ed0e9eef46"
+}
