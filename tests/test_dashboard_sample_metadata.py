@@ -9,7 +9,6 @@ from typing import Any
 import pytest
 
 from src.dashboard import embedding_jobs
-
 from src.dashboard.heatmap_source import SnapshotHeatmapSource
 from src.dashboard.network_inspector import NetworkInspector
 from src.storage.b5d import B5DSnapshotWriter
