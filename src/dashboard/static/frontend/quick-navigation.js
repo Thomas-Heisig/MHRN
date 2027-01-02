@@ -2,13 +2,9 @@
 import { ciPresentation } from "./core/ci-presentation.js";
 import { createResearchNetworkPanel } from "./research-network-links.js";
 
-const GROUPS = Object.freeze([
-  ["overview", "Übersicht", "Overview"],
-  ["labor", "Labor", "Lab"],
-  ["system", "System", "System"],
-  ["research", "Forschung", "Research"],
-  ["documentation", "Dokumentation", "Documentation"],
-]);
+import { COCKPIT_LAYOUT } from "./cockpit-navigation.js";
+
+const GROUPS = Object.freeze(COCKPIT_LAYOUT.map(group => [group.id, group.label, group.labelEn]));
 const WORDS = {
   open: ["Arbeitsbereiche", "Workspaces"], close: ["Schließen", "Close"], route: ["Funktionen", "Routes"],
   networks: ["Forschungsnetzwerke & Git", "Research networks & Git"], status: ["Komponentenstatus", "Component status"], all: ["Alle", "All"], favorites: ["Favoriten", "Favorites"],
@@ -46,13 +42,8 @@ const field = (tag, text, className = "") => {
 
 // Presentation map only. No route is removed; future entries remain searchable.
 export function taskGroupFor(entry) {
-  const key = entry.key;
-  if (entry.group === "cockpit") return "overview";
-  if (entry.group === "playground" || key === "science/experiments" || key === "old/control-experiments") return "labor";
-  if (entry.group === "system" || entry.group === "being") return "system";
-  if (entry.group === "research" || entry.group === "review") return "research";
-  if (entry.group === "development" && /^release\/(overview|gate|releases|preview|timeline|development)$/.test(key)) return "system";
-  return "documentation";
+  // Use the canonical presentation taxonomy, not an overlapping second mapping.
+  return GROUPS.some(([id]) => id === entry.group) ? entry.group : "system";
 }
 
 function loadIds(key, allowed, limit = allowed.size) {

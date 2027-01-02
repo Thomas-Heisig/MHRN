@@ -30,6 +30,11 @@ does not complete follow-on research, human review or production gates.
 - [ ] Complete next-source CI and trusted verification refresh, rebind Clean export, and obtain release approval.
 - [ ] Owner-PC source-specific one-use authorization and actual formal EVAL003-V2 execution; no result or EVID claimed.
 
+## Critical assessment improvements
+
+- [ ] Execute the prioritized [scientific improvement programme](SCIENTIFIC_IMPROVEMENT.md) with external replication, reference calibration, prior art, portability and evidence-validation acceptance criteria.
+- [ ] Extend the [initial observation API](../03-dashboard/OBSERVATION_API.md) after contract and authorization verification.
+
 ## Current actionable engineering priorities
 
 The next work is bounded by separate freeze, authorization and review gates:

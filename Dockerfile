@@ -67,7 +67,7 @@ COPY review_portal/catalogue.py review_portal/catalogue.py
 RUN python -c "from pathlib import Path; from src.dashboard.external_review import build_external_review_status; status = build_external_review_status(Path('/app')); assert status['available'], status"
 
 # Expose dashboard port
-EXPOSE 8765
+EXPOSE 8767
 
 # Hugging Face Spaces starts the integrated dashboard from this command.
 CMD ["python", "-m", "src.main", "--config", "configs/poc_config.yaml", "--dashboard-host", "0.0.0.0", "--dashboard-port", "8767"]
