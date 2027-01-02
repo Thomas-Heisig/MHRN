@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "kind": "BOUNDED_RQ_ANSWER_SYNTHESIS_NOT_NEW_EVID",
+  "source_commit_before_answers": "8782a58116715708fc065642e24a0115b443deeb",
+  "supersedes_source_bundle": "research/reports/rq-hom-v8-boundary-20270102/ANSWER-SOURCES.json",
+  "superseded_sha256": "9bed351dffd8c34031d62a7147da9c7087ac1439918a4fa835ecc194b41c1084",
+  "answers": [
+    {
+      "rq": "RQ-HOM-001",
+      "answer": "Drei native CPU-Versuche (20 Hz): HOM001 32 Zellen -76,62/60,89 %, HOM002 128 -74,83/59,86 %, HOM003 128 rekurrent -73,00/58,91 % Zielfehler vs fixed/yoked. V8 Metadaten-Gain XOR 1.728/1.728; V9 Spike-Pufferung 1.692/1.728, Output-Grenze bei einem Seed.",
+      "limit": "HOM001-003 kleine separate Rate-Control-Netze. V9 Gain aus tatsächlich beobachteten Sensor-Spikes, nicht vorgegebener Maske, aber explizite Regel mit frischem Replay; keine endogene oder kontinuierliche Selbstregelung. Ursache Ausgabestille nicht getestet. Kein Nachweis autonomer Aktivität, CUDA, Replikation, Review oder EVID. Quellen: research/reports/rq-hom-v9-boundary-20270102/ANSWER-SOURCES.json.",
+      "basis": "ai_verified_data_human_review_pending",
+      "source_files": [
+        {
+          "path": "research/reports/rq-hom-v8-boundary-20270102/ANSWER-SOURCES.json",
+          "sha256": "9bed351dffd8c34031d62a7147da9c7087ac1439918a4fa835ecc194b41c1084"
+        },
+        {
+          "path": "research/reports/d01v9-observed-spike-buffer-local-20270102/verification-and-tools/D01V9-RAW-RECOUNT-20270102.json",
+          "sha256": "ddd1462b9174f5c49445935c2f518fef73174df8cfd4ff33adf91cea7f18476c"
+        },
+        {
+          "path": "research/reports/d01v9-observed-spike-buffer-local-20270102/verification-and-tools/D01V9-RETROSPECTIVE-SIGNAL-DIAGNOSTIC-20270102.json",
+          "sha256": "72bdbcdb0b8257d96fdb0485a2ab559866308832033935a77014e110237c1392"
+        },
+        {
+          "path": "research/reports/d01v9-observed-spike-buffer-local-20270102/verification-and-tools/D01V9-SEED43108-DESCRIPTIVE-20270102.json",
+          "sha256": "e616e162bbd3882d295b6167a6e55f0acbcd0b1dc2319fc1af2efaa3b4c9d2dc"
+        },
+        {
+          "path": "research/reports/d01v9-observed-spike-buffer-local-20270102/EVIDENCE-REVIEW-CANDIDATE.json",
+          "sha256": "a2bf060a5314e1e1a5a76602b408402af3c985a8421186041c6831ef304d9145"
+        }
+      ],
+      "confidence": "low"
+    }
+  ],
+  "evidence_promoted": false
+}

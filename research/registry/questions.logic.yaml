@@ -10,9 +10,9 @@
   evidence: []
   status: in_progress
   answer:
-    current: 'V4a AND/OR/XOR je 576/576 A/B, V6/7 Robustheitsgrenze. V8: native XOR bei bekanntem Sensorausfall (Gain 4/n), A/B/C jeweils 576/576, 1.728/1.728 (12 neue Seeds), alle drei Lern-Negativkontrollen 0/1.728, alle Kriterien erfüllt. Ohne Gain C 0/576.'
+    current: 'V4a AND/OR/XOR 576/576 A/B, V8 bekanntes Ausfallprofil 1.728/1.728. V9 tatsächliche Sensor-Spikes und Replay: 1.692/1.728 (97,92 %), 11/12 Seeds perfekt, Seed43108 36/48 je A/B/C. Signifikante Worst-split-Vorteile, aber primäre Robustheitsschwelle A/B nicht erfüllt.'
     confidence: low
-    limitations: 'V8 gain aus vorab bekannter symmetrischer Sensorverfügbarkeit, nicht aus eigenen Spikes oder adaptivem Netzwerk. Worst-split-Verbesserung 48/47,67/48 vs native/fixed-high/shuffled, Holm-p=0,000732 je Vergleich. Vorstrukturierte Merkmale und externes Reward, kein autonomes System, CUDA, menschliche Review, EVID oder unabhängige externe Replikation. Frühere negative Befunde bleiben erhalten. Quellen: research/reports/rq-logic-v8-bounded-20270102/ANSWER-SOURCES.json.'
+    limitations: 'V9 kausal beobachtete 75.264 Input-/Replay-Paare exakt, expliziter Gain, vorstrukturierte Merkmale und Reward. 36 falsche 01-Fälle ausschließlich Output-Stille trotz Hidden-Aktivität; Ursache nicht kausal getestet. V8 positive und vorige negative Ergebnisse getrennt erhalten. Kein kontinuierliches oder autonomes Lernen, CUDA, Human Review, neuer EVID oder externe Replikation. Quellen: research/reports/rq-logic-v9-bounded-20270102/ANSWER-SOURCES.json.'
   created: '2027-01-02'
   updated: '2027-01-02'
 - id: RQ-LOGIC-002
@@ -28,8 +28,8 @@
   evidence: []
   status: in_progress
   answer:
-    current: 'V2 Ausgabekanten-Plastizität positiv, Tie-Penalty allein ohne Vorteil; V5 Aktivitäts-Credit ohne Vorteil. V8: mit Encoder-Gain und nativem Output-Reward alle 1.728 Tests korrekt, learning-off, random-label und reward-yoked jeweils 0/1.728. Ursache der robusten Credit-Allokation bleibt einzugrenzen.'
+    current: 'V2 Ausgabekanten-Plastizität positiv, Tie-Penalty allein ohne Vorteil, V5 Aktivitäts-Credit ohne Vorteil. V8 Gain+Reward 1.728/1.728. V9 beobachtete Spikes 1.692/1.728, 36 Ausgabefehler trotz Hidden-Feature, Negativkontrollen 0/1.728. Robuste Credit-Allokation offen.'
     confidence: low
-    limitations: 'V8 testet Input-Verfügbarkeit, keine neue isolierte Credit-/Anti-Credit-Regel. Negative Kontrollen zeigen dass Gain allein nicht reicht. Vorstrukturierte XOR-Features, kein autonomes Lernen, keine CUDA, Review oder EVID. Quellen: research/reports/rq-logic-v8-bounded-20270102/ANSWER-SOURCES.json.'
+    limitations: 'V9 kein isolierter Creditvergleich; prospektive Readout-Rekrutierung separat prüfen. Kein Vorwurf einer bestimmten Lernregel ohne Kausalintervention; kein autonomes System, CUDA, Human Review oder EVID. Quellen: research/reports/rq-logic-v9-bounded-20270102/ANSWER-SOURCES.json.'
   created: '2027-01-02'
   updated: '2027-01-02'
