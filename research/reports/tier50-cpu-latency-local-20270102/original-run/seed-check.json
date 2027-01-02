@@ -1,0 +1,18 @@
+{
+  "classification": "READ_ONLY_SEED_IDENTITY_CHECK_NOT_SCIENTIFIC_DATA",
+  "seeds": [
+    42001,
+    42002,
+    42003
+  ],
+  "metadata_files_by_origin": {
+    "candidate": 597,
+    "maintained": 597,
+    "local-artifacts": 2,
+    "QA": 62
+  },
+  "unique_parsed_metadata": 596,
+  "invalid": [],
+  "collisions": [],
+  "scope": "Local Research candidate and maintained research, local artifacts, QA manifest/freeze/started metadata and corresponding ZIP entries; no raw scientific result changes."
+}

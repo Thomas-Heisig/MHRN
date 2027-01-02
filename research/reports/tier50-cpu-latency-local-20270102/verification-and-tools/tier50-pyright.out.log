@@ -1,0 +1,16 @@
+c:\Users\T_hei\MHRN-Alpha7-Git-QA-20270101\tier50-cpu-latency-20270102\src\research\tier50_cpu_latency_runner.py
+  c:\Users\T_hei\MHRN-Alpha7-Git-QA-20270101\tier50-cpu-latency-20270102\src\research\tier50_cpu_latency_runner.py:450:17 - error: Type of "append" is partially unknown
+    Type of "append" is "(object: Unknown, /) -> None" (reportUnknownMemberType)
+  c:\Users\T_hei\MHRN-Alpha7-Git-QA-20270101\tier50-cpu-latency-20270102\src\research\tier50_cpu_latency_runner.py:452:50 - error: Argument type is partially unknown
+    Argument corresponds to parameter "obj" in function "len"
+    Argument type is "list[Unknown]" (reportUnknownArgumentType)
+  c:\Users\T_hei\MHRN-Alpha7-Git-QA-20270101\tier50-cpu-latency-20270102\src\research\tier50_cpu_latency_runner.py:454:46 - error: Argument type is partially unknown
+    Argument corresponds to parameter "obj" in function "len"
+    Argument type is "list[Unknown]" (reportUnknownArgumentType)
+  c:\Users\T_hei\MHRN-Alpha7-Git-QA-20270101\tier50-cpu-latency-20270102\src\research\tier50_cpu_latency_runner.py:462:23 - error: Argument type is partially unknown
+    Argument corresponds to parameter "arms" in function "analyze"
+    Argument type is "list[Unknown]" (reportUnknownArgumentType)
+  c:\Users\T_hei\MHRN-Alpha7-Git-QA-20270101\tier50-cpu-latency-20270102\src\research\tier50_cpu_latency_runner.py:471:38 - error: Argument type is partially unknown
+    Argument corresponds to parameter "obj" in function "len"
+    Argument type is "list[Unknown]" (reportUnknownArgumentType)
+5 errors, 0 warnings, 0 informations

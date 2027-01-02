@@ -1,0 +1,37 @@
+{"stage": "prior-serial-learning", "status": "waiting", "detail": "PID2240", "utc": "2027-01-02T04:09:52.287675+00:00"}
+{"stage": "queue", "status": "failed", "detail": "FileNotFoundError(2, 'No such file or directory')", "utc": "2027-01-02T04:27:30.497981+00:00"}
+{"stage": "prior-serial-learning", "status": "waiting", "detail": "PID36580", "utc": "2027-01-02T04:35:09.562831+00:00"}
+{"stage": "prior-serial-learning", "status": "passed", "detail": "complete", "utc": "2027-01-02T04:47:48.545617+00:00"}
+{"stage": "pytest-tier50-901a7846", "status": "started", "detail": "", "utc": "2027-01-02T04:47:48.604240+00:00"}
+{"stage": "pytest-tier50-901a7846", "status": "passed", "detail": "", "utc": "2027-01-02T04:52:48.207963+00:00"}
+{"stage": "source-bound-regression", "status": "passed", "detail": "{'tests': 3062, 'errors': 0, 'failures': 0, 'skipped': 75}", "utc": "2027-01-02T04:52:48.625838+00:00"}
+{"stage": "tier50-black", "status": "started", "detail": "", "utc": "2027-01-02T04:52:48.626081+00:00"}
+{"stage": "tier50-black", "status": "passed", "detail": "", "utc": "2027-01-02T04:52:52.261998+00:00"}
+{"stage": "tier50-ruff", "status": "started", "detail": "", "utc": "2027-01-02T04:52:52.262243+00:00"}
+{"stage": "tier50-ruff", "status": "passed", "detail": "", "utc": "2027-01-02T04:52:52.421245+00:00"}
+{"stage": "tier50-mypy", "status": "started", "detail": "", "utc": "2027-01-02T04:52:52.421486+00:00"}
+{"stage": "tier50-mypy", "status": "passed", "detail": "", "utc": "2027-01-02T04:52:53.902423+00:00"}
+{"stage": "tier50-pyright", "status": "started", "detail": "", "utc": "2027-01-02T04:52:53.902648+00:00"}
+{"stage": "queue", "status": "failed", "detail": "RuntimeError('tier50-pyright exit=1')", "utc": "2027-01-02T04:53:02.724233+00:00"}
+{"stage": "prior-serial-learning", "status": "waiting", "detail": "PID36580", "utc": "2027-01-02T04:53:44.015778+00:00"}
+{"stage": "prior-serial-learning", "status": "passed", "detail": "complete", "utc": "2027-01-02T04:53:44.016441+00:00"}
+{"stage": "pytest-tier50-d53a94f6", "status": "started", "detail": "", "utc": "2027-01-02T04:53:44.079783+00:00"}
+{"stage": "pytest-tier50-d53a94f6", "status": "passed", "detail": "", "utc": "2027-01-02T04:58:22.160594+00:00"}
+{"stage": "source-bound-regression", "status": "passed", "detail": "{'tests': 3062, 'errors': 0, 'failures': 0, 'skipped': 75}", "utc": "2027-01-02T04:58:22.579730+00:00"}
+{"stage": "tier50-d53a94f6-black", "status": "started", "detail": "", "utc": "2027-01-02T04:58:22.579973+00:00"}
+{"stage": "tier50-d53a94f6-black", "status": "passed", "detail": "", "utc": "2027-01-02T04:58:23.263323+00:00"}
+{"stage": "tier50-d53a94f6-ruff", "status": "started", "detail": "", "utc": "2027-01-02T04:58:23.263588+00:00"}
+{"stage": "tier50-d53a94f6-ruff", "status": "passed", "detail": "", "utc": "2027-01-02T04:58:23.366453+00:00"}
+{"stage": "tier50-d53a94f6-mypy", "status": "started", "detail": "", "utc": "2027-01-02T04:58:23.366714+00:00"}
+{"stage": "tier50-d53a94f6-mypy", "status": "passed", "detail": "", "utc": "2027-01-02T04:58:23.716193+00:00"}
+{"stage": "tier50-d53a94f6-pyright", "status": "started", "detail": "", "utc": "2027-01-02T04:58:23.716415+00:00"}
+{"stage": "tier50-d53a94f6-pyright", "status": "passed", "detail": "", "utc": "2027-01-02T04:58:32.793911+00:00"}
+{"stage": "tier50-freeze-d53a94f6", "status": "started", "detail": "", "utc": "2027-01-02T04:58:32.859754+00:00"}
+{"stage": "tier50-freeze-d53a94f6", "status": "passed", "detail": "", "utc": "2027-01-02T04:58:40.628281+00:00"}
+{"stage": "frozen", "status": "passed", "detail": "abcf81e8371241b91c120a3c63e7be9480844e167e3bb27cd38aeb99f5e7b97d", "utc": "2027-01-02T04:58:40.734419+00:00"}
+{"stage": "tier50-run-d53a94f6", "status": "started", "detail": "", "utc": "2027-01-02T04:58:40.734638+00:00"}
+{"stage": "tier50-run-d53a94f6", "status": "passed", "detail": "", "utc": "2027-01-02T05:05:19.461238+00:00"}
+{"stage": "benchmark", "status": "complete", "detail": "1024", "utc": "2027-01-02T05:05:19.466646+00:00"}
+{"stage": "tier50-cpu-independent-recount-d53a94f6", "status": "started", "detail": "", "utc": "2027-01-02T05:05:19.466854+00:00"}
+{"stage": "tier50-cpu-independent-recount-d53a94f6", "status": "passed", "detail": "", "utc": "2027-01-02T05:05:19.571791+00:00"}
+{"stage": "queue", "status": "complete", "detail": "Native benchmark and independent measured-duration recount complete.", "utc": "2027-01-02T05:05:19.572001+00:00"}
