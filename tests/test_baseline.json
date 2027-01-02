@@ -1,7 +1,7 @@
 {
   "schema_version": 3,
-  "tested_commit": "719b8d7f615377566dec1cc71cc30a11e57ffd6f",
-  "tested_tree_digest": "de1f6597dce1c7fb407c10bec0e2a0148243edc2c9b5e1b933666422ecd8109f",
+  "tested_commit": "bb6981600f9d857422c35c17a9100e2c40c3a5be",
+  "tested_tree_digest": "e0f8382dd53349f093c954d747a00278ea5b4724b3535052c119472eb1c90feb",
   "tree_digest_paths": [
     "src/",
     "configs/",
@@ -12,20 +12,20 @@
   "tree_digest_excludes": [
     "tests/test_baseline.json"
   ],
-  "timestamp": "2027-01-02T14:52:43.640430+00:00",
+  "timestamp": "2027-01-02T15:38:09.030061+00:00",
   "python": "3.13.14",
   "platform": "Windows-11-10.0.26300-SP0",
   "source_unchanged_during_run": true,
   "full_collection": {
     "status": "passed",
-    "collected": 3137,
+    "collected": 3138,
     "collection_errors": 0
   },
   "full_suite": {
     "command": "python -m pytest tests/ -q -ra -p scripts.baseline_nodeids --junitxml=<temporary-report>",
     "status": "passed",
     "exit_code": 0,
-    "passed": 3062,
+    "passed": 3063,
     "failed": 0,
     "errors": 0,
     "skipped": 75,
@@ -111,14 +111,14 @@
   },
   "node_receipt": {
     "schema_version": 1,
-    "tested_commit": "719b8d7f615377566dec1cc71cc30a11e57ffd6f",
-    "tested_tree_digest": "de1f6597dce1c7fb407c10bec0e2a0148243edc2c9b5e1b933666422ecd8109f",
-    "scope_digest": "93feac488598b9499b29714f4a8bda0811f0818ec694c1d2210a2136fb6c50a0",
+    "tested_commit": "bb6981600f9d857422c35c17a9100e2c40c3a5be",
+    "tested_tree_digest": "e0f8382dd53349f093c954d747a00278ea5b4724b3535052c119472eb1c90feb",
+    "scope_digest": "c18d2b1ccf954a88cf8d27e2bbe4cb2ea340f9d74d536897c6391fade452205f",
     "clean_input": true,
     "source_unchanged_during_run": true,
     "command": "python -m pytest tests/ -q -ra -p scripts.baseline_nodeids --junitxml=<temporary-report>",
     "selection": "complete tests/; no filters or ignored paths",
-    "junit_sha256": "87831871fd38924f10c16d896bd356ce9f6f7967b4157fe447464da9f6058347",
+    "junit_sha256": "cbd440486d9dc13d994ea377b7bace36cee9c375218a823ac2fc4bb232108d53",
     "nodes": [
       {
         "node_id": "tests/test_5d_matched_r2.py::test_exhausted_budget_stops_before_spawning",
@@ -6417,6 +6417,11 @@
       },
       {
         "node_id": "tests/test_gate_status.py::test_live_runtime_uses_research_source_key",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_gate_status.py::test_local_research_readiness_is_not_release_authority",
         "outcome": "passed",
         "skip_reason": ""
       },
@@ -15807,7 +15812,7 @@
       }
     ]
   },
-  "node_receipt_sha256": "5e8073ae106987efcfbd884b8111994f425644ab8bdb7178611883480a37a0aa",
+  "node_receipt_sha256": "b1060c98b8bc6dfb4bbeab9a79fbb22ff4b0ae60e2f78fdbe9ae517a8ad391a6",
   "source_files": {
     "src/__init__.py": "d4338ff560ef4f0b3c7ef71a523cb7ed096448286b8643966ec94af43b8ffb6e",
     "src/acceleration/__init__.py": "9d5d763130bcdf7508bcc01ca025dd7f25d3f06501a6a6d4b76f52bb0f4eddf2",
@@ -15876,7 +15881,7 @@
     "src/dashboard/file_manager.py": "cec226343b1b9ad6b9a2ee6e64cf89e76c2ca6582c051fadfe32e3ea00e1cb58",
     "src/dashboard/file_rendering.py": "0720ca37d6cebd3d2072e1f5905921dd1fa3a23c5f342502286512f13f2f2eb8",
     "src/dashboard/gate_a_receipt.py": "e016d14579f8692b7254e1b45bcc0356f3cc5f156d978c5536de8c2cc5f33be9",
-    "src/dashboard/gate_status.py": "19ef0d803d80e69cd63f027348f6204a1e59227dc65ee758b1a02c6d3ed19a9b",
+    "src/dashboard/gate_status.py": "ec4c1a1f5dd4a0250b86fa42c294dc47676c71d3a112fad760c6d1d158094d5f",
     "src/dashboard/health_builder.py": "f48a333cab5b0ecd18f795664688b3b68204387da113040912740b70bc43e6e3",
     "src/dashboard/heatmap_source.py": "90719cdb6b10ce18e77a53fcbe3104600203b2426664d5e47ad0f13897b055a8",
     "src/dashboard/integration_status.py": "be5c68b53f2e82b62037afb666fad2a0b9c81c5aadeef6d0a4baf461da40f279",
@@ -15913,7 +15918,7 @@
     "src/dashboard/static/development-frontier-placeholders.json": "3ec8646b3728b1abfd30f46f120ad9f8815529a9453b9dcc600c32f301e729e0",
     "src/dashboard/static/embodiment-self-model.js": "07772128c0cdfaceb08526dfd9b170803fb9e35dc5da5f1f805c87e66f0d9b38",
     "src/dashboard/static/experiment-mode.js": "71ed15187d96619d2209b7c2bf3f0ff8b692d54eb082ee67f3de96856cba5a8e",
-    "src/dashboard/static/experiment-workflow-base.js": "a2be9a74588153d420d061e9fc3812136d9981fdc696f2836b20c0fd59eef03e",
+    "src/dashboard/static/experiment-workflow-base.js": "210a1819280bdcab35ebcac335f6efcbe39d7e7d9574e9d738c4b3b17a2d9d95",
     "src/dashboard/static/experiment-workflow.js": "953b7cb640db45d3b0eebe32161ac162e0e9ec03731253e3d3abceea4490552b",
     "src/dashboard/static/external-review.js": "8c7d11379d8c718e1492c6112e00f43196e67da7e2143d5cc311d906ea9df37e",
     "src/dashboard/static/file-renderer.js": "9cb67c244d1c33dc0e64df8019f35047caed90e54b64ca3bb221a1e34a6c6f62",
@@ -15925,7 +15930,7 @@
     "src/dashboard/static/frontend/central-research.js": "81fe8ad14d6b5b54c0ef862a96e62e8f1b44d93bc123d86d1e07ada81e4d2949",
     "src/dashboard/static/frontend/cockpit-experiment-player.js": "16541ff58ef0666938fd9e0a0e43d26859e68d2f7e26a77d78f1644106e7ff8a",
     "src/dashboard/static/frontend/cockpit-navigation.js": "bd1666e3b86be943e7054085b982b6f1c7a938a773cace100e5a4a99c80bc46d",
-    "src/dashboard/static/frontend/cockpit-overview.js": "977dfa29f37668a07718b373c6d77679e24899d53fcd8e90e8d7ffccb990d9c3",
+    "src/dashboard/static/frontend/cockpit-overview.js": "3ea15dcf2cf814b7bfb4e78fadbcac064a35af57145e847d80322d05668da5b9",
     "src/dashboard/static/frontend/components/capability-status.js": "533b392976446d5544cf73331e6bf5ed887db483fc88912e3aae5b37afbe49e4",
     "src/dashboard/static/frontend/components/evidence-badge.js": "bfa2e38ca5fa29ce902ae5b13533e84cc0131a4d26a674095762c8f8b79dcd66",
     "src/dashboard/static/frontend/components/help.js": "14d3cc1095654d922595126625e498e8ec66b91e2cb79596a0d3485d1aad8066",
@@ -15981,7 +15986,7 @@
     "src/dashboard/static/frontend/styles/experiment-lab.css": "9994ab8c327f87ebd95584a8d4bd042ff2e982bb931046baa0661bf290e056ca",
     "src/dashboard/static/frontend/styles/index.css": "a5fd07deaca72b484b66bac9bb3f84754db3714aed2ad0ecb5e78ee77e33a6e5",
     "src/dashboard/static/frontend/styles/learning-prep.css": "a927c6908bd0a4f0967d045b92a861789b7f2f1281482a92e129ea5bb523a177",
-    "src/dashboard/static/frontend/styles/mhrn.css": "bb2a64b646041de92d2c19fdb7498e7938721f4465215b1c179ebc10db177bdb",
+    "src/dashboard/static/frontend/styles/mhrn.css": "0fb13a21fb2faa7d7f01a7b05d2e4c6eee489d290a528af22ae90a68c6f950e3",
     "src/dashboard/static/frontend/styles/model-lab.css": "962ee0d1d9a41fb5ca45207566fe5221d781bbeb732b8e0f8114e370643a0c96",
     "src/dashboard/static/frontend/styles/observational-canvas.css": "446751de0a9b09777f0de70721396b2dc7ce4488b31ea3e2ecc09e8458c2dc9e",
     "src/dashboard/static/frontend/styles/observational-compat.css": "547a26239292403d6f1b8f5bd54d6d20e3f5732e708528c8ce4ce46acedd1da0",
@@ -16672,7 +16677,7 @@
     "tests/test_fuzzy_lut_hierarchy.py": "60a60e98f6a0daeaa5f46a7348d4061845941c9f7a5199147d3e15630c0dc22e",
     "tests/test_gate_a_node_receipt.py": "e1bcaa4d75f876fe7a87d9481be57cbb0e85088df4c751da10e61a9139d9e334",
     "tests/test_gate_frontend_layout.py": "c62e09e1fc969acef54dbf5ed0365702736603bef2c3f2f6dba0ab45ecc445d5",
-    "tests/test_gate_status.py": "1756fb03d23f436d31f04c535eacf9d8ef3a377f1eeb16ba81b1eb29c324de7f",
+    "tests/test_gate_status.py": "fbba8f60a500474c5972099aaf5c403119f64398f8edcfc35003bd1fa4a91ab7",
     "tests/test_gateway_runtime.py": "0ae6ec1951ac274936b8b3c690fec98a226d9232ec51ab46f8515282f5ec4fcb",
     "tests/test_gen001_v2_authority.py": "a1653ee5ed89a9be73f2b8da432b7cb8863a7840333bc763698d6b2a0563c613",
     "tests/test_gen001_v2_execution.py": "24c566cfcaf4d0a6dcc3745fe5ca778737ec62294a500baa69fdb9ba3dc2d126",
