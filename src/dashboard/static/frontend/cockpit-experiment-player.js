@@ -8,7 +8,7 @@ const safePath = path => typeof path === "string" && !path.includes("\\") &&
   path.split("/").every(part => part && ![".", ".."].includes(part));
 const dateValue = value => Number.isFinite(Date.parse(value)) ? Date.parse(value) : -Infinity;
 
-export function experimentChoices(active, archive) {
+export function experimentChoices(active, archive, local = []) {
   const entries = new Map();
   for (const [items, archived] of [[active, false], [archive, true]]) {
     for (const item of Array.isArray(items) ? items : []) {
@@ -24,16 +24,23 @@ export function experimentChoices(active, archive) {
       entries.set(id, {id, path, date, archived, manifest});
     }
   }
+  for (const item of Array.isArray(local) ? local : []) {
+    if (typeof item?.experiment_id !== "string" || entries.has(item.experiment_id)) continue;
+    entries.set(item.experiment_id,{id:item.experiment_id,date:item.registered_at,local:true,archived:true,path:item.candidate_path,manifest:{experiment_status:"Lokales DATA-Original"},replayPath:item.replay_path,replayFormat:item.replay_format});
+  }
   return [...entries.values()].sort((a, b) => dateValue(b.date) - dateValue(a.date) || a.id.localeCompare(b.id));
 }
 
 export function recordDataPath(entry) {
+  if (entry.local) return safePath(entry.replayPath) && entry.replayPath.startsWith("reports/") && entry.replayPath.endsWith(".json") ? entry.replayPath : null;
   const artifacts = entry.manifest.artifacts;
   const relative = [artifacts?.data, artifacts?.raw_data].find(path => safePath(path) && path.endsWith(".json"));
   return safePath(relative) && relative.endsWith(".json") ? entry.path + "/" + relative : null;
 }
 
-export function experimentRecords(payload) {
+export function experimentRecords(payload, format) {
+  if(format === "v12_recount_scores" && Array.isArray(payload?.scores) && payload.scores.length <= MAX_RECORDS) return payload.scores.filter(x=>isObject(x)&&[x.correct,x.covered,x.silent,x.trials,x.seed].every(Number.isFinite)).map(x=>({seed:x.seed,condition:`${x.calibration} / ${x.arm} / ${x.split}`,metrics:{correct:x.correct,covered:x.covered,silent:x.silent,trials:x.trials}}));
+  if(format === "flut004_recount_phases" && Array.isArray(payload?.results) && payload.results.length <= MAX_RECORDS) return payload.results.filter(x=>isObject(x)&&Number.isFinite(x.seed)&&Array.isArray(x.phases)&&x.phases.length===3&&x.phases.every(p=>Number.isFinite(p.true_credit)&&Number.isFinite(p.false_credit)&&typeof p.truth_exact==="boolean")).map(x=>({seed:x.seed,condition:`${x.arm} / Delay ${x.delay}`,metrics:{true_credit_by_phase:x.phases.map(p=>p.true_credit),false_credit_by_phase:x.phases.map(p=>p.false_credit),truth_phase1:x.phases[0].truth_exact,truth_phase2:x.phases[1].truth_exact,truth_phase3:x.phases[2].truth_exact}}));
   // A run record is an explicitly recorded object, not a synthesized time point.
   const source = Array.isArray(payload) ? payload :
     Array.isArray(payload?.runs) ? payload.runs :
@@ -45,7 +52,7 @@ export function experimentRecords(payload) {
 
 export function measuredSequence(metrics) {
   // A bounded projection has a known omitted middle: never connect the two segments.
-  const key = ["window_spike_counts", "spike_counts", "window_mean_v"].find(name =>
+  const key = ["window_spike_counts", "spike_counts", "window_mean_v", "true_credit_by_phase"].find(name =>
     Array.isArray(metrics[name]) || metrics[name]?._projection === "bounded_sequence");
   if (!key) return null;
   const value = metrics[key];
@@ -156,7 +163,7 @@ export function initCockpitExperimentPlayer(selectRoute) {
       if (typeof data.content !== "string" || typeof data.size_bytes !== "number" ||
           data.size_bytes > MAX_DATA_BYTES || data.content.length > MAX_DATA_BYTES)
         throw Error("Datendatei fehlt oder überschreitet das Wiedergabelimit");
-      records = experimentRecords(JSON.parse(data.content));
+      records = experimentRecords(JSON.parse(data.content), entry.replayFormat);
       if (!records.length) {
         setStatus("Datei verfügbar, aber kein unterstütztes Format vollständiger Laufdatensätze. Keine Wiedergabe erfunden.");
         return;
@@ -174,14 +181,15 @@ export function initCockpitExperimentPlayer(selectRoute) {
     if (loading || document.hidden) return;
     loading = true;
     try {
-      const results = await Promise.allSettled([get(API), get(API + "/archive")]);
-      partial = results.some(result => result.status !== "fulfilled" || !Array.isArray(result.value.experiments));
-      const items = results.map(result => result.status === "fulfilled" ? result.value.experiments : []);
+      const results = await Promise.allSettled([get(API), get(API + "/archive"), get("/api/research/reviews")]);
+      partial = results.slice(0,2).some(result => result.status !== "fulfilled" || !Array.isArray(result.value.experiments)) || results[2].status!=="fulfilled";
+      const items = results.slice(0,2).map(result => result.status === "fulfilled" ? result.value.experiments : []);
+      const local = results[2].status==="fulfilled" && results[2].value.local_data_reviews?.status==="verified" ? results[2].value.local_data_reviews.items : [];
       if (results.every(result => result.status === "rejected")) {
         choices = []; select.replaceChildren(); select.disabled = true;
         await load(null); return;
       }
-      choices = experimentChoices(...items);
+      choices = experimentChoices(...items, local);
       select.replaceChildren(...choices.map(choice => new Option(
         `${choice.id} · ${choice.date || "Datum unbekannt"}${choice.archived ? " · Archiv" : ""}`, choice.id
       )));

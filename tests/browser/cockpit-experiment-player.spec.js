@@ -16,6 +16,7 @@ const records = [
 ];
 test("actual dashboard route selects latest saved experiment and supports bounded read-only playback", async ({page}) => {
   const writes = [];
+  let local = [];
   let active = [fixture("older", "2026-12-01T10:00:00Z"), fixture("newest", "2027-01-02T10:00:00Z")];
   const archive = [{experiment_id: "archived", canonical_path: "experiments/archived",
     manifest: {created_at: "2026-11-02T10:00:00Z", artifacts: {data: "DATA/unsupported.gz"}},
@@ -27,6 +28,8 @@ test("actual dashboard route selects latest saved experiment and supports bounde
     const path = url.pathname;
     if(path === "/api/research/experiments") return route.fulfill({json: {experiments: active}});
     if(path === "/api/research/experiments/archive") return route.fulfill({json: {experiments: archive}});
+    if(path === "/api/research/reviews") return route.fulfill({json:{local_data_reviews:{status:"verified",items:local}}});
+    if(path.endsWith("/reports/flut/recount.json")) { const content = JSON.stringify({results:[{seed:43601,arm:"hysteresis",delay:1,phases:[{true_credit:20,false_credit:-10,truth_exact:true},{true_credit:8,false_credit:-4,truth_exact:true},{true_credit:12,false_credit:-8,truth_exact:true}]}]}); return route.fulfill({json:{content,size_bytes:Buffer.byteLength(content)}}); }
     if(path.startsWith("/api/research-files/")) {
       const content = JSON.stringify(records);
       return route.fulfill({json: {content, size_bytes: Buffer.byteLength(content)}});
@@ -60,5 +63,10 @@ test("actual dashboard route selects latest saved experiment and supports bounde
   await player.getByRole("button", {name: "Zum neuesten Experiment"}).click();
   await expect(player.locator("select")).toHaveValue("later");
   await expect(player.locator("[data-player-frame]")).toContainText("Seed 11");
+  local = [{experiment_id:"EXP-LOCAL-FLUT004",registered_at:"2027-01-02T12:00:00Z", candidate_path:"reports/flut/CANDIDATE.json", replay_path:"reports/flut/recount.json", replay_format:"flut004_recount_phases"}];
+  await player.getByRole("button", {name: "Liste aktualisieren"}).click();
+  await expect(player.locator("select")).toHaveValue("EXP-LOCAL-FLUT004");
+  await expect(player.locator("[data-player-frame]")).toContainText("Seed 43601");
+  await expect(player.locator("[data-player-trace-label]")).toContainText("true_credit_by_phase");
   expect(writes).toEqual([]);
 });

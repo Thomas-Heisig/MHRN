@@ -67,6 +67,40 @@ def _rows(value: object) -> list[dict[str, Any]]:
     return cast(list[dict[str, Any]], value)
 
 
+def _replay_metadata(root: Path, row: dict[str, Any]) -> dict[str, Any]:
+    """Use stored freeze time and independently recounted records, not file mtime."""
+    refs_value = row.get("source_artifact_references")
+    refs = cast(dict[str, Any], refs_value) if isinstance(refs_value, dict) else {}
+    result: dict[str, Any] = {
+        "registered_at": None,
+        "replay_path": None,
+        "replay_format": None,
+    }
+    try:
+        f = cast(dict[str, Any], refs["freeze_sha256"])
+        frozen, _ = _read(root, f["path"], f["sha256"])
+        time = frozen.get("created_utc")
+        if isinstance(time, str) and datetime.fromisoformat(time).tzinfo is not None:
+            result["registered_at"] = time
+        formats = {
+            "EXP-LOCAL-D01V12-READOUT-GAIN-20270102": "v12_recount_scores",
+            "EXP-LOCAL-FLUT004-CPU-REFERENCE-20270102": "flut004_recount_phases",
+        }
+        fmt = formats.get(str(row["experiment_id"]))
+        if fmt:
+            ref = cast(dict[str, Any], refs["recount_sha256"])
+            measured, _ = _read(root, ref["path"], ref["sha256"])
+            if (
+                measured.get("all_primary_requirements_met") is True
+                and measured.get("evidence_promoted") is False
+            ):
+                result["replay_format"] = fmt
+                result["replay_path"] = str(ref["path"]).removeprefix("research/")
+    except (OSError, ValueError, TypeError, KeyError, UnicodeError):
+        pass
+    return result
+
+
 def _read_local_data_review_batch(
     research_root: Path, batch: str | None
 ) -> dict[str, Any]:
@@ -249,6 +283,7 @@ def _read_local_data_review_batch(
                     "candidate_sha256": row["candidate_sha256"],
                     "candidate_path": row["candidate_path"].removeprefix("research/"),
                     "owner_decision": decisions.get(eid),
+                    **_replay_metadata(root, row),
                 }
             )
         return {
