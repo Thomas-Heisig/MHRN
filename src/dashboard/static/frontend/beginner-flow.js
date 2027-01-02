@@ -19,13 +19,14 @@ const words = Object.freeze({
 const labels = () => document.documentElement.lang === "de" ? 0 : 1;
 const t = key => words[key][labels()];
 const finiteCount = value => Number.isSafeInteger(value) && value >= 0 ? value : null;
-const fresh = sample => sample && Date.now() - sample.at <= MAX_SAMPLE_AGE_MS;
+const fresh = sample => sample && Number.isFinite(sample.at) && sample.at > 0 && Date.now() >= sample.at && Date.now() - sample.at <= MAX_SAMPLE_AGE_MS;
 const delta = (a, b) => a !== null && b !== null && b >= a ? b - a : null;
 const number = value => value === null ? "—" : new Intl.NumberFormat(labels() === 0 ? "de-DE" : "en-US").format(value);
 const generation = value => typeof value === "string" && /^[a-f0-9]{32}$/.test(value) ? value : null;
 const coreGeneration = status => generation(status?.runtime?.observation_generation);
 const ioGeneration = data => generation(data?.observation_generation);
-const runtimeState = status => status?.runtime?.observation_controller_state;
+const runtimeState = status => status?.runtime && Object.hasOwn(status.runtime,"observation_controller_state")
+  ? status.runtime.observation_controller_state : status?.runtime?.controller_state || status?.runtime?.state || status?.status;
 const readMotion = () => { try { return localStorage.getItem(MOTION_KEY) !== "off"; } catch (_) { return true; } };
 const nodeKeys = ["input", "neurons", "synapses", "learning", "output"];
 const captions = {input:"deltaSpikes", neurons:"lastTick", synapses:"inventory", learning:"deltaWeights", output:"deltaSpikes"};
@@ -99,14 +100,18 @@ export function initBeginnerFlow() {
     return stdp !== null && reward !== null ? finiteCount(stdp + reward) : null;
   }
   window.addEventListener("mhrn:global-status", ({detail}) => {
-    const status = detail?.status || null;
+    const stamp = detail?.statusObservedAt;
+    const status = Number.isFinite(stamp) && stamp > 0 && Date.now() >= stamp && Date.now()-stamp <= MAX_SAMPLE_AGE_MS ? detail?.status || null : null;
+    // Gate-only updates often republish the same receipt: do not recreate or
+    // refresh neural activity from those unrelated events.
+    if (status && core?.at === stamp && core.status === status) {paint();return;}
     const previous = fresh(core) ? core.status : null;
     const tick = finiteCount(status?.system?.tick);
     const prevTick = finiteCount(previous?.system?.tick);
     const epoch = coreGeneration(status);
     const sameGeneration = epoch !== null && epoch === coreGeneration(previous);
     const newTick = sameGeneration && runtimeState(previous) === "running" && tick !== null && prevTick !== null && tick > prevTick;
-    core = status ? {status, at:Date.now()} : null;
+    core = status ? {status, at:stamp} : null;
     if (!sameGeneration) {
       clearAll();
       lastIODeltas = [null, null];

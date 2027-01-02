@@ -127,7 +127,7 @@ body[data-cockpit="true"][data-theme="light"] {
   --indigo:#a7bfff; --indigo-wash:rgba(167,191,255,.10);
   --mhrn-shadow-card:0 8px 26px rgba(0,0,0,.20);
 }
-body[data-cockpit="true"][data-contrast="high"] {--rule:var(--ink-3);--rule-2:var(--ink-2);--rule-3:var(--ink);}
+body[data-cockpit="true"].contrast-mode {--rule:var(--ink-3);--rule-2:var(--ink-2);--rule-3:var(--ink);}
 body[data-cockpit="true"]::before { display:none; }
 body[data-cockpit="true"] main {
   width:calc(100% - var(--mhrn-sidebar-width)) !important;
@@ -257,3 +257,62 @@ body[data-cockpit="true"][data-dashboard-view="beginner"] main {max-width:var(--
 #cockpit-summary .path-arrow {display:block!important;}
 #cockpit-summary .cockpit-intro {padding-block:22px;}
 @media(min-width:1650px){.cockpit-path-grid{grid-template-columns:repeat(6,minmax(0,1fr));}#cockpit-summary .cockpit-path-grid button{grid-template-columns:32px minmax(0,1fr);padding:10px;column-gap:8px;}#cockpit-summary .path-arrow{display:none!important;}.path-icon{width:32px;height:32px;}}
+
+/* Anwenderaudit UI-08: explicit foregrounds on the active theme's surfaces.
+   The historical theme key is intentionally inverted: dark means paper. */
+body[data-cockpit="true"]:not([data-theme="light"]):not([data-lab-palette="teal"]) {
+  --ink-3: #3f536b; --ink-4: #4a5e76;
+  --accent: #095e6e; --accent-2: #064755;
+  --moss: #17613e; --amber: #794900; --crimson: #8e2040; --indigo: #29488e;
+  --rule-2: #8799ad; --rule-3: #53687d; --on-accent: #ffffff;
+}
+body[data-cockpit="true"][data-theme="light"],
+body[data-cockpit="true"][data-lab-palette="teal"] { --on-accent: #102331; }
+
+body[data-cockpit="true"] .brain5d-primary-nav>button .mhrn-nav-copy strong { color:var(--ink); font-size:.94rem; }
+body[data-cockpit="true"] .brain5d-primary-nav>button .mhrn-nav-copy span { color:var(--ink-2); font-size:.80rem; }
+body[data-cockpit="true"] .brain5d-primary-nav>button[data-mhrn-group="playground"] .mhrn-nav-copy span { color:var(--ev-not-evid); }
+body[data-cockpit="true"] .brain5d-primary-nav>button.active { border-color:var(--accent)!important; }
+body[data-cockpit="true"] .brain5d-primary-nav>button.active .mhrn-nav-icon { color:var(--on-accent); }
+body[data-cockpit="true"] #mhrn-cockpit-context summary,
+body[data-cockpit="true"] #mhrn-cockpit-context button:not(:disabled),
+body[data-cockpit="true"] #mhrn-view-mode button:not(:disabled) { color:var(--ink); }
+body[data-cockpit="true"] #mhrn-cockpit-context button[aria-current="page"],
+body[data-cockpit="true"] #mhrn-view-mode button[aria-pressed="true"] { background:var(--accent-wash); border-color:var(--accent); color:var(--ink); font-weight:700; }
+body[data-cockpit="true"] .cockpit-intro-actions button:not(:disabled) { color:var(--ink); }
+body[data-cockpit="true"] #cockpit-summary .cockpit-intro-actions button:first-child { color:var(--on-accent); }
+body[data-cockpit="true"] .mhrn-language-switch button:not(.active) {color:var(--ink-2);}
+body[data-cockpit="true"] .mhrn-language-switch button.active {color:var(--paper);background:var(--ink);}
+body[data-cockpit="true"] .topbar-right button.icon-btn {color:var(--ink-2);}
+body[data-cockpit="true"] .brain5d-primary-nav button:focus-visible,
+body[data-cockpit="true"] #mhrn-cockpit-context :is(button,summary):focus-visible,
+body[data-cockpit="true"] #mhrn-view-mode button:focus-visible,
+body[data-cockpit="true"] .mhrn-footer button:focus-visible {outline:3px solid var(--accent-2);outline-offset:2px;}
+
+/* The footer remains a real telemetry surface, not a row of tiny indicators.
+   Wrap at the available width; use the router's measured inset for content. */
+body[data-cockpit="true"] main { padding-bottom:calc(var(--mhrn-footer-height,110px) + 32px); }
+body[data-cockpit="true"] .mhrn-footer { max-height:40vh; overflow-y:auto; overscroll-behavior:contain; }
+body[data-cockpit="true"] .mhrn-footer-row { flex-wrap:wrap; gap:6px 8px; padding:6px var(--gutter); font:600 .78rem/1.35 var(--font-mono); flex-shrink:0; overflow-x:visible; white-space:normal; }
+body[data-cockpit="true"] .mhrn-footer-primary { background:var(--paper-2); }
+body[data-cockpit="true"] .mhrn-footer-status { align-items:center; }
+body[data-cockpit="true"] .mhrn-footer .mhrn-kpi { border:1px solid var(--rule); border-radius:var(--r-xs); padding:4px 7px; background:var(--paper-2); min-width:0; max-width:100%; overflow-wrap:anywhere; }
+body[data-cockpit="true"] .mhrn-footer .mhrn-kpi > b { font:700 .72rem/1.35 var(--font-ui); color:var(--ink-2); letter-spacing:0; text-transform:none; }
+body[data-cockpit="true"] .mhrn-footer .mhrn-kpi > strong {font:650 .78rem/1.35 var(--font-mono); white-space:normal; overflow:visible; text-overflow:clip; }
+body[data-cockpit="true"] .mhrn-footer .mhrn-brand {font-size:.92rem;}
+body[data-cockpit="true"] .mhrn-footer :is(.mhrn-brand em,.mhrn-feedback,.mhrn-badge,.health-summary,.health-toggle,.mhrn-kpi-warn button,.mhrn-ticker-item,.mhrn-ticker-item b,.mhrn-ticker-empty) {font-size:.75rem;line-height:1.35;}
+body[data-cockpit="true"] .mhrn-footer :is(.mhrn-feedback,.mhrn-brand em,.mhrn-ticker-empty) {color:var(--ink-2);}
+body[data-cockpit="true"] .mhrn-footer :is(.mhrn-transport button,.mode-btn,.health-toggle,#mhrn-notification-toggle) {min-height:32px;min-width:32px;font-size:.85rem;padding:3px 6px;}
+body[data-cockpit="true"] .mhrn-footer .mhrn-ticker { flex:1 1 190px; min-width:0; }
+body[data-cockpit="true"] .mhrn-footer .mhrn-spacer { min-width:0; }
+body[data-cockpit="true"].accessibility-mode .mhrn-footer :is(.mhrn-transport button,.mode-btn,.health-toggle,#mhrn-notification-toggle) {min-height:44px;min-width:44px;}
+body[data-cockpit="true"].accessibility-mode .mhrn-footer :is(.mhrn-kpi > b,.mhrn-kpi > strong,.mhrn-feedback) {font-size:.88rem;}
+@media (max-width:720px) {
+  body[data-cockpit="true"] .mhrn-footer {max-height:38vh;}
+  body[data-cockpit="true"] .mhrn-footer-row {padding-inline:10px;gap:4px;}
+  body[data-cockpit="true"] .mhrn-footer .kpi-exp {white-space:normal;flex-wrap:wrap;}
+  body[data-cockpit="true"] .mhrn-footer .mhrn-ticker {flex:1 1 100%;}
+}
+/* Focused tutorial headings and actual archived replay never hide under the sticky chrome. */
+#mhrn-beginner-hub [tabindex], #mhrn-beginner-replay, #cockpit-experiment-player { scroll-margin-block:calc(var(--dashboard-topbar-height,68px) + 16px) calc(var(--mhrn-footer-height,110px) + 16px); }
+#mhrn-beginner-replay summary {cursor:pointer;color:var(--ink);font-weight:650;min-height:44px;padding-block:6px;}

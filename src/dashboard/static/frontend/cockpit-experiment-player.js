@@ -75,25 +75,44 @@ export function initCockpitExperimentPlayer(selectRoute) {
   const panel = document.createElement("article");
   panel.id = ROOT_ID;
   panel.className = "cockpit-experiment-player cockpit-activity";
-  panel.innerHTML = `<header><div><span class="workspace-kicker">ARCHIV / WIEDERGABE</span><h3>Experiment-Player</h3></div><button type="button" data-player-refresh>Liste aktualisieren</button></header>
-    <p>Standard: jüngster verfügbarer Experimentstand nach registriertem Datum. Nur bereits gespeicherte Messdatensätze; keine erneute Simulation.</p>
-    <div class="experiment-player-picker"><label>Experiment <select data-player-select aria-label="Experiment auswählen"></select></label><button type="button" data-player-latest>Zum neuesten Experiment</button></div>
-    <p data-player-status role="status">Experimentliste wird geladen …</p>
+  panel.setAttribute("data-i18n-skip", "");
+  const l = (de, en) => document.documentElement.lang === "de" ? de : en;
+  panel.innerHTML = `<header><div><span class="workspace-kicker"><span data-player-word="archive"></span></span><h3 data-player-word="title"></h3></div><button type="button" data-player-refresh data-player-word="refresh"></button></header>
+    <p data-player-word="intro"></p>
+    <div class="experiment-player-picker"><label><span data-player-word="experiment"></span> <select data-player-select></select></label><button type="button" data-player-latest data-player-word="latest"></button></div>
+    <p data-player-status role="status"></p>
     <p data-player-identity></p>
-    <div data-player-controls hidden><p>Wiedergabe der einzelnen gespeicherten Laufdatensätze in Dateireihenfolge (keine Echtzeit oder interpolierte Spike-Zeitreihe).</p>
-      <div class="experiment-player-picker"><button type="button" data-player-play>Abspielen</button><button type="button" data-player-back>Zurück</button><button type="button" data-player-next>Weiter</button><label>Laufdatensatz <input type="range" min="0" max="0" value="0" data-player-position></label></div>
+    <div data-player-controls hidden><p data-player-word="walkthrough"></p>
+      <div class="experiment-player-picker"><button type="button" data-player-play></button><button type="button" data-player-back data-player-word="back"></button><button type="button" data-player-next data-player-word="next"></button><label><span data-player-word="record"></span> <input type="range" min="0" max="0" value="0" data-player-position></label></div>
       <p data-player-frame></p><p data-player-trace-label></p><svg data-player-trace viewBox="0 0 300 108" role="img" aria-label="Gespeicherte Messreihe" hidden></svg><dl data-player-metrics></dl></div>
-    <p><button type="button" data-player-lab>Experiment-Labor öffnen</button></p>`;
+    <p><button type="button" data-player-lab data-player-word="lab"></button></p>`;
   cockpit.append(panel);
   const el = key => panel.querySelector("[data-player-" + key + "]");
   const select = el("select");
   let choices = [], records = [], position = 0, selected = "", followLatest = true;
   let timer = null, loading = false, generation = 0, partial = false;
-  const setStatus = message => {el("status").textContent = message;};
+  const words = {
+    archive: ["ARCHIV / WIEDERGABE", "ARCHIVE / REPLAY"], title: ["Experiment-Player", "Experiment player"],
+    refresh: ["Liste aktualisieren", "Refresh list"], experiment: ["Experiment", "Experiment"],
+    latest: ["Zum neuesten Experiment", "Go to latest experiment"],
+    intro: ["Standard: jüngster verfügbarer Experimentstand nach registriertem Datum. Nur bereits gespeicherte Messdatensätze; keine erneute Simulation.", "Default: the latest available experiment by recorded date. Recorded measurements only; no new simulation."],
+    walkthrough: ["Wiedergabe der einzelnen gespeicherten Laufdatensätze in Dateireihenfolge (keine Echtzeit oder interpolierte Spike-Zeitreihe).", "Replay of recorded run records in file order (not real time or an interpolated spike time series)."],
+    back: ["Zurück", "Previous"], next: ["Weiter", "Next"], record: ["Laufdatensatz", "Run record"],
+    lab: ["Experiment-Labor öffnen", "Open experiment lab"],
+  };
+  let statusMessage = ["Experimentliste wird geladen …", "Loading experiment list …"];
+  const setStatus = (de, en = de) => {statusMessage = [de,en]; el("status").textContent = l(...statusMessage);};
+  function localize() {
+    panel.querySelectorAll("[data-player-word]").forEach(node => {node.textContent = l(...words[node.dataset.playerWord]);});
+    select.setAttribute("aria-label", l("Experiment auswählen", "Select experiment"));
+    el("play").textContent = timer === null ? l("Abspielen", "Play") : l("Pause", "Pause");
+    el("status").textContent = l(...statusMessage);
+    if (records.length) frame();
+  }
   function stop() {
     if (timer !== null) clearInterval(timer);
     timer = null;
-    el("play").textContent = "Abspielen";
+    el("play").textContent = l("Abspielen", "Play");
   }
   function frame() {
     const record = records[position];
@@ -101,15 +120,15 @@ export function initCockpitExperimentPlayer(selectRoute) {
     el("position").value = String(position);
     el("back").disabled = position === 0;
     el("next").disabled = position === records.length - 1;
-    el("frame").textContent = `${position + 1} / ${records.length} · ${record.condition ?? record.run_id ?? "Laufdatensatz"} · Seed ${record.seed ?? "unbekannt"}`;
+    el("frame").textContent = `${position + 1} / ${records.length} · ${record.condition ?? record.run_id ?? l("Laufdatensatz", "Run record")} · Seed ${record.seed ?? l("unbekannt", "unknown")}`;
     const metrics = record.metrics || record.results;
     const seq = measuredSequence(metrics);
     const trace = el("trace");
     trace.replaceChildren();
     trace.hidden = !seq;
     el("trace-label").textContent = seq ? seq.key + (seq.parts.length > 1 ?
-      " · gespeicherte Randpunkte; Mittelteil fehlt in der Projektion" : " · vollständig gespeicherte Werte") :
-      "Für diesen Datensatz ist keine unterstützte Messreihe gespeichert.";
+      l(" · gespeicherte Randpunkte; Mittelteil fehlt in der Projektion", " · recorded endpoints; middle omitted from projection") : l(" · vollständig gespeicherte Werte", " · all recorded values")) :
+      l("Für diesen Datensatz ist keine unterstützte Messreihe gespeichert.", "No supported recorded measurement series for this record.");
     if (seq) {
       const values = seq.parts.flatMap(part => part.values);
       const min = Math.min(...values), max = Math.max(...values);
@@ -123,7 +142,7 @@ export function initCockpitExperimentPlayer(selectRoute) {
         line.setAttribute("points", part.values.map((value, i) => x(part.offset + i) + "," + y(value)).join(" "));
         trace.append(line);
       }
-      trace.setAttribute("aria-label", seq.key + ": " + values.length + " gespeicherte Werte; Minimum " + min + ", Maximum " + max);
+      trace.setAttribute("aria-label", seq.key + ": " + values.length + l(" gespeicherte Werte; Minimum ", " recorded values; minimum ") + min + l(", Maximum ", ", maximum ") + max);
       el("trace-label").textContent += " · Min " + min + " / Max " + max;
     }
     const entries = Object.entries(metrics).filter(([, value]) => value === null ||
@@ -146,17 +165,17 @@ export function initCockpitExperimentPlayer(selectRoute) {
     selected = entry?.id || "";
     if (!entry) {
       el("identity").textContent = "";
-      setStatus(partial ? "Experimentliste unvollständig / nicht verfügbar." : "Keine gespeicherten Experimente vorhanden.");
+      setStatus(partial ? "Experimentliste unvollständig / nicht verfügbar." : "Keine gespeicherten Experimente vorhanden.", partial ? "Experiment list incomplete / unavailable." : "No recorded experiments available.");
       return;
     }
     const manifest = entry.manifest;
     el("identity").textContent = `${entry.id} · ${entry.date || "Zeitpunkt unbekannt"} · ${manifest.experiment_status || manifest.status || "Status unbekannt"}${entry.archived ? " · Archiv" : ""}`;
     const path = recordDataPath(entry);
     if (!path) {
-      setStatus("Keine unterstützten gespeicherten JSON-Laufdatensätze für dieses Experiment. Keine Wiedergabe erfunden.");
+      setStatus("Keine unterstützten gespeicherten JSON-Laufdatensätze für dieses Experiment. Keine Wiedergabe erfunden.", "No supported recorded JSON run records for this experiment. No replay invented.");
       return;
     }
-    setStatus("Gespeicherte Daten werden gelesen …");
+    setStatus("Gespeicherte Daten werden gelesen …", "Reading recorded data …");
     try {
       const data = await get("/api/research-files/" + path.split("/").map(encodeURIComponent).join("/"));
       if (request !== generation) return;
@@ -165,16 +184,16 @@ export function initCockpitExperimentPlayer(selectRoute) {
         throw Error("Datendatei fehlt oder überschreitet das Wiedergabelimit");
       records = experimentRecords(JSON.parse(data.content), entry.replayFormat);
       if (!records.length) {
-        setStatus("Datei verfügbar, aber kein unterstütztes Format vollständiger Laufdatensätze. Keine Wiedergabe erfunden.");
+        setStatus("Datei verfügbar, aber kein unterstütztes Format vollständiger Laufdatensätze. Keine Wiedergabe erfunden.", "File available, but not a supported complete run-record format. No replay invented.");
         return;
       }
       el("position").max = String(records.length - 1);
       el("play").disabled = records.length < 2;
       el("controls").hidden = false;
-      setStatus(`${records.length} gespeicherte Datensätze · ${path}${partial ? " · Experimentliste teilweise verfügbar" : ""}`);
+      setStatus(`${records.length} gespeicherte Datensätze · ${path}${partial ? " · Experimentliste teilweise verfügbar" : ""}`, `${records.length} recorded run records · ${path}${partial ? " · experiment list partially available" : ""}`);
       frame();
     } catch (error) {
-      if (request === generation) setStatus("Keine Wiedergabe möglich: " + error.message);
+      if (request === generation) setStatus("Keine Wiedergabe möglich: " + error.message, "Replay unavailable: " + error.message);
     }
   }
   async function refresh(force = false) {
@@ -199,7 +218,7 @@ export function initCockpitExperimentPlayer(selectRoute) {
       if (!target && !followLatest) {
         select.selectedIndex = -1;
         await load(null);
-        setStatus("Gewähltes Experiment momentan nicht in der Liste. Zum neuesten Experiment wechseln oder Liste aktualisieren.");
+        setStatus("Gewähltes Experiment momentan nicht in der Liste. Zum neuesten Experiment wechseln oder Liste aktualisieren.", "Selected experiment not currently listed. Choose the latest experiment or refresh the list.");
       } else {
         if (force || target?.id !== selected || !records.length) await load(target);
       }
@@ -220,23 +239,39 @@ export function initCockpitExperimentPlayer(selectRoute) {
     if (timer !== null) {stop(); return;}
     if (records.length < 2) return;
     if (position === records.length - 1) {position = 0; frame();}
-    el("play").textContent = "Pause";
+    el("play").textContent = l("Pause", "Pause");
     timer = setInterval(() => {
       position += 1; frame();
       if (position >= records.length - 1 || document.hidden) stop();
     }, 750);
   });
+  // Preserve one actual archival player. In beginner view it is available on
+  // demand in a disclosure; it never duplicates the player or manufactures data.
+  const replay = document.getElementById("mhrn-beginner-replay");
+  const mount = document.getElementById("mhrn-beginner-replay-mount");
+  function visible() {
+    return !document.hidden && !panel.closest("[hidden], details:not([open])") && panel.getClientRects().length > 0;
+  }
+  function syncPlacement() {
+    const target = mount && document.body.dataset.beginnerHome === "true" ? mount : cockpit;
+    if (panel.parentElement !== target) {stop(); target.append(panel);}
+    if (visible()) refresh(); else stop();
+  }
+  replay?.addEventListener("toggle", () => {if (visible()) refresh(); else stop();});
+  window.addEventListener("mhrn:beginner-presentation", syncPlacement);
   window.addEventListener("mhrn:route", event => {
     stop();
-    if (event.detail?.area === "dashboard" && event.detail?.route === "overview") refresh();
+    if (event.detail?.area === "dashboard" && event.detail?.route === "overview") syncPlacement();
   });
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) stop();
-    else if (!cockpit.closest("[hidden]")) refresh();
+    else if (visible()) refresh();
   });
   const refreshTimer = setInterval(() => {
-    if (followLatest && timer === null && !cockpit.closest("[hidden]")) refresh();
+    if (followLatest && timer === null && visible()) refresh();
   }, 60000);
   window.addEventListener("beforeunload", () => {stop(); clearInterval(refreshTimer);}, {once: true});
-  if (!cockpit.closest("[hidden]")) refresh();
+  document.addEventListener("mhrn:language-change", localize);
+  localize();
+  syncPlacement();
 }

@@ -20,12 +20,15 @@ const STRINGS = Object.freeze({
   status: ["Aktueller Systemstatus", "Current system status"],
   statusWaiting: ["Warte auf Werte vom laufenden System.", "Waiting for values from the running system."],
   statusStale: ["Letzte Werte veraltet oder nicht verfügbar. Keine Freigabe ableiten.", "Last values are stale or unavailable. Do not infer authorization."],
-  statusTime: ["Letzter Abruf", "Last fetch"],
+  statusTime: ["Letzter Runtime-Abruf", "Last runtime fetch"],
+  gateTime: ["Letzter Gate-Abruf", "Last gate fetch"],
   runtime: ["Laufzustand", "Runtime state"],
   ci: ["Softwareprüfungen (CI)", "Software checks (CI)"],
   gate: ["Wissenschaftliches Gate", "Scientific gate"],
   release: ["Veröffentlichungsreife", "Release readiness"],
   gateDetails: ["Prüfungen im Detail", "Check details"],
+  replay: ["Gespeicherte Messdaten ansehen", "Explore recorded measurements"],
+  replayHint: ["Die Live-Ansicht oben bleibt ohne neue Messwerte still. Hier kannst du den vorhandenen Experiment-Player öffnen und tatsächlich gespeicherte Laufdatensätze auswählen und wiedergeben. Das startet keinen Versuch; die Wiedergabe belegt weder Lernen noch wissenschaftliche Evidenz.", "The live view above remains still without new samples. Open the existing experiment player here to select and replay genuinely recorded run records. This starts no experiment and does not establish learning or scientific evidence."],
   tutorial: ["Dein Einstieg in drei Schritten", "Your introduction in three steps"],
   first: ["MHRN verstehen", "Understand MHRN"],
   firstText: ["Ein Neuron ist hier ein Rechenmodell. Ein Spike ist ein kurzes Signal. Verbindungen geben Signale weiter; Rückkopplung kann sie länger im Netzwerk halten. Eine geregelte Aktivität ist noch kein Nachweis von Lernen oder Bewusstsein.", "A neuron here is a computational model. A spike is a brief signal. Connections pass signals onwards; feedback can keep them circulating. Regulated activity does not establish learning or consciousness."],
@@ -119,17 +122,18 @@ function paintStep({ focus = false } = {}) {
 
 function paintStatus() {
   if (!byId("mhrn-beginner-status-time")) return;
-  const fresh = lastStatus && statusAt && Date.now() - statusAt <= FRESH_MS;
+  const fresh = lastStatus && statusAt > 0 && Date.now() >= statusAt && Date.now() - statusAt <= FRESH_MS;
   const status = fresh ? lastStatus.status : null;
   const gateObservedAt = lastStatus?.gateObservedAt;
-  const gateFresh = Number.isFinite(gateObservedAt) && gateObservedAt > 0 && Date.now() - gateObservedAt <= FRESH_MS;
-  const gate = fresh && gateFresh ? lastStatus.gate : null;
+  const gateFresh = Number.isFinite(gateObservedAt) && gateObservedAt > 0 && Date.now() >= gateObservedAt && Date.now() - gateObservedAt <= FRESH_MS;
+  const gate = gateFresh ? lastStatus.gate : null;
   const freeze = gate?.source_freeze;
   const ci = gate?.ci_status;
   const exact = Boolean(freeze?.current_commit && freeze.tested_commit === freeze.current_commit && ci?.head_sha === freeze.current_commit && !freeze.stale_reason && freeze.expected_tree_digest && freeze.expected_tree_digest === freeze.current_tree_digest);
   // Reuse the status bar's source-binding condition; never treat old CI as current.
   const values = {
-    runtime: status?.runtime?.observation_controller_state || status?.runtime?.controller_state || status?.runtime?.state || status?.status,
+    runtime: status?.runtime && Object.hasOwn(status.runtime,"observation_controller_state")
+      ? status.runtime.observation_controller_state : status?.runtime?.controller_state || status?.runtime?.state || status?.status,
     ci: exact ? ci.status : ci?.head_sha ? "stale" : "unknown",
     gate: freeze?.stale_reason ? "stale" : gate?.scientific_gate?.overall,
     release: gate?.release_readiness?.overall,
@@ -138,9 +142,12 @@ function paintStatus() {
     const node = byId(`mhrn-beginner-status-${key}`);
     node.textContent = badge(value);
   }
-  byId("mhrn-beginner-status-time").textContent = fresh
-    ? `${word("statusTime")}: ${new Date(statusAt).toLocaleTimeString(language() === 0 ? "de-DE" : "en-US")}`
-    : word(statusAt ? "statusStale" : "statusWaiting");
+  const stamp = at => new Date(at).toLocaleTimeString(language() === 0 ? "de-DE" : "en-US");
+  const runtimeText = fresh
+    ? `${word("statusTime")}: ${stamp(statusAt)}`
+    : `${word("statusTime")}: ${word(statusAt ? "statusStale" : "statusWaiting")}`;
+  const gateText = `${word("gateTime")}: ${gateFresh ? stamp(gateObservedAt) : word(gateObservedAt ? "statusStale" : "statusWaiting")}`;
+  byId("mhrn-beginner-status-time").textContent = `${runtimeText} · ${gateText}`;
 }
 
 function renderLanguage() {
@@ -177,6 +184,7 @@ export function initBeginnerMode(selectRoute) {
       <div class="mhrn-beginner-actions"><button id="mhrn-beginner-previous" type="button">${copy("previous")}</button><button id="mhrn-beginner-next" type="button">${copy("next")}</button></div>
       <div class="mhrn-beginner-lab"><p>${copy("expertLabHint")}</p><button id="mhrn-beginner-expert-lab" type="button">${copy("expertLab")}</button></div>
     </section>
+    <details id="mhrn-beginner-replay" class="mhrn-beginner-panel"><summary>${copy("replay")}</summary><p>${copy("replayHint")}</p><div id="mhrn-beginner-replay-mount"></div></details>
     <section aria-labelledby="mhrn-beginner-path-title">
       <h3 id="mhrn-beginner-path-title">${copy("paths")}</h3>
       <div class="mhrn-beginner-paths">
@@ -187,6 +195,15 @@ export function initBeginnerMode(selectRoute) {
     </section>
   </section>`);
 
+  // User-triggered view/navigation changes reset the scroll position after the layout
+  // and focus a real heading, never a hidden expert control. Polls do not scroll.
+  function beginAtTop(focusTarget) {
+    requestAnimationFrame(() => {
+      window.scrollTo({top: 0, left: 0, behavior: "instant"});
+      const target = focusTarget?.();
+      if (target && target.getClientRects().length) target.focus({preventScroll: true});
+    });
+  }
   function setMode(next) {
     if (next !== "beginner" && next !== "expert") return;
     mode = next;
@@ -202,6 +219,9 @@ export function initBeginnerMode(selectRoute) {
       // Closing the old mobile menu is presentation-only; never toggle runtime controls.
       document.querySelector(".brain5d-primary-nav")?.classList.remove("cockpit-menu-open");
       byId("mhrn-menu-toggle")?.setAttribute("aria-expanded", "false");
+      beginAtTop(() => byId("mhrn-beginner-title"));
+    } else {
+      beginAtTop(() => byId("mhrn-view-mode").querySelector('[data-dashboard-view-choice="expert"]'));
     }
   });
   for (const host of [byId("mhrn-beginner-nav"), byId("mhrn-beginner-hub")]) {
@@ -212,7 +232,8 @@ export function initBeginnerMode(selectRoute) {
       selectRoute(area, target);
       // A reading-path button in the hub will disappear on navigation. Keep focus
       // at a stable beginner navigation control instead of a hidden element.
-      if (host.id === "mhrn-beginner-hub") byId("mhrn-beginner-nav").querySelector("button").focus();
+      if (area === "dashboard" && target === "overview") beginAtTop(() => byId("mhrn-beginner-title"));
+      else beginAtTop(() => byId("mhrn-beginner-nav").querySelector("button[aria-current=page]") || byId("mhrn-beginner-nav").querySelector("button"));
     });
   }
   const choose = index => { currentStep = Math.max(0, Math.min(steps.length - 1, index)); paintStep({ focus: true }); };
@@ -222,13 +243,13 @@ export function initBeginnerMode(selectRoute) {
   byId("mhrn-beginner-expert-lab").addEventListener("click", () => {
     setMode("expert");
     selectRoute("science", "experiments");
-    byId("mhrn-view-mode").querySelector('[data-dashboard-view-choice="expert"]').focus();
+    beginAtTop(() => byId("mhrn-view-mode").querySelector('[data-dashboard-view-choice="expert"]'));
   });
   window.addEventListener("mhrn:route", refreshPresentation);
   document.addEventListener("mhrn:language-change", renderLanguage);
   window.addEventListener("mhrn:global-status", ({ detail }) => {
     lastStatus = detail || null;
-    statusAt = lastStatus?.status || lastStatus?.gate ? Date.now() : 0;
+    statusAt = Number.isFinite(lastStatus?.statusObservedAt) && lastStatus.statusObservedAt > 0 ? lastStatus.statusObservedAt : 0;
     if (mode === "beginner") paintStatus();
   });
   const timer = setInterval(() => { if (mode === "beginner" && !document.hidden) paintStatus(); }, 5000);

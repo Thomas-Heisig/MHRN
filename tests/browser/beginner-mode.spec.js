@@ -121,7 +121,7 @@ test('Measured flow pulses only observed new activity; no invented edge events, 
   const results = await page.evaluate(() => {
     const epochA = 'a'.repeat(32), epochB = 'b'.repeat(32);
     function core(epoch,tick,spikes,stdp,reward,state='running') {
-      window.dispatchEvent(new CustomEvent('mhrn:global-status',{detail:{status:{status:state,runtime:{observation_generation:epoch,observation_controller_state:state},system:{tick,spikes_last_tick:spikes,neurons:64,synapses:128},learning:{engine_attached:true,stdp_updates:stdp,reward_updates:reward}}}}));
+      window.dispatchEvent(new CustomEvent('mhrn:global-status',{detail:{statusObservedAt:Date.now(),status:{status:state,runtime:{observation_generation:epoch,observation_controller_state:state},system:{tick,spikes_last_tick:spikes,neurons:64,synapses:128},learning:{engine_attached:true,stdp_updates:stdp,reward_updates:reward}}}}));
     }
     function io(epoch,tick,input,output,state='running') {
       window.dispatchEvent(new CustomEvent('mhrn:io-flow',{detail:{source:'live_runtime',observation_generation:epoch,observation_controller_state:state,current_tick:tick,input_count:3,output_count:2,total_input_spikes:input,total_output_spikes:output}}));
@@ -168,7 +168,7 @@ test('Measured flow pulses only observed new activity; no invented edge events, 
   await page.emulateMedia({reducedMotion:'reduce'});
   await expect(page.locator('#mhrn-beginner-flow-motion-note')).toContainText('Reduced motion');
   expect(await page.evaluate(()=>{
-    const epoch='c'.repeat(32), emit=tick=>window.dispatchEvent(new CustomEvent('mhrn:global-status',{detail:{status:{runtime:{observation_generation:epoch,observation_controller_state:'running'},system:{tick,spikes_last_tick:3},learning:{engine_attached:true,stdp_updates:tick,reward_updates:tick}}}}));
+    const epoch='c'.repeat(32), emit=tick=>window.dispatchEvent(new CustomEvent('mhrn:global-status',{detail:{statusObservedAt:Date.now(),status:{runtime:{observation_generation:epoch,observation_controller_state:'running'},system:{tick,spikes_last_tick:3},learning:{engine_attached:true,stdp_updates:tick,reward_updates:tick}}}}));
     emit(1);emit(2);
     return document.querySelectorAll('[data-flow-node][data-live-pulse="true"]').length;
   })).toBe(0);

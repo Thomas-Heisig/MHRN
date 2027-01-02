@@ -42,6 +42,7 @@ test("actual dashboard route selects latest saved experiment and supports bounde
     try {return route.fulfill({body: await readFile(file), contentType: mime[extname(file)] || "application/octet-stream"});}
     catch {return route.fulfill({status: 404, body:"Not found"});}
   });
+  await page.addInitScript(() => localStorage.setItem("mhrn-ui-language-v1", "de"));
   await page.goto(origin + "/#mhrn/dashboard/overview");
   const player = page.locator("#cockpit-experiment-player");
   await expect(player).toBeVisible();
@@ -68,5 +69,77 @@ test("actual dashboard route selects latest saved experiment and supports bounde
   await expect(player.locator("select")).toHaveValue("EXP-LOCAL-FLUT004");
   await expect(player.locator("[data-player-frame]")).toContainText("Seed 43601");
   await expect(player.locator("[data-player-trace-label]")).toContainText("true_credit_by_phase");
+  // Beginner UI-14: real archived replay, no duplicate panel or hidden playback.
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  await page.locator('[data-dashboard-view-choice="beginner"]').click();
+  await expect(page.locator('#mhrn-beginner-title')).toBeFocused();
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+  await expect(player).toHaveCount(1);
+  await expect(player).toBeHidden();
+  // Only a genuine, recent runtime receipt may color the beginner summary.
+  const receipts = await page.evaluate(() => {
+    const status = {status:"running", runtime:{observation_controller_state:"stopped",observation_generation:"a".repeat(32)},system:{tick:4,spikes_last_tick:3,neurons:64,synapses:30}};
+    const emit = stamp => window.dispatchEvent(new CustomEvent("mhrn:global-status",{detail:{status,statusObservedAt:stamp,gate:null,gateObservedAt:Date.now()}}));
+    const read = () => ({runtime:document.getElementById("mhrn-beginner-status-runtime").textContent,flow:document.getElementById("mhrn-beginner-flow-time").textContent});
+    emit(Date.now()-40_000); const stale=read();
+    emit(Date.now()); const fresh=read();
+    emit(undefined); const missing=read();
+    return {stale,fresh,missing};
+  });
+  expect(receipts.stale.runtime).toBe("Unbekannt");
+  expect(receipts.fresh.runtime).toBe("Gestoppt");
+  expect(receipts.fresh.flow).toContain("4");
+  expect(receipts.missing.runtime).toBe("Unbekannt");
+  expect(receipts.missing.flow).not.toContain("4");
+  await page.locator('#mhrn-beginner-replay summary').click();
+  await expect(page.locator('#mhrn-beginner-replay-mount #cockpit-experiment-player')).toBeVisible();
+  await expect(player.locator('select')).toHaveValue('EXP-LOCAL-FLUT004');
+  await expect(player.locator('[data-player-trace-label]')).toContainText('true_credit_by_phase');
+  await page.locator('[data-mhrn-language="en"]').click();
+  await expect(page.locator('#mhrn-beginner-replay summary')).toHaveText('Explore recorded measurements');
+  await expect(player.locator('[data-player-refresh]')).toHaveText('Refresh list');
+  await expect(player.locator('[data-player-trace-label]')).toContainText('all recorded values');
+  await page.locator('[data-dashboard-view-choice="expert"]').click();
+  await expect(page.locator('#cockpit-summary #cockpit-experiment-player')).toHaveCount(1);
+  await expect(player.locator('select')).toHaveValue('EXP-LOCAL-FLUT004');
+  await expect(page.locator('[data-mhrn-group="simulation"]')).toContainText('Simulation & learning');
+  await expect(page.locator('[data-mhrn-group="simulation"]')).toContainText('Neurons, dynamics, plasticity');
+  await expect(page.locator('[data-mhrn-group="playground"]')).toContainText('Workshop');
+  await page.locator('[data-mhrn-language="de"]').click();
+  await expect(page.locator('[data-mhrn-group="simulation"]')).toContainText('Neuronen, Dynamik, Plastizität');
+
+  // UI-08: actual applied colors, readable footer type, bounded small-screen chrome.
+  for (const theme of ['dark','light']) {
+    await page.evaluate(theme => {document.body.dataset.theme=theme;},theme);
+    await expect(page.locator('body')).toHaveAttribute('data-theme',theme);
+    await page.waitForTimeout(500);
+    const result = await page.evaluate(() => {
+      const parse = color => {
+        const values = color.match(/-?\d*\.?\d+/g)?.map(Number) || [];
+        if (color.startsWith('color(srgb')) return [...values.slice(0,3).map(v=>v*255),values[3]??1];
+        return [values[0],values[1],values[2],values[3]??1];
+      };
+      const mix = (top,bottom) => top.slice(0,3).map((v,i)=>v*top[3]+bottom[i]*(1-top[3]));
+      const lum = rgb => rgb.map(v=>v/255).map(v=>v<=0.04045?v/12.92:((v+0.055)/1.055)**2.4).reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0);
+      const ratio = el => {
+        const chain=[]; for (let p=el;p;p=p.parentElement) chain.unshift(p);
+        let bg=[255,255,255]; for(const p of chain) bg=mix(parse(getComputedStyle(p).backgroundColor),bg);
+        const a=lum(mix(parse(getComputedStyle(el).color),bg)),b=lum(bg);
+        return (Math.max(a,b)+.05)/(Math.min(a,b)+.05);
+      };
+      const selectors=['[data-mhrn-group="simulation"] strong','[data-mhrn-group="simulation"] .mhrn-nav-copy span','[data-mhrn-group="playground"] .mhrn-nav-copy span','[data-mhrn-group="cockpit"] strong','#mhrn-cockpit-context [aria-current="page"]','[data-dashboard-view-choice="expert"]','#mhrn-global-status .kpi-tick b','#mhrn-global-status .kpi-tick strong','#cockpit-summary .cockpit-intro-actions button:first-child','#cockpit-summary .cockpit-intro-actions button:nth-child(2)'];
+      return {contrasts:Object.fromEntries(selectors.map(s=>[s,ratio(document.querySelector(s))])),font:parseFloat(getComputedStyle(document.querySelector('#mhrn-global-status .kpi-tick strong')).fontSize)};
+    });
+    for (const [selector,value] of Object.entries(result.contrasts)) expect(value,`${theme}: ${selector}`).toBeGreaterThanOrEqual(4.5);
+    expect(result.font).toBeGreaterThanOrEqual(12);
+  }
+  await page.setViewportSize({width:390,height:844});
+  await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(392);
+  await expect.poll(()=>page.evaluate(()=>document.querySelector('#mhrn-global-status').getBoundingClientRect().height)).toBeLessThanOrEqual(844*.4);
+  await page.evaluate(()=>document.body.classList.add("accessibility-mode"));
+  await expect(page.locator('body')).toHaveClass(/accessibility-mode/);
+  const buttonSize = await page.locator('#footer-runtime-stop').evaluate(el=>({width:el.getBoundingClientRect().width,height:el.getBoundingClientRect().height}));
+  expect(buttonSize.width).toBeGreaterThanOrEqual(44);
+  expect(buttonSize.height).toBeGreaterThanOrEqual(44);
   expect(writes).toEqual([]);
 });

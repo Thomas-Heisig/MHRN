@@ -113,6 +113,7 @@ test('functional lab discovery and actual Izhikevich, PAN and open/closed loop c
   const writes=[];
   page.on('request',req=>{if(['POST','PUT','PATCH','DELETE'].includes(req.method()))writes.push(req.url());});
   await page.goto('http://127.0.0.1:4174/');
+  await page.locator('[data-mhrn-language="de"]').click();
   await expect(page.locator('[data-mhrn-group="playground"]')).toContainText('Werkstatt');
   await selectRoute(page,'old','overview');
   await expect(page.locator('#tab-old .workspace-header')).toContainText('Ansichten & Werkzeuge');

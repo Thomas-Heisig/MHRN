@@ -20,6 +20,47 @@ const STRINGS = Object.freeze({
   },
 });
 
+// Scoped exact shell translations; do not rewrite scientific phrases or IDs.
+const SHELL_PHRASE_PAIRS = Object.freeze([
+  ["MHRN Hauptnavigation", "MHRN primary navigation"],
+  ["Funktionen im aktuellen Bereich", "Functions in the current workspace"],
+  ["Menü öffnen", "Open menu"], ["Menü schließen", "Close menu"],
+  ["Funktionen suchen (Strg+K)", "Search functions (Ctrl+K)"],
+  ["Funktionen suchen", "Search functions"],
+  ["Lagebild", "Situation overview"], ["Funktionsübersicht", "Function overview"],
+  ["Systemstatus & nächste Schritte", "System status & next steps"],
+  ["Simulation & Lernen", "Simulation & learning"],
+  ["Neuronen, Dynamik, Plastizität", "Neurons, dynamics, plasticity"],
+  ["Netzwerk & Dynamik", "Network & dynamics"],
+  ["Zellmodelle & SNN", "Cell models & SNN"],
+  ["Plastizität & Struktur", "Plasticity & structure"],
+  ["Körper & Umwelt", "Body & environment"],
+  ["Sensorik, I/O, Kognition mit Status", "Sensing, I/O, cognition and status"],
+  ["Körper & Beobachtung", "Body & observation"],
+  ["Sensoren & Signalkanäle", "Sensors & signal channels"],
+  ["Kognition & Selbstmodell", "Cognition & self-model"],
+  ["Forschung", "Research"], ["Fragen, Protokolle, Läufe, Daten", "Questions, protocols, runs, data"],
+  ["Fragen & Protokolle", "Questions & protocols"], ["Läufe & Evidenz", "Runs & evidence"],
+  ["Prüfung & Grenzen", "Verification & boundaries"],
+  ["Review, Gates, negative Befunde", "Review, gates, negative findings"],
+  ["Methoden & Entscheidungen", "Methods & decisions"],
+  ["Externe Prüfung", "External review"],
+  ["Gates & Freigabestatus", "Gates & authorization status"],
+  ["Werkstatt", "Workshop"], ["Explorativ · Modelle, PAN, CUDA", "Exploratory · models, PAN, CUDA"],
+  ["Modelle & Aufbau", "Models & setup"],
+  ["PAN, Feedback & Rechenbackend", "PAN, feedback & compute backend"],
+  ["Läufe & Sessions", "Runs & sessions"],
+  ["Betrieb & Bestand", "Operations & assets"],
+  ["Steuerung, Speicher, Profile, Dateien", "Controls, storage, profiles, files"],
+  ["Betrieb & Konsole", "Operations & console"], ["Speicher & Profile", "Storage & profiles"],
+  ["Dateien & Entwicklung", "Files & development"], ["Einstellungen", "Settings"],
+  ["Runtime-Steuerung", "Runtime controls"], ["Runtime starten", "Start runtime"],
+  ["Runtime pausieren", "Pause runtime"], ["Runtime stoppen", "Stop runtime"],
+  ["Runtime-Alter", "Runtime age"], ["Gate-Alter", "Gate age"], ["CI extern", "External CI"],
+]);
+const SHELL_DE_TO_EN = new Map(SHELL_PHRASE_PAIRS);
+const SHELL_EN_TO_DE = new Map(SHELL_PHRASE_PAIRS.map(([de, en]) => [en, de]));
+
 const PHRASE_PAIRS = Object.freeze([
   ["Mehrskaliges homöostatisches Rekurrenznetzwerk", "Multi-Scale Homeostatic Recurrence Network"],
   ["Wissenschaftliche Hauptarbeit", "Scientific Main Work"],
@@ -264,11 +305,23 @@ function isExcluded(node) {
   ));
 }
 
+function translateShellText(node, source) {
+  const element = node.nodeType === Node.ELEMENT_NODE ? node : node.parentElement;
+  if (element?.closest("#mhrn-primary-navigation, #mhrn-cockpit-context, #mhrn-menu-toggle, #mhrn-cockpit-search, #mhrn-global-status")) {
+    const value = source.trim();
+    const lookup = currentLanguage === "de" ? SHELL_EN_TO_DE : SHELL_DE_TO_EN;
+    // Values already in the selected language must not be partially retranslated.
+    const translated = lookup.get(value);
+    if (translated !== undefined) return source.replace(value, translated);
+    if ((currentLanguage === "de" ? SHELL_DE_TO_EN : SHELL_EN_TO_DE).has(value)) return source;
+  }
+  return translateFragment(source, currentLanguage);
+}
 function translateTextNode(node) {
   if (!node?.nodeValue || isExcluded(node)) return;
   if (!textOrigins.has(node)) textOrigins.set(node, node.nodeValue);
   const source = textOrigins.get(node);
-  const translated = translateFragment(source, currentLanguage);
+  const translated = translateShellText(node, source);
   if (translated !== node.nodeValue) node.nodeValue = translated;
 }
 
@@ -283,7 +336,7 @@ function translateAttributes(element) {
     if (!element.hasAttribute(name)) continue;
     if (!origins.has(name)) origins.set(name, element.getAttribute(name));
     const source = origins.get(name);
-    const translated = translateFragment(source, currentLanguage);
+    const translated = translateShellText(element, source);
     if (translated !== element.getAttribute(name)) element.setAttribute(name, translated);
   }
 }
