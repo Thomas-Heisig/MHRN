@@ -75,6 +75,7 @@ class DevelopmentTimeline(TypedDict):
     engineering_score: float
     verification_score: float
     scientific_evidence_score: float
+    claim_coverage: ClaimCoverage
     confidence: float
     sources: list[dict[str, object]]
     last_updated: str
@@ -1095,21 +1096,78 @@ def _runtime_size(
     )
 
 
-def _scientific_evidence_score(repo_root: Path, registry: ResearchRegistry) -> float:
-    accepted = 0
-    for claim in registry.claims.values():
-        if claim.status.lower() in {"accepted", "validated", "evidenced", "promoted"}:
-            accepted += 1
-    evidence_dir = repo_root / "research" / "registry" / "evidence"
-    evidence_records = (
-        sum(1 for path in evidence_dir.glob("*.json") if path.is_file())
-        if evidence_dir.is_dir()
-        else 0
-    )
-    return round(
-        min(1.0, (accepted + evidence_records) / max(1, len(registry.claims) * 2)), 3
-    )
+class ClaimCoverage(TypedDict):
+    registered_claims: int
+    claims_with_linked_evid: int
+    linked_evid_records: int
+    stochastic_experiment_claims: int
+    independent_replication_claims: int
+    basis: str
 
+
+def _claim_coverage(repo_root: Path, registry: ResearchRegistry) -> ClaimCoverage:
+    """Count registered links, never count standalone files as scientific success."""
+    directory = repo_root / "research" / "registry" / "evidence"
+    retired: set[str] = set()
+    try:
+        retired_records = json.loads(
+            (directory / "retired_ids.json").read_text(encoding="utf-8")
+        )
+        retired = {
+            entry["evidence_id"]
+            for entry in retired_records.get("retired_evidence_ids", [])
+            if isinstance(entry, dict) and isinstance(entry.get("evidence_id"), str)
+        }
+    except (OSError, ValueError, AttributeError):
+        pass
+    linked_claims: set[str] = set()
+    linked_records: set[str] = set()
+    stochastic_claims: set[str] = set()
+    independent_claims: set[str] = set()
+    for claim in registry.claims.values():
+        for evidence_id in claim.evidence:
+            if (
+                not isinstance(evidence_id, str)
+                or not evidence_id.startswith("EVID-")
+                or not evidence_id.replace("-", "").isalnum()
+                or evidence_id in retired
+            ):
+                continue
+            try:
+                evidence = json.loads(
+                    (directory / f"{evidence_id}.json").read_text(encoding="utf-8")
+                )
+            except (OSError, ValueError):
+                continue
+            if not isinstance(evidence, dict):
+                continue
+            validity = evidence.get("experiment_validity")
+            if (
+                evidence.get("evidence_id") != evidence_id
+                or evidence.get("claim_id") != claim.id
+                or evidence.get("status") not in {"supports", "refutes", "inconclusive"}
+                or not isinstance(validity, dict)
+                or validity.get("valid") is not True
+            ):
+                continue
+            linked_claims.add(claim.id)
+            linked_records.add(evidence_id)
+            if evidence.get("evidence_mode") == "stochastic_experiment":
+                stochastic_claims.add(claim.id)
+            verification = evidence.get("verification")
+            if (
+                isinstance(verification, dict)
+                and verification.get("independent_authorship_replication") is True
+            ):
+                independent_claims.add(claim.id)
+    return {
+        "registered_claims": len(registry.claims),
+        "claims_with_linked_evid": len(linked_claims),
+        "linked_evid_records": len(linked_records),
+        "stochastic_experiment_claims": len(stochastic_claims),
+        "independent_replication_claims": len(independent_claims),
+        "basis": "registry-recorded valid linked EVID, not new verification or claim success",
+    }
 
 def build_development_timeline(
     repo_root: Path,
@@ -1183,7 +1241,10 @@ def build_development_timeline(
         scientific_next["research_readiness_score"] if scientific_next else 1.0
     )
     runtime_size, last_observed = _runtime_size(runtime, repo_root)
-    evidence_score = _scientific_evidence_score(repo_root, registry)
+    coverage = _claim_coverage(repo_root, registry)
+    evidence_score = round(
+        coverage["claims_with_linked_evid"] / max(1, coverage["registered_claims"]), 3
+    )
     gate_ready = bool(
         gate_status
         and cast(dict[str, object], gate_status.get("release_readiness", {})).get(
@@ -1279,6 +1340,7 @@ def build_development_timeline(
             sum(stage["verification_score"] for stage in stages) / len(stages), 3
         ),
         "scientific_evidence_score": evidence_score,
+        "claim_coverage": coverage,
         "confidence": round(max(0.0, min(1.0, confidence)), 3),
         "sources": sources,
         "last_updated": timestamp,

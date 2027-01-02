@@ -11,6 +11,7 @@
 "use strict";
 
 import { openBrain5DFile, openDocumentationFile } from './file-viewer.js';
+import { compareReleaseVersions, publishedSoftware, releaseLinks, percentScore } from './frontend/core/release-presentation.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -111,7 +112,21 @@ function renderGateCriteria(containerId, items) {
   }
 }
 
+function renderPublishedSoftware(releases, current) {
+  const item = publishedSoftware(releases);
+  const title = $('published-software-version');
+  const candidate = $('published-software-candidate');
+  if (title) title.textContent = item ? `MHRN v${item.version} · dokumentierte Veröffentlichung` : 'Veröffentlichtes Software-Release nicht bestätigt';
+  if (candidate) candidate.textContent = current ? `Aktueller Registerstand: ${current.version || 'unbekannt'} · ${current.status || 'unbekannt'} (separat von Veröffentlichung)` : 'Aktueller Kandidat nicht verfügbar';
+  const links = releaseLinks(item);
+  for (const [id, href] of [['published-software-doi', links.doi], ['published-software-github', links.github]]) {
+    const link = $(id); if (!link) continue;
+    link.hidden = !href; if (href) link.href = href; else link.removeAttribute('href');
+  }
+}
+
 function renderReleaseTree(releases, current) {
+  renderPublishedSoftware(releases, current);
   const container = $('release-tree');
   if (!container) return;
   container.innerHTML = '';
@@ -119,8 +134,8 @@ function renderReleaseTree(releases, current) {
   const all = [...releases];
   if (current) all.push(current);
 
-  // Sort by PEP440
-  all.sort((a, b) => (a.pep440 || '').localeCompare(b.pep440 || ''));
+  // Numeric semantic sort: alpha.10 must follow alpha.9.
+  all.sort(compareReleaseVersions);
   const range = $('release-range');
   if (range && all.length) {
     range.textContent = `${all[0].version || '0.1'} bis ${all[all.length - 1].version || 'aktuell'}`;
@@ -131,12 +146,13 @@ function renderReleaseTree(releases, current) {
       ${all.map((rel) => {
         const status = rel.status || 'unknown';
         const isCurrent = status === 'development' || status === 'release_candidate';
-        const isReleased = status === 'released';
+        const isReleased = status === 'released' && rel.historical_tag_only !== true;
         const statusClass = isReleased ? 'released' : isCurrent ? 'current' : status;
         const gate = rel.gate || '—';
         const gateLabel = gate === 'passed' ? 'Bestanden' : gate === 'open' ? 'Offen' : gate === 'failed' ? 'Fehlgeschlagen' : '—';
         const gateClass = gate === 'passed' ? 'pass' : gate === 'failed' ? 'fail' : 'pending';
         const baseline = rel.baseline;
+        const links = releaseLinks(rel);
         const hasTests = baseline && (baseline.passed > 0 || baseline.failed > 0 || baseline.skipped > 0);
         const features = Array.isArray(rel.features) ? rel.features : [];
         const changes = Array.isArray(rel.changelog) ? rel.changelog : [];
@@ -149,7 +165,7 @@ function renderReleaseTree(releases, current) {
           <article class="release-card release-${statusClass}">
             <div class="release-card-top">
               <span class="release-version-badge release-version-${statusClass}">${escapeHtml(rel.version || 'unknown')}</span>
-              <span class="release-status-pill release-pill-${statusClass}">${isReleased ? 'Veröffentlicht' : status === 'release_candidate' ? 'Release-Kandidat' : isCurrent ? 'In Entwicklung' : status}</span>
+              <span class="release-status-pill release-pill-${statusClass}">${isReleased ? 'Veröffentlicht' : rel.historical_tag_only === true ? 'Historischer Tag (Publikation nicht bestätigt)' : status === 'release_candidate' ? 'Release-Kandidat' : isCurrent ? 'In Entwicklung' : status}</span>
               ${isReleased ? `<span class="release-gate-pill release-gate-${gateClass}">Gate: ${gateLabel}</span>` : ''}
               <span class="release-date">${escapeHtml(rel.date || rel.as_of || '—')}</span>
             </div>
@@ -160,6 +176,8 @@ function renderReleaseTree(releases, current) {
               ${rel.commit ? `<span><b>Commit</b> <code>${escapeHtml(rel.commit).slice(0, 12)}</code></span>` : ''}
               ${rel.pep440 ? `<span><b>PEP 440</b> ${escapeHtml(rel.pep440)}</span>` : ''}
             </div>
+            ${links.github ? `<a href="${escapeHtml(links.github)}" target="_blank" rel="noopener noreferrer">GitHub-Release</a>` : ""}
+            ${links.doi ? `<a href="${escapeHtml(links.doi)}" target="_blank" rel="noopener noreferrer">Versions-DOI</a>` : ""}
             ${hasTests ? `
               <div class="release-test-bar">
                 <span class="release-test-pass" style="flex:${baseline.passed}">${baseline.passed} passed</span>
@@ -338,6 +356,7 @@ async function loadReleaseTree() {
     const data = await r.json();
     renderReleaseTree(data.releases || [], data.current || null);
   } catch (err) {
+    renderPublishedSoftware([], null);
     const container = $('release-tree');
     if (container) container.textContent = 'Release history unavailable.';
   } finally { releaseTreeLoading = false; }
@@ -465,7 +484,7 @@ function extraCount(btn) {
 }
 
 function scorePercent(value) {
-  return `${Math.round(Math.max(0, Math.min(1, Number(value) || 0)) * 100)}%`;
+  return percentScore(value);
 }
 
 function runtimeLabel(value) {
@@ -522,7 +541,7 @@ function renderDevelopmentTrack(data, containerId) {
         <span class="dev-node-bar"><span class="dev-node-fill" style="width:${score}%"></span></span>
         <span class="dev-node-status">${escapeHtml(status)}</span>
         ${isTech ? '<span class="dev-node-marker dev-node-marker-tech">● hier</span>' : ''}
-        ${isSci && !isTech ? '<span class="dev-node-marker dev-node-marker-sci">○ Evidenz</span>' : ''}
+        ${isSci && !isTech ? '<span class="dev-node-marker dev-node-marker-sci">○ Forschungs-Infrastruktur</span>' : ''}
       </button>
     `;
   }).join('');
@@ -545,7 +564,7 @@ function renderDevelopmentDetail(stage) {
     <div class="dev-detail-scores">
       <span>Engineering <strong>${scorePercent(stage.implementation_score)}</strong></span>
       <span>Verification <strong>${scorePercent(stage.verification_score)}</strong></span>
-      <span>Scientific readiness <strong>${scorePercent(stage.research_readiness_score)}</strong></span>
+      <span>Forschungs-Infrastruktur <strong>${scorePercent(stage.research_readiness_score)}</strong></span>
     </div>
     <div class="dev-criteria-list">
       ${criteria.map((criterion) => `
@@ -579,9 +598,11 @@ function renderDevelopmentTimeline(data) {
     const runtime = data.current_runtime || {};
     const last = data.last_observed_runtime;
     scoreGrid.innerHTML = [
-      ['Engineering', data.engineering_score, 'Implementiert / integriert'],
-      ['Verification', data.verification_score, 'Technisch reproduziert'],
-      ['Scientific Evidence', data.scientific_evidence_score, 'EVID bleibt gate- und reviewgebunden'],
+      ['Engineering', scorePercent(data.engineering_score), 'Implementiert / integriert'],
+      ['Verification', scorePercent(data.verification_score), 'Technisch reproduziert'],
+      ['EVID-Verknüpfungsquote', data.claim_coverage?.registered_claims > 0 ? scorePercent(data.scientific_evidence_score) : 'nicht bewertet', 'Claims mit gültig registrierter EVID-Verknüpfung; nicht Erfolgsquote'],
+      ['Empirische EVID-Claims', data.claim_coverage?.stochastic_experiment_claims ?? 'unbekannt', 'Explizit als stochastisches Experiment klassifiziert'],
+      ['Unabhängig replizierte Claims', data.claim_coverage?.independent_replication_claims ?? 'unbekannt', 'Nur explizit dokumentierte unabhängige Autorschaft'],
       ['Neuronen', runtime.status === 'active' ? runtimeLabel(runtime.neurons) : (last ? runtimeLabel(last.neurons) : '—'), runtime.status === 'active' ? 'aktuell' : 'last observed'],
       ['Synapsen', runtime.status === 'active' ? runtimeLabel(runtime.synapses) : (last ? runtimeLabel(last.synapses) : '—'), runtime.status === 'active' ? 'aktuell' : 'last observed'],
       ['Confidence', `${scorePercent(data.confidence)}`, 'Fehlt bei stale/fehlenden Verifikationsdaten'],
@@ -733,3 +754,8 @@ export function renderGateBoard(state) {
   bindReleaseDocumentLinks();
   bindScientificWorkLinks();
 }
+
+// Direct publication navigation loads the release register even without live runtime.
+window.addEventListener('mhrn:route', event => {
+  if (event.detail?.area === 'publication' && event.detail?.route === 'openscience') loadReleaseTree();
+});
