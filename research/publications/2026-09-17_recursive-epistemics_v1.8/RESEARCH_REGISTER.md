@@ -3846,7 +3846,7 @@ Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry
 
 ## RQ-CPU-PAR-001
 
-Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.acceleration.yaml](../../registry/questions.acceleration.yaml), JSON-Pointer `/13`.
+Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry/questions.acceleration.yaml](../../registry/questions.acceleration.yaml), JSON-Pointer `/13`.
 
 ```json
 {
@@ -3859,14 +3859,14 @@ Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questi
     "H-CPU-PAR-001-A"
   ],
   "evidence": [],
-  "status": "open",
+  "status": "in_progress",
   "answer": {
-    "current": null,
-    "confidence": "none",
-    "limitations": "Die Studie ist CPU-only. Sie testet weder CUDA-Aequivalenz noch PAN, Lernen, strukturelle Plastizitaet oder kognitive Leistung."
+    "current": "Ja im V83-CPU-Selbstparitätsvertrag: 20/20 A/B-Paare (256 Neuronen, je 1.000 Ticks), 40.000 native Ticks, 20.800 Spike-Einträge und 163.626 gelieferte Ereignisse exakt nachgerechnet. Vollständige gespeicherte A/B-Datensätze, geordnete Spikes, per-Tick-Digests und kanonische Endzustände paarweise gleich.",
+    "confidence": "medium",
+    "limitations": "Gleichprozessige unabhängig aufgebaute Referenzläufe, importierte Originaldaten; initialer Zustand nur als Digest, keine CUDA-, Lern-, PAN-, strukturelle oder Cross-Process-Parität. Autor akzeptierte genau den technischen Scope; keine neue EVID oder unabhängige Begutachtung. Bisherige Einschränkung: Die Studie ist CPU-only. Sie testet weder CUDA-Aequivalenz noch PAN, Lernen, strukturelle Plastizitaet oder kognitive Leistung. Quellen: research/reports/rq-bounded-cl-and-cpu-parity-20270102/ANSWER-SOURCES.json."
   },
   "created": "2026-10-01",
-  "updated": "2026-10-01"
+  "updated": "2027-01-02"
 }
 ```
 
@@ -6141,12 +6141,12 @@ Typ: `research_question`; Quellstatus: `answered`; Quelle: [research/registry/qu
   "evidence_status": "moderate",
   "status": "answered",
   "answer": {
-    "current": "Unter dem präregistrierten CL-002-Protokoll wurde kein konfirmatorischer Vorteil semantischer Prototypkonsolidierung gegenüber gleich objekt- und updatebudgetiertem Raw-Replay nachgewiesen; die menschliche Projekt-EVID klassifiziert H1 für dieses Protokoll als falsifiziert.",
+    "current": "Nein im getesteten CL-002-Split-MNIST-Protokoll: 36/36 Arme (9 gepaarte Seeds); Semantic minus Raw-Replay −0,0056 Prozentpunkte Genauigkeit, Raw minus Semantic −0,0278 Prozentpunkte Vergessensreduktion (je p=1). Kein präspezifizierter Primärkontrast bestanden. Alle Matrizen, Mittelwerte und Sign-Flip-p-Werte nachgerechnet.",
     "confidence": "medium",
-    "limitations": "Der Befund ist protokoll- und benchmarkgebunden, besitzt keine unabhängige externe Replikation und rechtfertigt weder die allgemeine Nutzlosigkeit von SemanticMemory noch eine generelle Überlegenheit von Raw-Replay. CL-002 beweist außerdem nicht rückwirkend, dass der CL-001-Effekt ausschließlich durch Replay verursacht wurde."
+    "limitations": "Historischer externer Replay mit identischen Seeds; beaufsichtigter Softmax-Readout, 0 native SNN-Ticks; keine allgemeine Widerlegung, keine externe Replikation oder neue EVID. Früherer Registertext meldete Projekt-EVID-Falsifikation ohne verknüpfte EVID-ID; dieser Arbeitsantwort wird keine solche neue Adjudikation zugeschrieben. Bisherige Einschränkung: Der Befund ist protokoll- und benchmarkgebunden, besitzt keine unabhängige externe Replikation und rechtfertigt weder die allgemeine Nutzlosigkeit von SemanticMemory noch eine generelle Überlegenheit von Raw-Replay. CL-002 beweist außerdem nicht rückwirkend, dass der CL-001-Effekt ausschließlich durch Replay verursacht wurde. Quellen: research/reports/rq-bounded-cl-and-cpu-parity-20270102/ANSWER-SOURCES.json."
   },
   "created": "2026-09-15",
-  "updated": "2026-09-16"
+  "updated": "2027-01-02"
 }
 ```
 
@@ -6168,12 +6168,12 @@ Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry
   "evidence_status": "none",
   "status": "in_progress",
   "answer": {
-    "current": "Auf DATA-Ebene bestätigt CL-003 keinen präregistrierten Vorteil semantischer Verdichtung gegenüber Raw-Replay über die Dosen 5, 20 und 40 Prozent. C1, C2 und C4 verfehlen die Erfolgsregeln; C3 zeigt zugleich, dass die semantische Repräsentation gegenüber einem Random-Prototype-Control relevante nicht-zufällige Struktur trägt.",
+    "current": "Keine bestätigte Dosisinteraktion: CL-003 84/84 Arme, 12 gepaarte Seeds, je 10.000 Updates. Semantic vs Raw bei 20% +2,175 Prozentpunkte Genauigkeit (p=0,07275) und +2,745 Vergessensreduktion; Interaktion +0,754 (p=0,2383), beide Primärkriterien nicht erfüllt. Semantic vs Random bei 20% +14,896 Punkte (p=0,000488), C3 bestanden.",
     "confidence": "low",
-    "limitations": "CL-003 wurde genau einmal als autorisierte 84-Run-Kampagne ausgeführt, ist aber noch nicht human-reviewed EVID. Der deskriptive Semantic-minus-Raw-Trend darf wegen des negativen C4 nicht als bestätigter Dosis-Effekt gewertet werden. Vor einer neuen Semantikstudie muss nach der Human Review zuerst die dokumentierte A/B/C-Architekturentscheidung fallen; ein automatisches CL-004 ist ausgeschlossen."
+    "limitations": "Externer historischer Wiederholungslauf mit 0 nativen SNN-Ticks; deskriptive 40%-Vergleiche, nicht signifikante Dosisinteraktion; kein autonomes neuronales Lernen oder neue EVID. Bisherige Einschränkung: CL-003 wurde genau einmal als autorisierte 84-Run-Kampagne ausgeführt, ist aber noch nicht human-reviewed EVID. Der deskriptive Semantic-minus-Raw-Trend darf wegen des negativen C4 nicht als bestätigter Dosis-Effekt gewertet werden. Vor einer neuen Semantikstudie muss nach der Human Review zuerst die dokumentierte A/B/C-Architekturentscheidung fallen; ein automatisches CL-004 ist ausgeschlossen. Quellen: research/reports/rq-bounded-cl-and-cpu-parity-20270102/ANSWER-SOURCES.json."
   },
   "created": "2026-09-16",
-  "updated": "2026-09-16"
+  "updated": "2027-01-02"
 }
 ```
 

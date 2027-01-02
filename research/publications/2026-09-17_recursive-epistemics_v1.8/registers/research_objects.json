@@ -6034,10 +6034,10 @@
         "IV",
         "XI"
       ],
-      "status": "open",
+      "status": "in_progress",
       "source_path": "research/registry/questions.acceleration.yaml",
       "source_pointer": "/13",
-      "source_sha256": "1cffe4d9241218d63a18312fbc68cd3586076afef05ae6b702ae126bebb19413",
+      "source_sha256": "a8308d8eb941f05ad1cbb3f22e8413aa0d36d65ea0fdc3170dfdd31a258d2611",
       "source_object": {
         "id": "RQ-CPU-PAR-001",
         "domain": "CPU Deterministic Self-Parity",
@@ -6048,14 +6048,14 @@
           "H-CPU-PAR-001-A"
         ],
         "evidence": [],
-        "status": "open",
+        "status": "in_progress",
         "answer": {
-          "current": null,
-          "confidence": "none",
-          "limitations": "Die Studie ist CPU-only. Sie testet weder CUDA-Aequivalenz noch PAN, Lernen, strukturelle Plastizitaet oder kognitive Leistung."
+          "current": "Ja im V83-CPU-Selbstparitätsvertrag: 20/20 A/B-Paare (256 Neuronen, je 1.000 Ticks), 40.000 native Ticks, 20.800 Spike-Einträge und 163.626 gelieferte Ereignisse exakt nachgerechnet. Vollständige gespeicherte A/B-Datensätze, geordnete Spikes, per-Tick-Digests und kanonische Endzustände paarweise gleich.",
+          "confidence": "medium",
+          "limitations": "Gleichprozessige unabhängig aufgebaute Referenzläufe, importierte Originaldaten; initialer Zustand nur als Digest, keine CUDA-, Lern-, PAN-, strukturelle oder Cross-Process-Parität. Autor akzeptierte genau den technischen Scope; keine neue EVID oder unabhängige Begutachtung. Bisherige Einschränkung: Die Studie ist CPU-only. Sie testet weder CUDA-Aequivalenz noch PAN, Lernen, strukturelle Plastizitaet oder kognitive Leistung. Quellen: research/reports/rq-bounded-cl-and-cpu-parity-20270102/ANSWER-SOURCES.json."
         },
         "created": "2026-10-01",
-        "updated": "2026-10-01"
+        "updated": "2027-01-02"
       }
     },
     {
@@ -6072,7 +6072,7 @@
       "status": "open",
       "source_path": "research/registry/questions.acceleration.yaml",
       "source_pointer": "/7",
-      "source_sha256": "1cffe4d9241218d63a18312fbc68cd3586076afef05ae6b702ae126bebb19413",
+      "source_sha256": "a8308d8eb941f05ad1cbb3f22e8413aa0d36d65ea0fdc3170dfdd31a258d2611",
       "source_object": {
         "id": "RQ-CUDA-CL-001",
         "domain": "Closed-loop Backend Parity",
@@ -6109,7 +6109,7 @@
       "status": "in_progress",
       "source_path": "research/registry/questions.acceleration.yaml",
       "source_pointer": "/0",
-      "source_sha256": "1cffe4d9241218d63a18312fbc68cd3586076afef05ae6b702ae126bebb19413",
+      "source_sha256": "a8308d8eb941f05ad1cbb3f22e8413aa0d36d65ea0fdc3170dfdd31a258d2611",
       "source_object": {
         "id": "RQ-CUDA-DET-001",
         "domain": "Deterministic Accelerated Execution",
@@ -6150,7 +6150,7 @@
       "status": "open",
       "source_path": "research/registry/questions.acceleration.yaml",
       "source_pointer": "/1",
-      "source_sha256": "1cffe4d9241218d63a18312fbc68cd3586076afef05ae6b702ae126bebb19413",
+      "source_sha256": "a8308d8eb941f05ad1cbb3f22e8413aa0d36d65ea0fdc3170dfdd31a258d2611",
       "source_object": {
         "id": "RQ-CUDA-PAR-001",
         "domain": "Backend Parity",
@@ -6191,7 +6191,7 @@
       "status": "open",
       "source_path": "research/registry/questions.acceleration.yaml",
       "source_pointer": "/9",
-      "source_sha256": "1cffe4d9241218d63a18312fbc68cd3586076afef05ae6b702ae126bebb19413",
+      "source_sha256": "a8308d8eb941f05ad1cbb3f22e8413aa0d36d65ea0fdc3170dfdd31a258d2611",
       "source_object": {
         "id": "RQ-CUDA-PAR-002",
         "domain": "Cross-Backend Verification Methodology",
@@ -6229,7 +6229,7 @@
       "status": "open",
       "source_path": "research/registry/questions.acceleration.yaml",
       "source_pointer": "/2",
-      "source_sha256": "1cffe4d9241218d63a18312fbc68cd3586076afef05ae6b702ae126bebb19413",
+      "source_sha256": "a8308d8eb941f05ad1cbb3f22e8413aa0d36d65ea0fdc3170dfdd31a258d2611",
       "source_object": {
         "id": "RQ-CUDA-SCALE-001",
         "domain": "Computational Scaling",
@@ -6268,7 +6268,7 @@
       "status": "open",
       "source_path": "research/registry/questions.acceleration.yaml",
       "source_pointer": "/6",
-      "source_sha256": "1cffe4d9241218d63a18312fbc68cd3586076afef05ae6b702ae126bebb19413",
+      "source_sha256": "a8308d8eb941f05ad1cbb3f22e8413aa0d36d65ea0fdc3170dfdd31a258d2611",
       "source_object": {
         "id": "RQ-CUDA-STRUCT-001",
         "domain": "Structural Plasticity",
@@ -7089,7 +7089,7 @@
       "status": "open",
       "source_path": "research/registry/questions.acceleration.yaml",
       "source_pointer": "/10",
-      "source_sha256": "1cffe4d9241218d63a18312fbc68cd3586076afef05ae6b702ae126bebb19413",
+      "source_sha256": "a8308d8eb941f05ad1cbb3f22e8413aa0d36d65ea0fdc3170dfdd31a258d2611",
       "source_object": {
         "id": "RQ-FE-001",
         "domain": "Frozen Environment Verification",
@@ -7720,7 +7720,7 @@
       "status": "in_progress",
       "source_path": "research/registry/questions.acceleration.yaml",
       "source_pointer": "/3",
-      "source_sha256": "1cffe4d9241218d63a18312fbc68cd3586076afef05ae6b702ae126bebb19413",
+      "source_sha256": "a8308d8eb941f05ad1cbb3f22e8413aa0d36d65ea0fdc3170dfdd31a258d2611",
       "source_object": {
         "id": "RQ-GATE-IR-001",
         "domain": "Executable Semantics",
@@ -8148,7 +8148,7 @@
       "status": "open",
       "source_path": "research/registry/questions.acceleration.yaml",
       "source_pointer": "/12",
-      "source_sha256": "1cffe4d9241218d63a18312fbc68cd3586076afef05ae6b702ae126bebb19413",
+      "source_sha256": "a8308d8eb941f05ad1cbb3f22e8413aa0d36d65ea0fdc3170dfdd31a258d2611",
       "source_object": {
         "id": "RQ-LEARN-SEM-001",
         "domain": "Cross-Backend Learning Semantics",
@@ -8363,7 +8363,7 @@
       "status": "open",
       "source_path": "research/registry/questions.behavior_memory.yaml",
       "source_pointer": "/0",
-      "source_sha256": "5a7533e5cbe9bd53d0ca9ad1bd1b62e15825773b0f3ef0b243a3953c46c031dd",
+      "source_sha256": "c442defaea32c6997210dc63e31f05db71c9318840083ee011ea9cd571f7da43",
       "source_object": {
         "id": "RQ-MEM-002",
         "domain": "Memory",
@@ -8398,7 +8398,7 @@
       "status": "open",
       "source_path": "research/registry/questions.behavior_memory.yaml",
       "source_pointer": "/1",
-      "source_sha256": "5a7533e5cbe9bd53d0ca9ad1bd1b62e15825773b0f3ef0b243a3953c46c031dd",
+      "source_sha256": "c442defaea32c6997210dc63e31f05db71c9318840083ee011ea9cd571f7da43",
       "source_object": {
         "id": "RQ-MEM-COMP-001",
         "domain": "Memory Compression",
@@ -8723,7 +8723,7 @@
       "status": "open",
       "source_path": "research/registry/questions.acceleration.yaml",
       "source_pointer": "/5",
-      "source_sha256": "1cffe4d9241218d63a18312fbc68cd3586076afef05ae6b702ae126bebb19413",
+      "source_sha256": "a8308d8eb941f05ad1cbb3f22e8413aa0d36d65ea0fdc3170dfdd31a258d2611",
       "source_object": {
         "id": "RQ-PAN-GPU-001",
         "domain": "PAN Cross-Backend Execution",
@@ -8762,7 +8762,7 @@
       "status": "open",
       "source_path": "research/registry/questions.acceleration.yaml",
       "source_pointer": "/4",
-      "source_sha256": "1cffe4d9241218d63a18312fbc68cd3586076afef05ae6b702ae126bebb19413",
+      "source_sha256": "a8308d8eb941f05ad1cbb3f22e8413aa0d36d65ea0fdc3170dfdd31a258d2611",
       "source_object": {
         "id": "RQ-PAN-SEM-001",
         "domain": "PAN Semantics",
@@ -8870,7 +8870,7 @@
       "status": "open",
       "source_path": "research/registry/questions.behavior_memory.yaml",
       "source_pointer": "/3",
-      "source_sha256": "5a7533e5cbe9bd53d0ca9ad1bd1b62e15825773b0f3ef0b243a3953c46c031dd",
+      "source_sha256": "c442defaea32c6997210dc63e31f05db71c9318840083ee011ea9cd571f7da43",
       "source_object": {
         "id": "RQ-PROFILE-001",
         "domain": "Behavioral Profile",
@@ -9081,7 +9081,7 @@
       "status": "answered",
       "source_path": "research/registry/questions.behavior_memory.yaml",
       "source_pointer": "/4",
-      "source_sha256": "5a7533e5cbe9bd53d0ca9ad1bd1b62e15825773b0f3ef0b243a3953c46c031dd",
+      "source_sha256": "c442defaea32c6997210dc63e31f05db71c9318840083ee011ea9cd571f7da43",
       "source_object": {
         "id": "RQ-S6-SEM-002",
         "domain": "Memory",
@@ -9095,12 +9095,12 @@
         "evidence_status": "moderate",
         "status": "answered",
         "answer": {
-          "current": "Unter dem präregistrierten CL-002-Protokoll wurde kein konfirmatorischer Vorteil semantischer Prototypkonsolidierung gegenüber gleich objekt- und updatebudgetiertem Raw-Replay nachgewiesen; die menschliche Projekt-EVID klassifiziert H1 für dieses Protokoll als falsifiziert.",
+          "current": "Nein im getesteten CL-002-Split-MNIST-Protokoll: 36/36 Arme (9 gepaarte Seeds); Semantic minus Raw-Replay −0,0056 Prozentpunkte Genauigkeit, Raw minus Semantic −0,0278 Prozentpunkte Vergessensreduktion (je p=1). Kein präspezifizierter Primärkontrast bestanden. Alle Matrizen, Mittelwerte und Sign-Flip-p-Werte nachgerechnet.",
           "confidence": "medium",
-          "limitations": "Der Befund ist protokoll- und benchmarkgebunden, besitzt keine unabhängige externe Replikation und rechtfertigt weder die allgemeine Nutzlosigkeit von SemanticMemory noch eine generelle Überlegenheit von Raw-Replay. CL-002 beweist außerdem nicht rückwirkend, dass der CL-001-Effekt ausschließlich durch Replay verursacht wurde."
+          "limitations": "Historischer externer Replay mit identischen Seeds; beaufsichtigter Softmax-Readout, 0 native SNN-Ticks; keine allgemeine Widerlegung, keine externe Replikation oder neue EVID. Früherer Registertext meldete Projekt-EVID-Falsifikation ohne verknüpfte EVID-ID; dieser Arbeitsantwort wird keine solche neue Adjudikation zugeschrieben. Bisherige Einschränkung: Der Befund ist protokoll- und benchmarkgebunden, besitzt keine unabhängige externe Replikation und rechtfertigt weder die allgemeine Nutzlosigkeit von SemanticMemory noch eine generelle Überlegenheit von Raw-Replay. CL-002 beweist außerdem nicht rückwirkend, dass der CL-001-Effekt ausschließlich durch Replay verursacht wurde. Quellen: research/reports/rq-bounded-cl-and-cpu-parity-20270102/ANSWER-SOURCES.json."
         },
         "created": "2026-09-15",
-        "updated": "2026-09-16"
+        "updated": "2027-01-02"
       }
     },
     {
@@ -9117,7 +9117,7 @@
       "status": "in_progress",
       "source_path": "research/registry/questions.behavior_memory.yaml",
       "source_pointer": "/5",
-      "source_sha256": "5a7533e5cbe9bd53d0ca9ad1bd1b62e15825773b0f3ef0b243a3953c46c031dd",
+      "source_sha256": "c442defaea32c6997210dc63e31f05db71c9318840083ee011ea9cd571f7da43",
       "source_object": {
         "id": "RQ-S6-SEM-003",
         "domain": "Memory",
@@ -9131,12 +9131,12 @@
         "evidence_status": "none",
         "status": "in_progress",
         "answer": {
-          "current": "Auf DATA-Ebene bestätigt CL-003 keinen präregistrierten Vorteil semantischer Verdichtung gegenüber Raw-Replay über die Dosen 5, 20 und 40 Prozent. C1, C2 und C4 verfehlen die Erfolgsregeln; C3 zeigt zugleich, dass die semantische Repräsentation gegenüber einem Random-Prototype-Control relevante nicht-zufällige Struktur trägt.",
+          "current": "Keine bestätigte Dosisinteraktion: CL-003 84/84 Arme, 12 gepaarte Seeds, je 10.000 Updates. Semantic vs Raw bei 20% +2,175 Prozentpunkte Genauigkeit (p=0,07275) und +2,745 Vergessensreduktion; Interaktion +0,754 (p=0,2383), beide Primärkriterien nicht erfüllt. Semantic vs Random bei 20% +14,896 Punkte (p=0,000488), C3 bestanden.",
           "confidence": "low",
-          "limitations": "CL-003 wurde genau einmal als autorisierte 84-Run-Kampagne ausgeführt, ist aber noch nicht human-reviewed EVID. Der deskriptive Semantic-minus-Raw-Trend darf wegen des negativen C4 nicht als bestätigter Dosis-Effekt gewertet werden. Vor einer neuen Semantikstudie muss nach der Human Review zuerst die dokumentierte A/B/C-Architekturentscheidung fallen; ein automatisches CL-004 ist ausgeschlossen."
+          "limitations": "Externer historischer Wiederholungslauf mit 0 nativen SNN-Ticks; deskriptive 40%-Vergleiche, nicht signifikante Dosisinteraktion; kein autonomes neuronales Lernen oder neue EVID. Bisherige Einschränkung: CL-003 wurde genau einmal als autorisierte 84-Run-Kampagne ausgeführt, ist aber noch nicht human-reviewed EVID. Der deskriptive Semantic-minus-Raw-Trend darf wegen des negativen C4 nicht als bestätigter Dosis-Effekt gewertet werden. Vor einer neuen Semantikstudie muss nach der Human Review zuerst die dokumentierte A/B/C-Architekturentscheidung fallen; ein automatisches CL-004 ist ausgeschlossen. Quellen: research/reports/rq-bounded-cl-and-cpu-parity-20270102/ANSWER-SOURCES.json."
         },
         "created": "2026-09-16",
-        "updated": "2026-09-16"
+        "updated": "2027-01-02"
       }
     },
     {
@@ -9600,7 +9600,7 @@
       "status": "open",
       "source_path": "research/registry/questions.acceleration.yaml",
       "source_pointer": "/8",
-      "source_sha256": "1cffe4d9241218d63a18312fbc68cd3586076afef05ae6b702ae126bebb19413",
+      "source_sha256": "a8308d8eb941f05ad1cbb3f22e8413aa0d36d65ea0fdc3170dfdd31a258d2611",
       "source_object": {
         "id": "RQ-SIM-INTEROP-001",
         "domain": "Simulator Interoperability",
@@ -10124,7 +10124,7 @@
       "status": "open",
       "source_path": "research/registry/questions.acceleration.yaml",
       "source_pointer": "/11",
-      "source_sha256": "1cffe4d9241218d63a18312fbc68cd3586076afef05ae6b702ae126bebb19413",
+      "source_sha256": "a8308d8eb941f05ad1cbb3f22e8413aa0d36d65ea0fdc3170dfdd31a258d2611",
       "source_object": {
         "id": "RQ-STRUCT-APPROVAL-001",
         "domain": "Governed Structural Plasticity",
@@ -10621,7 +10621,7 @@
       "status": "open",
       "source_path": "research/registry/questions.behavior_memory.yaml",
       "source_pointer": "/2",
-      "source_sha256": "5a7533e5cbe9bd53d0ca9ad1bd1b62e15825773b0f3ef0b243a3953c46c031dd",
+      "source_sha256": "c442defaea32c6997210dc63e31f05db71c9318840083ee011ea9cd571f7da43",
       "source_object": {
         "id": "RQ-WM-001",
         "domain": "World Model",
