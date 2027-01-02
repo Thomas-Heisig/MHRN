@@ -1,0 +1,101 @@
+{
+  "id": "V83-CPU-PAR-001-resolved-candidate",
+  "source_commit": "cd2f242636b85256c2de35467c7a684fa70f7309",
+  "prereg": "research/preregistrations/PREREG-CPU-PAR-001.json",
+  "frozen_protocol": "research/protocols/CPU_SELF_PARITY_V1.md",
+  "research_question": "RQ-CPU-PAR-001",
+  "execution_authorization": "NOT_GRANTED; require human review of exact resolved plan and separate explicit action, no evaluation before then.",
+  "seeds": [
+    910001,
+    910002,
+    910003,
+    910004,
+    910005,
+    910006,
+    910007,
+    910008,
+    910009,
+    910010,
+    910011,
+    910012,
+    910013,
+    910014,
+    910015,
+    910016,
+    910017,
+    910018,
+    910019,
+    910020
+  ],
+  "replicates": [
+    "A",
+    "B"
+  ],
+  "neurons": 256,
+  "dimensions": [
+    8,
+    8,
+    8,
+    8,
+    8
+  ],
+  "connection_attempts_per_neuron": 8,
+  "ticks": 1000,
+  "graph": "construction random.Random(seed): sample exactly 256 distinct linear coordinates from range(32768), sort packed IDs; for each source and each of 8 attempts draw target index uniform from all 256, one weight uniform 0.05..0.5 and delay integer 1..7; native connect rejects self/parallel attempts, no resample, count all successes/rejections. RNG for native network initialized from same seed, construction and drive RNG separate.",
+  "input": "Deterministic drive random.Random(seed+1000000). Every 25 ticks, sample 13 distinct IDs without replacement from sorted IDs; inject current100 simultaneously. Generate full schedule before stepping, no labels. Each independent A/B run rebuilds config/topology/input from seed without checkpoint.",
+  "config": {
+    "dimensions": [
+      8,
+      8,
+      8,
+      8,
+      8
+    ],
+    "initial_neurons": 0,
+    "simulation": {
+      "dt_ms": 1.0,
+      "max_delay": 7,
+      "debug_invariants": true
+    },
+    "network": {
+      "weight_min": 0.0,
+      "weight_max": 0.5,
+      "initial_connections_per_neuron": 0
+    },
+    "topology": {
+      "allow_self_connections": false,
+      "allow_parallel_connections": false
+    },
+    "neuron": {
+      "a": 0.02,
+      "b": 0.2,
+      "c": -65.0,
+      "d": 8.0,
+      "enable_homeostasis": false
+    },
+    "energy": {
+      "initial": 1.0,
+      "spike_cost": 0.001
+    },
+    "stdp": {
+      "enabled": false
+    },
+    "eligibility": {
+      "enabled": false
+    },
+    "reward": {
+      "enabled": false
+    },
+    "homeostasis": {
+      "enabled": false
+    },
+    "pan": {
+      "enabled": false
+    }
+  },
+  "primary": "Exact ordered spike event sequences and canonical final state digests of all 20 A/B pairs. No p-values, no early stop for observed mismatch, all complete. Secondary: per-tick digest, terminal event queue digest, native execution fingerprint (version/source, resolved config and exact graph/schedule/initial-state hashes), first differing tick and canonical state fields. Never count fixture as confirmatory.",
+  "preflight": "Separate fixture seed 910000, 16 neurons, 64 ticks. Same construction attempts/coordinate rules, input sample min(13,n), twice independent rebuild. Technical checks only. No scientific evaluation authorized.",
+  "resource_limit": "One CPU; 900 seconds, >=4 GiB free memory, >=20 GiB disk, no network/PC. Preserve partial records if failure. No change Main/Develop/Release or EVID.",
+  "prereg_sha256": "bbf11cda98260608799ff1a137c671cb98aba502c444ccdef7cf6414eba7f5cd",
+  "frozen_protocol_sha256": "d818f71bd41d933ad472d0cab1d335c4f519ed238a5d13b21ab7f137205a09b6"
+}

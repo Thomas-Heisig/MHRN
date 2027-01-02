@@ -256,10 +256,10 @@
   hypotheses:
   - H-CPU-PAR-001-A
   evidence: []
-  status: open
+  status: in_progress
   answer:
-    current: null
-    confidence: none
-    limitations: Die Studie ist CPU-only. Sie testet weder CUDA-Aequivalenz noch PAN, Lernen, strukturelle Plastizitaet oder kognitive Leistung.
+    current: 'Ja im V83-CPU-Selbstparitätsvertrag: 20/20 A/B-Paare (256 Neuronen, je 1.000 Ticks), 40.000 native Ticks, 20.800 Spike-Einträge und 163.626 gelieferte Ereignisse exakt nachgerechnet. Vollständige gespeicherte A/B-Datensätze, geordnete Spikes, per-Tick-Digests und kanonische Endzustände paarweise gleich.'
+    confidence: medium
+    limitations: 'Gleichprozessige unabhängig aufgebaute Referenzläufe, importierte Originaldaten; initialer Zustand nur als Digest, keine CUDA-, Lern-, PAN-, strukturelle oder Cross-Process-Parität. Autor akzeptierte genau den technischen Scope; keine neue EVID oder unabhängige Begutachtung. Bisherige Einschränkung: Die Studie ist CPU-only. Sie testet weder CUDA-Aequivalenz noch PAN, Lernen, strukturelle Plastizitaet oder kognitive Leistung. Quellen: research/reports/rq-bounded-cl-and-cpu-parity-20270102/ANSWER-SOURCES.json.'
   created: '2026-10-01'
-  updated: '2026-10-01'
+  updated: '2027-01-02'

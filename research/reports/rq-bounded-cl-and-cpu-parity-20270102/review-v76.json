@@ -1,0 +1,478 @@
+{
+  "claim_boundary": "Same original source revisions, frozen file hashes, data, seeds, conditions, criteria; current qualified runtime. Rate-coded representation plus softmax learner; no native SNN steps; separate authorized replays; no accepted EVID.",
+  "complete": true,
+  "reviews": [
+    {
+      "aborted": 0,
+      "actual_predictions": 216000,
+      "actual_readout_updates": 370800,
+      "arms": 36,
+      "complete_paired_seeds": 9,
+      "historical_rows_exact_match": 36,
+      "historical_summary_exact_match": true,
+      "independent_contrasts": [
+        {
+          "bootstrap_95_ci": [
+            -0.0022236111111111237,
+            0.0017222222222222083
+          ],
+          "mean": -5.555555555556177e-05,
+          "minimum_effect": 0.03,
+          "name": "C1_accuracy_semantic_minus_raw",
+          "passed": false,
+          "sign_flip_p": 1.0
+        },
+        {
+          "bootstrap_95_ci": [
+            -0.0029861111111111217,
+            0.00194444444444444
+          ],
+          "mean": -0.0002777777777777842,
+          "minimum_effect": 0.05,
+          "name": "C2_forgetting_raw_minus_semantic",
+          "passed": false,
+          "sign_flip_p": 1.0
+        },
+        {
+          "bootstrap_95_ci": [
+            0.000833333333333331,
+            0.002944444444444435
+          ],
+          "mean": 0.001777777777777773,
+          "minimum_effect": 0.03,
+          "name": "C3_accuracy_semantic_minus_random",
+          "passed": false,
+          "sign_flip_p": 0.015625
+        }
+      ],
+      "means": {
+        "B1_naive_online": {
+          "current_task_updates": 10000,
+          "final_average_accuracy": 0.18894444444444444,
+          "mean_forgetting": 0.9751388888888889,
+          "replay_updates": 0
+        },
+        "B2_raw_replay": {
+          "current_task_updates": 10000,
+          "final_average_accuracy": 0.19072222222222224,
+          "mean_forgetting": 0.9727083333333334,
+          "replay_updates": 400
+        },
+        "B3_semantic_prototype": {
+          "current_task_updates": 10000,
+          "final_average_accuracy": 0.19066666666666665,
+          "mean_forgetting": 0.9729861111111111,
+          "replay_updates": 400
+        },
+        "B4_random_prototype": {
+          "current_task_updates": 10000,
+          "final_average_accuracy": 0.18888888888888888,
+          "mean_forgetting": 0.9752083333333333,
+          "replay_updates": 400
+        }
+      },
+      "native_returns": 0,
+      "new_campaign_id": "REPLAY-CL002-20261231",
+      "number": 2,
+      "scientific_evidence": false,
+      "source_hashes_match": 7,
+      "source_ref": "e0e5a50a93cd8b4ed5d537e5b4fee05df48fd2ac",
+      "summary": {
+        "automatic_evidence_promotion": false,
+        "complete_paired_seed_count": 9,
+        "contrasts": {
+          "C1_accuracy_semantic_minus_raw": {
+            "bootstrap_95_ci": [
+              -0.0022236111111111237,
+              0.0017222222222222083
+            ],
+            "mean": -5.555555555556177e-05,
+            "minimum_effect": 0.03,
+            "paired_differences": [
+              0.0005000000000000004,
+              0.0005000000000000004,
+              0.0,
+              0.0010000000000000009,
+              0.0004999999999999727,
+              0.0,
+              0.004499999999999976,
+              0.0,
+              -0.007500000000000007
+            ],
+            "passed": false,
+            "sign_flip_p": 1.0
+          },
+          "C2_forgetting_raw_minus_semantic": {
+            "bootstrap_95_ci": [
+              -0.0029861111111111217,
+              0.00194444444444444
+            ],
+            "mean": -0.0002777777777777842,
+            "minimum_effect": 0.05,
+            "paired_differences": [
+              0.0006249999999999867,
+              0.0,
+              0.0,
+              0.0006249999999999867,
+              0.0,
+              0.0,
+              0.005624999999999991,
+              0.0,
+              -0.009375000000000022
+            ],
+            "passed": false,
+            "sign_flip_p": 1.0
+          },
+          "C3_accuracy_semantic_minus_random": {
+            "bootstrap_95_ci": [
+              0.000833333333333331,
+              0.002944444444444435
+            ],
+            "mean": 0.001777777777777773,
+            "minimum_effect": 0.03,
+            "paired_differences": [
+              0.0015000000000000013,
+              0.0,
+              0.0,
+              0.0010000000000000009,
+              0.0014999999999999736,
+              0.003500000000000003,
+              0.005499999999999977,
+              0.0015000000000000013,
+              0.0015000000000000013
+            ],
+            "passed": false,
+            "sign_flip_p": 0.015625
+          }
+        },
+        "human_review_required": true,
+        "paired_seeds": [
+          201,
+          202,
+          203,
+          204,
+          205,
+          206,
+          207,
+          208,
+          209
+        ],
+        "preregistered_positive_semantic_effect": false,
+        "result_classification": "negative_evidence_for_prototype_advantage",
+        "scientific_evidence": false
+      }
+    },
+    {
+      "aborted": 0,
+      "actual_predictions": 504000,
+      "actual_readout_updates": 840000,
+      "arms": 84,
+      "complete_paired_seeds": 12,
+      "historical_rows_exact_match": 84,
+      "historical_summary_exact_match": true,
+      "independent_contrasts": [
+        {
+          "bootstrap_95_ci": [
+            0.001915624999999994,
+            0.04250000000000001
+          ],
+          "mean": 0.021750000000000005,
+          "minimum_effect": 0.03,
+          "name": "C1_S20_minus_R20_accuracy",
+          "passed": false,
+          "sign_flip_p": 0.07275390625
+        },
+        {
+          "bootstrap_95_ci": [
+            0.0025000000000000204,
+            0.053541666666666626
+          ],
+          "mean": 0.027447916666666655,
+          "minimum_effect": 0.05,
+          "name": "C2_R20_minus_S20_forgetting",
+          "passed": false,
+          "sign_flip_p": 0.07080078125
+        },
+        {
+          "bootstrap_95_ci": [
+            0.14020833333333332,
+            0.15741666666666668
+          ],
+          "mean": 0.1489583333333333,
+          "minimum_effect": 0.03,
+          "name": "C3_S20_minus_X20_accuracy",
+          "passed": true,
+          "sign_flip_p": 0.00048828125
+        },
+        {
+          "bootstrap_95_ci": [
+            -0.0028749999999999796,
+            0.01895833333333331
+          ],
+          "mean": 0.007541666666666669,
+          "minimum_effect": 0.015,
+          "name": "C4_dose_interaction_accuracy",
+          "passed": false,
+          "sign_flip_p": 0.23828125
+        },
+        {
+          "bootstrap_95_ci": [
+            0.006499999999999992,
+            0.054625000000000014
+          ],
+          "mean": 0.029958333333333326,
+          "minimum_effect": null,
+          "name": "S40_minus_R40_accuracy",
+          "passed": null,
+          "sign_flip_p": 0.0478515625
+        },
+        {
+          "bootstrap_95_ci": [
+            0.007239583333333336,
+            0.06640755208333324
+          ],
+          "mean": 0.03598958333333333,
+          "minimum_effect": null,
+          "name": "R40_minus_S40_forgetting",
+          "passed": null,
+          "sign_flip_p": 0.0537109375
+        }
+      ],
+      "means": {
+        "R05": {
+          "current_task_updates": 9600,
+          "final_average_accuracy": 0.278875,
+          "mean_forgetting": 0.8625,
+          "replay_updates": 400
+        },
+        "R20": {
+          "current_task_updates": 8400,
+          "final_average_accuracy": 0.3182083333333333,
+          "mean_forgetting": 0.8101041666666666,
+          "replay_updates": 1600
+        },
+        "R40": {
+          "current_task_updates": 6800,
+          "final_average_accuracy": 0.33858333333333335,
+          "mean_forgetting": 0.778125,
+          "replay_updates": 3200
+        },
+        "S05": {
+          "current_task_updates": 9600,
+          "final_average_accuracy": 0.2930833333333333,
+          "mean_forgetting": 0.8444791666666667,
+          "replay_updates": 400
+        },
+        "S20": {
+          "current_task_updates": 8400,
+          "final_average_accuracy": 0.3399583333333333,
+          "mean_forgetting": 0.78265625,
+          "replay_updates": 1600
+        },
+        "S40": {
+          "current_task_updates": 6800,
+          "final_average_accuracy": 0.36854166666666666,
+          "mean_forgetting": 0.7421354166666667,
+          "replay_updates": 3200
+        },
+        "X20": {
+          "current_task_updates": 8400,
+          "final_average_accuracy": 0.191,
+          "mean_forgetting": 0.9736979166666667,
+          "replay_updates": 1600
+        }
+      },
+      "native_returns": 0,
+      "new_campaign_id": "REPLAY-CL003-20261231",
+      "number": 3,
+      "scientific_evidence": false,
+      "source_hashes_match": 7,
+      "source_ref": "d299483df4c4975414cd3a0ec866f91d7b1a08c1",
+      "summary": {
+        "H1_passed": false,
+        "H2_passed": false,
+        "automatic_evidence_promotion": false,
+        "complete_paired_seed_count": 12,
+        "contrasts": {
+          "C1_S20_minus_R20_accuracy": {
+            "bootstrap_95_ci": [
+              0.001915624999999994,
+              0.04250000000000001
+            ],
+            "mean": 0.021750000000000005,
+            "minimum_effect": 0.03,
+            "paired_differences": [
+              0.009000000000000008,
+              -0.01200000000000001,
+              0.08599999999999997,
+              -0.01849999999999996,
+              -0.0040000000000000036,
+              -0.034499999999999975,
+              0.0665,
+              0.011999999999999955,
+              0.062000000000000055,
+              0.009000000000000008,
+              0.049000000000000044,
+              0.03649999999999998
+            ],
+            "passed": false,
+            "sign_flip_p": 0.07275390625
+          },
+          "C2_R20_minus_S20_forgetting": {
+            "bootstrap_95_ci": [
+              0.0025000000000000204,
+              0.053541666666666626
+            ],
+            "mean": 0.027447916666666655,
+            "minimum_effect": 0.05,
+            "paired_differences": [
+              0.010000000000000009,
+              -0.018124999999999947,
+              0.10812499999999992,
+              -0.02124999999999999,
+              -0.006250000000000089,
+              -0.04062499999999991,
+              0.08187499999999992,
+              0.01375000000000004,
+              0.07624999999999993,
+              0.011249999999999871,
+              0.0631250000000001,
+              0.05125000000000002
+            ],
+            "passed": false,
+            "sign_flip_p": 0.07080078125
+          },
+          "C3_S20_minus_X20_accuracy": {
+            "bootstrap_95_ci": [
+              0.14020833333333332,
+              0.15741666666666668
+            ],
+            "mean": 0.1489583333333333,
+            "minimum_effect": 0.03,
+            "paired_differences": [
+              0.131,
+              0.15799999999999997,
+              0.1775,
+              0.1385,
+              0.15699999999999997,
+              0.124,
+              0.16199999999999998,
+              0.15349999999999997,
+              0.15350000000000005,
+              0.1275,
+              0.14550000000000002,
+              0.1595
+            ],
+            "passed": true,
+            "sign_flip_p": 0.00048828125
+          },
+          "C4_dose_interaction_accuracy": {
+            "bootstrap_95_ci": [
+              -0.0028749999999999796,
+              0.01895833333333331
+            ],
+            "mean": 0.007541666666666669,
+            "minimum_effect": 0.015,
+            "paired_differences": [
+              -0.009500000000000008,
+              -0.015000000000000013,
+              0.04399999999999993,
+              0.006000000000000005,
+              0.002999999999999947,
+              -0.010499999999999954,
+              0.04299999999999998,
+              0.019999999999999962,
+              0.02050000000000013,
+              -0.008500000000000008,
+              0.0025000000000000577,
+              -0.0050000000000000044
+            ],
+            "passed": false,
+            "sign_flip_p": 0.23828125
+          }
+        },
+        "dose_table": {
+          "05": {
+            "raw_minus_semantic_forgetting_mean": 0.018020833333333347,
+            "semantic_minus_raw_accuracy_mean": 0.014208333333333337
+          },
+          "20": {
+            "raw_minus_semantic_forgetting_mean": 0.027447916666666655,
+            "semantic_minus_raw_accuracy_mean": 0.021750000000000005
+          },
+          "40": {
+            "raw_minus_semantic_forgetting_mean": 0.03598958333333333,
+            "semantic_minus_raw_accuracy_mean": 0.029958333333333326
+          }
+        },
+        "human_review_required": true,
+        "paired_seeds": [
+          301,
+          302,
+          303,
+          304,
+          305,
+          306,
+          307,
+          308,
+          309,
+          310,
+          311,
+          312
+        ],
+        "result_classification": "H1_negative_H2_negative",
+        "scientific_evidence": false,
+        "secondary_40_percent": {
+          "R40_minus_S40_forgetting": {
+            "bootstrap_95_ci": [
+              0.007239583333333336,
+              0.06640755208333324
+            ],
+            "mean": 0.03598958333333333,
+            "minimum_effect": null,
+            "paired_differences": [
+              0.00187499999999996,
+              -0.02499999999999991,
+              0.09624999999999995,
+              0.003750000000000142,
+              0.014375000000000027,
+              -0.03749999999999998,
+              0.10999999999999988,
+              0.006249999999999978,
+              0.11687500000000006,
+              -0.0012500000000000844,
+              0.053749999999999964,
+              0.09250000000000003
+            ],
+            "passed": null,
+            "sign_flip_p": 0.0537109375
+          },
+          "S40_minus_R40_accuracy": {
+            "bootstrap_95_ci": [
+              0.006499999999999992,
+              0.054625000000000014
+            ],
+            "mean": 0.029958333333333326,
+            "minimum_effect": null,
+            "paired_differences": [
+              0.007499999999999951,
+              -0.02400000000000002,
+              0.07850000000000001,
+              0.003999999999999948,
+              0.015500000000000014,
+              -0.031000000000000028,
+              0.09149999999999997,
+              0.006000000000000005,
+              0.09550000000000003,
+              0.0,
+              0.04400000000000004,
+              0.07200000000000001
+            ],
+            "passed": null,
+            "sign_flip_p": 0.0478515625
+          }
+        }
+      }
+    }
+  ]
+}

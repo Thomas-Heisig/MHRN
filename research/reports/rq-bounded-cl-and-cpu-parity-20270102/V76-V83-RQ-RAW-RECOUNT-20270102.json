@@ -1,0 +1,389 @@
+{
+  "classification": "READ_ONLY_INDEPENDENT_ORIGINAL_DATA_RECOUNT_NOT_NEW_EVID",
+  "new_measurement": false,
+  "evidence_promoted": false,
+  "results": {
+    "CL002": {
+      "original_archive_sha256": "64f051b10c51b76acb02142b13729b357923dc7b6a596f1e3a86238cfc750e7c",
+      "source_review_sha256": "e41b8464d08d4cdcd7fd371722305a21fe5c396c94219a76080046150e69a721",
+      "source_replay_result_sha256": "2590af2210034ff2adef2dcc6f0cf2461bf5b8cbb73ad8f36d3e13e57130b3f3",
+      "seed_artifact_hashes": {
+        "actual-v76-clreplay-2/seed-201.json": "64330014cd1716ac5c138082e7d7c229d42be4d8985512e72b57bdd384912fbe",
+        "actual-v76-clreplay-2/seed-202.json": "663b3d8b3df56a2b3901100b9efc585f7fd53ba1c090bc64b2b1fbf5bb7dc5c4",
+        "actual-v76-clreplay-2/seed-203.json": "0d4150ac7f042c744e88ec63afd48e63ff504754f12503edb7b024eecf71ba8e",
+        "actual-v76-clreplay-2/seed-204.json": "ce5050a40811b54514606ffc045fc4d8a464f8b0d7f1b361927bc215983c43d4",
+        "actual-v76-clreplay-2/seed-205.json": "5584de4e5f48d69c2fd9820d9981e1a917a9fa3fbe86d19c288d8ec1fde39d48",
+        "actual-v76-clreplay-2/seed-206.json": "1daf96dd4275db24e99a564438053fe510480f5fee1f63a2eb13fd21719cb8cd",
+        "actual-v76-clreplay-2/seed-207.json": "d64847cfb86b19db9c304a2622bd469e0cca8cd88b61c33fcc1fdb8f51195138",
+        "actual-v76-clreplay-2/seed-208.json": "3e225c1776c14759b0533b5bebf3435c00a312f9c3598277d3fe9a7a8787acdf",
+        "actual-v76-clreplay-2/seed-209.json": "fa54a47edcd138d47abf9e4c5a598c9b1496be54c8ac6413a64b1feee1011959"
+      },
+      "seeds": [
+        201,
+        202,
+        203,
+        204,
+        205,
+        206,
+        207,
+        208,
+        209
+      ],
+      "arms": 36,
+      "accuracy_matrix_observations": 540,
+      "predictions": 216000,
+      "readout_updates": 370800,
+      "native_returns": 0,
+      "means": {
+        "B1_naive_online": {
+          "final_average_accuracy": 0.18894444444444444,
+          "mean_forgetting": 0.9751388888888889,
+          "current_task_updates": 10000,
+          "replay_updates": 0
+        },
+        "B2_raw_replay": {
+          "final_average_accuracy": 0.19072222222222224,
+          "mean_forgetting": 0.9727083333333334,
+          "current_task_updates": 10000,
+          "replay_updates": 400
+        },
+        "B3_semantic_prototype": {
+          "final_average_accuracy": 0.19066666666666665,
+          "mean_forgetting": 0.9729861111111111,
+          "current_task_updates": 10000,
+          "replay_updates": 400
+        },
+        "B4_random_prototype": {
+          "final_average_accuracy": 0.18888888888888888,
+          "mean_forgetting": 0.9752083333333333,
+          "current_task_updates": 10000,
+          "replay_updates": 400
+        }
+      },
+      "contrasts": [
+        {
+          "name": "C1_accuracy_semantic_minus_raw",
+          "mean": -5.555555555556177e-05,
+          "sign_flip_p": 1.0,
+          "minimum_effect": 0.03,
+          "recorded_pass": false
+        },
+        {
+          "name": "C2_forgetting_raw_minus_semantic",
+          "mean": -0.0002777777777777842,
+          "sign_flip_p": 1.0,
+          "minimum_effect": 0.05,
+          "recorded_pass": false
+        },
+        {
+          "name": "C3_accuracy_semantic_minus_random",
+          "mean": 0.001777777777777773,
+          "sign_flip_p": 0.015625,
+          "minimum_effect": 0.03,
+          "recorded_pass": false
+        }
+      ],
+      "scope": "Same historical seed schedules, imported cloud repeat; supervised softmax-rate readout, not native SNN. No fresh local simulation or human review."
+    },
+    "CL003": {
+      "original_archive_sha256": "64f051b10c51b76acb02142b13729b357923dc7b6a596f1e3a86238cfc750e7c",
+      "source_review_sha256": "e41b8464d08d4cdcd7fd371722305a21fe5c396c94219a76080046150e69a721",
+      "source_replay_result_sha256": "8a5faaab9b8c0e296117c925f153f66db295a35e19b417be58de1fc84430140c",
+      "seed_artifact_hashes": {
+        "actual-v76-clreplay-3/seed-301.json": "1df7bb63c3729ec014e74443233d8474a15701ac853d7aa7b22e10e425512c9a",
+        "actual-v76-clreplay-3/seed-302.json": "f2bd2f893874e51fde0c0eab0e6a9e6ecd057c7f2c7c85d9cd31cec07cff9958",
+        "actual-v76-clreplay-3/seed-303.json": "4d6fbe13e38ad41e8bb511cd9277896b11f42c6745007ee9dd8656768a40a79f",
+        "actual-v76-clreplay-3/seed-304.json": "635a56964230dfe87857df6bf3ac42e82986953cb67e81f350100ea54adb5a5b",
+        "actual-v76-clreplay-3/seed-305.json": "18a66bf9dea47dd7f442d1ac297e25d2aa780c8c887dbcd4225fbf101e20eb5f",
+        "actual-v76-clreplay-3/seed-306.json": "f8a63d231386634470b58a575c930ed070fdc01f62706fd57ff29366d8371e9b",
+        "actual-v76-clreplay-3/seed-307.json": "9c20a47e17dbfab694de2041f1d0835fb0ffb53ce94a62423eb20a89547d7a23",
+        "actual-v76-clreplay-3/seed-308.json": "5be330280a19ec227322fcc4bac0e674385ca1f40b778be7181660e7bd29f6a9",
+        "actual-v76-clreplay-3/seed-309.json": "31d265fd0496ba957f4cfd4e7d91da348f30957ccfcd6bc53ec3e70e075ce0be",
+        "actual-v76-clreplay-3/seed-310.json": "9ff7b676b27a8bd6ae76e1433d495c245fab76724300a63de831889f2abb25be",
+        "actual-v76-clreplay-3/seed-311.json": "89d02a4dab62c3b152b8409651223bd4edaa00a70e8968926d7f14e0242202e0",
+        "actual-v76-clreplay-3/seed-312.json": "9a4e395d0e0eb3e11c91a19405b639676e905e201f241422d9839d3a26240933"
+      },
+      "seeds": [
+        301,
+        302,
+        303,
+        304,
+        305,
+        306,
+        307,
+        308,
+        309,
+        310,
+        311,
+        312
+      ],
+      "arms": 84,
+      "accuracy_matrix_observations": 1260,
+      "predictions": 504000,
+      "readout_updates": 840000,
+      "native_returns": 0,
+      "means": {
+        "R05": {
+          "final_average_accuracy": 0.278875,
+          "mean_forgetting": 0.8625,
+          "current_task_updates": 9600,
+          "replay_updates": 400
+        },
+        "R20": {
+          "final_average_accuracy": 0.3182083333333333,
+          "mean_forgetting": 0.8101041666666666,
+          "current_task_updates": 8400,
+          "replay_updates": 1600
+        },
+        "R40": {
+          "final_average_accuracy": 0.33858333333333335,
+          "mean_forgetting": 0.778125,
+          "current_task_updates": 6800,
+          "replay_updates": 3200
+        },
+        "S05": {
+          "final_average_accuracy": 0.2930833333333333,
+          "mean_forgetting": 0.8444791666666667,
+          "current_task_updates": 9600,
+          "replay_updates": 400
+        },
+        "S20": {
+          "final_average_accuracy": 0.3399583333333333,
+          "mean_forgetting": 0.78265625,
+          "current_task_updates": 8400,
+          "replay_updates": 1600
+        },
+        "S40": {
+          "final_average_accuracy": 0.36854166666666666,
+          "mean_forgetting": 0.7421354166666667,
+          "current_task_updates": 6800,
+          "replay_updates": 3200
+        },
+        "X20": {
+          "final_average_accuracy": 0.191,
+          "mean_forgetting": 0.9736979166666667,
+          "current_task_updates": 8400,
+          "replay_updates": 1600
+        }
+      },
+      "contrasts": [
+        {
+          "name": "C1_S20_minus_R20_accuracy",
+          "mean": 0.021750000000000005,
+          "sign_flip_p": 0.07275390625,
+          "minimum_effect": 0.03,
+          "recorded_pass": false
+        },
+        {
+          "name": "C2_R20_minus_S20_forgetting",
+          "mean": 0.027447916666666655,
+          "sign_flip_p": 0.07080078125,
+          "minimum_effect": 0.05,
+          "recorded_pass": false
+        },
+        {
+          "name": "C3_S20_minus_X20_accuracy",
+          "mean": 0.14895833333333333,
+          "sign_flip_p": 0.00048828125,
+          "minimum_effect": 0.03,
+          "recorded_pass": true
+        },
+        {
+          "name": "C4_dose_interaction_accuracy",
+          "mean": 0.007541666666666669,
+          "sign_flip_p": 0.23828125,
+          "minimum_effect": 0.015,
+          "recorded_pass": false
+        },
+        {
+          "name": "S40_minus_R40_accuracy",
+          "mean": 0.029958333333333326,
+          "sign_flip_p": 0.0478515625,
+          "minimum_effect": null,
+          "recorded_pass": null
+        },
+        {
+          "name": "R40_minus_S40_forgetting",
+          "mean": 0.03598958333333333,
+          "sign_flip_p": 0.0537109375,
+          "minimum_effect": null,
+          "recorded_pass": null
+        }
+      ],
+      "scope": "Same historical seed schedules, imported cloud repeat; supervised softmax-rate readout, not native SNN. No fresh local simulation or human review."
+    },
+    "V83": {
+      "original_archive_sha256": "cad2ff71664421b816eb6822f777cd3ffdb07b41a1fbf7467e0f667ce47bcdf1",
+      "archive_member_hashes_verified": 39,
+      "source_review_sha256": "432336a33a71680dc25d36e67de242045dc456be72a4661b62d77d309ea37596",
+      "source_plan_sha256": "33667fba3fba11dd61c598c5c0fd947cafead0b28f7e9ef74dcbe3cc8138dc27",
+      "pairs": 20,
+      "native_ticks": 40000,
+      "spike_entries": 20800,
+      "delivered_events": 163626,
+      "rows": [
+        {
+          "seed": 910001,
+          "raw_sha256": "508b810c0f47446fd1321606912930e8aaa075cf69a721677615124e5a10fbc5",
+          "identical_complete_record": true,
+          "native_ticks": 2000,
+          "ordered_spike_ticks_equal": 1000,
+          "end_state_digest": "ec415787614a30c872907f51cd4e167ca8d14276fee185a4435532b047d35e9c"
+        },
+        {
+          "seed": 910002,
+          "raw_sha256": "c3807a77b994c7efc9d9a4556d05c14828462b5bc5bd98809ee26cc28a06882f",
+          "identical_complete_record": true,
+          "native_ticks": 2000,
+          "ordered_spike_ticks_equal": 1000,
+          "end_state_digest": "673973452fc406d07668b216d0514a37d7673f194cc003578b9116c811211bd9"
+        },
+        {
+          "seed": 910003,
+          "raw_sha256": "aef2968dc644732d135bd6756084f7645ecf728b6258b541a37a8daa2f5bd344",
+          "identical_complete_record": true,
+          "native_ticks": 2000,
+          "ordered_spike_ticks_equal": 1000,
+          "end_state_digest": "4fe4ebf0656c0d8fda9298ce1bcd8d5c0109acaef0ba16d7b0e324acc7aa4b36"
+        },
+        {
+          "seed": 910004,
+          "raw_sha256": "aca73409378287793b19788144a7abe546c75784368e39a3f88e24e975363a8a",
+          "identical_complete_record": true,
+          "native_ticks": 2000,
+          "ordered_spike_ticks_equal": 1000,
+          "end_state_digest": "fc07f7d988db704aca9829e353a4572bef7d7cdead4184cf4e1bc348c1d469e5"
+        },
+        {
+          "seed": 910005,
+          "raw_sha256": "3b668a6ffcaae87a6a593e9123bdff9a77e8288100cf6ed5459eca0c2e3eb570",
+          "identical_complete_record": true,
+          "native_ticks": 2000,
+          "ordered_spike_ticks_equal": 1000,
+          "end_state_digest": "b301a05db65efcbc1483fa92e2a795c1a79c7d71c0235dd19d209113b7948b83"
+        },
+        {
+          "seed": 910006,
+          "raw_sha256": "3b0935b8ab84a962cf1836839e2d705430a9c672fa6477e7159779f16a4e853e",
+          "identical_complete_record": true,
+          "native_ticks": 2000,
+          "ordered_spike_ticks_equal": 1000,
+          "end_state_digest": "02f707f15898ad1aef262b67366225871f3f32deef70f8161cc7eef3794075f7"
+        },
+        {
+          "seed": 910007,
+          "raw_sha256": "7281192188405eacf1544585521a2a0b6560332f17ebb333465e4db934d66e62",
+          "identical_complete_record": true,
+          "native_ticks": 2000,
+          "ordered_spike_ticks_equal": 1000,
+          "end_state_digest": "d90ddb90f020a509cbada820e831d4dbf2da306543974e04e991750292937451"
+        },
+        {
+          "seed": 910008,
+          "raw_sha256": "003c189f4c991e671b73e590417d4c7e98aff9f42979cae57d4c445ad0b35c18",
+          "identical_complete_record": true,
+          "native_ticks": 2000,
+          "ordered_spike_ticks_equal": 1000,
+          "end_state_digest": "67f51472bf29c5c223564fb2e29de5c5ad46379caae452a948cb634c6b526938"
+        },
+        {
+          "seed": 910009,
+          "raw_sha256": "5b3eaf505a8f4c960560c6ef9193aba423b0728deb61970bf08e2cf67603f355",
+          "identical_complete_record": true,
+          "native_ticks": 2000,
+          "ordered_spike_ticks_equal": 1000,
+          "end_state_digest": "a1685abfcdf03fa3911c8b921844c20dbb1febf83a01238ec2ce4295bc93376a"
+        },
+        {
+          "seed": 910010,
+          "raw_sha256": "1e65951000e168803217d7966bdf9c753c08df286991558b0d78b137a2619ecb",
+          "identical_complete_record": true,
+          "native_ticks": 2000,
+          "ordered_spike_ticks_equal": 1000,
+          "end_state_digest": "612747b5786f44638f5943c9e6473fb976b81af9ef7812a955a1d7577d62ea04"
+        },
+        {
+          "seed": 910011,
+          "raw_sha256": "eb90c9c0b0857caf36b44633d141089af08d76cbb28de971ca005f0a099713e8",
+          "identical_complete_record": true,
+          "native_ticks": 2000,
+          "ordered_spike_ticks_equal": 1000,
+          "end_state_digest": "36b0b8ed135c9e61e9d60ea6c30fe7288855e3493480ff539ec18aad05cd2757"
+        },
+        {
+          "seed": 910012,
+          "raw_sha256": "22a32a90f23e741d35f570bf012581195a16a903d3cecee46fe3099e78d85e41",
+          "identical_complete_record": true,
+          "native_ticks": 2000,
+          "ordered_spike_ticks_equal": 1000,
+          "end_state_digest": "bccbc174217b7a2b2d0a0915222a245760fc7e83bb6af6f330d9068e2706285b"
+        },
+        {
+          "seed": 910013,
+          "raw_sha256": "bd1d10cca2c8c7922efbeef06dadfdf22e1d07e67cbc9c16a1471f8288d8d1a1",
+          "identical_complete_record": true,
+          "native_ticks": 2000,
+          "ordered_spike_ticks_equal": 1000,
+          "end_state_digest": "314b3ba313666442231a8e9e38e5e5f18dc4bb3e7f3efc148a166a652a349fcf"
+        },
+        {
+          "seed": 910014,
+          "raw_sha256": "b035f56169960ef7a828bf3a0021f1495580b0fc3052d615c731ba517f1e3f13",
+          "identical_complete_record": true,
+          "native_ticks": 2000,
+          "ordered_spike_ticks_equal": 1000,
+          "end_state_digest": "f780ec4d47e34e6766254652f86fafe32c5ce40f97954b30696d23fe46efea92"
+        },
+        {
+          "seed": 910015,
+          "raw_sha256": "3c9d880a9d1f335e35cff85083e1b08325937c60bce5b85a819140162cbc8fb6",
+          "identical_complete_record": true,
+          "native_ticks": 2000,
+          "ordered_spike_ticks_equal": 1000,
+          "end_state_digest": "099a2233ee89adf061424f962c855f56b9575cbe32d1173d3aa3373db02fcf4e"
+        },
+        {
+          "seed": 910016,
+          "raw_sha256": "56ef7e4394a309637a6027e0b7207b80466834c42c3bdf7d612ea43dc5a8a7b6",
+          "identical_complete_record": true,
+          "native_ticks": 2000,
+          "ordered_spike_ticks_equal": 1000,
+          "end_state_digest": "7f314bd8c9c14516e47027029ecf682cfe606e573c7e0d1ab6717e4eb355e755"
+        },
+        {
+          "seed": 910017,
+          "raw_sha256": "dc52d7d0adc91b3c98aa8e834f31534bcdfccd57ed3f467c3f60ce058c0d69c1",
+          "identical_complete_record": true,
+          "native_ticks": 2000,
+          "ordered_spike_ticks_equal": 1000,
+          "end_state_digest": "7e0508ff468b000b2581b170962b67223fac6542651444aca2adab04053b6b27"
+        },
+        {
+          "seed": 910018,
+          "raw_sha256": "603a56a7c10b2e4e3e26c7ee9ad1d6f53f86cfa39d58a27e853a56e32e1b2c83",
+          "identical_complete_record": true,
+          "native_ticks": 2000,
+          "ordered_spike_ticks_equal": 1000,
+          "end_state_digest": "b479abe026c14fa3073c9753d66ee7ed6677ab46d88bf8c505fea87da1a0ce92"
+        },
+        {
+          "seed": 910019,
+          "raw_sha256": "0086f0c86731aed67fa41aa35dd07b3e4668ab73ddbe8baf83a64d1eb007b5f6",
+          "identical_complete_record": true,
+          "native_ticks": 2000,
+          "ordered_spike_ticks_equal": 1000,
+          "end_state_digest": "260e023755e5a137ce856d19ac41779beb33599d5a793773c312e6dc8d1f9706"
+        },
+        {
+          "seed": 910020,
+          "raw_sha256": "57aa5b42b45eb1958f513b740d2dd40195539cc9aadc78674596e7f44c9d527a",
+          "identical_complete_record": true,
+          "native_ticks": 2000,
+          "ordered_spike_ticks_equal": 1000,
+          "end_state_digest": "8d94d8bd80f512a998b687a1812b368d8e3d4e8f4d1d8f6eadaeac41f0fa4c29"
+        }
+      ],
+      "scope": "Imported historical same-process independent-build A/B CPU self-parity only; initial state represented by digest; no CUDA, cross-process, learning or independent human review."
+    }
+  }
+}

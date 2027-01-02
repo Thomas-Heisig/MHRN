@@ -33,6 +33,10 @@
     {
       "path": "reports/rq-bounded-gate-ir-20270102/ANSWER-SOURCES.json",
       "sha256": "fb1caf07ca446f6199adfc28272cc74a7b9842816939cc1d334178610eb5e8ed"
+    },
+    {
+      "path": "reports/rq-bounded-cl-and-cpu-parity-20270102/ANSWER-SOURCES.json",
+      "sha256": "355bb9147720fa4d768542983e8d9b8d7c561f1af4f2e5cade99dec3f8dc554f"
     }
   ]
 }
