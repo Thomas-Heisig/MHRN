@@ -1,0 +1,106 @@
+{
+  "classification": "LOCAL_ENGINEERING_NOT_RELEASE",
+  "candidates": {
+    "main": {
+      "base": "49b1c099558a1e083b2e693e9c24a072fe8606ec",
+      "head": "9cf521312e8ada73950d803830cd06c57c3efef4",
+      "changed_paths": {
+        "tests/test_d01_partial_topology_confirmation_runner.py": "5740e00933929a759356ad6ea13f2f4238fa089bdef627540ed70f7bfa2b4b8b",
+        "src/research/d01_partial_topology_confirmation_runner.py": "0cb0354a2acf071ad6b1ba15252894e66ab260eeffabf52bb25a30e6df588717",
+        "docs/08-roadmap/D01-V4C1-INDEPENDENT-ACTIVITY-GUARD.md": "a079fabc1d0d13a125dc7d9274a759dba38d53b0f09a800d4a6bc49cc70f873b",
+        "tests/test_d01_partial_topology_confirmation_plan.py": "390c6598891059b50990b04049fd6502d71a8c1cb0814a5ed0fbf4388dc9cc7b",
+        "src/research/d01_partial_topology_confirmation_plan.py": "676ce9d2375e8dffe1246109000260ced8bbf9d3c9af305af9d4f3e465a8aacb",
+        "tests/test_d01_partial_topology_learning_plan.py": "81eafa413a8bde14e14d29c908e884291ea2c5aaecb1d6aad223fd57a1caf45e",
+        "tests/test_d01_partial_topology_learning_runner.py": "db4e8822b0df9da93be94ed439889686f4d89d74b340b390bfa1ab15cc91defb",
+        "docs/08-roadmap/D01-V4C2-XOR-LEARNING-FOLLOWUP.md": "036871e80aa9a76f45b40286f3e37dce241b02acbdd1f701dc5aa533f7661e36",
+        "src/research/d01_partial_topology_learning_plan.py": "f8b818fcd471fd6b6cf16e29d3ace3755269e068f3d2cedd29105528fb732cc7",
+        "src/research/d01_partial_topology_learning_runner.py": "03156a2841b2407ee0e58f7a2d19ccb259fe8784955643014ca0706eadbf27af",
+        "src/research/tier50_cpu_latency_plan.py": "31cfc0c906dd448c84b7b1b059a2eec1dcf954e2c1fce30bd1c17808c58ab30e",
+        "tests/test_tier50_cpu_latency.py": "0cb17e4588f254e31beba8bad427b9d3f87d00509b151401a8fbace0853d2694",
+        "docs/08-roadmap/TIER50-CPU-REFERENCE-DEADLINE-20270102.md": "c0b02933c1821baf8f0a736fbc24cc04164b1fdfd7cea84fb68e7bb9627174c5",
+        "src/research/tier50_cpu_latency_runner.py": "92f406f333298dbb4d4bf430f3ddf0690e4d6f68d51a054fb94b24c5a2d11714",
+        "src/homeostasis/synaptic_scaling.py": "07acbe72b0a513efb548444b535b7e352239c0865231ed7b85a10a14a1594a24",
+        "tests/test_synaptic_scaling.py": "090418ef86fe5c9a311f5c7a36806036c5c74c9c1dd9ffdb5acbd618792833af",
+        "src/research/hom_synaptic_scaling_runner.py": "7f43b88bac6a9ef294a69f55ced323388ba33032bff97919f15d456236d32fb2",
+        "tests/test_hom_synaptic_scaling_runner.py": "9d56f4172c1c217459b283c6965e04f7b82c3417d9b4e4da3114086122982073",
+        "docs/08-roadmap/HOM001-NATIVE-SYNAPTIC-SCALING-20270102.md": "75494ea5fdb90db0f4d0bdaf9513e9be993925ad092f0709a827100bdeb9a8a5",
+        "src/research/hom_synaptic_scaling_plan.py": "32eb63fe6597b21db65ad7f7e25ae7ce605a5a6caabd1943fbf5cd45c8fe952b"
+      },
+      "junit_sha256": "a5514e2bffd9135620e754b4463e73b4a3b90f543e0ac6899e12322aac4ba907",
+      "tests": {
+        "tests": 3075,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 75
+      }
+    },
+    "develop": {
+      "base": "5360d346d73e97b60a209a2c92961d8b23fd13e6",
+      "head": "7682a0750f50411bcecc5113fd640ecc5f7cc160",
+      "changed_paths": {
+        "tests/test_d01_partial_topology_confirmation_runner.py": "5740e00933929a759356ad6ea13f2f4238fa089bdef627540ed70f7bfa2b4b8b",
+        "src/research/d01_partial_topology_confirmation_runner.py": "0cb0354a2acf071ad6b1ba15252894e66ab260eeffabf52bb25a30e6df588717",
+        "docs/08-roadmap/D01-V4C1-INDEPENDENT-ACTIVITY-GUARD.md": "a079fabc1d0d13a125dc7d9274a759dba38d53b0f09a800d4a6bc49cc70f873b",
+        "tests/test_d01_partial_topology_confirmation_plan.py": "390c6598891059b50990b04049fd6502d71a8c1cb0814a5ed0fbf4388dc9cc7b",
+        "src/research/d01_partial_topology_confirmation_plan.py": "676ce9d2375e8dffe1246109000260ced8bbf9d3c9af305af9d4f3e465a8aacb",
+        "tests/test_d01_partial_topology_learning_plan.py": "81eafa413a8bde14e14d29c908e884291ea2c5aaecb1d6aad223fd57a1caf45e",
+        "tests/test_d01_partial_topology_learning_runner.py": "db4e8822b0df9da93be94ed439889686f4d89d74b340b390bfa1ab15cc91defb",
+        "docs/08-roadmap/D01-V4C2-XOR-LEARNING-FOLLOWUP.md": "036871e80aa9a76f45b40286f3e37dce241b02acbdd1f701dc5aa533f7661e36",
+        "src/research/d01_partial_topology_learning_plan.py": "f8b818fcd471fd6b6cf16e29d3ace3755269e068f3d2cedd29105528fb732cc7",
+        "src/research/d01_partial_topology_learning_runner.py": "03156a2841b2407ee0e58f7a2d19ccb259fe8784955643014ca0706eadbf27af",
+        "src/research/tier50_cpu_latency_plan.py": "31cfc0c906dd448c84b7b1b059a2eec1dcf954e2c1fce30bd1c17808c58ab30e",
+        "tests/test_tier50_cpu_latency.py": "0cb17e4588f254e31beba8bad427b9d3f87d00509b151401a8fbace0853d2694",
+        "docs/08-roadmap/TIER50-CPU-REFERENCE-DEADLINE-20270102.md": "c0b02933c1821baf8f0a736fbc24cc04164b1fdfd7cea84fb68e7bb9627174c5",
+        "src/research/tier50_cpu_latency_runner.py": "92f406f333298dbb4d4bf430f3ddf0690e4d6f68d51a054fb94b24c5a2d11714",
+        "src/homeostasis/synaptic_scaling.py": "07acbe72b0a513efb548444b535b7e352239c0865231ed7b85a10a14a1594a24",
+        "tests/test_synaptic_scaling.py": "090418ef86fe5c9a311f5c7a36806036c5c74c9c1dd9ffdb5acbd618792833af",
+        "src/research/hom_synaptic_scaling_runner.py": "7f43b88bac6a9ef294a69f55ced323388ba33032bff97919f15d456236d32fb2",
+        "tests/test_hom_synaptic_scaling_runner.py": "9d56f4172c1c217459b283c6965e04f7b82c3417d9b4e4da3114086122982073",
+        "docs/08-roadmap/HOM001-NATIVE-SYNAPTIC-SCALING-20270102.md": "75494ea5fdb90db0f4d0bdaf9513e9be993925ad092f0709a827100bdeb9a8a5",
+        "src/research/hom_synaptic_scaling_plan.py": "32eb63fe6597b21db65ad7f7e25ae7ce605a5a6caabd1943fbf5cd45c8fe952b"
+      },
+      "junit_sha256": "23e3036f15c351a2c757f0f14285b043c1e6bae0da573cdbc679c7ec09f70f47",
+      "tests": {
+        "tests": 3075,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 75
+      }
+    },
+    "research": {
+      "base": "625019879373d88a3c9fd38939154c7682d60882",
+      "head": "3e1cf15615bc459ffd56930cef80d37442d5ae34",
+      "changed_paths": {
+        "tests/test_d01_partial_topology_confirmation_runner.py": "5740e00933929a759356ad6ea13f2f4238fa089bdef627540ed70f7bfa2b4b8b",
+        "src/research/d01_partial_topology_confirmation_runner.py": "0cb0354a2acf071ad6b1ba15252894e66ab260eeffabf52bb25a30e6df588717",
+        "docs/08-roadmap/D01-V4C1-INDEPENDENT-ACTIVITY-GUARD.md": "a079fabc1d0d13a125dc7d9274a759dba38d53b0f09a800d4a6bc49cc70f873b",
+        "tests/test_d01_partial_topology_confirmation_plan.py": "390c6598891059b50990b04049fd6502d71a8c1cb0814a5ed0fbf4388dc9cc7b",
+        "src/research/d01_partial_topology_confirmation_plan.py": "676ce9d2375e8dffe1246109000260ced8bbf9d3c9af305af9d4f3e465a8aacb",
+        "tests/test_d01_partial_topology_learning_plan.py": "81eafa413a8bde14e14d29c908e884291ea2c5aaecb1d6aad223fd57a1caf45e",
+        "tests/test_d01_partial_topology_learning_runner.py": "db4e8822b0df9da93be94ed439889686f4d89d74b340b390bfa1ab15cc91defb",
+        "docs/08-roadmap/D01-V4C2-XOR-LEARNING-FOLLOWUP.md": "036871e80aa9a76f45b40286f3e37dce241b02acbdd1f701dc5aa533f7661e36",
+        "src/research/d01_partial_topology_learning_plan.py": "f8b818fcd471fd6b6cf16e29d3ace3755269e068f3d2cedd29105528fb732cc7",
+        "src/research/d01_partial_topology_learning_runner.py": "03156a2841b2407ee0e58f7a2d19ccb259fe8784955643014ca0706eadbf27af",
+        "src/research/tier50_cpu_latency_plan.py": "31cfc0c906dd448c84b7b1b059a2eec1dcf954e2c1fce30bd1c17808c58ab30e",
+        "tests/test_tier50_cpu_latency.py": "0cb17e4588f254e31beba8bad427b9d3f87d00509b151401a8fbace0853d2694",
+        "docs/08-roadmap/TIER50-CPU-REFERENCE-DEADLINE-20270102.md": "c0b02933c1821baf8f0a736fbc24cc04164b1fdfd7cea84fb68e7bb9627174c5",
+        "src/research/tier50_cpu_latency_runner.py": "92f406f333298dbb4d4bf430f3ddf0690e4d6f68d51a054fb94b24c5a2d11714",
+        "src/homeostasis/synaptic_scaling.py": "07acbe72b0a513efb548444b535b7e352239c0865231ed7b85a10a14a1594a24",
+        "tests/test_synaptic_scaling.py": "090418ef86fe5c9a311f5c7a36806036c5c74c9c1dd9ffdb5acbd618792833af",
+        "src/research/hom_synaptic_scaling_runner.py": "7f43b88bac6a9ef294a69f55ced323388ba33032bff97919f15d456236d32fb2",
+        "tests/test_hom_synaptic_scaling_runner.py": "9d56f4172c1c217459b283c6965e04f7b82c3417d9b4e4da3114086122982073",
+        "docs/08-roadmap/HOM001-NATIVE-SYNAPTIC-SCALING-20270102.md": "75494ea5fdb90db0f4d0bdaf9513e9be993925ad092f0709a827100bdeb9a8a5",
+        "src/research/hom_synaptic_scaling_plan.py": "32eb63fe6597b21db65ad7f7e25ae7ce605a5a6caabd1943fbf5cd45c8fe952b"
+      },
+      "junit_sha256": "273d30ebe0bcb03657a4ee02b3239aedfb9998a77d1876576eea88b3d529081a",
+      "tests": {
+        "tests": 3075,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 75
+      }
+    }
+  },
+  "include_hom": true,
+  "all_finished": true
+}

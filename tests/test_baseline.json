@@ -1,7 +1,7 @@
 {
   "schema_version": 3,
-  "tested_commit": "09b54a749bfda4b6e4fc7a62867a28e750b3716f",
-  "tested_tree_digest": "74fe84d4aa92f4a7cab27f59c8250e70e97051ea34c09abded6d9924cbbb13d9",
+  "tested_commit": "3e1cf15615bc459ffd56930cef80d37442d5ae34",
+  "tested_tree_digest": "b10445ea6e535bb6e02e82964e1c2cb7783bbcce1e6d03efe0d5da88384d158f",
   "tree_digest_paths": [
     "src/",
     "configs/",
@@ -12,20 +12,20 @@
   "tree_digest_excludes": [
     "tests/test_baseline.json"
   ],
-  "timestamp": "2027-01-02T04:15:38.533705+00:00",
+  "timestamp": "2027-01-02T05:28:46.106480+00:00",
   "python": "3.13.14",
   "platform": "Windows-11-10.0.26300-SP0",
   "source_unchanged_during_run": true,
   "full_collection": {
     "status": "passed",
-    "collected": 3059,
+    "collected": 3075,
     "collection_errors": 0
   },
   "full_suite": {
     "command": "python -m pytest tests/ -q -ra -p scripts.baseline_nodeids --junitxml=<temporary-report>",
     "status": "passed",
     "exit_code": 0,
-    "passed": 2984,
+    "passed": 3000,
     "failed": 0,
     "errors": 0,
     "skipped": 75,
@@ -111,14 +111,14 @@
   },
   "node_receipt": {
     "schema_version": 1,
-    "tested_commit": "09b54a749bfda4b6e4fc7a62867a28e750b3716f",
-    "tested_tree_digest": "74fe84d4aa92f4a7cab27f59c8250e70e97051ea34c09abded6d9924cbbb13d9",
-    "scope_digest": "35f037077cca6259ee0354ad4b99b0e26b4ea620070172b36cef66cc93d0224f",
+    "tested_commit": "3e1cf15615bc459ffd56930cef80d37442d5ae34",
+    "tested_tree_digest": "b10445ea6e535bb6e02e82964e1c2cb7783bbcce1e6d03efe0d5da88384d158f",
+    "scope_digest": "c86be9035712d459e76c3e6203319dfee1ed223a14771b9692c327c21c7243b0",
     "clean_input": true,
     "source_unchanged_during_run": true,
     "command": "python -m pytest tests/ -q -ra -p scripts.baseline_nodeids --junitxml=<temporary-report>",
     "selection": "complete tests/; no filters or ignored paths",
-    "junit_sha256": "f06d9e73d0eec1d1c5da2a759894b8a7cc7426112c27f47487cbf7ba6e3d12c3",
+    "junit_sha256": "273d30ebe0bcb03657a4ee02b3239aedfb9998a77d1876576eea88b3d529081a",
     "nodes": [
       {
         "node_id": "tests/test_5d_matched_r2.py::test_exhausted_budget_stops_before_spawning",
@@ -2422,6 +2422,41 @@
       },
       {
         "node_id": "tests/test_d01_partial_topology_calibration_runner.py::test_v4c0_native_raw_recount_never_learns",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_d01_partial_topology_confirmation_plan.py::test_v4c1_match_and_no_match_fail_closed",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_d01_partial_topology_confirmation_plan.py::test_v4c1_seed_split_and_frozen_activity_contract",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_d01_partial_topology_confirmation_runner.py::test_v4c1_native_raw_recount_never_learns",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_d01_partial_topology_learning_plan.py::test_v4c2_frozen_followup_and_selection",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_d01_partial_topology_learning_plan.py::test_v4c2_no_cherry_picking_and_silence_distinct",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_d01_partial_topology_learning_runner.py::test_v4c2_guard_receipt_rejects_failure_or_mutation",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_d01_partial_topology_learning_runner.py::test_v4c2_native_sentinel_and_recount",
         "outcome": "passed",
         "skip_reason": ""
       },
@@ -6642,6 +6677,16 @@
       },
       {
         "node_id": "tests/test_hidden_coincidence_engineering.py::test_single_rail_does_not_activate_coincidence_group",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_hom_synaptic_scaling_runner.py::test_build_native_graph",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_hom_synaptic_scaling_runner.py::test_paired_statistics_known_fixture",
         "outcome": "passed",
         "skip_reason": ""
       },
@@ -14806,6 +14851,26 @@
         "skip_reason": ""
       },
       {
+        "node_id": "tests/test_synaptic_scaling.py::test_factor_brackets_target",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_synaptic_scaling.py::test_invalid_target_cannot_partially_mutate",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_synaptic_scaling.py::test_native_weight_only_and_fixed_control",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_synaptic_scaling.py::test_protocol_is_unexecuted_and_matched",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
         "node_id": "tests/test_temporal.py::test_invalid_temporal_memory_limits_are_rejected[kwargs0]",
         "outcome": "passed",
         "skip_reason": ""
@@ -14837,6 +14902,21 @@
       },
       {
         "node_id": "tests/test_temporal.py::test_temporal_comparison_preserves_missing_reference_and_real_zero",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_tier50_cpu_latency.py::test_tier50_exact_deadline_metrics",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_tier50_cpu_latency.py::test_tier50_matrix_fail_closed",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_tier50_cpu_latency.py::test_tier50_native_tiny_fixture_no_skips",
         "outcome": "passed",
         "skip_reason": ""
       },
@@ -15417,7 +15497,7 @@
       }
     ]
   },
-  "node_receipt_sha256": "b98c7b811295b06919a4b2eb504c8e8a96e893570478f6c2909346b5d368a418",
+  "node_receipt_sha256": "54d579ea433a6686624228ec4f0669fa1ecfc76813a2d0758e3cb7daaffb1de9",
   "source_files": {
     "src/__init__.py": "d4338ff560ef4f0b3c7ef71a523cb7ed096448286b8643966ec94af43b8ffb6e",
     "src/acceleration/__init__.py": "9d5d763130bcdf7508bcc01ca025dd7f25d3f06501a6a6d4b76f52bb0f4eddf2",
@@ -15698,6 +15778,7 @@
     "src/homeostasis/pan_parity_contract.py": "3c44aaee3994a1bc3c2a9a000aeee69a5c904335d7ab689089916e9021a70f1b",
     "src/homeostasis/pan_wave5b_preflight.py": "5f45a76d90097ed81cbb36b66cbf3faec9c40f60b1a91fb700cd9e87f5099721",
     "src/homeostasis/signals.py": "1f451e02de63da67d89a706d304b1e245c79a03319f91da32b0f6d0bf4e3acbd",
+    "src/homeostasis/synaptic_scaling.py": "07acbe72b0a513efb548444b535b7e352239c0865231ed7b85a10a14a1594a24",
     "src/identity.py": "e4fd0a8a51ec7cd95cf6ac91ab3dab22c38fb9eaf3f5f29f3da5406a665aaec6",
     "src/knowledge/__init__.py": "8a7e415f13943d2c74231e0ec99f098475c4b2da1e950b03ec2004c5b046587f",
     "src/knowledge/intake.py": "ba49746f7d7c4c6a743b92175e8987892a7ffa965dc07e68495a33566fddea53",
@@ -15865,6 +15946,10 @@
     "src/research/d01_native_runner.py": "f7e7039172e29baa2cb9e9eeb34471a6a27ec6d995d23012ee346ec388a917fd",
     "src/research/d01_partial_topology_calibration_plan.py": "90f1da0c93c21c6ea4f326d1e01bcbe13a4bbe43a1d5a4f05ad9791f5d926355",
     "src/research/d01_partial_topology_calibration_runner.py": "02733350ccf1f7574eca46b5064b98df52bf7ca50088859527100dd664a83e60",
+    "src/research/d01_partial_topology_confirmation_plan.py": "676ce9d2375e8dffe1246109000260ced8bbf9d3c9af305af9d4f3e465a8aacb",
+    "src/research/d01_partial_topology_confirmation_runner.py": "0cb0354a2acf071ad6b1ba15252894e66ab260eeffabf52bb25a30e6df588717",
+    "src/research/d01_partial_topology_learning_plan.py": "f8b818fcd471fd6b6cf16e29d3ace3755269e068f3d2cedd29105528fb732cc7",
+    "src/research/d01_partial_topology_learning_runner.py": "03156a2841b2407ee0e58f7a2d19ccb259fe8784955643014ca0706eadbf27af",
     "src/research/d01_readout_recruitment_plan.py": "0182b5523f42533abf08fe83421fd37b682b49d694897142284393db96a6c661",
     "src/research/d01_readout_recruitment_runner.py": "66efd90f98d9a09fed2fe874153c93ec57a40065199eab7e6b6a3c85b1491806",
     "src/research/d01_topology_calibration_plan.py": "b754ad0607b8091e7d2a870947ded7c34af4a2359eac86e86e825e1336a4284b",
@@ -15894,6 +15979,8 @@
     "src/research/gen001_v2_plan.py": "9ef8e6741ebe8a32c99187d40a6e604ccac42f06cb521dd7b377a33073363b83",
     "src/research/gen16_confirmation.py": "4030604c825e6851cf1694ea5764f1a4232dc4d6539587d63363534058d35008",
     "src/research/generalization_episode_v2.py": "033611d011b0fe7b2b03952395f7ce1d589da2c929b203b1d59293315baa4ed6",
+    "src/research/hom_synaptic_scaling_plan.py": "32eb63fe6597b21db65ad7f7e25ae7ce605a5a6caabd1943fbf5cd45c8fe952b",
+    "src/research/hom_synaptic_scaling_runner.py": "7f43b88bac6a9ef294a69f55ced323388ba33032bff97919f15d456236d32fb2",
     "src/research/literature_registry.py": "c2a311a9a7d2e8a6660dae24847e77b2d0d8272fe7b26562108e7520480304f5",
     "src/research/meta_system.py": "969cb19019366e3e843ce89e26d664283ef9d72cc8b4897cd32c9f5e5b7d99d8",
     "src/research/network_probe.py": "6fff43d0b162a2ada352e47c266abd8720012269518fb3e5acf26504d24bbbf9",
@@ -15913,6 +16000,8 @@
     "src/research/stdp_pair_experiment.py": "93eb791e2d0c692efec5b36edbc5c7280362d67119da2da9550696e774a3ad66",
     "src/research/stdp_pair_timing.py": "e522aba94e2a3a6347a5f7fc0907ba141f7d487a8ea8aae7d32208c75db9531b",
     "src/research/temporal.py": "21dd152a8112bcca8d7b21587ed96e139b4f955c2089a93d40d73311509c42bb",
+    "src/research/tier50_cpu_latency_plan.py": "31cfc0c906dd448c84b7b1b059a2eec1dcf954e2c1fce30bd1c17808c58ab30e",
+    "src/research/tier50_cpu_latency_runner.py": "92f406f333298dbb4d4bf430f3ddf0690e4d6f68d51a054fb94b24c5a2d11714",
     "src/research/workflow_recovery.py": "2cd3e160210875fb71e1dbef626e215ec4767d477c9b496fa65f50acdab5b462",
     "src/research_assistant/__init__.py": "0fbd2d2a6ea0108b3cf755c7722ff80c42e5899a0484fcfe5db61823b2694c8b",
     "src/research_assistant/advisor.py": "33790c9b44c39613af3588cb06e66b485787e639ee27fb3a1ab60643080b54c9",
@@ -16128,6 +16217,10 @@
     "tests/test_d01_native_runner.py": "4e750c8d8973e51389eefba16ea92d3cf944e3d5ef5d345128972dd05d471705",
     "tests/test_d01_partial_topology_calibration_plan.py": "7cbd71f79efa2a865e3859739abbb5b3a28a7b450a6af8cc486d79aa740c0867",
     "tests/test_d01_partial_topology_calibration_runner.py": "86172bfd6e0374dbaaab63dca5e26d247371b140af8b5fd0e522035ec30e30a4",
+    "tests/test_d01_partial_topology_confirmation_plan.py": "390c6598891059b50990b04049fd6502d71a8c1cb0814a5ed0fbf4388dc9cc7b",
+    "tests/test_d01_partial_topology_confirmation_runner.py": "5740e00933929a759356ad6ea13f2f4238fa089bdef627540ed70f7bfa2b4b8b",
+    "tests/test_d01_partial_topology_learning_plan.py": "81eafa413a8bde14e14d29c908e884291ea2c5aaecb1d6aad223fd57a1caf45e",
+    "tests/test_d01_partial_topology_learning_runner.py": "db4e8822b0df9da93be94ed439889686f4d89d74b340b390bfa1ab15cc91defb",
     "tests/test_d01_readout_recruitment_plan.py": "76afa78514f1ff2c00ca362efa6e959ae65d6024858a7195a9d658360c8c1e45",
     "tests/test_d01_readout_recruitment_runner.py": "7e81ad7bb7fb86af9a8b0da7ca6a9502b7ce266d024b272731c4787242c9362a",
     "tests/test_d01_topology_calibration_plan.py": "f0381a46156076d51a3d9106e5dea1ad8bc07a8bc1ef99bca046cbcfe75af039",
@@ -16234,6 +16327,7 @@
     "tests/test_golden_chain.py": "e6beaefb0fb66b6dc6e670b8309a43f7ab91b33641cc3e7baec2f5a61b19acf0",
     "tests/test_heatmap.py": "d6ed96dafc9cde4f7e8612ff57c58786681cfb613dff121117ad3c365a87ce2c",
     "tests/test_hidden_coincidence_engineering.py": "e3b492d02b41e4a1fa44591fd370498bc57acfeed18f278cec0fcf33aedd3414",
+    "tests/test_hom_synaptic_scaling_runner.py": "9d56f4172c1c217459b283c6965e04f7b82c3417d9b4e4da3114086122982073",
     "tests/test_homeostasis_engine.py": "eed0e6c93e4e2920a6a41411c7b5789bc6308ca677ed35e8085d8aa870a25055",
     "tests/test_incremental_storage_hot_path.py": "afcfde8ce16d0d27799d2c4ea0e48685cd5c6513e5e31cca1436204070b500eb",
     "tests/test_integration_audit_regressions.py": "a4659905de4b4271c425773d90c939c3d88e2aa69aa36ad28da68f353617006b",
@@ -16433,7 +16527,9 @@
     "tests/test_sustained_stability_protocol.py": "4bc8876a9b0f7f5583e1b0303df089d19c973dd914f1137b1e9b18b0958d6c38",
     "tests/test_sustained_stability_v2_contract.py": "d9d45643207e81a562ab8a44eff2c04a62bcd99d0bca7af569097988a444ff68",
     "tests/test_synapse_primitive.py": "ccc810d965ceb7f90816c254d08d7eaad5707014d6b19548616a5bc5516915ec",
+    "tests/test_synaptic_scaling.py": "090418ef86fe5c9a311f5c7a36806036c5c74c9c1dd9ffdb5acbd618792833af",
     "tests/test_temporal.py": "628d030db4714db062509854299e39fa3ca86b75291be19c183f904d61032b8c",
+    "tests/test_tier50_cpu_latency.py": "0cb17e4588f254e31beba8bad427b9d3f87d00509b151401a8fbace0853d2694",
     "tests/test_v06_contract.py": "823df6eb401479759e987b12c41f379f9385338cf86f141f8596c1e13afd6b92",
     "tests/test_v06_pause_resume_identity.py": "cc80510ec427aae101a1b64550ddd9967d1b2b86d671504a4650248d9cec7783",
     "tests/test_verification_ci_provenance.py": "df77d9a9c118187a30d1ab984004414d69f771b52063eaba9f83f162a3644c6f",
