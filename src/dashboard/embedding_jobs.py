@@ -109,7 +109,9 @@ def run_embedding_job(
     if random_state < 0:
         raise EmbeddingJobError("random_state must be non-negative")
 
+    sample_tick_start = getattr(network, "current_tick", None)
     neuron_ids, features = _features(network, max_points)
+    sample_tick_end = getattr(network, "current_tick", None)
     if len(neuron_ids) < 3:
         raise EmbeddingJobError("At least three neurons are required for analysis.")
     input_digest = _input_digest(neuron_ids, features)
@@ -235,7 +237,11 @@ def run_embedding_job(
             "source": "live_runtime",
             "neuron_count": len(neuron_ids),
             "input_digest": input_digest,
-            "network_tick": int(getattr(network, "current_tick", 0)),
+            "network_tick": (
+                sample_tick_start if sample_tick_start == sample_tick_end else None
+            ),
+            "sample_tick_start": sample_tick_start,
+            "sample_tick_end": sample_tick_end,
             "feature_columns": [
                 "D1",
                 "D2",

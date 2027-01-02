@@ -2,8 +2,7 @@
  *
  * Scientific, bounded replacement for the legacy nested 5D projection.
  * Default path: deterministic backend sampling + client-side PCA on N x 5.
- * Heavy non-linear embeddings remain visibly unavailable until a dedicated,
- * provenance-bound backend job contract exists.
+ * Nonlinear embeddings and KMeans are explicit provenance-bound backend jobs.
  */
 "use strict";
 
@@ -23,6 +22,11 @@ const viewerState = {
   screenPoints: [],
   three: null,
   sourceTick: null,
+  tickStart: null,
+  tickEnd: null,
+  renderedMethod: null,
+  renderedRequest: null,
+  requestGeneration: 0,
   sourceName: "unknown",
   analysisJobId: null,
   inputDigest: null,
@@ -88,7 +92,7 @@ function createViewer() {
   section.innerHTML = `
     <header class="nmv-head">
       <div><span class="workspace-kicker">NETWORK WORKBENCH · DIMENSIONALITY REDUCTION</span><h2>Neuron Model Viewer</h2><p>Deterministisch gesampelte reale 5D-Neuronen. PCA läuft lokal auf einer 5×5-Kovarianzmatrix; keine verschachtelten Würfel und kein permanentes Re-Rendering.</p></div>
-      <span class="nmv-badge" id="nmv-method-badge">PCA · implemented</span>
+      <span class="nmv-badge" id="nmv-method-badge">Noch kein Ergebnis</span>
     </header>
     <div class="nmv-toolbar">
       <label>Projektionsmodus<select id="nmv-method"><option value="pca">PCA · schnell</option><option value="tsne">t-SNE · Backend job</option><option value="umap">UMAP · Backend job</option><option value="cluster_export">Clusterexport · Backend job</option></select></label>
@@ -98,7 +102,7 @@ function createViewer() {
       <button id="nmv-refresh" type="button">↻ Neu berechnen</button>
     </div>
     <nav class="nmv-view-tabs" aria-label="Neuron Model Viewer views">
-      <button class="active" data-nmv-view="projection" type="button">PCA-Projektion</button>
+      <button class="active" data-nmv-view="projection" type="button">Projektion</button>
       <button data-nmv-view="correlation" type="button">Korrelations-Heatmap</button>
       <button data-nmv-view="parallel" type="button">Parallele Koordinaten</button>
     </nav>
@@ -106,17 +110,18 @@ function createViewer() {
       <canvas id="nmv-canvas" width="1100" height="520" aria-label="Neuron projection"></canvas>
       <div id="nmv-three" class="nmv-three-mount" hidden></div>
       <div id="nmv-tooltip" class="nmv-tooltip" hidden></div>
-      <div class="nmv-legend">Aktivität <i></i></div>
+      <div class="nmv-legend">Spike-Counter · kumulativ <i></i></div>
     </div>
     <footer class="nmv-footer">
       <div class="nmv-stat"><span>Erklärte Varianz</span><strong id="nmv-variance">—</strong></div>
       <div class="nmv-stat"><span>Cluster-Kennzahl</span><strong id="nmv-clusters">—</strong></div>
       <div class="nmv-stat"><span>Verbindungsdichte</span><strong id="nmv-density">—</strong></div>
       <div class="nmv-stat"><span>Backend / Status</span><strong id="nmv-status">bereit · manuell</strong></div>
-      <div class="nmv-stat"><span>Runtime-Tick / Sample</span><strong id="nmv-source-meta">unknown</strong></div>
-      <div class="nmv-stat"><span>Analysis Job / Input Digest</span><strong id="nmv-job-meta">client PCA · no job</strong></div>
+      <div class="nmv-stat"><span>Runtime-Tick / Sample (dargestellt)</span><strong id="nmv-source-meta">unknown</strong></div>
+      <div class="nmv-stat"><span>Gewählte Parameter (nächste Berechnung)</span><strong id="nmv-request-meta">—</strong></div>
+      <div class="nmv-stat"><span>Analysis Job / Input Digest</span><strong id="nmv-job-meta">noch kein Ergebnis</strong></div>
       <div class="nmv-stat"><span>JSON / CSV Artefakte</span><strong id="nmv-artifacts">—</strong></div>
-      <div class="nmv-stat"><span>Per-neuron Hz</span><strong class="nmv-pending">Not implemented yet · Farbe nutzt Activity-Proxy</strong></div>
+      <div class="nmv-stat"><span>Per-neuron Hz</span><strong class="nmv-pending">Noch kein gebundenes Messfenster</strong></div>
       <div class="nmv-stat"><span>Profil-Cache</span><strong class="nmv-pending">Not implemented yet</strong></div>
     </footer>`;
   legacy.parentElement.insertBefore(section, legacy);
@@ -129,20 +134,24 @@ function createViewer() {
 
 function bindViewer() {
   byId("nmv-refresh")?.addEventListener("click", refreshViewer);
-  byId("nmv-method")?.addEventListener("change", refreshViewer);
+  byId("nmv-method")?.addEventListener("change", updateRequestedStats);
   byId("nmv-sample")?.addEventListener("change", (event) => {
     viewerState.sampleCount = number(event.target.value, 500);
+    updateRequestedStats();
   });
   byId("nmv-dim")?.addEventListener("change", (event) => {
     viewerState.targetDimensions = number(event.target.value, 2);
+    updateRequestedStats();
     renderCurrentView();
   });
   byId("nmv-interval")?.addEventListener("change", (event) => {
     if (viewerState.timer) clearInterval(viewerState.timer);
     viewerState.timer = null;
     const ms = number(event.target.value, 0);
-    if (ms > 0) viewerState.timer = setInterval(refreshViewer, ms);
-    setText("nmv-status", ms ? `auto · ${ms / 1000}s` : "bereit · manuell");
+    if (ms > 0) viewerState.timer = setInterval(() => {
+      if (byId("nmv-method")?.value === "pca" && !document.hidden && !byId("neuron-model-viewer")?.closest("[hidden]")) refreshViewer();
+    }, ms);
+    updateRequestedStats();
   });
   document.querySelector(".nmv-view-tabs")?.addEventListener("click", (event) => {
     const button = event.target.closest("[data-nmv-view]");
@@ -162,23 +171,51 @@ async function fetchJson(url) {
   return response.json();
 }
 
+const methodLabel = method => ({pca: "PCA", tsne: "t-SNE", umap: "UMAP", cluster_export: "KMeans (D1/D2)"})[method] || "unbekannt";
+
+function updateRequestedStats() {
+  const method = byId("nmv-method")?.value || "pca";
+  const sample = byId("nmv-sample")?.value || "500";
+  const dimensions = byId("nmv-dim")?.value || "2";
+  const interval = byId("nmv-interval")?.value || "0";
+  const differs = !viewerState.renderedRequest || method !== viewerState.renderedMethod ||
+    Number(sample) !== viewerState.renderedRequest.sample;
+  setText("nmv-request-meta", `${methodLabel(method)} · max. ${sample} · ${dimensions}D${differs ? " · neu berechnen" : ""}${method !== "pca" && interval !== "0" ? " · Backend nur manuell" : ""}`);
+}
+
+function setTickMetadata(source) {
+  viewerState.sourceTick = source?.network_tick ?? source?.tick ?? null;
+  viewerState.tickStart = source?.sample_tick_start ?? null;
+  viewerState.tickEnd = source?.sample_tick_end ?? null;
+}
+
+function renderedAxes() {
+  return ({pca: ["PC1","PC2"], tsne: ["t-SNE 1","t-SNE 2"], umap: ["UMAP 1","UMAP 2"],
+    cluster_export: ["D1","D2"]})[viewerState.renderedMethod] || ["?", "?"];
+}
+
 async function refreshViewer() {
   const method = byId("nmv-method")?.value || "pca";
+  const limit = number(byId("nmv-sample")?.value, 500);
+  const request = ++viewerState.requestGeneration;
+  updateRequestedStats();
   setText("nmv-status", method === "pca" ? "lade reale 5D-Stichprobe …" : `${method} · starte provenance-bound Backend-Job …`);
   try {
     if (method !== "pca") {
-      await refreshFromAnalysisJob(method);
+      await refreshFromAnalysisJob(method, limit, request);
       return;
     }
-    const limit = viewerState.sampleCount;
     const [projection, synapses] = await Promise.all([
       fetchJson(`/api/network/projection?limit=${limit}&mode=activity`),
       fetchJson(`/api/network/synapses?limit=${MAX_DENSITY_SYNAPSES}&offset=0`).catch(() => null),
     ]);
-    viewerState.points = (projection.points || []).map((point) => ({
+    if (request !== viewerState.requestGeneration) return;
+    if (!Array.isArray(projection.points)) throw Error("Keine Stichprobe geliefert");
+    if (projection.points.some(point => ![point.x, point.y, point.z, point.d4, point.d5].every(Number.isFinite))) throw Error("Ungültige Koordinaten");
+    viewerState.points = projection.points.map((point) => ({
       id: point.neuron_id,
       coords: [point.x, point.y, point.z, point.d4, point.d5].map((v) => number(v)),
-      activity: number(point.value),
+      activity: Number.isFinite(point.value) ? point.value : null,
       input: Boolean(point.is_input),
       output: Boolean(point.is_output),
       degree: null,
@@ -188,8 +225,10 @@ async function refreshViewer() {
     viewerState.projected = pca.projected;
     viewerState.eigenvalues = pca.eigenvalues;
     viewerState.explained = pca.explained;
-    viewerState.sourceTick = projection.tick ?? projection.network_tick ?? null;
-    viewerState.sourceName = projection.source || "live_runtime";
+    setTickMetadata(projection);
+    viewerState.sourceName = projection.source || "unknown";
+    viewerState.renderedMethod = "pca";
+    viewerState.renderedRequest = {sample: limit};
     viewerState.analysisJobId = null; viewerState.inputDigest = null; viewerState.artifacts = null;
     const used = viewerState.targetDimensions === 3 ? 3 : 2;
     const explained = viewerState.explained.slice(0, used).reduce((a, b) => a + b, 0) * 100;
@@ -200,9 +239,10 @@ async function refreshViewer() {
     updateProvenanceStats();
     renderCurrentView();
   } catch (error) {
-    viewerState.points = []; viewerState.projected = [];
+    if (request !== viewerState.requestGeneration) return;
     setText("nmv-status", `nicht verfügbar · ${error.message}`);
-    renderEmpty(`Neuron Model Viewer kann die Live-Daten nicht lesen: ${error.message}`);
+    if (viewerState.renderedMethod) setText("nmv-status", `Neue Berechnung nicht verfügbar · letztes Ergebnis bleibt: ${error.message}`);
+    if (!viewerState.renderedMethod) renderEmpty(`Neuron Model Viewer kann die Live-Daten nicht lesen: ${error.message}`);
   }
 }
 
@@ -213,33 +253,43 @@ async function postAnalysisJob(body) {
   return payload.job || payload;
 }
 
-async function refreshFromAnalysisJob(method) {
-  const job = await postAnalysisJob({ method, random_state:42, max_points:viewerState.sampleCount, perplexity:2, n_neighbors:2, n_clusters:2 });
-  const rows = Array.isArray(job.rows) ? job.rows : [];
+async function refreshFromAnalysisJob(method, limit, request) {
+  const job = await postAnalysisJob({ method, random_state:42, max_points:limit, perplexity:2, n_neighbors:2, n_clusters:2 });
+  if (request !== viewerState.requestGeneration) return;
+  if (job.status !== "completed" || job.method !== method || !Array.isArray(job.rows) || job.rows.some(row => row.method !== method || ![row.x,row.y,row.d1,row.d2,row.d3,row.d4,row.d5].every(Number.isFinite))) throw Error("Analysevertrag oder Methode stimmt nicht");
+  const rows = job.rows;
+  if (method === "cluster_export" && rows.some(row => row.x !== row.d1 || row.y !== row.d2)) throw Error("KMeans-Koordinaten D1/D2 stimmen nicht");
   viewerState.points = rows.map((row) => ({
     id: row.neuron_id,
     coords: [row.d1,row.d2,row.d3,row.d4,row.d5].map((v) => number(v)),
-    activity: number(row.spike_counter, number(row.v)),
+    activity: Number.isFinite(row.spike_counter) ? row.spike_counter : null,
+    cluster: row.cluster ?? null,
     input: row.io_role === "input" || row.io_role === "input_output",
     output: row.io_role === "output" || row.io_role === "input_output",
     degree: null,
   }));
   viewerState.projected = rows.map((row) => [number(row.x), number(row.y), 0]);
   viewerState.eigenvalues = []; viewerState.explained = []; viewerState.densityComplete = false;
-  viewerState.sourceTick = job.input?.network_tick ?? null; viewerState.sourceName = job.input?.source || "live_runtime";
+  setTickMetadata(job.input); viewerState.sourceName = job.input?.source || "unknown";
+  viewerState.renderedMethod = job.method; viewerState.renderedRequest = {sample: limit};
   viewerState.analysisJobId = job.job_id || null; viewerState.inputDigest = job.input?.input_digest || null; viewerState.artifacts = job.artifacts || null;
   setText("nmv-variance", method === "cluster_export" ? "n/a · Clusterexport" : "n/a · nichtlineare Projektion");
   const labels = new Set(rows.map((row) => row.cluster).filter((value) => value !== null && value !== undefined));
   setText("nmv-clusters", labels.size ? `${labels.size} Cluster` : "— · keine Clusterlabels");
   setText("nmv-density", "nicht Teil des Analysis-Jobs");
   setText("nmv-status", `${method} · completed · ${rows.length} Punkte · scientific_evidence=false`);
-  setText("nmv-method-badge", `${method} · backend job`); updateProvenanceStats(); renderCurrentView();
+  setText("nmv-method-badge", `${methodLabel(job.method)} · backend job · 2D`); updateProvenanceStats(); renderCurrentView();
 }
 
 function updateProvenanceStats() {
-  setText("nmv-source-meta", `${viewerState.sourceName} · tick ${viewerState.sourceTick ?? "unknown"} · sample ${viewerState.points.length}`);
-  setText("nmv-job-meta", viewerState.analysisJobId ? `${viewerState.analysisJobId} · ${viewerState.inputDigest || "digest unknown"}` : "client PCA · no backend job");
+  const tick = viewerState.sourceTick !== null ? String(viewerState.sourceTick) :
+    viewerState.tickStart !== null && viewerState.tickEnd !== null ? `${viewerState.tickStart}–${viewerState.tickEnd} (Erfassungsspanne)` : "unbekannt";
+  setText("nmv-source-meta", `${viewerState.sourceName} · tick ${tick} · sample ${viewerState.points.length}`);
+  byId("nmv-source-meta").title = "Tick vor/nach Stichprobenerfassung, kein atomarer Snapshot und kein Tick des späteren Analyseabschlusses.";
+  updateRequestedStats();
+  setText("nmv-job-meta", viewerState.analysisJobId ? `${viewerState.analysisJobId} · ${viewerState.inputDigest || "digest unknown"}` : viewerState.renderedMethod === "pca" ? "client PCA · no backend job" : "Backend-Job-ID nicht verfügbar");
   setText("nmv-artifacts", viewerState.artifacts ? `JSON ${viewerState.artifacts.json || "—"} · CSV ${viewerState.artifacts.csv || "—"}` : "—");
+  window.MHRNFunctionalCompletion?.refreshViewerRates?.();
 }
 
 function applyDensity(payload) {
@@ -317,12 +367,18 @@ function jacobiEigen(matrix) {
 
 function renderCurrentView() {
   if (!viewerState.points.length) return renderEmpty("Keine Neuronendaten verfügbar.");
+  const dims = viewerState.renderedMethod === "pca" ? viewerState.targetDimensions : 2;
+  setText("nmv-method-badge", `${methodLabel(viewerState.renderedMethod)} · ${viewerState.renderedMethod === "pca" ? "Client" : "Backend"} · ${dims}D`);
+  if (viewerState.renderedMethod === "pca") {
+    const explained = viewerState.explained.slice(0, dims).reduce((a,b) => a+b, 0)*100;
+    setText("nmv-variance", viewerState.points.length > 1 ? `PC1-PC${dims}: ${explained.toFixed(1)} %` : "—");
+  }
   destroyThree();
   byId("nmv-canvas").hidden = false;
   byId("nmv-three").hidden = true;
-  if (viewerState.view === "correlation") return drawCorrelation();
-  if (viewerState.view === "parallel") return drawParallelCoordinates();
-  if (viewerState.targetDimensions === 3) return drawThreeProjection();
+  if (viewerState.view === "correlation") {byId("nmv-canvas").setAttribute("aria-label", "Pearson-Korrelation kanonischer D1–D5 Koordinaten"); return drawCorrelation();}
+  if (viewerState.view === "parallel") {byId("nmv-canvas").setAttribute("aria-label", "Parallele kanonische D1–D5 Koordinaten"); return drawParallelCoordinates();}
+  if (viewerState.targetDimensions === 3 && viewerState.renderedMethod === "pca") return drawThreeProjection();
   return drawTwoDimensionalProjection();
 }
 
@@ -334,10 +390,11 @@ function canvasContext() {
 }
 
 function activityDomain() {
-  const values = viewerState.points.map((point) => point.activity);
+  const values = viewerState.points.map((point) => point.activity).filter(Number.isFinite);
   return [Math.min(...values), Math.max(...values)];
 }
 function activityColor(value, min, max) {
+  if (!Number.isFinite(value)) return "hsl(0,0%,55%)";
   const t = max > min ? clamp((value - min) / (max - min)) : 0;
   const hue = 210 - 200 * t;
   return `hsl(${hue},82%,${42 + 10*t}%)`;
@@ -368,7 +425,8 @@ function drawTwoDimensionalProjection() {
     viewerState.screenPoints.push({ x, y, radius: radius + 5, index });
   });
   ctx.fillStyle = "rgba(205,220,230,.72)"; ctx.font = "12px ui-monospace,monospace";
-  ctx.fillText("PC1", canvas.width - 66, canvas.height - 14); ctx.fillText("PC2", 10, 25);
+  const [xAxis, yAxis] = renderedAxes(); ctx.fillText(xAxis, canvas.width - 90, canvas.height - 14); ctx.fillText(yAxis, 10, 25);
+  canvas.setAttribute("aria-label", `${methodLabel(viewerState.renderedMethod)} · ${xAxis} / ${yAxis} · ${viewerState.points.length} Messpunkte`);
 }
 
 async function drawThreeProjection() {
@@ -443,12 +501,17 @@ function handleCanvasHover(event) {
   if(hit) showTooltip(viewerState.points[hit.index],event.clientX,event.clientY);else hideTooltip();
 }
 function showTooltip(point, clientX, clientY) {
-  const tooltip=byId("nmv-tooltip"); if(!tooltip)return; const stage=tooltip.parentElement.getBoundingClientRect(); tooltip.innerHTML=`<strong>Neuron ${esc(point.id)}</strong><br>5D: [${point.coords.map((v)=>esc(v)).join(", ")}]<br>Aktivität: ${point.activity.toFixed(3)}<br>Verbindungsdichte: ${point.degree == null ? "—" : point.degree}${viewerState.densityComplete ? "" : " (bounded sample)"}<br>Rolle: ${point.input?"Input ":""}${point.output?"Output":"" || "intern"}`; tooltip.style.left=`${clamp(clientX-stage.left+14,8,stage.width-330)}px`;tooltip.style.top=`${clamp(clientY-stage.top+14,8,stage.height-135)}px`;tooltip.hidden=false;
+  const tooltip=byId("nmv-tooltip"); if(!tooltip)return; const stage=tooltip.parentElement.getBoundingClientRect(); tooltip.innerHTML=`<strong>Neuron ${esc(point.id)}</strong><br>5D: [${point.coords.map((v)=>esc(v)).join(", ")}]<br>Spike-Counter: ${Number.isFinite(point.activity) ? point.activity.toFixed(3) : "unbekannt"}<br>${point.cluster != null ? `Cluster: ${esc(point.cluster)}<br>` : ""}Verbindungsdichte: ${point.degree == null ? "—" : point.degree}${viewerState.densityComplete ? "" : " (bounded sample)"}<br>Rolle: ${point.input?"Input ":""}${point.output?"Output":"" || "intern"}`; tooltip.style.left=`${clamp(clientX-stage.left+14,8,stage.width-330)}px`;tooltip.style.top=`${clamp(clientY-stage.top+14,8,stage.height-135)}px`;tooltip.hidden=false;
 }
 function hideTooltip(){const tooltip=byId("nmv-tooltip");if(tooltip)tooltip.hidden=true;}
-function renderEmpty(message){destroyThree();const {canvas,ctx}=canvasContext();ctx.fillStyle="rgba(210,225,235,.68)";ctx.font="15px system-ui,sans-serif";ctx.textAlign="center";ctx.fillText(message,canvas.width/2,canvas.height/2);ctx.textAlign="left";}
+function renderEmpty(message){destroyThree();byId("nmv-canvas").hidden=false;byId("nmv-three").hidden=true;viewerState.screenPoints=[];const {canvas,ctx}=canvasContext();ctx.fillStyle="rgba(210,225,235,.68)";ctx.font="15px system-ui,sans-serif";ctx.textAlign="center";ctx.fillText(message,canvas.width/2,canvas.height/2);ctx.textAlign="left";}
 
 function init() { createViewer(); }
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init, { once:true }); else init();
 
-window.Brain5DNeuronModelViewer = { refresh: refreshViewer, computePca };
+window.Brain5DNeuronModelViewer = {
+  refresh: refreshViewer, computePca, updateRequestedStats,
+  measuredSample: () => ({method: viewerState.renderedMethod, tick: viewerState.sourceTick,
+    tickStart: viewerState.tickStart, tickEnd: viewerState.tickEnd,
+    counters: viewerState.points.map(point => point.activity), source: viewerState.sourceName}),
+};

@@ -128,6 +128,8 @@ class ProjectionPayload:
     sampling_method: str
     mode: str
     source: str
+    sample_tick_start: int | None = None
+    sample_tick_end: int | None = None
 
     def to_json(self) -> dict[str, JSONValue]:
         return {
@@ -138,6 +140,13 @@ class ProjectionPayload:
             "mode": self.mode,
             "source": self.source,
             "label": "Projection of 5D coordinates into 3D",
+            "network_tick": (
+                self.sample_tick_start
+                if self.sample_tick_start == self.sample_tick_end
+                else None
+            ),
+            "sample_tick_start": self.sample_tick_start,
+            "sample_tick_end": self.sample_tick_end,
         }
 
 
@@ -403,6 +412,7 @@ class NetworkInspector:
         net = self.network
         limit = max(1, min(limit, _MAX_PROJECTION_SAMPLES))
 
+        sample_tick_start = getattr(net, "current_tick", None)
         items = list(net.neurons.items())
         total = len(items)
 
@@ -446,4 +456,6 @@ class NetworkInspector:
             sampling_method=method,
             mode=mode,
             source="live_runtime",
+            sample_tick_start=sample_tick_start,
+            sample_tick_end=getattr(net, "current_tick", None),
         )

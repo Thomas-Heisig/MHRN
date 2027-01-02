@@ -20,11 +20,6 @@ async function readJson(url) {
   return payload;
 }
 
-function finite(value) {
-  const parsed = Number(value);
-  return Number.isFinite(parsed) ? parsed : null;
-}
-
 function formatRate(value) {
   if (!Number.isFinite(value)) return "—";
   if (value >= 100) return `${value.toFixed(1)} Hz`;
@@ -92,6 +87,7 @@ function restoreViewerProfile() {
   assign("nmv-interval", profile.interval || "0");
   const view = document.querySelector(`#neuron-model-viewer [data-nmv-view="${CSS.escape(String(profile.view || "projection"))}"]`);
   view?.click();
+  window.Brain5DNeuronModelViewer?.updateRequestedStats?.();
   setProfileStatus("wiederhergestellt · lokal", "Presentation-only Ansichtsprofil aus localStorage wiederhergestellt.");
 }
 
@@ -147,9 +143,9 @@ function ensureViewerCompletion() {
   const legend = viewer.querySelector(".nmv-legend");
   if (legend) {
     const marker = legend.querySelector("i");
-    legend.replaceChildren(document.createTextNode("Feuerrate · kumulativ "));
+    legend.replaceChildren(document.createTextNode("Spike-Counter · kumulativ "));
     if (marker) legend.append(marker);
-    legend.title = "Bei festem Beobachtungsfenster ist die Spike-Counter-Farbskala monoton äquivalent zur kumulativen Feuerrate.";
+    legend.title = "Farbe zeigt den tatsächlich dargestellten Spike-Counter, nicht die Koordinate, Clusterzuordnung oder eine Instantanrate.";
   }
 
   bindViewerProfile(viewer);
@@ -162,38 +158,27 @@ async function refreshNeuronRates() {
   if (!ensureViewerCompletion()) return;
   const output = byId("nmv-rate-summary");
   if (!output) return;
-  const requested = Math.max(1, Math.min(2000, Number(byId("nmv-sample")?.value || 500)));
-
-  try {
-    const [summary, projection] = await Promise.all([
-      readJson("/api/network/summary"),
-      readJson(`/api/network/projection?limit=${requested}&mode=activity`),
-    ]);
-    const tick = finite(summary.current_tick);
-    const dtMs = 1.0; // Reference core invariant: SimulationConfig enforces dt_ms == 1.0.
-    if (tick === null || tick <= 0) {
-      output.textContent = "noch kein Messfenster · Tick 0";
-      output.title = "Eine Feuerrate benötigt ein positives Beobachtungsfenster.";
-      return;
-    }
-    const durationSeconds = tick * dtMs / 1000;
-    const rates = (projection.points || [])
-      .map((point) => finite(point.value))
-      .filter((value) => value !== null)
-      .map((spikeCount) => spikeCount / durationSeconds);
-    if (!rates.length) {
-      output.textContent = "keine Neuronendaten";
-      return;
-    }
-    const mean = rates.reduce((sum, value) => sum + value, 0) / rates.length;
-    output.textContent = `μ ${formatRate(mean)} · ${formatRate(Math.min(...rates))}–${formatRate(Math.max(...rates))} · n=${rates.length}`;
-    output.title = `Kumulative Feuerrate über ${tick.toLocaleString("de-DE")} Ticks (${durationSeconds.toFixed(3)} s). Quelle: Live-Runtime. Kein EVIDENCE-Claim.`;
-  } catch (error) {
-    output.textContent = `nicht verfügbar · ${error.message}`;
-    output.title = "Live-Raten konnten nicht aus den Runtime-Endpunkten berechnet werden.";
+  const sample = window.Brain5DNeuronModelViewer?.measuredSample?.();
+  const tick = sample?.tick;
+  if (!sample?.method || !Number.isSafeInteger(tick) || tick <= 0 ||
+      sample.tickStart !== tick || sample.tickEnd !== tick) {
+    output.textContent = "kein gebundenes positives Messfenster";
+    output.title = "Eine Rate benötigt den Tick derselben dargestellten Stichprobe; bei fehlender oder übergreifender Tick-Spanne keine Berechnung.";
+    return;
   }
+  const dtMs = 1.0; // Reference core invariant: SimulationConfig enforces dt_ms == 1.0.
+  const durationSeconds = tick * dtMs / 1000;
+  const rates = sample.counters.filter(value => Number.isFinite(value) && value >= 0)
+    .map(spikeCount => spikeCount / durationSeconds);
+  if (!rates.length) {
+    output.textContent = "keine Neuronendaten";
+    output.title = "Stichprobe enthält keine beobachteten Spike-Counter.";
+    return;
+  }
+  const mean = rates.reduce((sum, value) => sum + value, 0) / rates.length;
+  output.textContent = `Ø ${formatRate(mean)} · ${formatRate(Math.min(...rates))}–${formatRate(Math.max(...rates))} · n=${rates.length}`;
+  output.title = `Kumulative Feuerrate über ${tick.toLocaleString("de-DE")} Ticks (${durationSeconds.toFixed(3)} s) der dargestellten ${sample.method}-Stichprobe. Keine Instantanrate, kein EVIDENCE-Claim.`;
 }
-
 function feedbackStatus(pipeline, state) {
   if (state?.last_observation_state) return ["observation received", `Rückkopplung gemessen: ${state.last_observation_state}`];
   const stage = pipeline?.stages?.feedback;
@@ -269,6 +254,7 @@ export function initFunctionalCompletion() {
       void visibleRates();
       void visibleFeedback();
     },
+    refreshViewerRates: visibleRates,
     viewerProfileKey: VIEWER_PROFILE_KEY,
   };
 }

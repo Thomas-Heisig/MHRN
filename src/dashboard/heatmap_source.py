@@ -8,6 +8,7 @@ and lazy projection for efficient visualization of structural data.
 from __future__ import annotations
 
 from dataclasses import dataclass
+from datetime import datetime, timezone
 from pathlib import Path
 
 from src.storage.b5d import B5DReader
@@ -84,6 +85,8 @@ class SnapshotEntry:
 
     name: str
     size_bytes: int
+    tick: int | None = None
+    created_at: str | None = None
 
     def __post_init__(self) -> None:
         """Validate snapshot entry data."""
@@ -94,7 +97,30 @@ class SnapshotEntry:
 
     def to_json(self) -> dict[str, JSONValue]:
         """Return JSON-ready snapshot metadata."""
-        return {"name": self.name, "size_bytes": self.size_bytes}
+        return {
+            "name": self.name,
+            "size_bytes": self.size_bytes,
+            "tick": self.tick,
+            "created_at": self.created_at,
+            "metadata_source": "B5D header" if self.tick is not None else "unavailable",
+        }
+
+    @classmethod
+    def from_path(cls, path: Path) -> SnapshotEntry:
+        """Read file size and real B5D header metadata, not filename/date guesses."""
+        size = path.stat().st_size
+        try:
+            with B5DReader(path) as reader:
+                tick = reader.header.snapshot_tick
+                seconds, nanoseconds = divmod(reader.header.created_ns, 1_000_000_000)
+                created = (
+                    datetime.fromtimestamp(seconds, tz=timezone.utc)
+                    .replace(microsecond=nanoseconds // 1000)
+                    .isoformat()
+                )
+        except (OSError, ValueError, OverflowError):
+            return cls(path.name, size)
+        return cls(path.name, size, tick, created)
 
 
 # ============================================================================
@@ -156,7 +182,7 @@ class SnapshotHeatmapSource:
                 continue
 
             try:
-                entries.append(SnapshotEntry(path.name, path.stat().st_size))
+                entries.append(SnapshotEntry.from_path(path))
             except (OSError, ValueError):
                 # Skip files that cannot be read
                 continue
@@ -284,7 +310,7 @@ class SnapshotHeatmapSource:
             FileNotFoundError: If the snapshot file does not exist.
         """
         snapshot = self._resolve_snapshot(snapshot_name)
-        return SnapshotEntry(snapshot.name, snapshot.stat().st_size)
+        return SnapshotEntry.from_path(snapshot)
 
 
 # ============================================================================

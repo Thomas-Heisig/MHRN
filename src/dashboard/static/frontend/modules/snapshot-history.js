@@ -3,6 +3,7 @@ import { visiblePoll } from "../core/polling-governor.js";
 import { apiGet } from "../core/api.js";
 
 let refreshTimer = null;
+let selectedSnapshotName = null;
 
 function escapeHtml(s) {
   const div = document.createElement("div");
@@ -23,7 +24,7 @@ function ensurePanel() {
       <div>
         <span class="workspace-kicker">SNAPSHOT-ARCHIV</span>
         <h2>Snapshot-Historie</h2>
-        <p>Gespeicherte Snapshots auswählen, laden und vergleichen.</p>
+        <p>Gespeicherte Snapshots und ihre B5D-Header prüfen. Die Auswahl hier ändert den aktiven Snapshot nicht.</p>
       </div>
       <span id="snapshot-history-count" class="maturity-state pending">lade …</span>
     </header>
@@ -70,23 +71,24 @@ function renderSnapshots(data) {
   }
   if (count) count.textContent = `${snapshots.length} Snapshot(s)`;
   if (status) status.textContent = `${snapshots.length} Einträge`;
-  el.innerHTML = snapshots.map((s, index) => {
-    const id = s.id || s.snapshot_id || `#${index + 1}`;
+  el.innerHTML = snapshots.map((s) => {
+    const id = s.name ?? s.id ?? s.snapshot_id ?? null;
     const tick = s.tick ?? "—";
     const created = s.created_at || s.date || "—";
-    const size = s.size || "—";
+    const size = Number.isSafeInteger(s.size_bytes) && s.size_bytes >= 0 ? `${s.size_bytes.toLocaleString("de-DE")} Bytes` : "—";
     return `<tr>
-      <td><code>${escapeHtml(id)}</code></td>
-      <td>${tick}</td>
+      <td><code>${escapeHtml(id ?? "Unbekannt")}</code></td>
+      <td>${escapeHtml(tick)}</td>
       <td>${escapeHtml(created)}</td>
       <td>${escapeHtml(size)}</td>
-      <td><button type="button" class="btn-small" data-snapshot-id="${escapeHtml(id)}" title="Snapshot ${escapeHtml(id)} auswählen">Auswählen</button></td>
+      <td><button type="button" class="btn-small" data-snapshot-id="${id === null ? "" : encodeURIComponent(id)}" ${id === null ? "disabled" : ""} title="Snapshot-Metadaten auswählen">Auswählen</button></td>
     </tr>`;
   }).join("");
   // Click handler for selection
   el.querySelectorAll("[data-snapshot-id]").forEach((btn) => {
-    btn.addEventListener("click", () => selectSnapshot(btn.dataset.snapshotId, snapshots));
+    btn.addEventListener("click", () => selectSnapshot(decodeURIComponent(btn.dataset.snapshotId), snapshots));
   });
+  if (selectedSnapshotName !== null) selectSnapshot(selectedSnapshotName, snapshots);
 }
 
 function selectSnapshot(id, allSnapshots) {
@@ -94,21 +96,23 @@ function selectSnapshot(id, allSnapshots) {
   const body = document.getElementById("snapshot-history-detail-body");
   const status = document.getElementById("snapshot-history-status");
   if (!detail || !body) return;
-  const snapshot = allSnapshots.find((s) => (s.id || s.snapshot_id) === id);
+  const snapshot = allSnapshots.find((s) => (s.name ?? s.id ?? s.snapshot_id) === id);
   if (!snapshot) {
+    selectedSnapshotName = null;
     body.innerHTML = "<p>Snapshot nicht gefunden.</p>";
     detail.hidden = false;
     return;
   }
+  selectedSnapshotName = id;
   if (status) status.textContent = `Ausgewählt: ${id}`;
   // Mark selected row
   document.querySelectorAll("#snapshot-history-body tr").forEach((row) => row.classList.remove("selected"));
-  const btn = document.querySelector(`[data-snapshot-id="${CSS.escape(id)}"]`);
+  const btn = document.querySelector(`[data-snapshot-id="${CSS.escape(encodeURIComponent(id))}"]`);
   if (btn) btn.closest("tr")?.classList.add("selected");
   // Show details
   body.innerHTML = `<dl class="snapshot-detail-grid">
-    ${Object.entries(snapshot).filter(([, v]) => v !== null && v !== undefined).map(([k, v]) => {
-      const val = typeof v === "object" ? JSON.stringify(v, null, 2) : String(v);
+    ${Object.entries(snapshot).map(([k, v]) => {
+      const val = v === null || v === undefined ? "nicht verfügbar" : typeof v === "object" ? JSON.stringify(v, null, 2) : String(v);
       return `<dt>${escapeHtml(k)}</dt><dd>${escapeHtml(val)}</dd>`;
     }).join("")}
   </dl>`;
