@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="19" time="1.869" timestamp="2027-01-02T11:02:42.493517+01:00" hostname="Thomas-PC"><testcase classname="tests.test_flut004_reversible_credit" name="test_flut004_hysteresis_reversal_preserves_unrelated_and_raw" time="0.002"><failure message="assert (23 == 34)&#10; +  where 23 = len({0: RawEpisode(episode=0, vectors=((0,),), targets=(None,), ticks=(0,), composition_target=None), 1: RawEpisode(episod...target=None), 3: RawEpisode(episode=3, vectors=((16000,),), targets=(None,), ticks=(0,), composition_target=None), ...})&#10;[+2 more lines; full report in element text]">def test_flut004_hysteresis_reversal_preserves_unrelated_and_raw():
+        m = _memory("signed_count_hysteresis")
+        a = (0, 16000)
+        b = (32000, 64000)
+        for _ in range(3):
+            _pair(m, a, Q)
+            _pair(m, b, Q)
+        assert set(m.promoted_compositions) == {(0, 1), (2, 3)}
+        node = m.compositions[(0, 1)]
+        other = m.compositions[(2, 3)]
+        original_other_credit = other.credit
+        _pair(m, a, -Q)
+        assert (0, 1) in m.promoted_compositions
+        _pair(m, a, None)
+        expired = _pair(m, a, -Q, 201)
+        assert expired not in node.negative_episodes and (0, 1) in m.promoted_compositions
+        _pair(m, a, -Q)
+        assert (0, 1) in m.promoted_compositions
+        last = _pair(m, a, -Q)
+        assert set(m.promoted_compositions) == {(2, 3)}
+        assert (
+            node.positive_episodes
+            and len(node.negative_episodes) == 3
+            and other.credit == original_other_credit
+        )
+&gt;       assert len(m.raw_episodes) == m.raw_count == 23 and set(m.prototypes) == {
+            0,
+            1,
+            2,
+            3,
+        }
+E       assert (23 == 34)
+E        +  where 23 = len({0: RawEpisode(episode=0, vectors=((0,),), targets=(None,), ticks=(0,), composition_target=None), 1: RawEpisode(episod...target=None), 3: RawEpisode(episode=3, vectors=((16000,),), targets=(None,), ticks=(0,), composition_target=None), ...})
+E        +    where {0: RawEpisode(episode=0, vectors=((0,),), targets=(None,), ticks=(0,), composition_target=None), 1: RawEpisode(episod...target=None), 3: RawEpisode(episode=3, vectors=((16000,),), targets=(None,), ticks=(0,), composition_target=None), ...} = FuzzyHierarchy(dimensions=1, initial_radius=1024, minimum_radius=1024, maximum_radius=65535, promotion_episodes=3, com...535), 22: (65535, 65535), 24: (-65535, -65535), 28: (-65535, 0), 30: (-65535, -65535), 32: (-65535, -65535)}, clock=23).raw_episodes
+E        +  and   34 = FuzzyHierarchy(dimensions=1, initial_radius=1024, minimum_radius=1024, maximum_radius=65535, promotion_episodes=3, com...535), 22: (65535, 65535), 24: (-65535, -65535), 28: (-65535, 0), 30: (-65535, -65535), 32: (-65535, -65535)}, clock=23).raw_count
+
+tests\test_flut004_reversible_credit.py:60: AssertionError</failure></testcase><testcase classname="tests.test_flut004_reversible_credit" name="test_flut004_signed_credit_gate_and_historical_behavior_distinct" time="0.001" /><testcase classname="tests.test_flut004_reversible_credit" name="test_flut004_reward_policies_require_feedback" time="0.000" /><testcase classname="tests.test_fuzzy_lut_config" name="test_config_roundtrip_and_effective_receipt" time="0.006" /><testcase classname="tests.test_fuzzy_lut_config" name="test_alternative_interpolation_and_extrapolation_are_explicit" time="0.000" /><testcase classname="tests.test_fuzzy_lut_config" name="test_distance_and_center_learning_switches_change_behavior" time="0.000" /><testcase classname="tests.test_fuzzy_lut_config" name="test_coactivation_and_temporal_sequence_are_separate_and_self_form" time="0.000" /><testcase classname="tests.test_fuzzy_lut_config" name="test_negatives_omission_inhibition_and_credit_configuration" time="0.000" /><testcase classname="tests.test_fuzzy_lut_config" name="test_schema_covers_every_configuration_and_presets_are_resolved" time="0.003" /><testcase classname="tests.test_fuzzy_lut_config" name="test_credit_timebase_window_intrinsic_and_no_feedback_are_distinct" time="0.000" /><testcase classname="tests.test_fuzzy_lut_config" name="test_binding_cap_relevance_and_retirement_preserve_raw" time="0.000" /><testcase classname="tests.test_fuzzy_lut_hierarchy" name="test_novelty_archives_and_recurrence_promotes_without_preseeded_prototypes" time="0.000" /><testcase classname="tests.test_fuzzy_lut_hierarchy" name="test_analog_interpolation_and_unknown_are_distinct_from_zero" time="0.000" /><testcase classname="tests.test_fuzzy_lut_hierarchy" name="test_all_four_outcomes_and_negative_evidence" time="0.000" /><testcase classname="tests.test_fuzzy_lut_hierarchy" name="test_composition_self_forms_and_requires_distinct_episodes" time="0.000" /><testcase classname="tests.test_fuzzy_lut_hierarchy" name="test_positive_negative_credit_only_touches_eligible_nodes" time="0.000" /><testcase classname="tests.test_fuzzy_lut_hierarchy" name="test_backpressure_retains_prior_archive_and_is_explicit" time="0.000" /><testcase classname="tests.test_fuzzy_lut_hierarchy" name="test_raw_journal_precedes_processing_and_pending_can_recover" time="0.018" /><testcase classname="tests.test_fuzzy_lut_hierarchy" name="test_higher_level_analog_targets_and_configured_composition_fallback" time="0.000" /></testsuite></testsuites>

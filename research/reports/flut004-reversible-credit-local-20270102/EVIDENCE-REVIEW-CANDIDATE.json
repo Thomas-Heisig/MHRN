@@ -1,0 +1,13 @@
+{
+  "all_primary_requirements_met": true,
+  "evidence_id": null,
+  "evidence_promoted": false,
+  "experiment_id": "EXP-LOCAL-FLUT004-CPU-REFERENCE-20270102",
+  "freeze_sha256": "1e0421978ff66a64a8fd8069440e8667ce0a6103466220f0fa6abbf6ac0d02d2",
+  "kind": "LOCAL_EVIDENCE_REVIEW_CANDIDATE_NOT_EVID",
+  "raw_sha256": "0c2f4acf6a7ff131a9753ede652c0ddcc3fe6326e91be06f03c81e9649416e3e",
+  "recount_sha256": "95dedcf32fdf111c9a1d0b33daae064ce2e1c8dc2b0e33f6b1341eb1bf54668d",
+  "review_state": "AI_TECHNICAL_VERIFIED_HUMAN_REVIEW_PENDING",
+  "scope": "Fixed-point CPU reference reversible signed-count binding: all84 primary (72 legal partial reversal and 12 expired controls) and 72 phase3 noisy/missing retention passed; all 124992 episode states exactly reconstructed. 8/12 phase repetitions and bounded logical delays, external signed feedback, no native SNN/CUDA/endogenous/general reversal or EVID.",
+  "source_commit": "5a991c825cf6e31d06f723a43739781ee788661e"
+}

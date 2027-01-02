@@ -1,0 +1,22 @@
+{"stage": "pytest-flut004-5a991c82", "status": "started", "detail": "", "utc": "2027-01-02T10:54:21.286989+00:00"}
+{"stage": "pytest-flut004-5a991c82", "status": "passed", "detail": "", "utc": "2027-01-02T11:00:05.926294+00:00"}
+{"stage": "flut004-5a991c82-black", "status": "started", "detail": "", "utc": "2027-01-02T11:00:06.381070+00:00"}
+{"stage": "flut004-5a991c82-black", "status": "passed", "detail": "", "utc": "2027-01-02T11:00:10.458889+00:00"}
+{"stage": "flut004-5a991c82-ruff", "status": "started", "detail": "", "utc": "2027-01-02T11:00:10.459310+00:00"}
+{"stage": "flut004-5a991c82-ruff", "status": "passed", "detail": "", "utc": "2027-01-02T11:00:10.634153+00:00"}
+{"stage": "flut004-5a991c82-mypy", "status": "started", "detail": "", "utc": "2027-01-02T11:00:10.634368+00:00"}
+{"stage": "flut004-5a991c82-mypy", "status": "passed", "detail": "", "utc": "2027-01-02T11:00:13.280803+00:00"}
+{"stage": "flut004-5a991c82-pyright", "status": "started", "detail": "", "utc": "2027-01-02T11:00:13.281146+00:00"}
+{"stage": "flut004-5a991c82-pyright", "status": "passed", "detail": "", "utc": "2027-01-02T11:00:25.500996+00:00"}
+{"stage": "flut004-5a991c82-publication", "status": "started", "detail": "", "utc": "2027-01-02T11:00:25.501217+00:00"}
+{"stage": "flut004-5a991c82-publication", "status": "passed", "detail": "", "utc": "2027-01-02T11:00:27.602239+00:00"}
+{"stage": "flut004-5a991c82-governance", "status": "started", "detail": "", "utc": "2027-01-02T11:00:27.602447+00:00"}
+{"stage": "flut004-5a991c82-governance", "status": "passed", "detail": "", "utc": "2027-01-02T11:00:30.110065+00:00"}
+{"stage": "flut004-freeze-5a991c82", "status": "started", "detail": "", "utc": "2027-01-02T11:00:32.873806+00:00"}
+{"stage": "flut004-freeze-5a991c82", "status": "passed", "detail": "", "utc": "2027-01-02T11:00:33.360896+00:00"}
+{"stage": "frozen", "status": "passed", "detail": "1e0421978ff66a64a8fd8069440e8667ce0a6103466220f0fa6abbf6ac0d02d2", "utc": "2027-01-02T11:00:33.366494+00:00"}
+{"stage": "flut004-reference-run-5a991c82", "status": "started", "detail": "", "utc": "2027-01-02T11:00:35.820516+00:00"}
+{"stage": "flut004-reference-run-5a991c82", "status": "passed", "detail": "", "utc": "2027-01-02T11:00:45.559747+00:00"}
+{"stage": "flut004-independent-recount-5a991c82", "status": "started", "detail": "", "utc": "2027-01-02T11:00:45.560171+00:00"}
+{"stage": "flut004-independent-recount-5a991c82", "status": "passed", "detail": "", "utc": "2027-01-02T11:00:47.712022+00:00"}
+{"stage": "queue", "status": "complete", "detail": "CPU reference and independent raw recount; no native SNN claim or EVID", "utc": "2027-01-02T11:00:47.712265+00:00"}

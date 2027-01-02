@@ -1,0 +1,20 @@
+{
+  "source_commit": "5a991c825cf6e31d06f723a43739781ee788661e",
+  "junit_sha256": "e902f1ab1e1d0a6d5d52c10866d3fafe834f811a4786022ec4e769c878332e80",
+  "all_passed": true,
+  "checks": [
+    "pytest",
+    "black",
+    "ruff",
+    "mypy",
+    "pyright",
+    "publication",
+    "governance"
+  ],
+  "counts": {
+    "tests": 3113,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 75
+  }
+}
