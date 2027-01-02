@@ -1,0 +1,69 @@
+{
+  "classification": "ENGINEERING_VERIFICATION_ONLY_NOT_DATA_OR_EVID",
+  "scalar_matches": 1000,
+  "scalar_mismatches": 0,
+  "graph_cases": [
+    {
+      "graph": "base-44",
+      "gates": 44,
+      "runs": 100,
+      "ticks_per_run": 12,
+      "numeric_and_type_values_each": 52800,
+      "mismatches": 0,
+      "contract": "typed binary64 numeric signal projection, exact bounded integer tag and signed zero"
+    },
+    {
+      "graph": "learning-149",
+      "gates": 149,
+      "runs": 100,
+      "ticks_per_run": 12,
+      "numeric_and_type_values_each": 178800,
+      "mismatches": 0,
+      "contract": "typed binary64 numeric signal projection, exact bounded integer tag and signed zero"
+    },
+    {
+      "graph": "threshold-181",
+      "gates": 181,
+      "runs": 100,
+      "ticks_per_run": 12,
+      "numeric_and_type_values_each": 217200,
+      "mismatches": 0,
+      "contract": "typed binary64 numeric signal projection, exact bounded integer tag and signed zero"
+    },
+    {
+      "graph": "n2-active-14",
+      "gates": 14,
+      "runs": 100,
+      "ticks_per_run": 12,
+      "numeric_and_type_values_each": 16800,
+      "mismatches": 0,
+      "contract": "typed binary64 numeric signal projection, exact bounded integer tag and signed zero"
+    },
+    {
+      "graph": "focused-cluster-110",
+      "gates": 110,
+      "runs": 100,
+      "ticks_per_run": 12,
+      "numeric_and_type_values_each": 132000,
+      "mismatches": 0,
+      "contract": "typed binary64 numeric signal projection, exact bounded integer tag and signed zero"
+    }
+  ],
+  "graph_runs": 500,
+  "graph_ticks": 6000,
+  "numeric_values_verified": 597600,
+  "type_tags_verified": 597600,
+  "original_manifest_and_recount_sha256": {
+    "research/reports/c03-scalar-gate-20270101/manifest.json": "b2ae8e0a9d2a25616d639e79139e5c6c61d06aaac7cfb99779d4f7f25d2838b9",
+    "research/reports/c03-scalar-gate-20270101/TECHNICAL-RECOUNT.json": "c3f042bdb26ac1ee8e1d5167075a28081a40630429fe56f70643bd453949fb27",
+    "research/reports/c03-scalar-graphs-20270101/c03-graphs-0760de88/base-44/manifest.json": "3873532ab380681fdf4212b848a37a03cb75fa06e445a2a3bcbd444328cc1cb6",
+    "research/reports/c03-scalar-graphs-20270101/c03-graphs-0760de88/learning-149/manifest.json": "579916239e246f4444312ae92db28de73788e2e8b76fdd6ee103ae60a30eb5a2",
+    "research/reports/c03-scalar-graphs-20270101/c03-graphs-0760de88/threshold-181/manifest.json": "cb0781d2824d3902947bf390883730bebcbc796b14a0c2e1b2d467d5f0406a60",
+    "research/reports/c03-n2-and-focused-cluster-20270101/c03-n2-3e0edff8/n2-active-14/manifest.json": "956d3e29825b4059d75d9742d506f50a0dc9638656450767d4fc51565e758c4d",
+    "research/reports/c03-n2-and-focused-cluster-20270101/c03-focused-110-1ceba4d7/focused-cluster-110/manifest.json": "5b7c6bf91482e8b7e0e6f9b8805c37b0ea61725361cf0e0e930c536680470cc9",
+    "research/reports/c03-scalar-graphs-20270101/TECHNICAL-RECOUNT.json": "710e4868b37ccdd12f9388322d6b842d02300de0fe94683aaaa2a195b3827b71",
+    "research/reports/c03-n2-and-focused-cluster-20270101/TECHNICAL-RECOUNT.json": "640b032df81341a951c4f20089d6e62a0a0087d95680d80a94821e303cb1c4ef"
+  },
+  "historical_failed_variants_preserved": true,
+  "scope": "Physical RTX3060, fixed typed binary64 gate IR and exact tested graphs; only engineering reference parity. No full native recurrent network or RNG/restoration/learning semantics proof, no general CUDA determinism or scientific evidence."
+}

@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "kind": "BOUNDED_RQ_ANSWER_SYNTHESIS_NOT_NEW_EVID",
+  "source_commit_before_answers": "94266a360dfafcc4a5ddf9195ffa97c356b63c13",
+  "answers": [
+    {
+      "rq": "RQ-GATE-IR-001",
+      "answer": "Ja im eng geprüften Gate-IR-Referenzumfang: physische RTX 3060, G_ADD binary64 1000/1000; fünf aktuelle Graphen mit 14/44/110/149/181 Gattern je 100 Läufe × 12 Ticks, 597.600 numerische Signalwerte und ebenso viele Typ-Tags exakt CPU/GPU-gleich (0 Abweichungen). Gemeinsames Typ- und Signed-zero-Semantikformat ist entscheidend.",
+      "limit": "Engineering Verification, keine neue DATA/EVID oder menschliche Review; keine formale mathematische Vollverifikation, native SNN-Lernparität, Performance- oder biologische Aussage. Fehlversuche erhalten, historische nicht verfügbare Gatter nicht rekonstruiert.",
+      "file": "questions.acceleration.yaml",
+      "confidence": "low",
+      "status": "in_progress",
+      "basis": "ai_verified_data_human_review_pending",
+      "source_files": [
+        {
+          "path": "research/reports/c03-scalar-gate-20270101/manifest.json",
+          "sha256": "b2ae8e0a9d2a25616d639e79139e5c6c61d06aaac7cfb99779d4f7f25d2838b9"
+        },
+        {
+          "path": "research/reports/c03-scalar-gate-20270101/TECHNICAL-RECOUNT.json",
+          "sha256": "c3f042bdb26ac1ee8e1d5167075a28081a40630429fe56f70643bd453949fb27"
+        },
+        {
+          "path": "research/reports/c03-scalar-graphs-20270101/c03-graphs-0760de88/base-44/manifest.json",
+          "sha256": "3873532ab380681fdf4212b848a37a03cb75fa06e445a2a3bcbd444328cc1cb6"
+        },
+        {
+          "path": "research/reports/c03-scalar-graphs-20270101/c03-graphs-0760de88/learning-149/manifest.json",
+          "sha256": "579916239e246f4444312ae92db28de73788e2e8b76fdd6ee103ae60a30eb5a2"
+        },
+        {
+          "path": "research/reports/c03-scalar-graphs-20270101/c03-graphs-0760de88/threshold-181/manifest.json",
+          "sha256": "cb0781d2824d3902947bf390883730bebcbc796b14a0c2e1b2d467d5f0406a60"
+        },
+        {
+          "path": "research/reports/c03-n2-and-focused-cluster-20270101/c03-n2-3e0edff8/n2-active-14/manifest.json",
+          "sha256": "956d3e29825b4059d75d9742d506f50a0dc9638656450767d4fc51565e758c4d"
+        },
+        {
+          "path": "research/reports/c03-n2-and-focused-cluster-20270101/c03-focused-110-1ceba4d7/focused-cluster-110/manifest.json",
+          "sha256": "5b7c6bf91482e8b7e0e6f9b8805c37b0ea61725361cf0e0e930c536680470cc9"
+        },
+        {
+          "path": "research/reports/c03-scalar-graphs-20270101/TECHNICAL-RECOUNT.json",
+          "sha256": "710e4868b37ccdd12f9388322d6b842d02300de0fe94683aaaa2a195b3827b71"
+        },
+        {
+          "path": "research/reports/c03-n2-and-focused-cluster-20270101/TECHNICAL-RECOUNT.json",
+          "sha256": "640b032df81341a951c4f20089d6e62a0a0087d95680d80a94821e303cb1c4ef"
+        },
+        {
+          "path": "research/reports/rq-bounded-gate-ir-20270102/C03-RQ-RAW-RECOUNT-20270102.json",
+          "sha256": "480f8c0796996e44480fc480642957ae1289db07fc03c773664cbd173ca499c9"
+        }
+      ]
+    },
+    {
+      "rq": "RQ-CUDA-DET-001",
+      "answer": "Ein begrenzter technischer Teilvertrag ist nachgewiesen: feste Graphen, eingefrorene Eingaben und explizite binary64-/Integer-Tags einschließlich Signed Zero lieferten auf CPU/RTX3060 in 500 Graphläufen und 1000 isolierten G_ADD-Aufrufen exakt gleiche Vergleichswerte. Ein unvollständiger früherer CUDA-Determinismusversuch bleibt offen; daraus folgt keine volle native SNN-Determinismusklasse.",
+      "limit": "Engineering Verification, keine neue DATA/EVID oder menschliche Review; keine formale mathematische Vollverifikation, native SNN-Lernparität, Performance- oder biologische Aussage. Fehlversuche erhalten, historische nicht verfügbare Gatter nicht rekonstruiert. Kein vollständiger RNG-, Scheduling-, Rekurrenz- oder Restore-Vertrag für native CUDA-Experimente nachgewiesen; H-CUDA-DET-001-A/B/C nicht adjudiziert.",
+      "file": "questions.acceleration.yaml",
+      "confidence": "low",
+      "status": "in_progress",
+      "basis": "ai_verified_data_human_review_pending",
+      "source_files": [
+        {
+          "path": "research/reports/c03-scalar-gate-20270101/manifest.json",
+          "sha256": "b2ae8e0a9d2a25616d639e79139e5c6c61d06aaac7cfb99779d4f7f25d2838b9"
+        },
+        {
+          "path": "research/reports/c03-scalar-gate-20270101/TECHNICAL-RECOUNT.json",
+          "sha256": "c3f042bdb26ac1ee8e1d5167075a28081a40630429fe56f70643bd453949fb27"
+        },
+        {
+          "path": "research/reports/c03-scalar-graphs-20270101/c03-graphs-0760de88/base-44/manifest.json",
+          "sha256": "3873532ab380681fdf4212b848a37a03cb75fa06e445a2a3bcbd444328cc1cb6"
+        },
+        {
+          "path": "research/reports/c03-scalar-graphs-20270101/c03-graphs-0760de88/learning-149/manifest.json",
+          "sha256": "579916239e246f4444312ae92db28de73788e2e8b76fdd6ee103ae60a30eb5a2"
+        },
+        {
+          "path": "research/reports/c03-scalar-graphs-20270101/c03-graphs-0760de88/threshold-181/manifest.json",
+          "sha256": "cb0781d2824d3902947bf390883730bebcbc796b14a0c2e1b2d467d5f0406a60"
+        },
+        {
+          "path": "research/reports/c03-n2-and-focused-cluster-20270101/c03-n2-3e0edff8/n2-active-14/manifest.json",
+          "sha256": "956d3e29825b4059d75d9742d506f50a0dc9638656450767d4fc51565e758c4d"
+        },
+        {
+          "path": "research/reports/c03-n2-and-focused-cluster-20270101/c03-focused-110-1ceba4d7/focused-cluster-110/manifest.json",
+          "sha256": "5b7c6bf91482e8b7e0e6f9b8805c37b0ea61725361cf0e0e930c536680470cc9"
+        },
+        {
+          "path": "research/reports/c03-scalar-graphs-20270101/TECHNICAL-RECOUNT.json",
+          "sha256": "710e4868b37ccdd12f9388322d6b842d02300de0fe94683aaaa2a195b3827b71"
+        },
+        {
+          "path": "research/reports/c03-n2-and-focused-cluster-20270101/TECHNICAL-RECOUNT.json",
+          "sha256": "640b032df81341a951c4f20089d6e62a0a0087d95680d80a94821e303cb1c4ef"
+        },
+        {
+          "path": "research/reports/rq-bounded-gate-ir-20270102/C03-RQ-RAW-RECOUNT-20270102.json",
+          "sha256": "480f8c0796996e44480fc480642957ae1289db07fc03c773664cbd173ca499c9"
+        }
+      ]
+    }
+  ],
+  "evidence_promoted": false
+}
