@@ -1,0 +1,49 @@
+{
+  "candidate_count": 2,
+  "canonical_reviews_added": 0,
+  "evidence_promoted": false,
+  "existing_evid_exactly_unchanged": {
+    "EVID-2026-01": "7dd1460535e9aefa51b250d15fcb0f5e9802bc6a1c9dde5444de792d0788cd6f",
+    "EVID-2026-02": "1ca8335e029f37f13157c960704f2c6538552b0829d88b3b6bd4c3dbc899e092",
+    "EVID-2026-03": "ac5c2f11635e7e2720c31b7812ea93f49b467af3e83d5fe72ff834bd528dfc1d",
+    "EVID-2026-04": "0af4487cd454d82d042f48e7599c67595f97d92aafb27e5971785b19816d4e72",
+    "EVID-2026-05": "bf35cdcd97f27272dbe1103cebe7fb241ddab512c10a61346a567e5f8ad6e628",
+    "EVID-2026-06": "5545dfb880d6316bf2416859ee6ff0b97ded9bf5b2cd73628f2f65676ea61b9f",
+    "EVID-2026-07": "2bfe7d5a041703938f57cc04517cbfa2f1bf822040e5aea6c1f23b2833a12459",
+    "EVID-2026-08": "0dc14f5a262329cb221a3bb13bc401e7e1e8f8c94cf9d99909a2801cd596b9dc",
+    "EVID-2026-09": "66e78c5481fa585346bbba05a465bbebc59f243a4a7cd76fc860bacf0a3f8d9f",
+    "EVID-2026-10": "0699f584b123d3b727daad3969dd4a91c91407ae7c3559aa056dc1a3d53ac456",
+    "EVID-2026-11": "e6addf55ede01b94bcbf1209ce2ff4082fd79b782fdb7f8694a0bdf852840893",
+    "EVID-2026-12": "4e8ec22d1b012148dd95d9d3fd7a938e08151f2f21a9758d804eed8f8736363d",
+    "EVID-2026-13": "96447b4a1df5035a238cab7a354174d3e0811e1325b1dda39e3aa216b2fc5ab6",
+    "EVID-2026-14": "71172afd1a1fb7f46925ce18dabb05979bc94e6b815ffca0efb20f1119608c79",
+    "EVID-2026-15": "edd6f463ed13722d93190f7fc771ae006bd3f813b2a7694541e15093e549e6c4",
+    "EVID-2026-16": "cdfb6b3f84651f75dd67c613d4454ef3ed520982aa6ae840bcd0f9a3972e383d",
+    "EVID-2026-18": "0c2663200975f74fee9012408a77beaea0e9bdb73bfac355eb7988ff1dc92ab5",
+    "EVID-2026-19": "6aaff7b749abc20bd1f819522a0dfe8129ff21871965255578c8a538939af913",
+    "EVID-2026-20": "2e805d440e3c2f638ae79c69f0dec3a22768c866533f8dc6cca78a91c8968cc8"
+  },
+  "external_review_count": 0,
+  "kind": "LOCAL_OWNER_DATA_INTERPRETATION_REVIEW_SNAPSHOT_NOT_EVID",
+  "original_queue": {
+    "path": "research/reports/evidence-review-queue-v12-20270102/REVIEW-QUEUE.json",
+    "sha256": "b816ff416995d415cbb32c1ea57b33604f1538e5ace30e351e67b0dea69fec33"
+  },
+  "owner_decisions": 1,
+  "pending": [
+    "EXP-LOCAL-FLUT004-CPU-REFERENCE-20270102"
+  ],
+  "pending_owner_count": 1,
+  "publication_authorized": false,
+  "reviewed": [
+    {
+      "candidate_sha256": "adc19ccab1afc5aa2c7d002b29640be557f84892436aba7c59ec8653fd6cea74",
+      "decision": "accept_bounded_positive_interpretation",
+      "experiment_id": "EXP-LOCAL-D01V12-READOUT-GAIN-20270102",
+      "path": "research/reports/owner-data-review-snapshot-20270102-v12-01/EXP-LOCAL-D01V12-READOUT-GAIN-20270102.owner-interpretation.json",
+      "reviewed_at": "2027-01-02T11:08:33+00:00",
+      "sha256": "d7a243d9b6de99e7fed042e2a2555eb78f2fc6aada951e0f53c934dd39df4c36"
+    }
+  ],
+  "schema_version": 1
+}
