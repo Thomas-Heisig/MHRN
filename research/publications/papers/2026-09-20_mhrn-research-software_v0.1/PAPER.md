@@ -7,7 +7,7 @@
 
 ## Abstract
 
-Research on recurrent spiking neural networks (SNNs) frequently combines simulation code, plasticity mechanisms, experiment scripts, analysis notebooks, and interpretive reports in a single evolving software environment. This creates a methodological risk: technical implementation, generated DATA, human review, accepted evidence, and independent replication can become conflated during rapid iteration. We present the Multi-Scale Homeostatic Recurrence Network (MHRN), an open research framework for recurrent SNN experiments with explicit contracts for recurrent dynamics, synaptic and structural plasticity, homeostatic regulation, persistent state, embodiment, experiment provenance, and evidence-aware research workflows. MHRN combines a Python simulation core with registered research questions and hypotheses, preregistration-oriented experiment execution, source-bound DATA artefacts, human-review boundaries, reproducible release freezes, and a local research dashboard. The software deliberately separates engineering maturity from scientific maturity and prevents software tests, dashboards, completed runs, or release identifiers from automatically becoming accepted scientific evidence. MHRN is released under the MIT License and is distributed through GitHub, Hugging Face, OSF, and Zenodo-oriented archival workflows. This paper describes the software architecture, research workflow, reproducibility mechanisms, and intended use as infrastructure for auditable SNN research. It does not claim that MHRN demonstrates AGI, consciousness, biological equivalence, or a general advantage of its multidimensional address representation.
+Recurrent spiking-neural research needs an auditable distinction between implemented code, verified execution and scientific claims. MHRN provides a Python simulation framework, an explicit typed signal-gate representation, state persistence and provenance-bound research workflows, with CPU and experimental CUDA contracts. A source-bound engineering recount covers 1,000 scalar G_ADD comparisons and five fixed graphs with 100 runs each, 6,000 observed ticks, and no discrepancies in 597,600 numeric values or 597,600 type tags against the CPU reference. These findings are restricted to the verified operations and fixed graphs; whole-network CUDA learning, resource-scaled performance superiority, biological equivalence and independent replication are not established.
 
 ## 1. Summary
 
@@ -173,6 +173,22 @@ A formal prior-art comparison remains required before journal submission.
 AI systems materially assisted the MHRN project with research leads, code generation, refactoring, debugging, tests, literature discovery, methodological criticism, and manuscript drafting. AI systems are not listed as authors. Thomas Heisig is responsible for selection, validation, interpretation, and publication.
 
 The project treats this collaboration itself as a research object, but software functionality or AI assistance is not accepted as scientific evidence without the relevant experiment and review path.
+
+## 8.1 Source-bound engineering evaluation (editorial revision, 2 January 2027)
+
+The contribution of MHRN is an auditable execution contract rather than a claim of an optimized universal learner. An event first resolves its input identity and contributes to a synaptic accumulator. The membrane update uses the retained state and the delivered current; the threshold decision emits an actual output event and applies reset. Eligibility and a signed reward are a distinct state transition, so a change in a synaptic weight does not establish that the trained network produces a correct output. A synchronization boundary makes the update and the state that must be checkpointed explicit.
+
+![Signal hierarchy and typed gate operations](../../2026-09-17_recursive-epistemics_v1.8/figures/20270102-signal-gates.svg)
+
+Figure 1. Conceptual execution diagram, grounded in the [typed CPU reference](../../../../src/playground/signal_gate_graph.py), not a whole-network GPU benchmark. Each box represents a bounded functional contract; actual implementations and candidate mappings must be distinguished from reference semantics.
+
+The C03 [raw-trace recount](../../../reports/rq-bounded-gate-ir-20270102/REPORT.md) establishes the current narrow equivalence claim: 1,000 scalar G_ADD comparisons plus five fixed graphs with 100 runs each, 6,000 observed ticks, and 597,600 numeric values and 597,600 type tags without a difference. Earlier erroneous variants remain archived. This is engineering verification of those fixed graphs; neither 1,000 per graph nor full native CUDA learning follows. The general CPU/CUDA equivalence contract still requires model-specific numerical and event-order tests. A three-tier architecture can make addressable state larger than GPU memory, but it does not imply active real-time computation of that state. Latency and effective active set have to be measured with the same model and workload.
+
+A complementary functional test, [HOM003](../../../reports/hom003-native-recurrent-scaling-128-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md), isolates the feedback mechanism in 128 native neurons and 576 synapses with 12 paired seeds. Closed-live own-spike feedback reduced the mean absolute 20 Hz target error to 2.432485 Hz from 9.009452 Hz with fixed-off and 5.920139 Hz with open-yoked replay (Holm-adjusted p=.00048828125 each). This is a bounded native CPU result, not a software speed comparison or biological validation, and it remains DATA rather than automatically promoted EVID.
+
+![HOM003 error under matched feedback controls](../../2026-09-17_recursive-epistemics_v1.8/figures/20270102-homeostasis.svg)
+
+Figure 2. Direct mean absolute target-rate error; lower is better. The source report specifies the phases and all controls. The engineering work and the scientific results are deliberately separately citable; the [complete atlas](../../2026-09-17_recursive-epistemics_v1.8/RESULT_ATLAS_20270102.md) provides the underlying registry and manifest paths. The subsequent learning evaluation and the provenance-method study are separate papers.
 
 ## 9. Limitations
 

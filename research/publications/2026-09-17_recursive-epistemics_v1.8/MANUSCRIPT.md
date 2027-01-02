@@ -542,6 +542,16 @@ Als experimenteller Interface-Kandidat wird ein gemeinsamer `100 x 100`-Populati
 
 Diese Präzisierung ändert die Stage-Struktur nicht. Stage 4 behandelt Digital als Modalität; Stage 5 behandelt Abfrage und Antwort als geschlossenen sensorimotorischen Kreis; Stage 6 untersucht weiterhin interne Zustandsmodelle, Working/Episodic Memory, Prediction Error und World Model. Externe Information kann interne Faktenspeicherung reduzieren, ersetzt aber nicht automatisch interne zeitliche Zustände oder Lernmechanismen.
 
+## 13.6 Funktionale Signalhierarchie: vom Reiz zur rückgekoppelten Zustandsänderung
+
+MHRN ist keine statische Klassifikationsfunktion, sondern ein simulierter Zustand, der aus Eingangsereignissen, vorherigen Zuständen und verzögerten synaptischen Beiträgen aktualisiert wird. Der Signalpfad, der einen Spike erzeugt, unterscheidet sich von der Lernregel, die seine zukünftige Wahrscheinlichkeit verändert. Eine beobachtete Gewichtsänderung ist keine gelernte Ausgabe; GEN001-V2 liefert dafür ein Gegenbeispiel. Die Signalhierarchie besitzt damit zwei getrennte Pfade: eine vorwärts gerichtete Berechnung vom Reiz zur Ausgabe und eine zeitlich gebundene Rückkopplung über Zustand, Eligibility, Credit/Anti-Credit und Plastizität.
+
+![Funktionale Signalhierarchie mit expliziten Signal-Gates](figures/20270102-signal-gates.svg)
+
+**Abbildung 1.** Eigene Erklärgrafik, keine Messung. Die benannten Operationen stammen aus dem [typisierten CPU-Gate-IR](../../../src/playground/signal_gate_graph.py); die physisch überprüften Teilgraphen sind im [C03-Nachzählbericht](../../reports/rq-bounded-gate-ir-20270102/REPORT.md) abgegrenzt. Der Kreislauf ist keine Behauptung, dass jede Kombination schon als integrierter nativer CUDA-Lernpfad existiert.
+
+Eine unscharfe Lookup-Tabelle führt graduelle Mitgliedschafts- oder Konfidenzwerte statt nur diskreter Entscheidungscodes. Die quantisierten Werte approximieren ein kontinuierliches Modell, sind aber kein tatsächlich analoger Rechner. Eine binäre Tabelle, feste Fuzzy-Referenz und trainierter nativer SNN sind experimentell zu unterscheiden. Neue Muster können als Referenz angelegt werden; eine Promotion in eine höhere Kategorie setzt Beobachtung in getrennten Episoden voraus. Der Referenzmechanismus und sein Abbruch bei fehlender Kapazität sind als Kontrakte prüfbar, aber keine Bestätigung autonomer Begriffsbildung. Siehe [Fuzzy-/Gate-Kontrakte](../../reports/rq-gate-fuzzy-contracts-bounded-20270102/REPORT.md).
+
 
 ---
 
@@ -862,6 +872,42 @@ Die Manifeste deklarieren `conceptual_audit`, `method_template_only`, `direct_te
 
 Damit ist eine konkrete methodische Grenze sichtbar: Annahmen, Alternativmodelle, Messgrenzen und Claim-Grenzen werden als prüfbare Aufgaben materialisiert, aber noch nicht inhaltlich entschieden. Die nächste Erkenntnis muss aus einer quellengebundenen menschlichen Bearbeitung entstehen. Weder ein positiver Kognitions-/Welfare-Befund noch ein negativer Hypothesentest oder ein Scientific-Maturity-Zuwachs folgt aus den Vorlagen. Die historischen Artefakte bleiben unverändert.
 
+## 19.10 Arbeitsnachtrag 2. Januar 2027: aktuelle Messbefunde und Evidenzgrenzen
+
+Der Forschungsstand ist gegenüber den bisher ausführlich behandelten September-/Oktober-Experimenten wesentlich weiter. Ein kontrollierter Durchlauf unterscheidet funktionale Leistung, technische Reproduzierbarkeit, DATA und EVID. Der [Forschungs- und Ergebnisatlas](RESULT_ATLAS_20270102.md) enthält alle 160 registrierten Fragen mit Antworten, Limitationen, Hypothesen und Evidenzverweisen, 519 versionierte Manifestpfade (504 completed, 13 failed, einer invalid und einer template deklariert; neun ausdrücklich valid=false) sowie alle 19 vorhandenen EVID-Records und die gesondert dokumentierte Rücknahme von EVID-17. Das sind Manifestpfade, keine Anzahl unabhängiger Experimente oder positiver Ergebnisse. Die [Quellhashliste](sources/result_atlas_20270102_sources.json) bindet 573 verwendete Quellen an den Research-Stand `fa50649d`.
+
+### 19.10.1 EVID: fünf Claims statt neunzehn unabhängiger Bestätigungen
+
+Die historischen EVID-01–16 betreffen die zwei Claims Determinismus und verlustfreien Speicherzustand; ihre älteren Records besitzen nicht durchgängig explizite Human-Review-Felder. Sie dürfen weder als 16 unabhängige Experimente noch als 16 unabhängige wissenschaftliche Beweise gezählt werden. Die drei späteren explizit begutachteten Records stützen engere Claims: [EVID-18](../../registry/evidence/EVID-2026-18.json) drei Seeds (22001–22003) und deklarierte Brian2-V2-Einzelzellsemantik; [EVID-19](../../registry/evidence/EVID-2026-19.json) Topologie und Propagation bei 64 Zellen, 246 Kanten und 20 Seeds; [EVID-20](../../registry/evidence/EVID-2026-20.json) eine sechsneuronige kontrollierte zeitliche Dekodierung. Alle sind projektinterne Bestätigungen mit begrenztem Geltungsbereich. Die [Rücknahme von EVID-17](../../registry/evidence/retired_ids.json) wegen nicht zulässiger Quellprovenienz bleibt dauerhaft reserviert; die übrigen Statusfragen werden nicht durch Redaktion geändert.
+
+![EVID-19: gemessene Latenzkontraste](figures/20270102-topology-latency.svg)
+
+**Abbildung 2.** Median-Differenzen der registrierten ersten Ausgabelatenz aus EVID-19, in Ticks. Alle fünf Richtungskontraste wurden innerhalb des eingefrorenen Regimes intern reproduziert; der 3D→5D-Kontrast (−1 Tick) ist keine Aussage über allgemeinen Nutzen. Die Grafik stellt Beträge mit expliziten Vorzeichen dar. In V77 waren 48 reine Readressierungsvergleiche bei identischer Verdrahtung exakt gleich; bei geometrisch erzeugten neuen Kanten lag die mittlere Strukturmodularität bei 128/512 Zellen für 5D bei 0,525/0,582 gegenüber 2D 0,675/0,729. Dies trennt Adresslabel von konkreter Topologie; siehe [V77 Arbeitsantwort](../../reports/rq-bounded-answers-addendum-20270102/ANSWER-SOURCES.json). Keine neue EVID.
+
+### 19.10.2 Negative Befunde und Funktionslernen
+
+[GEN001-V2](../../reports/gen001-v2-local-winfix-20270101/TECHNICAL-SCIENTIFIC-REVIEW.md) prüfte die Generalisierung exklusiver Zielzuordnungen bei teilweise überlappenden Eingaben. Alle 20 Seeds liefen gültig; 3.900 Episoden, 62.400 native Ticks, 3.840 Gewichtsupdates und 480 korrekte Lehrer-Ausgaben waren nachweisbar. Trotzdem blieben alle 480 Holdout-Ausgaben je Bedingung (Baseline, Learning-on, Learning-off, Sham) stumm. Die Lernarm-Spannung änderte sich, erreichte aber im beobachteten Holdout nicht die deklarierte Ausgabeschwelle; maximale beobachtete Zielspannung −67,805 mV bei 30 mV Spikeschwelle. Die vorab festgelegte Generalisierungsanforderung von mindestens 75 % und 12,5 pp Vorteil wurde nicht erfüllt. **Ein gültiger negativer Funktionsbefund**, keine technische Ungültigkeit und keine Widerlegung sämtlicher Lernmechanismen. Ein separater erster technischer Fehlversuch bleibt archiviert.
+
+[V12](../../reports/d01v12-readout-gain-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md) zeigt dagegen einen begrenzten positiven Funktionsnachweis: 12/12 Seeds, 49.536 Episoden, 743.040 native Ticks mit 201.192 aufgezeichneten nativen Gewichtsupdates. Beim trainierten Gain-high erreichten beide Trainingsvarianten 1.728/1.728 XOR-Holdoutfälle (A/B/C je 576/576). Die Oracle-Kontrolle erreichte dieselbe Leistung; feste hohe Gainwahl funktionierte nur in C, Gain-off in A/B, blieb in C stumm. Die Blind- und Shuffle-Vergleiche waren schlechter. Die primären Vergleiche gegen Blind/Shuffle/Off erfüllten die vorab festgelegte Holm-Korrektur (p = 0,000732421875 je Vergleich); die sekundären Vorteile adaptiver Rekrutierung (p = 1) und der Tie-Regel (p = 0,5) wurden nicht belegt. Der Mechanismus ist daher besser als bloße unveränderliche Gainwahl im geprüften Bereich, aber abhängig von einem konstruierten Readout, externem skalaren Reward und einer erlernten **externen** Gain-Tabelle. V12 ist keine Belegung endogener Gain-Lernregeln, autonomen XOR-Lernens, allgemeiner Generalisierung oder nativer CUDA-Plastizität. Der [Reviewkandidat](../../reports/d01v12-readout-gain-local-20270102/EVIDENCE-REVIEW-CANDIDATE.json) bleibt DATA ohne automatische EVID.
+
+![V12 XOR: split-spezifische Holdout-Resultate mit Kontrollen](figures/20270102-v12-xor.svg)
+
+**Abbildung 3.** Nenner 576 je Split, zwölf Seeds × 48 Fälle; Ergebnisvektor für beide Trainingsvarianten gleich. `off` bezeichnet die Gain-off-Kontrolle, nicht einen beliebigen Learning-Off-Versuch. Die Abbildung macht verständlich, warum ein Gesamtprozentsatz die mechanistische Grenze verstecken würde: C benötigt die geänderte Verstärkung, während A/B damit störanfällig werden können. Eine neue prospektive interne Gain-Regel muss diesen Konflikt unter gleichen Reizen und Budget lösen.
+
+### 19.10.3 Membranprofile, Homöostase und Fuzzy-Referenz
+
+A0 beendete nach zwei technisch abgebrochenen Vorläufen die [vollständige Membranvergleichskampagne](../../reports/a0-local-immutable-20270101/TECHNICAL-REVIEW.md): 552/552 CPU-Arme, 282.624 Einzelschritte bei 1 ms, 112,2666908 s, 134.709.970 gemessene Rohdatenbytes, 48/48 Aliasgruppen. Einer der abgebrochenen Versuche endete bei 299/552. Dieser ist ein dokumentierter Fehlerpfad, kein wissenschaftlicher negativer Membranbefund. Die vollständige Kampagne zeigt reproduzierbare Reaktionsregime der getesteten Modelle; keine Lernregel oder Netzwerküberlegenheit. Gleicher Host ist keine unabhängige Autorschaft.
+
+[HOM003](../../reports/hom003-native-recurrent-scaling-128-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md) prüfte native synaptische Ratenhomöostase bei 128 Zellen, 576 exzitatorischen Synapsen, zwölf neuen Seeds und 36 Armen. 64.800 native Ticks, 237.858 Spikes und 198.989 rekurrent gelieferte Ereignisse waren nachgezählt. Closed-Live nutzte eigene beobachtete Spikes im Regelkreis; Fixed-Off blieb bei Faktor 1, Open-Yoked nutzte die Regelungsfaktoren eines vorab festgelegten anderen Seeds. Gegen einen Zielwert von 20 Hz sank der mittlere absolute Fehler von 9,009452 Hz (Fixed-Off) bzw. 5,920139 Hz (Open-Yoked) auf 2,432485 Hz (Closed-Live). Das sind 73,0007 % bzw. 58,9117 % Verbesserung, Holm p = 0,00048828125. Dieser Vergleich ist ein begrenzter positiver Befund zum Regelmechanismus bei gleicher Verdrahtung und solchen Stimuli; STDP, Lehrer, Reward, Wachstum und autonome Zielbildung waren deaktiviert. Er ist nicht als EVID oder biologische Validierung hochgestuft.
+
+![HOM003: geschlossene gegen offene Regelung](figures/20270102-homeostasis.svg)
+
+**Abbildung 4.** Absoluter Fehler in Hz; kleinere Balken bedeuten eine nähere Zielrate, nicht mehr Intelligenz.
+
+[FLUT004](../../reports/flut004-reversible-credit-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md) ergab in der fixpunktbasierten CPU-Fuzzy-Referenz 504 Zellen (12 Seeds × 7 Verzögerungen × 6 Arme), 124.992 Episoden und 237.888 Beobachtungen. Die Referenz mit Hysterese erfüllte 84 primäre Fälle und behielt unter den definierten verrauschten/fehlenden Rückmeldungen 72/72 exakte Wahrheitsmengen. Der positive-only-Historienzähler erreichte anfangs 72/72, nach Teilumkehr 0/72. Das ist ein kontrollierter Nachweis einer reversiblen Auswahl unter dokumentiertem Feedback, **keine native SNN-Plastizität** und keine Aussage über ungetestete Zeitpläne. Er motiviert, statt zu ersetzen, den experimentellen Vergleich mit biologisch inspirierten Lernregeln.
+
+Die sieben [Inconclusive-Folgerichtungen](../../reports/inconclusive-followup-plan-20270102/PLAN.md) knüpfen an diese Messungen an. Replikation, neue Kontrollen und prospektive Schwellen werden vor Folgeversuchen getrennt fixiert. Der vollständige Atlas behält auch solche Fragen, für die keine empirische Antwort vorliegt.
+
 
 ---
 
@@ -976,6 +1022,12 @@ Dieser Stand ist Engineering-Infrastruktur. Hosted CI kann Adapter, Manifest und
 Der Dashboard-Stand bildet diese Grenze nun direkt aus kanonischen Quellen ab. Die Integrationsprojektion unterscheidet drei Zustände: **kanonisch integriert**, **softwareseitig verifiziert** und **physisch auf Referenzhardware akzeptiert**. Die ersten beiden Zustände können aus Quellstruktur, Backend-Capabilities und dem selbstverifizierenden FE-3-Manifest abgeleitet werden. Der dritte Zustand wird ausschließlich dann als erfüllt dargestellt, wenn ein geprüftes, datiertes `HARDWARE_ACCEPTANCE_<date>.json` im kanonischen Dokumentationspfad vorliegt.
 
 Die gleiche Information erscheint kontextabhängig an mehreren Stellen: im Playground als Promotion-/Integrationspfad, im Release-Bereich als Engineering-Acceptance, im wissenschaftlichen Observatory als explizite Evidenzgrenze und unter `OLD` nur als Archiv-/Kompatibilitätshinweis. Damit wird Frontend-Vollständigkeit nicht mit wissenschaftlicher Reife verwechselt. Insbesondere bleibt ein grüner Hardware-Status **Engineering Verification**; DATA/EVID benötigen weiterhin den separaten preregistrierten Forschungs- und Reviewpfad.
+
+## 24.11 Bit-exakte Gate-IR-Teilprüfung und reale Ausführungsgrenze
+
+Eine Lowering-Pipeline kann typisierte Signaloperationen in GPU-Code übersetzen, ohne dass bereits eine komplette neuronale Lernsemantik als korrekt ausgeführt gilt. Deshalb wurden zunächst isolierte und kleine fest vorgegebene Graphen physisch mit einer CPU-Referenz verglichen. Der [C03-Rohspuren-Nachzählbericht](../../reports/rq-bounded-gate-ir-20270102/REPORT.md) dokumentiert 1.000 skalare G_ADD-Vergleiche, fünf feste Graphen mit je 100 Läufen, 6.000 Ticks und 597.600 numerische Signalwerte sowie 597.600 Typtags ohne Unterschied. Frühere fehlerhafte Graphvarianten sind separat erhalten. Das ist Engineering Verification, nicht DATA zu einem Lernclaim und nicht die vollständige CUDA-Semantik. Insbesondere sind 1.000 Läufe pro Graph oder pro Ebene und eine theoretische Netzwerkgröße keine gemessenen Tatsachen.
+
+Das [Signal-Gate-Schema](figures/20270102-signal-gates.svg) aus Teil III zeigt, warum exakte Ausführungsreihenfolge und Zustandsgrenzen notwendig sind: ein Additionsgatter allein garantiert weder Gleichheit einer ganzen Updatefolge noch eine verlustlose Fortsetzung mit RNG, Verzögerungsqueue und Plastizität. Erst kausal gematchte, getrennt verifizierte Graphen mit exakt deklarierten Regeln können diese Reichweite erhöhen. VRAM, RAM und SSD sind Speicherebenen, nicht automatisch aktive Neuronen- oder Echtzeitkapazität. Ein 50-Hz-Ziel benötigt gemessene 20-ms-Tickgrenzen einschließlich Datenbewegung und inaktiver Zustände; die [aktuelle Tier-50-Richtung](../../reports/tier50-cpu-latency-local-20270102) ist eine eigene technische Prüfung, keine pauschale Beschleunigungsbehauptung.
 
 
 ---
@@ -3075,6 +3127,12 @@ Beide Artefakte deklarieren `engineering_verification_only` und `scientific_evid
 
 Die später am selben Tag ergänzten [Schema-v2-Kontrollen](../../generated/verification/plastic_network_scale_benchmark_v2_asymmetric.json) trennen asymmetrische STDP, [symmetrische STDP](../../generated/verification/plastic_network_scale_benchmark_v2_symmetric.json) und [ausgeschaltetes Lernen](../../generated/verification/plastic_network_scale_benchmark_v2_off.json) unter heterogenen Kohorten. Bei 10.000 Neuronen/100.000 Synapsen und 100 Epochen bleiben im asymmetrischen Profil 43,75 % der Gewichte aktiv; im symmetrischen Profil liegen 43,75 % an der unteren und 18,75 % an der oberen Grenze; ohne Lernen bleiben die Gewichte bei 0,05. Im [heterogenen 100.000/1.000.000-Lauf](../../generated/verification/plastic_network_scale_benchmark_v2_100k_1m_asymmetric.json) sind nach 20 Epochen 50 % aktiv. Der [uniforme Kontrolllauf](../../generated/verification/plastic_network_scale_benchmark_v2_uniform_asymmetric.json) besteht die numerischen Grenzen, scheitert aber am funktionalen Aktivitätskriterium. Damit wird die frühere Sättigung als lastabhängige Diagnose eingegrenzt, nicht als allgemeiner Implementierungsfehler bewiesen. Auch diese Kontrollen bleiben technische Beobachtungen ohne registrierten Hypothesentest oder EVID-Promotion; die ergänzte [Literatureinordnung](../../RELATED_WORK.md) ersetzt keine experimentelle Bestätigung des MHRN.
 
+## 47.13 Synthese des aktualisierten Befundstands und Publikationslogik
+
+Die aussichtsreichsten Richtungen werden durch konkrete Befunde definiert, nicht durch Anzahl der Funktionen. Native XOR-Ausgabe im V12-Regime zeigt, dass die Kombination aus trainierten nativen Gewichten, vorbereitetem Readout und passender externer Gain-Auswahl funktioniert. Der negative GEN001-V2-Befund zeigt, warum dieselben Gewichtsänderungen nicht automatisch zu aktiven Ausgaben führen. Der geschlossene HOM003-Regelkreis liefert eine getrennte, kausal engere positive Kontrollbeobachtung. Der reversible FLUT004-Referenzmechanismus weist nach, dass positive und negative Rückmeldungen in einer spezifizierten Speicherregel die Auswahl umkehren können; eine Integration dieser Regel in das native neuronale System bleibt eine neue Hypothese. A0 beschreibt geeignete intrinsische Modelle, nicht das beste lernende Netzwerk. EVID-19 und V77 begrenzen die 5D-These auf konkretes Wiring statt Dimensionslabel.
+
+Die wissenschaftliche Publikationsstrategie umfasst vier getrennte Arbeitsfassungen: Topologie und Propagation als engste empirische Arbeit; Software/Verifikation als Engineering-Beitrag; Recursive Epistemics als Methodik und prospektiv prüfbare Governance-Hypothese; native Lern-Evaluation mit explizitem externem Gain und negativen Kontrollen. Keine Arbeit erhält allein wegen einer Version oder grüner Software-Gates eine wissenschaftliche Reife. Die [Lern-Arbeitsfassung](../papers/2027-01-02_native-learning-evaluation_v0.1/PAPER.md) ist eine noch nicht eingereichte Auswertung des begrenzten Resultats und ein Plan für echte endogene Lern- und Ablationsversuche. Die anderen drei Paper bleiben eigenständige Arbeitsfassungen mit jeweils eigenen Evidenz- und Publikationsgrenzen.
+
 
 ---
 
@@ -3477,6 +3535,10 @@ Externe Benchmarks, Lernregeln und exakte Adapterverträge sind zentrale Aufgabe
 - [Priorisierter Verbesserungskatalog](../../docs/08-roadmap/MHRN-VERBESSERUNGSKATALOG-2027-01-01.md)
 
 Alle diese Nachträge sind prospektive Architektur- und Forschungsplanung. Sie verändern keine historischen DATA/EVID, keine eingefrorenen Editionen und autorisieren keinen neuen Versuch.
+
+## 59.1 Abschlussbedingungen für die Folgeexperimente und eigenständige Paper
+
+Das [Inconclusive-Folgeprogramm](../../reports/inconclusive-followup-plan-20270102/PLAN.md) unterscheidet sieben betroffene Fragen und die zwei bereits registrierten ausführbaren explorativen Verträge von den noch zu erstellenden Bestätigungsstudien. Die nächste funktionale Forschungsrichtung ist eine echte endogene Gain-Regel, mit eingefrorener V12-Referenz, gematchten Lern-/Gain-Off- und Random-Label-Kontrollen und nicht zur Hyperparameterwahl verwendeten Holdoutdaten. SHD, Sequential MNIST, Few-Shot und vollständige Fuzzy-/Anti-Credit-/Hierarchy-Ablationen sind künftige Studien, keine vorhandenen Messergebnisse. Für die Governance-Frage ist eine kontrollierte verblindete Review-Studie mit informationsäquivalenten Claim-Paketen erforderlich; die Anzahl von EVID-Records ist kein solcher Test. Die externe unabhängige Replikation der zentralen Claims steht aus. Der [Ergebnisatlas](RESULT_ATLAS_20270102.md) führt die offene Fragenlandschaft vollständig auf Registry-Ebene fort.
 
 
 ---

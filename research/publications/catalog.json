@@ -260,6 +260,29 @@
       ],
       "evidence_role": "protocol_design_no_confirmatory_results",
       "automatic_evidence_promotion": false
+    },
+    {
+      "id": "PAPER-LEARN-001",
+      "title": "Native CPU Spiking XOR under Reward-Learned External Gain Selection: A Controlled Evaluation",
+      "short_title": "Native Learning Evaluation",
+      "author": "Thomas Heisig",
+      "type": "empirical_working_paper",
+      "version": "0.1",
+      "date": "2027-01-02",
+      "status": "DATA_based_working_paper_review_open",
+      "entrypoint": "publications/papers/2027-01-02_native-learning-evaluation_v0.1/PAPER.md",
+      "citation": "publications/papers/2027-01-02_native-learning-evaluation_v0.1/CITATION.cff",
+      "metadata": "publications/papers/2027-01-02_native-learning-evaluation_v0.1/paper.json",
+      "strand": "native_learning",
+      "research_questions": [
+        "RQ-LOGIC-001",
+        "RQ-LOGIC-002"
+      ],
+      "experiments": [
+        "EXP-LOCAL-D01V12-READOUT-GAIN-20270102"
+      ],
+      "evidence_role": "DATA_based_no_automatic_EVID",
+      "automatic_evidence_promotion": false
     }
   ]
 }

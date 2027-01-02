@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated": "2027-01-01",
+  "updated": "2027-01-02",
   "canonical_repository": "https://github.com/Thomas-Heisig/MHRN",
   "author": {
     "name": "Thomas Heisig",
@@ -29,7 +29,10 @@
       "name": "GitHub",
       "role": "canonical_source",
       "status": "ACTIVE",
-      "url": "https://github.com/Thomas-Heisig/MHRN"
+      "url": "https://github.com/Thomas-Heisig/MHRN",
+      "last_public_check": "2027-01-02",
+      "note": "Public repository verified; description, verified project website and ten research topics set 2027-01-02. No code push or new publication.",
+      "project_website": "https://thomas-heisig.de/mhrn.php"
     },
     {
       "name": "Hugging Face MHRN",
@@ -44,7 +47,8 @@
       "account": "ThomasHeisig",
       "last_sync_source": "cd2f242636b85256c2de35467c7a684fa70f7309",
       "last_sync_workflow": 52749540273,
-      "access_note": "Public model card verified; source files gated; exact file head not independently read."
+      "access_note": "Public model card verified; source files gated; exact file head not independently read.",
+      "last_public_check": "2027-01-02"
     },
     {
       "name": "Hugging Face MHRN-Space",
@@ -61,7 +65,8 @@
       "last_sync_workflow": 52749540273,
       "signed_head": "b6dc6fc2a0120cacd913c212f94f624805b2e44b",
       "runtime_status": "paused",
-      "note": "Source mirror updated; no live app running or runtime verification."
+      "note": "Source mirror updated; no live app running or runtime verification.",
+      "last_public_check": "2027-01-02"
     },
     {
       "name": "Hugging Face MHRN-Research-Data",
@@ -79,22 +84,25 @@
       "last_sync_workflow": 52749540273,
       "signed_head": "2361a65a213735f8efb7e65f5b73aebef7928572",
       "manifest_commit": "b221d0c2f82ef237d62555abdb803d2f5a1960ea",
-      "raw_experiment_data_included": false
+      "raw_experiment_data_included": false,
+      "last_public_check": "2027-01-02"
     },
     {
       "name": "ORCID",
       "role": "author_identity",
       "status": "ACTIVE",
       "url": "https://orcid.org/0009-0002-9589-1872",
-      "note": "Public profile contains verified MHRN concept software DOI; DOI auto-update permissions remain unverified."
+      "note": "Public ORCID API confirms Thomas Heisig, one MHRN concept software work and four verified project/site/Hugging Face links on 2027-01-02.",
+      "last_public_check": "2027-01-02"
     },
     {
       "name": "OSF",
       "role": "author_profile",
       "status": "ACTIVE",
       "url": "https://osf.io/user/p34uq",
-      "note": "Public author profile verified; no public MHRN project, registration or preprint verified.",
-      "connection_authorized_on": "2026-09-19"
+      "note": "Author profile API confirms Thomas Heisig, GitHub Thomas-Heisig and project homepage. This is a profile, not a public MHRN project or preregistration.",
+      "connection_authorized_on": "2026-09-19",
+      "last_public_check": "2027-01-02"
     },
     {
       "name": "Zenodo",
@@ -116,76 +124,90 @@
       "role": "doi_metadata_graph",
       "status": "ACTIVE",
       "url": "https://api.datacite.org/dois/10.5281/zenodo.25866616",
-      "note": "Alpha.6, .7, .8, .9, .10 and concept DOI findable with verified Heisig, Thomas and ORCID; .10 record registered 2027-01-01T12:29:33Z."
+      "note": "Public DOI API confirms Alpha.10 10.5281/zenodo.25866616, title MHRN, creator Heisig, Thomas. Earlier version/concept links retained.",
+      "last_public_check": "2027-01-02"
     },
     {
       "name": "OpenAIRE",
       "role": "research_graph",
       "status": "ACTIVE",
       "url": "https://explore.openaire.eu/search/result?pid=10.5281%2Fzenodo.23437187",
-      "note": "Only exact Alpha.8 work independently verified; other versions remain pending."
+      "note": "Previously independently verified exact Alpha.8 work; 2027-01-02 public query for Alpha.10 DOI returned zero publication results. No general indexing claim."
     },
     {
       "name": "OpenAlex",
       "role": "scholarly_graph",
-      "status": "HARVEST_TARGET",
+      "status": "ACTIVE",
       "url": "https://openalex.org/W7213773565",
-      "note": "Concept DOI identified; unrelated namesake assigned. Correction request submitted; correction not yet verified."
+      "note": "Thomas Heisig explicitly confirmed correct OpenAlex assignment on 2027-01-02. The public API readback returned no usable work/author record in this session; external verification is not claimed. Preserve exact concept DOI and ORCID identity; do not attach unrelated namesakes.",
+      "verification_status": "owner_confirmed_api_readback_unresolved",
+      "last_owner_confirmation": "2027-01-02"
     },
     {
       "name": "Semantic Scholar",
       "role": "paper_author_discovery",
       "status": "OPTIONAL_DISCOVERY",
-      "note": "Exact concept/version DOI lookups did not return eligible owned records; no namesake claim."
+      "note": "Exact Alpha.10 DOI lookup returned HTTP 404 on 2027-01-02; no project-specific record verified.",
+      "url": "https://www.semanticscholar.org/"
     },
     {
       "name": "Google Scholar",
       "role": "scholarly_search",
       "status": "OPTIONAL_DISCOVERY",
-      "note": "No eligible owned paper identified; profile/indexing pending; never select unrelated namesakes."
+      "note": "Discovery portal only; no verified author or MHRN record.",
+      "url": "https://scholar.google.com/"
     },
     {
       "name": "Software Heritage",
       "role": "source_preservation",
       "status": "ARCHIVAL_TARGET",
       "url": "https://archive.softwareheritage.org/browse/directory/7b614351f5d4b29bcb990d563328881d27ac0385/",
-      "note": "Alpha.6 source snapshot independently verified only. Latest source/archive pending."
+      "note": "Previously verified Alpha.6 source snapshot retained; latest origin lookup failed TLS on 2027-01-02. No current-source archival claim."
     },
     {
       "name": "arXiv",
       "role": "preprint",
-      "status": "SUBMISSION_TARGET"
+      "status": "SUBMISSION_TARGET",
+      "url": "https://arxiv.org/",
+      "note": "Portal / discovery route only; no verified MHRN submission or owner record. Deliberate submission and review required."
     },
     {
       "name": "bioRxiv",
       "role": "life_science_preprint",
       "status": "SUBMISSION_TARGET",
       "condition": "only_if_scope_fits",
-      "note": "Current broad WIP does not primarily fit life-science scope; defer until genuinely biologically grounded original model paper."
+      "note": "Portal / discovery route only; no verified MHRN submission or owner record. Deliberate submission and review required.",
+      "url": "https://www.biorxiv.org/"
     },
     {
       "name": "NeuroLibre",
       "role": "executable_reproducible_preprint",
       "status": "SUBMISSION_TARGET",
-      "priority": "high"
+      "priority": "high",
+      "url": "https://neurolibre.org/",
+      "note": "Portal / discovery route only; no verified MHRN submission or owner record. Deliberate submission and review required."
     },
     {
       "name": "Peer Community In",
       "role": "preprint_recommendation_peer_review",
       "status": "SUBMISSION_TARGET",
-      "condition": "matching_PCI_required"
+      "condition": "matching_PCI_required",
+      "url": "https://peercommunityin.org/",
+      "note": "Portal / discovery route only; no verified MHRN submission or owner record. Deliberate submission and review required."
     },
     {
       "name": "HAL",
       "role": "open_repository",
       "status": "OPTIONAL_DISCOVERY",
-      "note": "Legitimate independent-researcher eligibility and account required; no invented affiliation or deposit."
+      "note": "Portal / discovery route only; no verified MHRN submission or owner record. Deliberate submission and review required.",
+      "url": "https://hal.science/"
     },
     {
       "name": "ResearchGate",
       "role": "researcher_social_discovery",
       "status": "OPTIONAL_DISCOVERY",
-      "note": "Registration requires institution and department; independent researcher entry has no match. Eligibility unresolved."
+      "note": "Portal / discovery route only; no verified MHRN submission or owner record. Deliberate submission and review required.",
+      "url": "https://www.researchgate.net/"
     },
     {
       "name": "Conferences and workshops",
@@ -202,7 +224,8 @@
       "role": "researcher_community_profile",
       "status": "ACTIVE",
       "url": "https://neurostars.org/u/thomasheisig/summary",
-      "note": "Verified profile only; no posts, review or external replication claim."
+      "note": "Exact owner profile verified; GitHub, ORCID, project website, concept DOI and published Alpha.10 DOI linked and verified after save 2027-01-02. Profile only; no forum post, review or external replication claim.",
+      "last_public_check": "2027-01-02"
     },
     {
       "name": "WorkflowHub",

@@ -7,7 +7,7 @@
 
 ## Abstract
 
-The geometry used to construct recurrent connectivity can alter signal propagation even when neuron count, edge budget, synaptic weight, delays, and stimulation are held fixed. We report two preregistered Stage-1 studies in the Multi-Scale Homeostatic Recurrence Network (MHRN) comparing six resource-matched topology conditions: 1D, 2D, 3D, 5D, shuffled-5D, and random-graph constructions. In the first study, 64 neurons and 246 edges were evaluated across 20 paired seeds after a separate calibration phase. First-output latency differed across all five preregistered adjacent/control contrasts after Holm correction, while terminal active fraction saturated at 1.0 for 1D–3D and therefore could not resolve those lower-dimensional differences. A prospectively corrected internal replication used new seeds and time-resolved endpoints. Activation AUC over ticks 0–32 separated 1D→2D, 2D→3D, 3D→5D, 5D→shuffled-5D, and 5D→random-graph contrasts, while all five first-output-latency directions from the original study replicated. These results support the narrow claim that concrete resource-matched topology influences propagation dynamics in this 64-neuron regime. They do not establish that a 5D embedding is generally superior, biologically privileged, more scalable, or cognitively advantageous.
+Graph construction can change recurrent spiking propagation, but dimensional address labels alone do not establish causal benefit. We compared registered resource-matched topology conditions within a 64-neuron, 246-edge small-network regime and repeated the bounded promotion test on 20 fresh paired seeds. All five declared first-output-latency directions reproduced, with median contrasts of −10, −3, −1, −3 and −2.5 ticks recorded in EVID-2026-19; a later V77 structure analysis found identical results for 48 readressings with unchanged edges and lower 5D than 2D–4D structural modularity in the tested constructions. These results concern specific propagation and structural endpoints, not general 5D superiority, learned function, biological validation, large-network performance or independent authorship replication.
 
 ## 1. Introduction
 
@@ -169,6 +169,18 @@ Canonical artefacts include:
 - source-freeze hashes and raw evaluation DATA.
 
 The invalid intermediate V3 run is preserved as an audit trail and excluded from confirmatory interpretation because its multiple-testing implementation did not match the preregistration.
+
+## 7.1 Bounded replication results and a topology-versus-addressing control (2 January 2027)
+
+The promotion replication `EXP-S1-TOPO-PROMO-R1-20260927` used fresh paired seeds 6301–6320 under the registered 64-neuron, 246-edge regime. [EVID-2026-19](../../../registry/evidence/EVID-2026-19.json) records all five preregistered first-output-latency directions as reproduced, with exact median differences of −10, −3, −1, −3 and −2.5 ticks for 1D→2D, 2D→3D, 3D→5D, 5D→5D-shuffled and 5D→random respectively. This is a directionally sensitive test of the actual graph; terminal activation saturation is not an adequate replacement for time-resolved endpoints.
+
+![Median first-output-latency contrasts, EVID-19](../../2026-09-17_recursive-epistemics_v1.8/figures/20270102-topology-latency.svg)
+
+Figure 1. Magnitudes with signed values taken directly from the effect-size field of EVID-19. Negative values refer to the registered signed contrast, not to an assertion that higher dimension is globally advantageous. The graph-controlled design, stimulus, weights and delays limit confounding within the examined envelope.
+
+A later V77 structure analysis separates pure coordinate readdressing from changes to the edge set. All 48 matched readdressing comparisons with identical wiring were exactly equal; geometric edge construction changed structural modularity instead. For 128 and 512 neurons, recorded means for 5D were 0.525 and 0.582 versus 2D 0.675 and 0.729. The [bounded answer and hashes](../../../reports/rq-bounded-answers-addendum-20270102/ANSWER-SOURCES.json) document a limited interpretation and not a new EVID. This does not invalidate using multidimensional coordinates as a design tool; it rules out inferring a causal benefit from the coordinate label alone in that tested setting.
+
+The two lines are complementary: EVID-19 demonstrates topology-sensitive dynamics in a small matched network, whereas V77 probes structural construction and readdressing. Their endpoints should not be pooled into one effect size. The next replication should include matched edge lists and an independently implemented reference, separately measuring latency, reach and structural modularity under prespecified tolerances. The present paper is the most advanced empirical strand; independent authorship replication, final review and submission suitability are still open.
 
 ## 8. Limitations and next experiments
 

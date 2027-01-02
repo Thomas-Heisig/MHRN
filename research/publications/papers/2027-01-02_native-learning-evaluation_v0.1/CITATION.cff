@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "Cite the bounded native CPU learning working draft separately from the software and topology papers."
+title: "Native CPU Spiking XOR under Reward-Learned External Gain Selection: A Controlled Evaluation"
+version: "0.1"
+authors:
+  - family-names: Heisig
+    given-names: Thomas
+    orcid: "https://orcid.org/0009-0002-9589-1872"
+repository: "https://github.com/Thomas-Heisig/MHRN"
+license: MIT
+preferred-citation:
+  type: unpublished
+  status: manuscript
+  title: "Native CPU Spiking XOR under Reward-Learned External Gain Selection: A Controlled Evaluation"
+  authors:
+    - family-names: Heisig
+      given-names: Thomas
+      orcid: "https://orcid.org/0009-0002-9589-1872"
+  year: 2027
+  version: "0.1"

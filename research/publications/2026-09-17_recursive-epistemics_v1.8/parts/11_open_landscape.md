@@ -395,3 +395,7 @@ Externe Benchmarks, Lernregeln und exakte Adapterverträge sind zentrale Aufgabe
 - [Priorisierter Verbesserungskatalog](../../../docs/08-roadmap/MHRN-VERBESSERUNGSKATALOG-2027-01-01.md)
 
 Alle diese Nachträge sind prospektive Architektur- und Forschungsplanung. Sie verändern keine historischen DATA/EVID, keine eingefrorenen Editionen und autorisieren keinen neuen Versuch.
+
+## 59.1 Abschlussbedingungen für die Folgeexperimente und eigenständige Paper
+
+Das [Inconclusive-Folgeprogramm](../../../reports/inconclusive-followup-plan-20270102/PLAN.md) unterscheidet sieben betroffene Fragen und die zwei bereits registrierten ausführbaren explorativen Verträge von den noch zu erstellenden Bestätigungsstudien. Die nächste funktionale Forschungsrichtung ist eine echte endogene Gain-Regel, mit eingefrorener V12-Referenz, gematchten Lern-/Gain-Off- und Random-Label-Kontrollen und nicht zur Hyperparameterwahl verwendeten Holdoutdaten. SHD, Sequential MNIST, Few-Shot und vollständige Fuzzy-/Anti-Credit-/Hierarchy-Ablationen sind künftige Studien, keine vorhandenen Messergebnisse. Für die Governance-Frage ist eine kontrollierte verblindete Review-Studie mit informationsäquivalenten Claim-Paketen erforderlich; die Anzahl von EVID-Records ist kein solcher Test. Die externe unabhängige Replikation der zentralen Claims steht aus. Der [Ergebnisatlas](../RESULT_ATLAS_20270102.md) führt die offene Fragenlandschaft vollständig auf Registry-Ebene fort.
