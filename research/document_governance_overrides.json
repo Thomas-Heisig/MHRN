@@ -2288,6 +2288,15 @@
       "citation": "cite_source_commit_exact_artifact_hash",
       "evidence_role": "engineering_verification_not_scientific_evidence",
       "rationale": "Exact indexed source-bound local dashboard/UI, runtime, memory and CUDA engineering verification; failures retained; no scientific DATA/EVID, hosted CI or release authorization."
+    },
+    "research/reports/inconclusive-followup-plan-20270102": {
+      "kind": "research_followup_plan",
+      "status": "current_wip",
+      "authority": "prospective_planning_not_evidence",
+      "mutability": "versioned_replacement_only",
+      "citation": "cite_exact_plan_revision_and_underlying_sources",
+      "evidence_role": "planning_only_not_data_or_evidence",
+      "rationale": "Source-derived inventory of inconclusive registry items and prospective follow-up conditions; not frozen, not executed, not authorization or EVID."
     }
   }
 }
