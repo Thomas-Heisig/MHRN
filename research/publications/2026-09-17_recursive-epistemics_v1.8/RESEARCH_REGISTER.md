@@ -6518,7 +6518,7 @@ Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questi
 
 ## RQ-SIM-INTEROP-001
 
-Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.acceleration.yaml](../../registry/questions.acceleration.yaml), JSON-Pointer `/8`.
+Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry/questions.acceleration.yaml](../../registry/questions.acceleration.yaml), JSON-Pointer `/8`.
 
 ```json
 {
@@ -6538,14 +6538,14 @@ Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questi
     "H-SIM-INTEROP-001-B"
   ],
   "evidence": [],
-  "status": "open",
+  "status": "in_progress",
   "answer": {
-    "current": null,
-    "confidence": "none",
-    "limitations": "Interoperabilität bedeutet zunächst einen expliziten gemeinsamen Modell-Subset; Brian 2, Brian2CUDA, Brian2GeNN und Brian2Lava werden nicht als identischer nativer Backend-Stack behandelt."
+    "current": "Ja, begrenzt auf den isolierten CPU-Membranvertrag mit Brian2 2.10.1: 768 gemeinsame Zustände und 120.000 Replay-Übergänge mit identischen Spikeentscheidungen, Fehler < 7e-13 (pre-v). Frei laufend 0/12 Legacy- und 10/12 seeded-Envelopes bestanden; V1 0/3. Keine allgemeine Backend-Gleichwertigkeit.",
+    "confidence": "low",
+    "limitations": "Explizit eingeschränkte Membransemantik, keine rekurrente Netz-, Lern-, CUDA- oder Geschwindigkeitsparität und kein unabhängiger Autor/Peer-Review. 132 Rohdateien und 60 generierte Codebelege hash-verifiziert, 15.000 CSV-Zeilen und 787 Spike-Zeilen rückgeprüft, 60 V2 Vergleichsarme quantitativ neu nachgezählt. Kein neuer Lauf und keine neue EVID. Quellen: research/reports/rq-sim-interop-bounded-20270102/ANSWER-SOURCES.json."
   },
   "created": "2026-09-28",
-  "updated": "2026-09-28"
+  "updated": "2027-01-02"
 }
 ```
 

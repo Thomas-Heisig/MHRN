@@ -6037,7 +6037,7 @@
       "status": "in_progress",
       "source_path": "research/registry/questions.acceleration.yaml",
       "source_pointer": "/13",
-      "source_sha256": "a8308d8eb941f05ad1cbb3f22e8413aa0d36d65ea0fdc3170dfdd31a258d2611",
+      "source_sha256": "0545444df7dc8af5109b9e5c169830d4e96cc5d19e55148be4212caebb5de8e2",
       "source_object": {
         "id": "RQ-CPU-PAR-001",
         "domain": "CPU Deterministic Self-Parity",
@@ -6072,7 +6072,7 @@
       "status": "open",
       "source_path": "research/registry/questions.acceleration.yaml",
       "source_pointer": "/7",
-      "source_sha256": "a8308d8eb941f05ad1cbb3f22e8413aa0d36d65ea0fdc3170dfdd31a258d2611",
+      "source_sha256": "0545444df7dc8af5109b9e5c169830d4e96cc5d19e55148be4212caebb5de8e2",
       "source_object": {
         "id": "RQ-CUDA-CL-001",
         "domain": "Closed-loop Backend Parity",
@@ -6109,7 +6109,7 @@
       "status": "in_progress",
       "source_path": "research/registry/questions.acceleration.yaml",
       "source_pointer": "/0",
-      "source_sha256": "a8308d8eb941f05ad1cbb3f22e8413aa0d36d65ea0fdc3170dfdd31a258d2611",
+      "source_sha256": "0545444df7dc8af5109b9e5c169830d4e96cc5d19e55148be4212caebb5de8e2",
       "source_object": {
         "id": "RQ-CUDA-DET-001",
         "domain": "Deterministic Accelerated Execution",
@@ -6150,7 +6150,7 @@
       "status": "open",
       "source_path": "research/registry/questions.acceleration.yaml",
       "source_pointer": "/1",
-      "source_sha256": "a8308d8eb941f05ad1cbb3f22e8413aa0d36d65ea0fdc3170dfdd31a258d2611",
+      "source_sha256": "0545444df7dc8af5109b9e5c169830d4e96cc5d19e55148be4212caebb5de8e2",
       "source_object": {
         "id": "RQ-CUDA-PAR-001",
         "domain": "Backend Parity",
@@ -6191,7 +6191,7 @@
       "status": "open",
       "source_path": "research/registry/questions.acceleration.yaml",
       "source_pointer": "/9",
-      "source_sha256": "a8308d8eb941f05ad1cbb3f22e8413aa0d36d65ea0fdc3170dfdd31a258d2611",
+      "source_sha256": "0545444df7dc8af5109b9e5c169830d4e96cc5d19e55148be4212caebb5de8e2",
       "source_object": {
         "id": "RQ-CUDA-PAR-002",
         "domain": "Cross-Backend Verification Methodology",
@@ -6229,7 +6229,7 @@
       "status": "open",
       "source_path": "research/registry/questions.acceleration.yaml",
       "source_pointer": "/2",
-      "source_sha256": "a8308d8eb941f05ad1cbb3f22e8413aa0d36d65ea0fdc3170dfdd31a258d2611",
+      "source_sha256": "0545444df7dc8af5109b9e5c169830d4e96cc5d19e55148be4212caebb5de8e2",
       "source_object": {
         "id": "RQ-CUDA-SCALE-001",
         "domain": "Computational Scaling",
@@ -6268,7 +6268,7 @@
       "status": "open",
       "source_path": "research/registry/questions.acceleration.yaml",
       "source_pointer": "/6",
-      "source_sha256": "a8308d8eb941f05ad1cbb3f22e8413aa0d36d65ea0fdc3170dfdd31a258d2611",
+      "source_sha256": "0545444df7dc8af5109b9e5c169830d4e96cc5d19e55148be4212caebb5de8e2",
       "source_object": {
         "id": "RQ-CUDA-STRUCT-001",
         "domain": "Structural Plasticity",
@@ -7089,7 +7089,7 @@
       "status": "open",
       "source_path": "research/registry/questions.acceleration.yaml",
       "source_pointer": "/10",
-      "source_sha256": "a8308d8eb941f05ad1cbb3f22e8413aa0d36d65ea0fdc3170dfdd31a258d2611",
+      "source_sha256": "0545444df7dc8af5109b9e5c169830d4e96cc5d19e55148be4212caebb5de8e2",
       "source_object": {
         "id": "RQ-FE-001",
         "domain": "Frozen Environment Verification",
@@ -7720,7 +7720,7 @@
       "status": "in_progress",
       "source_path": "research/registry/questions.acceleration.yaml",
       "source_pointer": "/3",
-      "source_sha256": "a8308d8eb941f05ad1cbb3f22e8413aa0d36d65ea0fdc3170dfdd31a258d2611",
+      "source_sha256": "0545444df7dc8af5109b9e5c169830d4e96cc5d19e55148be4212caebb5de8e2",
       "source_object": {
         "id": "RQ-GATE-IR-001",
         "domain": "Executable Semantics",
@@ -8148,7 +8148,7 @@
       "status": "open",
       "source_path": "research/registry/questions.acceleration.yaml",
       "source_pointer": "/12",
-      "source_sha256": "a8308d8eb941f05ad1cbb3f22e8413aa0d36d65ea0fdc3170dfdd31a258d2611",
+      "source_sha256": "0545444df7dc8af5109b9e5c169830d4e96cc5d19e55148be4212caebb5de8e2",
       "source_object": {
         "id": "RQ-LEARN-SEM-001",
         "domain": "Cross-Backend Learning Semantics",
@@ -8723,7 +8723,7 @@
       "status": "open",
       "source_path": "research/registry/questions.acceleration.yaml",
       "source_pointer": "/5",
-      "source_sha256": "a8308d8eb941f05ad1cbb3f22e8413aa0d36d65ea0fdc3170dfdd31a258d2611",
+      "source_sha256": "0545444df7dc8af5109b9e5c169830d4e96cc5d19e55148be4212caebb5de8e2",
       "source_object": {
         "id": "RQ-PAN-GPU-001",
         "domain": "PAN Cross-Backend Execution",
@@ -8762,7 +8762,7 @@
       "status": "open",
       "source_path": "research/registry/questions.acceleration.yaml",
       "source_pointer": "/4",
-      "source_sha256": "a8308d8eb941f05ad1cbb3f22e8413aa0d36d65ea0fdc3170dfdd31a258d2611",
+      "source_sha256": "0545444df7dc8af5109b9e5c169830d4e96cc5d19e55148be4212caebb5de8e2",
       "source_object": {
         "id": "RQ-PAN-SEM-001",
         "domain": "PAN Semantics",
@@ -9597,10 +9597,10 @@
         "IV",
         "XI"
       ],
-      "status": "open",
+      "status": "in_progress",
       "source_path": "research/registry/questions.acceleration.yaml",
       "source_pointer": "/8",
-      "source_sha256": "a8308d8eb941f05ad1cbb3f22e8413aa0d36d65ea0fdc3170dfdd31a258d2611",
+      "source_sha256": "0545444df7dc8af5109b9e5c169830d4e96cc5d19e55148be4212caebb5de8e2",
       "source_object": {
         "id": "RQ-SIM-INTEROP-001",
         "domain": "Simulator Interoperability",
@@ -9618,14 +9618,14 @@
           "H-SIM-INTEROP-001-B"
         ],
         "evidence": [],
-        "status": "open",
+        "status": "in_progress",
         "answer": {
-          "current": null,
-          "confidence": "none",
-          "limitations": "Interoperabilität bedeutet zunächst einen expliziten gemeinsamen Modell-Subset; Brian 2, Brian2CUDA, Brian2GeNN und Brian2Lava werden nicht als identischer nativer Backend-Stack behandelt."
+          "current": "Ja, begrenzt auf den isolierten CPU-Membranvertrag mit Brian2 2.10.1: 768 gemeinsame Zustände und 120.000 Replay-Übergänge mit identischen Spikeentscheidungen, Fehler < 7e-13 (pre-v). Frei laufend 0/12 Legacy- und 10/12 seeded-Envelopes bestanden; V1 0/3. Keine allgemeine Backend-Gleichwertigkeit.",
+          "confidence": "low",
+          "limitations": "Explizit eingeschränkte Membransemantik, keine rekurrente Netz-, Lern-, CUDA- oder Geschwindigkeitsparität und kein unabhängiger Autor/Peer-Review. 132 Rohdateien und 60 generierte Codebelege hash-verifiziert, 15.000 CSV-Zeilen und 787 Spike-Zeilen rückgeprüft, 60 V2 Vergleichsarme quantitativ neu nachgezählt. Kein neuer Lauf und keine neue EVID. Quellen: research/reports/rq-sim-interop-bounded-20270102/ANSWER-SOURCES.json."
         },
         "created": "2026-09-28",
-        "updated": "2026-09-28"
+        "updated": "2027-01-02"
       }
     },
     {
@@ -10124,7 +10124,7 @@
       "status": "open",
       "source_path": "research/registry/questions.acceleration.yaml",
       "source_pointer": "/11",
-      "source_sha256": "a8308d8eb941f05ad1cbb3f22e8413aa0d36d65ea0fdc3170dfdd31a258d2611",
+      "source_sha256": "0545444df7dc8af5109b9e5c169830d4e96cc5d19e55148be4212caebb5de8e2",
       "source_object": {
         "id": "RQ-STRUCT-APPROVAL-001",
         "domain": "Governed Structural Plasticity",
