@@ -200,6 +200,7 @@ function buildPanels(root) {
   if (byId("playground-builder")) return;
   root.insertAdjacentHTML("beforeend", `
     <section data-generated-panel="builder" id="playground-builder">
+      <section class="playground-card"><h3>Zentraler Netzwerk-Konfigurator und Funktionsraum</h3><p>Core, Playground, Fuzzy-LUT, Biophysik und echte Signal-Gatter als validierbare Entwürfe. Die lokale CPU-Referenz ist von registrierten Experimenten getrennt.</p><a class="button-like" href="/network-configurator-preview.html" target="_blank" rel="noopener">Netzwerk-Konfigurator öffnen</a> <a class="button-like" href="/signal-gate-room.html" target="_blank" rel="noopener">Funktionsraum öffnen</a></section>
       <div class="pg-neutral-note"><strong>Neutraler Baukasten:</strong> Keine Modell- oder Topologieauswahl ist eine Empfehlung. <code>MHRN 5D</code> ist der Architektur-Default, weil er den nativen MHRN-Vertrag <code>(x,y,z,d4,d5)</code> verwendet — nicht weil 5D als überlegen gilt.</div>
       <section class="playground-preset-deck" aria-labelledby="pg-preset-deck-title">
         <div class="playground-preset-copy"><div><h3 id="pg-preset-deck-title">Preset Lab</h3><p>Empfohlene Startpunkte für Izhikevich und PAN. Presets verändern nur den lokalen Versuchsaufbau. Eigene Profile liegen im Browser; der Katalog kommt vom Server.</p></div></div>

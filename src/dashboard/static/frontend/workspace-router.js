@@ -1,6 +1,7 @@
 "use strict";
 
 import { COCKPIT_LAYOUT, buildCockpitRegistry, routeHash, parseRouteHash } from "./cockpit-navigation.js";
+import { initCapabilityStatus } from "./components/capability-status.js";
 import { initBeginnerMode } from "./beginner-mode.js";
 import { renderReportOwnerDecisions } from "./report-owner-decisions.js";
 import { initCockpitOverview, cockpitQuestionEntries, focusCockpitQuestion } from "./cockpit-overview.js";
@@ -29,11 +30,24 @@ function isPersistent(element) {
   return element.matches && element.matches("[data-mhrn-persistent]");
 }
 // â”€â”€ Route configuration â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+const CAPABILITY_ICONS = {
+  cockpit: '<path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/>',
+  simulation: '<path d="M2 12h4l3-7 5 14 3-7h5"/>',
+  being: '<circle cx="12" cy="5" r="2"/><path d="M12 7v7m-6-4 6 2 6-2m-6 4-4 7m4-7 4 7"/>',
+  research: '<circle cx="10" cy="10" r="6"/><path d="m15 15 6 6M7 10h6m-3-3v6"/>',
+  review: '<path d="m12 2 8 4v6c0 5-8 10-8 10S4 17 4 12V6zM8 12l3 3 5-6"/>',
+  playground: '<path d="M9 3h6m-5 0v7l-6 9a1 1 0 0 0 1 2h14a1 1 0 0 0 1-2l-6-9V3m-6 12h8"/>',
+  system: '<rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 7h1m-1 10h1m9-10h1m-1 10h1"/>',
+};
+function capabilityIcon(group) {
+  return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${CAPABILITY_ICONS[group] || CAPABILITY_ICONS.system}</svg>`;
+}
+
 const AREAS = Object.freeze({
   dashboard: {
     number: "01", label: "Dashboard", subtitle: "System & Betrieb", owner: "overview",
     purpose: "Kompakte System- und Betriebsübersicht. Detailkarten liegen in ihren fachlichen Arbeitsbereichen.",
-    howto: ["Übersicht für den Systemzustand nutzen.", "System Info für technische Basisdaten öffnen.", "Vitals, Snapshots und System Info liegen unter System & Steuerung."],
+    howto: ["Übersicht für den Systemzustand nutzen.", "System Info für technische Basisdaten öffnen.", "Vitals, Snapshots und System Info liegen unter Betrieb & Bestand."],
     contracts: ["/api/status", "/api/integration/status", "/api/snapshot-info"],
     routes: [
       ["overview", "Übersicht", "overview"],
@@ -52,8 +66,8 @@ const AREAS = Object.freeze({
     ],
   },
   wesen: {
-    number: "03", label: "Runtime & Wesen", subtitle: "Körper & Verhalten", owner: "embodiment",
-    purpose: "Kompakte Einstiegsfläche für Runtime, Körpergrenze und Verhalten. Detailansichten sind in Wesen & Netzwerk eingeordnet.",
+    number: "03", label: "Körper & Umwelt", subtitle: "Körper & Verhalten", owner: "embodiment",
+    purpose: "Kompakte Einstiegsfläche für Runtime, Körpergrenze und Verhalten. Detailansichten sind in Körper & Umwelt eingeordnet.",
     howto: ["Übersicht als Einstiegspunkt verwenden.", "Technische Detailansichten in den Rubriken Körper, Netzwerk und Kognition öffnen.", "Verfügbarkeit niemals mit Autorisierung gleichsetzen."],
     contracts: ["/api/embodiment/state", "/api/cognition/state", "/api/embodiment/gateways"],
     routes: [
@@ -61,7 +75,7 @@ const AREAS = Object.freeze({
     ],
   },
   control: {
-    number: "04", label: "Control", subtitle: "Steuerung & Parameter", owner: "control",
+    number: "04", label: "Steuerung", subtitle: "Steuerung & Parameter", owner: "control",
     purpose: "Operatorsteuerung mit Konsole sowie strukturellen Lern- und Freigabefunktionen.",
     howto: ["Übersicht für den Kontrollstatus nutzen.", "Konsole für Nachweise und Systemereignisse öffnen.", "Struktur & Lernen nur über vorhandene Approval-Grenzen verwenden."],
     contracts: ["/api/control", "/api/parameters", "/api/structural/status"],
@@ -89,7 +103,7 @@ const AREAS = Object.freeze({
     ],
   },
   settings: {
-    number: "06", label: "Settings", subtitle: "App & Integrationen", owner: "appsettings",
+    number: "06", label: "Einstellungen", subtitle: "App & Integrationen", owner: "appsettings",
     purpose: "Oberfläche, AI/Chat, Integrationen, Grenzen und die aus Control herausgeführte Parameteransicht.",
     howto: ["Oberfläche und Accessibility hier konfigurieren.", "AI-Provider und Integrationen über ihre bestehenden Verträge verwalten.", "Parameteränderungen weiterhin provenance-aware und als Pending Changes behandeln."],
     contracts: ["/api/research/chat/settings", "/api/research/chat/providers", "/api/integration/status", "/api/parameters"],
@@ -141,7 +155,7 @@ const AREAS = Object.freeze({
     ],
   },
   playground: {
-    number: "07", label: "Experimentierlabor", subtitle: "Modelle & funktionelle Versuche", owner: "playground",
+    number: "07", label: "Werkstatt", subtitle: "Modelle & funktionelle Versuche", owner: "playground",
     purpose: "Modelle, neuronale Netze, PAN, Rückkopplung und kontrollierte Testläufe konfigurieren, beobachten und vergleichen. Der Laufvertrag entscheidet über die registrierten Ergebnisse.",
     howto: ["Modelle und Bausteine nach der Fragestellung kombinieren.", "PAN sowie offene und geschlossene Rückkopplung mit nachvollziehbaren Kontrollbedingungen vergleichen.", "Für kanonische DATA/EVID-Ergebnisse den registrierten Forschungsworkflow mit Protokoll und Review verwenden."],
     contracts: ["/api/playground/catalog", "/api/playground/sessions"],
@@ -165,7 +179,7 @@ const AREAS = Object.freeze({
       ["overview", "Übersicht", "old"],
 
       ["dashboard-vitals", "Dashboard · Vitals", "overview", "overview", "vitals"],
-      ["dashboard-organs", "Dashboard · Organe", "overview", "overview", "organs"],
+      ["dashboard-organs", "Dashboard · Komponenten", "overview", "overview", "organs"],
       ["dashboard-memory", "Dashboard · Gedächtnis", "overview", "overview", "memory"],
       ["dashboard-structure", "Dashboard · Struktur", "overview", "overview", "structure"],
       ["dashboard-snapshot", "Dashboard · Snapshot", "overview", "overview", "snapshot"],
@@ -179,19 +193,19 @@ const AREAS = Object.freeze({
       ["science-snn", "Wissenschaft · Kleines SNN", "network", "focus", "#mhrn-small-snn-science"],
       ["science-recurrent", "Wissenschaft · Rekurrentes SNN", "network", "focus", "#mhrn-recurrent-science"],
 
-      ["wesen-live", "Runtime & Wesen · Wesen Live", "wesen", "focus", ".wesen-layout,#mhrn-runtime-io"],
-      ["wesen-anatomy", "Runtime & Wesen · Anatomie", "embodiment", "embodiment", "anatomy"],
-      ["wesen-connections", "Runtime & Wesen · Verbindungen", "embodiment", "embodiment", "connections"],
+      ["wesen-live", "Körper & Umwelt · Körper live", "wesen", "focus", ".wesen-layout,#mhrn-runtime-io"],
+      ["wesen-anatomy", "Körper & Umwelt · Anatomie", "embodiment", "embodiment", "anatomy"],
+      ["wesen-connections", "Körper & Umwelt · Verbindungen", "embodiment", "embodiment", "connections"],
       ["wesen-pipeline", "Sensor-Aktor-Pipeline & Feedback", "embodiment", "embodiment", "pipeline"],
-      ["wesen-clock", "Runtime & Wesen · Runtime-Clock", "embodiment", "embodiment", "clock"],
-      ["wesen-self", "Runtime & Wesen · Selbstbild", "wesen", "focus", "[data-wesen-panel='self-model']"],
-      ["wesen-neuron", "Runtime & Wesen · Neuron", "wesen", "focus", "#mhrn-runtime-neuron"],
-      ["wesen-cognition", "Runtime & Wesen · Kognition", "wesen", "focus", "#mhrn-cognition"],
-      ["wesen-profile", "Runtime & Wesen · Profil", "wesen", "focus", "#wesen-profile-identity"],
-      ["wesen-symbiosis", "Runtime & Wesen · Neural Symbiosis", "wesen", "focus", "#wesen-neural-symbiosis"],
-      ["wesen-gateways", "Runtime & Wesen · Gateways", "embodiment", "focus", "#mhrn-gateway-monitor"],
-      ["wesen-snn", "Runtime & Wesen · SNN", "wesen", "focus", "#mhrn-runtime-snn"],
-      ["wesen-recurrent", "Runtime & Wesen · Rekurrenz", "wesen", "focus", "#mhrn-runtime-recurrent"],
+      ["wesen-clock", "Körper & Umwelt · Runtime-Clock", "embodiment", "embodiment", "clock"],
+      ["wesen-self", "Körper & Umwelt · Selbstbild", "wesen", "focus", "[data-wesen-panel='self-model']"],
+      ["wesen-neuron", "Körper & Umwelt · Neuron", "wesen", "focus", "#mhrn-runtime-neuron"],
+      ["wesen-cognition", "Körper & Umwelt · Kognition", "wesen", "focus", "#mhrn-cognition"],
+      ["wesen-profile", "Körper & Umwelt · Profil", "wesen", "focus", "#wesen-profile-identity"],
+      ["wesen-symbiosis", "Körper & Umwelt · Neural Symbiosis", "wesen", "focus", "#wesen-neural-symbiosis"],
+      ["wesen-gateways", "Körper & Umwelt · Gateways", "embodiment", "focus", "#mhrn-gateway-monitor"],
+      ["wesen-snn", "Körper & Umwelt · SNN", "wesen", "focus", "#mhrn-runtime-snn"],
+      ["wesen-recurrent", "Körper & Umwelt · Rekurrenz", "wesen", "focus", "#mhrn-runtime-recurrent"],
 
       ["control-runtime", "Control · Runtime", "control", "focusOnly", "#control-causal-flow,#runtime-control-card"],
       ["control-experiments", "Experiment-Modus · Laufsteuerung", "control", "focusOnly", "#experiment-panel"],
@@ -267,7 +281,7 @@ function createGeneratedWorkspace(id, label, kicker) {
 }
 
 function ensureGeneratedWorkspaces() {
-  createGeneratedWorkspace("playground", "Experimentierlabor", "MODELLE · VERSUCHSAUFBAU");
+  createGeneratedWorkspace("playground", "Werkstatt", "MODELLE · VERSUCHSAUFBAU");
   createGeneratedWorkspace("old", "Ansichten & Werkzeuge", "FACHANSICHTEN");
   const settings = createGeneratedWorkspace("appsettings", "Settings", "APPLICATION");
   if (settings && !byId("appsettings-content")) settings.insertAdjacentHTML("beforeend", `
@@ -275,7 +289,7 @@ function ensureGeneratedWorkspaces() {
       <section data-generated-panel="appearance" id="appsettings-appearance"><h3>Oberfläche & Accessibility</h3><p>Theme, Kontrast, Reader Mode, Accessibility und Hilfe bleiben UI-Einstellungen und verändern keine wissenschaftlichen Parameter.</p><div id="appearance-controls" class="appearance-grid"></div></section>
       <section data-generated-panel="ai"><h3>AI & Research Chat</h3><p>Provider, Modell, Kontext und Health über den kanonischen Research-Chat-Vertrag.</p><div id="appsettings-ai-detail" class="mhrn-kv-list">lade …</div><button type="button" id="appsettings-open-chat">Chat Settings öffnen</button></section>
       <section data-generated-panel="integrations"><h3>Integrationen</h3><p>Backend-/Frontend-Integration und verfügbare Komponenten.</p><div id="appsettings-integration-detail" class="mhrn-kv-list">lade …</div></section>
-      <section data-generated-panel="boundaries"><h3>Konfigurationsgrenzen</h3><p>App-Settings steuern Darstellung und Integrationen. Die zentrale Parameteransicht liegt jetzt unter <strong>System & Steuerung → Parameter</strong>; ihre Pending-Change-, Provenienz- und Approval-Grenzen bleiben unverändert.</p><button type="button" data-route-jump="settings:parameters">Parameter öffnen</button></section>
+      <section data-generated-panel="boundaries"><h3>Konfigurationsgrenzen</h3><p>App-Settings steuern Darstellung und Integrationen. Die zentrale Parameteransicht liegt jetzt unter <strong>Betrieb & Bestand → Parameter</strong>; ihre Pending-Change-, Provenienz- und Approval-Grenzen bleiben unverändert.</p><button type="button" data-route-jump="settings:parameters">Parameter öffnen</button></section>
       <section data-generated-panel="network" id="appsettings-network"><h3>Netzwerk</h3><p>Dashboard-Host, Port und Erreichbarkeit. Alle Werte werden zentral in <code>src/dashboard/network_settings.py</code> definiert und von Launcher, Server und Startskripten gelesen.</p><div id="appsettings-network-detail" class="mhrn-kv-list">lade …</div></section>
     </div>`);
   const publication = rootFor("publication");
@@ -338,11 +352,11 @@ function ensureNavigation() {
     nav = document.createElement("nav"); nav.className = "brain5d-primary-nav";
     document.body.prepend(nav);
   }
-  if (nav.dataset.router === "cockpit-v2") return;
-  nav.dataset.router = "cockpit-v2";
+  if (nav.dataset.router === "cockpit-v3") return;
+  nav.dataset.router = "cockpit-v3";
   nav.id = "mhrn-primary-navigation";
   nav.setAttribute("aria-label", "MHRN Hauptnavigation");
-  nav.innerHTML = COCKPIT.groups.map((group) => `<button type="button" data-mhrn-group="${group.id}" data-mhrn-area="${group.default.split("/")[0]}" title="${group.label}"><span class="mhrn-nav-number">${group.number}</span><span class="mhrn-nav-icon" aria-hidden="true">${group.label.slice(0,1)}</span><span class="mhrn-nav-copy"><strong>${group.label}</strong><span>${group.subtitle}</span></span></button>`).join("");
+  nav.innerHTML = COCKPIT.groups.map((group) => `<button type="button" data-mhrn-group="${group.id}" data-mhrn-area="${group.default.split("/")[0]}" title="${group.label}"><span class="mhrn-nav-icon" aria-hidden="true">${capabilityIcon(group.id)}</span><span class="mhrn-nav-copy"><strong>${group.label}</strong><span>${group.subtitle}</span></span></button>`).join("");
   nav.addEventListener("click", (event) => {
     const button = event.target.closest("[data-mhrn-group]");
     if (button) { openGroup(button.dataset.mhrnGroup); setMobileMenu(false); }
@@ -732,6 +746,7 @@ function syncNav() {
     if (active) node.setAttribute("aria-current", "true"); else node.removeAttribute("aria-current");
   });
   syncCockpitContext(entry);
+  initCapabilityStatus(selectRoute);
   document.querySelectorAll(".mhrn-context-nav").forEach((nav) => {
     nav.hidden = nav.dataset.area !== currentArea;
     nav.querySelectorAll("[data-area-route]").forEach((node) => {

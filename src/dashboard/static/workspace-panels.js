@@ -175,6 +175,16 @@ function renderConnections(payload) {
   setText("connection-authorized", payload.authorized || 0);
   setText("connection-active", payload.active || 0);
   graph.replaceChildren();
+  const discovery = payload.discovery;
+  if (discovery && (discovery.refresh_pending || discovery.last_error || discovery.last_completed_monotonic_ms === null)) {
+    const notice = document.createElement("p");
+    notice.className = "connection-empty";
+    notice.setAttribute("role", "status");
+    notice.textContent = discovery.refresh_pending
+      ? (discovery.last_completed_monotonic_ms === null ? "Erste Geräteerkennung läuft im Hintergrund; nicht erkannte Geräte sind noch unbekannt." : "Geräteerkennung wird im Hintergrund aktualisiert; zuletzt bekannter Katalog.")
+      : "Geräteerkennung derzeit nicht vollständig bestätigt; Katalogeinträge bleiben vorläufig.";
+    graph.append(notice);
+  }
   if (!connections.length) {
     const empty = document.createElement("p");
     empty.className = "connection-empty";

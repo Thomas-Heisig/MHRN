@@ -251,6 +251,11 @@ class ConnectionManager:
         }
         self._cache_seconds = cache_seconds
         self._last_discovery = 0.0
+        self._last_discovery_attempt = 0.0
+        self._discovery_lock = threading.Lock()
+        self._discovery_in_progress = False
+        self._background_worker_active = False
+        self._last_discovery_error: str | None = None
 
     def register(self, descriptor: ConnectionDescriptor) -> None:
         """Register or replace an explicitly configured adapter descriptor."""
@@ -259,24 +264,119 @@ class ConnectionManager:
         with self._lock:
             self._connections[descriptor.connection_id] = descriptor
 
-    def snapshot(self, *, refresh: bool = False) -> tuple[ConnectionDescriptor, ...]:
-        """Return a stable snapshot after optional cached read-only discovery."""
-        now = time.monotonic()
-        with self._lock:
-            if refresh or now - self._last_discovery >= self._cache_seconds:
+    def _refresh_sync(self, *, refresh: bool = False) -> None:
+        # Serialise hardware scans, not catalog reads/registration. PowerShell
+        # inventory can legitimately exceed an HTTP client's request timeout.
+        with self._discovery_lock:
+            with self._lock:
+                if (
+                    not refresh
+                    and self._last_discovery_attempt != 0.0
+                    and time.monotonic() - self._last_discovery_attempt
+                    < self._cache_seconds
+                ):
+                    return
+                self._discovery_in_progress = True
+                self._last_discovery_attempt = time.monotonic()
+            try:
                 self._discover_local_resources()
-                self._last_discovery = now
-            return tuple(self._connections[key] for key in sorted(self._connections))
+            except Exception as exc:
+                with self._lock:
+                    self._last_discovery_error = type(exc).__name__
+                raise
+            else:
+                with self._lock:
+                    self._last_discovery = time.monotonic()
+                    self._last_discovery_error = None
+            finally:
+                with self._lock:
+                    self._discovery_in_progress = False
 
-    def to_json(self, *, refresh: bool = False) -> dict[str, JSONValue]:
+    def _background_refresh(self) -> None:
+        try:
+            self._refresh_sync()
+        except Exception:
+            # Status records the observed failure; no permissions are granted.
+            pass
+        finally:
+            with self._lock:
+                self._background_worker_active = False
+
+    def snapshot(
+        self, *, refresh: bool = False, background_refresh: bool = False
+    ) -> tuple[ConnectionDescriptor, ...]:
+        """Return current descriptors; dashboard reads never wait for OS device probes."""
+        if refresh or not background_refresh:
+            self._refresh_sync(refresh=refresh)
+            with self._lock:
+                return tuple(
+                    self._connections[key] for key in sorted(self._connections)
+                )
+        start = False
+        with self._lock:
+            current = tuple(self._connections[key] for key in sorted(self._connections))
+            if (
+                not self._background_worker_active
+                and not self._discovery_in_progress
+                and (
+                    self._last_discovery_attempt == 0.0
+                    or time.monotonic() - self._last_discovery_attempt
+                    >= self._cache_seconds
+                )
+            ):
+                self._background_worker_active = True
+                start = True
+        if start:
+            try:
+                threading.Thread(
+                    target=self._background_refresh,
+                    name="mhrn-connection-discovery",
+                    daemon=True,
+                ).start()
+            except RuntimeError as exc:
+                with self._lock:
+                    self._background_worker_active = False
+                    self._last_discovery_attempt = time.monotonic()
+                    self._last_discovery_error = type(exc).__name__
+        return current
+
+    def discovery_status(self) -> dict[str, JSONValue]:
+        with self._lock:
+            return {
+                "refresh_pending": self._background_worker_active
+                or self._discovery_in_progress,
+                "last_completed_monotonic_ms": (
+                    int(self._last_discovery * 1000) if self._last_discovery else None
+                ),
+                "last_error": self._last_discovery_error,
+                "cached_snapshot": True,
+                "availability_is_not_authorization": True,
+            }
+
+    def snapshot_with_status(
+        self, *, refresh: bool = False, background_refresh: bool = False
+    ) -> tuple[tuple[ConnectionDescriptor, ...], dict[str, JSONValue]]:
+        self.snapshot(refresh=refresh, background_refresh=background_refresh)
+        with self._lock:
+            return (
+                tuple(self._connections[key] for key in sorted(self._connections)),
+                self.discovery_status(),
+            )
+
+    def to_json(
+        self, *, refresh: bool = False, background_refresh: bool = False
+    ) -> dict[str, JSONValue]:
         """Return catalog entries and summary counts for the dashboard."""
-        connections = self.snapshot(refresh=refresh)
+        connections, discovery = self.snapshot_with_status(
+            refresh=refresh, background_refresh=background_refresh
+        )
         return {
             "count": len(connections),
             "available": sum(item.available for item in connections),
             "authorized": sum(item.authorized for item in connections),
             "active": sum(item.active for item in connections),
             "connections": [item.to_json() for item in connections],
+            "discovery": discovery,
         }
 
     def get(self, connection_id: str) -> ConnectionDescriptor | None:
@@ -297,25 +397,28 @@ class ConnectionManager:
     def _update_detected(
         self, connection_id: str, detected: bool, message: str
     ) -> None:
-        current = self._connections[connection_id]
-        self._connections[connection_id] = replace(
-            current,
-            relationship=(
-                RelationshipClass.REACHABLE
-                if detected
-                else RelationshipClass.PERCEIVABLE
-            ),
-            status=(
-                ConnectionStatus.AVAILABLE if detected else ConnectionStatus.UNAVAILABLE
-            ),
-            available=detected,
-            authorized=False,
-            active=False,
-            source="system_discovery",
-            message=message,
-            health=("DETECTED" if detected else "UNAVAILABLE"),
-            last_error=None if detected else message,
-        )
+        with self._lock:
+            current = self._connections[connection_id]
+            self._connections[connection_id] = replace(
+                current,
+                relationship=(
+                    RelationshipClass.REACHABLE
+                    if detected
+                    else RelationshipClass.PERCEIVABLE
+                ),
+                status=(
+                    ConnectionStatus.AVAILABLE
+                    if detected
+                    else ConnectionStatus.UNAVAILABLE
+                ),
+                available=detected,
+                authorized=False,
+                active=False,
+                source="system_discovery",
+                message=message,
+                health=("DETECTED" if detected else "UNAVAILABLE"),
+                last_error=None if detected else message,
+            )
 
     def _discover_local_resources(self) -> None:
         self._update_detected(

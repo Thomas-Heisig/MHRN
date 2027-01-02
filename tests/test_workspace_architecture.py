@@ -26,17 +26,17 @@ def test_curated_workspaces_and_parameter_ownership() -> None:
     )
     groups = json.loads(taxonomy.split("Object.freeze(", 1)[1].split(");", 1)[0])
     assert [group["label"] for group in groups if group["id"] == "playground"] == [
-        "Experimentierlabor"
+        "Werkstatt"
     ]
     assert any(
-        heading == "Ansichten & Werkzeuge" and keys == ["old/overview"]
+        heading == "Funktionsübersicht" and keys == ["old/overview"]
         for group in groups
         if group["id"] == "cockpit"
         for heading, keys in group["sections"]
     )
     assert all(group["label"] not in {"OLD", "Playground"} for group in groups)
     assert 'label: "Ansichten & Werkzeuge"' in router
-    assert 'label: "Experimentierlabor"' in router
+    assert 'label: "Werkstatt"' in router
     assert '["parameters", "Parameter", "settings"]' in router
     assert 'owner: "appsettings"' in router
     assert 'owner: "review"' in router
@@ -266,11 +266,11 @@ def test_runtime_wesen_detail_views_are_preserved_under_old() -> None:
     assert "wesen: {" in router
     assert 'routes: [\n      ["overview", "Übersicht", "embodiment"],\n    ]' in router
     assert (
-        '"wesen-cognition", "Runtime & Wesen · Kognition", "wesen", "focus"' in router
+        '"wesen-cognition", "Körper & Umwelt · Kognition", "wesen", "focus"' in router
     )
-    assert '"wesen-profile", "Runtime & Wesen · Profil", "wesen", "focus"' in router
+    assert '"wesen-profile", "Körper & Umwelt · Profil", "wesen", "focus"' in router
     assert (
-        '"wesen-symbiosis", "Runtime & Wesen · Neural Symbiosis", "wesen", "focus"'
+        '"wesen-symbiosis", "Körper & Umwelt · Neural Symbiosis", "wesen", "focus"'
         in router
     )
 
@@ -311,12 +311,12 @@ def test_control_routes_preserve_controls_in_active_functional_groups() -> None:
         for heading, keys in group["sections"]
         for key in keys
     }
-    assert homes["control/console"] == ("system", "Betrieb")
-    assert homes["old/control-runtime"] == ("system", "Betrieb")
-    assert homes["control/structural"] == ("being", "Gedächtnis, Kognition & Struktur")
-    assert homes["old/control-experiments"] == ("research", "Experimente")
-    assert homes["old/control-snn"] == ("system", "Parameter & Freigaben")
-    assert homes["old/control-recurrent"] == ("system", "Parameter & Freigaben")
+    assert homes["control/console"] == ("system", "Betrieb & Konsole")
+    assert homes["old/control-runtime"] == ("system", "Betrieb & Konsole")
+    assert homes["control/structural"] == ("simulation", "Plastizität & Struktur")
+    assert homes["old/control-experiments"] == ("research", "Läufe & Evidenz")
+    assert homes["old/control-snn"] == ("simulation", "Plastizität & Struktur")
+    assert homes["old/control-recurrent"] == ("simulation", "Plastizität & Struktur")
     inspector = (STATIC / "frontend" / "modules" / "structural-inspector.js").read_text(
         encoding="utf-8"
     )

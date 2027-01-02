@@ -50,18 +50,18 @@ class ConnectionManager(BaseConnectionManager):
         self._refresh_dynamic_devices()
 
     def _refresh_dynamic_devices(self) -> None:
-        for connection_id in self._dynamic_device_ids:
-            self._connections.pop(connection_id, None)
-        self._dynamic_device_ids.clear()
-
+        # Enumerate outside the catalog lock, then publish a coherent device set.
         if os.name == "nt":
             devices = self._windows_devices()
         else:
             devices = self._posix_devices()
-
-        for descriptor in devices:
-            self._connections[descriptor.connection_id] = descriptor
-            self._dynamic_device_ids.add(descriptor.connection_id)
+        with self._lock:
+            for connection_id in self._dynamic_device_ids:
+                self._connections.pop(connection_id, None)
+            self._dynamic_device_ids.clear()
+            for descriptor in devices:
+                self._connections[descriptor.connection_id] = descriptor
+                self._dynamic_device_ids.add(descriptor.connection_id)
 
     def _device_descriptor(
         self,
@@ -310,8 +310,12 @@ class ConnectionManager(BaseConnectionManager):
             line.strip() for line in result.stdout.splitlines() if line.strip()
         )
 
-    def to_json(self, *, refresh: bool = False) -> dict[str, JSONValue]:
-        connections = self.snapshot(refresh=refresh)
+    def to_json(
+        self, *, refresh: bool = False, background_refresh: bool = False
+    ) -> dict[str, JSONValue]:
+        connections, discovery = self.snapshot_with_status(
+            refresh=refresh, background_refresh=background_refresh
+        )
         dynamic_families = {
             family
             for family in _GENERIC_DEVICE_FAMILIES
@@ -333,6 +337,7 @@ class ConnectionManager(BaseConnectionManager):
             "active": sum(item.active for item in visible),
             "connections": [item.to_json() for item in visible],
             "host": dict(host_system_readings(sample_tick)),
+            "discovery": discovery,
             "body_contract": {
                 "observed_only": True,
                 "missing_values_are_unknown": True,

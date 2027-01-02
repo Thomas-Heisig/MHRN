@@ -14,9 +14,9 @@ def test_playground_frontend_is_initialized() -> None:
 
 def test_playground_is_first_class_workspace() -> None:
     router = (STATIC / "frontend" / "workspace-router.js").read_text(encoding="utf-8")
-    assert 'label: "Experimentierlabor"' in router
+    assert 'label: "Werkstatt"' in router
     assert 'owner: "playground"' in router
-    assert 'createGeneratedWorkspace("playground", "Experimentierlabor"' in router
+    assert 'createGeneratedWorkspace("playground", "Werkstatt"' in router
     assert '"/api/playground/catalog"' in router
 
 

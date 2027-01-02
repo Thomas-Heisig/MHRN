@@ -415,3 +415,74 @@ def test_exact_supervisor_and_windows_redirector(
     monkeypatch.setattr(sys, "platform", "linux")
     with pytest.raises(ValueError, match="exact local supervisor"):
         local._parent(tmp_path, identifier, seed)
+
+
+def test_immutable_monitor_timeout_and_invalid_marker(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # The fixture uses synthetic absolute times; CI runners can have uptime <100s.
+    monkeypatch.setattr(local.time, "monotonic", lambda: 1000.0)
+    arm = a0.Arm(1, 1, "native_cpu", "LIF", "fixture", (0,))
+    folder = local._arm_path(tmp_path, arm)
+    assert local._monitor_stop_reason(tmp_path, (arm,), 100.0) is None
+    folder.mkdir(parents=True)
+    # Brief absence during worker startup is not a corrupt monitor.
+    assert local._monitor_stop_reason(tmp_path, (arm,), 100.0) is None
+    local._monitor_start(folder, 100.0)
+    assert local._monitor_stop_reason(tmp_path, (arm,), 159.99) is None
+    assert local._monitor_stop_reason(tmp_path, (arm,), 160.0) == "arm_wall_timeout"
+    local._monitor_done(folder)
+    assert local._monitor_stop_reason(tmp_path, (arm,), 1000.0) is None
+    with pytest.raises(FileExistsError):
+        local._monitor_done(folder)
+    local._monitor_start(folder, 101.0)
+    with pytest.raises(ValueError, match="duplicate immutable start"):
+        local._monitor_stop_reason(tmp_path, (arm,), 1000.0)
+    malformed = a0.Arm(2, 1, "native_cpu", "LIF", "fixture", (0,))
+    invalid_dir = local._arm_path(tmp_path, malformed)
+    invalid_dir.mkdir()
+    (invalid_dir / local.MONITOR_DONE).mkdir()
+    with pytest.raises(ValueError, match="completion without start"):
+        local._monitor_stop_reason(tmp_path, (malformed,), 1000.0)
+
+
+def test_immutable_monitor_concurrent_552_marker_pairs(tmp_path: Path) -> None:
+    """Real concurrent directory operations, no reviewed science or arm retries."""
+    import threading
+    import time
+
+    for seed in range(6):
+        selected = tuple(
+            a0.Arm(seed * 92 + i + 1, seed, "native_cpu", "LIF", "fixture", (0,))
+            for i in range(92)
+        )
+        (tmp_path / f"seed-{seed}").mkdir()
+        done = threading.Event()
+        errors: list[BaseException] = []
+
+        def writer() -> None:
+            try:
+                for arm in selected:
+                    folder = local._arm_path(tmp_path, arm)
+                    folder.mkdir()
+                    local._monitor_start(folder, time.monotonic())
+                    local._monitor_done(folder)
+            except BaseException as exc:
+                errors.append(exc)
+            finally:
+                done.set()
+
+        worker = threading.Thread(target=writer)
+        worker.start()
+        try:
+            while not done.is_set():
+                assert (
+                    local._monitor_stop_reason(tmp_path, selected, time.monotonic())
+                    is None
+                )
+                time.sleep(0.001)
+        finally:
+            worker.join(timeout=10)
+        assert not worker.is_alive() and not errors
+        assert local._monitor_stop_reason(tmp_path, selected, 1e15) is None
+        assert len(list((tmp_path / f"seed-{seed}").glob("*/monitor-completed"))) == 92

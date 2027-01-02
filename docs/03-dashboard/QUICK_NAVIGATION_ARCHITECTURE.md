@@ -2,31 +2,39 @@
 
 Audited source: cumulative Alpha.10 code candidate `d043e95ba0a6ee04dd9b8601a07223fad94cc10d`.
 This is a non-destructive presentation layer; it neither changes control authority nor evaluates scientific evidence.
-The canonical router (`frontend/workspace-router.js`), existing seven cockpit groups (`frontend/cockpit-navigation.js`), 77 route IDs across 11 technical areas, all legacy aliases, and all operator functions remain unchanged. The optional **Arbeitsbereiche / Workspaces** topbar dialog works in expert and beginner modes. The previous command palette (`dashboard-experience.js`, Ctrl+K) still searches real registered routes and already-loaded registry questions, and remains separately available. The new route-only quick finder searches actual route labels, IDs, original sections, known search terms, and task group, without new requests; every result uses the existing `selectRoute(area, route)` only.
+The canonical router (`frontend/workspace-router.js`), shared seven capability groups (`frontend/cockpit-navigation.js`), 77 route IDs across 11 technical areas, all legacy aliases, and all operator functions remain unchanged. The optional **Arbeitsbereiche / Workspaces** topbar dialog works in expert and beginner modes. The previous command palette (`dashboard-experience.js`, Ctrl+K) still searches real registered routes and already-loaded registry questions, and remains separately available. The new route-only quick finder searches actual route labels, IDs, original sections, known search terms, and task group, without new requests; every result uses the existing `selectRoute(area, route)` only.
 
-## Five task groups: complete route inventory
+## Seven capability groups: complete route inventory
 
-Each route appears exactly once below (the current registry is checked in browser tests). Unknown future registry entries remain discoverable rather than being hidden.
+Both sidebar and quick finder consume the same presentation taxonomy. The 77 route IDs, deep links, owners, actions and arguments are retained. The labels specify capabilities, not a workflow sequence.
 
-### Übersicht (2)
+### Lagebild (2)
 
 `dashboard/overview`, `old/overview`.
 
-### Labor (10)
+### Simulation & Lernen (14)
 
-`science/experiments`, `old/control-experiments`, `playground/overview`, `playground/builder`, `playground/catalog`, `playground/pan`, `playground/cuda`, `playground/pan-live`, `playground/run`, `playground/sessions`.
+`old/science-network`, `old/science-dynamics`, `old/science-inspect`, `old/dashboard-vitals`, `old/science-cellmodel`, `old/science-snn`, `old/science-recurrent`, `old/wesen-neuron`, `old/wesen-snn`, `old/wesen-recurrent`, `old/dashboard-structure`, `control/structural`, `old/control-snn`, `old/control-recurrent`.
 
-### System (45)
+### Körper & Umwelt (10)
 
-`control/overview`, `dashboard/sysinfo`, `old/dashboard-vitals`, `control/console`, `old/control-runtime`, `old/dashboard-snapshot`, `settings/overview`, `settings/appearance`, `settings/ai`, `settings/integrations`, `settings/boundaries`, `settings/network`, `settings/parameters`, `old/control-snn`, `old/control-recurrent`, `wesen/overview`, `old/wesen-live`, `old/wesen-anatomy`, `old/wesen-connections`, `old/wesen-pipeline`, `old/wesen-clock`, `old/wesen-self`, `old/dashboard-organs`, `old/science-network`, `old/science-cellmodel`, `old/science-dynamics`, `old/science-inspect`, `old/science-snn`, `old/science-recurrent`, `old/wesen-neuron`, `old/wesen-snn`, `old/wesen-recurrent`, `old/dashboard-memory`, `old/dashboard-structure`, `control/structural`, `old/wesen-cognition`, `old/wesen-profile`, `old/wesen-symbiosis`, `old/wesen-gateways`, `release/overview`, `release/gate`, `release/releases`, `release/preview`, `release/timeline`, `release/development`.
+`wesen/overview`, `old/wesen-live`, `old/wesen-anatomy`, `old/wesen-clock`, `old/wesen-connections`, `old/wesen-pipeline`, `old/wesen-symbiosis`, `old/wesen-gateways`, `old/wesen-self`, `old/wesen-cognition`.
 
-### Forschung (11)
+### Forschung (12)
 
-`science/overview`, `old/science-registry`, `release/science`, `science/observatory`, `old/science-data`, `review/overview`, `review/inbox`, `review/ai`, `review/external`, `review/portal`, `review/method`.
+`science/overview`, `old/science-registry`, `science/experiments`, `old/control-experiments`, `science/observatory`, `old/science-data`, `release/publication`, `publication/overview`, `publication/reader`, `publication/paper`, `publication/openscience`, `publication/imprint`.
 
-### Dokumentation (9)
+### Prüfung & Grenzen (9)
 
-`release/documents`, `files/overview`, `files/browse`, `release/publication`, `publication/overview`, `publication/reader`, `publication/paper`, `publication/openscience`, `publication/imprint`.
+`review/overview`, `review/inbox`, `review/ai`, `review/method`, `review/external`, `review/portal`, `release/overview`, `release/gate`, `release/science`.
+
+### Werkstatt (8)
+
+`playground/overview`, `playground/builder`, `playground/catalog`, `playground/pan`, `playground/cuda`, `playground/pan-live`, `playground/run`, `playground/sessions`.
+
+### Betrieb & Bestand (22)
+
+`control/overview`, `control/console`, `old/control-runtime`, `dashboard/sysinfo`, `old/dashboard-organs`, `old/dashboard-snapshot`, `old/dashboard-memory`, `old/wesen-profile`, `settings/overview`, `settings/appearance`, `settings/ai`, `settings/integrations`, `settings/boundaries`, `settings/network`, `settings/parameters`, `files/overview`, `files/browse`, `release/releases`, `release/preview`, `release/timeline`, `release/development`, `release/documents`.
 
 ### Existing aliases and access
 

@@ -4,10 +4,10 @@
   "scope": "docs",
   "warning": "Classification describes document role; it does not promote DATA to EVID or certify scientific validity.",
   "summary": {
-    "file_count": 226,
+    "file_count": 229,
     "status": {
       "archive": 8,
-      "current": 144,
+      "current": 147,
       "current_wip": 4,
       "experimental": 2,
       "historical": 68
@@ -23,7 +23,7 @@
       "canonical_semantic_contract_draft": 2,
       "canonical_verification_contract": 1,
       "changelog": 17,
-      "dashboard_contract": 9,
+      "dashboard_contract": 11,
       "documentation_index": 2,
       "governance": 2,
       "guide": 10,
@@ -35,7 +35,7 @@
       "quality_policy": 21,
       "release_record": 12,
       "research_documentation": 21,
-      "roadmap": 19,
+      "roadmap": 20,
       "sprint_record": 10,
       "update_record": 4
     },
@@ -64,9 +64,9 @@
       "normative_quality_contract": 21,
       "normative_structural_approval_contract_draft": 1,
       "operator_or_developer_guidance": 9,
-      "planning": 19,
+      "planning": 20,
       "research_context": 13,
-      "technical_interface_documentation": 8
+      "technical_interface_documentation": 10
     },
     "review_required": 0
   },
@@ -749,6 +749,32 @@
     },
     {
       "path": "docs/03-dashboard/DASHBOARD_CONTROL_PLANE.md",
+      "domain": "docs",
+      "kind": "dashboard_contract",
+      "status": "current",
+      "authority": "technical_interface_documentation",
+      "mutability": "editable",
+      "citation": "cite_exact_path_and_revision",
+      "evidence_role": "contract_not_evidence",
+      "rationale": "Rule-classified repository documentation; exact scientific authority depends on referenced DATA/EVID.",
+      "classification_rule": "docs-zone:03-dashboard",
+      "review_required": false
+    },
+    {
+      "path": "docs/03-dashboard/DESIGN_SYSTEM.md",
+      "domain": "docs",
+      "kind": "dashboard_contract",
+      "status": "current",
+      "authority": "technical_interface_documentation",
+      "mutability": "editable",
+      "citation": "cite_exact_path_and_revision",
+      "evidence_role": "contract_not_evidence",
+      "rationale": "Rule-classified repository documentation; exact scientific authority depends on referenced DATA/EVID.",
+      "classification_rule": "docs-zone:03-dashboard",
+      "review_required": false
+    },
+    {
+      "path": "docs/03-dashboard/OBSERVATION_API.md",
       "domain": "docs",
       "kind": "dashboard_contract",
       "status": "current",
@@ -1815,6 +1841,19 @@
     },
     {
       "path": "docs/08-roadmap/ROADMAP_V05_ONWARD.md",
+      "domain": "docs",
+      "kind": "roadmap",
+      "status": "current",
+      "authority": "planning",
+      "mutability": "editable",
+      "citation": "cite_as_planning_not_result",
+      "evidence_role": "planning_only",
+      "rationale": "Roadmap/TODO material expresses plans and must not be read as achieved evidence.",
+      "classification_rule": "override:docs/08-roadmap",
+      "review_required": false
+    },
+    {
+      "path": "docs/08-roadmap/SCIENTIFIC_IMPROVEMENT.md",
       "domain": "docs",
       "kind": "roadmap",
       "status": "current",

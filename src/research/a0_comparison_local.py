@@ -207,11 +207,69 @@ def _expected_profile(auth: dict[str, Any], arm: a0.Arm) -> dict[str, Any]:
     return a0.object_value(auth["profiles"][f"{arm.path}/{arm.profile}"])
 
 
-def _active(path: Path, row: dict[str, Any]) -> None:
-    # Transient monitor only; immutable arm receipts/raw data are never overwritten.
-    tmp = path.with_suffix(".tmp")
-    authority.write_exclusive(tmp, row)
-    os.replace(tmp, path)
+MONITOR_START = "monitor-start-"
+MONITOR_DONE = "monitor-completed"
+
+
+def _monitor_start(arm_dir: Path, started: float) -> None:
+    # The directory name publishes the complete timestamp in one mkdir operation.
+    # No worker/supervisor ever opens or replaces a shared mutable status file.
+    a0.require(math.isfinite(started) and started >= 0, "invalid monitor clock")
+    (arm_dir / (MONITOR_START + started.hex())).mkdir(exist_ok=False)
+
+
+def _monitor_done(arm_dir: Path) -> None:
+    (arm_dir / MONITOR_DONE).mkdir(exist_ok=False)
+
+
+def _marker_dir(path: Path) -> None:
+    a0.require(
+        path.is_dir() and not path.is_symlink() and not path.is_junction(),
+        "invalid immutable monitor marker",
+    )
+
+
+def _monitor_stop_reason(
+    run: Path, selected: Iterable[a0.Arm], now: float
+) -> str | None:
+    """Observe sequential immutable marker names only, never raw or receipt bytes."""
+    for arm in selected:
+        folder = _arm_path(run, arm)
+        try:
+            folder.stat()
+        except FileNotFoundError:
+            # Worker has not created this arm yet. The stage budget still applies.
+            return None
+        _marker_dir(folder)
+        done = folder / MONITOR_DONE
+        completed_before = done.exists()
+        if completed_before:
+            _marker_dir(done)
+        # If completion is seen before enumeration, its start necessarily existed
+        # already. If creation happens during enumeration, the next poll sees it.
+        starts = [p for p in folder.iterdir() if p.name.startswith(MONITOR_START)]
+        a0.require(len(starts) <= 1, "duplicate immutable start markers")
+        if not starts:
+            a0.require(not completed_before, "completion without start marker")
+            return None
+        marker = starts[0]
+        _marker_dir(marker)
+        started = float.fromhex(marker.name[len(MONITOR_START) :])
+        a0.require(
+            math.isfinite(started) and 0 <= started <= time.monotonic(),
+            "invalid monitor clock",
+        )
+        # A newly published marker can be newer than the caller's sampled time.
+        if completed_before:
+            continue
+        if now - started >= a0.ARM_TIMEOUT:
+            # Completion may have been published while the start was inspected.
+            if done.exists():
+                _marker_dir(done)
+                continue
+            return "arm_wall_timeout"
+        return None
+    return None
 
 
 def _receipt(
@@ -296,7 +354,6 @@ def _worker(root: Path, identifier: str, seed: int) -> None:
             "started_at": _now(),
         },
     )
-    monitor = folder / "active-arm.json"
     completed: list[str] = []
     for arm in seed_arms:
         authority.check_resources(root)
@@ -310,10 +367,7 @@ def _worker(root: Path, identifier: str, seed: int) -> None:
         authority.write_exclusive(
             arm_dir / "start.json", {"arm": arm.identity(), "started_at": _now()}
         )
-        _active(
-            monitor,
-            {"arm_id": arm.arm_id, "state": "running", "started_monotonic": start},
-        )
+        _monitor_start(arm_dir, start)
         writer = RawWriter(arm_dir / RAW, remaining)
         try:
             a0._observe(arm, writer.append)  # pyright: ignore[reportPrivateUsage]
@@ -343,14 +397,7 @@ def _worker(root: Path, identifier: str, seed: int) -> None:
             )
             remaining -= writer.size
             completed.append(arm.arm_id)
-            _active(
-                monitor,
-                {
-                    "arm_id": arm.arm_id,
-                    "state": "completed",
-                    "started_monotonic": start,
-                },
-            )
+            _monitor_done(arm_dir)
         except BaseException as exc:
             writer.sync()
             authority.write_exclusive(
@@ -463,37 +510,21 @@ def _run_consumed(
     for seed in a0.SEEDS:
         folder = authority.safe(root, run / f"seed-{seed}")
         selected = tuple(arm for arm in arms if arm.seed == seed)
-        monitor = folder / "active-arm.json"
         timeout_reason: str | None = None
+        monitor_error: str | None = None
 
         def cancelled() -> bool:
-            nonlocal timeout_reason
-            if time.monotonic() - started >= a0.STAGE_TIMEOUT:
+            nonlocal timeout_reason, monitor_error
+            now = time.monotonic()
+            if now - started >= a0.STAGE_TIMEOUT:
                 timeout_reason = "campaign_wall_timeout"
                 return True
-            if monitor.exists():
-                try:
-                    value = authority.read_object(monitor)
-                    a0.require(
-                        value.get("arm_id") in {arm.arm_id for arm in selected},
-                        "invalid active arm",
-                    )
-                    a0.require(
-                        math.isfinite(float(value["started_monotonic"]))
-                        and value.get("state") in {"running", "completed"},
-                        "invalid arm monitor time/state",
-                    )
-                    if (
-                        value.get("state") == "running"
-                        and time.monotonic() - float(value["started_monotonic"])
-                        >= a0.ARM_TIMEOUT
-                    ):
-                        timeout_reason = "arm_wall_timeout"
-                        return True
-                except (ValueError, OSError, KeyError, TypeError):
-                    timeout_reason = "invalid_arm_monitor"
-                    return True
-            return False
+            try:
+                timeout_reason = _monitor_stop_reason(run, selected, now)
+            except (ValueError, OSError, KeyError, TypeError) as exc:
+                timeout_reason = "invalid_arm_monitor"
+                monitor_error = f"{type(exc).__name__}: {str(exc)[:1000]}"
+            return timeout_reason is not None
 
         try:
             a0.require(
@@ -540,7 +571,11 @@ def _run_consumed(
             )
             authority.write_exclusive(
                 folder / "supervisor.json",
-                {**result, "monitor_stop_reason": timeout_reason},
+                {
+                    **result,
+                    "monitor_stop_reason": timeout_reason,
+                    "monitor_error": monitor_error,
+                },
             )
             for arm in selected:
                 if not (_arm_path(run, arm) / "receipt.json").is_file():

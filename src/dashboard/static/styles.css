@@ -101,9 +101,8 @@
   --b5-shadow: none;
 }
 
-/* Existing app code stores dark/light. The new system deliberately treats the
-   historic default `dark` value as the paper theme, while `light` becomes the
-   optional night-paper view. This keeps the JS contract untouched. */
+/* Historical storage values are retained: `dark` renders paper, `light` night
+   paper. New users default to night paper; existing saved choices stay intact. */
 body[data-theme="light"] {
   --paper: #15120e;
   --paper-2: #1c1813;

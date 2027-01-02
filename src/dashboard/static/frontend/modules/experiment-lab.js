@@ -71,13 +71,13 @@ function ensureLabShell() {
     lab.className = "experiment-lab";
     lab.innerHTML = `
       <header class="experiment-lab-header">
-        <div><span class="workspace-kicker">02 · WISSENSCHAFT / EXPERIMENTE</span><h2>Forschungs- &amp; Modell-Labor</h2><p>Zwei getrennte Wege: registrierte Wissenschaft mit Review und interaktive native Modell-Praxis ohne Evidenz.</p></div>
+        <div><span class="workspace-kicker">02 · WISSENSCHAFT / EXPERIMENTE</span><h2>Forschung &amp; Modell-Praxis</h2><p>Zwei getrennte Wege: registrierte Wissenschaft mit Review und interaktive native Modell-Praxis ohne Evidenz.</p></div>
         <div class="experiment-lab-header-state"><span>Quelle<strong>Registry + Runtime</strong></span><span>Grenze<strong>Human Review</strong></span></div>
       </header>
       <div class="experiment-lab-mode" role="group" aria-label="Labor-Arbeitsbereich">
         <button type="button" data-lab-mode="registered" aria-pressed="true" aria-controls="registered-labor">Registrierte Experimente <small>Frage → Plan → Ausführung → Review</small></button>
         <button type="button" data-lab-mode="model" aria-pressed="false" aria-controls="interactive-model-labor">Modell-Labor <small>Native Praxis · lernen und prüfen</small></button>
-        <a href="#mhrn/playground/overview">Experimentierlabor / PAN <small>Freie Modelle, CUDA, Feedback</small></a>
+        <a href="#mhrn/playground/overview">Werkstatt / PAN <small>Freie Modelle, CUDA, Feedback</small></a>
       </div>
       <div id="registered-labor">
       <nav class="experiment-lab-nav" role="tablist" aria-label="Experiment-Labor Schritte">

@@ -1,7 +1,7 @@
 {
   "schema_version": 3,
-  "tested_commit": "5bbb7cf15bc714272ab3864e73e5e5965b9cb01a",
-  "tested_tree_digest": "5efcaa41b0087363ba8e764e8cd89d993dc77645bee86012545b745fd207fc55",
+  "tested_commit": "ff392719725d759e530b97c0e9ff4813fce6b3f7",
+  "tested_tree_digest": "cdf094dae8c5109442238ba5ccee42b3ca2fcd6a83ef2dc2944adc3fd088388e",
   "tree_digest_paths": [
     "src/",
     "configs/",
@@ -12,20 +12,20 @@
   "tree_digest_excludes": [
     "tests/test_baseline.json"
   ],
-  "timestamp": "2027-01-01T17:10:05.733141+00:00",
+  "timestamp": "2027-01-01T19:49:48.478024+00:00",
   "python": "3.13.18",
   "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
   "source_unchanged_during_run": true,
   "full_collection": {
     "status": "passed",
-    "collected": 2908,
+    "collected": 2910,
     "collection_errors": 0
   },
   "full_suite": {
     "command": "python -m pytest tests/ -q -ra -p scripts.baseline_nodeids --junitxml=<temporary-report>",
     "status": "passed",
     "exit_code": 0,
-    "passed": 2838,
+    "passed": 2840,
     "failed": 0,
     "errors": 0,
     "skipped": 70,
@@ -106,14 +106,14 @@
   },
   "node_receipt": {
     "schema_version": 1,
-    "tested_commit": "5bbb7cf15bc714272ab3864e73e5e5965b9cb01a",
-    "tested_tree_digest": "5efcaa41b0087363ba8e764e8cd89d993dc77645bee86012545b745fd207fc55",
-    "scope_digest": "926a6887bf94275153745cf7e506434585f19af0bfd1e4a4b4a362e0915b5e71",
+    "tested_commit": "ff392719725d759e530b97c0e9ff4813fce6b3f7",
+    "tested_tree_digest": "cdf094dae8c5109442238ba5ccee42b3ca2fcd6a83ef2dc2944adc3fd088388e",
+    "scope_digest": "7ca9ea12ada7c1f9f52cd3c812773107c2b8384f3b285632be8ba84c43b93282",
     "clean_input": true,
     "source_unchanged_during_run": true,
     "command": "python -m pytest tests/ -q -ra -p scripts.baseline_nodeids --junitxml=<temporary-report>",
     "selection": "complete tests/; no filters or ignored paths",
-    "junit_sha256": "39e6bf0b3add6121641eb1e96074060f0131aa59424ed33b7904807e18a0840b",
+    "junit_sha256": "82cc3466395c60f118ea3e684319166e1a3489b2a1bf4ce75e970fb0ace6aeae",
     "nodes": [
       {
         "node_id": "tests/test_5d_matched_r2.py::test_exhausted_budget_stops_before_spawning",
@@ -192,6 +192,16 @@
       },
       {
         "node_id": "tests/test_a0_comparison.py::test_failed_arm_stops_campaign",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_a0_comparison.py::test_immutable_monitor_concurrent_552_marker_pairs",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_a0_comparison.py::test_immutable_monitor_timeout_and_invalid_marker",
         "outcome": "passed",
         "skip_reason": ""
       },
@@ -14657,7 +14667,7 @@
       }
     ]
   },
-  "node_receipt_sha256": "94235d0c1cd2ff527773c8918099627096a169a9c909bcd81e2853a0c241441a",
+  "node_receipt_sha256": "be71b404d333a81bb587236668cba08971bf42e2d58fd8ba2d8618faf4ee49de",
   "source_files": {
     "src/__init__.py": "d4338ff560ef4f0b3c7ef71a523cb7ed096448286b8643966ec94af43b8ffb6e",
     "src/acceleration/__init__.py": "9d5d763130bcdf7508bcc01ca025dd7f25d3f06501a6a6d4b76f52bb0f4eddf2",
@@ -15059,8 +15069,8 @@
     "src/profiles/service.py": "cdbbf69786b68be677fa22880525b9f17f41fe32e4af5c316913f67108dd49da",
     "src/research/__init__.py": "b23976caf4986ae087792fed93e235492645e7111ef77d0545cc066458599eb5",
     "src/research/a0_comparison.py": "b9a7211c693d72f5687537101ecb5438ea1b00d33b973c0cedd90c89867bfd3f",
-    "src/research/a0_comparison_authority.py": "28c6604e33dc5706c585b4edd4b610a2b49de70b6568e4731d0e77b9a98e4fed",
-    "src/research/a0_comparison_local.py": "bcbd8ddcc396551c74ef1ac95f054cd12269652456afe5f4607905ac8d090c6a",
+    "src/research/a0_comparison_authority.py": "8e1187ed81a8551a945662089b0c4c1034518cbb6068f225a20e69f82d21e92c",
+    "src/research/a0_comparison_local.py": "d52b576a8759685e0ab3fcbb1a1805e2aa2f8f93f6979472d3b4717a0cf49cdc",
     "src/research/associative_model.py": "edf757ea89b2b7846eec9920e7b8f5aa73acc1a197b099ce1a5f1a5b97c3c71a",
     "src/research/brian2_worker.py": "afca28efcadbec395c009f41b7df37c54db237a4eadc0fec7b9a762091bcfbfb",
     "src/research/canonical_state.py": "00c5697a6e506e56bcab3d205436029180810c11f313a51da0136924657efb27",
@@ -15274,7 +15284,7 @@
     "tests/helpers/topology_digest.py": "0aed0e8a9d16002688f61bee006efb65d0eb51ed6ae0b4340bdaba4136f27a93",
     "tests/js/polling-governor.test.mjs": "bf4cf714839e4fb608488373f3196a3f7cde985a220faea1f1ceb2f0d1ed498c",
     "tests/test_5d_matched_r2.py": "37995bd123152f5f63bd22666ec3ebf08249d5494ed209c9bb7d84b8ec43841d",
-    "tests/test_a0_comparison.py": "b649e9e380e9d5c37245a329a0237745f66dac89fc54763ff4d116c46782fed3",
+    "tests/test_a0_comparison.py": "4f47166d69fb9c875e37ced363081c9a265ca4db4895d968c5a3beaa7b4c61dc",
     "tests/test_ai_boundaries.py": "1cff924a5824b609e6cbf54d21a08c6b0ed4eed56027f97119b32c6b5f6a24e6",
     "tests/test_ai_governance.py": "31ad81a944a15c34acfa6c42fb90beacf62cfa431d075598e32af58c11b84695",
     "tests/test_ai_research_object.py": "b6f048af0afc5b59cd31564867beeda72e60dad3aa92c00466524a2797e13999",

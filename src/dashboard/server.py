@@ -40,6 +40,7 @@ import signal
 import socket
 import subprocess
 import threading
+import time
 from collections.abc import Mapping
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -127,11 +128,14 @@ from .models import (
     ParameterSchema,
     PendingParameterChange,
 )
+from .network_design_api import PREFIX as NETWORK_DESIGN_PREFIX
+from .network_design_api import get_design, post_design
 from .network_inspector import NetworkInspector
 from .observation_identity import (
     invalidate_observation_generation,
     native_observation_generation,
 )
+from .openapi_contract import build_openapi_contract
 from .operator_bridge import OperatorBridge
 from .playground_api import (
     PlaygroundBusyError,
@@ -394,6 +398,27 @@ class DashboardRequestHandler(BaseHTTPRequestHandler):
             # ----------------------------------------------------------------
             # Playground API — non-canonical, non-evidential
             # ----------------------------------------------------------------
+
+            if path in {"/openapi.json", "/api/openapi.json"}:
+                self._send_json(build_openapi_contract())
+                return
+
+            if path.startswith(NETWORK_DESIGN_PREFIX):
+                if not self._model_lab_local_only():
+                    self._send_json(
+                        {"error": "Network design is local-only"}, HTTPStatus.FORBIDDEN
+                    )
+                    return
+                design_get = (
+                    get_design(path.removeprefix(NETWORK_DESIGN_PREFIX))
+                    if not query
+                    else None
+                )
+                if design_get is None:
+                    self._send_api_not_found(path)
+                else:
+                    self._send_json(cast(Mapping[str, JSONValue], design_get))
+                return
 
             if path.startswith("/api/model-lab/"):
                 if not self._model_lab_local_only():
@@ -939,8 +964,45 @@ class DashboardRequestHandler(BaseHTTPRequestHandler):
             # Playground API — non-canonical, non-evidential
             # ----------------------------------------------------------------
 
+            if path.startswith(NETWORK_DESIGN_PREFIX):
+                if not self._model_lab_local_only():
+                    self._send_json(
+                        {"error": "Network design is local-only"}, HTTPStatus.FORBIDDEN
+                    )
+                    return
+                if parsed.query:
+                    self._send_api_not_found(path)
+                    return
+                operation = path.removeprefix(NETWORK_DESIGN_PREFIX)
+                if (
+                    operation
+                    in {"gate/trace", "recurrent/trace", "native-hidden/trace"}
+                    and self.dashboard_server.dashboard_state.snapshot().experiment_state.active_session
+                    is not None
+                ):
+                    self._send_json(
+                        {"error": "Active experiment session; trace paused"},
+                        HTTPStatus.CONFLICT,
+                    )
+                    return
+                body_design = self._read_json_object()
+                try:
+                    design_post = post_design(operation, body_design)
+                except (KeyError, TypeError, ValueError, OverflowError) as exc:
+                    self._send_json(
+                        {"error": str(exc), "scientific_evidence": False},
+                        HTTPStatus.BAD_REQUEST,
+                    )
+                    return
+                if design_post is None:
+                    self._send_api_not_found(path)
+                else:
+                    self._send_json(cast(Mapping[str, JSONValue], design_post))
+                return
+
             if path.startswith("/api/model-lab/"):
                 if not self._model_lab_local_only():
+                    self._discard_rejected_model_lab_body()
                     self._send_json(
                         {"error": "Model lab is local-only"}, HTTPStatus.FORBIDDEN
                     )
@@ -955,9 +1017,11 @@ class DashboardRequestHandler(BaseHTTPRequestHandler):
                     "practice/reset",
                     "reference/predict",
                 }:
+                    self._discard_rejected_model_lab_body()
                     self._send_api_not_found(path)
                     return
                 if int(self.headers.get("Content-Length", "0")) > 8192:
+                    self._discard_rejected_model_lab_body()
                     self._send_json(
                         {"error": "Model lab request too large"},
                         HTTPStatus.REQUEST_ENTITY_TOO_LARGE,
@@ -968,6 +1032,7 @@ class DashboardRequestHandler(BaseHTTPRequestHandler):
                     and self.dashboard_server.dashboard_state.snapshot().experiment_state.active_session
                     is not None
                 ):
+                    self._discard_rejected_model_lab_body()
                     self._send_json(
                         {"error": "Active experiment session; pause model practice"},
                         HTTPStatus.CONFLICT,
@@ -2018,7 +2083,9 @@ class DashboardRequestHandler(BaseHTTPRequestHandler):
 
     def _send_embodiment_connections(self) -> None:
         """Serve discovered and configured body connections without activating them."""
-        self._send_json(self.dashboard_server.connection_manager.to_json())
+        self._send_json(
+            self.dashboard_server.connection_manager.to_json(background_refresh=True)
+        )
 
     def _send_sensor_collection(self) -> None:
         """Serve only registered sensor descriptors and recent lifecycle audit."""
@@ -5999,6 +6066,45 @@ class DashboardRequestHandler(BaseHTTPRequestHandler):
     # Request parsing
     # ========================================================================
 
+    def _discard_rejected_model_lab_body(self) -> None:
+        """Drain only a bounded rejected POST body before closing its socket.
+
+        Windows can abort an otherwise delivered 403/404/413 when unread
+        request bytes are present. This does not parse content or authorize
+        an operation. Unbounded/ambiguous framing is never drained, and a
+        short deadline prevents a client from holding the rejection open.
+        """
+        self.close_connection = True
+        lengths = self.headers.get_all("Content-Length") or []
+        if len(lengths) != 1 or self.headers.get("Transfer-Encoding") is not None:
+            return
+        try:
+            length = int(lengths[0])
+        except ValueError:
+            return
+        if not 0 < length <= _MAX_BODY_SIZE:
+            return
+        previous = self.connection.gettimeout()
+        budget = 0.5 if previous is None else min(previous, 0.5)
+        deadline = time.monotonic() + budget
+        remaining = length
+        try:
+            while remaining:
+                left = deadline - time.monotonic()
+                if left <= 0:
+                    break
+                self.connection.settimeout(left)
+                # read1 performs at most one underlying read, unlike read(n).
+                chunk = self.rfile.read1(remaining)
+                if not chunk:
+                    break
+                remaining -= len(chunk)
+        except OSError:
+            # Never grant authorization if a rejecting client stalls or disconnects.
+            pass
+        finally:
+            self.connection.settimeout(previous)
+
     def _read_json_object(
         self,
     ) -> dict[str, object]:
@@ -6387,7 +6493,7 @@ def _serve_until_interrupt(server: DashboardServer) -> None:
             signal.signal(signum, signal_handler)
         server.serve_forever(poll_interval=0.25)
     except KeyboardInterrupt:
-        print("\n⏹️ Dashboard stopped.")
+        print("\nDashboard stopped.")
     finally:
         for signum, previous in previous_handlers.items():
             signal.signal(signum, previous)

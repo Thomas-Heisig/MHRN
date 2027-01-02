@@ -51,6 +51,54 @@ def _as_mapping(value: Any, name: str) -> Mapping[str, Any]:
     return cast("Mapping[str, Any]", value)
 
 
+def parse_plasticity_scope(config: Config) -> frozenset[tuple[int, int]] | None:
+    """Optional explicit, immutable CPU plasticity mask; IDs are wire strings.
+
+    Absence preserves all existing behavior. Explicit masks are a fixed-graph
+    contract; they do not imply CUDA or dynamic structural-learning support.
+    """
+    if "plasticity_scope" not in config:
+        return None
+    section = _as_mapping(config["plasticity_scope"], "plasticity_scope")
+    if section == {"mode": "all"}:
+        return None
+    if (
+        set(section) != {"mode", "keys"}
+        or section["mode"] != "explicit"
+        or not isinstance(section["keys"], list)
+    ):
+        raise ValueError("plasticity_scope requires all or explicit wire keys")
+    keys: set[tuple[int, int]] = set()
+    for raw_key in cast(list[object], section["keys"]):
+        if not isinstance(raw_key, list):
+            raise ValueError("plasticity_scope key must be a two-value list")
+        key = cast(list[object], raw_key)
+        if len(key) != 2:
+            raise ValueError("plasticity_scope key must contain two IDs")
+        parsed: list[int] = []
+        for value in key:
+            if (
+                not isinstance(value, str)
+                or not value.isascii()
+                or not value.isdecimal()
+                or len(value) > 20
+            ):
+                raise ValueError(
+                    "plasticity_scope keys require canonical uint64 decimal strings"
+                )
+            n = int(value)
+            if str(n) != value or n >= 2**64:
+                raise ValueError(
+                    "plasticity_scope keys require canonical uint64 decimal strings"
+                )
+            parsed.append(n)
+        entry = (parsed[0], parsed[1])
+        if entry in keys:
+            raise ValueError("duplicate plasticity_scope edge")
+        keys.add(entry)
+    return frozenset(keys)
+
+
 # ============================================================================
 # Learning Parameters
 # ============================================================================
@@ -301,6 +349,7 @@ class LearningEngine:
         """
         self.network = network
         self.params = LearningParameters.from_config(config)
+        self._plasticity_scope = parse_plasticity_scope(config)
         # Stable synapse identity: (pre_id, target_id) tuple.
         # This is deterministic across process restarts, unlike id(synapse)
         # which depends on Python object memory addresses (ASLR).
@@ -321,6 +370,21 @@ class LearningEngine:
     # ========================================================================
     # Properties
     # ========================================================================
+
+    def is_plastic(self, pre_id: int, target_id: int) -> bool:
+        """Whether the frozen CPU learning scope permits an actual edge update."""
+        return (
+            self._plasticity_scope is None
+            or (pre_id, target_id) in self._plasticity_scope
+        )
+
+    def plasticity_scope_manifest(self) -> dict[str, object]:
+        if self._plasticity_scope is None:
+            return {"mode": "all"}
+        return {
+            "mode": "explicit",
+            "keys": [[str(a), str(b)] for a, b in sorted(self._plasticity_scope)],
+        }
 
     @property
     def enabled(self) -> bool:
@@ -394,6 +458,26 @@ class LearningEngine:
         learning state survives process-restart restore. Parallel synapses
         (disabled in production config) are disambiguated by index.
         """
+        if self._plasticity_scope is not None:
+            known: set[tuple[int, int]] = set()
+            for pre, connections in self.network.synapses.items():
+                for syn in connections:
+                    key = (pre, syn.target_id)
+                    if key in self._plasticity_scope and key in known:
+                        raise ValueError(
+                            "explicit plasticity scope cannot address parallel edges"
+                        )
+                    if (
+                        key in self._plasticity_scope
+                        and key in self._states
+                        and self._states[key].synapse is not syn
+                    ):
+                        raise ValueError(
+                            "explicit plasticity scope requires fixed synapse identity"
+                        )
+                    known.add(key)
+            if not self._plasticity_scope <= known:
+                raise ValueError("explicit plasticity scope references an absent edge")
         incoming: dict[int, list[tuple[int, Synapse]]] = {}
         live_keys: set[tuple[int, int]] = set()
 
@@ -436,7 +520,11 @@ class LearningEngine:
         start = time.perf_counter()
 
         # Refresh topology if synapses have changed
-        if self.network.synapse_count != self._known_synapse_count:
+        if (
+            self._plasticity_scope is not None
+            or self.network.synapse_count != self._known_synapse_count
+        ):
+            # Explicit experimental scope checks topology even for equal-count replacements.
             self.refresh_topology()
 
         tick = int(step_result.tick)
@@ -557,7 +645,7 @@ class LearningEngine:
 
         key = (pre_id, post_id)
         state = self._states[key]
-        return state.eligibility.read(tick)
+        return state.eligibility.read(tick) if self.is_plastic(pre_id, post_id) else 0.0
 
     # ========================================================================
     # Internal Methods
@@ -570,6 +658,8 @@ class LearningEngine:
         ensure deterministic behaviour across process restarts.
         """
         key = (event.pre_id, event.synapse.target_id)
+        if not self.is_plastic(*key):
+            return
         state = self._states[key]
         raw_delta = 0.0
 
@@ -623,6 +713,8 @@ class LearningEngine:
         changed = False
 
         for key in sorted(self._states):
+            if not self.is_plastic(*key):
+                continue
             state = self._states[key]
             eligibility = state.eligibility.read(effective_tick)
 

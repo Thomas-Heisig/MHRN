@@ -12,6 +12,8 @@ from .catalog_answers import (
     MAX_ARTIFACT,
     MAX_MEASUREMENT_BYTES,
     catalog_answers,
+    catalog_data_candidates,
+    catalog_working_answers,
     verified_measurement_bytes,
 )
 from .cognition_governance import PREFIXES
@@ -156,7 +158,9 @@ def question_facets(root: Path, registry: ResearchRegistry) -> list[dict[str, An
     completed_validity: dict[str, Counter[str]] = {
         key: Counter() for key in registry.questions
     }
-    answers = catalog_answers(root, registry)
+    answers = catalog_working_answers(root, registry)
+    answers.update(catalog_data_candidates(root, registry))
+    answers.update(catalog_answers(root, registry))
     measured: set[str] = set()
     measurement_budget = MAX_MEASUREMENT_BYTES
     manifests = sorted((root / "experiments").glob("*/manifest.json"))
@@ -232,12 +236,20 @@ def question_facets(root: Path, registry: ResearchRegistry) -> list[dict[str, An
             },
         )
         answer_measurement_status = (
-            "Messdaten liegen vor (Dateihash geprüft); fachliche Auswertung/Review offen"
-            if question.id in measured and answer["answer_state"] == "unknown"
+            "DATA nachgerechnet; menschliche Review und EVID offen"
+            if answer["answer_state"] == "bounded_data_candidate"
             else (
-                "Abgeschlossene Laufdatensätze vorhanden; Datenprüfung offen"
-                if progress["completed"] and answer["answer_state"] == "unknown"
-                else None
+                "Quellengebundene Arbeitsantwort; keine neue EVID"
+                if answer["answer_state"] == "bounded_working_answer"
+                else (
+                    "Messdaten liegen vor (Dateihash geprüft); fachliche Auswertung/Review offen"
+                    if question.id in measured and answer["answer_state"] == "unknown"
+                    else (
+                        "Abgeschlossene Laufdatensätze vorhanden; Datenprüfung offen"
+                        if progress["completed"] and answer["answer_state"] == "unknown"
+                        else None
+                    )
+                )
             )
         )
         result.append(
