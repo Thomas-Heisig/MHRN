@@ -25,6 +25,10 @@
     {
       "path": "reports/rq-bounded-suite-answer-20270102/ANSWER-SOURCES.json",
       "sha256": "a1eb6eb15b7a8054fa7c50c1772db6a501c96775debdd6fa02d793a035a71083"
+    },
+    {
+      "path": "reports/rq-bounded-stdp-pair-20270102/ANSWER-SOURCES.json",
+      "sha256": "cd39b210713bf0cac9d4d9c7f15fb148c9fdb3cf691f6980833aefb0882179b4"
     }
   ]
 }

@@ -1,0 +1,96 @@
+{
+  "classification": "EXISTING_COMPONENT_DATA_FORMULA_RECOUNT_NOT_NEW_EVID",
+  "source_freeze": "821d2e0ecf823af3196bda782a69be8260a54943",
+  "source_hashes_at_frozen_commit": {
+    "src/research/stdp_pair_timing.py": "e522aba94e2a3a6347a5f7fc0907ba141f7d487a8ea8aae7d32208c75db9531b",
+    "scripts/run_snn004_stdp_asym_r2.py": "531f8cc917bc4c1630b6690d4e9a6c24072af88de6994aface28cf2ebeff176f",
+    "research/preregistrations/PREREG-SNN004-STDP-ASYM-R2.json": "8d532986676f54fd5e46d51d7602911ccb69ea1400cfc6eccad25b286a1afd52"
+  },
+  "original_artifact_sha256": {
+    "research/experiments/EXP-SNN004-STDP-ASYM-R2-20260919/analysis/statistics.json": "3cd1c68ea65edfe6b9cc97b9797f48dfe7ad3797ef5c2def1e56abf2fa902671",
+    "research/experiments/EXP-SNN004-STDP-ASYM-R2-20260919/data/evaluation.json": "6e7208800ad9f607c966e6b974f49eb3f26042b3cc6cc09807909fb8697cda4e",
+    "research/experiments/EXP-SNN004-STDP-ASYM-R2-20260919/manifest.json": "55a6ef353710e20f1c0e070e698675d9369c4f1b87a43c916e4ab98e5928d488",
+    "research/experiments/EXP-SNN004-STDP-ASYM-R2-20260919/report.md": "d7e0b21298e6f3d9c0343638a3e95bdcdd6da9ff61adfdb0718fbc788fceee4f",
+    "research/experiments/EXP-SNN004-STDP-ASYM-R2-20260919/review_request.json": "a31b5cc649d8c7191d3212db6ef8b94e8f66a907feb48b831bd5ec542368211c",
+    "research/experiments/EXP-SNN004-STDP-ASYM-R2-20260919/review_request.json.review.json": "6c440159233984e73c9a3f4e785f364e813711552051236572a3f29f17946ef5"
+  },
+  "conditions": 11,
+  "recorded_deterministic_evaluations": 110,
+  "independent_runs": 0,
+  "mean_ltp": 0.05573050614160189,
+  "mean_ltd": -0.06687660736992224,
+  "zero_delta": 0.0,
+  "max_formula_error": 0.0,
+  "rows": [
+    {
+      "delta_t_ms": -50,
+      "recorded_delta": -0.009850199834867845,
+      "independent_formula_delta": -0.009850199834867845,
+      "absolute_error": 0.0
+    },
+    {
+      "delta_t_ms": -20,
+      "recorded_delta": -0.04414553294057311,
+      "independent_formula_delta": -0.04414553294057311,
+      "absolute_error": 0.0
+    },
+    {
+      "delta_t_ms": -10,
+      "recorded_delta": -0.07278367916551598,
+      "independent_formula_delta": -0.07278367916551598,
+      "absolute_error": 0.0
+    },
+    {
+      "delta_t_ms": -5,
+      "recorded_delta": -0.09345609396856858,
+      "independent_formula_delta": -0.09345609396856858,
+      "absolute_error": 0.0
+    },
+    {
+      "delta_t_ms": -1,
+      "recorded_delta": -0.11414753094008567,
+      "independent_formula_delta": -0.11414753094008567,
+      "absolute_error": 0.0
+    },
+    {
+      "delta_t_ms": 0,
+      "recorded_delta": 0.0,
+      "independent_formula_delta": 0.0,
+      "absolute_error": 0.0
+    },
+    {
+      "delta_t_ms": 1,
+      "recorded_delta": 0.09512294245007147,
+      "independent_formula_delta": 0.09512294245007147,
+      "absolute_error": 0.0
+    },
+    {
+      "delta_t_ms": 5,
+      "recorded_delta": 0.0778800783071405,
+      "independent_formula_delta": 0.0778800783071405,
+      "absolute_error": 0.0
+    },
+    {
+      "delta_t_ms": 10,
+      "recorded_delta": 0.0606530659712633,
+      "independent_formula_delta": 0.0606530659712633,
+      "absolute_error": 0.0
+    },
+    {
+      "delta_t_ms": 20,
+      "recorded_delta": 0.036787944117144256,
+      "independent_formula_delta": 0.036787944117144256,
+      "absolute_error": 0.0
+    },
+    {
+      "delta_t_ms": 50,
+      "recorded_delta": 0.008208499862389917,
+      "independent_formula_delta": 0.008208499862389917,
+      "absolute_error": 0.0
+    }
+  ],
+  "owner_interpretation_recorded": true,
+  "human_review_recorded": false,
+  "scientific_evidence_promoted": false,
+  "boundary": "Signed asymmetric nearest-neighbour pair STDP on isolated component; not productive native network or useful learning. Directly scoped RQ-SNN-004 and relevant cross-reference RQ-STDP-001, not formal H-STDP-001-A adjudication."
+}

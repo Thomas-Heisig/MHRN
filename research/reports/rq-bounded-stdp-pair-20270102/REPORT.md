@@ -1,0 +1,3 @@
+# Eng gefasste STDP-Arbeitsantworten
+
+Originale historische R2-Quelle (sauberer eingefrorener Stand), 11 Timingbedingungen, 110 identische deterministische Evaluationen ohne unabhängige Läufe. Alle sechs Originalartefakte einschließlich Interpretationsvermerk gehasht, drei historische Quellblobs am exakten Freeze geprüft; Formel-Nachrechnung ohne Abweichung. Erste Skriptversion hatte einen falsch zugeordneten Quellpfad und brach ab; korrigierte Zuordnung gegen immutable Git-Blobs nachgewiesen. Die erste Version bleibt erhalten. Keine Änderung der Originaldaten, keine neue Messung, keine menschliche Review oder EVID. RQ-SNN-004 eng direkte Komponente, RQ-STDP-001 Querverweis, produktives Netzwerklernen nicht belegt.

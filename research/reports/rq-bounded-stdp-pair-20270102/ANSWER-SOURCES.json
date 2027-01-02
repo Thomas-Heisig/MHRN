@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "kind": "BOUNDED_RQ_ANSWER_SYNTHESIS_NOT_NEW_EVID",
+  "source_commit_before_answers": "c1d99f373329660eb0334791adc2bd2a0e3fcddf",
+  "answers": [
+    {
+      "rq": "RQ-SNN-004",
+      "answer": "Im isolierten, sauber eingefrorenen STDP-Paarversuch veränderte die definierte Regel das Einzelgewicht richtungsabhängig: 5/5 positive Pre-vor-Post-Abstände verstärkten, 5/5 negative schwächten, simultan 0. Mittlere LTP +0,05573, LTD −0,06688. Alle 11 gespeicherten Werte exakt per unabhängiger Formel nachgerechnet; 110 deterministische Evaluationen, 0 unabhängige Läufe.",
+      "limit": "Isolierte deterministische Komponente, kein produktives Netzwerk, keine nützliche Lernleistung, keine biologischen Aussagen, keine unabhängigen Wiederholungen und keine neue EVID. Frühere Interpretation akzeptiert, Human Review ausdrücklich ausstehend. Keine Aussage zur gesamten produktiven synaptischen Gewichtsmatrix.",
+      "file": "questions.yaml",
+      "confidence": "medium",
+      "status": "in_progress",
+      "basis": "ai_verified_data_human_review_pending",
+      "source_files": [
+        {
+          "path": "research/experiments/EXP-SNN004-STDP-ASYM-R2-20260919/analysis/statistics.json",
+          "sha256": "3cd1c68ea65edfe6b9cc97b9797f48dfe7ad3797ef5c2def1e56abf2fa902671"
+        },
+        {
+          "path": "research/experiments/EXP-SNN004-STDP-ASYM-R2-20260919/data/evaluation.json",
+          "sha256": "6e7208800ad9f607c966e6b974f49eb3f26042b3cc6cc09807909fb8697cda4e"
+        },
+        {
+          "path": "research/experiments/EXP-SNN004-STDP-ASYM-R2-20260919/manifest.json",
+          "sha256": "55a6ef353710e20f1c0e070e698675d9369c4f1b87a43c916e4ab98e5928d488"
+        },
+        {
+          "path": "research/experiments/EXP-SNN004-STDP-ASYM-R2-20260919/report.md",
+          "sha256": "d7e0b21298e6f3d9c0343638a3e95bdcdd6da9ff61adfdb0718fbc788fceee4f"
+        },
+        {
+          "path": "research/experiments/EXP-SNN004-STDP-ASYM-R2-20260919/review_request.json",
+          "sha256": "a31b5cc649d8c7191d3212db6ef8b94e8f66a907feb48b831bd5ec542368211c"
+        },
+        {
+          "path": "research/experiments/EXP-SNN004-STDP-ASYM-R2-20260919/review_request.json.review.json",
+          "sha256": "6c440159233984e73c9a3f4e785f364e813711552051236572a3f29f17946ef5"
+        },
+        {
+          "path": "research/reports/rq-bounded-stdp-pair-20270102/STDP-R2-EXISTING-DATA-RECOUNT-20270102.json",
+          "sha256": "ae9de926d4d0324ade8a6cccb3dffc25b859e2cc9fd39fe71713a7c0f1a8be63"
+        }
+      ]
+    },
+    {
+      "rq": "RQ-STDP-001",
+      "answer": "Ja für die isolierte implementierte Paarregel im R2-Komponentenversuch zu RQ-SNN-004: alle fünf gespiegelten Timing-Paare hatten |LTD| > LTP (A− 0,12, A+ 0,10, gleiche Zeitkonstante 20); simultan keine Änderung. Originaldaten und eingefrorene Quellhashes verifiziert.",
+      "limit": "Isolierte deterministische Komponente, kein produktives Netzwerk, keine nützliche Lernleistung, keine biologischen Aussagen, keine unabhängigen Wiederholungen und keine neue EVID. Frühere Interpretation akzeptiert, Human Review ausdrücklich ausstehend. Querverweis auf RQ-SNN-004, keine separate formale Adjudikation von H-STDP-001-A.",
+      "file": "questions.yaml",
+      "confidence": "medium",
+      "status": "in_progress",
+      "basis": "ai_verified_data_human_review_pending",
+      "source_files": [
+        {
+          "path": "research/experiments/EXP-SNN004-STDP-ASYM-R2-20260919/analysis/statistics.json",
+          "sha256": "3cd1c68ea65edfe6b9cc97b9797f48dfe7ad3797ef5c2def1e56abf2fa902671"
+        },
+        {
+          "path": "research/experiments/EXP-SNN004-STDP-ASYM-R2-20260919/data/evaluation.json",
+          "sha256": "6e7208800ad9f607c966e6b974f49eb3f26042b3cc6cc09807909fb8697cda4e"
+        },
+        {
+          "path": "research/experiments/EXP-SNN004-STDP-ASYM-R2-20260919/manifest.json",
+          "sha256": "55a6ef353710e20f1c0e070e698675d9369c4f1b87a43c916e4ab98e5928d488"
+        },
+        {
+          "path": "research/experiments/EXP-SNN004-STDP-ASYM-R2-20260919/report.md",
+          "sha256": "d7e0b21298e6f3d9c0343638a3e95bdcdd6da9ff61adfdb0718fbc788fceee4f"
+        },
+        {
+          "path": "research/experiments/EXP-SNN004-STDP-ASYM-R2-20260919/review_request.json",
+          "sha256": "a31b5cc649d8c7191d3212db6ef8b94e8f66a907feb48b831bd5ec542368211c"
+        },
+        {
+          "path": "research/experiments/EXP-SNN004-STDP-ASYM-R2-20260919/review_request.json.review.json",
+          "sha256": "6c440159233984e73c9a3f4e785f364e813711552051236572a3f29f17946ef5"
+        },
+        {
+          "path": "research/reports/rq-bounded-stdp-pair-20270102/STDP-R2-EXISTING-DATA-RECOUNT-20270102.json",
+          "sha256": "ae9de926d4d0324ade8a6cccb3dffc25b859e2cc9fd39fe71713a7c0f1a8be63"
+        }
+      ]
+    }
+  ],
+  "evidence_promoted": false
+}
