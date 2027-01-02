@@ -39,7 +39,7 @@
     "REFERENCES.md": "67b0c1b15c4fbdfaa7324841c01fd11c3756ed3dce860f855854aff60b7b900b",
     "references.bib": "e00f6bfa198fae022d33a02fd3d8b99fb52c240df6c43d83d72db75254e56b5d",
     "SOURCE_INDEX.md": "3714ac2ffb355c8efe8f7bf4cd69e65e0895df96de1f41e73cb3caca17284cc1",
-    "RESEARCH_REGISTER.md": "34cb47335cd99f94bd5b1d53c5dfe06274970efe1de58e966207324e6b7f7a8b",
+    "RESEARCH_REGISTER.md": "f746f837ba8a7b3d77f68cbda06de2a78af9177944e048a81466f1694b3ff320",
     "LEGACY_V17.md": "127b0b0cef19b84e5cd8457a8e44bfeb32989385f49ccda65c217c053a47c14d",
     "PRIOR_WORK_MAP.md": "4a77f8e421e0b0e30d22871ef626994be9275f82edc2fedf07b3172611e50cc5",
     "CONTENT_INTEGRATION.md": "699e7d8e9a31e02811a6a39729ff2416fd6caa1a2e8243fc409a7e89180507c5",
@@ -50,7 +50,7 @@
     "registers/creation_events.json": "f22f99c9d11d318d2f8821ed1eb7d38fe9c5f1f6a8f4e8202ede0c081df82ef5",
     "registers/edition_genealogy.json": "5ae763df6a2b7a8a8a0d0f4963c404b9f1b7f2c11d989f97429810e08d3d2a3b",
     "registers/experiment_genealogy.json": "d3f5e434be4aba8e30b4e27ab3a05a9ca3f7dc8dafde26ed324bd69d4011e83d",
-    "registers/research_objects.json": "07d88213c5c421c6a312ad3527698a6d7f7a2b92c31192c1252a5716ca9a2a68",
+    "registers/research_objects.json": "6099a20f0baa9a53984ed1732774d5bc09143e09760e8265a249a79997098cd3",
     "registers/provenance.json": "faa0f63201a0b9bb965eda62c3041aab71ab4769f196f7a96d11b681789e421f",
     "registers/claim_ledger.json": "e30bd4519e8e8ec34765fc03cdd88f6a9c3eb4bbc8b45ae62651c53ba9a77648",
     "registers/preservation.json": "3ad838e9e6dbe330e722f46c5aa9526faa34be54d2533f2165f07bee3bbe20c6"

@@ -6037,7 +6037,7 @@
       "status": "in_progress",
       "source_path": "research/registry/questions.acceleration.yaml",
       "source_pointer": "/13",
-      "source_sha256": "0545444df7dc8af5109b9e5c169830d4e96cc5d19e55148be4212caebb5de8e2",
+      "source_sha256": "c2c6b88dc64632ae3bf472ddb8ecc5a41c4e5bf2da20426bce6141c324faf5a9",
       "source_object": {
         "id": "RQ-CPU-PAR-001",
         "domain": "CPU Deterministic Self-Parity",
@@ -6072,7 +6072,7 @@
       "status": "open",
       "source_path": "research/registry/questions.acceleration.yaml",
       "source_pointer": "/7",
-      "source_sha256": "0545444df7dc8af5109b9e5c169830d4e96cc5d19e55148be4212caebb5de8e2",
+      "source_sha256": "c2c6b88dc64632ae3bf472ddb8ecc5a41c4e5bf2da20426bce6141c324faf5a9",
       "source_object": {
         "id": "RQ-CUDA-CL-001",
         "domain": "Closed-loop Backend Parity",
@@ -6109,7 +6109,7 @@
       "status": "in_progress",
       "source_path": "research/registry/questions.acceleration.yaml",
       "source_pointer": "/0",
-      "source_sha256": "0545444df7dc8af5109b9e5c169830d4e96cc5d19e55148be4212caebb5de8e2",
+      "source_sha256": "c2c6b88dc64632ae3bf472ddb8ecc5a41c4e5bf2da20426bce6141c324faf5a9",
       "source_object": {
         "id": "RQ-CUDA-DET-001",
         "domain": "Deterministic Accelerated Execution",
@@ -6150,7 +6150,7 @@
       "status": "open",
       "source_path": "research/registry/questions.acceleration.yaml",
       "source_pointer": "/1",
-      "source_sha256": "0545444df7dc8af5109b9e5c169830d4e96cc5d19e55148be4212caebb5de8e2",
+      "source_sha256": "c2c6b88dc64632ae3bf472ddb8ecc5a41c4e5bf2da20426bce6141c324faf5a9",
       "source_object": {
         "id": "RQ-CUDA-PAR-001",
         "domain": "Backend Parity",
@@ -6188,10 +6188,10 @@
         "IV",
         "XI"
       ],
-      "status": "open",
+      "status": "in_progress",
       "source_path": "research/registry/questions.acceleration.yaml",
       "source_pointer": "/9",
-      "source_sha256": "0545444df7dc8af5109b9e5c169830d4e96cc5d19e55148be4212caebb5de8e2",
+      "source_sha256": "c2c6b88dc64632ae3bf472ddb8ecc5a41c4e5bf2da20426bce6141c324faf5a9",
       "source_object": {
         "id": "RQ-CUDA-PAR-002",
         "domain": "Cross-Backend Verification Methodology",
@@ -6205,14 +6205,14 @@
           "H-CUDA-PAR-002-B"
         ],
         "evidence": [],
-        "status": "open",
+        "status": "in_progress",
         "answer": {
-          "current": null,
-          "confidence": "none",
-          "limitations": "Wave 3 implementiert Engineering-Vertraege und Unit-Tests. Das erzeugt weder Cross-Backend-DATA noch EVID und beantwortet RQ-CUDA-PAR-001 nicht."
+          "current": "Im geprüften Methoden-Scope ja: 30/30 Backend-Vertragstests grün. Checkpoint bindet Backendversion und Fingerprint; D1/D2-Vergleich erkennt Ereignis-/Zustands- und unvollständige Tick-/Metrikfolgen, D3 prüft Fortsetzung. Nichtserialisierbare Zustände und ungeprüfte Live-Änderungen werden abgewiesen.",
+          "confidence": "low",
+          "limitations": "Keine physische allgemeine CPU/CUDA-SNN-Parität. Engineering-Referenztests und CPU-Self-Continuation, keine wissenschaftliche Austauschbarkeit, noch keine DATA/EVID; RQ-CUDA-PAR-001 bleibt offen. Quellen: research/reports/rq-backend-contracts-bounded-20270102/ANSWER-SOURCES.json."
         },
         "created": "2026-09-29",
-        "updated": "2026-09-29"
+        "updated": "2027-01-02"
       }
     },
     {
@@ -6229,7 +6229,7 @@
       "status": "open",
       "source_path": "research/registry/questions.acceleration.yaml",
       "source_pointer": "/2",
-      "source_sha256": "0545444df7dc8af5109b9e5c169830d4e96cc5d19e55148be4212caebb5de8e2",
+      "source_sha256": "c2c6b88dc64632ae3bf472ddb8ecc5a41c4e5bf2da20426bce6141c324faf5a9",
       "source_object": {
         "id": "RQ-CUDA-SCALE-001",
         "domain": "Computational Scaling",
@@ -6268,7 +6268,7 @@
       "status": "open",
       "source_path": "research/registry/questions.acceleration.yaml",
       "source_pointer": "/6",
-      "source_sha256": "0545444df7dc8af5109b9e5c169830d4e96cc5d19e55148be4212caebb5de8e2",
+      "source_sha256": "c2c6b88dc64632ae3bf472ddb8ecc5a41c4e5bf2da20426bce6141c324faf5a9",
       "source_object": {
         "id": "RQ-CUDA-STRUCT-001",
         "domain": "Structural Plasticity",
@@ -7086,10 +7086,10 @@
         "IV",
         "XI"
       ],
-      "status": "open",
+      "status": "in_progress",
       "source_path": "research/registry/questions.acceleration.yaml",
       "source_pointer": "/10",
-      "source_sha256": "0545444df7dc8af5109b9e5c169830d4e96cc5d19e55148be4212caebb5de8e2",
+      "source_sha256": "c2c6b88dc64632ae3bf472ddb8ecc5a41c4e5bf2da20426bce6141c324faf5a9",
       "source_object": {
         "id": "RQ-FE-001",
         "domain": "Frozen Environment Verification",
@@ -7102,14 +7102,14 @@
           "H-FE-001-C"
         ],
         "evidence": [],
-        "status": "open",
+        "status": "in_progress",
         "answer": {
-          "current": null,
-          "confidence": "none",
-          "limitations": "FE-1/FE-2 und ein CPU-Self-Control fuer D3c sind Engineering Verification. Physische CPU-vs-CUDA-D3-Paritaet bleibt separat auszufuehren und erzeugt nicht automatisch DATA oder EVID."
+          "current": "Ja für den geprüften Engineering-Vertrag: sechs FE-Vertrags- und 13 Backendadapter-Tests bestanden. Versioniertes Manifest, geordnete Boundary-Frames, expliziter Weltzustand, RNG, Reward und Episodenregeln ermöglichen CPU-Self-Replay; fehlende Rewards und ungültige Frames werden abgewiesen.",
+          "confidence": "low",
+          "limitations": "Drei CUDA-abhängige Adapter-Tests übersprungen; keine physische CPU/CUDA-D3-Äquivalenz, keine allgemeine Welt-/Lerntrajektorie und keine wissenschaftliche DATA/EVID. Die FE3-Referenz ist ausdrücklich nicht evidenziär. Quellen: research/reports/rq-backend-contracts-bounded-20270102/ANSWER-SOURCES.json."
         },
         "created": "2026-09-30",
-        "updated": "2026-09-30"
+        "updated": "2027-01-02"
       }
     },
     {
@@ -7720,7 +7720,7 @@
       "status": "in_progress",
       "source_path": "research/registry/questions.acceleration.yaml",
       "source_pointer": "/3",
-      "source_sha256": "0545444df7dc8af5109b9e5c169830d4e96cc5d19e55148be4212caebb5de8e2",
+      "source_sha256": "c2c6b88dc64632ae3bf472ddb8ecc5a41c4e5bf2da20426bce6141c324faf5a9",
       "source_object": {
         "id": "RQ-GATE-IR-001",
         "domain": "Executable Semantics",
@@ -8145,10 +8145,10 @@
         "IV",
         "XI"
       ],
-      "status": "open",
+      "status": "in_progress",
       "source_path": "research/registry/questions.acceleration.yaml",
       "source_pointer": "/12",
-      "source_sha256": "0545444df7dc8af5109b9e5c169830d4e96cc5d19e55148be4212caebb5de8e2",
+      "source_sha256": "c2c6b88dc64632ae3bf472ddb8ecc5a41c4e5bf2da20426bce6141c324faf5a9",
       "source_object": {
         "id": "RQ-LEARN-SEM-001",
         "domain": "Cross-Backend Learning Semantics",
@@ -8163,14 +8163,14 @@
           "H-LEARN-SEM-001-C"
         ],
         "evidence": [],
-        "status": "open",
+        "status": "in_progress",
         "answer": {
-          "current": null,
-          "confidence": "none",
-          "limitations": "Wave 7 inventarisiert Semantik; der Vertrag ist nicht eingefroren und erzeugt keine Lern- oder Backend-Evidenz."
+          "current": "Teilweise bestimmt: vier Lernvertrag-Tests grün; hashgebundener Draft mit Same-Tick-Nullbeitrag und CPU-STDP-Referenzparametern. Für kanonische Vergleiche müssen stabile Kanten-ID, STP, Eligibility/Reward-Credit, Weight Decay und Delay-/Ereignisordnung einheitlich versioniert werden.",
+          "confidence": "low",
+          "limitations": "Draft NOT FROZEN; stabile Kanten-ID und STP/Reward/Weight-Decay/CUDA-Lernsemantik sind explizite Blocker. Keine vollständig ausgeführte Parität, keine DATA/EVID, keine Human Review. Quellen: research/reports/rq-backend-contracts-bounded-20270102/ANSWER-SOURCES.json."
         },
         "created": "2026-10-01",
-        "updated": "2026-10-01"
+        "updated": "2027-01-02"
       }
     },
     {
@@ -8723,7 +8723,7 @@
       "status": "open",
       "source_path": "research/registry/questions.acceleration.yaml",
       "source_pointer": "/5",
-      "source_sha256": "0545444df7dc8af5109b9e5c169830d4e96cc5d19e55148be4212caebb5de8e2",
+      "source_sha256": "c2c6b88dc64632ae3bf472ddb8ecc5a41c4e5bf2da20426bce6141c324faf5a9",
       "source_object": {
         "id": "RQ-PAN-GPU-001",
         "domain": "PAN Cross-Backend Execution",
@@ -8759,10 +8759,10 @@
         "IV",
         "XI"
       ],
-      "status": "open",
+      "status": "in_progress",
       "source_path": "research/registry/questions.acceleration.yaml",
       "source_pointer": "/4",
-      "source_sha256": "0545444df7dc8af5109b9e5c169830d4e96cc5d19e55148be4212caebb5de8e2",
+      "source_sha256": "c2c6b88dc64632ae3bf472ddb8ecc5a41c4e5bf2da20426bce6141c324faf5a9",
       "source_object": {
         "id": "RQ-PAN-SEM-001",
         "domain": "PAN Semantics",
@@ -8776,14 +8776,14 @@
           "H-PAN-SEM-001-B"
         ],
         "evidence": [],
-        "status": "open",
+        "status": "in_progress",
         "answer": {
-          "current": null,
-          "confidence": "none",
-          "limitations": "Health, Energy, Consolidation, Apoptosis und Growth sind nicht als vollständig kanonischer GPU-PAN-Vertrag nachgewiesen."
+          "current": "Ein vorläufiger CPU-Zustandsvertrag ist technisch geprüft: 22 Checkpoint-, vier Semantik- und 13 P0-Engineering-Fixtures grün. Zustandsfelder, Feedback-Historie, Tick/Cursor, Konfiguration, Platzierung und Inputbindung müssen zusammen mit typisiertem binary64-Digest und transaktionalem Restore gespeichert sein.",
+          "confidence": "low",
+          "limitations": "Nur 2-Zellen-/10-Tick-Fixtures; 5/10/32 Dimensionen, kein formal ausgeführtes P0, keine kanonische vollständige PAN-Semantik oder Backendparität. Draftstatus bleibt. Keine DATA/EVID oder menschliche Review. Quellen: research/reports/rq-backend-contracts-bounded-20270102/ANSWER-SOURCES.json."
         },
         "created": "2026-09-28",
-        "updated": "2026-09-28"
+        "updated": "2027-01-02"
       }
     },
     {
@@ -9600,7 +9600,7 @@
       "status": "in_progress",
       "source_path": "research/registry/questions.acceleration.yaml",
       "source_pointer": "/8",
-      "source_sha256": "0545444df7dc8af5109b9e5c169830d4e96cc5d19e55148be4212caebb5de8e2",
+      "source_sha256": "c2c6b88dc64632ae3bf472ddb8ecc5a41c4e5bf2da20426bce6141c324faf5a9",
       "source_object": {
         "id": "RQ-SIM-INTEROP-001",
         "domain": "Simulator Interoperability",
@@ -10121,10 +10121,10 @@
         "IV",
         "XI"
       ],
-      "status": "open",
+      "status": "in_progress",
       "source_path": "research/registry/questions.acceleration.yaml",
       "source_pointer": "/11",
-      "source_sha256": "0545444df7dc8af5109b9e5c169830d4e96cc5d19e55148be4212caebb5de8e2",
+      "source_sha256": "c2c6b88dc64632ae3bf472ddb8ecc5a41c4e5bf2da20426bce6141c324faf5a9",
       "source_object": {
         "id": "RQ-STRUCT-APPROVAL-001",
         "domain": "Governed Structural Plasticity",
@@ -10136,14 +10136,14 @@
           "H-STRUCT-APPROVAL-001-B"
         ],
         "evidence": [],
-        "status": "open",
+        "status": "in_progress",
         "answer": {
-          "current": null,
-          "confidence": "none",
-          "limitations": "Der aktuelle Descriptor ist Draft/Engineering Governance; Host-Barrieren-Alignment und Human Review sind offen."
+          "current": "Im Descriptor-Engineering ja: 35/35 Approval-Tests bestanden. Policyhash bindet Felder und Modus; manuelle Freigabe bzw. eingefrorene Preregistrierung sind explizite Voraussetzungen. Fehlende Topologieerlaubnis, Barriere, Journalgesundheit oder Freeze-Erlaubnis blockieren den getesteten Mutationsvertrag.",
+          "confidence": "low",
+          "limitations": "Nur Descriptor und Fail-closed-Voraussetzungen, kein vollständiger Host/GPU-Barrieredurchlauf oder wissenschaftlicher Effekt von Growth/Pruning/Apoptose; Draft und Human Review offen. Keine DATA/EVID. Quellen: research/reports/rq-backend-contracts-bounded-20270102/ANSWER-SOURCES.json."
         },
         "created": "2026-10-01",
-        "updated": "2026-10-01"
+        "updated": "2027-01-02"
       }
     },
     {
