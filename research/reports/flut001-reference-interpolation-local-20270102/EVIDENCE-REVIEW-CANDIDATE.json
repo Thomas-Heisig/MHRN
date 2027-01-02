@@ -1,0 +1,13 @@
+{
+  "all_primary_requirements_met": false,
+  "analysis_sha256": "e6ba4665b2dbe7682786978afd9591c8b29c81cd0c76798d955c9fad789cb478",
+  "evidence_id": null,
+  "evidence_promoted": false,
+  "experiment_id": "EXP-LOCAL-FLUT001-CPU-REFERENCE-20270102",
+  "freeze_sha256": "1a3c6671b21d3708c6f02c36f98dbfdfe70cc320b98ab90af992b8393a2f0c77",
+  "kind": "LOCAL_EVIDENCE_REVIEW_CANDIDATE_NOT_EVID",
+  "recount_sha256": "8f65bf29f0e7900d11108672edf22900bc0d81a232bd51bab8bb34d69e92a169",
+  "review_state": "AI_TECHNICAL_VERIFIED_HUMAN_REVIEW_PENDING",
+  "scope": "Reference-only composite negative: graded interpolation better than binary/exact/nearest, essentially matches linear; near-OOD falsely accepted 100%, separate external guard abstains. No native SNN.",
+  "source_commit": "3c826dfd0067ef62601b908d8968a397e35a596f"
+}

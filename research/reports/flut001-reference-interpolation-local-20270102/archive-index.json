@@ -1,0 +1,86 @@
+{
+  ".gitattributes": {
+    "bytes": 8,
+    "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+  },
+  "EVIDENCE-REVIEW-CANDIDATE.json": {
+    "bytes": 818,
+    "sha256": "22c3caf6601749da601d4abd03e52827cc5322f8fa5cf550a54ac2f545c877ab"
+  },
+  "TECHNICAL-SCIENTIFIC-REVIEW.md": {
+    "bytes": 2289,
+    "sha256": "52b0cc1075b4328b8abbb354d54462fea6b615210afae3286978a48ffd5a2325"
+  },
+  "original-run/frozen.json": {
+    "bytes": 9846,
+    "sha256": "1a3c6671b21d3708c6f02c36f98dbfdfe70cc320b98ab90af992b8393a2f0c77"
+  },
+  "original-run/raw.jsonl.gz": {
+    "bytes": 458512,
+    "sha256": "76cfe5e9bdcc246295780c97ccdb8267bcdeddf53564dbe6130bac7f83c7104b"
+  },
+  "original-run/receipt.json": {
+    "bytes": 410,
+    "sha256": "e6ba4665b2dbe7682786978afd9591c8b29c81cd0c76798d955c9fad789cb478"
+  },
+  "verification-and-tools/FLUT001-CPU-SEED-COLLISION-CHECK.json": {
+    "bytes": 584,
+    "sha256": "261d710e5b45910cbb393c69e849d2e906a4f928433655431d661a2deae85a75"
+  },
+  "verification-and-tools/FLUT001-RAW-RECOUNT-20270102.json": {
+    "bytes": 152704,
+    "sha256": "8f65bf29f0e7900d11108672edf22900bc0d81a232bd51bab8bb34d69e92a169"
+  },
+  "verification-and-tools/FLUT001-frozen-3c826dfd-20270102.consumed.json": {
+    "bytes": 141,
+    "sha256": "737d2f4159dc00544aad7cdd4445e1c373385912ea7c02c69c1220fef65aa9c6"
+  },
+  "verification-and-tools/FLUT001-frozen-3c826dfd-20270102.json": {
+    "bytes": 9846,
+    "sha256": "1a3c6671b21d3708c6f02c36f98dbfdfe70cc320b98ab90af992b8393a2f0c77"
+  },
+  "verification-and-tools/flut001-independent-20270102.err.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "verification-and-tools/flut001-independent-20270102.out.log": {
+    "bytes": 1010,
+    "sha256": "303d852457ca38d79343502f2140ad9d24d760a0dac41e7f98dc2a23ca26a28f"
+  },
+  "verification-and-tools/flut001-local-queue-20270102.jsonl": {
+    "bytes": 494,
+    "sha256": "c1ce3676659ad67dcae65d9d359daac65cebd5734c97ef2c04693e0dcd0ce45c"
+  },
+  "verification-and-tools/flut001-local-queue-20270102.py": {
+    "bytes": 2994,
+    "sha256": "dda7542119f7c1562b7006981cf512781b3dcd27947bbbff6548589c846f564e"
+  },
+  "verification-and-tools/flut001-precheck-schedules.py": {
+    "bytes": 1682,
+    "sha256": "066b6ccd13e236a77eec9f3fd1875d18e32390fc03c1b671d5849a2a904deead"
+  },
+  "verification-and-tools/flut001-reference-independent-20270102.py": {
+    "bytes": 6315,
+    "sha256": "05f4545a8f10861c56d2301c2ff5e0aafc82c2e33d9b646b420c11265fd06ace"
+  },
+  "verification-and-tools/flut001-reference-plan-20270102.py": {
+    "bytes": 4583,
+    "sha256": "19962de97f5ac01801230e8f83d8c2ce61834b06ddebcf096df29b7ff0fcd0fd"
+  },
+  "verification-and-tools/flut001-reference-runner-20270102.py": {
+    "bytes": 7219,
+    "sha256": "49e74349fd6c19b05dfeea7860a020a2f15c1fccfc6c8f75ed929bea2013a48c"
+  },
+  "verification-and-tools/flut001-run-20270102.err.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "verification-and-tools/flut001-run-20270102.out.log": {
+    "bytes": 383,
+    "sha256": "4cf86fd8ae846b0a25193e301f30c6ac72459792e27454cb379ad9ad642323e0"
+  },
+  "verification-and-tools/flut001-seed-check-20270102.py": {
+    "bytes": 2189,
+    "sha256": "b23fd27ed9748da574bff744f429b3a7d670af16aecdb7e9bc7f555f9240a6f6"
+  }
+}

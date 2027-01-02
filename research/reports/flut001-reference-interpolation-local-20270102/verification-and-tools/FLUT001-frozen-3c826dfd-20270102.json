@@ -1,0 +1,220 @@
+{
+  "created_utc": "2027-01-02T07:59:45.242368+00:00",
+  "exact_prior_qa": {
+    "nodes": 16,
+    "path": "research/reports/gate-local-verification-hom23-20270102/hom23-research-2f2430c2.junit.xml",
+    "sha256": "a80392c83b68ba484ee4d2ccc148f41cf28f7efddf6cab16e077977e5d4271e0"
+  },
+  "fixture_pass": true,
+  "protocol": {
+    "anchors": [
+      8192,
+      14336,
+      20480,
+      26624,
+      32768,
+      38912,
+      45056,
+      51200,
+      57344
+    ],
+    "arms": [
+      "analog",
+      "guarded-analog",
+      "nearest",
+      "linear",
+      "exact",
+      "binary"
+    ],
+    "budget": {
+      "cells": 216,
+      "disk_reserve_bytes": 8589934592,
+      "holdout_per_arm": 192,
+      "observations": 41472,
+      "ram_reserve_bytes": 4294967296,
+      "seed_function_blocks": 36,
+      "time_seconds": 180,
+      "train_per_block": 9
+    },
+    "classification": "PROSPECTIVE_CPU_REFERENCE_DATA_NOT_SNN_NOT_EVID",
+    "functions": [
+      "linear",
+      "curve",
+      "triangle"
+    ],
+    "holdout": "128 distinct unseen inside support and 32 each near outside anchor hull and far outside radius; same points/targets across arms",
+    "methods": {
+      "analog": "unmodified FuzzyHierarchy actual recall",
+      "binary": "nearest anchor target quantized to 0/Q inside hull, no interpolation",
+      "exact": "observed anchor lookup only, no interpolation",
+      "guarded-analog": "same read-only FuzzyHierarchy with explicit anchor hull guard, external diagnostic option, not native",
+      "linear": "adjacent anchor interpolation integer floor, hull guard",
+      "nearest": "nearest observed anchor, lower ties, hull guard"
+    },
+    "metrics": "inside MAE with abstention cost Q; accuracy conditional on covered points separately (undefined with zero coverage). OOD desired abstain independent of latent function; false activation rate for near and far separately. No numeric OOD accuracy claim. Combined equal-weight (inside penalized MAE/Q + OOD false coverage)/2.",
+    "model": {
+      "coactivation_enabled": false,
+      "composition_enabled": false,
+      "dimensions": 1,
+      "extrapolation_mode": "abstain",
+      "inhibition_strength": 0,
+      "initial_radius": 6144,
+      "maximum_radius": 6144,
+      "min_membership": 1,
+      "minimum_radius": 6144,
+      "negative_evidence": false,
+      "promotion_enabled": false,
+      "radius_expand": 0,
+      "radius_shrink": 0,
+      "recall_mode": "weighted",
+      "sequence_enabled": false,
+      "signed_reward_enabled": false
+    },
+    "primary": "Unmodified analog: in all 12 seeds, each of 3 functions inside coverage >=95%, near and far OOD false activation <=5%; across 12 paired seed mean (mean over functions) inside penalized MAE improves >=0.02 of Q versus binary and exact and >=0.005 versus nearest; one-sided sign-flip p Holm <=.05 all 3; noninferiority to linear mean absolute difference <=2 integer units per seed pooled MAE. Guarded analog is separately descriptive, exact same inputs, no reclassification. A failure is retained, no posthoc threshold or exclusions.",
+    "radius": 6144,
+    "research_questions": [
+      "RQ-FLUT-001",
+      "RQ-FLUT-006"
+    ],
+    "schedule_hashes": [
+      {
+        "points": "b529ab64c6ee5d3cce2811d23fec631d3e7543610c3335320d14b968e880462f",
+        "seed": 43001,
+        "train": {
+          "curve": "b1d2935a24a35f30f21597386cc4162ec2c9860d42e320a93dd17409b9df141b",
+          "linear": "aa33a4d539d9f3c91f24e6c3d904839131fc92d23211b52e279c09f2a87e4c95",
+          "triangle": "ef1ff23c7bdff677cdb41a84be1c5e1e26728098cf7cb71780decc3c96c7fb31"
+        }
+      },
+      {
+        "points": "c3c65f2d0bf9b994ba5aec42402819ddfb99eb1ef7505f91d280b967a4e85430",
+        "seed": 43002,
+        "train": {
+          "curve": "efb23a862ea04d23d483abc3e58ea899156a1b0e98983552c0808fdf3bad56cf",
+          "linear": "885058690750f188361825232ee4b0471aa5b2357dc1b333c080949077f824b7",
+          "triangle": "d408fda1b8b56d09e672542113de71f2cd5c42f3c840ac6f819abfb99b5b484e"
+        }
+      },
+      {
+        "points": "67d5f144b2083fae25e76b06300117edc6f49f60146fd70f7d552b96447594f7",
+        "seed": 43003,
+        "train": {
+          "curve": "6142eb7fae20aebc041d5c1bbe3e74f2857d54c13cfac8e414fdf98395aba66a",
+          "linear": "b0efe6108cae1dda9eff82a9d2014da557786573e93dce992cb172e66322257e",
+          "triangle": "6d54efe2fb136cd8d7f6039731653ac13c40634f2807dccec8fb071e216ec63a"
+        }
+      },
+      {
+        "points": "7a61d28ac0092f152e92b1c5e06079de2ede192fd1f6edb2a253608cb7f3ddfd",
+        "seed": 43004,
+        "train": {
+          "curve": "5e19512cb4c03c42e62e76122601580520234661a243dd2dab506d9aa7369127",
+          "linear": "2cedf4f3f19df5d4d5e669e70f85a6206a940e6991768e6efb12d11acad0a189",
+          "triangle": "b364ae9073f88ab378bd47947e0ae9abe40613bffdd30e4bf36d69fb6ad0ab5b"
+        }
+      },
+      {
+        "points": "0b85d70bbce774a3226addb65e5d4447c781e257b1443e5b42f2e8bf36c74601",
+        "seed": 43005,
+        "train": {
+          "curve": "9dbd8502d26ceda5f7f923360b7ea7579e51a70752582cbf99d216747f0e64d7",
+          "linear": "5c330ce062c52efaf95c86c80712216c44bbb88f1865d17374894dd8cc3cf179",
+          "triangle": "c48cf56cb6aafeb047850f2e2f31c4cd7264c111fbe391a299e92b5c849733b9"
+        }
+      },
+      {
+        "points": "ca923c19c3bca50425f06ed5cd95791ddb0f59ed89654b09b6e921affc3b088d",
+        "seed": 43006,
+        "train": {
+          "curve": "3c19c3da027bd519fa295074c308da851e860c6677ae49e8b4a5270bd986f388",
+          "linear": "5646de08398907e4857b86d730a450e388c67d8c1d79852a966b38adbdf6d220",
+          "triangle": "1dae431bca8224b02d434e708132baaeb88441c4ddfccf6a9cb9b8cbb42f5baa"
+        }
+      },
+      {
+        "points": "fbe83cb3c3244a906f3c7e813ac40d572f4b864279cc43f95b94d6cda0d5b86e",
+        "seed": 43007,
+        "train": {
+          "curve": "8189cee9caa5efeea07e6dd6fc496769ad0acb362c76370eef68950324966df0",
+          "linear": "5bc5a127ce7ff0c85f4915b432b1d8df7f5ece1fb85f5b06710b17646aa4e034",
+          "triangle": "9aff7b82dea34bd891aad95a2a4159e2b88ff4e9f3bff2970d38e83922745763"
+        }
+      },
+      {
+        "points": "4a466d8645afd2189f3b73670e179d3fc0fbf2b747cba7f74b6484872fe36e4d",
+        "seed": 43008,
+        "train": {
+          "curve": "bf6778a384ea10683482f63e50bf9824be320789a8b7b3d8368d209c5ed98100",
+          "linear": "a292ea1917acdf7890a6916c6cecc06f39d60fbff9d6c9c8424b7034f5db778a",
+          "triangle": "ec3d059cd1916638347a25904efc76f3992c4a7deb533bdd762e04d7962ba8d6"
+        }
+      },
+      {
+        "points": "e3c853049451e283e0146d500b715c18c9a267e284a8f2191f23f45e686c31b1",
+        "seed": 43009,
+        "train": {
+          "curve": "bd285d20124aadb6c592a71c461f7fc3f00cd3892cfc4bc4a165d6d862d542f5",
+          "linear": "bbbab67ab712650050d107bd9943c9231abd39472d81b54c574c449db8e0e0d9",
+          "triangle": "c1e471f5141573dfb4499ec083678cde002ddfd6a620a99ba7e86548c7c45de2"
+        }
+      },
+      {
+        "points": "437bf919260306b2329001288375241883b72dcc76be713538c734aec88885e3",
+        "seed": 43010,
+        "train": {
+          "curve": "00702d39c2cb4ccf1807e35e290a61b93e50940de1881b1eb5f45a42482237de",
+          "linear": "95aaab9c371593893fad643d4f622bbf6e8f6584560bcd8291cdd0119ea7377c",
+          "triangle": "44db4b86ae221806e154c9bfaeeb731a30ea8d1efdaeb7d98fea460948a85b15"
+        }
+      },
+      {
+        "points": "9150314ebb51c6890bfdae31341bd4014f14ca39c7b11f616d2c153d91d26502",
+        "seed": 43011,
+        "train": {
+          "curve": "832532193fbc873ebd99713171fee04efc6e1c7c7cff111a85956bc26d40a20a",
+          "linear": "d49d802d4a12f1f8f29b4db7027cf4b3db07a41b790f71b723a634b701114e2e",
+          "triangle": "c3674527353ec0c98e33adb93a4ce9ac4d921a04b7c7c1465195e88b711f901d"
+        }
+      },
+      {
+        "points": "156f674966b0a06551846f6dd5f259adbb5fede2f5ec1460df42c84bea46779d",
+        "seed": 43012,
+        "train": {
+          "curve": "e45d1c6b4783091e30b9e84fc48a20665292a0870190c86cab7ee4658acea86f",
+          "linear": "2dd580ae962ad56aec8c083b63a7a5a50a3eaca34172216b5814c44d4cde1e82",
+          "triangle": "3305284036e31fd09df2967ae9e86400dc8e0d81e4a633d9ef9b09a2cb1fd4fc"
+        }
+      }
+    ],
+    "schema": "MHRN_FLUT001_INTERPOLATION_BOUNDARY_V1",
+    "seeds": [
+      43001,
+      43002,
+      43003,
+      43004,
+      43005,
+      43006,
+      43007,
+      43008,
+      43009,
+      43010,
+      43011,
+      43012
+    ],
+    "source_commit": "3c826dfd0067ef62601b908d8968a397e35a596f",
+    "stop": "Any missing source/QA/seed/source hash, invalid numeric data, changed state or incomplete raw receipt stops and retains originals. No EVID or release.",
+    "training": "9 distinct labelled anchors per seed/function, shuffled order; no holdout update, no feedback, no fitting on holdout"
+  },
+  "protocol_sha256": "39c1bf807b1ffaca719aabbb4ffb223e8ab4fd608c55c5caf7769dac5f3b391e",
+  "seed_audit_sha256": "261d710e5b45910cbb393c69e849d2e906a4f928433655431d661a2deae85a75",
+  "source": {
+    "commit": "3c826dfd0067ef62601b908d8968a397e35a596f",
+    "plan_file_sha256": "19962de97f5ac01801230e8f83d8c2ce61834b06ddebcf096df29b7ff0fcd0fd",
+    "recount_sha256": "05f4545a8f10861c56d2301c2ff5e0aafc82c2e33d9b646b420c11265fd06ace",
+    "runner_sha256": "49e74349fd6c19b05dfeea7860a020a2f15c1fccfc6c8f75ed929bea2013a48c",
+    "runtime_source_sha256": {
+      "src/playground/fuzzy_lut_config.py": "f043e88991d49b1e632fe87fe94b8fb7d5e34b9884b703907480756a86b037cb",
+      "src/playground/fuzzy_lut_hierarchy.py": "922e9dbce419c537c99cf4f6f083c5e263450b2121aee94aeda923ff97995aa4"
+    }
+  }
+}
