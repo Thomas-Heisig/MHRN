@@ -1,0 +1,27 @@
+{
+  "classification": "READ_ONLY_SEED_IDENTITY_CHECK_NOT_SCIENTIFIC_DATA",
+  "seeds": [
+    43701,
+    43702,
+    43703,
+    43704,
+    43705,
+    43706,
+    43707,
+    43708,
+    43709,
+    43710,
+    43711,
+    43712
+  ],
+  "metadata_files_by_origin": {
+    "candidate": 449,
+    "maintained": 690,
+    "local-artifacts": 131,
+    "QA": 148
+  },
+  "unique_parsed_metadata": 726,
+  "invalid": [],
+  "collisions": [],
+  "scope": "Local maintained and candidate research, local artifacts, QA manifest/freeze/started/plan and seed-audit metadata and ZIP members; no original changes"
+}
