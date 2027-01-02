@@ -92,6 +92,7 @@ from src.research_assistant.ollama_backend import OllamaBackend
 
 from .control_http import handle_control_get, handle_control_post
 from .control_service import DashboardControlService
+from .current_release_projection import project_current_release
 from .development_timeline import build_development_timeline
 from .docs_source import DocumentationSource, create_docs_source
 from .embedding_jobs import EmbeddingJobError, list_embedding_jobs, run_embedding_job
@@ -2680,12 +2681,21 @@ class DashboardRequestHandler(BaseHTTPRequestHandler):
             except Exception:
                 current = None
 
+        if current is not None:
+            current = self._project_release_tasks(current)
         self._send_json(
             {
                 "releases": cast(list[JSONValue], records),
                 "current": cast(JSONValue, current),
                 "source": "releases/",
             }
+        )
+
+    def _project_release_tasks(self, record: dict[str, object]) -> dict[str, object]:
+        source = self.dashboard_server.research_source
+        return project_current_release(
+            record,
+            source.root() if source is not None and source.is_available() else None,
         )
 
     def _serve_release_current(self) -> None:
@@ -2704,7 +2714,12 @@ class DashboardRequestHandler(BaseHTTPRequestHandler):
             return
         try:
             data = json.loads(current_path.read_text(encoding="utf-8"))
-            self._send_json(cast("dict[str, JSONValue]", data))
+            self._send_json(
+                cast(
+                    "dict[str, JSONValue]",
+                    self._project_release_tasks(cast(dict[str, object], data)),
+                )
+            )
         except Exception as exc:
             self._send_json(
                 {
