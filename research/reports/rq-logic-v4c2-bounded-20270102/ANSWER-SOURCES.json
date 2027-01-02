@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "kind": "BOUNDED_RQ_ANSWER_SYNTHESIS_NOT_NEW_EVID",
+  "source_commit_before_answers": "6b28e723ac2f614601c1d77042b0b14637fb6d6f",
+  "supersedes_source_bundle": "research/reports/d01v4a-readout-recruitment-local-20270102/ANSWER-SOURCES.json",
+  "superseded_sha256": "7d9e2ab4652c70cea6b4481488255ae8bc3ba40a593aa047ae2d662aac6d2824",
+  "answers": [
+    {
+      "rq": "RQ-LOGIC-001",
+      "answer": "D01-V2 AND/OR/XOR je 576/576. V3 AND 564/576, OR/XOR 576/576 A/B, Primärgrenze verfehlt. V4a 12 neue Seeds, 160 Epochen: alle Aufgaben je 576/576 A/B. V4c2 12 weitere Seeds: Original-XOR 576/576 A/B, minimal veränderte Topologie 564/576; Seed 41801 36/48, Robustheitskriterium verfehlt.",
+      "limit": "Nur vorstrukturierte Merkmale, externes Reward-Signal, native Gewichtsplastizität und neue Reizvarianten bekannter Wahrheitstabellen. Kein autonomes Strukturlernen, CUDA-Parität oder externe Replikation; kein EVID oder Human Review. Quellen: research/reports/rq-logic-v4c2-bounded-20270102/ANSWER-SOURCES.json.",
+      "basis": "ai_verified_data_human_review_pending",
+      "source_files": [
+        {
+          "path": "research/reports/d01v2-factorial-local-20270102/original-run/analysis.json",
+          "sha256": "ae39350d5901e55ab9212d0ad0068e03b04dc515dc80b39fb7415a6b2f14d095"
+        },
+        {
+          "path": "research/reports/d01v2-factorial-local-20270102/D01V2-RECOUNT-20270102.json",
+          "sha256": "7ff93c0a21bed960be799b69cff340aa1898ce635182e6a152c4a230133b5d47"
+        },
+        {
+          "path": "research/reports/d01v3-topology-transfer-local-20270102/original-run/analysis.json",
+          "sha256": "17d5646963ab8a4cb524fcfbdd801b9e2496b3707140875dfd3782055706c9dd"
+        },
+        {
+          "path": "research/reports/d01v3-topology-transfer-local-20270102/D01V3-RECOUNT-20270102.json",
+          "sha256": "470dffe7d4bcb6ea8d4a268d856f7360b43770dfdf5e995868aa7234bd3bd268"
+        },
+        {
+          "path": "research/reports/d01v4a-readout-recruitment-local-20270102/original-run/analysis.json",
+          "sha256": "b2dc157a9bba39a4c8f45b113ba95a2a8c3b2032add789a0b8f05c0f877702f3"
+        },
+        {
+          "path": "research/reports/d01v4a-readout-recruitment-local-20270102/verification-and-tools/D01V4A-RECOUNT-20270102.json",
+          "sha256": "458e3ce442e71df6c41eabb17be3df2cb7924a88cef5a2298fa7e9bd91c85a00"
+        },
+        {
+          "path": "research/reports/d01v4c1-independent-activity-local-20270102/D01V4C1-RECOUNT-20270102.json",
+          "sha256": "30edb87723dec34ade22a3a85b18154c0d82de2e69de00d2fcca3f237c6d8c4e"
+        },
+        {
+          "path": "research/reports/d01v4c2-xor-partial-confirmation-local-20270102/original-run/analysis.json",
+          "sha256": "b24b31ffe4a4f2fe0d0c41c87718555436a40b5540ac8db72b3de9192d3efa09"
+        },
+        {
+          "path": "research/reports/d01v4c2-xor-partial-confirmation-local-20270102/verification-and-tools/D01V4C2-RECOUNT-20270102.json",
+          "sha256": "3cfe7a4e15249a292287346990eccd4d5691ac42223817cf53aa1076675e916b"
+        },
+        {
+          "path": "research/reports/d01v4c2-xor-partial-confirmation-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+          "sha256": "06f010cb241ada535a4f4a92a446374730f2b29100fc6a07ff18b3b401eee1d3"
+        }
+      ]
+    },
+    {
+      "rq": "RQ-LOGIC-002",
+      "answer": "V2 Ausgabekanten-Plastizität positiv (Holm-p 0,00048828), Tie-Penalty allein ohne Vorteil (p=1). V3 Original/output-only XOR 576/576 vs gradgleich zufällig 1/576 (A). V4a Original 576/576 A/B. V4c2 minimaler Teilgraph 564/576, trotz unabhängiger Aktivitätskontrolle ein Seed 36/48; Hauptkriterium verfehlt.",
+      "limit": "Aktivität für minimal 2/128 umverdrahtete Kanten bestätigt, random-100 nicht gematcht. Alle vier V4c2 Kontrollkontraste p_Holm=0,00097656; dennoch keine präspezifizierte Robustheit. Kein weiterer isolierter Masken-/Tie-Vergleich, keine Topologieüberlegenheit. V4a AND-Sekundärkriterien null. Kein EVID oder Human Review. Quellen: research/reports/rq-logic-v4c2-bounded-20270102/ANSWER-SOURCES.json.",
+      "basis": "ai_verified_data_human_review_pending",
+      "source_files": [
+        {
+          "path": "research/reports/d01v2-factorial-local-20270102/original-run/analysis.json",
+          "sha256": "ae39350d5901e55ab9212d0ad0068e03b04dc515dc80b39fb7415a6b2f14d095"
+        },
+        {
+          "path": "research/reports/d01v2-factorial-local-20270102/D01V2-RECOUNT-20270102.json",
+          "sha256": "7ff93c0a21bed960be799b69cff340aa1898ce635182e6a152c4a230133b5d47"
+        },
+        {
+          "path": "research/reports/d01v3-topology-transfer-local-20270102/original-run/analysis.json",
+          "sha256": "17d5646963ab8a4cb524fcfbdd801b9e2496b3707140875dfd3782055706c9dd"
+        },
+        {
+          "path": "research/reports/d01v3-topology-transfer-local-20270102/D01V3-RECOUNT-20270102.json",
+          "sha256": "470dffe7d4bcb6ea8d4a268d856f7360b43770dfdf5e995868aa7234bd3bd268"
+        },
+        {
+          "path": "research/reports/d01v4a-readout-recruitment-local-20270102/original-run/analysis.json",
+          "sha256": "b2dc157a9bba39a4c8f45b113ba95a2a8c3b2032add789a0b8f05c0f877702f3"
+        },
+        {
+          "path": "research/reports/d01v4a-readout-recruitment-local-20270102/verification-and-tools/D01V4A-RECOUNT-20270102.json",
+          "sha256": "458e3ce442e71df6c41eabb17be3df2cb7924a88cef5a2298fa7e9bd91c85a00"
+        },
+        {
+          "path": "research/reports/d01v4c1-independent-activity-local-20270102/D01V4C1-RECOUNT-20270102.json",
+          "sha256": "30edb87723dec34ade22a3a85b18154c0d82de2e69de00d2fcca3f237c6d8c4e"
+        },
+        {
+          "path": "research/reports/d01v4c2-xor-partial-confirmation-local-20270102/original-run/analysis.json",
+          "sha256": "b24b31ffe4a4f2fe0d0c41c87718555436a40b5540ac8db72b3de9192d3efa09"
+        },
+        {
+          "path": "research/reports/d01v4c2-xor-partial-confirmation-local-20270102/verification-and-tools/D01V4C2-RECOUNT-20270102.json",
+          "sha256": "3cfe7a4e15249a292287346990eccd4d5691ac42223817cf53aa1076675e916b"
+        },
+        {
+          "path": "research/reports/d01v4c2-xor-partial-confirmation-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+          "sha256": "06f010cb241ada535a4f4a92a446374730f2b29100fc6a07ff18b3b401eee1d3"
+        }
+      ]
+    }
+  ],
+  "evidence_promoted": false
+}

@@ -1,0 +1,1 @@
+V4c2 neue unabhängige Seeds: begrenzter Original-XOR-Erfolg bestätigt; der minimal umverdrahtete Graph verfehlt das strenge vorab gesetzte Per-Seed-Kriterium trotz hoher Gesamtquote. Kein neuer isolierter Masken-/Tie-Effekt, kein Autonomie- oder Evidenzclaim. Alter V4a-Quellenbundle bleibt unverändert; hier nur neue gebundene Arbeitsantworten.
