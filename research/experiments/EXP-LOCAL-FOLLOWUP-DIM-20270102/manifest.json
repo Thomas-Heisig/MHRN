@@ -1,56 +1,202 @@
 {
-  "experiment_id": "EXP-LOCAL-FOLLOWUP-DIM-20270102",
-  "experiment_status": "running",
   "ai_exposure": "none",
-  "ai_reproducibility": "R0",
-  "ai_protocol": {
-    "version": 1,
-    "bump_reason": "initial registration"
-  },
-  "causal_taint": "PURE",
   "ai_interactions": [],
+  "ai_protocol": {
+    "bump_reason": "initial registration",
+    "version": 1
+  },
+  "ai_reproducibility": "R0",
+  "artifacts": {
+    "ai_packet": "analysis/ai_packet.json",
+    "ai_packet_digest": "analysis/ai_packet_digest.json",
+    "current_run": "DATA/current_run.json",
+    "data": "DATA/runs_compact.json",
+    "data_index": "DATA/runs_index.json",
+    "preregistration": "preregistrations/operational/dimensional_connectivity_v1.json",
+    "raw_run_index": "DATA/runs_index.json",
+    "report": "report.md",
+    "statistics": "analysis/statistics.json",
+    "workflow": "workflow.json"
+  },
   "causal_card": {
     "classification": "PURE",
     "interaction_ids": [],
     "roles": []
   },
-  "timestamp": "2027-01-02T16:48:36.773861",
+  "causal_taint": "PURE",
+  "config": {
+    "path": "F:\\MHRN\\configs\\learning_experiment.yaml",
+    "sha256": "6f6cd457caf6216c286fee47ef03b529a0b496ed2dd53ee96b85d3b51e7b3a1c"
+  },
   "created_at": "2027-01-02T15:48:36.773871+00:00",
+  "data_partitions": [],
+  "epistemic_layers": {
+    "data": "DATA artifacts and deterministic statistics are authoritative run outputs",
+    "evid": "not_created; requires semantic validation, clean freeze and human review",
+    "interpretation": "post-hoc AI or human interpretation; never execution input",
+    "ui_state": "operator/dashboard progress only; not a scientific result"
+  },
+  "execution_contract": {
+    "hypothesis_id": "H-EVAL-001-A",
+    "protocol": "dimensional_connectivity_v1",
+    "question_id": "RQ-EVAL-001",
+    "resolved_runner": "run_eval_dimensional",
+    "runtime_runner_bytecode_sha256": "1d0e18db6c8a61bf65f8065482c215b4811c56e4236edd5b968e6adb98fb2565",
+    "runtime_summary_bytecode_sha256": "462bf872a28910b7747790c4aae29f288f6aa5361c27799f0ea52a1fdc09f7a6",
+    "source_runner_bytecode_sha256": "1d0e18db6c8a61bf65f8065482c215b4811c56e4236edd5b968e6adb98fb2565",
+    "source_runtime_consistency": "MATCH",
+    "source_summary_bytecode_sha256": "462bf872a28910b7747790c4aae29f288f6aa5361c27799f0ea52a1fdc09f7a6",
+    "tick_validation": {
+      "mode": "minimum_per_run",
+      "observed_max": 256,
+      "observed_min": 256,
+      "requested_ticks": 256,
+      "status": "SATISFIED"
+    },
+    "ticks_requested": 256
+  },
+  "execution_semantics": {
+    "automatic_evidence_promotion": false,
+    "claim_scope": "direct_technical_measurement_not_automatic_evidence",
+    "direct_test_of_hypothesis": true,
+    "external_review": "external_review/INTEGRATION.md",
+    "human_assessment": "not_recorded",
+    "kind": "functional_experiment",
+    "scientific_evidence": false,
+    "snn_involved": true
+  },
+  "experiment_id": "EXP-LOCAL-FOLLOWUP-DIM-20270102",
+  "experiment_status": "completed",
   "git": {
+    "branch": "research",
     "commit": "b4335cd5a5a60fc99348f2a82e60fde3452bf734",
-    "dirty": false,
-    "branch": "research"
+    "dirty": false
   },
-  "software": {
-    "python": "3.13.14",
-    "os": "Windows 11",
-    "brain5d_version": "0.7.0a1"
-  },
-  "simulation": {},
-  "artifacts": {},
-  "research_questions": [
-    "RQ-EVAL-001"
-  ],
   "hypotheses": [
     "H-EVAL-001-A"
   ],
-  "config": {},
-  "validity": {
-    "valid": true,
-    "reason": null,
-    "runtime_error_count": 0,
-    "fatal_error_count": 0
+  "network_mode": "OFFLINE",
+  "provenance_digests": {
+    "code": "914e1f9f99a8c9bea0644d7f63dbe18630c74fa070773a08e5809d0d5212cd7d",
+    "config": "6f6cd457caf6216c286fee47ef03b529a0b496ed2dd53ee96b85d3b51e7b3a1c",
+    "data": "e0a5465727292be18cd55e5be136767b30d3d644a544cd908704d05d2da433c5",
+    "prompt": "dd18e473908e7e75b1717c240bac221729ea38753abfd28b701b37b20d5f5e14"
+  },
+  "research_questions": [
+    "RQ-EVAL-001"
+  ],
+  "research_run_mode": "EXPLORATORY",
+  "resource_observation": {
+    "attribution": "host_and_dashboard_process_tree_not_experiment_exclusive",
+    "elapsed_seconds": 14.824671099995612,
+    "experiment_id": "EXP-LOCAL-FOLLOWUP-DIM-20270102",
+    "finished_at": "2027-01-02T15:48:51.802931+00:00",
+    "gpu": {
+      "captured_at": "2027-01-02T15:48:39.983979+00:00",
+      "devices": [
+        {
+          "name": "NVIDIA GeForce RTX 3060",
+          "physical_index": "0",
+          "utilization_percent": 14.0,
+          "vram_total_bytes": 12884901888,
+          "vram_used_bytes": 2079326208
+        }
+      ],
+      "provider": "nvidia-smi",
+      "sampled_vram_peak_bytes": {
+        "0": 2079326208
+      },
+      "scope": "physical_devices_host_wide_not_cuda_usage_proof",
+      "status": "available"
+    },
+    "gpu_interval_target_seconds": 10.0,
+    "latest": {
+      "captured_at": "2027-01-02T15:48:50.484551+00:00",
+      "dashboard_process_cpu_percent": 99.7363958115726,
+      "dashboard_tree_rss_bytes": 286281728,
+      "host_cpu_percent": 40.1,
+      "host_ram_available_bytes": 8245604352,
+      "host_ram_total_bytes": 33460604928,
+      "host_ram_used_bytes": 25215000576
+    },
+    "peak": {
+      "dashboard_process_cpu_percent": 101.84732440321741,
+      "dashboard_tree_rss_bytes": 289755136.0,
+      "host_cpu_percent": 69.7,
+      "host_ram_used_bytes": 25217253376.0
+    },
+    "peak_definition": "maximum_observed_sample_not_absolute_peak",
+    "rss_caveat": "process-tree RSS sum may count shared pages multiple times",
+    "sample_count": 12,
+    "sample_interval_target_seconds": 1.0,
+    "schema_version": 1,
+    "scientific_evidence": false,
+    "source": "psutil + optional nvidia-smi",
+    "started_at": "2027-01-02T15:48:36.978258+00:00",
+    "status": "completed_sampling",
+    "workload": {
+      "measurement_scope": "all_rows_required",
+      "metric_source": "runner_observed_metrics",
+      "neuron_tick_updates": null,
+      "observed_ticks": 33280,
+      "observed_ticks_per_wall_second": 2244.893442470624,
+      "row_count": 130,
+      "synapse_operations": null
+    }
+  },
+  "results": {
+    "protocol": "dimensional_connectivity_v1",
+    "run_count": 130,
+    "runner": "run_eval_dimensional",
+    "tick_contract": {
+      "mode": "minimum_per_run",
+      "observed_max": 256,
+      "observed_min": 256,
+      "requested_ticks": 256,
+      "status": "SATISFIED"
+    },
+    "ticks_requested": 256
+  },
+  "runtime": {
+    "duration_seconds": 14.842894999994314
   },
   "runtime_errors": [],
-  "research_run_mode": "EXPLORATORY",
-  "data_partitions": [],
-  "network_mode": "OFFLINE",
-  "workflow_submission": {
+  "simulation": {
     "protocol": "dimensional_connectivity_v1",
-    "requested_ticks": 256,
-    "requested_seeds": "20001,20002,20003,20004,20005,20006,20007,20008,20009,20010",
-    "source_freeze_commit": null,
+    "seed": 20001,
+    "seeds": [
+      20001,
+      20002,
+      20003,
+      20004,
+      20005,
+      20006,
+      20007,
+      20008,
+      20009,
+      20010
+    ],
+    "ticks": 256
+  },
+  "software": {
+    "brain5d_version": "0.7.0a1",
+    "os": "Windows 11",
+    "python": "3.13.14"
+  },
+  "source_freeze_sha": "6c306414f12dc28cf88e45de7808b3bf0c6bb3ef64b74bb2e9dd079a5f325756",
+  "timestamp": "2027-01-02T16:48:36.773861",
+  "validity": {
+    "fatal_error_count": 0,
+    "reason": null,
+    "runtime_error_count": 0,
+    "valid": true
+  },
+  "workflow_submission": {
     "lineage": null,
-    "scientific_evidence": false
+    "protocol": "dimensional_connectivity_v1",
+    "requested_seeds": "20001,20002,20003,20004,20005,20006,20007,20008,20009,20010",
+    "requested_ticks": 256,
+    "scientific_evidence": false,
+    "source_freeze_commit": null
   }
 }

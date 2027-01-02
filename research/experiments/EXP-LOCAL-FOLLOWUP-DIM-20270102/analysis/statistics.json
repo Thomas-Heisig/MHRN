@@ -1,0 +1,1691 @@
+{
+  "conditions": {
+    "fixed_graph_label_2d": {
+      "boolean_metrics": {
+        "finite_state": {
+          "all_true": true,
+          "false_count": 0,
+          "n": 10,
+          "true_count": 10,
+          "true_fraction": 1.0
+        },
+        "learning_enabled": {
+          "all_true": false,
+          "false_count": 10,
+          "n": 10,
+          "true_count": 0,
+          "true_fraction": 0.0
+        }
+      },
+      "metrics": {
+        "active_neuron_fraction": {
+          "max": 1.0,
+          "mean": 0.9984375,
+          "median": 1.0,
+          "min": 0.9921875,
+          "n": 10,
+          "std": 0.003125
+        },
+        "core_id_dimensions": {
+          "max": 5.0,
+          "mean": 5.0,
+          "median": 5.0,
+          "min": 5.0,
+          "n": 10,
+          "std": 0.0
+        },
+        "dimensions_external_geometry": {
+          "max": 2.0,
+          "mean": 2.0,
+          "median": 2.0,
+          "min": 2.0,
+          "n": 10,
+          "std": 0.0
+        },
+        "first_output_tick": {
+          "max": 7.0,
+          "mean": 4.5,
+          "median": 5.0,
+          "min": 2.0,
+          "n": 10,
+          "std": 1.284523257866513
+        },
+        "neurons": {
+          "max": 128.0,
+          "mean": 128.0,
+          "median": 128.0,
+          "min": 128.0,
+          "n": 10,
+          "std": 0.0
+        },
+        "out_degree": {
+          "max": 8.0,
+          "mean": 8.0,
+          "median": 8.0,
+          "min": 8.0,
+          "n": 10,
+          "std": 0.0
+        },
+        "output_spikes": {
+          "max": 94.0,
+          "mean": 77.0,
+          "median": 75.5,
+          "min": 62.0,
+          "n": 10,
+          "std": 10.742439201596628
+        },
+        "simulation_seconds": {
+          "max": 0.10459119999723043,
+          "mean": 0.09182518000015989,
+          "median": 0.09426195000560256,
+          "min": 0.07349569999496453,
+          "n": 10,
+          "std": 0.009297150786537391
+        },
+        "synapses": {
+          "max": 1024.0,
+          "mean": 1024.0,
+          "median": 1024.0,
+          "min": 1024.0,
+          "n": 10,
+          "std": 0.0
+        },
+        "ticks_executed": {
+          "max": 256.0,
+          "mean": 256.0,
+          "median": 256.0,
+          "min": 256.0,
+          "n": 10,
+          "std": 0.0
+        },
+        "total_spikes": {
+          "max": 1222.0,
+          "mean": 1157.3,
+          "median": 1157.0,
+          "min": 1096.0,
+          "n": 10,
+          "std": 32.86350559511264
+        },
+        "weight": {
+          "max": 20.0,
+          "mean": 20.0,
+          "median": 20.0,
+          "min": 20.0,
+          "n": 10,
+          "std": 0.0
+        }
+      },
+      "run_count": 10,
+      "seeds": [
+        20001,
+        20002,
+        20003,
+        20004,
+        20005,
+        20006,
+        20007,
+        20008,
+        20009,
+        20010
+      ]
+    },
+    "fixed_graph_label_3d": {
+      "boolean_metrics": {
+        "finite_state": {
+          "all_true": true,
+          "false_count": 0,
+          "n": 10,
+          "true_count": 10,
+          "true_fraction": 1.0
+        },
+        "learning_enabled": {
+          "all_true": false,
+          "false_count": 10,
+          "n": 10,
+          "true_count": 0,
+          "true_fraction": 0.0
+        }
+      },
+      "metrics": {
+        "active_neuron_fraction": {
+          "max": 1.0,
+          "mean": 0.9984375,
+          "median": 1.0,
+          "min": 0.9921875,
+          "n": 10,
+          "std": 0.003125
+        },
+        "core_id_dimensions": {
+          "max": 5.0,
+          "mean": 5.0,
+          "median": 5.0,
+          "min": 5.0,
+          "n": 10,
+          "std": 0.0
+        },
+        "dimensions_external_geometry": {
+          "max": 3.0,
+          "mean": 3.0,
+          "median": 3.0,
+          "min": 3.0,
+          "n": 10,
+          "std": 0.0
+        },
+        "first_output_tick": {
+          "max": 7.0,
+          "mean": 4.5,
+          "median": 5.0,
+          "min": 2.0,
+          "n": 10,
+          "std": 1.284523257866513
+        },
+        "neurons": {
+          "max": 128.0,
+          "mean": 128.0,
+          "median": 128.0,
+          "min": 128.0,
+          "n": 10,
+          "std": 0.0
+        },
+        "out_degree": {
+          "max": 8.0,
+          "mean": 8.0,
+          "median": 8.0,
+          "min": 8.0,
+          "n": 10,
+          "std": 0.0
+        },
+        "output_spikes": {
+          "max": 94.0,
+          "mean": 77.0,
+          "median": 75.5,
+          "min": 62.0,
+          "n": 10,
+          "std": 10.742439201596628
+        },
+        "simulation_seconds": {
+          "max": 0.11792299999797251,
+          "mean": 0.08913229000172578,
+          "median": 0.08145820000208914,
+          "min": 0.07274659999529831,
+          "n": 10,
+          "std": 0.014530170209208373
+        },
+        "synapses": {
+          "max": 1024.0,
+          "mean": 1024.0,
+          "median": 1024.0,
+          "min": 1024.0,
+          "n": 10,
+          "std": 0.0
+        },
+        "ticks_executed": {
+          "max": 256.0,
+          "mean": 256.0,
+          "median": 256.0,
+          "min": 256.0,
+          "n": 10,
+          "std": 0.0
+        },
+        "total_spikes": {
+          "max": 1222.0,
+          "mean": 1157.3,
+          "median": 1157.0,
+          "min": 1096.0,
+          "n": 10,
+          "std": 32.86350559511264
+        },
+        "weight": {
+          "max": 20.0,
+          "mean": 20.0,
+          "median": 20.0,
+          "min": 20.0,
+          "n": 10,
+          "std": 0.0
+        }
+      },
+      "run_count": 10,
+      "seeds": [
+        20001,
+        20002,
+        20003,
+        20004,
+        20005,
+        20006,
+        20007,
+        20008,
+        20009,
+        20010
+      ]
+    },
+    "fixed_graph_label_4d": {
+      "boolean_metrics": {
+        "finite_state": {
+          "all_true": true,
+          "false_count": 0,
+          "n": 10,
+          "true_count": 10,
+          "true_fraction": 1.0
+        },
+        "learning_enabled": {
+          "all_true": false,
+          "false_count": 10,
+          "n": 10,
+          "true_count": 0,
+          "true_fraction": 0.0
+        }
+      },
+      "metrics": {
+        "active_neuron_fraction": {
+          "max": 1.0,
+          "mean": 0.9984375,
+          "median": 1.0,
+          "min": 0.9921875,
+          "n": 10,
+          "std": 0.003125
+        },
+        "core_id_dimensions": {
+          "max": 5.0,
+          "mean": 5.0,
+          "median": 5.0,
+          "min": 5.0,
+          "n": 10,
+          "std": 0.0
+        },
+        "dimensions_external_geometry": {
+          "max": 4.0,
+          "mean": 4.0,
+          "median": 4.0,
+          "min": 4.0,
+          "n": 10,
+          "std": 0.0
+        },
+        "first_output_tick": {
+          "max": 7.0,
+          "mean": 4.5,
+          "median": 5.0,
+          "min": 2.0,
+          "n": 10,
+          "std": 1.284523257866513
+        },
+        "neurons": {
+          "max": 128.0,
+          "mean": 128.0,
+          "median": 128.0,
+          "min": 128.0,
+          "n": 10,
+          "std": 0.0
+        },
+        "out_degree": {
+          "max": 8.0,
+          "mean": 8.0,
+          "median": 8.0,
+          "min": 8.0,
+          "n": 10,
+          "std": 0.0
+        },
+        "output_spikes": {
+          "max": 94.0,
+          "mean": 77.0,
+          "median": 75.5,
+          "min": 62.0,
+          "n": 10,
+          "std": 10.742439201596628
+        },
+        "simulation_seconds": {
+          "max": 0.11834349999844562,
+          "mean": 0.09394420000171522,
+          "median": 0.09054275000380585,
+          "min": 0.07201780000468716,
+          "n": 10,
+          "std": 0.015314795352001524
+        },
+        "synapses": {
+          "max": 1024.0,
+          "mean": 1024.0,
+          "median": 1024.0,
+          "min": 1024.0,
+          "n": 10,
+          "std": 0.0
+        },
+        "ticks_executed": {
+          "max": 256.0,
+          "mean": 256.0,
+          "median": 256.0,
+          "min": 256.0,
+          "n": 10,
+          "std": 0.0
+        },
+        "total_spikes": {
+          "max": 1222.0,
+          "mean": 1157.3,
+          "median": 1157.0,
+          "min": 1096.0,
+          "n": 10,
+          "std": 32.86350559511264
+        },
+        "weight": {
+          "max": 20.0,
+          "mean": 20.0,
+          "median": 20.0,
+          "min": 20.0,
+          "n": 10,
+          "std": 0.0
+        }
+      },
+      "run_count": 10,
+      "seeds": [
+        20001,
+        20002,
+        20003,
+        20004,
+        20005,
+        20006,
+        20007,
+        20008,
+        20009,
+        20010
+      ]
+    },
+    "fixed_graph_label_5d": {
+      "boolean_metrics": {
+        "finite_state": {
+          "all_true": true,
+          "false_count": 0,
+          "n": 10,
+          "true_count": 10,
+          "true_fraction": 1.0
+        },
+        "learning_enabled": {
+          "all_true": false,
+          "false_count": 10,
+          "n": 10,
+          "true_count": 0,
+          "true_fraction": 0.0
+        }
+      },
+      "metrics": {
+        "active_neuron_fraction": {
+          "max": 1.0,
+          "mean": 0.9984375,
+          "median": 1.0,
+          "min": 0.9921875,
+          "n": 10,
+          "std": 0.003125
+        },
+        "core_id_dimensions": {
+          "max": 5.0,
+          "mean": 5.0,
+          "median": 5.0,
+          "min": 5.0,
+          "n": 10,
+          "std": 0.0
+        },
+        "dimensions_external_geometry": {
+          "max": 5.0,
+          "mean": 5.0,
+          "median": 5.0,
+          "min": 5.0,
+          "n": 10,
+          "std": 0.0
+        },
+        "first_output_tick": {
+          "max": 7.0,
+          "mean": 4.5,
+          "median": 5.0,
+          "min": 2.0,
+          "n": 10,
+          "std": 1.284523257866513
+        },
+        "neurons": {
+          "max": 128.0,
+          "mean": 128.0,
+          "median": 128.0,
+          "min": 128.0,
+          "n": 10,
+          "std": 0.0
+        },
+        "out_degree": {
+          "max": 8.0,
+          "mean": 8.0,
+          "median": 8.0,
+          "min": 8.0,
+          "n": 10,
+          "std": 0.0
+        },
+        "output_spikes": {
+          "max": 94.0,
+          "mean": 77.0,
+          "median": 75.5,
+          "min": 62.0,
+          "n": 10,
+          "std": 10.742439201596628
+        },
+        "simulation_seconds": {
+          "max": 0.1176156000001356,
+          "mean": 0.09565941000037129,
+          "median": 0.09696025000448572,
+          "min": 0.07297449999896344,
+          "n": 10,
+          "std": 0.012324425815738949
+        },
+        "synapses": {
+          "max": 1024.0,
+          "mean": 1024.0,
+          "median": 1024.0,
+          "min": 1024.0,
+          "n": 10,
+          "std": 0.0
+        },
+        "ticks_executed": {
+          "max": 256.0,
+          "mean": 256.0,
+          "median": 256.0,
+          "min": 256.0,
+          "n": 10,
+          "std": 0.0
+        },
+        "total_spikes": {
+          "max": 1222.0,
+          "mean": 1157.3,
+          "median": 1157.0,
+          "min": 1096.0,
+          "n": 10,
+          "std": 32.86350559511264
+        },
+        "weight": {
+          "max": 20.0,
+          "mean": 20.0,
+          "median": 20.0,
+          "min": 20.0,
+          "n": 10,
+          "std": 0.0
+        }
+      },
+      "run_count": 10,
+      "seeds": [
+        20001,
+        20002,
+        20003,
+        20004,
+        20005,
+        20006,
+        20007,
+        20008,
+        20009,
+        20010
+      ]
+    },
+    "fixed_graph_label_6d": {
+      "boolean_metrics": {
+        "finite_state": {
+          "all_true": true,
+          "false_count": 0,
+          "n": 10,
+          "true_count": 10,
+          "true_fraction": 1.0
+        },
+        "learning_enabled": {
+          "all_true": false,
+          "false_count": 10,
+          "n": 10,
+          "true_count": 0,
+          "true_fraction": 0.0
+        }
+      },
+      "metrics": {
+        "active_neuron_fraction": {
+          "max": 1.0,
+          "mean": 0.9984375,
+          "median": 1.0,
+          "min": 0.9921875,
+          "n": 10,
+          "std": 0.003125
+        },
+        "core_id_dimensions": {
+          "max": 5.0,
+          "mean": 5.0,
+          "median": 5.0,
+          "min": 5.0,
+          "n": 10,
+          "std": 0.0
+        },
+        "dimensions_external_geometry": {
+          "max": 6.0,
+          "mean": 6.0,
+          "median": 6.0,
+          "min": 6.0,
+          "n": 10,
+          "std": 0.0
+        },
+        "first_output_tick": {
+          "max": 7.0,
+          "mean": 4.5,
+          "median": 5.0,
+          "min": 2.0,
+          "n": 10,
+          "std": 1.284523257866513
+        },
+        "neurons": {
+          "max": 128.0,
+          "mean": 128.0,
+          "median": 128.0,
+          "min": 128.0,
+          "n": 10,
+          "std": 0.0
+        },
+        "out_degree": {
+          "max": 8.0,
+          "mean": 8.0,
+          "median": 8.0,
+          "min": 8.0,
+          "n": 10,
+          "std": 0.0
+        },
+        "output_spikes": {
+          "max": 94.0,
+          "mean": 77.0,
+          "median": 75.5,
+          "min": 62.0,
+          "n": 10,
+          "std": 10.742439201596628
+        },
+        "simulation_seconds": {
+          "max": 0.13973470000200905,
+          "mean": 0.09944355000188806,
+          "median": 0.10046704999695066,
+          "min": 0.07471210000221618,
+          "n": 10,
+          "std": 0.019155448452001067
+        },
+        "synapses": {
+          "max": 1024.0,
+          "mean": 1024.0,
+          "median": 1024.0,
+          "min": 1024.0,
+          "n": 10,
+          "std": 0.0
+        },
+        "ticks_executed": {
+          "max": 256.0,
+          "mean": 256.0,
+          "median": 256.0,
+          "min": 256.0,
+          "n": 10,
+          "std": 0.0
+        },
+        "total_spikes": {
+          "max": 1222.0,
+          "mean": 1157.3,
+          "median": 1157.0,
+          "min": 1096.0,
+          "n": 10,
+          "std": 32.86350559511264
+        },
+        "weight": {
+          "max": 20.0,
+          "mean": 20.0,
+          "median": 20.0,
+          "min": 20.0,
+          "n": 10,
+          "std": 0.0
+        }
+      },
+      "run_count": 10,
+      "seeds": [
+        20001,
+        20002,
+        20003,
+        20004,
+        20005,
+        20006,
+        20007,
+        20008,
+        20009,
+        20010
+      ]
+    },
+    "fixed_graph_label_8d": {
+      "boolean_metrics": {
+        "finite_state": {
+          "all_true": true,
+          "false_count": 0,
+          "n": 10,
+          "true_count": 10,
+          "true_fraction": 1.0
+        },
+        "learning_enabled": {
+          "all_true": false,
+          "false_count": 10,
+          "n": 10,
+          "true_count": 0,
+          "true_fraction": 0.0
+        }
+      },
+      "metrics": {
+        "active_neuron_fraction": {
+          "max": 1.0,
+          "mean": 0.9984375,
+          "median": 1.0,
+          "min": 0.9921875,
+          "n": 10,
+          "std": 0.003125
+        },
+        "core_id_dimensions": {
+          "max": 5.0,
+          "mean": 5.0,
+          "median": 5.0,
+          "min": 5.0,
+          "n": 10,
+          "std": 0.0
+        },
+        "dimensions_external_geometry": {
+          "max": 8.0,
+          "mean": 8.0,
+          "median": 8.0,
+          "min": 8.0,
+          "n": 10,
+          "std": 0.0
+        },
+        "first_output_tick": {
+          "max": 7.0,
+          "mean": 4.5,
+          "median": 5.0,
+          "min": 2.0,
+          "n": 10,
+          "std": 1.284523257866513
+        },
+        "neurons": {
+          "max": 128.0,
+          "mean": 128.0,
+          "median": 128.0,
+          "min": 128.0,
+          "n": 10,
+          "std": 0.0
+        },
+        "out_degree": {
+          "max": 8.0,
+          "mean": 8.0,
+          "median": 8.0,
+          "min": 8.0,
+          "n": 10,
+          "std": 0.0
+        },
+        "output_spikes": {
+          "max": 94.0,
+          "mean": 77.0,
+          "median": 75.5,
+          "min": 62.0,
+          "n": 10,
+          "std": 10.742439201596628
+        },
+        "simulation_seconds": {
+          "max": 0.1250995000009425,
+          "mean": 0.09455813000240595,
+          "median": 0.09409710000181803,
+          "min": 0.07468450001033489,
+          "n": 10,
+          "std": 0.015112151925856944
+        },
+        "synapses": {
+          "max": 1024.0,
+          "mean": 1024.0,
+          "median": 1024.0,
+          "min": 1024.0,
+          "n": 10,
+          "std": 0.0
+        },
+        "ticks_executed": {
+          "max": 256.0,
+          "mean": 256.0,
+          "median": 256.0,
+          "min": 256.0,
+          "n": 10,
+          "std": 0.0
+        },
+        "total_spikes": {
+          "max": 1222.0,
+          "mean": 1157.3,
+          "median": 1157.0,
+          "min": 1096.0,
+          "n": 10,
+          "std": 32.86350559511264
+        },
+        "weight": {
+          "max": 20.0,
+          "mean": 20.0,
+          "median": 20.0,
+          "min": 20.0,
+          "n": 10,
+          "std": 0.0
+        }
+      },
+      "run_count": 10,
+      "seeds": [
+        20001,
+        20002,
+        20003,
+        20004,
+        20005,
+        20006,
+        20007,
+        20008,
+        20009,
+        20010
+      ]
+    },
+    "geometry_2d": {
+      "boolean_metrics": {
+        "finite_state": {
+          "all_true": true,
+          "false_count": 0,
+          "n": 10,
+          "true_count": 10,
+          "true_fraction": 1.0
+        },
+        "learning_enabled": {
+          "all_true": false,
+          "false_count": 10,
+          "n": 10,
+          "true_count": 0,
+          "true_fraction": 0.0
+        }
+      },
+      "metrics": {
+        "active_neuron_fraction": {
+          "max": 1.0,
+          "mean": 0.99453125,
+          "median": 1.0,
+          "min": 0.9453125,
+          "n": 10,
+          "std": 0.01640625
+        },
+        "core_id_dimensions": {
+          "max": 5.0,
+          "mean": 5.0,
+          "median": 5.0,
+          "min": 5.0,
+          "n": 10,
+          "std": 0.0
+        },
+        "dimensions_external_geometry": {
+          "max": 2.0,
+          "mean": 2.0,
+          "median": 2.0,
+          "min": 2.0,
+          "n": 10,
+          "std": 0.0
+        },
+        "first_output_tick": {
+          "max": 7.0,
+          "mean": 4.9,
+          "median": 5.0,
+          "min": 3.0,
+          "n": 10,
+          "std": 1.1357816691600546
+        },
+        "neurons": {
+          "max": 128.0,
+          "mean": 128.0,
+          "median": 128.0,
+          "min": 128.0,
+          "n": 10,
+          "std": 0.0
+        },
+        "out_degree": {
+          "max": 8.0,
+          "mean": 8.0,
+          "median": 8.0,
+          "min": 8.0,
+          "n": 10,
+          "std": 0.0
+        },
+        "output_spikes": {
+          "max": 81.0,
+          "mean": 71.7,
+          "median": 73.5,
+          "min": 61.0,
+          "n": 10,
+          "std": 7.389857914736927
+        },
+        "simulation_seconds": {
+          "max": 0.13353960000677034,
+          "mean": 0.10510523999982979,
+          "median": 0.11040185000456404,
+          "min": 0.07483230000070762,
+          "n": 10,
+          "std": 0.021360005247606277
+        },
+        "synapses": {
+          "max": 1024.0,
+          "mean": 1024.0,
+          "median": 1024.0,
+          "min": 1024.0,
+          "n": 10,
+          "std": 0.0
+        },
+        "ticks_executed": {
+          "max": 256.0,
+          "mean": 256.0,
+          "median": 256.0,
+          "min": 256.0,
+          "n": 10,
+          "std": 0.0
+        },
+        "total_spikes": {
+          "max": 1299.0,
+          "mean": 1226.7,
+          "median": 1242.0,
+          "min": 1044.0,
+          "n": 10,
+          "std": 67.13873695565027
+        },
+        "weight": {
+          "max": 20.0,
+          "mean": 20.0,
+          "median": 20.0,
+          "min": 20.0,
+          "n": 10,
+          "std": 0.0
+        }
+      },
+      "run_count": 10,
+      "seeds": [
+        20001,
+        20002,
+        20003,
+        20004,
+        20005,
+        20006,
+        20007,
+        20008,
+        20009,
+        20010
+      ]
+    },
+    "geometry_3d": {
+      "boolean_metrics": {
+        "finite_state": {
+          "all_true": true,
+          "false_count": 0,
+          "n": 10,
+          "true_count": 10,
+          "true_fraction": 1.0
+        },
+        "learning_enabled": {
+          "all_true": false,
+          "false_count": 10,
+          "n": 10,
+          "true_count": 0,
+          "true_fraction": 0.0
+        }
+      },
+      "metrics": {
+        "active_neuron_fraction": {
+          "max": 1.0,
+          "mean": 0.9984375,
+          "median": 1.0,
+          "min": 0.9921875,
+          "n": 10,
+          "std": 0.003125
+        },
+        "core_id_dimensions": {
+          "max": 5.0,
+          "mean": 5.0,
+          "median": 5.0,
+          "min": 5.0,
+          "n": 10,
+          "std": 0.0
+        },
+        "dimensions_external_geometry": {
+          "max": 3.0,
+          "mean": 3.0,
+          "median": 3.0,
+          "min": 3.0,
+          "n": 10,
+          "std": 0.0
+        },
+        "first_output_tick": {
+          "max": 7.0,
+          "mean": 4.5,
+          "median": 4.0,
+          "min": 2.0,
+          "n": 10,
+          "std": 1.4317821063276353
+        },
+        "neurons": {
+          "max": 128.0,
+          "mean": 128.0,
+          "median": 128.0,
+          "min": 128.0,
+          "n": 10,
+          "std": 0.0
+        },
+        "out_degree": {
+          "max": 8.0,
+          "mean": 8.0,
+          "median": 8.0,
+          "min": 8.0,
+          "n": 10,
+          "std": 0.0
+        },
+        "output_spikes": {
+          "max": 99.0,
+          "mean": 80.0,
+          "median": 81.0,
+          "min": 63.0,
+          "n": 10,
+          "std": 9.715966241192895
+        },
+        "simulation_seconds": {
+          "max": 0.1351446000044234,
+          "mean": 0.10218491999839899,
+          "median": 0.10043810000206577,
+          "min": 0.07136229999014176,
+          "n": 10,
+          "std": 0.01982869558601002
+        },
+        "synapses": {
+          "max": 1024.0,
+          "mean": 1024.0,
+          "median": 1024.0,
+          "min": 1024.0,
+          "n": 10,
+          "std": 0.0
+        },
+        "ticks_executed": {
+          "max": 256.0,
+          "mean": 256.0,
+          "median": 256.0,
+          "min": 256.0,
+          "n": 10,
+          "std": 0.0
+        },
+        "total_spikes": {
+          "max": 1273.0,
+          "mean": 1222.1,
+          "median": 1231.0,
+          "min": 1173.0,
+          "n": 10,
+          "std": 34.61343669732897
+        },
+        "weight": {
+          "max": 20.0,
+          "mean": 20.0,
+          "median": 20.0,
+          "min": 20.0,
+          "n": 10,
+          "std": 0.0
+        }
+      },
+      "run_count": 10,
+      "seeds": [
+        20001,
+        20002,
+        20003,
+        20004,
+        20005,
+        20006,
+        20007,
+        20008,
+        20009,
+        20010
+      ]
+    },
+    "geometry_4d": {
+      "boolean_metrics": {
+        "finite_state": {
+          "all_true": true,
+          "false_count": 0,
+          "n": 10,
+          "true_count": 10,
+          "true_fraction": 1.0
+        },
+        "learning_enabled": {
+          "all_true": false,
+          "false_count": 10,
+          "n": 10,
+          "true_count": 0,
+          "true_fraction": 0.0
+        }
+      },
+      "metrics": {
+        "active_neuron_fraction": {
+          "max": 1.0,
+          "mean": 0.99765625,
+          "median": 1.0,
+          "min": 0.984375,
+          "n": 10,
+          "std": 0.005002440810494413
+        },
+        "core_id_dimensions": {
+          "max": 5.0,
+          "mean": 5.0,
+          "median": 5.0,
+          "min": 5.0,
+          "n": 10,
+          "std": 0.0
+        },
+        "dimensions_external_geometry": {
+          "max": 4.0,
+          "mean": 4.0,
+          "median": 4.0,
+          "min": 4.0,
+          "n": 10,
+          "std": 0.0
+        },
+        "first_output_tick": {
+          "max": 7.0,
+          "mean": 4.7,
+          "median": 5.0,
+          "min": 3.0,
+          "n": 10,
+          "std": 1.004987562112089
+        },
+        "neurons": {
+          "max": 128.0,
+          "mean": 128.0,
+          "median": 128.0,
+          "min": 128.0,
+          "n": 10,
+          "std": 0.0
+        },
+        "out_degree": {
+          "max": 8.0,
+          "mean": 8.0,
+          "median": 8.0,
+          "min": 8.0,
+          "n": 10,
+          "std": 0.0
+        },
+        "output_spikes": {
+          "max": 92.0,
+          "mean": 74.8,
+          "median": 74.0,
+          "min": 63.0,
+          "n": 10,
+          "std": 8.964373932405989
+        },
+        "simulation_seconds": {
+          "max": 0.15811370000301395,
+          "mean": 0.10222897000203375,
+          "median": 0.09995175000221934,
+          "min": 0.07399590000568423,
+          "n": 10,
+          "std": 0.0242269977497186
+        },
+        "synapses": {
+          "max": 1024.0,
+          "mean": 1024.0,
+          "median": 1024.0,
+          "min": 1024.0,
+          "n": 10,
+          "std": 0.0
+        },
+        "ticks_executed": {
+          "max": 256.0,
+          "mean": 256.0,
+          "median": 256.0,
+          "min": 256.0,
+          "n": 10,
+          "std": 0.0
+        },
+        "total_spikes": {
+          "max": 1196.0,
+          "mean": 1159.1,
+          "median": 1166.5,
+          "min": 1097.0,
+          "n": 10,
+          "std": 30.65110112214568
+        },
+        "weight": {
+          "max": 20.0,
+          "mean": 20.0,
+          "median": 20.0,
+          "min": 20.0,
+          "n": 10,
+          "std": 0.0
+        }
+      },
+      "run_count": 10,
+      "seeds": [
+        20001,
+        20002,
+        20003,
+        20004,
+        20005,
+        20006,
+        20007,
+        20008,
+        20009,
+        20010
+      ]
+    },
+    "geometry_5d": {
+      "boolean_metrics": {
+        "finite_state": {
+          "all_true": true,
+          "false_count": 0,
+          "n": 10,
+          "true_count": 10,
+          "true_fraction": 1.0
+        },
+        "learning_enabled": {
+          "all_true": false,
+          "false_count": 10,
+          "n": 10,
+          "true_count": 0,
+          "true_fraction": 0.0
+        }
+      },
+      "metrics": {
+        "active_neuron_fraction": {
+          "max": 1.0,
+          "mean": 0.9984375,
+          "median": 1.0,
+          "min": 0.9921875,
+          "n": 10,
+          "std": 0.003125
+        },
+        "core_id_dimensions": {
+          "max": 5.0,
+          "mean": 5.0,
+          "median": 5.0,
+          "min": 5.0,
+          "n": 10,
+          "std": 0.0
+        },
+        "dimensions_external_geometry": {
+          "max": 5.0,
+          "mean": 5.0,
+          "median": 5.0,
+          "min": 5.0,
+          "n": 10,
+          "std": 0.0
+        },
+        "first_output_tick": {
+          "max": 7.0,
+          "mean": 4.5,
+          "median": 5.0,
+          "min": 2.0,
+          "n": 10,
+          "std": 1.284523257866513
+        },
+        "neurons": {
+          "max": 128.0,
+          "mean": 128.0,
+          "median": 128.0,
+          "min": 128.0,
+          "n": 10,
+          "std": 0.0
+        },
+        "out_degree": {
+          "max": 8.0,
+          "mean": 8.0,
+          "median": 8.0,
+          "min": 8.0,
+          "n": 10,
+          "std": 0.0
+        },
+        "output_spikes": {
+          "max": 94.0,
+          "mean": 77.0,
+          "median": 75.5,
+          "min": 62.0,
+          "n": 10,
+          "std": 10.742439201596628
+        },
+        "simulation_seconds": {
+          "max": 0.11707180000666995,
+          "mean": 0.09616748000116786,
+          "median": 0.09993195000424748,
+          "min": 0.07591789998696186,
+          "n": 10,
+          "std": 0.014270216127169838
+        },
+        "synapses": {
+          "max": 1024.0,
+          "mean": 1024.0,
+          "median": 1024.0,
+          "min": 1024.0,
+          "n": 10,
+          "std": 0.0
+        },
+        "ticks_executed": {
+          "max": 256.0,
+          "mean": 256.0,
+          "median": 256.0,
+          "min": 256.0,
+          "n": 10,
+          "std": 0.0
+        },
+        "total_spikes": {
+          "max": 1222.0,
+          "mean": 1157.3,
+          "median": 1157.0,
+          "min": 1096.0,
+          "n": 10,
+          "std": 32.86350559511264
+        },
+        "weight": {
+          "max": 20.0,
+          "mean": 20.0,
+          "median": 20.0,
+          "min": 20.0,
+          "n": 10,
+          "std": 0.0
+        }
+      },
+      "run_count": 10,
+      "seeds": [
+        20001,
+        20002,
+        20003,
+        20004,
+        20005,
+        20006,
+        20007,
+        20008,
+        20009,
+        20010
+      ]
+    },
+    "geometry_6d": {
+      "boolean_metrics": {
+        "finite_state": {
+          "all_true": true,
+          "false_count": 0,
+          "n": 10,
+          "true_count": 10,
+          "true_fraction": 1.0
+        },
+        "learning_enabled": {
+          "all_true": false,
+          "false_count": 10,
+          "n": 10,
+          "true_count": 0,
+          "true_fraction": 0.0
+        }
+      },
+      "metrics": {
+        "active_neuron_fraction": {
+          "max": 1.0,
+          "mean": 0.9953125,
+          "median": 1.0,
+          "min": 0.984375,
+          "n": 10,
+          "std": 0.00625
+        },
+        "core_id_dimensions": {
+          "max": 5.0,
+          "mean": 5.0,
+          "median": 5.0,
+          "min": 5.0,
+          "n": 10,
+          "std": 0.0
+        },
+        "dimensions_external_geometry": {
+          "max": 6.0,
+          "mean": 6.0,
+          "median": 6.0,
+          "min": 6.0,
+          "n": 10,
+          "std": 0.0
+        },
+        "first_output_tick": {
+          "max": 5.0,
+          "mean": 4.2,
+          "median": 4.0,
+          "min": 3.0,
+          "n": 10,
+          "std": 0.7483314773547883
+        },
+        "neurons": {
+          "max": 128.0,
+          "mean": 128.0,
+          "median": 128.0,
+          "min": 128.0,
+          "n": 10,
+          "std": 0.0
+        },
+        "out_degree": {
+          "max": 8.0,
+          "mean": 8.0,
+          "median": 8.0,
+          "min": 8.0,
+          "n": 10,
+          "std": 0.0
+        },
+        "output_spikes": {
+          "max": 99.0,
+          "mean": 76.2,
+          "median": 75.0,
+          "min": 57.0,
+          "n": 10,
+          "std": 12.687001221722964
+        },
+        "simulation_seconds": {
+          "max": 0.12814060000528116,
+          "mean": 0.09289871999935713,
+          "median": 0.09299209999880986,
+          "min": 0.07425999999395572,
+          "n": 10,
+          "std": 0.015540415230536488
+        },
+        "synapses": {
+          "max": 1024.0,
+          "mean": 1024.0,
+          "median": 1024.0,
+          "min": 1024.0,
+          "n": 10,
+          "std": 0.0
+        },
+        "ticks_executed": {
+          "max": 256.0,
+          "mean": 256.0,
+          "median": 256.0,
+          "min": 256.0,
+          "n": 10,
+          "std": 0.0
+        },
+        "total_spikes": {
+          "max": 1238.0,
+          "mean": 1155.6,
+          "median": 1150.5,
+          "min": 1063.0,
+          "n": 10,
+          "std": 55.80537608510492
+        },
+        "weight": {
+          "max": 20.0,
+          "mean": 20.0,
+          "median": 20.0,
+          "min": 20.0,
+          "n": 10,
+          "std": 0.0
+        }
+      },
+      "run_count": 10,
+      "seeds": [
+        20001,
+        20002,
+        20003,
+        20004,
+        20005,
+        20006,
+        20007,
+        20008,
+        20009,
+        20010
+      ]
+    },
+    "geometry_8d": {
+      "boolean_metrics": {
+        "finite_state": {
+          "all_true": true,
+          "false_count": 0,
+          "n": 10,
+          "true_count": 10,
+          "true_fraction": 1.0
+        },
+        "learning_enabled": {
+          "all_true": false,
+          "false_count": 10,
+          "n": 10,
+          "true_count": 0,
+          "true_fraction": 0.0
+        }
+      },
+      "metrics": {
+        "active_neuron_fraction": {
+          "max": 1.0,
+          "mean": 0.99140625,
+          "median": 0.9921875,
+          "min": 0.96875,
+          "n": 10,
+          "std": 0.01015625
+        },
+        "core_id_dimensions": {
+          "max": 5.0,
+          "mean": 5.0,
+          "median": 5.0,
+          "min": 5.0,
+          "n": 10,
+          "std": 0.0
+        },
+        "dimensions_external_geometry": {
+          "max": 8.0,
+          "mean": 8.0,
+          "median": 8.0,
+          "min": 8.0,
+          "n": 10,
+          "std": 0.0
+        },
+        "first_output_tick": {
+          "max": 8.0,
+          "mean": 4.0,
+          "median": 3.5,
+          "min": 2.0,
+          "n": 10,
+          "std": 1.6124515496597098
+        },
+        "neurons": {
+          "max": 128.0,
+          "mean": 128.0,
+          "median": 128.0,
+          "min": 128.0,
+          "n": 10,
+          "std": 0.0
+        },
+        "out_degree": {
+          "max": 8.0,
+          "mean": 8.0,
+          "median": 8.0,
+          "min": 8.0,
+          "n": 10,
+          "std": 0.0
+        },
+        "output_spikes": {
+          "max": 90.0,
+          "mean": 74.2,
+          "median": 73.5,
+          "min": 61.0,
+          "n": 10,
+          "std": 8.158431221748456
+        },
+        "simulation_seconds": {
+          "max": 0.11164339999959338,
+          "mean": 0.09047508000221569,
+          "median": 0.08774110000376822,
+          "min": 0.07439290000183973,
+          "n": 10,
+          "std": 0.011548490893029053
+        },
+        "synapses": {
+          "max": 1024.0,
+          "mean": 1024.0,
+          "median": 1024.0,
+          "min": 1024.0,
+          "n": 10,
+          "std": 0.0
+        },
+        "ticks_executed": {
+          "max": 256.0,
+          "mean": 256.0,
+          "median": 256.0,
+          "min": 256.0,
+          "n": 10,
+          "std": 0.0
+        },
+        "total_spikes": {
+          "max": 1214.0,
+          "mean": 1095.4,
+          "median": 1100.0,
+          "min": 985.0,
+          "n": 10,
+          "std": 58.85609569110068
+        },
+        "weight": {
+          "max": 20.0,
+          "mean": 20.0,
+          "median": 20.0,
+          "min": 20.0,
+          "n": 10,
+          "std": 0.0
+        }
+      },
+      "run_count": 10,
+      "seeds": [
+        20001,
+        20002,
+        20003,
+        20004,
+        20005,
+        20006,
+        20007,
+        20008,
+        20009,
+        20010
+      ]
+    },
+    "random_graph": {
+      "boolean_metrics": {
+        "finite_state": {
+          "all_true": true,
+          "false_count": 0,
+          "n": 10,
+          "true_count": 10,
+          "true_fraction": 1.0
+        },
+        "learning_enabled": {
+          "all_true": false,
+          "false_count": 10,
+          "n": 10,
+          "true_count": 0,
+          "true_fraction": 0.0
+        }
+      },
+      "metrics": {
+        "active_neuron_fraction": {
+          "max": 1.0,
+          "mean": 1.0,
+          "median": 1.0,
+          "min": 1.0,
+          "n": 10,
+          "std": 0.0
+        },
+        "core_id_dimensions": {
+          "max": 5.0,
+          "mean": 5.0,
+          "median": 5.0,
+          "min": 5.0,
+          "n": 10,
+          "std": 0.0
+        },
+        "dimensions_external_geometry": {
+          "max": 5.0,
+          "mean": 5.0,
+          "median": 5.0,
+          "min": 5.0,
+          "n": 10,
+          "std": 0.0
+        },
+        "first_output_tick": {
+          "max": 7.0,
+          "mean": 5.1,
+          "median": 5.0,
+          "min": 4.0,
+          "n": 10,
+          "std": 1.044030650891055
+        },
+        "neurons": {
+          "max": 128.0,
+          "mean": 128.0,
+          "median": 128.0,
+          "min": 128.0,
+          "n": 10,
+          "std": 0.0
+        },
+        "out_degree": {
+          "max": 8.0,
+          "mean": 8.0,
+          "median": 8.0,
+          "min": 8.0,
+          "n": 10,
+          "std": 0.0
+        },
+        "output_spikes": {
+          "max": 92.0,
+          "mean": 69.6,
+          "median": 74.0,
+          "min": 40.0,
+          "n": 10,
+          "std": 17.09502851708648
+        },
+        "simulation_seconds": {
+          "max": 0.18558930000290275,
+          "mean": 0.11340315000124974,
+          "median": 0.10504724999918835,
+          "min": 0.07658079999964684,
+          "n": 10,
+          "std": 0.02938232318525624
+        },
+        "synapses": {
+          "max": 1024.0,
+          "mean": 1024.0,
+          "median": 1024.0,
+          "min": 1024.0,
+          "n": 10,
+          "std": 0.0
+        },
+        "ticks_executed": {
+          "max": 256.0,
+          "mean": 256.0,
+          "median": 256.0,
+          "min": 256.0,
+          "n": 10,
+          "std": 0.0
+        },
+        "total_spikes": {
+          "max": 1357.0,
+          "mean": 1152.1,
+          "median": 1298.0,
+          "min": 753.0,
+          "n": 10,
+          "std": 248.10338570845823
+        },
+        "weight": {
+          "max": 20.0,
+          "mean": 20.0,
+          "median": 20.0,
+          "min": 20.0,
+          "n": 10,
+          "std": 0.0
+        }
+      },
+      "run_count": 10,
+      "seeds": [
+        20001,
+        20002,
+        20003,
+        20004,
+        20005,
+        20006,
+        20007,
+        20008,
+        20009,
+        20010
+      ]
+    }
+  },
+  "formulas": {
+    "difference": "Delta_x = mean(x_B) - mean(x_A)",
+    "inter_spike_interval": "ISI_i = t_(i+1) - t_i",
+    "mean": "mean(x) = (1/n) * sum_i x_i",
+    "population_std": "sigma = sqrt((1/n) * sum_i (x_i - mean(x))^2)",
+    "ratio": "R_x = mean(x_B) / mean(x_A), defined only when mean(x_A) != 0"
+  },
+  "generated_by": "deterministic_statistics_engine",
+  "run_count": 130,
+  "schema_version": "2.2"
+}
