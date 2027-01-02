@@ -108,7 +108,7 @@ DANGEROUS_SUFFIXES = {
 # The exact prospective V2 definition suffix is allowed, not arbitrary
 # numeric/hyphenated research reports or historical response collections.
 REGISTRY = re.compile(
-    r"research/registry/(questions|hypotheses)(?:\.(?:[a-z_]+|eval003-precision-v2))?\.yaml"
+    r"research/registry/(questions|hypotheses)(?:\.(?:[a-z_]+|eval003-precision-v2|design-20270102))?\.yaml"
 )
 SOURCE_REGISTRY = re.compile(r"research/registry/sources(?:\.[a-z_]+)?\.yaml")
 

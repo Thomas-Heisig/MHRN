@@ -386,3 +386,21 @@ def test_prospective_precision_design_is_retained_without_inherited_owner_approv
             == "reset_registry"
         )
     assert action_for("research/registry/questions.unreviewed-123.yaml") is None
+
+
+def test_dated_design_registry_keeps_definitions_without_results():
+    path = "research/registry/questions.design-20270102.yaml"
+    assert action_for(path) == "reset_registry"
+    assert (
+        action_for("research/registry/questions.design-20270102-private.yaml") is None
+    )
+    rows = yaml.safe_load(
+        reset_registry(
+            path,
+            b"- id: RQ-TEST-001\n  status: answered\n  answer: {current: PRIVATE_RESULT, confidence: high}\n  evidence: [EVID-PERSONAL]\n",
+        )
+    )
+    assert rows[0]["id"] == "RQ-TEST-001"
+    assert rows[0]["answer"]["current"] is None
+    assert rows[0]["evidence"] == []
+    assert rows[0]["status"] == "open"
