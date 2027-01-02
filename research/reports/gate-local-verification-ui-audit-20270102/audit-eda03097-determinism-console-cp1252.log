@@ -1,0 +1,33 @@
+============================================================
+Determinism Infrastructure Artifact Generator
+============================================================
+
+Computing source tree digest...
+  tested_tree_digest = 4b39f6825563393a6f0e0d66367f7d4c3efddbc4c0256b273306a7dc7c0e929e
+  scope_digest = dfdf1db2c9479f2f95c59ec75edd88863c7ad91babb78a1520c1467e4e543fa6
+
+Running 8 determinism test files...
+
+  RUN   tests/test_rng_persistence.py ... PASSED
+  RUN   tests/test_iteration_determinism.py ... PASSED
+  RUN   tests/test_structural_determinism.py ... PASSED
+  RUN   tests/test_canonical_state.py ... PASSED
+  RUN   tests/test_checkpoint_v4.py ... PASSED
+  RUN   tests/test_engine_restore.py ... PASSED
+  RUN   tests/test_production_restore.py ... PASSED
+  RUN   tests/test_experiment_validity.py ... PASSED
+
+Artifact written to: C:\Users\T_hei\MHRN-Alpha7-Git-QA-20270101\research-integration-d4f317ce\research\generated\verification\determinism_infrastructure.json
+  status  = verified
+  proofs  = 7/7 passed
+Traceback (most recent call last):
+  File "C:\Users\T_hei\MHRN-Alpha7-Git-QA-20270101\research-integration-d4f317ce\scripts\generate_determinism_artifact.py", line 203, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "C:\Users\T_hei\MHRN-Alpha7-Git-QA-20270101\research-integration-d4f317ce\scripts\generate_determinism_artifact.py", line 195, in main
+    print("\n\u2713 All determinism infrastructure tests pass.")
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u2713' in position 2: character maps to <undefined>

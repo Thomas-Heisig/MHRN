@@ -1,0 +1,9 @@
+c:\Users\T_hei\MHRN-Alpha7-Git-QA-20270101\gate-freshness-20270102\src\config\loader.py
+  c:\Users\T_hei\MHRN-Alpha7-Git-QA-20270101\gate-freshness-20270102\src\config\loader.py:889:27 - error: Type of "get" is partially unknown
+  ┬á┬áType of "get" is "Overload[(key: Unknown, default: None = None, /) -> (Unknown | None), (key: Unknown, default: Unknown, /) -> Unknown, (key: Unknown, default: _T@get, /) -> (Unknown | _T@get)]" (reportUnknownMemberType)
+  c:\Users\T_hei\MHRN-Alpha7-Git-QA-20270101\gate-freshness-20270102\src\config\loader.py:891:9 - error: Type of "memory" is unknown (reportUnknownVariableType)
+  c:\Users\T_hei\MHRN-Alpha7-Git-QA-20270101\gate-freshness-20270102\src\config\loader.py:891:18 - error: Type of "get" is partially unknown
+  ┬á┬áType of "get" is "Overload[(key: Unknown, default: None = None, /) -> (Unknown | None), (key: Unknown, default: Unknown, /) -> Unknown, (key: Unknown, default: _T@get, /) -> (Unknown | _T@get)]" (reportUnknownMemberType)
+  c:\Users\T_hei\MHRN-Alpha7-Git-QA-20270101\gate-freshness-20270102\src\config\loader.py:893:13 - error: Type of "get" is partially unknown
+  ┬á┬áType of "get" is "Overload[(key: Unknown, default: None = None, /) -> (Unknown | None), (key: Unknown, default: Unknown, /) -> Unknown, (key: Unknown, default: _T@get, /) -> (Unknown | _T@get)]" (reportUnknownMemberType)
+4 errors, 0 warnings, 0 informations
