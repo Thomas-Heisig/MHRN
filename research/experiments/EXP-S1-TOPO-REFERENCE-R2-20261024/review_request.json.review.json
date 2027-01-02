@@ -1,0 +1,8 @@
+{
+  "artifact_path": "experiments/EXP-S1-TOPO-REFERENCE-R2-20261024/review_request.json",
+  "review_status": "accepted_as_interpretation",
+  "reviewer": "Thomas Heisig",
+  "reviewed_at": "2027-01-02T15:39:34.766863+00:00",
+  "comments": "Explicit owner decision, Thomas Heisig, 2027-01-02T16:37:49+01:00: Begrenzte Teilreplikation akzeptieren. Recorded by AI assistant as transcription, not reviewer authorship. Original review request and frozen archive preserved. Exact archived bytes, frozen source bindings and frozen analysis replay passed 2027-01-02. All 120 registered runs valid; 5/5 primary and 5/5 secondary direction criteria met. 5D median first output one tick earlier than 3D; shuffled-5D and random_graph three ticks earlier than 5D; 5D early activation AUC lower. Accepted solely as project-side cross-implementation PARTIAL_REPLICATION at DATA interpretation level. No universal 5D advantage, independent external authorship, replication credit, maturity update, EVID promotion or publication authorization. Frozen source e5d2fe71bd755b2ace7f12c80ba4c4624913a610. Source-bound review file records actual receipt time.",
+  "artifact_content_digest": "3db1368bed1ed0a847c9e7d70f8514c9432f57b80609f2551305024b4e3a0e34"
+}

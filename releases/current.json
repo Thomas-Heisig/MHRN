@@ -26,11 +26,11 @@
     "Reviewed optional code changes grafted privately on exact verified Alpha.10 code candidate 14fca5de113b6f1ffdb17ea8017f1d061910b5fe. The published predecessor tag matches the exact merged Main ancestor; this is not source verification of the new version.",
     "Existing Alpha.10 verification receipts retained byte-identically as historical records for their own source; they are not current Alpha.1 verification.",
     "Existing published Alpha.9 release, DOI and publication records remain historical and unchanged.",
-    "Actual Alpha.10 Main/tag 9411537c, post-merge CI 53136502448, GitHub prerelease and version DOI 10.5281/zenodo.25866616 verified independently."
+    "Actual Alpha.10 Main/tag 9411537c, post-merge CI 53136502448, GitHub prerelease and version DOI 10.5281/zenodo.25866616 verified independently.",
+    "Historical Stage-1 Brian2 R2 archive and exact frozen analysis reverified on 2027-01-02: 120 valid runs, bounded partial cross-implementation DATA interpretation accepted by project owner. No EVID, replication credit, independent external replication, or maturity promotion."
   ],
   "open": [
     "complete remaining Human Reviews including EXP-GEN-0041 and EXP-S6-SEM-CL-003 without automatic EVID promotion",
-    "complete and explicitly authorize the Stage-1 Brian2 R2 reference replication only after all frozen pre-execution gates are source-bound",
     "obtain genuinely external independent replication of central claims; positive, negative and null results are all admissible",
     "continue Stage-6 semanticization, prediction-error and world-model work under preregistered controls",
     "advance CUDA beyond generated/assembled/loaded preflight only through separately verified execution and CPU/CUDA equivalence stages",
@@ -44,7 +44,8 @@
     "Assess native supervised association generalization, interference and autonomous Boolean learning prospectively.",
     "Expand restricted reference and native plastic/sparse comparisons on authorized host; retain negative conformance.",
     "Obtain source-specific one-use authorization on the owner computer before any formal EVAL003-V2 precision diagnostic; no new run or scientific result is claimed.",
-    "Complete current exact source verification and preserve separate Research and Clean release boundaries."
+    "Complete current exact source verification and preserve separate Research and Clean release boundaries.",
+    "Extend numerical reference calibration prospectively beyond historical scoped Brian2 R2; independent external replication and native functional learning remain open."
   ],
   "scientific_maturity": {
     "separate_from_engineering": true,
