@@ -1,0 +1,34 @@
+{
+  "all_primary_requirements_met": true,
+  "analysis_sha256": "0f0e13aca39ec970d6b4405d8d2fcb75f5dc93fde134a67f8dfb970ce7cfbc9a",
+  "comparison": {
+    "off_fixed": {
+      "mean_control_error": 9.009452160493828,
+      "mean_gain_hz": 6.5769675925925934,
+      "mean_live_error": 2.4324845679012337,
+      "p_holm": 0.00048828125,
+      "p_one_sided_exact_signflip": 0.000244140625,
+      "paired_seed_n": 12,
+      "relative_reduction": 0.7300074938443422
+    },
+    "open_yoked": {
+      "mean_control_error": 5.920138888888888,
+      "mean_gain_hz": 3.4876543209876547,
+      "mean_live_error": 2.4324845679012337,
+      "p_holm": 0.00048828125,
+      "p_one_sided_exact_signflip": 0.000244140625,
+      "paired_seed_n": 12,
+      "relative_reduction": 0.5891169762137505
+    }
+  },
+  "evidence_id": null,
+  "evidence_promoted": false,
+  "experiment_id": "EXP-LOCAL-HOM003-RECURRENT-128-20270102",
+  "freeze_sha256": "9a991d54e5ef9cef79e8647ef6694fda53108fc78296f040021def1ebf69b17c",
+  "kind": "LOCAL_EVIDENCE_REVIEW_CANDIDATE_NOT_EVID",
+  "non_silence_all_closed_seeds": true,
+  "recount_sha256": "4fc618b3272f55bec9ebea03ddd969c5132a1df46474738c90a62c067cbd01f9",
+  "research_question": "RQ-HOM-001",
+  "review_state": "AI_TECHNICAL_VERIFIED_HUMAN_REVIEW_PENDING",
+  "source_commit": "463816b415a60c3a1927723cf380c35e670fac49"
+}
