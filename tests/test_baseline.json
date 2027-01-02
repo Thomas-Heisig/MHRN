@@ -1,7 +1,7 @@
 {
   "schema_version": 3,
-  "tested_commit": "df899b65248c99761a5ef55b73e38617fc9b1329",
-  "tested_tree_digest": "f08bbf8dfca7b7b93f9d3d8f49b32d411ebe27143d3b3ee405ce21fdf8c09ff0",
+  "tested_commit": "bb25bdfddbb6ac49fa633f20718f9e0aafb351fc",
+  "tested_tree_digest": "bf2f527be1072ac5ccd33a75be24f995390c0f873b89c7cfc1c0047d53cfc460",
   "tree_digest_paths": [
     "src/",
     "configs/",
@@ -12,20 +12,20 @@
   "tree_digest_excludes": [
     "tests/test_baseline.json"
   ],
-  "timestamp": "2027-01-02T02:39:55.842719+00:00",
+  "timestamp": "2027-01-02T03:26:41.047299+00:00",
   "python": "3.13.14",
   "platform": "Windows-11-10.0.26300-SP0",
   "source_unchanged_during_run": true,
   "full_collection": {
     "status": "passed",
-    "collected": 3049,
+    "collected": 3053,
     "collection_errors": 0
   },
   "full_suite": {
     "command": "python -m pytest tests/ -q -ra -p scripts.baseline_nodeids --junitxml=<temporary-report>",
     "status": "passed",
     "exit_code": 0,
-    "passed": 2974,
+    "passed": 2978,
     "failed": 0,
     "errors": 0,
     "skipped": 75,
@@ -111,14 +111,14 @@
   },
   "node_receipt": {
     "schema_version": 1,
-    "tested_commit": "df899b65248c99761a5ef55b73e38617fc9b1329",
-    "tested_tree_digest": "f08bbf8dfca7b7b93f9d3d8f49b32d411ebe27143d3b3ee405ce21fdf8c09ff0",
-    "scope_digest": "e52be53b28798ed7ba6e1969b2b4bc36ab727491d0aae0d5faaed357acb9540a",
+    "tested_commit": "bb25bdfddbb6ac49fa633f20718f9e0aafb351fc",
+    "tested_tree_digest": "bf2f527be1072ac5ccd33a75be24f995390c0f873b89c7cfc1c0047d53cfc460",
+    "scope_digest": "d6e2a40f76f5e3d9079b8b8b78c9a9b184dac126a026183dd5314dc5cdd07ac9",
     "clean_input": true,
     "source_unchanged_during_run": true,
     "command": "python -m pytest tests/ -q -ra -p scripts.baseline_nodeids --junitxml=<temporary-report>",
     "selection": "complete tests/; no filters or ignored paths",
-    "junit_sha256": "2da833035d94c3e906ca5a2f582c2211efe64d1ccd81b69a88009c3ae4b81905",
+    "junit_sha256": "4c491576d45bbda22894d14fbf788c4ec4399017f26ae589b4605a80103a83c2",
     "nodes": [
       {
         "node_id": "tests/test_5d_matched_r2.py::test_exhausted_budget_stops_before_spawning",
@@ -2407,6 +2407,26 @@
       },
       {
         "node_id": "tests/test_d01_native_runner.py::test_verification_receipt_requires_actual_matching_cases_and_gates",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_d01_readout_recruitment_plan.py::test_v4a_budget_and_matched_prefix",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_d01_readout_recruitment_plan.py::test_v4a_no_cherry_picking_and_silence_distinct",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_d01_readout_recruitment_runner.py::test_v4a_native_sentinel_and_recount",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_d01_readout_recruitment_runner.py::test_v4a_seed_receipt_rejects_collision_or_mutation",
         "outcome": "passed",
         "skip_reason": ""
       },
@@ -15367,7 +15387,7 @@
       }
     ]
   },
-  "node_receipt_sha256": "08dafb9393b5b06516e8e6749fe85972c9ce16f036754ddb548cce11797f5aac",
+  "node_receipt_sha256": "474d61f2be7ec9c0487a094ad4c2969724afea2c748355dcb5f52c9264c980fe",
   "source_files": {
     "src/__init__.py": "d4338ff560ef4f0b3c7ef71a523cb7ed096448286b8643966ec94af43b8ffb6e",
     "src/acceleration/__init__.py": "9d5d763130bcdf7508bcc01ca025dd7f25d3f06501a6a6d4b76f52bb0f4eddf2",
@@ -15813,6 +15833,8 @@
     "src/research/d01_factorial_runner.py": "70b1c36eda861462078579c729affa81685790d88441c4d322a1ce66a3f1ef2f",
     "src/research/d01_native_plan.py": "0eccbf29acec22c2f018ce2911f1e0800d809496c958e611f6e8a9d6be8aef07",
     "src/research/d01_native_runner.py": "f7e7039172e29baa2cb9e9eeb34471a6a27ec6d995d23012ee346ec388a917fd",
+    "src/research/d01_readout_recruitment_plan.py": "0182b5523f42533abf08fe83421fd37b682b49d694897142284393db96a6c661",
+    "src/research/d01_readout_recruitment_runner.py": "66efd90f98d9a09fed2fe874153c93ec57a40065199eab7e6b6a3c85b1491806",
     "src/research/d01_topology_transfer_plan.py": "a48697fb26b36cbaea008abb76febc630ada01d1a2fcfcfcc38b463555bfec37",
     "src/research/d01_topology_transfer_runner.py": "1370f0bd25fe5413b9ef28036058314c39982fe55c99f65df747251906743ab1",
     "src/research/d03_gain_diagnostic.py": "d5ae2bf333f1158a1203196da6b8c59ef67b4d4db3ede80b7c86ca95c54530d9",
@@ -16015,7 +16037,7 @@
     "tests/helpers/topology_digest.py": "0aed0e8a9d16002688f61bee006efb65d0eb51ed6ae0b4340bdaba4136f27a93",
     "tests/js/polling-governor.test.mjs": "bf4cf714839e4fb608488373f3196a3f7cde985a220faea1f1ceb2f0d1ed498c",
     "tests/test_5d_matched_r2.py": "37995bd123152f5f63bd22666ec3ebf08249d5494ed209c9bb7d84b8ec43841d",
-    "tests/test_a0_comparison.py": "4f47166d69fb9c875e37ced363081c9a265ca4db4895d968c5a3beaa7b4c61dc",
+    "tests/test_a0_comparison.py": "bc0c227bdbff21f9ebe5a78f4455f57decd5f79dba73f7529b88b32ae3fb4f5f",
     "tests/test_adaptive_threshold_reference.py": "76839ab8ce5dee1c1d5c195836d4fea85a25bf5e5b8efcdc6db262dd0c2e0c09",
     "tests/test_ai_boundaries.py": "1cff924a5824b609e6cbf54d21a08c6b0ed4eed56027f97119b32c6b5f6a24e6",
     "tests/test_ai_governance.py": "31ad81a944a15c34acfa6c42fb90beacf62cfa431d075598e32af58c11b84695",
@@ -16070,6 +16092,8 @@
     "tests/test_d01_local_progress.py": "6e53ea038d1acbba0908680b3de92d2e3bd9f5ad6c0d8d12528600805d721104",
     "tests/test_d01_native_plan.py": "8d684f582139e26a5acf3cdd0cc3ec8fd3c53a3ae9e43cf9335034fa2f10a312",
     "tests/test_d01_native_runner.py": "4e750c8d8973e51389eefba16ea92d3cf944e3d5ef5d345128972dd05d471705",
+    "tests/test_d01_readout_recruitment_plan.py": "76afa78514f1ff2c00ca362efa6e959ae65d6024858a7195a9d658360c8c1e45",
+    "tests/test_d01_readout_recruitment_runner.py": "7e81ad7bb7fb86af9a8b0da7ca6a9502b7ce266d024b272731c4787242c9362a",
     "tests/test_d01_topology_transfer_plan.py": "980b226ee4e575ddb63d317be58323dc6455901dba4503701554e477669df250",
     "tests/test_d01_topology_transfer_runner.py": "ddf60c86047eb0622f13f74881aac2b587059d28b3cb1da9b114bf7920b5a13f",
     "tests/test_d03_gain_diagnostic.py": "bec7bfbe85f8db282a027a10e87941a385b93d72668e95a5ff0adc514a1a723b",
@@ -16382,6 +16406,7 @@
     "tests/test_workflow_recovery.py": "cca9b3790f2173b82f8a7ca15a7ea88804033928ff9ea07007fa52b110087d94",
     "tests/test_workspace_architecture.py": "cdc0c9d61f7be15c725595680dea3e7ead2fbc2cc6f2dfb03b4b5fe37f6209a9",
     "tests/test_world_model_evaluation.py": "9c72d9078838342295aaeaff0846e9c4435965e58908896963290f4cf9cf79cd",
+    "tests/verification/a0-reviewed-source-v1.zip": "87223cbe0e4fde144f680573d19461d4ac7f2c45e697516ee85ee75f5676731c",
     "tests/verification/frozen_environment/test_acceptance.py": "838fe9d24856dfae4aa0cde01287c540d3f7e1106e4710b945f148af08ac74c6",
     "tests/verification/frozen_environment/test_artifacts.py": "92be92135e27b7f11e27a47fac64577cba4589bcc9319309d4068ef8f788ba05",
     "tests/verification/parity/test_frozen_environment_parity.py": "5da3679cdf4d2e7fad2e93b609100fd27a0b10f41c2e2f8116ad48b97a7aeef4",

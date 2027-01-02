@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "suite": "structural_live_loop",
+  "status": "verified",
+  "timestamp": "2027-01-02T04:26:29.566114",
+  "python_version": "3.13.14",
+  "test_run_head": "bb25bdfddbb6ac49fa633f20718f9e0aafb351fc",
+  "tested_commit": "bb25bdfddbb6ac49fa633f20718f9e0aafb351fc",
+  "tested_tree_digest": "bf2f527be1072ac5ccd33a75be24f995390c0f873b89c7cfc1c0047d53cfc460",
+  "scope": "structural_live_loop",
+  "scope_digest": "3a3a7a1fcac79147ee9a974979da69f419a64e8e6e7db078964e9026f30665c6",
+  "test_command": "python -m pytest tests/test_structural_live_loop.py -q",
+  "proofs": {
+    "production_adapter_attached": true,
+    "real_signal_generated": true,
+    "policy_received_real_signal": true,
+    "proposal_published": true,
+    "proposal_non_mutating": true,
+    "reject_non_mutating": true,
+    "approve_single_mutation": true,
+    "journal_linked_to_proposal": true,
+    "runtime_continues_after_mutation": true,
+    "undo_restores_topology": true,
+    "journal_reopen_replay_identity": true
+  }
+}

@@ -1,0 +1,125 @@
+............F........................................................... [  2%]
+.............................s.......................................... [  4%]
+........................................................................ [  7%]
+........................................................................ [  9%]
+........................................................................ [ 11%]
+...................................................s...s................ [ 14%]
+.........ss............................................................. [ 16%]
+........................................................................ [ 18%]
+........................................................................ [ 21%]
+........................................................................ [ 23%]
+.................................s...................................... [ 25%]
+........................................................................ [ 28%]
+........................................................................ [ 30%]
+........................................................................ [ 33%]
+...............................................s.................s...... [ 35%]
+.................................s......ss.............................. [ 37%]
+........................................................................ [ 40%]
+........................................................................ [ 42%]
+........................................................................ [ 44%]
+.......................................................s................ [ 47%]
+........................................................................ [ 49%]
+........................................................................ [ 51%]
+........................................................................ [ 54%]
+..........................................s........s.s....s.s.....s..... [ 56%]
+........................................................................ [ 58%]
+........................................................................ [ 61%]
+.....................................sss......ss.ssssssss.ss............ [ 63%]
+.................................................ss...................s. [ 66%]
+...s.....ssssss.s...........ssssssssssss.s.....................sssssssss [ 68%]
+ss...................................................................... [ 70%]
+........................................................................ [ 73%]
+........................................................................ [ 75%]
+........................................................................ [ 77%]
+............s..s.s...................................................... [ 80%]
+........................................................................ [ 82%]
+.........sss............................................................ [ 84%]
+........................................................................ [ 87%]
+........................................................................ [ 89%]
+........................................................................ [ 91%]
+........................................................................ [ 94%]
+........................................................................ [ 96%]
+..........................s............................................. [ 99%]
+.............................                                            [100%]
+================================== FAILURES ===================================
+______________________ test_exact_plan_and_552_cpu_arms _______________________
+
+    def test_exact_plan_and_552_cpu_arms() -> None:
+>       arms = a0.reviewed_arms(ROOT)
+               ^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_a0_comparison.py:24: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\research\a0_comparison.py:172: in reviewed_arms
+    raw = load_exact(root)
+          ^^^^^^^^^^^^^^^^
+src\research\a0_comparison.py:139: in load_exact
+    require(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+condition = False
+message = 'review-bound source changed: research/registry/questions.acceleration.yaml'
+
+    def require(condition: bool, message: str) -> None:
+        if not condition:
+>           raise ValueError(message)
+E           ValueError: review-bound source changed: research/registry/questions.acceleration.yaml
+
+src\research\a0_comparison.py:64: ValueError
+============================== warnings summary ===============================
+tests/test_brian2_reference_benchmark.py: 11 warnings
+tests/test_restricted_brian2_candidate.py: 16 warnings
+  F:\MHRN-runtime-20261230\Lib\site-packages\brian2\parsing\statements.py:51: PyparsingDeprecationWarning: 'parseAll' argument is deprecated, use 'parse_all'
+    parsed = STATEMENT.parse_string(code, parseAll=True)
+
+tests/test_embedding_jobs.py::test_analysis_job_persists_method_and_provenance[umap]
+  F:\MHRN-runtime-20261230\Lib\site-packages\umap\umap_.py:4925: FutureWarning: compatibility_layout was not set, so UMAP is using the legacy (0.5.x) nearest-neighbor, initialization and layout pipeline. In a future release the default will change to compatibility_layout=False, which uses recursive initialization and the Adam optimizer and produces different embeddings. Set compatibility_layout=True to keep the current behavior and silence this warning, or compatibility_layout=False (or optimizer='adam') to adopt the new behavior now.
+    self.fit(X, y, ensure_all_finite, **kwargs)
+
+tests/test_embedding_jobs.py::test_analysis_job_persists_method_and_provenance[umap]
+  F:\MHRN-runtime-20261230\Lib\site-packages\umap\umap_.py:3774: UserWarning: n_jobs value -1 overridden to 1 by setting random_state. Use no seed for parallelism.
+    warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+SKIPPED [1] tests\test_b5d_storage.py:380: set BRAIN5D_RUN_LARGE_STORAGE_TEST=1 for the 50k storage smoke test
+SKIPPED [1] tests\test_cuda_wave4_backend.py:206: opt-in physical CUDA test
+SKIPPED [1] tests\test_cuda_wave4_backend.py:302: opt-in physical CUDA cross-backend acceptance
+SKIPPED [1] tests\test_cuda_wave4_backend.py:426: opt-in physical CUDA cross-backend acceptance
+SKIPPED [1] tests\test_cuda_wave4_backend.py:450: opt-in physical CUDA cross-backend acceptance
+SKIPPED [1] tests\test_delta_journal.py:120: set BRAIN5D_RUN_LARGE_STORAGE_TESTS=1 to enable
+SKIPPED [1] tests\test_file_rendering.py:199: Host does not permit creating test symlinks
+SKIPPED [1] tests\test_file_rendering.py:510: Host cannot create symlinks
+SKIPPED [1] tests\test_frozen_environment_backend_adapter.py:123: opt-in physical CUDA FE-3 acceptance
+SKIPPED [1] tests\test_frozen_environment_backend_adapter.py:287: opt-in physical CUDA FE-3 acceptance
+SKIPPED [1] tests\test_frozen_environment_backend_adapter.py:306: opt-in physical CUDA FE-3 reward acceptance
+SKIPPED [1] tests\test_isolated_experiment_authorization.py:101: filesystem does not support symlinks
+SKIPPED [1] tests\test_neural_io_contracts.py:155: opt-in physical CUDA test
+SKIPPED [2] tests\test_neural_io_contracts.py:273: opt-in physical CUDA test
+SKIPPED [2] tests\test_neural_io_contracts.py:420: opt-in physical CUDA test
+SKIPPED [1] tests\test_neural_io_contracts.py:549: opt-in physical CUDA test
+SKIPPED [3] tests\test_playground_cuda_builder.py:58: opt-in physical CUDA test
+SKIPPED [2] tests\test_playground_cuda_builder_synapses.py:51: opt-in physical CUDA test
+SKIPPED [1] tests\test_playground_cuda_builder_synapses.py:172: opt-in physical CUDA test
+SKIPPED [7] tests\test_playground_cuda_builder_synapses.py:272: opt-in physical CUDA test
+SKIPPED [1] tests\test_playground_cuda_delay_queue.py:78: opt-in physical CUDA test
+SKIPPED [1] tests\test_playground_cuda_delay_queue.py:127: opt-in physical CUDA test
+SKIPPED [1] tests\test_playground_cuda_feedback_history.py:67: opt-in physical CUDA test
+SKIPPED [1] tests\test_playground_cuda_feedback_history.py:141: opt-in physical CUDA test
+SKIPPED [1] tests\test_playground_cuda_neuron_traces.py:78: opt-in physical CUDA test
+SKIPPED [1] tests\test_playground_cuda_pan_state.py:62: opt-in physical CUDA test
+SKIPPED [3] tests\test_playground_cuda_pan_state.py:168: opt-in physical CUDA test
+SKIPPED [3] tests\test_playground_cuda_pan_state.py:210: opt-in physical CUDA test
+SKIPPED [1] tests\test_playground_cuda_pan_state.py:279: opt-in physical CUDA test
+SKIPPED [12] tests\test_playground_cuda_plasticity.py:122: opt-in physical CUDA test
+SKIPPED [1] tests\test_playground_cuda_plasticity.py:178: opt-in physical CUDA test
+SKIPPED [8] tests\test_playground_cuda_recurrent.py:134: opt-in physical CUDA test
+SKIPPED [3] tests\test_playground_cuda_recurrent.py:151: opt-in physical CUDA test
+SKIPPED [1] tests\test_runtime_bundle.py:245: opt-in physical CUDA test
+SKIPPED [2] tests\test_runtime_bundle.py:324: opt-in physical CUDA test
+SKIPPED [3] tests\test_single_listener_linux_parser.py:109: /proc filesystem not available on this platform
+SKIPPED [1] tests\test_verification_publish_scope.py:110: This host does not permit symbolic link creation
+FAILED tests/test_a0_comparison.py::test_exact_plan_and_552_cpu_arms - ValueE...
+1 failed, 2977 passed, 75 skipped, 29 warnings in 293.45s (0:04:53)
+
+Baseline: 2977 passed, 1 failed, 0 errors, 75 skipped; unchanged=True

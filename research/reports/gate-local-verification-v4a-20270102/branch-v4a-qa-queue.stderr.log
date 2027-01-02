@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "C:\Users\T_hei\MHRN-Alpha7-Git-QA-20270101\overnight-qa-20270101\branch-v4a-qa-queue.py", line 18, in <module>
+    else:command(prefix,root,['scripts/generate_baseline.py','--junit-output',str(junit)])
+         ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\T_hei\MHRN-Alpha7-Git-QA-20270101\overnight-qa-20270101\branch-v4a-qa-queue.py", line 11, in command
+    if x.returncode:raise RuntimeError(f'{stage} exit={x.returncode}')
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: gate-baseline-research-dfad8318 exit=1
