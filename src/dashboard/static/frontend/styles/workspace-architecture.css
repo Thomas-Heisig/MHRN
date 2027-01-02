@@ -163,3 +163,14 @@ body[data-cockpit=true] .brain5d-primary-nav .mhrn-nav-copy span{font-size:.63re
 @media(prefers-reduced-motion:reduce){.mhrn-cockpit-context *,.cockpit-summary-grid *{scroll-behavior:auto!important;transition:none!important}}
 @media print{.mhrn-cockpit-context,.cockpit-mobile-toggle,#mhrn-cockpit-search{display:none!important}}
 .cockpit-contract-details{border:1px solid var(--rule);border-radius:var(--r-md);padding:8px;margin:12px 0;background:var(--paper-2)}.cockpit-contract-details summary{cursor:pointer;min-height:44px;padding:8px;color:var(--ink);font-weight:600}.cockpit-contract-details[open] summary{margin-bottom:8px}
+
+#cockpit-experiment-player{border:1px solid var(--rule-2);background:var(--paper-2);padding:16px;border-radius:var(--r-md);margin-top:12px}
+#cockpit-experiment-player header,.experiment-player-picker{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px}
+#cockpit-experiment-player header h3{margin:4px 0}
+#cockpit-experiment-player button,#cockpit-experiment-player select{min-height:44px;max-width:100%}
+#cockpit-experiment-player label{display:grid;min-width:0;gap:5px;flex:1}
+#cockpit-experiment-player [data-player-status],#cockpit-experiment-player [data-player-identity]{overflow-wrap:anywhere}
+#cockpit-experiment-player dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 12px;font-size:.8rem;overflow-wrap:anywhere}
+#cockpit-experiment-player dd{margin:0;font-weight:600}
+#cockpit-experiment-player [hidden]{display:none!important}
+#cockpit-experiment-player svg{display:block;width:100%;max-height:160px;color:var(--accent);border:1px solid var(--rule);background:var(--paper)}

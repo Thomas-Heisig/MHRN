@@ -7,6 +7,8 @@ import { renderReportOwnerDecisions } from "./report-owner-decisions.js";
 import { renderLocalDataReviews } from "./local-data-reviews.js";
 import { initCockpitOverview, cockpitQuestionEntries, focusCockpitQuestion } from "./cockpit-overview.js";
 
+import { initCockpitExperimentPlayer } from "./cockpit-experiment-player.js";
+
 const STORAGE_KEY = "mhrn-workspace-router-v1";
 const ROUTED_CLASS = "mhrn-routed-local-tabs";
 const HIDDEN_CLASS = "mhrn-route-hidden";
@@ -1026,6 +1028,7 @@ export function initWorkspaceRouter() {
   window.addEventListener("hashchange", restoreLinkedRoute);
   initBeginnerMode(selectRoute);
   initCockpitOverview(selectRoute);
+  initCockpitExperimentPlayer(selectRoute);
 
   // MutationObserver: re-apply visibility after DOM changes (e.g. dynamically loaded modules)
   let observerRunning = false;
