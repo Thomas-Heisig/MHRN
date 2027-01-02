@@ -1,0 +1,25 @@
+{"stage": "prior-v9", "status": "passed", "detail": "", "utc": "2027-01-02T08:29:39.925105+00:00"}
+{"stage": "pytest-d01-v10-242fd5ed", "status": "started", "detail": "", "utc": "2027-01-02T08:29:40.033947+00:00"}
+{"stage": "pytest-d01-v10-242fd5ed", "status": "passed", "detail": "", "utc": "2027-01-02T08:34:53.006527+00:00"}
+{"stage": "source-bound-regression", "status": "passed", "detail": "{'tests': 3106, 'errors': 0, 'failures': 0, 'skipped': 75}", "utc": "2027-01-02T08:34:53.448249+00:00"}
+{"stage": "d01-v10-242fd5ed-black", "status": "started", "detail": "", "utc": "2027-01-02T08:34:53.448519+00:00"}
+{"stage": "d01-v10-242fd5ed-black", "status": "passed", "detail": "", "utc": "2027-01-02T08:34:57.623385+00:00"}
+{"stage": "d01-v10-242fd5ed-ruff", "status": "started", "detail": "", "utc": "2027-01-02T08:34:57.623646+00:00"}
+{"stage": "d01-v10-242fd5ed-ruff", "status": "passed", "detail": "", "utc": "2027-01-02T08:34:57.795587+00:00"}
+{"stage": "d01-v10-242fd5ed-mypy", "status": "started", "detail": "", "utc": "2027-01-02T08:34:57.795866+00:00"}
+{"stage": "d01-v10-242fd5ed-mypy", "status": "passed", "detail": "", "utc": "2027-01-02T08:34:59.558255+00:00"}
+{"stage": "d01-v10-242fd5ed-pyright", "status": "started", "detail": "", "utc": "2027-01-02T08:34:59.558509+00:00"}
+{"stage": "d01-v10-242fd5ed-pyright", "status": "passed", "detail": "", "utc": "2027-01-02T08:35:09.206248+00:00"}
+{"stage": "d01-v10-242fd5ed-publication", "status": "started", "detail": "", "utc": "2027-01-02T08:35:09.206466+00:00"}
+{"stage": "d01-v10-242fd5ed-publication", "status": "passed", "detail": "", "utc": "2027-01-02T08:35:11.032666+00:00"}
+{"stage": "d01-v10-242fd5ed-governance", "status": "started", "detail": "", "utc": "2027-01-02T08:35:11.032853+00:00"}
+{"stage": "d01-v10-242fd5ed-governance", "status": "passed", "detail": "", "utc": "2027-01-02T08:35:12.988067+00:00"}
+{"stage": "d01-v10-freeze-242fd5ed", "status": "started", "detail": "", "utc": "2027-01-02T08:35:13.052213+00:00"}
+{"stage": "d01-v10-freeze-242fd5ed", "status": "passed", "detail": "", "utc": "2027-01-02T08:35:22.641785+00:00"}
+{"stage": "frozen", "status": "passed", "detail": "d7c065553cc3e35ecc8747490208d125483bdd5509433f65f768fe53e0a5fee2", "utc": "2027-01-02T08:35:22.702452+00:00"}
+{"stage": "d01-v10-run-242fd5ed", "status": "started", "detail": "", "utc": "2027-01-02T08:35:22.702710+00:00"}
+{"stage": "d01-v10-run-242fd5ed", "status": "passed", "detail": "", "utc": "2027-01-02T08:41:12.464898+00:00"}
+{"stage": "experiment", "status": "complete", "detail": "True", "utc": "2027-01-02T08:41:12.470511+00:00"}
+{"stage": "d01-v10-independent-recount-242fd5ed", "status": "started", "detail": "", "utc": "2027-01-02T08:41:12.470839+00:00"}
+{"stage": "d01-v10-independent-recount-242fd5ed", "status": "passed", "detail": "", "utc": "2027-01-02T08:41:57.330873+00:00"}
+{"stage": "queue", "status": "complete", "detail": "Native V10 and independent recount complete; no EVID or release.", "utc": "2027-01-02T08:41:57.331193+00:00"}

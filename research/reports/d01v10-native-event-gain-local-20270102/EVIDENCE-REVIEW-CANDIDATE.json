@@ -1,0 +1,13 @@
+{
+  "all_primary_requirements_met": true,
+  "analysis_sha256": "df4aaebd36735e4e58663c1e8c0f8e4337fe9f286680c6805e1ab593f53005a3",
+  "evidence_id": null,
+  "evidence_promoted": false,
+  "experiment_id": "EXP-LOCAL-D01V10-NATIVE-EVENT-GAIN-20270102",
+  "freeze_sha256": "d7c065553cc3e35ecc8747490208d125483bdd5509433f65f768fe53e0a5fee2",
+  "kind": "LOCAL_EVIDENCE_REVIEW_CANDIDATE_NOT_EVID",
+  "recount_sha256": "87de0b5a5312d4b397e4a5c95434468ee2a3ad6cf10c16bec3dc4467d1e57c54",
+  "review_state": "AI_TECHNICAL_VERIFIED_HUMAN_REVIEW_PENDING",
+  "scope": "Native continuous within-episode observed-spike gated future-event amplitudes, 1728/1728 heldout XOR, all 12 seeds and controls met; engineered topology, explicit algorithmic gain, external teacher reward; no learned gain, autonomy or CUDA.",
+  "source_commit": "242fd5edb27d65ccc12438d2bfcae46e07f7d88d"
+}

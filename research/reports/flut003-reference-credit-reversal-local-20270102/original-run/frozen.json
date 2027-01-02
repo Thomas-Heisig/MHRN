@@ -1,0 +1,269 @@
+{
+  "created_utc": "2027-01-02T08:37:56.879954+00:00",
+  "exact_prior_qa": {
+    "nodes": 16,
+    "path": "research/reports/gate-local-verification-hom23-20270102/hom23-research-2f2430c2.junit.xml",
+    "sha256": "a80392c83b68ba484ee4d2ccc148f41cf28f7efddf6cab16e077977e5d4271e0"
+  },
+  "fixture_pass": true,
+  "protocol": {
+    "arms": [
+      "signed",
+      "positive-only",
+      "frequency",
+      "shuffled",
+      "no-feedback",
+      "intrinsic-proxy"
+    ],
+    "budget": {
+      "cells": 504,
+      "disk_reserve_bytes": 8589934592,
+      "episodes_per_cell": 152,
+      "ram_reserve_bytes": 4294967296,
+      "train_episodes": 76608,
+      "wall_seconds": 300
+    },
+    "centers": [
+      4096,
+      12288,
+      20480,
+      28672,
+      36864,
+      45056,
+      53248,
+      61440
+    ],
+    "classification": "PROSPECTIVE_CPU_REFERENCE_DATA_NOT_SNN_NOT_EVID",
+    "configurations": {
+      "frequency": {
+        "binding_relevance": "frequency",
+        "coactivation_enabled": true,
+        "composition_enabled": false,
+        "composition_episodes": 3,
+        "credit_decay_episodes": 20,
+        "credit_timebase": "logical_ticks",
+        "credit_window": 200,
+        "dimensions": 1,
+        "feedback_source": "external",
+        "initial_radius": 1024,
+        "max_archive": 512,
+        "max_prototypes": 32,
+        "maximum_radius": 1024,
+        "minimum_radius": 1024,
+        "promotion_episodes": 3,
+        "pruning_policy": "disabled",
+        "radius_expand": 0,
+        "radius_shrink": 0,
+        "sequence_enabled": false,
+        "signed_reward_enabled": true
+      },
+      "intrinsic-proxy": {
+        "binding_relevance": "positive_feedback",
+        "coactivation_enabled": true,
+        "composition_enabled": false,
+        "composition_episodes": 3,
+        "credit_decay_episodes": 20,
+        "credit_timebase": "logical_ticks",
+        "credit_window": 200,
+        "dimensions": 1,
+        "feedback_source": "intrinsic_prediction",
+        "initial_radius": 1024,
+        "max_archive": 512,
+        "max_prototypes": 32,
+        "maximum_radius": 1024,
+        "minimum_radius": 1024,
+        "promotion_episodes": 3,
+        "pruning_policy": "disabled",
+        "radius_expand": 0,
+        "radius_shrink": 0,
+        "sequence_enabled": false,
+        "signed_reward_enabled": true
+      },
+      "no-feedback": {
+        "binding_relevance": "positive_feedback",
+        "coactivation_enabled": true,
+        "composition_enabled": false,
+        "composition_episodes": 3,
+        "credit_decay_episodes": 20,
+        "credit_timebase": "logical_ticks",
+        "credit_window": 200,
+        "dimensions": 1,
+        "feedback_source": "external",
+        "initial_radius": 1024,
+        "max_archive": 512,
+        "max_prototypes": 32,
+        "maximum_radius": 1024,
+        "minimum_radius": 1024,
+        "promotion_episodes": 3,
+        "pruning_policy": "disabled",
+        "radius_expand": 0,
+        "radius_shrink": 0,
+        "sequence_enabled": false,
+        "signed_reward_enabled": true
+      },
+      "positive-only": {
+        "binding_relevance": "positive_feedback",
+        "coactivation_enabled": true,
+        "composition_enabled": false,
+        "composition_episodes": 3,
+        "credit_decay_episodes": 20,
+        "credit_timebase": "logical_ticks",
+        "credit_window": 200,
+        "dimensions": 1,
+        "feedback_source": "external",
+        "initial_radius": 1024,
+        "max_archive": 512,
+        "max_prototypes": 32,
+        "maximum_radius": 1024,
+        "minimum_radius": 1024,
+        "promotion_episodes": 3,
+        "pruning_policy": "disabled",
+        "radius_expand": 0,
+        "radius_shrink": 0,
+        "sequence_enabled": false,
+        "signed_reward_enabled": true
+      },
+      "shuffled": {
+        "binding_relevance": "positive_feedback",
+        "coactivation_enabled": true,
+        "composition_enabled": false,
+        "composition_episodes": 3,
+        "credit_decay_episodes": 20,
+        "credit_timebase": "logical_ticks",
+        "credit_window": 200,
+        "dimensions": 1,
+        "feedback_source": "external",
+        "initial_radius": 1024,
+        "max_archive": 512,
+        "max_prototypes": 32,
+        "maximum_radius": 1024,
+        "minimum_radius": 1024,
+        "promotion_episodes": 3,
+        "pruning_policy": "disabled",
+        "radius_expand": 0,
+        "radius_shrink": 0,
+        "sequence_enabled": false,
+        "signed_reward_enabled": true
+      },
+      "signed": {
+        "binding_relevance": "positive_feedback",
+        "coactivation_enabled": true,
+        "composition_enabled": false,
+        "composition_episodes": 3,
+        "credit_decay_episodes": 20,
+        "credit_timebase": "logical_ticks",
+        "credit_window": 200,
+        "dimensions": 1,
+        "feedback_source": "external",
+        "initial_radius": 1024,
+        "max_archive": 512,
+        "max_prototypes": 32,
+        "maximum_radius": 1024,
+        "minimum_radius": 1024,
+        "promotion_episodes": 3,
+        "pruning_policy": "disabled",
+        "radius_expand": 0,
+        "radius_shrink": 0,
+        "sequence_enabled": false,
+        "signed_reward_enabled": true
+      }
+    },
+    "data_hashes": [
+      {
+        "seed": 43401,
+        "sha256": "7c33adf1dc9f30015518476d56ee6ec703cef7c4a105fb8a1f7494417d5fb9ea"
+      },
+      {
+        "seed": 43402,
+        "sha256": "eef86ecf2b6c91fbe49d232d65991b2a53966c7a39e9db7b7b48ddbc3f445ba5"
+      },
+      {
+        "seed": 43403,
+        "sha256": "b864b5fbb289db133ca3893e6ae86f47f017f260e3f84e2f34566e9fa5e56d56"
+      },
+      {
+        "seed": 43404,
+        "sha256": "c64fd64c3c4dd4427b7f501b3dd5751836c9bce4fec5c3b9d212ac9781ea3863"
+      },
+      {
+        "seed": 43405,
+        "sha256": "eb24e687cd5e189438f1c97a1f6bea1428cb062c95e06e39b014ae96847a4f0c"
+      },
+      {
+        "seed": 43406,
+        "sha256": "ee7f12592ffc3ce096198eaaa4083a8d66f1eda8faf807a0ebd9ec2d2d14c3a3"
+      },
+      {
+        "seed": 43407,
+        "sha256": "591311927acb55913887413d5631216562237d2e38e302b4a88963d90ff07de2"
+      },
+      {
+        "seed": 43408,
+        "sha256": "c745d6b05ee23085db43d5988145ed82d5c66e74f104dd16d5328d81337161a9"
+      },
+      {
+        "seed": 43409,
+        "sha256": "c5612427d76acb5cf96119eeb3b39cdbef68a0052e6675259c8368f31363754d"
+      },
+      {
+        "seed": 43410,
+        "sha256": "cde38e6f89a6ce585d1444bf10861175c8f9407b24cba87068eebb683810a4fe"
+      },
+      {
+        "seed": 43411,
+        "sha256": "b0c0d5ade5d9a988463aa7325814660f6270beb8fe8f9f622e10805c78166a63"
+      },
+      {
+        "seed": 43412,
+        "sha256": "e9605ec4899c287385481e04ad2aaa19ea9242e7c9dee0471a187be533332ed0"
+      }
+    ],
+    "delays": [
+      1,
+      5,
+      20,
+      50,
+      100,
+      200,
+      201
+    ],
+    "feedback": "Signed external +Q/-Q after each pair; positive-only clamps negatives to zero; frequency uses signed but promotion by observation frequency; shuffled independently permutes same reward multiset within phase; no-feedback retains the signed receiver configuration but sends no feedback calls (the disabled receiver is incompatible with reward-confirmed binding); intrinsic-proxy maps externally supplied previous/observed errors to same signed scalar, not endogenous prediction. Explicit logical delay parameter 1,5,20,50,100,200,201, not asynchronous real transport. All node reward scope and decay independently rechecked.",
+    "primary": "For signed arm each seed and each delay<=200, phase1 true promoted 4/4, false 0/4; phase2 newly true >=3/4 and newly false <=1/4; after delay201 no signed binding promotion and all deltas0. Across observed episodes, independent lower and coactivation credit exactly reconstructable, no unrelated credit. Compare matched controls descriptively; signed vs positive-only credit and promotion, frequency false binding, shuffle and absence. Reversal failure retained; no posthoc selection, no learned autonomous claim.",
+    "research_questions": [
+      "RQ-FLUT-005",
+      "RQ-FLUT-008",
+      "RQ-FLUT-009",
+      "RQ-FLUT-010"
+    ],
+    "schedule": "24 singleton observations (three per recurring node, randomly interleaved, no reward); eight frequency-matched pairs (four true/four false), eight repetitions each in phase1 and phase2; phase2 reverses external truth. Same exact input schedule and marginal frequencies in all arms. True permutation per seed; no labels or reward in observation itself. Observe resulting promoted coactivations and credit after each phase.",
+    "schema": "MHRN_FLUT003_CREDIT_BINDING_REVERSAL_V1",
+    "seeds": [
+      43401,
+      43402,
+      43403,
+      43404,
+      43405,
+      43406,
+      43407,
+      43408,
+      43409,
+      43410,
+      43411,
+      43412
+    ],
+    "source_commit": "c938e926519b7353317ee2c0113ac948cb67f1ef",
+    "stop": "Any missing source/QA/receipt or discrepancy between actual raw and independent recount invalidates completion. No EVID or launch before V10 is independently assessed."
+  },
+  "protocol_sha256": "f9c5477f5c11d318c61af58260fc9199342da4f86916302363ab62461023709d",
+  "seed_audit_sha256": "ca7017f36db93e6ad8c57e0677bfe90b6cef60884e94c64250476f2a147a946e",
+  "source": {
+    "commit": "c938e926519b7353317ee2c0113ac948cb67f1ef",
+    "plan_file_sha256": "98fcec03fd487c3c395c78a5399d1fb082659f20555d4b54b3837ba352bfc31f",
+    "recount_sha256": "ee373b4f88555752b2b6d8cec25aa6330bfdc9be0f193e39b7f1096c011d576a",
+    "runner_sha256": "1a5f759120a9800b4f1844b6650c81701da78f55a36ec25cd5093d71cb27b453",
+    "runtime_source_sha256": {
+      "src/playground/fuzzy_lut_config.py": "f043e88991d49b1e632fe87fe94b8fb7d5e34b9884b703907480756a86b037cb",
+      "src/playground/fuzzy_lut_hierarchy.py": "922e9dbce419c537c99cf4f6f083c5e263450b2121aee94aeda923ff97995aa4"
+    }
+  }
+}

@@ -1,0 +1,5 @@
+{"stage": "wait-v10", "status": "started", "detail": "", "utc": "2027-01-02T08:38:07.069880+00:00"}
+{"stage": "wait-v10", "status": "passed", "detail": "", "utc": "2027-01-02T08:42:02.102207+00:00"}
+{"stage": "run", "status": "started", "detail": "", "utc": "2027-01-02T08:42:02.112854+00:00"}
+{"stage": "run", "status": "passed", "detail": "", "utc": "2027-01-02T08:42:07.012419+00:00"}
+{"stage": "queue", "status": "complete", "detail": "False", "utc": "2027-01-02T08:42:07.792572+00:00"}

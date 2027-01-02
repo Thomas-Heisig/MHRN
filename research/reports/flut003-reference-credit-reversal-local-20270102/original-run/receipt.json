@@ -1,0 +1,9 @@
+{
+  "classification": "LOCAL_CPU_REFERENCE_DATA_NOT_SNN_NOT_EVID",
+  "source_commit": "c938e926519b7353317ee2c0113ac948cb67f1ef",
+  "freeze_sha256": "0a93fab0e193de6461dcfc641ae49091c2089735fa5f76fd393b253ffd5b7ce8",
+  "raw_sha256": "540313cac509b283675368ad874f03bb73a277cab39878f0f377e118764118e2",
+  "rows": 76608,
+  "cells": 504,
+  "evidence_promoted": false
+}
