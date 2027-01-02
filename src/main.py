@@ -469,11 +469,13 @@ def main() -> int:
         self_org_stats: dict[str, Any],
         status: str,
         observation_controller: object | None = None,
+        experience_engine: Any = None,
     ) -> None:
         """Build and publish a DashboardSnapshot from live runtime data."""
         from src.dashboard.health_builder import enrich_snapshot
         from src.dashboard.models import (
             DashboardSnapshot,
+            EmbodimentMetrics,
             HomeostasisMetrics,
             LearningMetrics,
             NetworkMetrics,
@@ -547,6 +549,11 @@ def main() -> int:
                 ),
             ),
             storage=storage,
+            embodiment=(
+                experience_engine.dashboard_metrics()
+                if experience_engine is not None
+                else EmbodimentMetrics()
+            ),
             self_organization=self_org,
             homeostasis=HomeostasisMetrics(
                 enabled=getattr(homeo_stats, "enabled", False),
@@ -695,6 +702,7 @@ def main() -> int:
                         self_org_stats=_self_org_stats_func(),
                         status="running",
                         observation_controller=controller,
+                        experience_engine=experience,
                     )
                 except Exception:
                     pass  # Dashboard publishing must never break simulation
@@ -1092,6 +1100,7 @@ def main() -> int:
                 self_org_stats=_self_org_stats_func(),
                 status="idle",
                 observation_controller=controller,
+                experience_engine=experience,
             )
             print("✅ Initial dashboard state published (Tick 0)")
 

@@ -248,9 +248,9 @@ export function renderWorkspaceSummaries(state) {
   const research = state.research?.categories || {};
   const parameters = state.parameters || {};
   const pending = state.pending_changes || {};
-  const embodiment = state.embodiment || {};
-  const runtimeClock = embodiment.runtime_clock || {};
   const embodimentDetail = state.embodiment_detail || {};
+  const embodiment = embodimentDetail.metrics || state.embodiment || {};
+  const runtimeClock = embodiment.runtime_clock || {};
   const embodimentHistory = state.embodiment_history || {};
   const embodimentConnections = state.embodiment_connections || {};
   const learning = state.learning || {};
@@ -308,17 +308,18 @@ export function renderWorkspaceSummaries(state) {
   setText("settings-session", activeSession?.session_id || "none");
   setText("settings-restart", Object.values(pending).some((item) => item.requires_restart) ? "yes" : "no");
 
-  const environmentKind = embodiment.environment_kind || "unconfigured";
-  const sensors = Number(embodiment.active_sensors || 0);
-  const actuators = Number(embodiment.active_actuators || 0);
+  const environmentKind = embodiment.environment_kind || "unknown";
+  const configured = environmentKind !== "unconfigured" && environmentKind !== "unknown";
+  const sensors = Number.isFinite(embodiment.active_sensors) ? embodiment.active_sensors : null;
+  const actuators = Number.isFinite(embodiment.active_actuators) ? embodiment.active_actuators : null;
   setText("embodiment-kind", environmentKind);
   setText("embodiment-sensors", sensors);
   setText("embodiment-actuators", actuators);
-  setText("embodiment-episode", embodiment.episode || 0);
-  setText("embodiment-episode-reward", Number(embodiment.episode_reward || 0).toFixed(3));
-  setText("embodiment-last-reward", Number(embodiment.last_reward || 0).toFixed(3));
-  setText("embodiment-last-action", embodiment.last_action || "—");
-  setText("embodiment-last-text", embodiment.last_text_input || "—");
+  setText("embodiment-episode", configured ? embodiment.episode : null);
+  setText("embodiment-episode-reward", configured ? formatFixed(embodiment.episode_reward) : "nicht gemessen");
+  setText("embodiment-last-reward", configured && embodiment.last_observation_tick != null ? formatFixed(embodiment.last_reward) : "nicht gemessen");
+  setText("embodiment-last-action", embodiment.last_action || "-");
+  setText("embodiment-last-text", embodiment.last_text_input || "-");
   const targetHz = runtimeClock.target_hz;
   const targetIndex = targetHz == null ? CLOCK_TARGETS.length - 1 : CLOCK_TARGETS.indexOf(Number(targetHz));
   const clockControl = byId("runtime-clock-target");
@@ -353,23 +354,27 @@ export function renderWorkspaceSummaries(state) {
   const activePhases = profileEntries.filter((entry) => Number(entry[1]) > 0).length;
   setText("runtime-clock-phases", `${activePhases}/${profileEntries.length} phases`);
   setText("embodiment-action-detail", embodiment.last_action || "—");
-  setText("embodiment-sensor-state", sensors > 0 ? `${sensors} active` : "Not connected");
-  setText("embodiment-actuator-state", actuators > 0 ? `${actuators} active` : "Not connected");
-  setText(
-    "embodiment-readiness",
-    environmentKind === "unconfigured"
-      ? "No environment adapter is configured. The tab exposes the real dashboard contract and will become active when runtime metrics are published."
-      : `${environmentKind} environment connected with ${sensors} sensor(s) and ${actuators} actuator(s).`,
-  );
+  setText("embodiment-sensor-state", sensors == null ? "unbekannt" : sensors > 0 ? `${sensors} aktive Adapter` : "Nicht verbunden");
+  setText("embodiment-actuator-state", actuators == null ? "unbekannt" : actuators > 0 ? `${actuators} aktive Adapter` : "Nicht verbunden");
+  const embodimentReadiness = embodimentDetail.reason === "experience_disabled_by_config"
+    ? "Das laufende Profil deaktiviert die ExperienceEngine (experience.enabled=false). Für einen getrennten kontrollierten Versuch ein entsprechendes Profil wählen; keine automatische Aktivierung von Geräten."
+    : embodimentDetail.reason === "experience_not_attached"
+      ? "Keine ExperienceEngine angebunden. Aktives Profil und Integrationsstatus prüfen. Erkannte Hostgeräte sind keine verbundenen SNN-Sinneskanäle."
+      : embodimentDetail.reason === "awaiting_embodiment_snapshot"
+        ? "ExperienceEngine angebunden; warte auf einen publizierten Snapshot."
+        : configured
+          ? `${environmentKind}: ${sensors ?? "–"} aktive Sensoradapter, ${actuators ?? "–"} aktive Aktoradapter. Letzter abgeschlossener Zyklus: ${embodimentDetail.latest_completed_cycle_tick ?? "nicht gemessen"}.`
+          : "Umweltadapter derzeit nicht bestätigt; Konfiguration und Backend-Abruf prüfen.";
+  setText("embodiment-readiness", embodimentReadiness);
   for (const phase of embodimentDetail.loop || []) {
     setText(`embodiment-loop-${phase.id}`, String(phase.status || "unknown").replaceAll("_", " "));
     const node = document.querySelector(`[data-loop-node="${phase.id}"]`);
     if (node) node.dataset.status = phase.status || "unknown";
   }
-  setText("embodiment-sensor-detail", embodimentDetail.details?.sensor_values === null ? "not published" : "available");
-  setText("embodiment-actuator-detail", embodimentDetail.details?.actuator_values === null ? "not published" : "available");
-  setText("embodiment-feedback-state", embodiment.last_observation_state ? "observation received" : "not implemented");
-  setText("embodiment-contract-note", embodimentDetail.details?.message || "Adapter detail contract not reported.");
+  setText("embodiment-sensor-detail", embodimentDetail.details?.sensor_values != null ? "publiziert" : "nicht publiziert");
+  setText("embodiment-actuator-detail", embodimentDetail.details?.actuator_values != null ? "publiziert" : "nicht publiziert");
+  setText("embodiment-feedback-state", embodiment.last_observation_state != null ? "Beobachtung publiziert" : "keine Beobachtung publiziert");
+  setText("embodiment-contract-note", embodimentDetail.details?.message || "Adapterdetails derzeit nicht geliefert.");
   const history = Array.isArray(embodimentHistory.history) ? embodimentHistory.history : [];
   setText("embodiment-history-count", embodimentHistory.count || 0);
   setText("embodiment-history-state", embodimentHistory.available ? "measured" : "unavailable");

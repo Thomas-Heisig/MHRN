@@ -34,16 +34,27 @@ function ensurePanel() {
   return panel;
 }
 
+function unavailableReason(payload) {
+  switch (payload?.reason) {
+    case "experience_disabled_by_config": return "Im laufenden Profil deaktiviert (experience.enabled=false). Für einen kontrollierten, getrennten Versuch ein Profil mit aktivierter ExperienceEngine und experience.memory.enabled wählen; kein automatischer Start.";
+    case "experience_not_attached": return "ExperienceEngine nicht angebunden. Runtime-Profil und Integrationsstatus prüfen; kein Speicherstand ableitbar.";
+    case "memory_disabled_by_config": return "Gedächtnis im laufenden Experience-Profil deaktiviert (experience.memory.enabled=false). Nur in einem getrennten, freigegebenen Profil aktivieren.";
+    case "memory_not_attached": return "Gedächtnismodul nicht angebunden. Kein Speicherstand ableitbar.";
+    case "memory_read_disabled": return "Vorhersagedaten nicht verfügbar: Lesen von Speicherinhalten deaktiviert.";
+    default: return "Datenquelle derzeit nicht abrufbar. Backend-Verbindung prüfen und Aktualisieren wählen.";
+  }
+}
+
 function renderState(panel, payload) {
   panel.querySelector("#cognition-state-badge").textContent = displayValue(payload.status);
-  panel.querySelector("[data-state]").innerHTML = `<dl>${row("Status", payload.status ?? null)}${row("Verf\u00fcgbar", payload.available ?? null)}</dl>`;
+  panel.querySelector("[data-state]").innerHTML = `<dl>${row("Status", payload.status ?? null)}${row("Verf\u00fcgbar", payload.available ?? null)}</dl>${payload.available === false ? `<p>${escape(unavailableReason(payload))}</p>` : ""}`;
 }
 
 function renderMemory(panel, payload) {
   const node = panel.querySelector("[data-memory]");
   const memory = memorySummary(payload);
-  if (!memory) { node.textContent = "Ged\u00e4chtnisdaten nicht verf\u00fcgbar."; return; }
-  node.innerHTML = `<dl>${row("Episoden", memory.episodeCount)}${row("Arbeitsspeicher", memory.workingCount)}${row("Vorhersagedatens\u00e4tze", memory.predictionCount)}${row("Integrit\u00e4tsdigest", memory.integrityDigest?.slice(0, 16))}</dl>
+  if (!memory) { node.textContent = unavailableReason(payload); return; }
+  node.innerHTML = `<dl>${row("Episoden", memory.episodeCount)}${row("Arbeitsspeicher", memory.workingCount)}${row("Vorhersagedatens\u00e4tze", memory.predictionCount)}${row("Integrit\u00e4tsdigest", memory.integrityDigest?.slice(0, 16))}${row("Quelle", payload.source ?? null)}${row("Run-ID", payload.run_id ?? null)}${row("Letzter Schreib-Tick", payload.last_write_tick ?? null)}${row("Status", payload.status ?? null)}</dl>
     <label><input type="checkbox" id="cognition-read-enabled" data-control="read_enabled" ${memory.readEnabled ? "checked" : ""} ${(memory.readEnabled === null || memory.writeEnabled === null) ? "disabled" : ""}> Episoden lesen</label>
     <label><input type="checkbox" id="cognition-write-enabled" data-control="write_enabled" ${memory.writeEnabled ? "checked" : ""} ${(memory.readEnabled === null || memory.writeEnabled === null) ? "disabled" : ""}> Episoden schreiben</label>
     <p>Speicherschalter steuern nicht das Pr\u00e4diktorlernen.</p>`;
@@ -70,7 +81,7 @@ function renderWorld(panel, model, predictions) {
   const header = `<dl>${row("Status", model?.status ?? null)}${row("Modellversion", model?.model?.model_version ?? null)}${row("Bedingung", model?.condition ?? null)}${row("Vorhersagen aktiviert", model?.prediction_enabled ?? null)}${row("Prädiktorlernen aktiviert", model?.learning_enabled ?? null)}</dl>`;
   const boundary = "<p>Feldweise Fehler und Abdeckung; der Legacy-Mittelwert mischt Einheiten und ist keine Genauigkeit. Unsicherheit: nicht kalibrierte St\u00fctzh\u00e4ufigkeit.</p>";
   let content;
-  if (rows === null) content = "<p>Vorhersagedaten nicht verf\u00fcgbar.</p>";
+  if (rows === null) content = `<p>${escape(unavailableReason(model?.reason ? model : predictions))}</p>`;
   else if (!rows.length) content = "<p>Keine gespeicherten Vorhersagen.</p>";
   else content = `<div class="table-scroll"><table><thead><tr><th>Tick</th><th>Vorhersage</th><th>Beobachtung</th><th>Feldweise Fehler / Abdeckung</th></tr></thead><tbody>${rows.map((item) => `<tr><td>${escape(item.tick)} \u2192 ${escape(item.targetTick)}</td><td>${escape(item.predicted)}</td><td>${escape(item.actual)}</td><td>${escape(item.errorComponents)}</td></tr>`).join("")}</tbody></table></div>`;
   const world = panel.querySelector("[data-world]");
@@ -117,7 +128,7 @@ async function refresh(force = false) {
       panel.querySelector("#cognition-state-badge").textContent = "unavailable";
     }
     if (memory.status === "fulfilled" && !writing) renderMemory(panel, memory.value);
-    else if (memory.status !== "fulfilled") panel.querySelector("[data-memory]").textContent = "Ged\u00e4chtnisdaten nicht verf\u00fcgbar.";
+    else if (memory.status !== "fulfilled") panel.querySelector("[data-memory]").textContent = unavailableReason(null);
     renderWorld(panel, model.status === "fulfilled" ? model.value : null, predictions.status === "fulfilled" ? predictions.value : null);
   } finally {
     refreshing = false;

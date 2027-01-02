@@ -11,6 +11,7 @@ from dataclasses import asdict, replace
 from typing import Any, TypeAlias, cast
 
 from src.controller.runtime import ControllerCommand, RuntimeController
+from src.core.spatial_index import Dim5D
 from src.dashboard.live_projection import (
     LiveProjectionService,
     NetworkAccess,
@@ -91,6 +92,21 @@ class OperatorBridge:
         self.coordinator = coordinator
         self.plasticity = plasticity
         self.approval_policy = approval_policy
+        # The canonical network supplies the five real dimensions; do not infer
+        # them from a snapshot or from the largest currently present neuron.
+        raw_dimensions: object = getattr(controller.network, "dimensions", None)
+        dimensions = (
+            cast(tuple[object, ...], raw_dimensions)
+            if isinstance(raw_dimensions, tuple)
+            else ()
+        )
+        if (
+            structural_heatmaps is None
+            and plasticity is not None
+            and len(dimensions) == 5
+            and all(type(value) is int and 0 < value <= 256 for value in dimensions)
+        ):
+            structural_heatmaps = StructuralHeatmapSource(cast(Dim5D, dimensions))
         self.structural_heatmaps = structural_heatmaps
         self.telemetry_store = telemetry_store
         self.live_projection = live_projection or LiveProjectionService(
@@ -285,25 +301,42 @@ class OperatorBridge:
             Heatmap data including values, range, and metadata.
 
         Raises:
-            RuntimeError: If heatmap source or plasticity engine is not configured.
             ValueError: If the heatmap kind is unknown.
         """
-        source = self.structural_heatmaps
-        if source is None:
-            raise RuntimeError("structural heatmap source is not configured")
-
-        if self.plasticity is None:
-            raise RuntimeError("structural plasticity engine is not configured")
-
         if kind not in HEATMAP_KINDS:
             raise ValueError(f"unknown structural heatmap kind: {kind}")
-
-        result = source.build(
-            self.plasticity.history(),
-            cast(StructuralHeatmapKind, kind),
-        )
+        source = self.structural_heatmaps
+        if self.plasticity is None or source is None:
+            return {
+                "available": False,
+                "status": "unconfigured",
+                "kind": kind,
+                "reason": (
+                    "structural_subsystem_not_attached"
+                    if self.plasticity is None
+                    else "network_dimensions_unavailable"
+                ),
+            }
+        records = self.plasticity.history(100)
+        result = source.build(records, cast(StructuralHeatmapKind, kind))
 
         return {
+            "available": True,
+            "status": "observed" if result.projected_count else "no_projected_events",
+            "source": (
+                "structural_journal"
+                if self.plasticity.journal is not None
+                else "structural_memory_history"
+            ),
+            "axes": ["x", "y"],
+            "projection": "neuron_position_or_synapse_source_position",
+            "window_limit": 100,
+            "history_count": len(records),
+            "matching_count": result.matching_count,
+            "projected_count": result.projected_count,
+            "unlocated_count": result.matching_count - result.projected_count,
+            "tick_from": min((record.tick for record in records), default=None),
+            "tick_to": max((record.tick for record in records), default=None),
             "kind": result.kind,
             "values": result.values.tolist(),
             "min_value": result.min_value,

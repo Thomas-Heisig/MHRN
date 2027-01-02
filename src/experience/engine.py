@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 import math
 from collections.abc import Callable, Mapping
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Any, cast
 
@@ -13,6 +13,7 @@ from src.embodiment.controlled import ControlledEmbodimentAgent
 from src.embodiment.loop_contract import CycleContract, valid_tick
 from src.embodiment.models import (
     ActionCommand,
+    EmbodimentMetrics,
     EnvironmentObservation,
     JSONValue,
     SensorFrame,
@@ -182,6 +183,16 @@ class ExperienceEngine:
             self.behavior_profile.update(success=outcome.success, tick=tick)
         self.last_step = record
         return record
+
+    def dashboard_metrics(self) -> EmbodimentMetrics:
+        """Read the attached, controlled loop without sampling or stepping it.
+
+        Counts are the attached adapter states, not host device discovery.
+        Observations and rewards come from the controlled environment only.
+        """
+        return replace(
+            self.embodiment.metrics(), active_sensors=int(bool(self.sensor.active))
+        )
 
     def attach_runtime(self, runtime: Any) -> None:
         """Attach to a RuntimeController without taking ownership of ticks."""

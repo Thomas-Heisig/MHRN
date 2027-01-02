@@ -591,7 +591,13 @@ class ControlledEmbodimentAgent:
         observation = self.last_observation
         return EmbodimentMetrics(
             environment_kind=self.environment.kind.value,
-            active_actuators=1 if self.actuator.active else 0,
+            active_actuators=int(
+                self.actuator.active
+                and self.descriptor.available
+                and self.descriptor.authorized
+                and self.descriptor.active
+                and not self._emergency_stopped
+            ),
             episode=self.episode,
             episode_reward=self.episode_reward,
             last_reward=0.0 if observation is None else observation.reward,

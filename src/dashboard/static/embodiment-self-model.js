@@ -137,7 +137,7 @@ function telemetryItems(host) {
     ["Swap", host.swap_total_bytes == null ? "unbekannt" : `${bytes(host.swap_used_bytes)} / ${bytes(host.swap_total_bytes)}`],
     ["Disk I/O", `${bytes(host.disk_read_bytes)} read · ${bytes(host.disk_write_bytes)} write`],
     ["Netz I/O", `${bytes(host.network_bytes_received)} in · ${bytes(host.network_bytes_sent)} out`],
-    ["Netzfehler", `${text(host.network_errors_in)} in · ${text(host.network_errors_out)} out`],
+    ["Netzfehler (Hostzähler)", `${text(host.network_errors_in, "nicht geliefert")} in · ${text(host.network_errors_out, "nicht geliefert")} out`],
     ["Akku", host.battery_percent == null ? "nicht geliefert" : `${number(host.battery_percent, 0)}%${host.battery_plugged ? " · Netz" : ""}`],
     ["Lüfter", host.fan_rpm == null ? "nicht geliefert" : `${number(host.fan_rpm, 0)} rpm`],
     ["System", `${text(host.platform)} ${text(host.platform_release, "")}`.trim()],
@@ -170,7 +170,7 @@ function renderHost(host = {}) {
 }
 
 function renderStatus(status = {}) {
-  const raw = status.status || status.runtime?.state || "idle";
+  const raw = status.state || status.status || status.runtime?.state || "unknown";
   setText("real-body-runtime-state", String(raw).toUpperCase());
   const core = byId("real-body-core");
   if (core) core.dataset.state = String(raw).toLowerCase();

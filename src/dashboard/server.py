@@ -1599,6 +1599,58 @@ class DashboardRequestHandler(BaseHTTPRequestHandler):
     # Network Inspector (real 5D coordinates, Phase 8/9)
     # ========================================================================
 
+    def _experience_configuration(self) -> dict[str, JSONValue]:
+        """Explain disabled/not-attached states from the running config only.
+
+        The dashboard never enables an adapter or memory while reading status.
+        An absent configuration must remain unknown, not be treated as disabled.
+        """
+        bridge = self.dashboard_server.structural_bridge
+        config: object = getattr(bridge, "config_dict", None)
+        raw: object = (
+            cast(Mapping[str, object], config).get("experience")
+            if isinstance(config, Mapping)
+            else None
+        )
+        profile = cast(Mapping[str, object], raw) if isinstance(raw, Mapping) else None
+        enabled = profile.get("enabled", False) if profile is not None else None
+        memory = profile.get("memory", {}) if profile is not None else None
+        memory_enabled = (
+            cast(Mapping[str, object], memory).get("enabled", False)
+            if isinstance(memory, Mapping)
+            else None
+        )
+        return {
+            "experience_config_enabled": enabled if isinstance(enabled, bool) else None,
+            "memory_config_enabled": (
+                memory_enabled if isinstance(memory_enabled, bool) else None
+            ),
+            "experience_attached": self.dashboard_server.experience is not None,
+        }
+
+    def _cognition_unavailable(self) -> dict[str, JSONValue]:
+        config = self._experience_configuration()
+        reason = (
+            "experience_disabled_by_config"
+            if config["experience_config_enabled"] is False
+            else (
+                "experience_not_attached"
+                if not config["experience_attached"]
+                else (
+                    "memory_disabled_by_config"
+                    if config["memory_config_enabled"] is False
+                    else "memory_not_attached"
+                )
+            )
+        )
+        return {
+            "available": False,
+            "status": "unavailable",
+            "reason": reason,
+            "configuration": config,
+            "scientific_status": "engineering_screen_only",
+        }
+
     def _embodiment_payload(self) -> dict[str, JSONValue]:
         snapshot = self.dashboard_server.dashboard_state.snapshot()
         embodiment = snapshot.embodiment
@@ -1622,11 +1674,44 @@ class DashboardRequestHandler(BaseHTTPRequestHandler):
             )
         environment_kind = embodiment.environment_kind
         configured = environment_kind != "unconfigured"
+        configuration = self._experience_configuration()
+        experience = self.dashboard_server.experience
+        last_step = getattr(experience, "last_step", None)
+        reason = (
+            "environment_observed"
+            if configured
+            else (
+                "experience_disabled_by_config"
+                if configuration["experience_config_enabled"] is False
+                else (
+                    "experience_not_attached"
+                    if not configuration["experience_attached"]
+                    else "awaiting_embodiment_snapshot"
+                )
+            )
+        )
         return {
             "available": configured,
             "configured": configured,
             "tick": snapshot.system.tick,
-            "loop_status": "active" if configured else "unconfigured",
+            "loop_status": (
+                "unconfigured"
+                if not configured
+                else (
+                    "configured_awaiting_cycle"
+                    if experience is not None and last_step is None
+                    else (
+                        "cycle_observed"
+                        if last_step is not None
+                        else "configured_snapshot"
+                    )
+                )
+            ),
+            "configuration": configuration,
+            "reason": reason,
+            "latest_completed_cycle_tick": (
+                None if last_step is None else last_step.tick
+            ),
             "loop": [
                 {
                     "id": "environment",
@@ -1640,9 +1725,33 @@ class DashboardRequestHandler(BaseHTTPRequestHandler):
                         "active" if embodiment.active_sensors > 0 else "unavailable"
                     ),
                 },
-                {"id": "encoder", "label": "Encoder", "status": "not_reported"},
+                {
+                    "id": "encoder",
+                    "label": "Encoder",
+                    "status": (
+                        "not_reported"
+                        if experience is None
+                        else (
+                            "cycle_observed"
+                            if last_step is not None
+                            else "configured_awaiting_cycle"
+                        )
+                    ),
+                },
                 {"id": "snn", "label": "SNN", "status": snapshot.status},
-                {"id": "decoder", "label": "Decoder", "status": "not_reported"},
+                {
+                    "id": "decoder",
+                    "label": "Decoder",
+                    "status": (
+                        "not_reported"
+                        if experience is None
+                        else (
+                            "cycle_observed"
+                            if last_step is not None
+                            else "configured_awaiting_cycle"
+                        )
+                    ),
+                },
                 {
                     "id": "actuator",
                     "label": "Actuator",
@@ -1663,7 +1772,11 @@ class DashboardRequestHandler(BaseHTTPRequestHandler):
                     "Environment observation is published; sensor and actuator "
                     "self-feedback values are not published by the current adapters."
                     if metrics.get("last_observation_state") is not None
-                    else "No environment observation is published by the current embodiment runtime."
+                    else (
+                        "The running configuration explicitly disables experience.enabled. Select a separate controlled profile before starting; no host hardware is activated automatically."
+                        if reason == "experience_disabled_by_config"
+                        else "No environment observation is published by the current embodiment runtime. Check the attached ExperienceEngine and the selected profile."
+                    )
                 ),
             },
         }
@@ -1684,11 +1797,9 @@ class DashboardRequestHandler(BaseHTTPRequestHandler):
         if cognition is None and profile is None:
             self._send_json(
                 {
-                    "available": False,
-                    "status": "unavailable",
+                    **self._cognition_unavailable(),
                     "influences_behavior": False,
                     "world_model_influences_actions": False,
-                    "scientific_status": "engineering_screen_only",
                 }
             )
             return
@@ -1738,13 +1849,7 @@ class DashboardRequestHandler(BaseHTTPRequestHandler):
         """Serve the canonical cognition summary used by the Wesen surface."""
         cognition, profile = self._cognition_components()
         if cognition is None and profile is None:
-            self._send_json(
-                {
-                    "available": False,
-                    "status": "unavailable",
-                    "scientific_status": "engineering_screen_only",
-                }
-            )
+            self._send_json(self._cognition_unavailable())
             return
         memory = None
         if cognition is not None:
@@ -1781,7 +1886,7 @@ class DashboardRequestHandler(BaseHTTPRequestHandler):
         """Serve memory configuration and bounded counters only."""
         cognition, _ = self._cognition_components()
         if cognition is None:
-            self._send_json({"available": False, "status": "unavailable"})
+            self._send_json(self._cognition_unavailable())
             return
         store = cognition.store
         self._send_json(
@@ -1798,6 +1903,7 @@ class DashboardRequestHandler(BaseHTTPRequestHandler):
                 "retention_ticks": store.retention_ticks,
                 "last_write_tick": store.episodes[-1].tick if store.episodes else None,
                 "integrity_digest": store.state_dict()["integrity_digest"],
+                "source": "ExperienceEngine.MemoryStore",
                 "run_id": store.run_id,
             }
         )
@@ -1806,7 +1912,7 @@ class DashboardRequestHandler(BaseHTTPRequestHandler):
         """Serve recalled episodes without bypassing the read control."""
         cognition, _ = self._cognition_components()
         if cognition is None:
-            self._send_json({"available": False, "episodes": []})
+            self._send_json({**self._cognition_unavailable(), "episodes": []})
             return
         records = cognition.store.recall(limit=limit)
         self._send_json(
@@ -1821,7 +1927,7 @@ class DashboardRequestHandler(BaseHTTPRequestHandler):
         """Serve bounded prediction records when memory read is enabled."""
         cognition, _ = self._cognition_components()
         if cognition is None:
-            self._send_json({"available": False, "predictions": []})
+            self._send_json({**self._cognition_unavailable(), "predictions": []})
             return
         records = (
             ()
@@ -1851,7 +1957,7 @@ class DashboardRequestHandler(BaseHTTPRequestHandler):
         """Serve the bounded observation-only model and its scientific boundary."""
         cognition, _ = self._cognition_components()
         if cognition is None:
-            self._send_json({"available": False, "status": "unavailable"})
+            self._send_json(self._cognition_unavailable())
             return
         self._send_json(
             {
@@ -1865,6 +1971,9 @@ class DashboardRequestHandler(BaseHTTPRequestHandler):
                     else None
                 ),
                 "condition": "PERSISTENCE_REFERENCE_OR_ADAPTIVE_TRANSITION",
+                "reason": (
+                    "memory_read_disabled" if not cognition.store.read_enabled else None
+                ),
                 "scientific_status": "experimental_bounded_predictor",
                 "causal_understanding_claim": False,
             }
