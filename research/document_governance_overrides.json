@@ -1694,6 +1694,15 @@
       "citation": "cite_exact_original_plan_and_checked_sources",
       "evidence_role": "working_roadmap_not_evidence",
       "rationale": "Morning revision with completed three-branch local tests, source-bound learning/feedback and negative CPU deadline results; no global release readiness."
+    },
+    "research/reports/d01v5-native-credit-allocation-local-20270102": {
+      "kind": "local_scientific_measurement_archive",
+      "status": "archive",
+      "authority": "source_bound_local_development_data",
+      "mutability": "immutable_originals",
+      "citation": "cite_exact_frozen_protocol_and_original_artifact_hashes",
+      "evidence_role": "data_candidate_not_scientific_evidence",
+      "rationale": "V5 negative credit allocation composite; all native raw observations and independent recount exact. No human review or promotion."
     }
   }
 }

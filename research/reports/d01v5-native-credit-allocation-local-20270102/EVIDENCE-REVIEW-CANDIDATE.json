@@ -1,0 +1,13 @@
+{
+  "all_primary_requirements_met": false,
+  "analysis_sha256": "f66a1e3bff71abddc3140772a6cdc6fec750037e60f8f4b3da367dbb32e3718b",
+  "evidence_id": null,
+  "evidence_promoted": false,
+  "experiment_id": "EXP-LOCAL-D01V5-CREDIT-20270102",
+  "freeze_sha256": "fd6cee5ac7290e640a287fe3ecd8ce9847bd5e6e11c5564017d8167525def571",
+  "kind": "LOCAL_EVIDENCE_REVIEW_CANDIDATE_NOT_EVID",
+  "recount_sha256": "23d03741f3fc763d5dba9977186a4e8ab7e2b504f7823cd8451d1de7b9a1ff21",
+  "review_state": "AI_TECHNICAL_VERIFIED_HUMAN_REVIEW_PENDING",
+  "scope": "negative activity-dependent credit-allocation composite; original topology positive control, no demonstrated robustness advantage",
+  "source_commit": "74dc22717f12db92717a6db1d7736444fe0f5cf8"
+}
