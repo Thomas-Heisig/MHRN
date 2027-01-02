@@ -1,7 +1,7 @@
 {
   "schema_version": 3,
-  "tested_commit": "da407c622b50921fe845e028719f728bff5565f8",
-  "tested_tree_digest": "da6954fde8fb012617b37bf32b4cb5bb4b98c059cf84507cfdffd9ee61eb7c9d",
+  "tested_commit": "f400c3534bf8f7f7658b63770ff12b3c26a7e77d",
+  "tested_tree_digest": "95c2dcaf9d36b85c943971ece2bf0f987b90c24e9c0b50b907392fac72890297",
   "tree_digest_paths": [
     "src/",
     "configs/",
@@ -12,20 +12,20 @@
   "tree_digest_excludes": [
     "tests/test_baseline.json"
   ],
-  "timestamp": "2027-01-02T09:12:11.424312+00:00",
+  "timestamp": "2027-01-02T09:48:54.114655+00:00",
   "python": "3.13.14",
   "platform": "Windows-11-10.0.26300-SP0",
   "source_unchanged_during_run": true,
   "full_collection": {
     "status": "passed",
-    "collected": 3106,
+    "collected": 3110,
     "collection_errors": 0
   },
   "full_suite": {
     "command": "python -m pytest tests/ -q -ra -p scripts.baseline_nodeids --junitxml=<temporary-report>",
     "status": "passed",
     "exit_code": 0,
-    "passed": 3031,
+    "passed": 3035,
     "failed": 0,
     "errors": 0,
     "skipped": 75,
@@ -111,14 +111,14 @@
   },
   "node_receipt": {
     "schema_version": 1,
-    "tested_commit": "da407c622b50921fe845e028719f728bff5565f8",
-    "tested_tree_digest": "da6954fde8fb012617b37bf32b4cb5bb4b98c059cf84507cfdffd9ee61eb7c9d",
-    "scope_digest": "5619c8840eb97de827f651d652834134427c334037dd4eae7c9b810b8ab5c287",
+    "tested_commit": "f400c3534bf8f7f7658b63770ff12b3c26a7e77d",
+    "tested_tree_digest": "95c2dcaf9d36b85c943971ece2bf0f987b90c24e9c0b50b907392fac72890297",
+    "scope_digest": "69910844ecae39cf5ee7b38984613874d87aaff5ea68bf4d6dc48ca92abd8b81",
     "clean_input": true,
     "source_unchanged_during_run": true,
     "command": "python -m pytest tests/ -q -ra -p scripts.baseline_nodeids --junitxml=<temporary-report>",
     "selection": "complete tests/; no filters or ignored paths",
-    "junit_sha256": "ea24a76a8bea8514ab6148ca07039c2656640d6a1b81cc9bd7aca37398eae866",
+    "junit_sha256": "50d4ea75bd561c9200056a6b72f877e6771564c3174aa9870102eb79926812f5",
     "nodes": [
       {
         "node_id": "tests/test_5d_matched_r2.py::test_exhausted_budget_stops_before_spawning",
@@ -2527,6 +2527,26 @@
       },
       {
         "node_id": "tests/test_d01_v10_native_event_gain.py::test_v10_plan_schedule_and_gain",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_d01_v11_learned_gain.py::test_v11_analysis_fail_closed",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_d01_v11_learned_gain.py::test_v11_no_plasticity_sentinel",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_d01_v11_learned_gain.py::test_v11_table_feedback_and_ties",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_d01_v11_learned_gain.py::test_v11_unique_balanced_schedules",
         "outcome": "passed",
         "skip_reason": ""
       },
@@ -15652,7 +15672,7 @@
       }
     ]
   },
-  "node_receipt_sha256": "ad23f5d950912d34970f417b5246f3daaa255fe7dd66fe51f20e82f9f15b8df5",
+  "node_receipt_sha256": "2b136c65cc834215d4db8ad8fcd853d607ce32b1a4af62f645df300ac2b23c67",
   "source_files": {
     "src/__init__.py": "d4338ff560ef4f0b3c7ef71a523cb7ed096448286b8643966ec94af43b8ffb6e",
     "src/acceleration/__init__.py": "9d5d763130bcdf7508bcc01ca025dd7f25d3f06501a6a6d4b76f52bb0f4eddf2",
@@ -15756,7 +15776,7 @@
     "src/dashboard/static/embodiment-self-model.js": "f6fae2f893155594c0c9d7b3ad5aab48ca147cbcd657a4fea4042cf006e2d03c",
     "src/dashboard/static/experiment-mode.js": "71ed15187d96619d2209b7c2bf3f0ff8b692d54eb082ee67f3de96856cba5a8e",
     "src/dashboard/static/experiment-workflow-base.js": "a2be9a74588153d420d061e9fc3812136d9981fdc696f2836b20c0fd59eef03e",
-    "src/dashboard/static/experiment-workflow.js": "ccde2af7b21c4e06e5b64d9a9a669e3887e09712dde09a71a2f0c3791172c2ec",
+    "src/dashboard/static/experiment-workflow.js": "953b7cb640db45d3b0eebe32161ac162e0e9ec03731253e3d3abceea4490552b",
     "src/dashboard/static/external-review.js": "8c7d11379d8c718e1492c6112e00f43196e67da7e2143d5cc311d906ea9df37e",
     "src/dashboard/static/file-renderer.js": "ba3e249e5118140b14d712c5f8f4d1282286ef5aaa0f38b8b1e4aa95b008d855",
     "src/dashboard/static/file-viewer.js": "3a777d1ca1b8ce0fc2e37ed05dfc491177486371470780b68f5bf4506bb3768b",
@@ -16082,9 +16102,9 @@
     "src/research/benchmark_exchange.py": "4d8a23623cd44a06d83231a65b97d44381c54f4661e27c6c3d79e35a1f4968a8",
     "src/research/brian2_worker.py": "afca28efcadbec395c009f41b7df37c54db237a4eadc0fec7b9a762091bcfbfb",
     "src/research/canonical_state.py": "00c5697a6e506e56bcab3d205436029180810c11f313a51da0136924657efb27",
-    "src/research/catalog_answers.py": "d60a2f0846c6c24e0bd9e8130e8aba3a3d44dcc3e946b70c886db3ae316e42f6",
+    "src/research/catalog_answers.py": "6819209ea5d098208e81f3e39d36dc7ddaaa33961ebff1a51327f239dd3c3720",
     "src/research/catalog_audit.py": "c8070954e35506f92231816dfd0dcf9daa31ff27567454f138c8cd68913a14a8",
-    "src/research/catalog_status.py": "117395add638225c5badf85d7667d5559a3a9b63fa9db536ba096007bdee0471",
+    "src/research/catalog_status.py": "a8c2a7c21c99dee1135a897948fe9d254cd5670db4e88afeb9b962144d37057b",
     "src/research/cognition_experiments.py": "7bba33ec5b5be92b34f72d33c9264892efa48de32a69727a7c42e21a51bba5d0",
     "src/research/cognition_governance.py": "c94b963665805b24824322ef44c0fa0dc25d4280e75510c055df30d5f50d05c7",
     "src/research/cognition_metrics.py": "e846081a8011967e54bc4722d1dcdbf7feb84580b7ce2143b44ca6721452f3b4",
@@ -16114,6 +16134,8 @@
     "src/research/d01_topology_transfer_runner.py": "1370f0bd25fe5413b9ef28036058314c39982fe55c99f65df747251906743ab1",
     "src/research/d01_v10_native_event_gain_plan.py": "6ec017765f16846306676920b8da9899977dd31532dde96e49d67a3f8c659e10",
     "src/research/d01_v10_native_event_gain_runner.py": "c50d2a7088b5150706712bc7570f58d12261b424c06cc93daa874a4d25f1adfe",
+    "src/research/d01_v11_learned_gain_plan.py": "e32d2d68cccd8d1d6ae92687f1f87f6e67c2fc03aeff17fbbc65973a359239b1",
+    "src/research/d01_v11_learned_gain_runner.py": "79c7b3635e74b3b579ddc7ac763189e73ce1282c2c1624267ff8e325fc4bae21",
     "src/research/d01_v6_episodic_homeostasis_plan.py": "422c1148384ee1c28fb4258ea3ed96bcc3d005db76d2c0655b6e646278be0817",
     "src/research/d01_v6_episodic_homeostasis_runner.py": "3944fd4513fe5e3dca36d2ca4abb1a099db9fb761b407a5bba7b7cdbe88a42fa",
     "src/research/d01_v7_severe_exposure_plan.py": "ec1f5342426b67f285e0756d108ce22644e2ffdc15e94886bd2a041bb992a328",
@@ -16299,7 +16321,7 @@
     "tests/browser/acceleration-integration.spec.js": "69744c9226bf73cf50c696abf1c356113faed9e1f3d888b4f64ea568d21a4541",
     "tests/browser/beginner-mode.spec.js": "3ef8d30ff3ab65bb5b8373102be0905201186caf5105394a9534012d529dab20",
     "tests/browser/capability-refactor.spec.js": "d6b287404f794aa9463a97268a540a8e249b7d7ddcf903fc04e73bc7f456d4dc",
-    "tests/browser/catalog-answers.spec.js": "efa90c051616689e20c9eed631baabae105c83985e91dba48ea12032589ae121",
+    "tests/browser/catalog-answers.spec.js": "cd952335203e699aed2fee5a4127f8fae72c8579c4f64396eb14e99d162f5b3c",
     "tests/browser/cockpit-navigation.spec.js": "d48acb5f30ca5175149cc4797d20c2149d73fb48cab82c39413f0266505bfe3f",
     "tests/browser/cognition.spec.js": "848a1c307757e979f146ac4deacfb2b4bc31f8e3afbe0ba498c73f0b2719a4c8",
     "tests/browser/dashboard.spec.js": "2bef5a788390aede7882ed08c1e87b7f87e3e6594c06fee12222a37144f611de",
@@ -16356,10 +16378,10 @@
     "tests/test_brian2_reference_benchmark.py": "1fa608c9d333ef13aebe0adfa4ea773d610a3875aedd71d64fc1620d4a8b1b0b",
     "tests/test_brian2_worker.py": "a0f474c1c5dd4c550429c3838d26b117a71f09be190ca2ad6baf4b63bace70bc",
     "tests/test_canonical_state.py": "c79a8106a6f0677e6778b8e8a13a3a2c4148ca9675172e5d59645b966a5b52b9",
-    "tests/test_catalog_answers.py": "05d1c8ca7a8fd2def4c07dd70d43f24c433f34a2bd01c44866965cc5517921b0",
+    "tests/test_catalog_answers.py": "78875b82eada737c3f074d7d5c6cc6fb400faa3f3fbd0db55648f0f17bf5b9d8",
     "tests/test_catalog_audit_report.py": "9890a190644e7923c6e243008cf310db41c55e3256ffeffc30e7d34eeb8d00fe",
     "tests/test_catalog_namespace_prefixes.py": "23434abe48e892bc019fd7e5b446fa61aa534ed917b11c43ab4d9ce3b67979f6",
-    "tests/test_catalog_status.py": "280d88b722b99fc9d1049b86d20c0973be4457338f9ca372d9d9e1f7868b9b39",
+    "tests/test_catalog_status.py": "2fea1cc8d4f3dbefabc3be55b0f6e28920360f21e94739345e0e7d4bc876c930",
     "tests/test_causal_instrument_boundary_status.py": "ba6ebe5bc12cae3ad6b674ed6b670d9a6efe91cc3573938c30ce8792be800854",
     "tests/test_checkpoint.py": "9c7e8c3dd3fbcbad963e0e2e1e3fcc92ae6c2279746125d512fe764ba7959640",
     "tests/test_checkpoint_v4.py": "946ce2c0267debf9494eaa971582a90f8d5db54d70a7c16f7823a27398ae3f87",
@@ -16398,6 +16420,7 @@
     "tests/test_d01_topology_transfer_plan.py": "980b226ee4e575ddb63d317be58323dc6455901dba4503701554e477669df250",
     "tests/test_d01_topology_transfer_runner.py": "ddf60c86047eb0622f13f74881aac2b587059d28b3cb1da9b114bf7920b5a13f",
     "tests/test_d01_v10_native_event_gain.py": "c79b8f38e29727ac78b2844fa6c7a2a399ac96fcd3693060f440708aafeb5170",
+    "tests/test_d01_v11_learned_gain.py": "12ddcc8af87a57213e8c556e49feb121189a414802661ff0acd08fcd9e13f2eb",
     "tests/test_d01_v6_episodic_homeostasis.py": "c8fd4fb19485fbca4c6f4c5c0e3027764f3b4638eca0ee16fe914c15d8f44133",
     "tests/test_d01_v7_severe_exposure.py": "a97e1eb6e05b970d72d027b59ac0e481b8f19c901f72991ef6be3d7fb24b53b9",
     "tests/test_d01_v8_availability_normalization.py": "df025ea534678af586ddd5dd2a6566a8e06f1ac3c41998997ea965673563185c",

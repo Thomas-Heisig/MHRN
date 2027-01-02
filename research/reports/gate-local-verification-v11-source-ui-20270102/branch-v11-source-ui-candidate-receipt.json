@@ -1,0 +1,75 @@
+{
+  "classification": "LOCAL_ENGINEERING_NOT_RELEASE",
+  "candidates": {
+    "research": {
+      "base": "30c4e3355f14be49036cddf29b078271f452fed8",
+      "head": "f400c3534bf8f7f7658b63770ff12b3c26a7e77d",
+      "changed_paths": {
+        "docs/08-roadmap/D01-V11-LEARNED-GAIN-20270102.md": "8fbe4f0680094b8f29fd5e592797bcea44dc7aad0c03a112f85acf208a6dcfd3",
+        "src/dashboard/static/experiment-workflow.js": "953b7cb640db45d3b0eebe32161ac162e0e9ec03731253e3d3abceea4490552b",
+        "src/research/catalog_answers.py": "6819209ea5d098208e81f3e39d36dc7ddaaa33961ebff1a51327f239dd3c3720",
+        "src/research/catalog_status.py": "a8c2a7c21c99dee1135a897948fe9d254cd5670db4e88afeb9b962144d37057b",
+        "src/research/d01_v11_learned_gain_plan.py": "e32d2d68cccd8d1d6ae92687f1f87f6e67c2fc03aeff17fbbc65973a359239b1",
+        "src/research/d01_v11_learned_gain_runner.py": "79c7b3635e74b3b579ddc7ac763189e73ce1282c2c1624267ff8e325fc4bae21",
+        "tests/browser/catalog-answers.spec.js": "cd952335203e699aed2fee5a4127f8fae72c8579c4f64396eb14e99d162f5b3c",
+        "tests/test_catalog_answers.py": "78875b82eada737c3f074d7d5c6cc6fb400faa3f3fbd0db55648f0f17bf5b9d8",
+        "tests/test_catalog_status.py": "2fea1cc8d4f3dbefabc3be55b0f6e28920360f21e94739345e0e7d4bc876c930",
+        "tests/test_d01_v11_learned_gain.py": "12ddcc8af87a57213e8c556e49feb121189a414802661ff0acd08fcd9e13f2eb"
+      },
+      "junit_sha256": "50d4ea75bd561c9200056a6b72f877e6771564c3174aa9870102eb79926812f5",
+      "tests": {
+        "tests": 3110,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 75
+      }
+    },
+    "develop": {
+      "base": "9a74028d0a7de1d0f612abcfb768bc8f096214b3",
+      "head": "9dc6fa320a0b0d10cb0a2bc31a7a8a9c13b46106",
+      "changed_paths": {
+        "docs/08-roadmap/D01-V11-LEARNED-GAIN-20270102.md": "8fbe4f0680094b8f29fd5e592797bcea44dc7aad0c03a112f85acf208a6dcfd3",
+        "src/dashboard/static/experiment-workflow.js": "953b7cb640db45d3b0eebe32161ac162e0e9ec03731253e3d3abceea4490552b",
+        "src/research/catalog_answers.py": "6819209ea5d098208e81f3e39d36dc7ddaaa33961ebff1a51327f239dd3c3720",
+        "src/research/catalog_status.py": "a8c2a7c21c99dee1135a897948fe9d254cd5670db4e88afeb9b962144d37057b",
+        "src/research/d01_v11_learned_gain_plan.py": "e32d2d68cccd8d1d6ae92687f1f87f6e67c2fc03aeff17fbbc65973a359239b1",
+        "src/research/d01_v11_learned_gain_runner.py": "79c7b3635e74b3b579ddc7ac763189e73ce1282c2c1624267ff8e325fc4bae21",
+        "tests/browser/catalog-answers.spec.js": "cd952335203e699aed2fee5a4127f8fae72c8579c4f64396eb14e99d162f5b3c",
+        "tests/test_catalog_answers.py": "78875b82eada737c3f074d7d5c6cc6fb400faa3f3fbd0db55648f0f17bf5b9d8",
+        "tests/test_catalog_status.py": "2fea1cc8d4f3dbefabc3be55b0f6e28920360f21e94739345e0e7d4bc876c930",
+        "tests/test_d01_v11_learned_gain.py": "12ddcc8af87a57213e8c556e49feb121189a414802661ff0acd08fcd9e13f2eb"
+      },
+      "junit_sha256": "0715e0a37e8f8090945dab82d8550812f411d78dd4510bfeec757284ac87458e",
+      "tests": {
+        "tests": 3110,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 75
+      }
+    },
+    "main": {
+      "base": "094579fc696fc6111c9d8854533e7028b4d82c30",
+      "head": "5c62e178528f755743a01af76ef8151fcd4c6939",
+      "changed_paths": {
+        "docs/08-roadmap/D01-V11-LEARNED-GAIN-20270102.md": "8fbe4f0680094b8f29fd5e592797bcea44dc7aad0c03a112f85acf208a6dcfd3",
+        "src/dashboard/static/experiment-workflow.js": "953b7cb640db45d3b0eebe32161ac162e0e9ec03731253e3d3abceea4490552b",
+        "src/research/catalog_answers.py": "6819209ea5d098208e81f3e39d36dc7ddaaa33961ebff1a51327f239dd3c3720",
+        "src/research/catalog_status.py": "a8c2a7c21c99dee1135a897948fe9d254cd5670db4e88afeb9b962144d37057b",
+        "src/research/d01_v11_learned_gain_plan.py": "e32d2d68cccd8d1d6ae92687f1f87f6e67c2fc03aeff17fbbc65973a359239b1",
+        "src/research/d01_v11_learned_gain_runner.py": "79c7b3635e74b3b579ddc7ac763189e73ce1282c2c1624267ff8e325fc4bae21",
+        "tests/browser/catalog-answers.spec.js": "cd952335203e699aed2fee5a4127f8fae72c8579c4f64396eb14e99d162f5b3c",
+        "tests/test_catalog_answers.py": "78875b82eada737c3f074d7d5c6cc6fb400faa3f3fbd0db55648f0f17bf5b9d8",
+        "tests/test_catalog_status.py": "2fea1cc8d4f3dbefabc3be55b0f6e28920360f21e94739345e0e7d4bc876c930",
+        "tests/test_d01_v11_learned_gain.py": "12ddcc8af87a57213e8c556e49feb121189a414802661ff0acd08fcd9e13f2eb"
+      },
+      "junit_sha256": "22e4aa80ab3160779d35441b1aacd23623eae662e9a61effe4ad375c878830c8",
+      "tests": {
+        "tests": 3110,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 75
+      }
+    }
+  },
+  "all_finished": true
+}
