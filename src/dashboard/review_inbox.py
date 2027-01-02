@@ -10,6 +10,7 @@ import json
 from pathlib import Path
 from typing import Any, cast
 
+from .local_data_review_snapshots import read_local_data_reviews
 from .report_owner_decisions import read_report_owner_decisions
 
 _VALID_REVIEW_STATUSES = {"accepted_as_interpretation", "rejected"}
@@ -48,12 +49,14 @@ def build_review_inbox(research_root: Path) -> dict[str, Any]:
     experiments = root / "experiments"
     items: list[dict[str, Any]] = []
     report_decisions = read_report_owner_decisions(root)
+    local_data_reviews = read_local_data_reviews(root)
     if not experiments.is_dir():
         return {
             "open": 0,
             "completed": 0,
             "items": [],
             "report_owner_decisions": report_decisions,
+            "local_data_reviews": local_data_reviews,
         }
 
     completed = 0
@@ -188,4 +191,5 @@ def build_review_inbox(research_root: Path) -> dict[str, Any]:
         "completed": completed,
         "items": items,
         "report_owner_decisions": report_decisions,
+        "local_data_reviews": local_data_reviews,
     }
