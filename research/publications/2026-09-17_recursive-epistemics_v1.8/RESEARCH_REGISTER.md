@@ -4698,7 +4698,7 @@ Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry
 
 ## RQ-FLUT-002
 
-Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.design-20270102.yaml](../../registry/questions.design-20270102.yaml), JSON-Pointer `/1`.
+Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry/questions.design-20270102.yaml](../../registry/questions.design-20270102.yaml), JSON-Pointer `/1`.
 
 ```json
 {
@@ -4709,11 +4709,11 @@ Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questi
   "literature": [],
   "hypotheses": [],
   "evidence": [],
-  "status": "open",
+  "status": "in_progress",
   "answer": {
-    "current": null,
-    "confidence": "none",
-    "limitations": "Design proposal only; protocol, falsification threshold, analysis and execution remain to be frozen independently."
+    "current": "FLUT002: 288 CPU-Referenzarme, 12 Seeds × 24 Varianten. Adaptive Reward-Radien vs feste Radien: neue Genauigkeit -12,45 Prozentpunkte, alte -3,06; weniger Kategorien (16,92 vs 22,67), mehr gemischte (4,00 vs 1,26). Primärkriterien nicht erfüllt (einseitig p=1).",
+    "confidence": "low",
+    "limitations": "Synthetische 2D-Checkerboard-Drift, Distanz/EMA/Radius/Membership vollständig variiert; nur Radienvergleich primär, andere Effekte deskriptiv. Keine generelle Ablehnung adaptiver Novelty, keine native SNN-Messung, externe Replikation, Human Review oder EVID. Quellen: research/reports/rq-flut002-reference-boundary-20270102/ANSWER-SOURCES.json."
   },
   "created": "2027-01-02",
   "updated": "2027-01-02"
@@ -5387,9 +5387,9 @@ Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry
   "evidence": [],
   "status": "in_progress",
   "answer": {
-    "current": "Drei native CPU-Versuche (20 Hz): HOM001 32 Zellen -76,62/60,89 %, HOM002 128 -74,83/59,86 %, HOM003 128 rekurrent -73,00/58,91 % Zielfehler vs fixed/yoked. V8 Encoder-Gain statt endogener Skalierung: XOR A/B/C 576/576 je Split. Externe Verfügbarkeit korrigiert Sättigung und Stille.",
+    "current": "Drei native CPU-Versuche (20 Hz): HOM001 32 Zellen -76,62/60,89 %, HOM002 128 -74,83/59,86 %, HOM003 128 rekurrent -73,00/58,91 % Zielfehler vs fixed/yoked. V8 Metadaten-Gain XOR 1.728/1.728; V9 Spike-Pufferung 1.692/1.728, Output-Grenze bei einem Seed.",
     "confidence": "low",
-    "limitations": "HOM001-003 kleine separate Rate-Control-Netze ohne STDP/Reward. V8 benutzt bekannte Sensoranzahl, feste Basisgewichte und externes Reward; Gain 4/n bleibt externe/metadatenabhängige Regel. Beobachtete Hidden-Spikes 4,01/4,22/4,19 A/B/C sind deskriptiv. Kein Nachweis endogener Selbststabilisierung, CUDA, externe Replikation, Review oder EVID. Quellen: research/reports/rq-hom-v8-boundary-20270102/ANSWER-SOURCES.json."
+    "limitations": "HOM001-003 kleine separate Rate-Control-Netze. V9 Gain aus tatsächlich beobachteten Sensor-Spikes, nicht vorgegebener Maske, aber explizite Regel mit frischem Replay; keine endogene oder kontinuierliche Selbstregelung. Ursache Ausgabestille nicht getestet. Kein Nachweis autonomer Aktivität, CUDA, Replikation, Review oder EVID. Quellen: research/reports/rq-hom-v9-boundary-20270102/ANSWER-SOURCES.json."
   },
   "created": "2026-08-23",
   "updated": "2027-01-02"
@@ -5523,9 +5523,9 @@ Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry
   "evidence": [],
   "status": "in_progress",
   "answer": {
-    "current": "V4a AND/OR/XOR je 576/576 A/B, V6/7 Robustheitsgrenze. V8: native XOR bei bekanntem Sensorausfall (Gain 4/n), A/B/C jeweils 576/576, 1.728/1.728 (12 neue Seeds), alle drei Lern-Negativkontrollen 0/1.728, alle Kriterien erfüllt. Ohne Gain C 0/576.",
+    "current": "V4a AND/OR/XOR 576/576 A/B, V8 bekanntes Ausfallprofil 1.728/1.728. V9 tatsächliche Sensor-Spikes und Replay: 1.692/1.728 (97,92 %), 11/12 Seeds perfekt, Seed43108 36/48 je A/B/C. Signifikante Worst-split-Vorteile, aber primäre Robustheitsschwelle A/B nicht erfüllt.",
     "confidence": "low",
-    "limitations": "V8 gain aus vorab bekannter symmetrischer Sensorverfügbarkeit, nicht aus eigenen Spikes oder adaptivem Netzwerk. Worst-split-Verbesserung 48/47,67/48 vs native/fixed-high/shuffled, Holm-p=0,000732 je Vergleich. Vorstrukturierte Merkmale und externes Reward, kein autonomes System, CUDA, menschliche Review, EVID oder unabhängige externe Replikation. Frühere negative Befunde bleiben erhalten. Quellen: research/reports/rq-logic-v8-bounded-20270102/ANSWER-SOURCES.json."
+    "limitations": "V9 kausal beobachtete 75.264 Input-/Replay-Paare exakt, expliziter Gain, vorstrukturierte Merkmale und Reward. 36 falsche 01-Fälle ausschließlich Output-Stille trotz Hidden-Aktivität; Ursache nicht kausal getestet. V8 positive und vorige negative Ergebnisse getrennt erhalten. Kein kontinuierliches oder autonomes Lernen, CUDA, Human Review, neuer EVID oder externe Replikation. Quellen: research/reports/rq-logic-v9-bounded-20270102/ANSWER-SOURCES.json."
   },
   "created": "2027-01-02",
   "updated": "2027-01-02"
@@ -5550,9 +5550,9 @@ Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry
   "evidence": [],
   "status": "in_progress",
   "answer": {
-    "current": "V2 Ausgabekanten-Plastizität positiv, Tie-Penalty allein ohne Vorteil; V5 Aktivitäts-Credit ohne Vorteil. V8: mit Encoder-Gain und nativem Output-Reward alle 1.728 Tests korrekt, learning-off, random-label und reward-yoked jeweils 0/1.728. Ursache der robusten Credit-Allokation bleibt einzugrenzen.",
+    "current": "V2 Ausgabekanten-Plastizität positiv, Tie-Penalty allein ohne Vorteil, V5 Aktivitäts-Credit ohne Vorteil. V8 Gain+Reward 1.728/1.728. V9 beobachtete Spikes 1.692/1.728, 36 Ausgabefehler trotz Hidden-Feature, Negativkontrollen 0/1.728. Robuste Credit-Allokation offen.",
     "confidence": "low",
-    "limitations": "V8 testet Input-Verfügbarkeit, keine neue isolierte Credit-/Anti-Credit-Regel. Negative Kontrollen zeigen dass Gain allein nicht reicht. Vorstrukturierte XOR-Features, kein autonomes Lernen, keine CUDA, Review oder EVID. Quellen: research/reports/rq-logic-v8-bounded-20270102/ANSWER-SOURCES.json."
+    "limitations": "V9 kein isolierter Creditvergleich; prospektive Readout-Rekrutierung separat prüfen. Kein Vorwurf einer bestimmten Lernregel ohne Kausalintervention; kein autonomes System, CUDA, Human Review oder EVID. Quellen: research/reports/rq-logic-v9-bounded-20270102/ANSWER-SOURCES.json."
   },
   "created": "2027-01-02",
   "updated": "2027-01-02"
