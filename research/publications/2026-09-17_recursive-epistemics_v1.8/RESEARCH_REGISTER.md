@@ -5387,9 +5387,9 @@ Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry
   "evidence": [],
   "status": "in_progress",
   "answer": {
-    "current": "Ja in drei nativen CPU-Versuchen (20 Hz): HOM001 32 Zellen −76,62/60,89 %, HOM002 128 Zellen −74,83/59,86 %, HOM003 128 Zellen, 576 Synapsen, 198.989 rekurrent zugestellte Events −73,00/58,91 % Zielfehler vs fixed/yoked. Je 12 frische Seeds, alle Primärkriterien und sechs Holm-p 0,00048828 erfüllt",
+    "current": "Drei native CPU-Versuche (20 Hz): HOM001 32 Zellen -76,62/60,89 %, HOM002 128 Zellen -74,83/59,86 %, HOM003 128 rekurrent -73,00/58,91 % Zielfehler vs fixed/yoked. Je 12 Seeds, alle Primärkriterien. V6: episodische Afferenz-Skalierung aktiv, aber keine Verbesserung von XOR bei starkem Dropout.",
     "confidence": "medium",
-    "limitations": "Drei getrennte kleine CPU-Netze, je 36 Arme/64.800 Ticks; zwei feedforward, eines fest rekurrent mit nur 384 adaptiven Afferenzen, 192 feste Rückkopplungskanten. Keine kausale Topologie-/Größenvergleichsstudie, kein STDP/Reward, intrinsische Homeostase, nachhaltige autonome Aktivität, CUDA, biologische oder unabhängige externe Replikation. Originale erhalten; keine menschliche Review oder EVID. Quellen: research/reports/rq-hom003-bounded-native-recurrent-20270102/ANSWER-SOURCES.json."
+    "limitations": "Drei getrennte kleine Rate-Control-Netze, HOM003 mit festen 192 rekurrenten Kanten, kein STDP/Reward. V6: Output-Reward und Afferenz-Skalierung, C: alle sieben Arme stumm ab Hidden, Gain=0, Holm-p=1; nicht übergreifende Unwirksamkeit von Homeostase. V6 trainiert C nicht. Kein kausaler Topologie-/Größenvergleich, kein Nachweis nachhaltiger autonomer Aktivität, CUDA, externe Replikation, Human Review oder EVID. Quellen: research/reports/rq-hom-v6-boundary-20270102/ANSWER-SOURCES.json."
   },
   "created": "2026-08-23",
   "updated": "2027-01-02"
@@ -5523,9 +5523,9 @@ Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry
   "evidence": [],
   "status": "in_progress",
   "answer": {
-    "current": "V4a: AND/OR/XOR je 576/576 A/B (12 Seeds). V4c2: Original-XOR 576/576, minimal verändert 564/576 A/B. V5 (12 neue Seeds): Original-XOR erneut je 576/576 A/B; minimal veränderter Graph nativ 574/576 A, 566/576 B, Aktivitäts-Credit je 552/576. Robustheitskriterium erneut verfehlt.",
+    "current": "V4a: AND/OR/XOR je 576/576 A/B (12 Seeds). V4c2/V5 minimal umverdrahtetes XOR noch nicht zuverlässig. V6: Original, partiell nativ, closed und open-yoked je 576/576 A/B (12 weitere Seeds); C 0/576 je Arm, 4 Eingangsspikes, kein Hidden-/Output-Spike. Starkes Dropout bleibt ungelöst.",
     "confidence": "low",
-    "limitations": "Vorstrukturierte Merkmale und externes Reward-Signal; keine autonome Lernarchitektur. V2/V3/V4a und V4c2 bleiben vollständig quellengebunden. V5 keine Verbesserung; zwei Aktivitäts-Seeds 36/48. Kein CUDA, externe Replikation, EVID oder Human Review. Quellen: research/reports/rq-v5-cache-bounded-synthesis-20270102/ANSWER-SOURCES.json."
+    "limitations": "V6 trainiert nur ohne/ein Dropout; C zwei Dropouts je Rail. V6 keine signifikante Homeostase-Verbesserung (Holm-p=1, Gain=0). V2/V3/V4a/V4c2/V5 erhalten; native vorstrukturierte Merkmale und externes Reward, keine autonome Merkmalsbildung, CUDA oder unabhängige Replikation. Retrospektive Signaldiagnose ist keine Kausalintervention; kein neuer Human Review oder EVID. Quellen: research/reports/rq-logic-v6-bounded-20270102/ANSWER-SOURCES.json."
   },
   "created": "2027-01-02",
   "updated": "2027-01-02"
@@ -5550,9 +5550,9 @@ Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry
   "evidence": [],
   "status": "in_progress",
   "answer": {
-    "current": "V2 Ausgabekanten-Plastizität positiv (Holm-p 0,00048828), Tie-Penalty allein ohne Vorteil. V5: partieller Graph mit Aktivitäts-Credit 552/576 A/B gegenüber nativ 574/576 A, 566/576 B und Shuffle 564/576 A/B. Vier Holm-p=1; kein Vorteil der neuen Allokation.",
+    "current": "V2 Ausgabekanten-Plastizität positiv (Holm-p 0,00048828), Tie-Penalty allein ohne Vorteil. V5 Aktivitäts-Credit ohne Vorteil (vier Holm-p=1). V6 selektives Output-Reward-Lernen wiederholt A/B 576/576, aber in C keine Hidden-Aktivität; Homeostase-Kontraste Holm-p=1.",
     "confidence": "low",
-    "limitations": "V5 kein neuer isolierter Masken-/Tie-Vergleich; innerhalb jedes Zustands gematchte L1-Dosis, divergierende Trainingshistorien nicht identisch. V4c2 und V3 weiter gebunden; keine Topologieüberlegenheit. V5 vollständiger Originalgraph bestätigt; kein autonomes System oder EVID. Quellen: research/reports/rq-v5-cache-bounded-synthesis-20270102/ANSWER-SOURCES.json."
+    "limitations": "V6 ist kein neuer isolierter Masken-/Tie-Vergleich; seine C-Fehler sind eine beobachtete Aktivitätsgrenze, nicht ein Nachweis falscher Creditzuordnung. V5 nur im jeweiligen Zustand dosisgematcht. Alle Originaltests/Quellen erhalten. Kein autonomes System, CUDA, Human Review oder EVID. Quellen: research/reports/rq-logic-v6-bounded-20270102/ANSWER-SOURCES.json."
   },
   "created": "2027-01-02",
   "updated": "2027-01-02"
