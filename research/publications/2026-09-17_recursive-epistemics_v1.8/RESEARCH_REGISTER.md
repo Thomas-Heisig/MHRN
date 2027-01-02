@@ -6642,7 +6642,7 @@ Typ: `research_question`; Quellstatus: `inconclusive`; Quelle: [research/registr
 
 ## RQ-SNN-004
 
-Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.yaml](../../registry/questions.yaml), JSON-Pointer `/4`.
+Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry/questions.yaml](../../registry/questions.yaml), JSON-Pointer `/4`.
 
 ```json
 {
@@ -6658,14 +6658,14 @@ Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questi
     "H-SNN-004-A"
   ],
   "evidence": [],
-  "status": "open",
+  "status": "in_progress",
   "answer": {
-    "current": null,
-    "confidence": "none",
-    "limitations": null
+    "current": "Im isolierten, sauber eingefrorenen STDP-Paarversuch veränderte die definierte Regel das Einzelgewicht richtungsabhängig: 5/5 positive Pre-vor-Post-Abstände verstärkten, 5/5 negative schwächten, simultan 0. Mittlere LTP +0,05573, LTD −0,06688. Alle 11 gespeicherten Werte exakt per unabhängiger Formel nachgerechnet; 110 deterministische Evaluationen, 0 unabhängige Läufe.",
+    "confidence": "medium",
+    "limitations": "Isolierte deterministische Komponente, kein produktives Netzwerk, keine nützliche Lernleistung, keine biologischen Aussagen, keine unabhängigen Wiederholungen und keine neue EVID. Frühere Interpretation akzeptiert, Human Review ausdrücklich ausstehend. Keine Aussage zur gesamten produktiven synaptischen Gewichtsmatrix. Quellen: research/reports/rq-bounded-stdp-pair-20270102/ANSWER-SOURCES.json."
   },
   "created": "2026-08-23",
-  "updated": "2026-08-23"
+  "updated": "2027-01-02"
 }
 ```
 
@@ -6729,7 +6729,7 @@ Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry
 
 ## RQ-STDP-001
 
-Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.yaml](../../registry/questions.yaml), JSON-Pointer `/10`.
+Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry/questions.yaml](../../registry/questions.yaml), JSON-Pointer `/10`.
 
 ```json
 {
@@ -6745,14 +6745,14 @@ Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questi
     "H-STDP-001-A"
   ],
   "evidence": [],
-  "status": "open",
+  "status": "in_progress",
   "answer": {
-    "current": null,
-    "confidence": "none",
-    "limitations": null
+    "current": "Ja für die isolierte implementierte Paarregel im R2-Komponentenversuch zu RQ-SNN-004: alle fünf gespiegelten Timing-Paare hatten |LTD| > LTP (A− 0,12, A+ 0,10, gleiche Zeitkonstante 20); simultan keine Änderung. Originaldaten und eingefrorene Quellhashes verifiziert.",
+    "confidence": "medium",
+    "limitations": "Isolierte deterministische Komponente, kein produktives Netzwerk, keine nützliche Lernleistung, keine biologischen Aussagen, keine unabhängigen Wiederholungen und keine neue EVID. Frühere Interpretation akzeptiert, Human Review ausdrücklich ausstehend. Querverweis auf RQ-SNN-004, keine separate formale Adjudikation von H-STDP-001-A. Quellen: research/reports/rq-bounded-stdp-pair-20270102/ANSWER-SOURCES.json."
   },
   "created": "2026-08-23",
-  "updated": "2026-08-23"
+  "updated": "2027-01-02"
 }
 ```
 
