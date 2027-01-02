@@ -55,3 +55,28 @@ test('runtime overview/header/footer share one receipt and update on route/comma
   await expect(page.locator('#system-status')).toHaveText('unknown');
   await expect(page.locator('#cockpit-runtime-state')).toHaveText(/Nicht verf/);
 });
+
+
+test('gate controller probe remains separately timestamped and stale data is not live', async({page})=>{
+  const root=resolve('src/dashboard/static');
+  await page.route('http://gateprobe.test/**',async route=>{
+    const location=new URL(route.request().url()).pathname;
+    if(location==='/') return route.fulfill({contentType:'text/html',body:'<!doctype html><div id="gate-live-list"></div>'});
+    if(location.startsWith('/api/')) return route.fulfill({json:{}});
+    const file=resolve(root,'.'+location);
+    if(relative(root,file).startsWith('..')) return route.abort();
+    try{return route.fulfill({contentType:'text/javascript',body:await readFile(file)});}catch{return route.abort();}
+  });
+  await page.goto('http://gateprobe.test/');
+  await page.evaluate(async()=>{
+    const gate=await import('/gate-board.js');
+    window.fixtureGate=gate;
+    window.fixtureProbe={live_runtime:[{live_status:'passed',name:'Runtime',message:'state=stopped, tick=450'}]};
+    gate.renderGateBoard({gate:window.fixtureProbe,gate_observed_at:Date.now()});
+  });
+  await expect(page.locator('#gate-live-list')).toContainText('Separater Controller-Abruf');
+  await expect(page.locator('#gate-live-list')).toContainText('tick=450');
+  await page.evaluate(()=>window.fixtureGate.renderGateBoard({gate:window.fixtureProbe,gate_observed_at:Date.now()-40000}));
+  await expect(page.locator('#gate-live-list')).toContainText('veraltet');
+  await expect(page.locator('#gate-live-list')).not.toContainText('tick=450');
+});

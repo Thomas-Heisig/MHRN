@@ -55,23 +55,36 @@ const releaseStatusMarkup = (status) => {
   return `<span class="release-status-mark release-status-${escapeHtml(key)}" aria-hidden="true">${marker}</span><span>${escapeHtml(label)}</span>`;
 };
 
-function renderLiveRuntime(items) {
-  const container = $('gate-live-list');
-  if (!container) return;
-  container.innerHTML = '';
+function renderLiveRuntime(items, observedAt) {
+  const section = $('gate-live-list');
+  if (!section) return;
+  section.replaceChildren();
+  const note = document.createElement('p');
+  note.className = 'gate-source-note';
+  const received = Number.isFinite(observedAt) && observedAt > 0;
+  const fresh = received && Date.now() - observedAt <= 30000;
+  note.textContent = fresh
+    ? `Separater Controller-Abruf aus /api/gate/status um ${new Date(observedAt).toLocaleTimeString('de-DE')}. Tick kann vom veröffentlichten Dashboard-Snapshot abweichen.`
+    : 'Controller-Abruf veraltet oder nicht verfügbar. Kein aktueller Live-Status.';
+  section.append(note);
+  if (!fresh) return;
   for (const item of items) {
-    const ls = item.live_status || 'unavailable';
-    const icon = LIVE_STATUS_ICON[ls] || '—';
-    const div = document.createElement('div');
-    div.className = `gate-live-item live-${ls}`;
-    div.innerHTML = `
-      <span class="gate-live-icon">${icon}</span>
-      <div class="gate-live-label">
-        <strong>${item.name}</strong>
-        <span class="gate-live-msg">${item.message || ''}</span>
-      </div>
-    `;
-    container.appendChild(div);
+    const status = String(item.live_status || 'unavailable');
+    const row = document.createElement('div');
+    row.className = 'gate-live-item';
+    const icon = document.createElement('span');
+    icon.className = 'gate-live-icon';
+    icon.textContent = LIVE_STATUS_ICON[status] || '-';
+    const labels = document.createElement('div');
+    labels.className = 'gate-live-label';
+    const name = document.createElement('strong');
+    const message = document.createElement('span');
+    message.className = 'gate-live-msg';
+    name.textContent = String(item.name ?? 'Unbekannt');
+    message.textContent = String(item.message ?? '');
+    labels.append(name, message);
+    row.append(icon, labels);
+    section.append(row);
   }
 }
 
@@ -732,11 +745,8 @@ export function renderGateBoard(state) {
     }));
     blockers.hidden = values.length === 0;
   }
+  renderLiveRuntime(Array.isArray(data?.live_runtime) ? data.live_runtime : [], state.gate_observed_at);
   if (!data) return;
-
-  if (data.live_runtime) {
-    renderLiveRuntime(data.live_runtime);
-  }
   if (data.gate_a && data.gate_a.items) {
     renderGateCriteria('gate-a-list', data.gate_a.items);
   }

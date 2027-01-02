@@ -1,5 +1,6 @@
 /** Read-only overview: reuses existing status event and fixed server projections. */
 import { ciPresentation } from "./core/ci-presentation.js";
+import { projectRuntime } from "../runtime-status.js";
 const UNKNOWN = "Nicht verfügbar";
 const TTL = 60_000;
 let lastLoaded = 0;
@@ -101,16 +102,15 @@ async function refreshSources() {
 }
 function renderLive({detail}) {
   const status=detail?.status;const runtime=status?.runtime;const system=status?.system;
-  // Canonical status binds the published snapshot to the native generation.
-  // An explicit null means that connection was not established: no stale samples.
-  const sourceBound=runtime && Object.hasOwn(runtime,"observation_controller_state");
-  const runtimeState=sourceBound?runtime.observation_controller_state:runtime?.controller_state||runtime?.state||status?.status;
-  const hasRuntime=typeof runtimeState==="string"&&runtimeState.length>0&&runtimeState!=="unknown";
-  const generation=runtime?.observation_generation??null;
-  if(generation!==sampleGeneration){samples=[];sampleGeneration=generation;}
-  lastStatusAt=status?Date.now():0;text("cockpit-runtime-freshness",status?`Backend-Abruf ${new Date(lastStatusAt).toLocaleTimeString("de-DE")}${hasRuntime?"":" · Runtime unbekannt"}`:UNKNOWN);
+  const projected = projectRuntime(status);
+  const runtimeState = projected.state;
+  const hasRuntime = runtimeState !== "unknown";
+  const generation = runtime?.observation_generation ?? null;
+  if (generation !== sampleGeneration) { samples = []; sampleGeneration = generation; }
+  lastStatusAt = status && Number.isFinite(detail?.statusObservedAt) ? detail.statusObservedAt : 0;
+  text("cockpit-runtime-freshness", lastStatusAt ? `Backend-Abruf ${new Date(lastStatusAt).toLocaleTimeString("de-DE")}${hasRuntime ? "" : " · Runtime unbekannt"}` : "Abrufzeit nicht ausgewiesen");
   text("cockpit-runtime-state",hasRuntime?display(runtimeState):UNKNOWN);
-  text("cockpit-tick",hasRuntime?number(system?.tick):UNKNOWN);text("cockpit-neurons",hasRuntime?number(system?.neurons):UNKNOWN);text("cockpit-spikes",hasRuntime?number(system?.spikes_last_tick):UNKNOWN);text("cockpit-hz",hasRuntime?number(runtime?.ticks_per_second):UNKNOWN);text("cockpit-dt",hasRuntime?number(runtime?.dt_ms??status?.parameters?.["simulation.dt_ms"]?.value):UNKNOWN);text("cockpit-mode",display(detail?.mode?.current_mode));
+  text("cockpit-tick",number(projected.tick));text("cockpit-neurons",hasRuntime?number(system?.neurons):UNKNOWN);text("cockpit-spikes",hasRuntime?number(system?.spikes_last_tick):UNKNOWN);text("cockpit-hz",hasRuntime?number(runtime?.ticks_per_second):UNKNOWN);text("cockpit-dt",hasRuntime?number(runtime?.dt_ms??status?.parameters?.["simulation.dt_ms"]?.value):UNKNOWN);text("cockpit-mode",display(detail?.mode?.current_mode));
   if(hasRuntime&&typeof system?.tick==="number"&&Number.isFinite(system.tick)&&typeof system.spikes_last_tick==="number"&&Number.isFinite(system.spikes_last_tick)){
     if(samples.length&&system.tick<samples[samples.length-1].tick)samples=[];
     if(!samples.length||system.tick!==samples[samples.length-1].tick)samples=[...samples,{tick:system.tick,spikes:system.spikes_last_tick}].slice(-30);
