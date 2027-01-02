@@ -8,6 +8,8 @@ import subprocess
 from pathlib import Path
 from typing import Any, NotRequired, TypedDict, cast
 
+from .current_release_projection import project_current_release
+
 _HEADING_RE = re.compile(r"^##\s+(.+?)\s*$")
 _DATED_TITLE_RE = re.compile(
     r"^(?P<date>\d{4}-\d{2}-\d{2})(?:\s+[\u2014-]\s*|\s+)(?P<title>.+)$"
@@ -77,8 +79,8 @@ def _parse_document(path: Path, source: str) -> list[TimelineEntry]:
             text = bullet.group("text").strip()
             if checked is not None:
                 done = checked.lower() == "x"
-            elif source in ("ROADMAP", "CHANGELOG"):
-                done = True  # narrative past-tense bullet = completed work
+            elif source == "CHANGELOG":
+                done = True  # Historical changelog entry, not an engineering/evidence verification.
             else:
                 done = None
             current_items.append({"text": text, "done": done})
@@ -118,16 +120,30 @@ def _release_entries(repo_root: Path) -> list[TimelineEntry]:
         title = str(data.get("title") or "Release")
         status = str(data.get("status") or "unknown")
         items: list[TimelineItem] = []
+        if path.name == "current.json":
+            data = project_current_release(data, repo_root / "research")
+            for key, done in (("completed", True), ("open", False)):
+                values = data.get(key)
+                if isinstance(values, list):
+                    items.extend(
+                        {"text": str(item), "done": done}
+                        for item in cast(list[object], values)
+                    )
         scope: object = data.get("scope")
         if isinstance(scope, list):
             items.extend(
-                {"text": str(item), "done": status == "released"}
+                {"text": str(item), "done": True if status == "released" else None}
                 for item in cast(list[object], scope)
             )
         for field in ("subtitle", "note"):
             field_value: object = data.get(field)
             if isinstance(field_value, str) and field_value:
-                items.append({"text": field_value, "done": status == "released"})
+                items.append(
+                    {
+                        "text": field_value,
+                        "done": True if status == "released" else None,
+                    }
+                )
         date: object = data.get("date")
         entries.append(
             {
@@ -228,7 +244,9 @@ def build_release_timeline(repo_root: Path) -> ReleaseTimeline:
                 )
                 if matching is None:
                     existing["items"].append(item.copy())
-                elif item["done"] is True:
+                elif item["done"] is False:
+                    matching["done"] = False  # Conflicting explicit open remains open.
+                elif item["done"] is True and matching["done"] is None:
                     matching["done"] = True
     sources.append(
         {

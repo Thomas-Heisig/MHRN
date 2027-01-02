@@ -667,16 +667,21 @@ function bindScientificWorkLinks() {
   });
 }
 
+let releaseTimelineLoading = false;
+let lastReleaseTimelineLoad = 0;
 async function loadReleaseTimeline() {
+  if (releaseTimelineLoading || document.hidden || Date.now()-lastReleaseTimelineLoad < 60000) return;
+  releaseTimelineLoading = true;
+  lastReleaseTimelineLoad = Date.now();
   try {
-    const response = await fetch('/api/releases/timeline', { cache: 'no-store' });
+    const response = await fetch('/api/releases/timeline', { cache: 'no-store', signal: AbortSignal.timeout(15000) });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const data = await response.json();
     renderReleaseTimeline(data.entries || [], data.sources || [], data.as_of);
   } catch (err) {
     const list = $('release-timeline-list');
     if (list) list.textContent = 'Release timeline unavailable.';
-  }
+  } finally { releaseTimelineLoading = false; }
 }
 
 /**

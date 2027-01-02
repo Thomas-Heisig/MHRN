@@ -53,3 +53,68 @@ def test_release_timeline_merges_same_milestone_and_keeps_checklist_state() -> N
         any(item["done"] is True for item in timeline_entry["items"])
         for timeline_entry in payload["entries"]
     )
+
+
+def test_timeline_explicit_open_and_unclassified_roadmap_are_not_done(
+    tmp_path: Path,
+) -> None:
+    roadmap = tmp_path / "docs" / "08-roadmap"
+    roadmap.mkdir(parents=True)
+    changelog = tmp_path / "docs" / "07-changelog"
+    changelog.mkdir(parents=True)
+    (roadmap / "TODO.md").write_text(
+        "## 2027-01-02 Milestone\n- [ ] Verify runtime\n- [x] Conflicting item\n",
+        encoding="utf-8",
+    )
+    (roadmap / "ROADMAP.md").write_text(
+        "## 2027-01-02 Milestone\n- Verify runtime\n- [ ] Conflicting item\n- Future narrative\n",
+        encoding="utf-8",
+    )
+    (changelog / "CHANGELOG.md").write_text(
+        "## 2027-01-02 Milestone\n- Verify runtime\n- Historical change\n",
+        encoding="utf-8",
+    )
+    entry = next(
+        e
+        for e in build_release_timeline(tmp_path)["entries"]
+        if e["title"] == "Milestone"
+    )
+    assert {i["text"]: i["done"] for i in entry["items"]} == {
+        "Verify runtime": False,
+        "Conflicting item": False,
+        "Future narrative": None,
+        "Historical change": True,
+    }
+
+
+def test_timeline_projected_current_release_keeps_open_and_scope_separate(
+    tmp_path: Path,
+) -> None:
+    import json
+
+    releases = tmp_path / "releases"
+    releases.mkdir()
+    record = {
+        "version": "0.7.0-alpha.1",
+        "title": "Candidate",
+        "status": "release_candidate",
+        "date": "2027-01-02",
+        "completed": ["Verified local item"],
+        "open": ["Keep open"],
+        "scope": ["Scope not automatically verified"],
+    }
+    current = releases / "current.json"
+    current.write_text(json.dumps(record), encoding="utf-8")
+    before = current.read_bytes()
+    entry = next(
+        e
+        for e in build_release_timeline(tmp_path)["entries"]
+        if e["title"].endswith("Candidate")
+    )
+    assert entry.get("phase") == "current"
+    assert {i["text"]: i["done"] for i in entry["items"]} == {
+        "Verified local item": True,
+        "Keep open": False,
+        "Scope not automatically verified": None,
+    }
+    assert current.read_bytes() == before
