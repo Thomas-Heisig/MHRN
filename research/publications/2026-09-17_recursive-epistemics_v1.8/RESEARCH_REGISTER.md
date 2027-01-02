@@ -2998,7 +2998,7 @@ Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry
 
 ## RQ-5D-002
 
-Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.yaml](../../registry/questions.yaml), JSON-Pointer `/15`.
+Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry/questions.yaml](../../registry/questions.yaml), JSON-Pointer `/15`.
 
 ```json
 {
@@ -3011,14 +3011,14 @@ Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questi
     "H-5D-002-A"
   ],
   "evidence": [],
-  "status": "open",
+  "status": "in_progress",
   "answer": {
-    "current": null,
-    "confidence": "none",
-    "limitations": null
+    "current": "Im sehr kleinen Propagationsaufbau kein Dimensionsunterschied: 18/18 lokale Arme (3 Seeds, 6 Bedingungen, 256 Ticks) je 3 Spikes, 3 aktivierte Neuronen, Tiefe 1. Alle 18 Spike-Sequenzen stimmen mit dem historischen Lauf überein.",
+    "confidence": "low",
+    "limitations": "Nur der getestete Drei-Neuronen-Aufbau; Dirty-Quellstände, keine allgemeine 5D-Überlegenheit oder Widerlegung, kein Lernen. Quellen: research/reports/rq-bounded-propagation-components-20270102/ANSWER-SOURCES.json."
   },
   "created": "2026-08-23",
-  "updated": "2026-08-23"
+  "updated": "2027-01-02"
 }
 ```
 
@@ -4453,7 +4453,7 @@ Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questi
 
 ## RQ-EVAL-001
 
-Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.empirical.yaml](../../registry/questions.empirical.yaml), JSON-Pointer `/0`.
+Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry/questions.empirical.yaml](../../registry/questions.empirical.yaml), JSON-Pointer `/0`.
 
 ```json
 {
@@ -4466,14 +4466,14 @@ Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questi
     "H-EVAL-001-A"
   ],
   "evidence": [],
-  "status": "open",
+  "status": "in_progress",
   "answer": {
-    "current": null,
-    "confidence": "none",
-    "limitations": "Protocol/data availability does not mean accepted EVID."
+    "current": "Bei 128 Neuronen/1.024 Synapsen unterscheiden sich die mittleren Ausgabe-Spikes lokal (2D/3D/4D/5D/6D/8D: 71,7/80/74,8/77/76,2/74,2; Zufall 69,6). Alle 130 Originalspuren nachgerechnet. 10/10 reine Dimensionslabel-Kontrollen identisch.",
+    "confidence": "low",
+    "limitations": "Deskriptiv 10 gepaarte Seeds, Dirty-Quellstände; 130/130 Graphhashes, aber nur 28/130 historische Spike-Trace-Hashes und 72/130 Ausgabeanzahlen gleich. Keine Replikations- oder 5D-Superioritätsbehauptung, Motive/Eingangsgrade nicht gematcht; 5D-Core-IDs bleiben unverändert, keine Lernmessung. Quellen: research/reports/rq-bounded-propagation-components-20270102/ANSWER-SOURCES.json."
   },
   "created": "2026-09-10",
-  "updated": "2026-09-10"
+  "updated": "2027-01-02"
 }
 ```
 
@@ -5587,7 +5587,7 @@ Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry
 
 ## RQ-MEM-002
 
-Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.behavior_memory.yaml](../../registry/questions.behavior_memory.yaml), JSON-Pointer `/0`.
+Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry/questions.behavior_memory.yaml](../../registry/questions.behavior_memory.yaml), JSON-Pointer `/0`.
 
 ```json
 {
@@ -5600,14 +5600,14 @@ Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questi
     "H-MEM-002-A"
   ],
   "evidence": [],
-  "status": "open",
+  "status": "in_progress",
   "answer": {
-    "current": null,
-    "confidence": "none",
-    "limitations": "Engineering implementation exists; no registered confirmatory run has been executed."
+    "current": "Die explizite MemoryStore-Komponente erzielt 72/72 korrekte verzögerte Abrufe (8 Ticks); read-off und write-off je 30/72, zeitlich gemischt 35/72. Alle zwölf Arm-Genauigkeiten aus gespeicherten Zählern nachgerechnet.",
+    "confidence": "low",
+    "limitations": "Drei Seeds; nur gespeicherte Aggregatwerte, keine einzelnen Entscheidungen/Originalspikes. Dirty-Quellstand, Engineering-Screen ohne SNN, keine native Gedächtnis- oder Lernbestätigung; kein registrierter konfirmatorischer Lauf. Quellen: research/reports/rq-bounded-propagation-components-20270102/ANSWER-SOURCES.json."
   },
   "created": "2026-09-10",
-  "updated": "2026-09-10"
+  "updated": "2027-01-02"
 }
 ```
 
@@ -6072,7 +6072,7 @@ Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questi
 
 ## RQ-REG-002
 
-Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.yaml](../../registry/questions.yaml), JSON-Pointer `/39`.
+Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry/questions.yaml](../../registry/questions.yaml), JSON-Pointer `/39`.
 
 ```json
 {
@@ -6086,14 +6086,14 @@ Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questi
     "H-REG-002-A"
   ],
   "evidence": [],
-  "status": "open",
+  "status": "in_progress",
   "answer": {
-    "current": null,
-    "confidence": "none",
-    "limitations": "Der Feedbackpfad muss als technische Intervention und nicht als Emotion interpretiert werden."
+    "current": "Regulation-on: Druckphase 5, Erholung 25 Spikes; off 15 bzw. 21. Verhältnis 5,0 statt 1,4, bei 20/20 Seeds je Arm identisch. 40 lokale und seedgleiche historische Aggregatfelder-Sätze stimmen überein.",
+    "confidence": "low",
+    "limitations": "Nur gespeicherte Phasenaggregate, keine Einzeltickspuren; Dirty-Quellstände. Quotient wird auch durch geringere Druckphase größer. Kein Nachweis stabilerer Dynamik oder allgemeiner Recovery. R1 abweichende Seeds separat, nicht gepaart. Feedback ist technische Intervention, keine Emotion. Quellen: research/reports/rq-bounded-propagation-components-20270102/ANSWER-SOURCES.json."
   },
   "created": "2026-09-05",
-  "updated": "2026-09-05"
+  "updated": "2027-01-02"
 }
 ```
 
@@ -7287,7 +7287,7 @@ Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questi
 
 ## RQ-WM-001
 
-Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.behavior_memory.yaml](../../registry/questions.behavior_memory.yaml), JSON-Pointer `/2`.
+Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry/questions.behavior_memory.yaml](../../registry/questions.behavior_memory.yaml), JSON-Pointer `/2`.
 
 ```json
 {
@@ -7300,13 +7300,13 @@ Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questi
     "H-WM-001-A"
   ],
   "evidence": [],
-  "status": "open",
+  "status": "in_progress",
   "answer": {
-    "current": null,
-    "confidence": "none",
-    "limitations": "The current predictor is observational and is not connected to action selection."
+    "current": "Kein Zusatznutzen gegenüber frozen: adaptive und frozen haben je 0 mittleren Fehler bei 72 berichteten Vorhersagen; Persistenz 0,75694. Adaptive ist prequential (held_out=false); no_model hat null ausgewertete Vorhersagen.",
+    "confidence": "low",
+    "limitations": "Drei Seeds, nur gespeicherte Armaggregate; keine einzelne Vorhersage erneut bewertet. Dirty-Quellstand; adaptiver Arm nicht held-out, Komponenten-Screen ohne SNN und ohne Rückwirkung auf Aktionswahl. Keine Generalisierungsbestätigung. Quellen: research/reports/rq-bounded-propagation-components-20270102/ANSWER-SOURCES.json."
   },
   "created": "2026-09-10",
-  "updated": "2026-09-10"
+  "updated": "2027-01-02"
 }
 ```
