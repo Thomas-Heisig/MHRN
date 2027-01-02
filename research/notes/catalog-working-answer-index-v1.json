@@ -53,6 +53,10 @@
     {
       "path": "reports/rq-hom001-bounded-native-scaling-20270102/ANSWER-SOURCES.json",
       "sha256": "aa988e0e4f4fc5e2232bc55850dd4f55863b21bf6e9c93763beaece86b9902fc"
+    },
+    {
+      "path": "reports/rq-bounded-four-components-20270102/ANSWER-SOURCES.json",
+      "sha256": "d2b0ef86ea661e355797ff1ad285b5d1214174121e066bfca7fd79208abdf119"
     }
   ]
 }

@@ -51,13 +51,13 @@
   hypotheses:
   - H-PROFILE-001-A
   evidence: []
-  status: open
+  status: in_progress
   answer:
-    current: null
-    confidence: none
-    limitations: Profile effects require preregistered controls and must not alter safety or scientific gates.
+    current: 'Im expliziten Profil-Komponenten-Screen unterscheiden sich die Auswahl-Digests: adaptiv 68/120 korrekt, low-exploration 67/120, high 53/120, shuffled 73/120. Adaptiv 120 berichtete Updates; je 3 Seeds. Kein Vorteil gegenüber Shuffle.'
+    confidence: low
+    limitations: 'Dirty Quellstand, nur gespeicherte Armaggregate und Auswahl-Digests, keine einzelnen Entscheidungen/Originalspikes. Deterministische Komponente ohne SNN, keine Persönlichkeit oder Aussage über Bewusstsein; keine externe Replikation. Quellen: research/reports/rq-bounded-four-components-20270102/ANSWER-SOURCES.json.'
   created: '2026-09-10'
-  updated: '2026-09-10'
+  updated: '2027-01-02'
 - id: RQ-S6-SEM-002
   domain: Memory
   question: Liefert die semantische Prototypkonsolidierung von MHRN gegenüber gleich budgetiertem Raw-Experience-Replay einen messbaren Vorteil bei der Reduktion katastrophalen Vergessens?
