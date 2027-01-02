@@ -3900,7 +3900,7 @@ Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questi
 
 ## RQ-CUDA-DET-001
 
-Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.acceleration.yaml](../../registry/questions.acceleration.yaml), JSON-Pointer `/0`.
+Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry/questions.acceleration.yaml](../../registry/questions.acceleration.yaml), JSON-Pointer `/0`.
 
 ```json
 {
@@ -3919,14 +3919,14 @@ Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questi
     "H-CUDA-DET-001-C"
   ],
   "evidence": [],
-  "status": "open",
+  "status": "in_progress",
   "answer": {
-    "current": null,
-    "confidence": "none",
-    "limitations": "Bestehende Playground-Hardwaretests sind Engineering Verification und werden nicht rückwirkend zu DATA oder EVID."
+    "current": "Ein begrenzter technischer Teilvertrag ist nachgewiesen: feste Graphen, eingefrorene Eingaben und explizite binary64-/Integer-Tags einschließlich Signed Zero lieferten auf CPU/RTX3060 in 500 Graphläufen und 1000 isolierten G_ADD-Aufrufen exakt gleiche Vergleichswerte. Ein unvollständiger früherer CUDA-Determinismusversuch bleibt offen; daraus folgt keine volle native SNN-Determinismusklasse.",
+    "confidence": "low",
+    "limitations": "Engineering Verification, keine neue DATA/EVID oder menschliche Review; keine formale mathematische Vollverifikation, native SNN-Lernparität, Performance- oder biologische Aussage. Fehlversuche erhalten, historische nicht verfügbare Gatter nicht rekonstruiert. Kein vollständiger RNG-, Scheduling-, Rekurrenz- oder Restore-Vertrag für native CUDA-Experimente nachgewiesen; H-CUDA-DET-001-A/B/C nicht adjudiziert. Bisherige Einschränkung: Bestehende Playground-Hardwaretests sind Engineering Verification und werden nicht rückwirkend zu DATA oder EVID. Quellen: research/reports/rq-bounded-gate-ir-20270102/ANSWER-SOURCES.json."
   },
   "created": "2026-09-28",
-  "updated": "2026-09-28"
+  "updated": "2027-01-02"
 }
 ```
 
@@ -5106,7 +5106,7 @@ Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questi
 
 ## RQ-GATE-IR-001
 
-Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.acceleration.yaml](../../registry/questions.acceleration.yaml), JSON-Pointer `/3`.
+Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry/questions.acceleration.yaml](../../registry/questions.acceleration.yaml), JSON-Pointer `/3`.
 
 ```json
 {
@@ -5123,14 +5123,14 @@ Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questi
     "H-GATE-IR-001-C"
   ],
   "evidence": [],
-  "status": "open",
+  "status": "in_progress",
   "answer": {
-    "current": null,
-    "confidence": "none",
-    "limitations": "Gate-IR ist derzeit eine Engineering-IR; formale Verifikation im mathematischen Sinn ist nicht etabliert."
+    "current": "Ja im eng geprüften Gate-IR-Referenzumfang: physische RTX 3060, G_ADD binary64 1000/1000; fünf aktuelle Graphen mit 14/44/110/149/181 Gattern je 100 Läufe × 12 Ticks, 597.600 numerische Signalwerte und ebenso viele Typ-Tags exakt CPU/GPU-gleich (0 Abweichungen). Gemeinsames Typ- und Signed-zero-Semantikformat ist entscheidend.",
+    "confidence": "low",
+    "limitations": "Engineering Verification, keine neue DATA/EVID oder menschliche Review; keine formale mathematische Vollverifikation, native SNN-Lernparität, Performance- oder biologische Aussage. Fehlversuche erhalten, historische nicht verfügbare Gatter nicht rekonstruiert. Bisherige Einschränkung: Gate-IR ist derzeit eine Engineering-IR; formale Verifikation im mathematischen Sinn ist nicht etabliert. Quellen: research/reports/rq-bounded-gate-ir-20270102/ANSWER-SOURCES.json."
   },
   "created": "2026-09-28",
-  "updated": "2026-09-28"
+  "updated": "2027-01-02"
 }
 ```
 

@@ -6037,7 +6037,7 @@
       "status": "open",
       "source_path": "research/registry/questions.acceleration.yaml",
       "source_pointer": "/13",
-      "source_sha256": "c7dae595016e848d4c7f3419e0ce975548e209ad74efc3748dce0faa121b2fce",
+      "source_sha256": "1cffe4d9241218d63a18312fbc68cd3586076afef05ae6b702ae126bebb19413",
       "source_object": {
         "id": "RQ-CPU-PAR-001",
         "domain": "CPU Deterministic Self-Parity",
@@ -6072,7 +6072,7 @@
       "status": "open",
       "source_path": "research/registry/questions.acceleration.yaml",
       "source_pointer": "/7",
-      "source_sha256": "c7dae595016e848d4c7f3419e0ce975548e209ad74efc3748dce0faa121b2fce",
+      "source_sha256": "1cffe4d9241218d63a18312fbc68cd3586076afef05ae6b702ae126bebb19413",
       "source_object": {
         "id": "RQ-CUDA-CL-001",
         "domain": "Closed-loop Backend Parity",
@@ -6106,10 +6106,10 @@
         "IV",
         "XI"
       ],
-      "status": "open",
+      "status": "in_progress",
       "source_path": "research/registry/questions.acceleration.yaml",
       "source_pointer": "/0",
-      "source_sha256": "c7dae595016e848d4c7f3419e0ce975548e209ad74efc3748dce0faa121b2fce",
+      "source_sha256": "1cffe4d9241218d63a18312fbc68cd3586076afef05ae6b702ae126bebb19413",
       "source_object": {
         "id": "RQ-CUDA-DET-001",
         "domain": "Deterministic Accelerated Execution",
@@ -6126,14 +6126,14 @@
           "H-CUDA-DET-001-C"
         ],
         "evidence": [],
-        "status": "open",
+        "status": "in_progress",
         "answer": {
-          "current": null,
-          "confidence": "none",
-          "limitations": "Bestehende Playground-Hardwaretests sind Engineering Verification und werden nicht rückwirkend zu DATA oder EVID."
+          "current": "Ein begrenzter technischer Teilvertrag ist nachgewiesen: feste Graphen, eingefrorene Eingaben und explizite binary64-/Integer-Tags einschließlich Signed Zero lieferten auf CPU/RTX3060 in 500 Graphläufen und 1000 isolierten G_ADD-Aufrufen exakt gleiche Vergleichswerte. Ein unvollständiger früherer CUDA-Determinismusversuch bleibt offen; daraus folgt keine volle native SNN-Determinismusklasse.",
+          "confidence": "low",
+          "limitations": "Engineering Verification, keine neue DATA/EVID oder menschliche Review; keine formale mathematische Vollverifikation, native SNN-Lernparität, Performance- oder biologische Aussage. Fehlversuche erhalten, historische nicht verfügbare Gatter nicht rekonstruiert. Kein vollständiger RNG-, Scheduling-, Rekurrenz- oder Restore-Vertrag für native CUDA-Experimente nachgewiesen; H-CUDA-DET-001-A/B/C nicht adjudiziert. Bisherige Einschränkung: Bestehende Playground-Hardwaretests sind Engineering Verification und werden nicht rückwirkend zu DATA oder EVID. Quellen: research/reports/rq-bounded-gate-ir-20270102/ANSWER-SOURCES.json."
         },
         "created": "2026-09-28",
-        "updated": "2026-09-28"
+        "updated": "2027-01-02"
       }
     },
     {
@@ -6150,7 +6150,7 @@
       "status": "open",
       "source_path": "research/registry/questions.acceleration.yaml",
       "source_pointer": "/1",
-      "source_sha256": "c7dae595016e848d4c7f3419e0ce975548e209ad74efc3748dce0faa121b2fce",
+      "source_sha256": "1cffe4d9241218d63a18312fbc68cd3586076afef05ae6b702ae126bebb19413",
       "source_object": {
         "id": "RQ-CUDA-PAR-001",
         "domain": "Backend Parity",
@@ -6191,7 +6191,7 @@
       "status": "open",
       "source_path": "research/registry/questions.acceleration.yaml",
       "source_pointer": "/9",
-      "source_sha256": "c7dae595016e848d4c7f3419e0ce975548e209ad74efc3748dce0faa121b2fce",
+      "source_sha256": "1cffe4d9241218d63a18312fbc68cd3586076afef05ae6b702ae126bebb19413",
       "source_object": {
         "id": "RQ-CUDA-PAR-002",
         "domain": "Cross-Backend Verification Methodology",
@@ -6229,7 +6229,7 @@
       "status": "open",
       "source_path": "research/registry/questions.acceleration.yaml",
       "source_pointer": "/2",
-      "source_sha256": "c7dae595016e848d4c7f3419e0ce975548e209ad74efc3748dce0faa121b2fce",
+      "source_sha256": "1cffe4d9241218d63a18312fbc68cd3586076afef05ae6b702ae126bebb19413",
       "source_object": {
         "id": "RQ-CUDA-SCALE-001",
         "domain": "Computational Scaling",
@@ -6268,7 +6268,7 @@
       "status": "open",
       "source_path": "research/registry/questions.acceleration.yaml",
       "source_pointer": "/6",
-      "source_sha256": "c7dae595016e848d4c7f3419e0ce975548e209ad74efc3748dce0faa121b2fce",
+      "source_sha256": "1cffe4d9241218d63a18312fbc68cd3586076afef05ae6b702ae126bebb19413",
       "source_object": {
         "id": "RQ-CUDA-STRUCT-001",
         "domain": "Structural Plasticity",
@@ -7089,7 +7089,7 @@
       "status": "open",
       "source_path": "research/registry/questions.acceleration.yaml",
       "source_pointer": "/10",
-      "source_sha256": "c7dae595016e848d4c7f3419e0ce975548e209ad74efc3748dce0faa121b2fce",
+      "source_sha256": "1cffe4d9241218d63a18312fbc68cd3586076afef05ae6b702ae126bebb19413",
       "source_object": {
         "id": "RQ-FE-001",
         "domain": "Frozen Environment Verification",
@@ -7717,10 +7717,10 @@
         "IV",
         "XI"
       ],
-      "status": "open",
+      "status": "in_progress",
       "source_path": "research/registry/questions.acceleration.yaml",
       "source_pointer": "/3",
-      "source_sha256": "c7dae595016e848d4c7f3419e0ce975548e209ad74efc3748dce0faa121b2fce",
+      "source_sha256": "1cffe4d9241218d63a18312fbc68cd3586076afef05ae6b702ae126bebb19413",
       "source_object": {
         "id": "RQ-GATE-IR-001",
         "domain": "Executable Semantics",
@@ -7735,14 +7735,14 @@
           "H-GATE-IR-001-C"
         ],
         "evidence": [],
-        "status": "open",
+        "status": "in_progress",
         "answer": {
-          "current": null,
-          "confidence": "none",
-          "limitations": "Gate-IR ist derzeit eine Engineering-IR; formale Verifikation im mathematischen Sinn ist nicht etabliert."
+          "current": "Ja im eng geprüften Gate-IR-Referenzumfang: physische RTX 3060, G_ADD binary64 1000/1000; fünf aktuelle Graphen mit 14/44/110/149/181 Gattern je 100 Läufe × 12 Ticks, 597.600 numerische Signalwerte und ebenso viele Typ-Tags exakt CPU/GPU-gleich (0 Abweichungen). Gemeinsames Typ- und Signed-zero-Semantikformat ist entscheidend.",
+          "confidence": "low",
+          "limitations": "Engineering Verification, keine neue DATA/EVID oder menschliche Review; keine formale mathematische Vollverifikation, native SNN-Lernparität, Performance- oder biologische Aussage. Fehlversuche erhalten, historische nicht verfügbare Gatter nicht rekonstruiert. Bisherige Einschränkung: Gate-IR ist derzeit eine Engineering-IR; formale Verifikation im mathematischen Sinn ist nicht etabliert. Quellen: research/reports/rq-bounded-gate-ir-20270102/ANSWER-SOURCES.json."
         },
         "created": "2026-09-28",
-        "updated": "2026-09-28"
+        "updated": "2027-01-02"
       }
     },
     {
@@ -8148,7 +8148,7 @@
       "status": "open",
       "source_path": "research/registry/questions.acceleration.yaml",
       "source_pointer": "/12",
-      "source_sha256": "c7dae595016e848d4c7f3419e0ce975548e209ad74efc3748dce0faa121b2fce",
+      "source_sha256": "1cffe4d9241218d63a18312fbc68cd3586076afef05ae6b702ae126bebb19413",
       "source_object": {
         "id": "RQ-LEARN-SEM-001",
         "domain": "Cross-Backend Learning Semantics",
@@ -8723,7 +8723,7 @@
       "status": "open",
       "source_path": "research/registry/questions.acceleration.yaml",
       "source_pointer": "/5",
-      "source_sha256": "c7dae595016e848d4c7f3419e0ce975548e209ad74efc3748dce0faa121b2fce",
+      "source_sha256": "1cffe4d9241218d63a18312fbc68cd3586076afef05ae6b702ae126bebb19413",
       "source_object": {
         "id": "RQ-PAN-GPU-001",
         "domain": "PAN Cross-Backend Execution",
@@ -8762,7 +8762,7 @@
       "status": "open",
       "source_path": "research/registry/questions.acceleration.yaml",
       "source_pointer": "/4",
-      "source_sha256": "c7dae595016e848d4c7f3419e0ce975548e209ad74efc3748dce0faa121b2fce",
+      "source_sha256": "1cffe4d9241218d63a18312fbc68cd3586076afef05ae6b702ae126bebb19413",
       "source_object": {
         "id": "RQ-PAN-SEM-001",
         "domain": "PAN Semantics",
@@ -9600,7 +9600,7 @@
       "status": "open",
       "source_path": "research/registry/questions.acceleration.yaml",
       "source_pointer": "/8",
-      "source_sha256": "c7dae595016e848d4c7f3419e0ce975548e209ad74efc3748dce0faa121b2fce",
+      "source_sha256": "1cffe4d9241218d63a18312fbc68cd3586076afef05ae6b702ae126bebb19413",
       "source_object": {
         "id": "RQ-SIM-INTEROP-001",
         "domain": "Simulator Interoperability",
@@ -10124,7 +10124,7 @@
       "status": "open",
       "source_path": "research/registry/questions.acceleration.yaml",
       "source_pointer": "/11",
-      "source_sha256": "c7dae595016e848d4c7f3419e0ce975548e209ad74efc3748dce0faa121b2fce",
+      "source_sha256": "1cffe4d9241218d63a18312fbc68cd3586076afef05ae6b702ae126bebb19413",
       "source_object": {
         "id": "RQ-STRUCT-APPROVAL-001",
         "domain": "Governed Structural Plasticity",
