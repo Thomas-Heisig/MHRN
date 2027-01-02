@@ -433,3 +433,35 @@ Stimberg, M.; Goodman, D. F. M.; Nowotny, T. (2020). Brian2GeNN: accelerating sp
 Quellentyp: Primärliteratur  
 Originalquelle: https://www.nature.com/articles/s41598-019-54957-7  
 Prüfumfang: primary_metadata_and_abstract_checked; geprüft am 2027-01-01. Measured benchmark hardware and precision differences; no direct MHRN speed claim.
+
+<a id="ref-SCHUENEMANNERNST2023"></a>
+
+Schünemann, M., & Ernst, U. (2023). Routing by spontaneous synchronization [Preprint]. arXiv:2305.13914. https://doi.org/10.48550/arXiv.2305.13914
+
+Quellentyp: arXiv-Preprint  
+Originalquelle: https://arxiv.org/abs/2305.13914  
+Prüfumfang: primary_metadata_and_abstract_checked; geprüft am 2027-01-02. arXiv v1 abstract and metadata checked. Analytic model of selective routing by disinhibition and transient synchronous spike assemblies without synaptic-weight changes; not independently replicated in MHRN; no peer-review claim for this preprint.
+
+<a id="ref-SCHUENEMANNKESSEBOEHMERERNST2026"></a>
+
+Schünemann, M., Kesseböhmer, M., & Ernst, U. (2026). Avalanche assemblies in arbitrary connection topologies. Physical Review E, 114, 034414. https://doi.org/10.1103/nl7d-16n8
+
+Quellentyp: Primärliteratur – Zeitschriftenartikel  
+Originalquelle: https://pubmed.ncbi.nlm.nih.gov/42888815/  
+Prüfumfang: primary_metadata_and_abstract_checked; geprüft am 2027-01-02. Publisher search record and PubMed indexed primary abstract checked. Analytic distribution for subsets activated in avalanches under arbitrary nonnegative coupling matrices of the model. Do not extend to signed inhibitory networks, learning or dimensional superiority without a distinct derivation and tests.
+
+<a id="ref-TOMENERNST2019"></a>
+
+Tomen, N., & Ernst, U. (2019). The role of criticality in flexible visual information processing. In N. Tomen, J. M. Herrmann, & U. Ernst (Eds.), The functional role of critical dynamics in neural systems (pp. 233–264). Springer. https://doi.org/10.1007/978-3-030-20965-0_12
+
+Quellentyp: Wissenschaftliches Buchkapitel  
+Originalquelle: https://link.springer.com/chapter/10.1007/978-3-030-20965-0_12  
+Prüfumfang: primary_metadata_and_abstract_checked; geprüft am 2027-01-02. Publisher metadata and abstract checked; full chapter not obtained. Two model scenarios, figure-ground segregation and selective-attention object discrimination, motivate stimulus- and task-conditioned criticality comparisons only.
+
+<a id="ref-RAZAVIGHAHFAROKHI2024"></a>
+
+Razavi-Ghahfarokhi, F. (2024). FlexiTron: Development, optimization and evaluation of a flexible artificial neural network [Thesis]. University of Bremen. https://www.uni-bremen.de/en/computational-neurophysics-1/publications
+
+Quellentyp: Hochschulschrift – bibliografische Angabe  
+Originalquelle: https://www.uni-bremen.de/en/computational-neurophysics-1/publications  
+Prüfumfang: primary_metadata_checked; geprüft am 2027-01-02. Institutional publication list confirms author initial, title and date; thesis text, degree and DOI not verified. Related lab project description separately checked. Cite thesis only as a bibliographic lead, not for quantitative results or implementation details.
