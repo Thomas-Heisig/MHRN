@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "kind": "BOUNDED_RQ_ANSWER_SYNTHESIS_NOT_NEW_EVID",
+  "source_commit_before_answers": "64ed2b67a5d3a541d251d21d84881eb6be96b6a7",
+  "answers": [
+    {
+      "rq": "RQ-REPL-001",
+      "answer": "Begrenzt für Rekurrenz: 240 gespeicherte 256-Tick-Arme aus sechs Serien, 60 verschiedene Seeds/120 Seed-Bedingungs-Paare. Je Bedingung identische Spike-Folge (3 vs 33 Spikes, 0 vs 10 Rückkehrspikes), je 60 Anfangsdigests. Zwei clean deklarierte Serien nutzen dieselben 20 Seeds. Learning-Effekt nicht repliziert.",
+      "limit": "Fixe Drei-Neuronen-Kette/Ring, nicht 240 unabhängige Initialisierungen. Vier Quellen dirty; zwei clean deklarierte Quellen und Code geprüft, keine extern unabhängigen Autoren. Digests können RNG enthalten; keine separat nachgewiesene unterschiedliche physische Initialisierung. GEN0021 Original-Rohdatei lokal fehlt, nur Aggregate 3 vs 33; kein Lernarm im Replikationsprotokoll. Kein EVID. Quellen: research/reports/rq-repl001-bounded-historical-20270102/ANSWER-SOURCES.json.",
+      "basis": "ai_verified_data_human_review_pending",
+      "source_files": [
+        {
+          "path": "research/reports/rq-repl001-bounded-historical-20270102/RQ-REPL001-HISTORICAL-RAW-RECOUNT-20270102.json",
+          "sha256": "4a9c91480941c3e0c53d2ab1d0c459de7c2094625e456b9251e632d9297b870d"
+        },
+        {
+          "path": "research/reports/rq-repl001-bounded-historical-20270102/source-followup-f9ed3c21.py",
+          "sha256": "38ce34fea75bb0d5ccdd66504bcea067ee1ad4eabab90f2aec8a87a92f7fb883"
+        },
+        {
+          "path": "research/reports/rq-repl001-bounded-historical-20270102/source-followup-531f1233.py",
+          "sha256": "f670a86f24506db59b8c6aa8f0b405571caad094e7566e099346e5055e51095d"
+        },
+        {
+          "path": "research/experiments/EXP-GEN-0021/manifest.json",
+          "sha256": "afae2845f0a09ab0867c12dbcf14d4a2cc8c5a7d7db492eaa269bb7ef51492ed"
+        },
+        {
+          "path": "research/experiments/EXP-GEN-0021/analysis/statistics.json",
+          "sha256": "6c244f9471a424462ae52ae09ff7fe74cbe19886cc2823f7f09836d07ea995ce"
+        },
+        {
+          "path": "research/experiments/EXP-EMP-20260910/003-independent_replication_v1/manifest.json",
+          "sha256": "4b3c1946bd34f0a13cabc7ded703895fbca376cca44194d5ae5c245ee67d013e"
+        },
+        {
+          "path": "research/experiments/EXP-EMP-20260913-A3/003-independent_replication_v1/manifest.json",
+          "sha256": "4befad9667ffd3f92f938210fe21e84c482c86ffbcd7b9888c4bf1f4296c38e7"
+        }
+      ]
+    }
+  ],
+  "evidence_promoted": false
+}
