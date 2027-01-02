@@ -448,3 +448,23 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 1024, height: 768
     expect(metrics.footerVisible).toBe(true);
   });
 }
+
+
+test("large registry is bounded, searchable, and retains the canonical file link", async ({page}) => {
+  const docs=Array.from({length:24000},(_,i)=>({name:`doc-${String(i).padStart(5,"0")}.md`,path:`registry/doc-${String(i).padStart(5,"0")}.md`,kind:"registry"}));
+  await openDashboard(page);
+  await page.route("**/api/research/documents",route=>route.fulfill({json:{documents:docs}}));
+  await page.route("**/api/research/reports",route=>route.fulfill({json:{reports:[]}}));
+  await page.route("**/api/research/ai-reports",route=>route.fulfill({json:{reports:[]}}));
+  await selectRoute(page,"old","science-registry");
+  const list=page.locator("#research-documents-list");
+  await expect(list.locator("article.research-item")).toHaveCount(100);
+  await expect(list.getByRole("status")).toContainText("24.000");
+  await list.getByRole("button",{name:"Nächste",exact:true}).click();
+  await expect(list.getByRole("status")).toContainText("101–200");
+  await page.locator("#registry-search").fill("doc-23999");
+  await expect(list.locator("article.research-item")).toHaveCount(1);
+  await expect(list.locator("[data-research-path]")).toHaveAttribute("data-research-path","registry/doc-23999.md");
+  await page.locator("#registry-search").fill("");
+  await expect(list.locator("article.research-item")).toHaveCount(100);
+});
