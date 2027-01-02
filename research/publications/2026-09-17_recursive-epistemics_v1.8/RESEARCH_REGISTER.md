@@ -4770,7 +4770,7 @@ Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry
 
 ## RQ-FLUT-005
 
-Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.design-20270102.yaml](../../registry/questions.design-20270102.yaml), JSON-Pointer `/4`.
+Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry/questions.design-20270102.yaml](../../registry/questions.design-20270102.yaml), JSON-Pointer `/4`.
 
 ```json
 {
@@ -4781,11 +4781,11 @@ Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questi
   "literature": [],
   "hypotheses": [],
   "evidence": [],
-  "status": "open",
+  "status": "in_progress",
   "answer": {
-    "current": null,
-    "confidence": "none",
-    "limitations": "Design proposal only; protocol, falsification threshold, analysis and execution remain to be frozen independently."
+    "current": "FLUT003: lokale vorzeichenbehaftete Kreditänderung exakt nachgerechnet, doch alte Bindungen bleiben nach Belohnungsumkehr 4/4 aktiv. 72/72 in-window Umkehrkriterien nicht erfüllt; Negativkredit bewirkt nicht automatisch Rücknahme der Promotion.",
+    "confidence": "low",
+    "limitations": "504 CPU-Referenzarme, 12 Seeds, 76.608 Episoden; signed vs positive-only, Häufigkeit, Shuffle, keine Rückmeldung und externer Fehler-Proxy. Keine Prüfung von Hemmung, anti-Hebbian, Omission oder nativer SNN-Lernregel; kein Human Review oder EVID. Quellen: research/reports/rq-flut003-reference-boundary-20270102/ANSWER-SOURCES.json."
   },
   "created": "2027-01-02",
   "updated": "2027-01-02"
@@ -4842,7 +4842,7 @@ Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questi
 
 ## RQ-FLUT-008
 
-Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.design-20270102.yaml](../../registry/questions.design-20270102.yaml), JSON-Pointer `/7`.
+Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry/questions.design-20270102.yaml](../../registry/questions.design-20270102.yaml), JSON-Pointer `/7`.
 
 ```json
 {
@@ -4853,11 +4853,11 @@ Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questi
   "literature": [],
   "hypotheses": [],
   "evidence": [],
-  "status": "open",
+  "status": "in_progress",
   "answer": {
-    "current": null,
-    "confidence": "none",
-    "limitations": "Design proposal only; protocol, falsification threshold, analysis and execution remain to be frozen independently."
+    "current": "FLUT003: zielgerichteter signierter Reward und extern vorgegebener Fehler-Proxy fördern zunächst 4/4 richtige, 0/4 falsche Bindungen. Positive-only identisch; nach Umkehr bei beiden 4/4 alte und 4/4 neue aktiv. Kein kausaler Funktionsvorteil negativen Kredits für Umkehr belegt.",
+    "confidence": "low",
+    "limitations": "Proxy ist externer normalisierter Fehlerwert, nicht endogene Vorhersage. Shuffled/frequency/no-feedback separat; kein realer Umweltfeedback-/Omission- oder SNN-Nachweis, kein Human Review oder EVID. Quellen: research/reports/rq-flut003-reference-boundary-20270102/ANSWER-SOURCES.json."
   },
   "created": "2027-01-02",
   "updated": "2027-01-02"
@@ -4866,7 +4866,7 @@ Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questi
 
 ## RQ-FLUT-009
 
-Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.design-20270102.yaml](../../registry/questions.design-20270102.yaml), JSON-Pointer `/8`.
+Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry/questions.design-20270102.yaml](../../registry/questions.design-20270102.yaml), JSON-Pointer `/8`.
 
 ```json
 {
@@ -4877,11 +4877,11 @@ Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questi
   "literature": [],
   "hypotheses": [],
   "evidence": [],
-  "status": "open",
+  "status": "in_progress",
   "answer": {
-    "current": null,
-    "confidence": "none",
-    "limitations": "Design proposal only; protocol, falsification threshold, analysis and execution remain to be frozen independently."
+    "current": "FLUT003: Reward erreicht exakt lokale untere Prototypen und gleichzeitig aktive Bindung, logische Delays 1/5/20/50/100/200; bei 201 kein Delta und keine Promotion (12/12). Nach Umkehr behalten alle in-window Seeds alte Bindungen.",
+    "confidence": "low",
+    "limitations": "Logisches Delay-Argument, keine asynchrone Transportmessung; alle Kreditwerte unabhängig rekonstruiert. Keine TD/Lambda, beliebig tiefe Hierarchie, selektive Retention unbeteiligter Bindungen, CUDA, Review oder EVID. Quellen: research/reports/rq-flut003-reference-boundary-20270102/ANSWER-SOURCES.json."
   },
   "created": "2027-01-02",
   "updated": "2027-01-02"
@@ -4890,7 +4890,7 @@ Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questi
 
 ## RQ-FLUT-010
 
-Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.design-20270102.yaml](../../registry/questions.design-20270102.yaml), JSON-Pointer `/9`.
+Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry/questions.design-20270102.yaml](../../registry/questions.design-20270102.yaml), JSON-Pointer `/9`.
 
 ```json
 {
@@ -4901,11 +4901,11 @@ Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questi
   "literature": [],
   "hypotheses": [],
   "evidence": [],
-  "status": "open",
+  "status": "in_progress",
   "answer": {
-    "current": null,
-    "confidence": "none",
-    "limitations": "Design proposal only; protocol, falsification threshold, analysis and execution remain to be frozen independently."
+    "current": "FLUT003: bei frequenzgleichen Paaren signierte Rückmeldung in Phase 1 4/4 relevante und 0/4 falsche Promotion; frequency-only 4/4 + 4/4. Nach Umkehr beide 4/4 + 4/4, also fehlende reversible Bindungsselektion.",
+    "confidence": "low",
+    "limitations": "Nur simultane, synthetische paarweise Koaktivierung in CPU-Referenz; kein autonomes Verständnis, Zeit-Shuffle der Inputs, Sparse-Attention, native SNN, externe Replikation, Human Review oder EVID. Quellen: research/reports/rq-flut003-reference-boundary-20270102/ANSWER-SOURCES.json."
   },
   "created": "2027-01-02",
   "updated": "2027-01-02"
@@ -5387,9 +5387,9 @@ Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry
   "evidence": [],
   "status": "in_progress",
   "answer": {
-    "current": "Drei native CPU-Versuche (20 Hz): HOM001 32 Zellen -76,62/60,89 %, HOM002 128 -74,83/59,86 %, HOM003 128 rekurrent -73,00/58,91 % Zielfehler vs fixed/yoked. V8 Metadaten-Gain XOR 1.728/1.728; V9 Spike-Pufferung 1.692/1.728, Output-Grenze bei einem Seed.",
+    "current": "Drei native CPU-Versuche (20 Hz): HOM001 32 Zellen -76,62/60,89 %, HOM002 128 -74,83/59,86 %, HOM003 128 rekurrent -73,00/58,91 % Zielfehler vs fixed/yoked. V10 beobachtete Spikes und Gain ausstehender nativer Ereignisse: XOR 1.728/1.728 ohne Replay innerhalb der Episode.",
     "confidence": "low",
-    "limitations": "HOM001-003 kleine separate Rate-Control-Netze. V9 Gain aus tatsächlich beobachteten Sensor-Spikes, nicht vorgegebener Maske, aber explizite Regel mit frischem Replay; keine endogene oder kontinuierliche Selbstregelung. Ursache Ausgabestille nicht getestet. Kein Nachweis autonomer Aktivität, CUDA, Replikation, Review oder EVID. Quellen: research/reports/rq-hom-v9-boundary-20270102/ANSWER-SOURCES.json."
+    "limitations": "HOM001-003 kleine separate Rate-Control-Netze. V10 expliziter kausaler In-Episoden-Gain, kein gelernter oder intrinsischer Regler, keine episodenübergreifend autonome Aktivität. V9 negativer Einzelbefund bleibt erhalten. Kein CUDA, externe Replikation, Review oder EVID. Quellen: research/reports/rq-hom-v10-boundary-20270102/ANSWER-SOURCES.json."
   },
   "created": "2026-08-23",
   "updated": "2027-01-02"
@@ -5523,9 +5523,9 @@ Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry
   "evidence": [],
   "status": "in_progress",
   "answer": {
-    "current": "V4a AND/OR/XOR 576/576 A/B, V8 bekanntes Ausfallprofil 1.728/1.728. V9 tatsächliche Sensor-Spikes und Replay: 1.692/1.728 (97,92 %), 11/12 Seeds perfekt, Seed43108 36/48 je A/B/C. Signifikante Worst-split-Vorteile, aber primäre Robustheitsschwelle A/B nicht erfüllt.",
+    "current": "V4a AND/OR/XOR 576/576 A/B; V8 mit Ausfallprofil 1.728/1.728, V9 mit Spike-Replay 1.692/1.728 (negativer Verbund). V10 mit vorher beobachteten nativen Spikes und zeitlich ausstehenden Ereignissen: 1.728/1.728 XOR, 12/12 Seeds, alle vorab festgelegten Kriterien erfüllt.",
     "confidence": "low",
-    "limitations": "V9 kausal beobachtete 75.264 Input-/Replay-Paare exakt, expliziter Gain, vorstrukturierte Merkmale und Reward. 36 falsche 01-Fälle ausschließlich Output-Stille trotz Hidden-Aktivität; Ursache nicht kausal getestet. V8 positive und vorige negative Ergebnisse getrennt erhalten. Kein kontinuierliches oder autonomes Lernen, CUDA, Human Review, neuer EVID oder externe Replikation. Quellen: research/reports/rq-logic-v9-bounded-20270102/ANSWER-SOURCES.json."
+    "limitations": "V10 ein durchgehender nativer 15-Tick-Lauf je Episode, 75.264 Signaltransaktionen; kein Replay innerhalb der Episode, explizite Gain-Regel und entworfene Merkmale, externer Reward. Kein autonomes Gatter, gelernte Gain-Regel, durchgehender Zustand über Episoden, beliebige Topologie, CUDA, Human Review, neuer EVID oder externe Replikation. Quellen: research/reports/rq-logic-v10-bounded-20270102/ANSWER-SOURCES.json."
   },
   "created": "2027-01-02",
   "updated": "2027-01-02"
@@ -5550,9 +5550,9 @@ Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry
   "evidence": [],
   "status": "in_progress",
   "answer": {
-    "current": "V2 Ausgabekanten-Plastizität positiv, Tie-Penalty allein ohne Vorteil, V5 Aktivitäts-Credit ohne Vorteil. V8 Gain+Reward 1.728/1.728. V9 beobachtete Spikes 1.692/1.728, 36 Ausgabefehler trotz Hidden-Feature, Negativkontrollen 0/1.728. Robuste Credit-Allokation offen.",
+    "current": "V2 Ausgabekanten-Plastizität positiv, Tie-Penalty allein ohne Vorteil, V5 Aktivitäts-Credit ohne Vorteil. V10 kontinuierliche Signal-Gain-Regel plus native Output-Rewards: 1.728/1.728, drei Negativkontrollen je 0/1.728. V9 36 Stille-Fehler, nicht revidiert.",
     "confidence": "low",
-    "limitations": "V9 kein isolierter Creditvergleich; prospektive Readout-Rekrutierung separat prüfen. Kein Vorwurf einer bestimmten Lernregel ohne Kausalintervention; kein autonomes System, CUDA, Human Review oder EVID. Quellen: research/reports/rq-logic-v9-bounded-20270102/ANSWER-SOURCES.json."
+    "limitations": "V10 kein isolierter Creditvergleich und keine gelernte Gain-Regel; engineered XOR-Netz, 895.162 native Updates exakt nachgerechnet. Kein autonomes System, CUDA, Human Review oder EVID. Quellen: research/reports/rq-logic-v10-bounded-20270102/ANSWER-SOURCES.json."
   },
   "created": "2027-01-02",
   "updated": "2027-01-02"
