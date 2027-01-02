@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "C:\Users\T_hei\MHRN-Alpha7-Git-QA-20270101\overnight-qa-20270101\d01v4c2-local-queue-repaired.py", line 34, in <module>
+    current=env['PYTHONPATH'];env['PYTHONPATH']=str(q/'lint-tooling');execute('v4c2-'+name,['-m',module,*args],900);env['PYTHONPATH']=current
+                                                                      ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\T_hei\MHRN-Alpha7-Git-QA-20270101\overnight-qa-20270101\d01v4c2-local-queue-repaired.py", line 13, in execute
+    if result.returncode:raise RuntimeError(f'{name} exit={result.returncode}')
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: v4c2-pyright exit=1

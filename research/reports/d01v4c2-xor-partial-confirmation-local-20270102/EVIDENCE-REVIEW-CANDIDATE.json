@@ -1,0 +1,15 @@
+{
+  "all_primary_requirements_met": false,
+  "analysis_sha256": "b24b31ffe4a4f2fe0d0c41c87718555436a40b5540ac8db72b3de9192d3efa09",
+  "evidence_id": null,
+  "evidence_promoted": false,
+  "experiment_id": "EXP-LOCAL-D01V4C2-LEARNING-20270102",
+  "freeze_sha256": "fa19a96752e900a7d82b5d9c43eaa5c595f821a93c19e1fb72b1ff242b6338a0",
+  "kind": "LOCAL_EVIDENCE_REVIEW_CANDIDATE_NOT_EVID",
+  "original_positive_control": true,
+  "predeclared_partial_threshold_failure_seed": 41801,
+  "recount_sha256": "3cfe7a4e15249a292287346990eccd4d5691ac42223817cf53aa1076675e916b",
+  "review_state": "AI_TECHNICAL_VERIFIED_HUMAN_REVIEW_PENDING",
+  "scope": "negative robustness composite, high aggregate scoped accuracy not sufficient",
+  "source_commit": "dc27fb4c48de1d805cc61c5503ee596e0d3b6e2a"
+}

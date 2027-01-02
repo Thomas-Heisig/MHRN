@@ -1,0 +1,278 @@
+{
+  "schema": "MHRN_D01_V4C2_NATIVE_XOR_PARTIAL_CONFIRMATION",
+  "classification": "LOCAL_DATA_CANDIDATE_NOT_EVID",
+  "complete_arms": 180,
+  "primary_numeric_thresholds": false,
+  "original_positive_control_thresholds": true,
+  "primary_holm_p": {
+    "learning-off": 0.0009765625,
+    "random-label": 0.0009765625,
+    "yoked": 0.0009765625,
+    "zero": 0.0009765625
+  },
+  "primary_seed_differences": {
+    "learning-off": [
+      36,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48
+    ],
+    "zero": [
+      36,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48
+    ],
+    "yoked": [
+      36,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48
+    ],
+    "random-label": [
+      36,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48
+    ]
+  },
+  "all_primary_requirements_met": false,
+  "groups": {
+    "original": {
+      "A": {
+        "learn": {
+          "correct": 576,
+          "covered": 576,
+          "silent": 0,
+          "trials": 576
+        },
+        "learning-off": {
+          "correct": 0,
+          "covered": 0,
+          "silent": 576,
+          "trials": 576
+        },
+        "zero": {
+          "correct": 0,
+          "covered": 0,
+          "silent": 576,
+          "trials": 576
+        },
+        "yoked": {
+          "correct": 0,
+          "covered": 0,
+          "silent": 0,
+          "trials": 576
+        },
+        "random-label": {
+          "correct": 0,
+          "covered": 0,
+          "silent": 576,
+          "trials": 576
+        }
+      },
+      "B": {
+        "learn": {
+          "correct": 576,
+          "covered": 576,
+          "silent": 0,
+          "trials": 576
+        },
+        "learning-off": {
+          "correct": 0,
+          "covered": 0,
+          "silent": 576,
+          "trials": 576
+        },
+        "zero": {
+          "correct": 0,
+          "covered": 0,
+          "silent": 576,
+          "trials": 576
+        },
+        "yoked": {
+          "correct": 0,
+          "covered": 0,
+          "silent": 0,
+          "trials": 576
+        },
+        "random-label": {
+          "correct": 0,
+          "covered": 0,
+          "silent": 576,
+          "trials": 576
+        }
+      }
+    },
+    "partial-1": {
+      "A": {
+        "learn": {
+          "correct": 564,
+          "covered": 564,
+          "silent": 12,
+          "trials": 576
+        },
+        "learning-off": {
+          "correct": 0,
+          "covered": 0,
+          "silent": 576,
+          "trials": 576
+        },
+        "zero": {
+          "correct": 0,
+          "covered": 0,
+          "silent": 576,
+          "trials": 576
+        },
+        "yoked": {
+          "correct": 0,
+          "covered": 12,
+          "silent": 0,
+          "trials": 576
+        },
+        "random-label": {
+          "correct": 0,
+          "covered": 0,
+          "silent": 576,
+          "trials": 576
+        }
+      },
+      "B": {
+        "learn": {
+          "correct": 564,
+          "covered": 564,
+          "silent": 12,
+          "trials": 576
+        },
+        "learning-off": {
+          "correct": 0,
+          "covered": 0,
+          "silent": 576,
+          "trials": 576
+        },
+        "zero": {
+          "correct": 0,
+          "covered": 0,
+          "silent": 576,
+          "trials": 576
+        },
+        "yoked": {
+          "correct": 0,
+          "covered": 12,
+          "silent": 0,
+          "trials": 576
+        },
+        "random-label": {
+          "correct": 0,
+          "covered": 0,
+          "silent": 576,
+          "trials": 576
+        }
+      }
+    },
+    "random-100": {
+      "A": {
+        "learn": {
+          "correct": 13,
+          "covered": 13,
+          "silent": 563,
+          "trials": 576
+        },
+        "learning-off": {
+          "correct": 0,
+          "covered": 0,
+          "silent": 576,
+          "trials": 576
+        },
+        "zero": {
+          "correct": 0,
+          "covered": 0,
+          "silent": 576,
+          "trials": 576
+        },
+        "yoked": {
+          "correct": 0,
+          "covered": 0,
+          "silent": 571,
+          "trials": 576
+        },
+        "random-label": {
+          "correct": 0,
+          "covered": 0,
+          "silent": 576,
+          "trials": 576
+        }
+      },
+      "B": {
+        "learn": {
+          "correct": 2,
+          "covered": 2,
+          "silent": 574,
+          "trials": 576
+        },
+        "learning-off": {
+          "correct": 0,
+          "covered": 0,
+          "silent": 576,
+          "trials": 576
+        },
+        "zero": {
+          "correct": 0,
+          "covered": 0,
+          "silent": 576,
+          "trials": 576
+        },
+        "yoked": {
+          "correct": 0,
+          "covered": 0,
+          "silent": 576,
+          "trials": 576
+        },
+        "random-label": {
+          "correct": 0,
+          "covered": 0,
+          "silent": 576,
+          "trials": 576
+        }
+      }
+    }
+  },
+  "scope": "Previously selected minimal perturbation (2/128 original hidden edges) only; native output readout with external reward. No full topology randomization, autonomous structure/learning, cognition or external replication claim.",
+  "evidence_promoted": false,
+  "source_commit": "dc27fb4c48de1d805cc61c5503ee596e0d3b6e2a",
+  "frozen_sha256": "fa19a96752e900a7d82b5d9c43eaa5c595f821a93c19e1fb72b1ff242b6338a0",
+  "train_episodes": 115200,
+  "holdout_episodes": 17280
+}
