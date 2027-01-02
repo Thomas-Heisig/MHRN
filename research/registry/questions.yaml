@@ -713,9 +713,9 @@
   evidence: []
   status: in_progress
   answer:
-    current: 'Im kleinen historischen Subsystemprofil entfielen im Mittel 99,46 % der gemessenen Konstruktions-/Step-/Digest-Zeit auf Core-Steps (98,49–99,71 %). 10 lokale Arme je 10.000 berichtete Ticks; Zeitformeln und 10/10 historische Spikeanzahlen stimmen.'
+    current: 'Historisches kleines Profil: 99,46 % Konstruktions-/Step-/Digest-Zeit im Core-Step. Neuer sequenzieller CPU-Cache-V2-Vergleich: Median Laufzeit −17,96 % (5k) bzw. −18,31 % (10k), 6 exakte Vergleichspaare, 1.728 Tick- und 36 Vollzustands-Digests gleich. 5k Deadline-Verletzungen 10→12: Primärkriterium verfehlt.'
     confidence: low
-    limitations: 'Nur gespeicherte Phasenaggregate eines sehr kleinen Netzes und dirty Quellen, keine vollständigen Tickspuren, keine Skalierungs-/Optimierungsparität. Die konkrete Dirty-Cache-Optimierung ist erst ein separater paritätsgetesteter Kandidat ohne gemessenen Durchsatzgewinn. Quellen: research/reports/rq-bounded-four-components-20270102/ANSWER-SOURCES.json.'
+    limitations: 'Historisches Profil dirty, nur Aggregate. Neuer Cache-Adapter separat, keine kanonische Übernahme; 10k Deadline 1536→200, nicht null. 24 Arme, 6.144 Messticks; keine nachhaltige Echtzeit, CUDA, Energie-, allgemeine Speicherbandbreiten- oder Lernparität. Engineering, nicht EVID. Quellen: research/reports/rq-v5-cache-bounded-synthesis-20270102/ANSWER-SOURCES.json.'
   created: '2026-09-05'
   updated: '2027-01-02'
 - id: RQ-REC-002

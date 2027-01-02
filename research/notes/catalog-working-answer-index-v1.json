@@ -11,10 +11,6 @@
       "sha256": "bb6a82cece7d41035d5e28500c48c19ebefc7a9e68715267f23a1bb3c10ce154"
     },
     {
-      "path": "reports/rq-logic-v4c2-bounded-20270102/ANSWER-SOURCES.json",
-      "sha256": "d70269fce4f3f1e1a73182558d38bbdb20afd4be031aaecaa93e31ee4803461c"
-    },
-    {
       "path": "reports/rq-bounded-answers-addendum-3-20270102/ANSWER-SOURCES.json",
       "sha256": "bb332ef6a43b5f044a3c05945a55adeb22eca08c277c0d75bf5bfc12398c6e61"
     },
@@ -47,20 +43,16 @@
       "sha256": "d054f372824a623710fd8e7bd7c64e7dda2420d4009859a9cabc72123f28b3bd"
     },
     {
-      "path": "reports/rq-tier002-bounded-cpu-deadline-20270102/ANSWER-SOURCES.json",
-      "sha256": "8e9c90a805e40daa4698b3e05aabc3b35a1d1db68b99323b5df7b09e5ae959a5"
-    },
-    {
       "path": "reports/rq-hom001-bounded-native-scaling-20270102/ANSWER-SOURCES.json",
       "sha256": "aa988e0e4f4fc5e2232bc55850dd4f55863b21bf6e9c93763beaece86b9902fc"
     },
     {
-      "path": "reports/rq-bounded-four-components-20270102/ANSWER-SOURCES.json",
-      "sha256": "d2b0ef86ea661e355797ff1ad285b5d1214174121e066bfca7fd79208abdf119"
-    },
-    {
       "path": "reports/rq-sim-interop-bounded-20270102/ANSWER-SOURCES.json",
       "sha256": "9406988b0e957518ca2a78f07419025efde3ed8c5c0a8075a8a4dfee73cc8d19"
+    },
+    {
+      "path": "reports/rq-v5-cache-bounded-synthesis-20270102/ANSWER-SOURCES.json",
+      "sha256": "bca75e972f7e7b9dd745960735a1487ae22288f778c95a9c72680af00c8f87a4"
     }
   ]
 }

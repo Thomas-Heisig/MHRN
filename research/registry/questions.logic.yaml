@@ -10,9 +10,9 @@
   evidence: []
   status: in_progress
   answer:
-    current: 'D01-V2 AND/OR/XOR je 576/576. V3 AND 564/576, OR/XOR 576/576 A/B, Primärgrenze verfehlt. V4a 12 neue Seeds, 160 Epochen: alle Aufgaben je 576/576 A/B. V4c2 12 weitere Seeds: Original-XOR 576/576 A/B, minimal veränderte Topologie 564/576; Seed 41801 36/48, Robustheitskriterium verfehlt.'
+    current: 'V4a: AND/OR/XOR je 576/576 A/B (12 Seeds). V4c2: Original-XOR 576/576, minimal verändert 564/576 A/B. V5 (12 neue Seeds): Original-XOR erneut je 576/576 A/B; minimal veränderter Graph nativ 574/576 A, 566/576 B, Aktivitäts-Credit je 552/576. Robustheitskriterium erneut verfehlt.'
     confidence: low
-    limitations: 'Nur vorstrukturierte Merkmale, externes Reward-Signal, native Gewichtsplastizität und neue Reizvarianten bekannter Wahrheitstabellen. Kein autonomes Strukturlernen, CUDA-Parität oder externe Replikation; kein EVID oder Human Review. Quellen: research/reports/rq-logic-v4c2-bounded-20270102/ANSWER-SOURCES.json.'
+    limitations: 'Vorstrukturierte Merkmale und externes Reward-Signal; keine autonome Lernarchitektur. V2/V3/V4a und V4c2 bleiben vollständig quellengebunden. V5 keine Verbesserung; zwei Aktivitäts-Seeds 36/48. Kein CUDA, externe Replikation, EVID oder Human Review. Quellen: research/reports/rq-v5-cache-bounded-synthesis-20270102/ANSWER-SOURCES.json.'
   created: '2027-01-02'
   updated: '2027-01-02'
 - id: RQ-LOGIC-002
@@ -28,8 +28,8 @@
   evidence: []
   status: in_progress
   answer:
-    current: 'V2 Ausgabekanten-Plastizität positiv (Holm-p 0,00048828), Tie-Penalty allein ohne Vorteil (p=1). V3 Original/output-only XOR 576/576 vs gradgleich zufällig 1/576 (A). V4a Original 576/576 A/B. V4c2 minimaler Teilgraph 564/576, trotz unabhängiger Aktivitätskontrolle ein Seed 36/48; Hauptkriterium verfehlt.'
+    current: 'V2 Ausgabekanten-Plastizität positiv (Holm-p 0,00048828), Tie-Penalty allein ohne Vorteil. V5: partieller Graph mit Aktivitäts-Credit 552/576 A/B gegenüber nativ 574/576 A, 566/576 B und Shuffle 564/576 A/B. Vier Holm-p=1; kein Vorteil der neuen Allokation.'
     confidence: low
-    limitations: 'Aktivität für minimal 2/128 umverdrahtete Kanten bestätigt, random-100 nicht gematcht. Alle vier V4c2 Kontrollkontraste p_Holm=0,00097656; dennoch keine präspezifizierte Robustheit. Kein weiterer isolierter Masken-/Tie-Vergleich, keine Topologieüberlegenheit. V4a AND-Sekundärkriterien null. Kein EVID oder Human Review. Quellen: research/reports/rq-logic-v4c2-bounded-20270102/ANSWER-SOURCES.json.'
+    limitations: 'V5 kein neuer isolierter Masken-/Tie-Vergleich; innerhalb jedes Zustands gematchte L1-Dosis, divergierende Trainingshistorien nicht identisch. V4c2 und V3 weiter gebunden; keine Topologieüberlegenheit. V5 vollständiger Originalgraph bestätigt; kein autonomes System oder EVID. Quellen: research/reports/rq-v5-cache-bounded-synthesis-20270102/ANSWER-SOURCES.json.'
   created: '2027-01-02'
   updated: '2027-01-02'
