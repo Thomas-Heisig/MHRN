@@ -1,0 +1,8 @@
+{
+  "artifact_path": "experiments/EXP-LOCAL-EMB1000-20270101-002/technical-review-local.json",
+  "review_status": "accepted_as_interpretation",
+  "reviewer": "Thomas Heisig",
+  "reviewed_at": "2027-01-02T11:24:11.039073+00:00",
+  "comments": "Express owner decision 'Begrenzte positive Interpretation akzeptieren' at 2027-01-02T11:23:39+00:00; transcribed by AI assistant, not reviewer authorship or external peer review. 12 arms, 12000 ticks, fixed synthetic 6-neuron controller: closed-loop 0.15956979060921073 rad, delayed proprioception 0.15775177977423369, absent feedback 0.47695778669358946, timing shuffle 0.4780585413262864. Meaningful feedback helps under this protocol; tested delay does not show worse performance. No general latency, learning, biology, independence or EVID claim. Private confirmation record SHA-256 2429edc35e0b5cf5a400a5180d055dd14ff5708e53c028e7fdf026f2012d605c; no signature. No automatic evidence promotion or publication authorization.",
+  "artifact_content_digest": "b38aceac5815c2e9f0505135ed7bcc7640cb7473a370619d388596a2f14cfca7"
+}

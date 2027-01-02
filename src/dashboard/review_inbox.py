@@ -10,7 +10,9 @@ import json
 from pathlib import Path
 from typing import Any, cast
 
+from .local_data_review_snapshots import read_local_data_reviews
 from .report_owner_decisions import read_report_owner_decisions
+from .review_history import completed_review_row
 
 _VALID_REVIEW_STATUSES = {"accepted_as_interpretation", "rejected"}
 _NON_HUMAN_REVIEWERS = {
@@ -47,13 +49,17 @@ def build_review_inbox(research_root: Path) -> dict[str, Any]:
     root = research_root.resolve()
     experiments = root / "experiments"
     items: list[dict[str, Any]] = []
+    completed_items: list[dict[str, Any]] = []
     report_decisions = read_report_owner_decisions(root)
+    local_data_reviews = read_local_data_reviews(root)
     if not experiments.is_dir():
         return {
             "open": 0,
             "completed": 0,
+            "completed_items": [],
             "items": [],
             "report_owner_decisions": report_decisions,
+            "local_data_reviews": local_data_reviews,
         }
 
     completed = 0
@@ -67,6 +73,11 @@ def build_review_inbox(research_root: Path) -> dict[str, Any]:
         report_id = str(report.get("report_id") or report_path.stem)
         review_path = report_path.with_name(f"{report_id}.review.json")
         if review_path.is_file() and _is_human_review(review_path):
+            completed_items.append(
+                completed_review_row(
+                    root, report_path, review_path, experiment_id, "airr"
+                )
+            )
             completed += 1
             continue
         if report.get("human_review_required") is not True:
@@ -106,7 +117,24 @@ def build_review_inbox(research_root: Path) -> dict[str, Any]:
             target.with_name(f"{target.name}.human-review.json"),
             target.with_name(f"{target.name}.review.json"),
         )
-        if any(path.is_file() and _is_human_review(path) for path in review_paths):
+        accepted_path = next(
+            (
+                path
+                for path in review_paths
+                if path.is_file() and _is_human_review(path)
+            ),
+            None,
+        )
+        if accepted_path is not None:
+            completed_items.append(
+                completed_review_row(
+                    root,
+                    target,
+                    accepted_path,
+                    target.relative_to(experiments).parts[0],
+                    "artifact",
+                )
+            )
             completed += 1
             continue
         payload = _json(target) if target.suffix.lower() == ".json" else None
@@ -186,6 +214,8 @@ def build_review_inbox(research_root: Path) -> dict[str, Any]:
     return {
         "open": len(items),
         "completed": completed,
+        "completed_items": completed_items,
         "items": items,
         "report_owner_decisions": report_decisions,
+        "local_data_reviews": local_data_reviews,
     }

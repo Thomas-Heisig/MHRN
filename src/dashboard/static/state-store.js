@@ -26,13 +26,16 @@ export function fetchSharedGateStatus(maxAge = 15000) {
   if (gatePending) return gatePending;
   if (gateReceipt && Date.now() - gateAttemptAt < maxAge) return Promise.resolve(gateReceipt);
   gatePending = (async () => {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort("Gate-Abfrage: Zeitlimit"), 8000);
     try {
-      const response = await fetch("/api/gate/status", {cache: "no-store"});
+      const response = await fetch("/api/gate/status", {cache: "no-store", signal: controller.signal});
       if (!response.ok) throw new Error(`Gate HTTP ${response.status}`);
       gateReceipt = {value: await readJson(response), observedAt: Date.now(), error: null};
     } catch (error) {
-      gateReceipt = {value: null, observedAt: 0, error: String(error)};
+      gateReceipt = {value: null, observedAt: 0, error: controller.signal.aborted ? "Gate-Abfrage: Zeitlimit" : String(error)};
     } finally {
+      clearTimeout(timeout);
       gateAttemptAt = Date.now();
       gatePending = null;
     }

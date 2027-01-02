@@ -1,0 +1,8 @@
+{
+  "artifact_path": "experiments/EXP-LOCAL-EMB1000-20270101-003/technical-review-local.json",
+  "review_status": "accepted_as_interpretation",
+  "reviewer": "Thomas Heisig",
+  "reviewed_at": "2027-01-02T11:32:54.690805+00:00",
+  "comments": "Express owner decision 'Begrenzte positive Interpretation akzeptieren' at 2027-01-02T11:26:38+00:00; transcribed by AI assistant, not reviewer authorship or external peer review. 12 arms, 12000 ticks, fixed synthetic 6-neuron controller: closed-loop 0.15956979060921073 rad, weak actuator 0.3649168634135446, blocked joint 0.38929448752612245, restored actuator 0.31239183107880303. Partial performance recovery, not original baseline; no learning, general self-repair, biological equivalence, independence or EVID claim. Private confirmation record SHA-256 a040281fbe614758b3a283f35d0d2401bb58f36d558d747f3a0436e7c1ab4dba; no signature. No automatic evidence promotion or publication authorization.",
+  "artifact_content_digest": "cc882d6305d9e40fbf3df6cd63972297a8f15db6dc7bcf95f0da2a43973af97a"
+}

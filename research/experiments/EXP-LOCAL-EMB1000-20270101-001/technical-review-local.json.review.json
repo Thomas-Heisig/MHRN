@@ -1,0 +1,8 @@
+{
+  "artifact_path": "experiments/EXP-LOCAL-EMB1000-20270101-001/technical-review-local.json",
+  "review_status": "accepted_as_interpretation",
+  "reviewer": "Thomas Heisig",
+  "reviewed_at": "2027-01-02T11:24:11.032415+00:00",
+  "comments": "Express owner decision 'Begrenzte positive Interpretation akzeptieren' at 2027-01-02T11:23:10+00:00; transcribed by AI assistant, not reviewer authorship or external peer review. 9 arms, 9000 ticks, fixed synthetic 6-neuron controller: closed-loop mean RMSE 0.15956979060921073 rad vs yoked replay 0.3591768229260457 and feedback absent 0.47695778669358946. Bounded regulation benefit only; no learning, biological equivalence, independent replication or EVID. Private confirmation record SHA-256 0cef023d6d627493eb68169aeee5a9d8402f7e2b6d21b40bced037471a9d184d; no signature. No automatic evidence promotion or publication authorization.",
+  "artifact_content_digest": "1537566fdb6a00c03a96ee3990dedfe42e6f0dc421916765e80ec8c133098d4f"
+}

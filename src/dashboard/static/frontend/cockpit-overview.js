@@ -8,6 +8,7 @@ let questions = null;
 let hypotheses = null;
 let lastStatusAt = 0;
 let samples = [];
+let sampleGeneration = null;
 let page = 0;
 const byId = (id) => document.getElementById(id);
 const display = (value) => value === undefined || value === null || value === "" ? UNKNOWN : String(value);
@@ -37,7 +38,7 @@ function mount(selectRoute) {
   <div class="cockpit-summary-grid">
     <article class="cockpit-metric" data-kind="runtime"><div class="cockpit-label"><span class="cockpit-metric-icon" aria-hidden="true">⌁</span> Runtime</div><h3 id="cockpit-runtime-state">${UNKNOWN}</h3><dl><dt>Tick</dt><dd id="cockpit-tick">-</dd><dt>Neuronen</dt><dd id="cockpit-neurons">-</dd><dt>Spikes im letzten Tick</dt><dd id="cockpit-spikes">-</dd><dt>Wandzeit, Ticks/s</dt><dd id="cockpit-hz">-</dd><dt>Simulations-dt</dt><dd id="cockpit-dt">-</dd><dt>Betriebsmodus</dt><dd id="cockpit-mode">-</dd></dl><small>Quelle: /api/status · Abrufzeit, keine Sensorzeit</small>${linkButton("old","control-runtime","Runtime-Steuerung →")}</article>
     <article class="cockpit-metric" data-kind="research"><div class="cockpit-label"><span class="cockpit-metric-icon" aria-hidden="true">◉</span> Forschung</div><h3 id="cockpit-rq-count">${UNKNOWN}</h3><dl><dt>RQs mit abgeschlossenen Laufdatensätzen</dt><dd id="cockpit-data-count">-</dd><dt>Mit EVID-Verweisen</dt><dd id="cockpit-evid-count">-</dd><dt>Manifest-Scan</dt><dd id="cockpit-scan">-</dd></dl><div class="cockpit-progress"><label for="cockpit-rq-progress">Laufabdeckung (nicht EVID)</label><progress id="cockpit-rq-progress" max="1"></progress><span id="cockpit-rq-progress-label">Unbekannt</span></div><small>Quelle: Workflow-Katalog. EVID-Verweis ≠ bestätigte Evidenz.</small>${linkButton("science","overview","Alle Forschungsfragen →")}</article>
-    <article class="cockpit-metric" data-kind="review"><div class="cockpit-label"><span class="cockpit-metric-icon" aria-hidden="true">✓</span> Review</div><h3 id="cockpit-review-count">${UNKNOWN}</h3><p>Offene menschliche Prüfungen; AI-Ausgaben bleiben Interpretationen.</p><small>Quelle: /api/research/reviews</small>${linkButton("review","inbox","Review Inbox →")}</article>
+    <article class="cockpit-metric" data-kind="review"><div class="cockpit-label"><span class="cockpit-metric-icon" aria-hidden="true">✓</span> Review</div><h3 id="cockpit-review-count">${UNKNOWN}</h3><p>Offene menschliche Prüfungen; AI-Ausgaben bleiben Interpretationen.</p><p id="cockpit-local-review-count">Lokale DATA-Reviews: unbekannt</p><small>Quelle: /api/research/reviews</small>${linkButton("review","inbox","Review Inbox →")}</article>
     <article class="cockpit-metric" data-kind="gate"><div class="cockpit-label"><span class="cockpit-metric-icon" aria-hidden="true">◇</span> Release & Gate</div><h3 id="cockpit-gate">${UNKNOWN}</h3><dl><dt>Quell-CI</dt><dd id="cockpit-source-ci">-</dd><dt>CI am aktuellen SHA</dt><dd id="cockpit-ci">-</dd><dt>Aktueller SHA</dt><dd id="cockpit-sha">-</dd><dt>Geprüfter SHA</dt><dd id="cockpit-tested-sha">-</dd><dt>Release-Register</dt><dd id="cockpit-release">-</dd></dl><small id="cockpit-release-source">Quelle: Gate + releases/current.json</small>${linkButton("release","gate","Gate und Blocker →")}</article>
   </div>
   <div class="cockpit-work-grid">
@@ -91,20 +92,29 @@ async function refreshSources() {
     text("cockpit-rq-progress-label",questions.every(q=>q.manifest_scan_complete===true)&&questions.length?`${completed} / ${questions.length} RQs`:"Teilscan / unbekannt");
     fillOptions("cockpit-rq-domain",[...new Set(questions.map(q=>q.domain).filter(v=>typeof v==="string"))].sort());fillOptions("cockpit-rq-state",[...new Set(questions.map(q=>q.status).filter(v=>typeof v==="string"))].sort());renderMatrix();
   } else {questions=null;hypotheses=null;byId("cockpit-rq-progress")?.removeAttribute("value");text("cockpit-rq-progress-label",UNKNOWN);byId("cockpit-rq-rows")?.replaceChildren();text("cockpit-rq-results",UNKNOWN);["cockpit-rq-count","cockpit-data-count","cockpit-evid-count","cockpit-scan"].forEach(id=>text(id,UNKNOWN));}
-  text("cockpit-review-count",review.status==="fulfilled"&&typeof review.value.open==="number"?`${review.value.open} offen`:UNKNOWN);
+  text("cockpit-review-count",review.status==="fulfilled"&&typeof review.value.open==="number"?`${review.value.open} kanonisch offen`:UNKNOWN);
+  const localReview=review.status==="fulfilled"?review.value.local_data_reviews:null;
+  text("cockpit-local-review-count",localReview?.status==="verified"?`Lokale DATA-Reviews: ${localReview.owner_decisions}/${localReview.candidate_count} entschieden; ${localReview.pending_owner_count} offen (kein EVID)`:"Lokale DATA-Reviews: nicht bestätigt");
   const rec=release.status==="fulfilled"?release.value:null;
   text("cockpit-release",rec?`${display(rec.version)} · ${display(rec.status)}`:UNKNOWN);text("cockpit-release-source",rec?`Release-Register · ${display(rec.as_of)} · Freeze ${display(rec.source_freeze_commit || rec.commit)}`:"Release-Register nicht verfügbar");
   loading=false;
 }
 function renderLive({detail}) {
-  const status=detail?.status;const runtime=status?.runtime;const system=status?.system;const hasRuntime=Boolean(runtime && (runtime.controller_state||runtime.state));
+  const status=detail?.status;const runtime=status?.runtime;const system=status?.system;
+  // Canonical status binds the published snapshot to the native generation.
+  // An explicit null means that connection was not established: no stale samples.
+  const sourceBound=runtime && Object.hasOwn(runtime,"observation_controller_state");
+  const runtimeState=sourceBound?runtime.observation_controller_state:runtime?.controller_state||runtime?.state||status?.status;
+  const hasRuntime=typeof runtimeState==="string"&&runtimeState.length>0&&runtimeState!=="unknown";
+  const generation=runtime?.observation_generation??null;
+  if(generation!==sampleGeneration){samples=[];sampleGeneration=generation;}
   lastStatusAt=status?Date.now():0;text("cockpit-runtime-freshness",status?`Backend-Abruf ${new Date(lastStatusAt).toLocaleTimeString("de-DE")}${hasRuntime?"":" · Runtime unbekannt"}`:UNKNOWN);
-  text("cockpit-runtime-state",hasRuntime?display(runtime.controller_state||runtime.state):UNKNOWN);
-  text("cockpit-tick",hasRuntime?number(system?.tick):UNKNOWN);text("cockpit-neurons",hasRuntime?number(system?.neurons):UNKNOWN);text("cockpit-spikes",hasRuntime?number(system?.spikes_last_tick):UNKNOWN);text("cockpit-hz",hasRuntime?number(runtime.ticks_per_second):UNKNOWN);text("cockpit-dt",hasRuntime?number(runtime.dt_ms):UNKNOWN);text("cockpit-mode",display(detail?.mode?.current_mode));
+  text("cockpit-runtime-state",hasRuntime?display(runtimeState):UNKNOWN);
+  text("cockpit-tick",hasRuntime?number(system?.tick):UNKNOWN);text("cockpit-neurons",hasRuntime?number(system?.neurons):UNKNOWN);text("cockpit-spikes",hasRuntime?number(system?.spikes_last_tick):UNKNOWN);text("cockpit-hz",hasRuntime?number(runtime?.ticks_per_second):UNKNOWN);text("cockpit-dt",hasRuntime?number(runtime?.dt_ms??status?.parameters?.["simulation.dt_ms"]?.value):UNKNOWN);text("cockpit-mode",display(detail?.mode?.current_mode));
   if(hasRuntime&&typeof system?.tick==="number"&&Number.isFinite(system.tick)&&typeof system.spikes_last_tick==="number"&&Number.isFinite(system.spikes_last_tick)){
     if(samples.length&&system.tick<samples[samples.length-1].tick)samples=[];
     if(!samples.length||system.tick!==samples[samples.length-1].tick)samples=[...samples,{tick:system.tick,spikes:system.spikes_last_tick}].slice(-30);
-  }else if(!status){samples=[];}
+  }else {samples=[];}
   const emptyChart=byId("cockpit-chart-empty");if(emptyChart)emptyChart.hidden=samples.length>=2; const chart=byId("cockpit-chart");if(chart){const actualMax=samples.length?Math.max(...samples.map(s=>s.spikes)):null;const max=Math.max(1,actualMax??0);const first=samples[0]?.tick;const span=Math.max(1,(samples[samples.length-1]?.tick||0)-(first||0));chart.querySelector("polyline")?.setAttribute("points",samples.map(s=>`${(s.tick-first)/span*300},${105-(s.spikes/max)*95}`).join(" "));chart.setAttribute("aria-label",samples.length>=2?`${samples.length} beobachtete Punkte, letzte ${samples.at(-1).spikes} Spikes`:"Noch nicht genug beobachtete Messpunkte");text("cockpit-chart-caption",samples.length>=2?`${samples.length} Samples · letzte ${samples.at(-1).spikes} Spikes · Maximum ${actualMax}`:"Noch keine ausreichende Messreihe.");}
   const gate=detail?.gate;const freeze=gate?.source_freeze;const ci=ciPresentation(gate);const current=freeze?.current_commit;const tested=freeze?.tested_commit;
   text("cockpit-gate",display(gate?.release_readiness?.overall));text("cockpit-sha",display(current));text("cockpit-tested-sha",display(tested));

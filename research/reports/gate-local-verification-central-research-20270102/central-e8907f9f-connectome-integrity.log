@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "native_exploratory_protocols": [
+    "embodied_closed_loop_v1",
+    "embodied_proprioception_v1",
+    "embodied_perturbation_screen_v1",
+    "connectome_topology_screen_v1",
+    "embodied_controller_attribution_v1",
+    "embodied_timing_v1"
+  ],
+  "blocked_designs": [
+    "embodied_mapping_learning_v1",
+    "embodied_sensor_compensation_v1",
+    "embodied_homeostasis_v1",
+    "embodied_efference_copy_v1",
+    "embodied_morphology_transfer_v1",
+    "connectome_reference_replication_v1"
+  ],
+  "hypotheses": 12,
+  "automatic_evidence_promotion": false,
+  "interpretation": "engineering integrity, not biological or scientific confirmation"
+}

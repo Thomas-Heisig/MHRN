@@ -2234,6 +2234,51 @@
       "citation": "cite_exact_original_source_hashes_and_predeclared_limits",
       "evidence_role": "working_answers_not_new_evidence",
       "rationale": "Bounded V12 and FLUT004 new positive primary findings with actual controls and limitations, prior negative results preserved; human review pending, no EVID."
+    },
+    "research/reports/evidence-review-queue-v12-20270102": {
+      "kind": "owner_review_bundle_record",
+      "status": "experimental",
+      "authority": "owner_interpretation_or_provenance_record",
+      "mutability": "immutable_after_snapshot",
+      "citation": "cite_exact_candidate_hash_and_owner_decision_event",
+      "evidence_role": "scoped_review_or_provenance_not_accepted_evidence",
+      "rationale": "Two separately source-bound candidate reports; no canonical experiment review, evidence, external review, or publication."
+    },
+    "research/reports/owner-data-review-snapshot-20270102-v12-01": {
+      "kind": "owner_review_bundle_record",
+      "status": "experimental",
+      "authority": "owner_interpretation_or_provenance_record",
+      "mutability": "immutable_after_snapshot",
+      "citation": "cite_exact_candidate_hash_and_owner_decision_event",
+      "evidence_role": "scoped_review_or_provenance_not_accepted_evidence",
+      "rationale": "Append-only owner interpretation projections for locally reviewed DATA candidates; not independent external review, canonical experiment review, or EVID. Private locators omitted, original digest and literal/date/scope preserved; no signature claim."
+    },
+    "research/reports/owner-data-review-snapshot-20270102-v12-02": {
+      "kind": "owner_review_bundle_record",
+      "status": "experimental",
+      "authority": "owner_interpretation_or_provenance_record",
+      "mutability": "immutable_after_snapshot",
+      "citation": "cite_exact_candidate_hash_and_owner_decision_event",
+      "evidence_role": "scoped_review_or_provenance_not_accepted_evidence",
+      "rationale": "Append-only owner interpretation projections for locally reviewed DATA candidates; not independent external review, canonical experiment review, or EVID. Private locators omitted, original digest and literal/date/scope preserved; no signature claim."
+    },
+    "research/reports/roadmap-status-20270102-v12-flut004": {
+      "kind": "research_roadmap_interim_status",
+      "status": "current_wip",
+      "authority": "source_bound_project_status_not_evidence",
+      "mutability": "append_only_new_assessments",
+      "citation": "cite_exact_original_plan_and_checked_sources",
+      "evidence_role": "working_roadmap_not_evidence",
+      "rationale": "Bounded V12 and FLUT004 results with owner interpretation; source-bound local progress and unresolved criteria retained; no global release readiness."
+    },
+    "research/reports/gate-local-verification-central-research-20270102": {
+      "kind": "local_technical_verification_archive",
+      "status": "archive",
+      "authority": "source_bound_local_engineering_artifact",
+      "mutability": "immutable_originals",
+      "citation": "cite_source_commit_exact_artifact_hash",
+      "evidence_role": "engineering_verification_not_scientific_evidence",
+      "rationale": "Exact source-bound central Research dashboard, current-task projection, runtime/player and automatic refresh engineering verification; no hosted CI, scientific or release claim."
     }
   }
 }

@@ -326,16 +326,21 @@ function renderCurrentReleasePreview(current) {
   });
 }
 
+let releaseTreeLoading = false;
+let lastReleaseTreeLoad = 0;
 async function loadReleaseTree() {
+  if (releaseTreeLoading || document.hidden || Date.now()-lastReleaseTreeLoad < 60000) return;
+  releaseTreeLoading = true;
+  lastReleaseTreeLoad = Date.now();
   try {
-    const r = await fetch('/api/releases', { cache: 'no-store' });
-    if (!r.ok) return;
+    const r = await fetch('/api/releases', { cache: 'no-store', signal: AbortSignal.timeout(15000) });
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
     const data = await r.json();
     renderReleaseTree(data.releases || [], data.current || null);
   } catch (err) {
     const container = $('release-tree');
     if (container) container.textContent = 'Release history unavailable.';
-  }
+  } finally { releaseTreeLoading = false; }
 }
 
 function formatTimelineDate(date) {

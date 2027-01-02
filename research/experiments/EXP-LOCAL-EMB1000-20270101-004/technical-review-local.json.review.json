@@ -1,0 +1,8 @@
+{
+  "artifact_path": "experiments/EXP-LOCAL-EMB1000-20270101-004/technical-review-local.json",
+  "review_status": "accepted_as_interpretation",
+  "reviewer": "Thomas Heisig",
+  "reviewed_at": "2027-01-02T11:32:54.697868+00:00",
+  "comments": "Express owner decision 'Begrenzte positive Interpretation akzeptieren' at 2027-01-02T11:27:44+00:00; transcribed by AI assistant, not reviewer authorship or external peer review. 12 arms, 12000 ticks, fixed synthetic 6-neuron controller: structured 0.15956979060921073 rad, weight shuffle 0.3834692947626977, degree preserving 0.5438202659467893, random edges 0.5659380112879225. Bounded advantage of given topology in this regulation task; no 5D superiority, learned topology, scaling, independence or EVID claim. Private confirmation record SHA-256 358e948917734d723f3ec90db79b13d2cb153fa743bd7be757502f298d716916; no signature. No automatic evidence promotion or publication authorization.",
+  "artifact_content_digest": "6ba5e7c8f299339fab374bc0c08147d512c0b8ecb7be5a7afebb3c01865a67e9"
+}

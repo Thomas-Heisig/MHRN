@@ -1,0 +1,8 @@
+{
+  "artifact_path": "experiments/EXP-LOCAL-EVAL003-V2-20270101/review_request.json",
+  "review_status": "accepted_as_interpretation",
+  "reviewer": "Thomas Heisig",
+  "reviewed_at": "2027-01-02T11:24:11.016600+00:00",
+  "comments": "Express owner decision 'Begrenzte Interpretation akzeptieren' at 2027-01-02T11:20:08+00:00; transcribed by AI assistant, not reviewer authorship or external peer review. 7/7 conditions, all 768 common-state and 120000 replay spike decisions agree; strict free trajectory envelope 0/12 fixed, 10/12 seeded. Bounded numerical diagnosis only, no general parity or external replication; EVID not promoted. Private confirmation record SHA-256 9b9de328757e56d213a8faaca5a07f14f941624dd4be6fe838d4fa4a7984c6f5; no signature. No automatic evidence promotion or publication authorization.",
+  "artifact_content_digest": "56494674f34a55794c38f9e2e095f060e849f989c8e185a07ea64e37c520101d"
+}

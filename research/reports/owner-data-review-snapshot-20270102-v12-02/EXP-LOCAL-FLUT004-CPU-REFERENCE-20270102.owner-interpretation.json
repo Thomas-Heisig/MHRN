@@ -1,0 +1,47 @@
+{
+  "automatic_evid_promotion": false,
+  "canonical_experiment_id": null,
+  "canonical_experiment_review": false,
+  "decision_literal": "Begrenzte positive Interpretation akzeptieren",
+  "decision_source": {
+    "channel": "private owner confirmation",
+    "fingerprint_scope": "Exact private owner record SHA-256; private locators omitted. Not a digital signature.",
+    "original_queue_sha256": "b816ff416995d415cbb32c1ea57b33604f1538e5ace30e351e67b0dea69fec33",
+    "private_original_record_sha256": "51982021c6d07a84b56149758c8df85b96efcc11b4872c2b27d3ad5f915352a7"
+  },
+  "experiment_id": "EXP-LOCAL-FLUT004-CPU-REFERENCE-20270102",
+  "human_review_completed_for_this_interpretation": true,
+  "independent_external_review": false,
+  "publication_authorized": false,
+  "record_type": "owner_interpretation_decision_for_local_data_report",
+  "recorded_by": "AI assistant transcribing the express owner decision, not reviewer authorship",
+  "review_status": "accept_bounded_positive_interpretation",
+  "reviewed_at": "2027-01-02T11:11:22+00:00",
+  "reviewer": "Thomas Heisig",
+  "reviewer_role": "project_owner",
+  "schema_version": 1,
+  "scientific_evidence": false,
+  "scope": "Fixed-point CPU reference reversible signed-count binding: all84 primary (72 legal partial reversal and 12 expired controls) and 72 phase3 noisy/missing retention passed; all 124992 episode states exactly reconstructed. 8/12 phase repetitions and bounded logical delays, external signed feedback, no native SNN/CUDA/endogenous/general reversal or EVID.",
+  "signature": null,
+  "source": {
+    "artifact_references": {
+      "freeze_sha256": {
+        "path": "research/reports/flut004-reversible-credit-local-20270102/original-run/frozen.json",
+        "sha256": "1e0421978ff66a64a8fd8069440e8667ce0a6103466220f0fa6abbf6ac0d02d2"
+      },
+      "raw_sha256": {
+        "path": "research/reports/flut004-reversible-credit-local-20270102/original-run/raw.jsonl.gz",
+        "sha256": "0c2f4acf6a7ff131a9753ede652c0ddcc3fe6326e91be06f03c81e9649416e3e"
+      },
+      "recount_sha256": {
+        "path": "research/reports/flut004-reversible-credit-local-20270102/verification-and-tools/FLUT004-RAW-RECOUNT-20270102.json",
+        "sha256": "95dedcf32fdf111c9a1d0b33daae064ce2e1c8dc2b0e33f6b1341eb1bf54668d"
+      }
+    },
+    "candidate_path": "research/reports/flut004-reversible-credit-local-20270102/EVIDENCE-REVIEW-CANDIDATE.json",
+    "candidate_sha256": "48883bf31d8400d6d5f354b74967f073c6604d0208d0090a2cf174c57164ad26",
+    "source_commit": "5a991c825cf6e31d06f723a43739781ee788661e",
+    "technical_review_report_path": "research/reports/flut004-reversible-credit-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+    "technical_review_report_sha256": "ad4bf7e694d89f5aa74f3b3a05fdd6de731f226dc8ed1f6baf6b2bacfe1951ff"
+  }
+}
