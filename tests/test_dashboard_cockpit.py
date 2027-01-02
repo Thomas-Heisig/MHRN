@@ -47,7 +47,11 @@ def test_cockpit_is_read_only_and_ci_is_source_bound() -> None:
     assert "ciPresentation(gate)" in footer
     assert "HEAD-CI" in footer
     html = (STATIC.parent / "index.html").read_text(encoding="utf-8")
-    assert 'data-gs-wrap="ci"><b>Quell-CI</b>' in html
+    assert 'data-gs-wrap="ci"><b>CI extern</b>' in html
+    assert 'data-gs-wrap="local"><b>Lokal</b>' in html
+    assert 'data-gs-wrap="release"><b>Release</b>' in html
+    assert "local_source_bound_qa_not_ci_or_release" in footer
+    assert "release?.ready === true" in footer
     assert "manifest_scan_complete" in overview
     assert "progress" in overview and "EVID-Verweis ≠ bestätigte Evidenz" in overview
 
