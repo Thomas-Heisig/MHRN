@@ -78,7 +78,7 @@ export function normalizeReaderMarkup(article) {
           anchor.dataset.pubHeading = "explicit-anchor";
           anchor.dataset.pubSlug = slug;
           anchor.dataset.pubExplicitAnchor = rawId;
-          anchor.setAttribute("aria-hidden", "true");
+          // A hidden anchor cannot be scrolled to by the document navigation.
           fragment.append(anchor);
           replacements += 1;
         }

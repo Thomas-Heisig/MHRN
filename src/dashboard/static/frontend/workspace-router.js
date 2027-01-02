@@ -920,10 +920,8 @@ function bindGeneratedActions() {
     const paper = event.target.closest("[data-paper-file]");
     if (paper) {
       const path = paper.dataset.paperFile;
-      selectRoute("files", "browse");
-      requestAnimationFrame(() => {
-        document.dispatchEvent(new CustomEvent("brain5d:open-file", { detail: { source: "research", path } }));
-      });
+      // Paper previews are modal, preserving the user's publication workspace.
+      document.dispatchEvent(new CustomEvent("brain5d:open-file", { detail: { source: "research", path, popup: true } }));
     }
   });
   byId("appsettings-open-chat")?.addEventListener("click", () => {

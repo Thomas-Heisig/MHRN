@@ -11,6 +11,7 @@
 "use strict";
 
 import { openBrain5DFile, openDocumentationFile } from './file-viewer.js';
+import { openPublicationSection } from './frontend/modules/publication-reader.js';
 import { compareReleaseVersions, publishedSoftware, releaseLinks, percentScore } from './frontend/core/release-presentation.js';
 
 const $ = (id) => document.getElementById(id);
@@ -697,7 +698,7 @@ function bindScientificWorkLinks() {
   if (scientificWorkLinksBound) return;
   scientificWorkLinksBound = true;
   document.querySelectorAll('[data-scientific-work-file]').forEach((button) => {
-    button.addEventListener('click', () => openBrain5DFile('research', button.dataset.scientificWorkFile || ''));
+    button.addEventListener('click', () => openPublicationSection(button.dataset.scientificWorkFile || '', button.dataset.scientificWorkPart || ''));
   });
 }
 

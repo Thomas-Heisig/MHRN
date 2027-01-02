@@ -670,13 +670,13 @@ function ensureFMViewerDialog() {
   return dialog;
 }
 
-export async function openFMFile(path, { recordHistory = true } = {}) {
-  // Use popup or tab viewer based on checkbox
-  const usePopup = fmUsePopup;
+export async function openFMFile(path, { recordHistory = true, popup } = {}) {
+  // Context-specific modal navigation does not change the global viewer preference.
+  const usePopup = popup ?? (fmUsePopup || Boolean(document.getElementById("fm-viewer-dialog")?.open));
   let viewer;
   if (usePopup) {
     const dialog = ensureFMViewerDialog();
-    dialog.showModal();
+    if (!dialog.open) dialog.showModal();
     viewer = document.getElementById('fm-dialog-viewer');
   } else {
     viewer = document.getElementById('fm-viewer');
@@ -697,9 +697,11 @@ export async function openFMFile(path, { recordHistory = true } = {}) {
   addFMRecent(path, path.split('/').pop() || path, source);
 
   // Listen for TOC from markdown renderer
+  const tocPanel = usePopup ? viewer.closest('dialog')?.querySelector('#fm-toc-panel') : null;
+  if (tocPanel) { tocPanel.classList.add('is-hidden'); tocPanel.replaceChildren(); }
   const tocHandler = (event) => {
-    const tocPanel = document.getElementById('fm-toc-panel');
     if (tocPanel && event.detail?.toc) {
+      event.preventDefault();
       tocPanel.classList.remove('is-hidden');
       tocPanel.innerHTML = '<header><span class="workspace-kicker">INHALT</span><button type="button" class="icon-btn" id="fm-toc-close" title="Schließen">×</button></header>';
       tocPanel.appendChild(event.detail.toc);
@@ -712,7 +714,7 @@ export async function openFMFile(path, { recordHistory = true } = {}) {
     onClose: closeFMViewer,
     onBack: goBackFMViewer,
     onChange: refreshFileManager,
-    onOpen: (reference) => { fmCurrentSource = reference.source; updateFMBreadcrumb(); openFMFile(reference.path); },
+    onOpen: (reference) => { fmCurrentSource = reference.source; updateFMBreadcrumb(); openFMFile(reference.path, { popup: usePopup }); },
     onReady: (data, { actions }) => {
       for (const [label, loader] of [['History', loadFMHistory], ['Analyse', loadFMAnalyze], ['Notizen', loadFMMeta]]) {
         if (label === 'Notizen' && data.read_only) continue;
@@ -728,6 +730,7 @@ export async function openFMFile(path, { recordHistory = true } = {}) {
       if (!data.truncated && ['text', 'markdown', 'json', 'table', 'formula'].includes(data.kind)) actions.append(exportBtn);
     }
   });
+  viewer.removeEventListener('fm-toc-ready', tocHandler);
 }
 
 async function closeFMViewer() {
@@ -1097,7 +1100,7 @@ export function openDocumentationFile(path) {
   return openFMFile(path);
 }
 
-export function openBrain5DFile(source, path) {
+export function openBrain5DFile(source, path, options = {}) {
   if (!['docs', 'research', 'project'].includes(source) || typeof path !== 'string') return Promise.resolve(null);
   initFileManager();
   fmCurrentSource = source;
@@ -1105,13 +1108,13 @@ export function openBrain5DFile(source, path) {
     button.classList.toggle('active', button.dataset.source === source);
   });
   updateFMBreadcrumb();
-  return openFMFile(path);
+  return openFMFile(path, options);
 }
 
 window.openBrain5DFile = openBrain5DFile;
 document.addEventListener('brain5d:open-file', (event) => {
   const detail = event.detail || {};
-  openBrain5DFile(detail.source, detail.path);
+  openBrain5DFile(detail.source, detail.path, { popup: detail.popup === true ? true : undefined });
 });
 
 // ================================================================

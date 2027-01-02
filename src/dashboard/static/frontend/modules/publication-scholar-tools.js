@@ -137,7 +137,8 @@ function injectChapterNavigator(toc, sequence, view, openDocument) {
     <nav class="pub-scholar-chapter-list">
       ${sequence.map((item, index) => `<button type="button" data-pub-sequence="${index}"${index === currentIndex ? ' class="active" aria-current="page"' : ""}><span>${String(index + 1).padStart(2, "0")}</span><strong>${escapeHtml(item.label)}</strong></button>`).join("")}
     </nav>`;
-  toc.prepend(section);
+  const partIndex = toc.querySelector(".pub-reader-part-index");
+  if (partIndex) partIndex.after(section); else toc.prepend(section);
   section.addEventListener("click", (event) => {
     const button = event.target.closest("[data-pub-sequence]");
     if (!button) return;

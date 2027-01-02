@@ -33,6 +33,8 @@ export async function initPublicationPanel() {
     loading: false,
     searchMatches: [],
     searchIndex: -1,
+    pendingSection: null,
+    allowOriginal: false,
   };
   readerStates.set(container, state);
 
@@ -48,6 +50,7 @@ export async function initPublicationPanel() {
   };
 
   document.addEventListener("mhrn:language-change", () => {
+    state.allowOriginal = false;
     if (state.rootData && state.index >= 0) void loadCurrentPublication(container, { force: true });
   });
 
@@ -68,6 +71,34 @@ export async function initPublicationPanel() {
   }
 
   activate();
+}
+
+// Release chapter cards share this reader, rather than a truncated file preview.
+export async function openPublicationSection(path, anchor) {
+  const container = document.getElementById("publication-panel");
+  if (!container || !path || !/^part-(?:i|ii|iii|iv|v|vi|vii|viii|ix|x|xi)$/.test(anchor)) return;
+  if (!readerStates.has(container)) await initPublicationPanel();
+  const state = readerStates.get(container);
+  if (!state) return;
+  state.pendingSection = { source: "research", path, anchor };
+  state.allowOriginal = true; // Explicit manuscript navigation may show the labelled canonical original.
+  window.MHRNWorkspaceArchitecture?.selectRoute?.("publication", "reader");
+  if (state.rootData && !state.loading) revealPendingSection(container);
+  else await loadCurrentPublication(container);
+}
+
+function revealPendingSection(container) {
+  const state = readerStates.get(container);
+  if (!state?.rootData || !state.pendingSection) return;
+  const ref = state.pendingSection;
+  state.pendingSection = null;
+  // Wait for the router's visibility reconciliation, including a direct deep link.
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    if (state.views[0]?.source === ref.source && state.views[0]?.path === ref.path) {
+      state.index = 0; renderReader(container);
+      scrollToPublicationAnchor(container, ref.anchor);
+    } else void openReaderDocument(container, ref);
+  }));
 }
 
 async function loadCurrentPublication(container, { force = false } = {}) {
@@ -100,6 +131,7 @@ async function loadCurrentPublication(container, { force = false } = {}) {
     };
 
     state.rootData = data;
+    reconcilePaperCards(data.papers);
     state.views = [rootView];
     state.index = 0;
     state.searchMatches = [];
@@ -109,7 +141,34 @@ async function loadCurrentPublication(container, { force = false } = {}) {
     renderError(container, error);
   } finally {
     state.loading = false;
+    revealPendingSection(container);
   }
+}
+
+// The publication catalogue is the authority for papers; keep the original cards
+// as the loading fallback and reuse their descriptions when paths still match.
+function reconcilePaperCards(papers) {
+  const grid = document.querySelector("#publication-paper-panel .publication-object-grid");
+  if (!grid || !Array.isArray(papers) || !papers.length) return;
+  const cards = new Map(Array.from(grid.querySelectorAll("[data-paper-file]")).map(button => [button.dataset.paperFile, button.closest("article")]));
+  const next = [];
+  const seen = new Set();
+  for (const paper of papers) {
+    const path = stripResearchPrefix(paper?.path || "");
+    if (!/^publications\/papers\/[^/]+\/PAPER\.md$/.test(path) || seen.has(path)) continue;
+    seen.add(path);
+    let card = cards.get(path);
+    if (!card) {
+      card = document.createElement("article"); card.className = "publication-object-card";
+      const kicker = document.createElement("span"); kicker.className = "workspace-kicker"; kicker.textContent = "WORKING PAPER";
+      const title = document.createElement("h4"); title.textContent = paper.label || "Research paper";
+      const description = document.createElement("p"); description.textContent = "Registrierte Arbeitsfassung; keine automatische EVID oder Publikationsfreigabe.";
+      const open = document.createElement("button"); open.type = "button"; open.dataset.paperFile = path; open.textContent = "Paper öffnen";
+      card.append(kicker, title, description, open);
+    }
+    next.push(card);
+  }
+  if (next.length) grid.replaceChildren(...next);
 }
 
 function renderLoading(container, message) {
@@ -154,15 +213,16 @@ function renderReader(container) {
     : (data.document_title_en || data.title || view.title);
   const articleLanguage = String(data.content_language || "de").toLowerCase().startsWith("en") ? "en" : "de";
   const translationAvailable = Boolean(data.language_variants?.[uiLanguage]?.available);
+  const canRead = uiLanguage !== "en" || articleLanguage === "en" || translationAvailable || state.allowOriginal;
   const languageNotice = uiLanguage === articleLanguage
     ? ""
     : `<aside class="publication-language-notice" role="note">
         <strong>${escapeHtml(t("publication.translation.original"))}</strong>
-        <span>${escapeHtml(translationAvailable ? t("publication.translation.assisted") : (uiLanguage === "en" ? "The versioned English manuscript is not yet available. The German source is intentionally not mixed into English reading mode; switch to DE to read the canonical source." : ""))}</span>
+        <span>${escapeHtml(translationAvailable ? t("publication.translation.assisted") : (uiLanguage === "en" ? (state.allowOriginal ? "The versioned English manuscript is not yet available. The canonical German original was explicitly selected." : "The versioned English manuscript is not yet available. Choose the German original or switch to DE.") : ""))}</span>
         <small>${escapeHtml(t("publication.translation.source"))}</small>
       </aside>`;
-  const articleHtml = uiLanguage === "en" && articleLanguage !== "en" && !translationAvailable
-    ? `<section class="pub-reader-state" role="status"><strong>English manuscript translation required</strong><span>The canonical German source remains unchanged and can be read after switching to DE.</span></section>`
+  const articleHtml = !canRead
+    ? `<section class="pub-reader-state" role="status"><strong>English manuscript translation required</strong><span>The canonical German source remains unchanged.</span><button type="button" class="pub-reader-button" data-pub-action="read-original">Deutsches Original lesen</button></section>`
     : rendered.html;
 
   container.innerHTML = `
@@ -214,7 +274,8 @@ function renderReader(container) {
       <div class="pub-reader-layout">
         <aside class="pub-reader-toc" aria-label="Inhaltsverzeichnis">
           <div class="pub-reader-toc-head"><strong>Inhalt</strong><span>${rendered.headings.length} Abschnitte</span></div>
-          ${renderToc(rendered.headings)}
+          ${canRead ? renderPartIndex(rendered.headings) : ""}
+          ${canRead ? renderToc(rendered.headings) : ""}
           ${renderPublicationLibrary(data, view)}
           <div class="pub-reader-toc-meta">
             <button type="button" data-pub-action="copy-path">Pfad kopieren</button>
@@ -242,6 +303,12 @@ function renderReader(container) {
   wireHeadingObserver(container);
   wireReadingProgress(container);
   wireSpeechControls(container);
+}
+
+function renderPartIndex(headings) {
+  const parts = headings.filter(heading => heading.partAnchor);
+  if (!parts.length) return "";
+  return `<section class="pub-reader-part-index"><div class="pub-reader-toc-head"><strong>Manuskriptteile</strong><span>${parts.length}</span></div><nav aria-label="Manuskriptteile">${parts.map(heading => `<a href="#pub-${escapeHtml(heading.partAnchor)}" data-pub-anchor="${escapeHtml(heading.partAnchor)}">${escapeHtml(heading.text)}</a>`).join("")}</nav></section>`;
 }
 
 function renderToc(headings) {
@@ -369,6 +436,7 @@ async function runReaderAction(container, action) {
   const state = readerStates.get(container);
   if (!state) return;
 
+  if (action === "read-original") { state.allowOriginal = true; return renderReader(container); }
   if (action === "retry") return loadCurrentPublication(container, { force: true });
   if (action === "refresh") {
     state.rootData = null;
@@ -494,6 +562,7 @@ export function renderPublicationMarkdown(markdown, view) {
   let listType = null;
   let codeFence = null;
   let codeLines = [];
+  let pendingPart = null;
 
   const flushParagraph = () => {
     if (!paragraph.length) return;
@@ -540,6 +609,15 @@ export function renderPublicationMarkdown(markdown, view) {
       continue;
     }
 
+    const explicitAnchor = line.trim().match(/^<a\s+(?:id|name)\s*=\s*["']([A-Za-z0-9_-]+)["']\s*>\s*<\/a>$/i);
+    if (explicitAnchor) {
+      closeBlocks();
+      const slug = slugify(explicitAnchor[1]);
+      if (/^part-(?:i|ii|iii|iv|v|vi|vii|viii|ix|x|xi)$/.test(slug)) pendingPart = slug;
+      html.push(`<span class="pub-explicit-anchor" id="pub-${escapeHtml(slug)}" data-pub-explicit-anchor="${escapeHtml(slug)}"></span>`);
+      continue;
+    }
+
     const heading = line.match(/^(#{1,6})\s+(.+?)\s*#*\s*$/);
     if (heading) {
       closeBlocks();
@@ -550,7 +628,8 @@ export function renderPublicationMarkdown(markdown, view) {
       slugCounts.set(baseSlug, seen + 1);
       const slug = seen ? `${baseSlug}-${seen + 1}` : baseSlug;
       const id = `pub-${slug}`;
-      headings.push({ level, text, slug, id });
+      headings.push({ level, text, slug, id, partAnchor: pendingPart });
+      pendingPart = null;
       html.push(`<h${level} id="${id}" data-pub-heading data-pub-slug="${escapeHtml(slug)}">${renderInline(heading[2], view)}<button type="button" class="pub-heading-link" data-pub-anchor="${escapeHtml(slug)}" aria-label="Zu Abschnitt ${escapeHtml(text)}">#</button></h${level}>`);
       continue;
     }
@@ -819,10 +898,22 @@ function setSearchCount(container, value) {
 
 function scrollToPublicationAnchor(container, slug) {
   const normalized = slugify(slug);
-  const heading = Array.from(container.querySelectorAll("[data-pub-heading]")).find((node) => node.dataset.pubSlug === normalized);
-  if (!heading) return;
-  heading.scrollIntoView({ behavior: "smooth", block: "start" });
-  container.querySelectorAll(".pub-reader-toc a").forEach((link) => link.classList.toggle("active", link.dataset.pubAnchor === normalized));
+  const explicit = Array.from(container.querySelectorAll("[data-pub-explicit-anchor]")).find(node => slugify(node.dataset.pubExplicitAnchor) === normalized);
+  const next = explicit?.nextElementSibling;
+  const heading = Array.from(container.querySelectorAll("[data-pub-heading]")).find(node => node.dataset.pubSlug === normalized && !node.classList.contains("pub-explicit-anchor"));
+  const target = next?.matches("h1,h2,h3,h4,h5,h6") ? next : (heading || explicit);
+  if (!target) { showToast(container, `Abschnitt nicht gefunden: ${normalized}`, true); return; }
+  if (target.matches("h1,h2,h3,h4,h5,h6")) {
+    target.tabIndex = -1;
+    target.focus({ preventScroll: true });
+  }
+  target.scrollIntoView({ behavior: "auto", block: "start" });
+  const currentSlug = target.dataset.pubSlug;
+  container.querySelectorAll(".pub-reader-toc a").forEach(link => {
+    const active = link.dataset.pubAnchor === normalized || link.dataset.pubAnchor === currentSlug;
+    link.classList.toggle("active", active);
+    if (active) link.setAttribute("aria-current", "location"); else link.removeAttribute("aria-current");
+  });
 }
 
 function wireHeadingObserver(container) {

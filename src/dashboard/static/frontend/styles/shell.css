@@ -358,3 +358,9 @@
 
 body[data-ui-language="en"] .project-subtitle { display: none; }
 body[data-ui-language="de"] .project-title { display: none; }
+
+/* Document-local navigation stays inside the viewer, not the workspace hash. */
+.fm-explicit-anchor { display: block; height: 0; scroll-margin-top: 16px; }
+.fm-inline-toc { max-height: 36vh; overflow: auto; margin-bottom: 12px; padding: 8px; border: 1px solid var(--rule); }
+.fm-inline-toc summary { cursor: pointer; font-weight: 650; }
+.fm-inline-toc .fm-toc { padding: 4px 8px; }

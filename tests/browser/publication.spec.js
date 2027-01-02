@@ -9,6 +9,7 @@ for (const port of [4174, 4175]) {
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
     await page.goto(`http://127.0.0.1:${port}/`);
+    await expect(page.locator('#mhrn-primary-navigation')).toBeVisible();
     await selectRoute(page, 'files', 'browse');
     await page.locator('#fm-popup-toggle').setChecked(popup);
     await page.getByRole('button', { name: 'Abhandlung lesen', exact: true }).click();
@@ -16,6 +17,17 @@ for (const port of [4174, 4175]) {
     await expect(viewer).toBeVisible();
     await expect(viewer).toHaveAttribute('data-render-state', 'ready');
     await expect(viewer).toContainText('Edition 1.8');
+    await viewer.locator('[data-file-path="publications/2026-09-17_recursive-epistemics_v1.8/MANUSCRIPT.md"]').first().click();
+    await expect(viewer).toHaveAttribute('data-render-state', 'ready');
+    await expect(viewer.locator('a[href="#part-ii"]')).toBeVisible();
+    const toc = popup ? page.locator('#fm-toc-panel .fm-toc') : viewer.locator('.fm-inline-toc .fm-toc');
+    await expect(toc).toBeVisible();
+    const beforeHash = await page.evaluate(() => location.hash);
+    await viewer.locator('a[href="#part-ii"]').click();
+    await expect(viewer.locator('#part-ii + h2')).toBeFocused();
+    await expect(viewer.locator('#part-ii + h2')).toBeInViewport();
+    expect(await page.evaluate(() => location.hash)).toBe(beforeHash);
+    if (popup) await page.locator("#fm-dialog-close").click();
 
     const currentApiResponse = await page.request.get(`http://127.0.0.1:${port}/api/publication/current`);
     const currentApiText = await currentApiResponse.text();
@@ -64,7 +76,14 @@ for (const port of [4174, 4175]) {
     await page.evaluate(() => window.MHRNWorkspaceArchitecture?.selectRoute?.('publication', 'paper'));
     const paperPanel = page.locator('#publication-paper-panel');
     await expect(paperPanel).toBeVisible();
-    await expect(paperPanel.locator('[data-paper-file]')).toHaveCount(3);
+    await expect(paperPanel.locator('[data-paper-file]')).toHaveCount(currentApi.papers.length);
+    await paperPanel.locator('[data-paper-file]').first().click();
+    await expect(page.locator('#fm-viewer-dialog')).toBeVisible();
+    await expect(page.locator('#fm-dialog-viewer')).toHaveAttribute('data-render-state','ready');
+    await expect(page.locator('body')).toHaveAttribute('data-current-area','publication');
+    await expect(page.locator('body')).toHaveAttribute('data-current-route','paper');
+    await page.locator('#fm-dialog-close').click();
+    await expect(paperPanel).toBeVisible();
     await expect(paperPanel).toContainText('MHRN Research Software Paper');
     await expect(paperPanel).toContainText('Topology & Propagation Dynamics');
     await expect(paperPanel).toContainText('Recursive Epistemics Methods Paper');
@@ -228,3 +247,23 @@ for (const switchSource of [false, true]) {
     }
   });
 }
+
+
+test("all eleven release cards and the actual manuscript index navigate to their exact parts", async ({ page }) => {
+  await page.goto("http://127.0.0.1:4174/");
+  const parts = ["i","ii","iii","iv","v","vi","vii","viii","ix","x","xi"];
+  for (const part of parts) {
+    await selectRoute(page, "release", "publication");
+    await page.locator(`[data-scientific-work-part="part-${part}"]`).click();
+    await expect(page.locator("body")).toHaveAttribute("data-current-route", "reader");
+    const heading=page.locator(`[data-pub-explicit-anchor="part-${part}"] + h1`);
+    await expect(heading).toBeFocused();
+    await expect(heading).toBeInViewport();
+    await expect(page.locator(".pub-reader-part-index a")).toHaveCount(11);
+  }
+  await page.locator('.pub-reader-part-index [data-pub-anchor="part-i"]').click();
+  await expect(page.locator('[data-pub-explicit-anchor="part-i"] + h1')).toBeFocused();
+  await page.locator('#pub-reader-article [data-pub-anchor="part-viii"]').click();
+  await expect(page.locator('[data-pub-explicit-anchor="part-viii"] + h1')).toBeFocused();
+  await expect(page.locator("body")).toHaveAttribute("data-current-route", "reader");
+});

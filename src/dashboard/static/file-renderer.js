@@ -112,7 +112,25 @@ function inline(parent, text, context, onOpen, depth = 0) {
     } else {
       const link = token.match(/^\[([^\]]+)\]\((.+)\)$/);
       const reference = fileReference(link[2], context);
-      if (reference) {
+      if (link[2].startsWith('#')) {
+        const anchor = node('a', link[1]);
+        anchor.href = link[2];
+        anchor.addEventListener('click', event => {
+          event.preventDefault();
+          let id; try { id = decodeURIComponent(link[2].slice(1)); } catch { return; }
+          const scope = anchor.closest('.file-renderer-body, .fm-markdown');
+          const target = Array.from(scope?.querySelectorAll('[id]') || []).find(item => item.id === id);
+          if (target) {
+            const heading = target.classList.contains('fm-explicit-anchor') && target.nextElementSibling?.matches('h1,h2,h3,h4,h5,h6') ? target.nextElementSibling : target;
+            heading.tabIndex = -1; heading.focus({preventScroll:true});
+            heading.scrollIntoView({block:'start'});
+          } else {
+            const notice = anchor.closest('.file-renderer')?.querySelector('.file-renderer-notice');
+            if (notice) notice.textContent = 'Abschnitt nicht im aktuellen Vorschauumfang. Vollständigen Manuskript-Reader verwenden.';
+          }
+        });
+        parent.append(anchor);
+      } else if (reference) {
         const control = button(link[1], () => onOpen?.(reference));
         control.classList.add('fm-md-link');
         control.dataset.filePath = reference.path; control.dataset.fileSource = reference.source;
@@ -148,6 +166,11 @@ export function renderText(container, value, context = {}, onOpen = null) {
     }
     if (code) { code.append(document.createTextNode(`${line}\n`)); continue; }
     if (!line.trim()) { list = null; continue; }
+    const explicit = line.trim().match(/^<a\s+(?:id|name)\s*=\s*["']([A-Za-z0-9_-]+)["']\s*>\s*<\/a>$/i);
+    if (explicit) {
+      const marker = node('span', '', 'fm-explicit-anchor'); marker.id = explicit[1];
+      container.append(marker); list = null; continue;
+    }
     const heading = line.match(/^(#{1,6})\s+(.+)$/);
     const bullet = line.match(/^\s*(?:[-*]|\d+\.)\s+(.+)$/);
     if (line.includes('|') && index + 1 < lines.length && /^\s*\|?\s*:?-{3,}/.test(lines[index + 1])) {
@@ -545,11 +568,15 @@ function buildTOC(container) {
   const headings = container.querySelectorAll('h1, h2, h3');
   if (headings.length < 2) return null;
   const list = document.createElement('ul');
+  const usedIds = new Set(Array.from(container.querySelectorAll('[id]')).map(item => item.id));
   headings.forEach((h) => {
     const level = parseInt(h.tagName[1], 10);
     const text = h.textContent.trim();
     if (!text) return;
-    const id = text.toLowerCase().replace(/[^a-z0-9\u00e4\u00f6\u00fc\u00df]+/g, '-').replace(/^-|-$/g, '');
+    const baseId = text.toLowerCase().replace(/[^a-z0-9\u00e4\u00f6\u00fc\u00df]+/g, '-').replace(/^-|-$/g, '') || 'section';
+    let id = baseId, suffix = 2;
+    while (usedIds.has(id)) id = `${baseId}-${suffix++}`;
+    usedIds.add(id);
     h.id = id;
     const li = document.createElement('li');
     li.className = `fm-toc-h${level}`;
@@ -558,8 +585,8 @@ function buildTOC(container) {
     a.textContent = text;
     a.addEventListener('click', (e) => {
       e.preventDefault();
-      h.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      history.replaceState(null, '', `#${id}`);
+      h.tabIndex = -1; h.focus({ preventScroll: true });
+      h.scrollIntoView({ block: 'start' });
     });
     li.appendChild(a);
     list.appendChild(li);
@@ -592,7 +619,11 @@ registerFileRenderer('markdown', async (container, data, options) => {
   const toc = buildTOC(container);
   if (toc) {
     container.dataset.hasToc = 'true';
-    container.dispatchEvent(new CustomEvent('fm-toc-ready', { detail: { toc } }));
+    const handled = !container.dispatchEvent(new CustomEvent('fm-toc-ready', { bubbles: true, cancelable: true, detail: { toc } }));
+    if (!handled) {
+      const index = node('details', '', 'fm-inline-toc'); index.open = true;
+      index.append(node('summary', 'Inhaltsverzeichnis'), toc); container.prepend(index);
+    }
     syncTOCScroll(toc, container);
   }
 });

@@ -88,6 +88,12 @@ async function openDashboard(page, batchResponse = null) {
       });
       return;
     }
+    if (url.pathname === "/api/publication/current") {
+      const parts = ["I","II","III","IV","V","VI","VII","VIII","IX","X","XI"];
+      const content = "# Test manuscript\n\n## Inhaltsverzeichnis\n\n" + parts.map(part => `- [Teil ${part}](#part-${part.toLowerCase()})`).join("\n") + "\n\n" + parts.map(part => `<a id="part-${part.toLowerCase()}"></a>\n\n# Teil ${part} – Test heading\n\n${"Test paragraph. ".repeat(80)}`).join("\n\n");
+      await route.fulfill({ json: { entrypoint_path: "publications/2026-09-17_recursive-epistemics_v1.8/MANUSCRIPT.md", content, edition: "1.8", chapters: [] } });
+      return;
+    }
     if (url.pathname === "/api/releases/timeline") {
       await route.fulfill({
         status: 200,
@@ -384,9 +390,12 @@ test("Release workspace renders the documentation timeline", async ({ page }) =>
   await expect(page.locator('[data-release-view="publication"] .scientific-work-open')).toHaveCount(1);
   await expect(page.locator('[data-release-view="publication"]')).toContainText("100%");
   await expect(page.locator('[data-release-view="publication"]')).toContainText("50%");
-  await page.locator('[data-release-view="publication"] [data-scientific-work-file]').first().click();
-  await expect(page.locator("#fm-viewer-dialog")).toBeVisible();
-  await page.locator("#fm-dialog-close").click();
+  await page.locator('[data-release-view="publication"] [data-scientific-work-part="part-iv"]').click();
+  await expect(page.locator("body")).toHaveAttribute("data-current-route", "reader");
+  await expect(page.locator(".pub-reader-part-index a")).toHaveCount(11);
+  await expect(page.getByRole("heading", { name: /Teil IV – Test heading/ })).toBeFocused();
+  await page.locator('.pub-reader-part-index [data-pub-anchor="part-xi"]').click();
+  await expect(page.getByRole("heading", { name: /Teil XI – Test heading/ })).toBeFocused();
 
   await selectRoute(page, "release", "development");
   await expect(page.locator("#development-timeline-track .dev-node-marker-tech")).toContainText("hier");
