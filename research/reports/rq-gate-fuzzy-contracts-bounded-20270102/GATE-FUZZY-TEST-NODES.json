@@ -1,0 +1,147 @@
+{
+  "kind": "SOURCE_BOUND_ENGINEERING_VERIFICATION_NOT_SCIENTIFIC_DATA",
+  "tested_commit": "2f2430c2dca64bb7f54702042571275230512237",
+  "archive_commit": "11a9c184ea268892d1da3af0b126887fdbc4dbd1",
+  "junit_path": "research/reports/gate-local-verification-hom23-20270102/hom23-research-2f2430c2.junit.xml",
+  "junit_sha256": "a80392c83b68ba484ee4d2ccc148f41cf28f7efddf6cab16e077977e5d4271e0",
+  "modules": {
+    "test_signal_gate_graph": {
+      "source_path": "tests/test_signal_gate_graph.py",
+      "source_git_blob_sha256": "cb6dd27e3756fa7fec57e504595ea66d0314ab183cf971b075f96b06b0889ae8",
+      "node_counts": {
+        "passed": 5
+      },
+      "nodes": [
+        {
+          "node": "tests.test_signal_gate_graph::test_example_actual_signals_and_delay",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_signal_gate_graph::test_cycle_invalid_and_weights_effect",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_signal_gate_graph::test_real_interpolation",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_signal_gate_graph::test_catalog_no_unimplemented_cuda_claims",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_signal_gate_graph::test_adaptive_graph_real_weight_state_and_analog_values",
+          "status": "passed"
+        }
+      ]
+    },
+    "test_signal_gate_cuda": {
+      "source_path": "tests/test_signal_gate_cuda.py",
+      "source_git_blob_sha256": "17b617a5dc0f624f64560b8ce071fd09f8f3bb5617464de1fc935f8f8d13ae07",
+      "node_counts": {
+        "passed": 4
+      },
+      "nodes": [
+        {
+          "node": "tests.test_signal_gate_cuda::test_exact_add_lowering_and_refusal",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_signal_gate_cuda::test_typed_frame_rejects_nonfinite_and_excessive_values",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_signal_gate_cuda::test_example_scalar_lowering",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_signal_gate_cuda::test_scalar_lowering_unavailable_does_not_fallback",
+          "status": "passed"
+        }
+      ]
+    },
+    "test_fuzzy_lut_hierarchy": {
+      "source_path": "tests/test_fuzzy_lut_hierarchy.py",
+      "source_git_blob_sha256": "60a60e98f6a0daeaa5f46a7348d4061845941c9f7a5199147d3e15630c0dc22e",
+      "node_counts": {
+        "passed": 8
+      },
+      "nodes": [
+        {
+          "node": "tests.test_fuzzy_lut_hierarchy::test_novelty_archives_and_recurrence_promotes_without_preseeded_prototypes",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_fuzzy_lut_hierarchy::test_analog_interpolation_and_unknown_are_distinct_from_zero",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_fuzzy_lut_hierarchy::test_all_four_outcomes_and_negative_evidence",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_fuzzy_lut_hierarchy::test_composition_self_forms_and_requires_distinct_episodes",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_fuzzy_lut_hierarchy::test_positive_negative_credit_only_touches_eligible_nodes",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_fuzzy_lut_hierarchy::test_backpressure_retains_prior_archive_and_is_explicit",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_fuzzy_lut_hierarchy::test_raw_journal_precedes_processing_and_pending_can_recover",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_fuzzy_lut_hierarchy::test_higher_level_analog_targets_and_configured_composition_fallback",
+          "status": "passed"
+        }
+      ]
+    },
+    "test_fuzzy_lut_config": {
+      "source_path": "tests/test_fuzzy_lut_config.py",
+      "source_git_blob_sha256": "b217db2ec73ea71072b5f1a02ba165e53d3e32f0917f20396a1f2f62ffa7ab72",
+      "node_counts": {
+        "passed": 8
+      },
+      "nodes": [
+        {
+          "node": "tests.test_fuzzy_lut_config::test_config_roundtrip_and_effective_receipt",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_fuzzy_lut_config::test_alternative_interpolation_and_extrapolation_are_explicit",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_fuzzy_lut_config::test_distance_and_center_learning_switches_change_behavior",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_fuzzy_lut_config::test_coactivation_and_temporal_sequence_are_separate_and_self_form",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_fuzzy_lut_config::test_negatives_omission_inhibition_and_credit_configuration",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_fuzzy_lut_config::test_schema_covers_every_configuration_and_presets_are_resolved",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_fuzzy_lut_config::test_credit_timebase_window_intrinsic_and_no_feedback_are_distinct",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_fuzzy_lut_config::test_binding_cap_relevance_and_retirement_preserve_raw",
+          "status": "passed"
+        }
+      ]
+    }
+  },
+  "scientific_evidence": false,
+  "external_replication": false
+}

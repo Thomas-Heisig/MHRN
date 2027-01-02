@@ -1,0 +1,280 @@
+{
+  "schema_version": 1,
+  "kind": "BOUNDED_RQ_ANSWER_SYNTHESIS_NOT_NEW_EVID",
+  "source_commit_before_answers": "99aed5cee1320426d74a61f8f44904750dc548bc",
+  "supersedes_source_bundle": "research/reports/rq-backend-contracts-bounded-20270102/ANSWER-SOURCES.json",
+  "superseded_sha256": "fcf6cbf499d5c8e34c662d751ec132aa2a2c2c47bd663aaad97f0934d5fc0fde",
+  "answers": [
+    {
+      "rq": "RQ-PAN-SEM-001",
+      "file": "questions.acceleration.yaml",
+      "status": "in_progress",
+      "confidence": "low",
+      "answer": "Ein vorläufiger CPU-Zustandsvertrag ist technisch geprüft: 22 Checkpoint-, vier Semantik- und 13 P0-Engineering-Fixtures grün. Zustandsfelder, Feedback-Historie, Tick/Cursor, Konfiguration, Platzierung und Inputbindung müssen zusammen mit typisiertem binary64-Digest und transaktionalem Restore gespeichert sein.",
+      "limit": "Nur 2-Zellen-/10-Tick-Fixtures; 5/10/32 Dimensionen, kein formal ausgeführtes P0, keine kanonische vollständige PAN-Semantik oder Backendparität. Draftstatus bleibt. Keine DATA/EVID oder menschliche Review. Quellen: research/reports/rq-backend-contracts-bounded-20270102/ANSWER-SOURCES.json.",
+      "basis": "ai_verified_data_human_review_pending",
+      "source_files": [
+        {
+          "path": "research/reports/rq-backend-contracts-bounded-20270102/CONTRACT-TEST-NODES.json",
+          "sha256": "4085e376d48465b65f48ebf68a621746884c74a0398804533f20941796965eba"
+        },
+        {
+          "path": "research/reports/gate-local-verification-hom23-20270102/branch-hom23-candidate-receipt.json",
+          "sha256": "21979b7b6bf50dab782f0d9a5a39de1a7522aa1f8a80505c122d96966e36d8b5"
+        },
+        {
+          "path": "research/reports/gate-local-verification-hom23-20270102/REPORT.md",
+          "sha256": "5dafcd97a7149acdc4d6b17679ec7e55ab08226cb4697f73165901e940cbb549"
+        },
+        {
+          "path": "research/verification/pan/PAN_WAVE5B_PREFLIGHT_V1.json",
+          "sha256": "963be16313e2e9ea7cc8f7fd0fd28053ea68f7e5f9c708d81fd5f1c64d570e3e"
+        }
+      ]
+    },
+    {
+      "rq": "RQ-FE-001",
+      "file": "questions.acceleration.yaml",
+      "status": "in_progress",
+      "confidence": "low",
+      "answer": "Ja für den geprüften Engineering-Vertrag: sechs FE-Vertrags- und 13 Backendadapter-Tests bestanden. Versioniertes Manifest, geordnete Boundary-Frames, expliziter Weltzustand, RNG, Reward und Episodenregeln ermöglichen CPU-Self-Replay; fehlende Rewards und ungültige Frames werden abgewiesen.",
+      "limit": "Drei CUDA-abhängige Adapter-Tests übersprungen; keine physische CPU/CUDA-D3-Äquivalenz, keine allgemeine Welt-/Lerntrajektorie und keine wissenschaftliche DATA/EVID. Die FE3-Referenz ist ausdrücklich nicht evidenziär. Quellen: research/reports/rq-backend-contracts-bounded-20270102/ANSWER-SOURCES.json.",
+      "basis": "ai_verified_data_human_review_pending",
+      "source_files": [
+        {
+          "path": "research/reports/rq-backend-contracts-bounded-20270102/CONTRACT-TEST-NODES.json",
+          "sha256": "4085e376d48465b65f48ebf68a621746884c74a0398804533f20941796965eba"
+        },
+        {
+          "path": "research/reports/gate-local-verification-hom23-20270102/branch-hom23-candidate-receipt.json",
+          "sha256": "21979b7b6bf50dab782f0d9a5a39de1a7522aa1f8a80505c122d96966e36d8b5"
+        },
+        {
+          "path": "research/reports/gate-local-verification-hom23-20270102/REPORT.md",
+          "sha256": "5dafcd97a7149acdc4d6b17679ec7e55ab08226cb4697f73165901e940cbb549"
+        },
+        {
+          "path": "research/verification/frozen_environment/FE3_DETERMINISTIC_TARGET_V1.json",
+          "sha256": "a66e39cc51907328fe820e8a5b8d75436ee17556cd9aa4dd1aa9b7be0248fcec"
+        }
+      ]
+    },
+    {
+      "rq": "RQ-STRUCT-APPROVAL-001",
+      "file": "questions.acceleration.yaml",
+      "status": "in_progress",
+      "confidence": "low",
+      "answer": "Im Descriptor-Engineering ja: 35/35 Approval-Tests bestanden. Policyhash bindet Felder und Modus; manuelle Freigabe bzw. eingefrorene Preregistrierung sind explizite Voraussetzungen. Fehlende Topologieerlaubnis, Barriere, Journalgesundheit oder Freeze-Erlaubnis blockieren den getesteten Mutationsvertrag.",
+      "limit": "Nur Descriptor und Fail-closed-Voraussetzungen, kein vollständiger Host/GPU-Barrieredurchlauf oder wissenschaftlicher Effekt von Growth/Pruning/Apoptose; Draft und Human Review offen. Keine DATA/EVID. Quellen: research/reports/rq-backend-contracts-bounded-20270102/ANSWER-SOURCES.json.",
+      "basis": "ai_verified_data_human_review_pending",
+      "source_files": [
+        {
+          "path": "research/reports/rq-backend-contracts-bounded-20270102/CONTRACT-TEST-NODES.json",
+          "sha256": "4085e376d48465b65f48ebf68a621746884c74a0398804533f20941796965eba"
+        },
+        {
+          "path": "research/reports/gate-local-verification-hom23-20270102/branch-hom23-candidate-receipt.json",
+          "sha256": "21979b7b6bf50dab782f0d9a5a39de1a7522aa1f8a80505c122d96966e36d8b5"
+        },
+        {
+          "path": "research/reports/gate-local-verification-hom23-20270102/REPORT.md",
+          "sha256": "5dafcd97a7149acdc4d6b17679ec7e55ab08226cb4697f73165901e940cbb549"
+        }
+      ]
+    },
+    {
+      "rq": "RQ-CUDA-PAR-002",
+      "file": "questions.acceleration.yaml",
+      "status": "in_progress",
+      "confidence": "low",
+      "answer": "Im geprüften Methoden-Scope ja: 30/30 Backend-Vertragstests grün. Checkpoint bindet Backendversion und Fingerprint; D1/D2-Vergleich erkennt Ereignis-/Zustands- und unvollständige Tick-/Metrikfolgen, D3 prüft Fortsetzung. Nichtserialisierbare Zustände und ungeprüfte Live-Änderungen werden abgewiesen.",
+      "limit": "Keine physische allgemeine CPU/CUDA-SNN-Parität. Engineering-Referenztests und CPU-Self-Continuation, keine wissenschaftliche Austauschbarkeit, noch keine DATA/EVID; RQ-CUDA-PAR-001 bleibt offen. Quellen: research/reports/rq-backend-contracts-bounded-20270102/ANSWER-SOURCES.json.",
+      "basis": "ai_verified_data_human_review_pending",
+      "source_files": [
+        {
+          "path": "research/reports/rq-backend-contracts-bounded-20270102/CONTRACT-TEST-NODES.json",
+          "sha256": "4085e376d48465b65f48ebf68a621746884c74a0398804533f20941796965eba"
+        },
+        {
+          "path": "research/reports/gate-local-verification-hom23-20270102/branch-hom23-candidate-receipt.json",
+          "sha256": "21979b7b6bf50dab782f0d9a5a39de1a7522aa1f8a80505c122d96966e36d8b5"
+        },
+        {
+          "path": "research/reports/gate-local-verification-hom23-20270102/REPORT.md",
+          "sha256": "5dafcd97a7149acdc4d6b17679ec7e55ab08226cb4697f73165901e940cbb549"
+        }
+      ]
+    },
+    {
+      "rq": "RQ-LEARN-SEM-001",
+      "file": "questions.acceleration.yaml",
+      "status": "in_progress",
+      "confidence": "low",
+      "answer": "Teilweise bestimmt: vier Lernvertrag-Tests grün; hashgebundener Draft mit Same-Tick-Nullbeitrag und CPU-STDP-Referenzparametern. Für kanonische Vergleiche müssen stabile Kanten-ID, STP, Eligibility/Reward-Credit, Weight Decay und Delay-/Ereignisordnung einheitlich versioniert werden.",
+      "limit": "Draft NOT FROZEN; stabile Kanten-ID und STP/Reward/Weight-Decay/CUDA-Lernsemantik sind explizite Blocker. Keine vollständig ausgeführte Parität, keine DATA/EVID, keine Human Review. Quellen: research/reports/rq-backend-contracts-bounded-20270102/ANSWER-SOURCES.json.",
+      "basis": "ai_verified_data_human_review_pending",
+      "source_files": [
+        {
+          "path": "research/reports/rq-backend-contracts-bounded-20270102/CONTRACT-TEST-NODES.json",
+          "sha256": "4085e376d48465b65f48ebf68a621746884c74a0398804533f20941796965eba"
+        },
+        {
+          "path": "research/reports/gate-local-verification-hom23-20270102/branch-hom23-candidate-receipt.json",
+          "sha256": "21979b7b6bf50dab782f0d9a5a39de1a7522aa1f8a80505c122d96966e36d8b5"
+        },
+        {
+          "path": "research/reports/gate-local-verification-hom23-20270102/REPORT.md",
+          "sha256": "5dafcd97a7149acdc4d6b17679ec7e55ab08226cb4697f73165901e940cbb549"
+        }
+      ]
+    },
+    {
+      "rq": "RQ-FLUT-003",
+      "file": "questions.design-20270102.yaml",
+      "status": "in_progress",
+      "confidence": "low",
+      "answer": "Teilweise im CPU-Referenzmodell: 8/8 Hierarchie- und 8/8 Konfigurationsfixtures grün. Drei getrennte Beobachtungsepisoden erzeugen ohne vorbereitete Prototypen eine Kategorie und Promotion; Rohjournal geht Verarbeitung voraus, ein blockierter Eintrag kann später ohne zweite Journalzeile verarbeitet werden.",
+      "limit": "Nur kleine fest entworfene Referenztests; kein gemessener Vergleich von Rohspeicher vs Referenz-DAG, Speicherbytes oder SNN-Generalisierung. Prototypen speichern Zentren; keine Behauptung, alle Rohwertkopien beseitigt zu haben. Keine wissenschaftliche DATA/EVID oder menschliche Review. Quellen: research/reports/rq-gate-fuzzy-contracts-bounded-20270102/ANSWER-SOURCES.json.",
+      "basis": "ai_verified_data_human_review_pending",
+      "source_files": [
+        {
+          "path": "research/reports/rq-gate-fuzzy-contracts-bounded-20270102/GATE-FUZZY-TEST-NODES.json",
+          "sha256": "b8745ca39e0e0a72ef5a6364a1c57599f9fe1837d5edd6d5dc857cb2fd96bad5"
+        },
+        {
+          "path": "research/reports/gate-local-verification-hom23-20270102/branch-hom23-candidate-receipt.json",
+          "sha256": "21979b7b6bf50dab782f0d9a5a39de1a7522aa1f8a80505c122d96966e36d8b5"
+        },
+        {
+          "path": "research/reports/gate-local-verification-hom23-20270102/REPORT.md",
+          "sha256": "5dafcd97a7149acdc4d6b17679ec7e55ab08226cb4697f73165901e940cbb549"
+        }
+      ]
+    },
+    {
+      "rq": "RQ-FLUT-004",
+      "file": "questions.design-20270102.yaml",
+      "status": "in_progress",
+      "confidence": "low",
+      "answer": "Im CPU-Referenzcode technisch möglich: gleichzeitige Coactivation und geordnete Sequenz sind getrennte Bindungen. Wiederholung desselben Ereignisses innerhalb einer Episode reicht nicht; über verschiedene Episoden entstehen Promotionen. Umgekehrte Reihenfolge ist nicht automatisch bekannt.",
+      "limit": "8 Hierarchie- und 8 Konfigurationsfixtures, keine trainierte native SNN-Komposition, keine präregistrierte Heldout-Generalisation oder matched Ablations. Keine Aussage über autonome Begriffsbildung; keine DATA/EVID. Quellen: research/reports/rq-gate-fuzzy-contracts-bounded-20270102/ANSWER-SOURCES.json.",
+      "basis": "ai_verified_data_human_review_pending",
+      "source_files": [
+        {
+          "path": "research/reports/rq-gate-fuzzy-contracts-bounded-20270102/GATE-FUZZY-TEST-NODES.json",
+          "sha256": "b8745ca39e0e0a72ef5a6364a1c57599f9fe1837d5edd6d5dc857cb2fd96bad5"
+        },
+        {
+          "path": "research/reports/gate-local-verification-hom23-20270102/branch-hom23-candidate-receipt.json",
+          "sha256": "21979b7b6bf50dab782f0d9a5a39de1a7522aa1f8a80505c122d96966e36d8b5"
+        },
+        {
+          "path": "research/reports/gate-local-verification-hom23-20270102/REPORT.md",
+          "sha256": "5dafcd97a7149acdc4d6b17679ec7e55ab08226cb4697f73165901e940cbb549"
+        }
+      ]
+    },
+    {
+      "rq": "RQ-FLUT-006",
+      "file": "questions.design-20270102.yaml",
+      "status": "in_progress",
+      "confidence": "low",
+      "answer": "Ja als begrenzte Akquisitionssemantik: außerhalb der bekannten Stützen bleibt Recall zunächst unbekannt (nicht Wert Null). Neue Beobachtung wird im Archiv abgelegt und kann eine neue Kategorie erzeugen. Technische Fixtures trennen begrenzte Slope-Extrapolation, Novelty und Rückgabe None.",
+      "limit": "Die weit außerhalb liegende Probe erzeugt ohne Ziel keinen bekannten Wert. Keine empirische Kalibrierung, OOD-Lernstudie oder Aussage über Extrapolationsgenauigkeit. 16 Referenzfixtures, keine DATA/EVID. Quellen: research/reports/rq-gate-fuzzy-contracts-bounded-20270102/ANSWER-SOURCES.json.",
+      "basis": "ai_verified_data_human_review_pending",
+      "source_files": [
+        {
+          "path": "research/reports/rq-gate-fuzzy-contracts-bounded-20270102/GATE-FUZZY-TEST-NODES.json",
+          "sha256": "b8745ca39e0e0a72ef5a6364a1c57599f9fe1837d5edd6d5dc857cb2fd96bad5"
+        },
+        {
+          "path": "research/reports/gate-local-verification-hom23-20270102/branch-hom23-candidate-receipt.json",
+          "sha256": "21979b7b6bf50dab782f0d9a5a39de1a7522aa1f8a80505c122d96966e36d8b5"
+        },
+        {
+          "path": "research/reports/gate-local-verification-hom23-20270102/REPORT.md",
+          "sha256": "5dafcd97a7149acdc4d6b17679ec7e55ab08226cb4697f73165901e940cbb549"
+        }
+      ]
+    },
+    {
+      "rq": "RQ-FLUT-012",
+      "file": "questions.design-20270102.yaml",
+      "status": "in_progress",
+      "confidence": "low",
+      "answer": "Teilweise technisch: Tombstone-Retirement wurde mit negativer Rückmeldung geprüft. Die betroffene Kategorie bleibt identifizierbar, ist nicht mehr aktiv, Recall wird unbekannt; abhängige promotete Coactivation verschwindet aus aktiver Auswahl. Alle fünf Roh-Episoden bleiben archiviert.",
+      "limit": "Ein kleiner konfigurierter CPU-Referenzfall; kein kompletter GC- und Restore-Test aller dynamischen Referenzen, keine Lagerkosten- oder Retentionsmessung. Keine wissenschaftliche DATA/EVID. Quellen: research/reports/rq-gate-fuzzy-contracts-bounded-20270102/ANSWER-SOURCES.json.",
+      "basis": "ai_verified_data_human_review_pending",
+      "source_files": [
+        {
+          "path": "research/reports/rq-gate-fuzzy-contracts-bounded-20270102/GATE-FUZZY-TEST-NODES.json",
+          "sha256": "b8745ca39e0e0a72ef5a6364a1c57599f9fe1837d5edd6d5dc857cb2fd96bad5"
+        },
+        {
+          "path": "research/reports/gate-local-verification-hom23-20270102/branch-hom23-candidate-receipt.json",
+          "sha256": "21979b7b6bf50dab782f0d9a5a39de1a7522aa1f8a80505c122d96966e36d8b5"
+        },
+        {
+          "path": "research/reports/gate-local-verification-hom23-20270102/REPORT.md",
+          "sha256": "5dafcd97a7149acdc4d6b17679ec7e55ab08226cb4697f73165901e940cbb549"
+        }
+      ]
+    },
+    {
+      "rq": "RQ-GATE-001",
+      "file": "questions.design-20270102.yaml",
+      "status": "in_progress",
+      "confidence": "low",
+      "answer": "Im geprüften typisierten CPU-Gate-Referenzgraphen: 5/5 Fixtures grün. Neun verzögerte Abhängigkeitsticks, Ausgabewert zuerst 0, ab Tick 2 Wert 200; Tick 3 inhibitorisches Signal -3. Identischer Re-Run, unmittelbarer Zyklus abgewiesen, Gewicht Null unterdrückt Ausgabe.",
+      "limit": "Begrenzte deterministische Referenzgraphen; noch kein vollständiger Permutationsversuch aller Stufen/Delay-Konfigurationen, native SNN-Lernsemantik oder allgemeiner Kausalbeweis. Engineering, nicht DATA/EVID. Quellen: research/reports/rq-gate-fuzzy-contracts-bounded-20270102/ANSWER-SOURCES.json.",
+      "basis": "ai_verified_data_human_review_pending",
+      "source_files": [
+        {
+          "path": "research/reports/rq-gate-fuzzy-contracts-bounded-20270102/GATE-FUZZY-TEST-NODES.json",
+          "sha256": "b8745ca39e0e0a72ef5a6364a1c57599f9fe1837d5edd6d5dc857cb2fd96bad5"
+        },
+        {
+          "path": "research/reports/gate-local-verification-hom23-20270102/branch-hom23-candidate-receipt.json",
+          "sha256": "21979b7b6bf50dab782f0d9a5a39de1a7522aa1f8a80505c122d96966e36d8b5"
+        },
+        {
+          "path": "research/reports/gate-local-verification-hom23-20270102/REPORT.md",
+          "sha256": "5dafcd97a7149acdc4d6b17679ec7e55ab08226cb4697f73165901e940cbb549"
+        },
+        {
+          "path": "research/reports/rq-bounded-gate-ir-20270102/ANSWER-SOURCES.json",
+          "sha256": "fb1caf07ca446f6199adfc28272cc74a7b9842816939cc1d334178610eb5e8ed"
+        }
+      ]
+    },
+    {
+      "rq": "RQ-GATE-003",
+      "file": "questions.design-20270102.yaml",
+      "status": "in_progress",
+      "confidence": "low",
+      "answer": "Teilweise: physische RTX 3060, G_ADD binary64 1000/1000; 14/44/110/149/181-Gate-Referenzen je 100 Läufe ×12 Ticks, 597.600 numerische Signalwerte samt Typ-Tags exakt CPU/GPU-gleich. Zusätzlich 4/4 CUDA-Lowering-Fixtures grün.",
+      "limit": "Dies ist ausdrücklich binary64-/Typ-Referenzparität, nicht vollständiger Fixed-point- oder native CUDA-SNN-Checkpoint-/Grid-Barrier-Vertrag. Frühere Fehlversuche erhalten. Keine Performance-/Lernparität, DATA/EVID oder unabhängige externe Replikation. Quellen: research/reports/rq-gate-fuzzy-contracts-bounded-20270102/ANSWER-SOURCES.json.",
+      "basis": "ai_verified_data_human_review_pending",
+      "source_files": [
+        {
+          "path": "research/reports/rq-gate-fuzzy-contracts-bounded-20270102/GATE-FUZZY-TEST-NODES.json",
+          "sha256": "b8745ca39e0e0a72ef5a6364a1c57599f9fe1837d5edd6d5dc857cb2fd96bad5"
+        },
+        {
+          "path": "research/reports/gate-local-verification-hom23-20270102/branch-hom23-candidate-receipt.json",
+          "sha256": "21979b7b6bf50dab782f0d9a5a39de1a7522aa1f8a80505c122d96966e36d8b5"
+        },
+        {
+          "path": "research/reports/gate-local-verification-hom23-20270102/REPORT.md",
+          "sha256": "5dafcd97a7149acdc4d6b17679ec7e55ab08226cb4697f73165901e940cbb549"
+        },
+        {
+          "path": "research/reports/rq-bounded-gate-ir-20270102/ANSWER-SOURCES.json",
+          "sha256": "fb1caf07ca446f6199adfc28272cc74a7b9842816939cc1d334178610eb5e8ed"
+        }
+      ]
+    }
+  ],
+  "evidence_promoted": false,
+  "classification": "ENGINEERING_VERIFICATION_ONLY"
+}
