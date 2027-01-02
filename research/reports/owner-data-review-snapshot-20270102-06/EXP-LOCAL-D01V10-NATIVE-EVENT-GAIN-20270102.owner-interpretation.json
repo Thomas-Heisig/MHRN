@@ -1,0 +1,47 @@
+{
+  "automatic_evid_promotion": false,
+  "canonical_experiment_id": null,
+  "canonical_experiment_review": false,
+  "decision_literal": "Begrenzte positive Interpretation akzeptieren",
+  "decision_source": {
+    "channel": "private owner confirmation",
+    "fingerprint_scope": "Exact private owner record SHA-256; private locators omitted. Not a digital signature.",
+    "original_queue_sha256": "4dd12252f0dbc7840d03aca0c73e420c6bd8efffee4a1e01f22dcae9f06e35e6",
+    "private_original_record_sha256": "795f783ec692dbbb73f41d693e393cba885c5176ff3014928562ca31634e377a"
+  },
+  "experiment_id": "EXP-LOCAL-D01V10-NATIVE-EVENT-GAIN-20270102",
+  "human_review_completed_for_this_interpretation": true,
+  "independent_external_review": false,
+  "publication_authorized": false,
+  "record_type": "owner_interpretation_decision_for_local_data_report",
+  "recorded_by": "AI assistant transcribing the express owner decision, not reviewer authorship",
+  "review_status": "accept_bounded_positive_interpretation",
+  "reviewed_at": "2027-01-02T10:20:07+00:00",
+  "reviewer": "Thomas Heisig",
+  "reviewer_role": "project_owner",
+  "schema_version": 1,
+  "scientific_evidence": false,
+  "scope": "96 native arms, continuous within-episode observed-spike gated future-event amplitudes: 1728/1728 and all 12 seeds and controls met. Engineered topology, algorithmic gain, external teacher reward, no learned gain or autonomy.",
+  "signature": null,
+  "source": {
+    "artifact_references": {
+      "analysis_sha256": {
+        "path": "research/reports/d01v10-native-event-gain-local-20270102/original-run/analysis.json",
+        "sha256": "df4aaebd36735e4e58663c1e8c0f8e4337fe9f286680c6805e1ab593f53005a3"
+      },
+      "freeze_sha256": {
+        "path": "research/reports/d01v10-native-event-gain-local-20270102/original-run/frozen.json",
+        "sha256": "d7c065553cc3e35ecc8747490208d125483bdd5509433f65f768fe53e0a5fee2"
+      },
+      "recount_sha256": {
+        "path": "research/reports/d01v10-native-event-gain-local-20270102/verification-and-tools/D01V10-RAW-RECOUNT-20270102.json",
+        "sha256": "87de0b5a5312d4b397e4a5c95434468ee2a3ad6cf10c16bec3dc4467d1e57c54"
+      }
+    },
+    "candidate_path": "research/reports/d01v10-native-event-gain-local-20270102/EVIDENCE-REVIEW-CANDIDATE.json",
+    "candidate_sha256": "9030beb3564510730ff31b85bea2b6b5bf772c5e9bd774bd1a01e739ea78e32c",
+    "source_commit": "242fd5edb27d65ccc12438d2bfcae46e07f7d88d",
+    "technical_review_report_path": "research/reports/d01v10-native-event-gain-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+    "technical_review_report_sha256": "8b3c0cee8c1874f2e0817f304c66e24f039fddd4573c747e5fd6bd0761560958"
+  }
+}

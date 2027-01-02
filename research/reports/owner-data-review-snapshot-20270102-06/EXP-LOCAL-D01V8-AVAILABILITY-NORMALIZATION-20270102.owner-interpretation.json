@@ -1,0 +1,47 @@
+{
+  "automatic_evid_promotion": false,
+  "canonical_experiment_id": null,
+  "canonical_experiment_review": false,
+  "decision_literal": "Begrenzte positive Interpretation akzeptieren",
+  "decision_source": {
+    "channel": "private owner confirmation",
+    "fingerprint_scope": "Exact private owner record SHA-256; private locators omitted. Not a digital signature.",
+    "original_queue_sha256": "4dd12252f0dbc7840d03aca0c73e420c6bd8efffee4a1e01f22dcae9f06e35e6",
+    "private_original_record_sha256": "9801e909df2a6a486484bf63ac6eb379ef2b0368194949f9e573a8d7af3998e3"
+  },
+  "experiment_id": "EXP-LOCAL-D01V8-AVAILABILITY-NORMALIZATION-20270102",
+  "human_review_completed_for_this_interpretation": true,
+  "independent_external_review": false,
+  "publication_authorized": false,
+  "record_type": "owner_interpretation_decision_for_local_data_report",
+  "recorded_by": "AI assistant transcribing the express owner decision, not reviewer authorship",
+  "review_status": "accept_bounded_positive_interpretation",
+  "reviewed_at": "2027-01-02T10:34:47+00:00",
+  "reviewer": "Thomas Heisig",
+  "reviewer_role": "project_owner",
+  "schema_version": 1,
+  "scientific_evidence": false,
+  "scope": "96 arms: known encoder availability-conditioned gain and native output-only reward, 1728/1728 heldout XOR across 12 fresh seeds, all preregistered controls and contrasts met; no endogenous or autonomous learning.",
+  "signature": null,
+  "source": {
+    "artifact_references": {
+      "analysis_sha256": {
+        "path": "research/reports/d01v8-availability-normalization-local-20270102/original-run/analysis.json",
+        "sha256": "2e86bda54f7c49d1d25c94ce8604bcbe27af2be2611db28c035c10a6a6293344"
+      },
+      "freeze_sha256": {
+        "path": "research/reports/d01v8-availability-normalization-local-20270102/original-run/frozen.json",
+        "sha256": "538fc38de5514070f480b6e69b285324491a7f63eea4b48a03e97c0a7640346a"
+      },
+      "recount_sha256": {
+        "path": "research/reports/d01v8-availability-normalization-local-20270102/verification-and-tools/D01V8-RAW-RECOUNT-20270102.json",
+        "sha256": "2a546460997f95ea3a03ee0c45112cd0e87172618e92b674f334ecd0dce3e544"
+      }
+    },
+    "candidate_path": "research/reports/d01v8-availability-normalization-local-20270102/EVIDENCE-REVIEW-CANDIDATE.json",
+    "candidate_sha256": "f6e740073b1d9224b8e870ff30a4129aa22bbcfc0dd1a8aac77e546665e886f3",
+    "source_commit": "ca51831b82109b7c05ff20e21927e3e74d128d72",
+    "technical_review_report_path": "research/reports/d01v8-availability-normalization-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+    "technical_review_report_sha256": "9b5d9a9dc33230d9ea59913c4697a7da2ae1671351af2618dd4cecca1589f23d"
+  }
+}

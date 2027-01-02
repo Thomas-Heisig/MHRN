@@ -1,0 +1,47 @@
+{
+  "automatic_evid_promotion": false,
+  "canonical_experiment_id": null,
+  "canonical_experiment_review": false,
+  "decision_literal": "Begrenzte negative Interpretation akzeptieren",
+  "decision_source": {
+    "channel": "private owner confirmation",
+    "fingerprint_scope": "Exact private owner record SHA-256; private locators omitted. Not a digital signature.",
+    "original_queue_sha256": "4dd12252f0dbc7840d03aca0c73e420c6bd8efffee4a1e01f22dcae9f06e35e6",
+    "private_original_record_sha256": "a2aff08e60cbb579fbeb23585bbd82e1852f5ec6a1e7a96735352c04aeeb75e6"
+  },
+  "experiment_id": "EXP-LOCAL-D01V11-LEARNED-GAIN-20270102",
+  "human_review_completed_for_this_interpretation": true,
+  "independent_external_review": false,
+  "publication_authorized": false,
+  "record_type": "owner_interpretation_decision_for_local_data_report",
+  "recorded_by": "AI assistant transcribing the express owner decision, not reviewer authorship",
+  "review_status": "accept_bounded_negative_interpretation",
+  "reviewed_at": "2027-01-02T10:17:20+00:00",
+  "reviewer": "Thomas Heisig",
+  "reviewer_role": "project_owner",
+  "schema_version": 1,
+  "scientific_evidence": false,
+  "scope": "Native CPU 12 seeds, 21,504 episodes. External learned gain table 1689/1728, oracle 1692/1728; all contrast tests pass but seed43501 A/B 36/48 both policies, three additional learned C misses in seed43502. No autonomous or endogenous gain learning.",
+  "signature": null,
+  "source": {
+    "artifact_references": {
+      "analysis_sha256": {
+        "path": "research/reports/d01v11-learned-gain-local-20270102/original-run/analysis.json",
+        "sha256": "862d85a76ad8e584b70cce346a9251075d5d85e10204cb7426cb71ea7f6fbbf7"
+      },
+      "freeze_sha256": {
+        "path": "research/reports/d01v11-learned-gain-local-20270102/original-run/frozen.json",
+        "sha256": "6628400633fbe3b8de5f3556365e79abf478c57252b1038f27dbe43d7c61c89c"
+      },
+      "recount_sha256": {
+        "path": "research/reports/d01v11-learned-gain-local-20270102/verification-and-tools/D01V11-RAW-RECOUNT-20270102.json",
+        "sha256": "f4f32693d7ce5500e73ba572cf4ef95e38bb6346426324ed2360257bf48c95a8"
+      }
+    },
+    "candidate_path": "research/reports/d01v11-learned-gain-local-20270102/EVIDENCE-REVIEW-CANDIDATE.json",
+    "candidate_sha256": "43f87eff839c325ddc7517cddb5569c71bbb0d21e5e8a329c95ea592759c0a1f",
+    "source_commit": "e587701cc1bcd31dea76168183d70522437cca63",
+    "technical_review_report_path": "research/reports/d01v11-learned-gain-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+    "technical_review_report_sha256": "c97f06d9f334ee3205825d67259775d253b9bc7629d01ac8101a7e16902e7243"
+  }
+}
