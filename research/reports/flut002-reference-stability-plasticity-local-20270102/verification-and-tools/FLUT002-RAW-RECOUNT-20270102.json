@@ -1,0 +1,8973 @@
+{
+  "classification": "INDEPENDENT_REFERENCE_DATA_RECOUNT_NOT_SNN_NOT_EVID",
+  "source_commit": "5902006d2bc2bdbef217440e0efb10e6fab64ceb",
+  "freeze_sha256": "fde9e4e338a0523610027ff7fdd05421da2a04ae61df67295cfa6dff2529911d",
+  "raw_sha256": "69a1c434436d3741eac2df75b92b334f0cac32d22289ae52049443ee75d55b90",
+  "cells": 288,
+  "train_episodes": 55296,
+  "holdout_queries": 82944,
+  "rows": 138240,
+  "scores": [
+    {
+      "seed": 43201,
+      "cell": [
+        "manhattan",
+        "centroid",
+        "fixed",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 84,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.875
+        }
+      },
+      "categories": 20,
+      "mixed_categories": 4
+    },
+    {
+      "seed": 43201,
+      "cell": [
+        "manhattan",
+        "centroid",
+        "fixed",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 80,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.8333333333333334
+        }
+      },
+      "categories": 22,
+      "mixed_categories": 2
+    },
+    {
+      "seed": 43201,
+      "cell": [
+        "manhattan",
+        "centroid",
+        "adaptive",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 93,
+          "covered": 95,
+          "trials": 96,
+          "conditional_accuracy": 0.9789473684210527
+        },
+        "new-after": {
+          "correct": 72,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.75
+        }
+      },
+      "categories": 15,
+      "mixed_categories": 6
+    },
+    {
+      "seed": 43201,
+      "cell": [
+        "manhattan",
+        "centroid",
+        "adaptive",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 80,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.8333333333333334
+        }
+      },
+      "categories": 19,
+      "mixed_categories": 6
+    },
+    {
+      "seed": 43201,
+      "cell": [
+        "manhattan",
+        "ema",
+        "fixed",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 77,
+          "covered": 77,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 82,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.8541666666666666
+        }
+      },
+      "categories": 18,
+      "mixed_categories": 4
+    },
+    {
+      "seed": 43201,
+      "cell": [
+        "manhattan",
+        "ema",
+        "fixed",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 80,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.8333333333333334
+        }
+      },
+      "categories": 22,
+      "mixed_categories": 2
+    },
+    {
+      "seed": 43201,
+      "cell": [
+        "manhattan",
+        "ema",
+        "adaptive",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 83,
+          "covered": 90,
+          "trials": 96,
+          "conditional_accuracy": 0.9222222222222223
+        },
+        "new-after": {
+          "correct": 57,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.59375
+        }
+      },
+      "categories": 15,
+      "mixed_categories": 6
+    },
+    {
+      "seed": 43201,
+      "cell": [
+        "manhattan",
+        "ema",
+        "adaptive",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 82,
+          "covered": 83,
+          "trials": 96,
+          "conditional_accuracy": 0.9879518072289156
+        },
+        "new-after": {
+          "correct": 64,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.6666666666666666
+        }
+      },
+      "categories": 16,
+      "mixed_categories": 4
+    },
+    {
+      "seed": 43201,
+      "cell": [
+        "chebyshev",
+        "centroid",
+        "fixed",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 82,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.8541666666666666
+        }
+      },
+      "categories": 22,
+      "mixed_categories": 2
+    },
+    {
+      "seed": 43201,
+      "cell": [
+        "chebyshev",
+        "centroid",
+        "fixed",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 89,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.9270833333333334
+        }
+      },
+      "categories": 28,
+      "mixed_categories": 3
+    },
+    {
+      "seed": 43201,
+      "cell": [
+        "chebyshev",
+        "centroid",
+        "adaptive",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 94,
+          "covered": 95,
+          "trials": 96,
+          "conditional_accuracy": 0.9894736842105263
+        },
+        "new-after": {
+          "correct": 78,
+          "covered": 95,
+          "trials": 96,
+          "conditional_accuracy": 0.8210526315789474
+        }
+      },
+      "categories": 17,
+      "mixed_categories": 5
+    },
+    {
+      "seed": 43201,
+      "cell": [
+        "chebyshev",
+        "centroid",
+        "adaptive",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 87,
+          "covered": 92,
+          "trials": 96,
+          "conditional_accuracy": 0.9456521739130435
+        }
+      },
+      "categories": 20,
+      "mixed_categories": 4
+    },
+    {
+      "seed": 43201,
+      "cell": [
+        "chebyshev",
+        "ema",
+        "fixed",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 88,
+          "covered": 88,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 82,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.8541666666666666
+        }
+      },
+      "categories": 21,
+      "mixed_categories": 2
+    },
+    {
+      "seed": 43201,
+      "cell": [
+        "chebyshev",
+        "ema",
+        "fixed",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 90,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.9375
+        }
+      },
+      "categories": 28,
+      "mixed_categories": 3
+    },
+    {
+      "seed": 43201,
+      "cell": [
+        "chebyshev",
+        "ema",
+        "adaptive",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 82,
+          "covered": 87,
+          "trials": 96,
+          "conditional_accuracy": 0.9425287356321839
+        },
+        "new-after": {
+          "correct": 68,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.7083333333333334
+        }
+      },
+      "categories": 15,
+      "mixed_categories": 5
+    },
+    {
+      "seed": 43201,
+      "cell": [
+        "chebyshev",
+        "ema",
+        "adaptive",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 84,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.875
+        }
+      },
+      "categories": 20,
+      "mixed_categories": 4
+    },
+    {
+      "seed": 43201,
+      "cell": [
+        "rms",
+        "centroid",
+        "fixed",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 85,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.8854166666666666
+        }
+      },
+      "categories": 20,
+      "mixed_categories": 3
+    },
+    {
+      "seed": 43201,
+      "cell": [
+        "rms",
+        "centroid",
+        "fixed",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 80,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.8333333333333334
+        }
+      },
+      "categories": 22,
+      "mixed_categories": 2
+    },
+    {
+      "seed": 43201,
+      "cell": [
+        "rms",
+        "centroid",
+        "adaptive",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 94,
+          "covered": 95,
+          "trials": 96,
+          "conditional_accuracy": 0.9894736842105263
+        },
+        "new-after": {
+          "correct": 72,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.75
+        }
+      },
+      "categories": 15,
+      "mixed_categories": 6
+    },
+    {
+      "seed": 43201,
+      "cell": [
+        "rms",
+        "centroid",
+        "adaptive",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 83,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.8645833333333334
+        }
+      },
+      "categories": 18,
+      "mixed_categories": 6
+    },
+    {
+      "seed": 43201,
+      "cell": [
+        "rms",
+        "ema",
+        "fixed",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 80,
+          "covered": 80,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 86,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.8958333333333334
+        }
+      },
+      "categories": 19,
+      "mixed_categories": 3
+    },
+    {
+      "seed": 43201,
+      "cell": [
+        "rms",
+        "ema",
+        "fixed",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 80,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.8333333333333334
+        }
+      },
+      "categories": 22,
+      "mixed_categories": 2
+    },
+    {
+      "seed": 43201,
+      "cell": [
+        "rms",
+        "ema",
+        "adaptive",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 84,
+          "covered": 90,
+          "trials": 96,
+          "conditional_accuracy": 0.9333333333333333
+        },
+        "new-after": {
+          "correct": 64,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.6666666666666666
+        }
+      },
+      "categories": 15,
+      "mixed_categories": 6
+    },
+    {
+      "seed": 43201,
+      "cell": [
+        "rms",
+        "ema",
+        "adaptive",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 87,
+          "covered": 87,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 72,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.75
+        }
+      },
+      "categories": 16,
+      "mixed_categories": 4
+    },
+    {
+      "seed": 43202,
+      "cell": [
+        "manhattan",
+        "centroid",
+        "fixed",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 89,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.9270833333333334
+        }
+      },
+      "categories": 22,
+      "mixed_categories": 1
+    },
+    {
+      "seed": 43202,
+      "cell": [
+        "manhattan",
+        "centroid",
+        "fixed",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 88,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.9166666666666666
+        }
+      },
+      "categories": 23,
+      "mixed_categories": 1
+    },
+    {
+      "seed": 43202,
+      "cell": [
+        "manhattan",
+        "centroid",
+        "adaptive",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 65,
+          "covered": 95,
+          "trials": 96,
+          "conditional_accuracy": 0.6842105263157895
+        }
+      },
+      "categories": 13,
+      "mixed_categories": 5
+    },
+    {
+      "seed": 43202,
+      "cell": [
+        "manhattan",
+        "centroid",
+        "adaptive",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 94,
+          "covered": 94,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 88,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.9166666666666666
+        }
+      },
+      "categories": 18,
+      "mixed_categories": 3
+    },
+    {
+      "seed": 43202,
+      "cell": [
+        "manhattan",
+        "ema",
+        "fixed",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 89,
+          "covered": 89,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 88,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.9166666666666666
+        }
+      },
+      "categories": 21,
+      "mixed_categories": 1
+    },
+    {
+      "seed": 43202,
+      "cell": [
+        "manhattan",
+        "ema",
+        "fixed",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 88,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.9166666666666666
+        }
+      },
+      "categories": 23,
+      "mixed_categories": 1
+    },
+    {
+      "seed": 43202,
+      "cell": [
+        "manhattan",
+        "ema",
+        "adaptive",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 87,
+          "covered": 87,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 66,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.6875
+        }
+      },
+      "categories": 16,
+      "mixed_categories": 4
+    },
+    {
+      "seed": 43202,
+      "cell": [
+        "manhattan",
+        "ema",
+        "adaptive",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 86,
+          "covered": 86,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 80,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.8333333333333334
+        }
+      },
+      "categories": 18,
+      "mixed_categories": 3
+    },
+    {
+      "seed": 43202,
+      "cell": [
+        "chebyshev",
+        "centroid",
+        "fixed",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 88,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.9166666666666666
+        }
+      },
+      "categories": 23,
+      "mixed_categories": 1
+    },
+    {
+      "seed": 43202,
+      "cell": [
+        "chebyshev",
+        "centroid",
+        "fixed",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 94,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.9791666666666666
+        }
+      },
+      "categories": 27,
+      "mixed_categories": 1
+    },
+    {
+      "seed": 43202,
+      "cell": [
+        "chebyshev",
+        "centroid",
+        "adaptive",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 95,
+          "covered": 95,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 69,
+          "covered": 89,
+          "trials": 96,
+          "conditional_accuracy": 0.7752808988764045
+        }
+      },
+      "categories": 16,
+      "mixed_categories": 5
+    },
+    {
+      "seed": 43202,
+      "cell": [
+        "chebyshev",
+        "centroid",
+        "adaptive",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 90,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.9375
+        }
+      },
+      "categories": 20,
+      "mixed_categories": 4
+    },
+    {
+      "seed": 43202,
+      "cell": [
+        "chebyshev",
+        "ema",
+        "fixed",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 91,
+          "covered": 91,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 88,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.9166666666666666
+        }
+      },
+      "categories": 22,
+      "mixed_categories": 1
+    },
+    {
+      "seed": 43202,
+      "cell": [
+        "chebyshev",
+        "ema",
+        "fixed",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 93,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.96875
+        }
+      },
+      "categories": 28,
+      "mixed_categories": 1
+    },
+    {
+      "seed": 43202,
+      "cell": [
+        "chebyshev",
+        "ema",
+        "adaptive",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 80,
+          "covered": 80,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 80,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.8333333333333334
+        }
+      },
+      "categories": 17,
+      "mixed_categories": 3
+    },
+    {
+      "seed": 43202,
+      "cell": [
+        "chebyshev",
+        "ema",
+        "adaptive",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 93,
+          "covered": 93,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 91,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.9479166666666666
+        }
+      },
+      "categories": 21,
+      "mixed_categories": 1
+    },
+    {
+      "seed": 43202,
+      "cell": [
+        "rms",
+        "centroid",
+        "fixed",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 89,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.9270833333333334
+        }
+      },
+      "categories": 22,
+      "mixed_categories": 1
+    },
+    {
+      "seed": 43202,
+      "cell": [
+        "rms",
+        "centroid",
+        "fixed",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 88,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.9166666666666666
+        }
+      },
+      "categories": 23,
+      "mixed_categories": 1
+    },
+    {
+      "seed": 43202,
+      "cell": [
+        "rms",
+        "centroid",
+        "adaptive",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 73,
+          "covered": 94,
+          "trials": 96,
+          "conditional_accuracy": 0.776595744680851
+        }
+      },
+      "categories": 14,
+      "mixed_categories": 5
+    },
+    {
+      "seed": 43202,
+      "cell": [
+        "rms",
+        "centroid",
+        "adaptive",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 94,
+          "covered": 94,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 88,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.9166666666666666
+        }
+      },
+      "categories": 18,
+      "mixed_categories": 3
+    },
+    {
+      "seed": 43202,
+      "cell": [
+        "rms",
+        "ema",
+        "fixed",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 88,
+          "covered": 88,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 88,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.9166666666666666
+        }
+      },
+      "categories": 21,
+      "mixed_categories": 1
+    },
+    {
+      "seed": 43202,
+      "cell": [
+        "rms",
+        "ema",
+        "fixed",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 88,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.9166666666666666
+        }
+      },
+      "categories": 23,
+      "mixed_categories": 1
+    },
+    {
+      "seed": 43202,
+      "cell": [
+        "rms",
+        "ema",
+        "adaptive",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 86,
+          "covered": 86,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 65,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.6770833333333334
+        }
+      },
+      "categories": 16,
+      "mixed_categories": 4
+    },
+    {
+      "seed": 43202,
+      "cell": [
+        "rms",
+        "ema",
+        "adaptive",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 84,
+          "covered": 84,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 80,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.8333333333333334
+        }
+      },
+      "categories": 18,
+      "mixed_categories": 3
+    },
+    {
+      "seed": 43203,
+      "cell": [
+        "manhattan",
+        "centroid",
+        "fixed",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 90,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.9375
+        }
+      },
+      "categories": 22,
+      "mixed_categories": 1
+    },
+    {
+      "seed": 43203,
+      "cell": [
+        "manhattan",
+        "centroid",
+        "fixed",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        }
+      },
+      "categories": 24,
+      "mixed_categories": 1
+    },
+    {
+      "seed": 43203,
+      "cell": [
+        "manhattan",
+        "centroid",
+        "adaptive",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 93,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.96875
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 69,
+          "covered": 91,
+          "trials": 96,
+          "conditional_accuracy": 0.7582417582417582
+        }
+      },
+      "categories": 15,
+      "mixed_categories": 5
+    },
+    {
+      "seed": 43203,
+      "cell": [
+        "manhattan",
+        "centroid",
+        "adaptive",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 95,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.9895833333333334
+        },
+        "new-after": {
+          "correct": 87,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.90625
+        }
+      },
+      "categories": 18,
+      "mixed_categories": 3
+    },
+    {
+      "seed": 43203,
+      "cell": [
+        "manhattan",
+        "ema",
+        "fixed",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 81,
+          "covered": 81,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 89,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.9270833333333334
+        }
+      },
+      "categories": 20,
+      "mixed_categories": 1
+    },
+    {
+      "seed": 43203,
+      "cell": [
+        "manhattan",
+        "ema",
+        "fixed",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        }
+      },
+      "categories": 24,
+      "mixed_categories": 1
+    },
+    {
+      "seed": 43203,
+      "cell": [
+        "manhattan",
+        "ema",
+        "adaptive",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 94,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.9791666666666666
+        },
+        "old-after": {
+          "correct": 91,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.9479166666666666
+        },
+        "new-after": {
+          "correct": 69,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.71875
+        }
+      },
+      "categories": 15,
+      "mixed_categories": 4
+    },
+    {
+      "seed": 43203,
+      "cell": [
+        "manhattan",
+        "ema",
+        "adaptive",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 85,
+          "covered": 87,
+          "trials": 96,
+          "conditional_accuracy": 0.9770114942528736
+        },
+        "new-after": {
+          "correct": 76,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.7916666666666666
+        }
+      },
+      "categories": 16,
+      "mixed_categories": 4
+    },
+    {
+      "seed": 43203,
+      "cell": [
+        "chebyshev",
+        "centroid",
+        "fixed",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        }
+      },
+      "categories": 24,
+      "mixed_categories": 1
+    },
+    {
+      "seed": 43203,
+      "cell": [
+        "chebyshev",
+        "centroid",
+        "fixed",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        }
+      },
+      "categories": 25,
+      "mixed_categories": 0
+    },
+    {
+      "seed": 43203,
+      "cell": [
+        "chebyshev",
+        "centroid",
+        "adaptive",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        }
+      },
+      "categories": 18,
+      "mixed_categories": 3
+    },
+    {
+      "seed": 43203,
+      "cell": [
+        "chebyshev",
+        "centroid",
+        "adaptive",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        }
+      },
+      "categories": 19,
+      "mixed_categories": 1
+    },
+    {
+      "seed": 43203,
+      "cell": [
+        "chebyshev",
+        "ema",
+        "fixed",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        }
+      },
+      "categories": 24,
+      "mixed_categories": 1
+    },
+    {
+      "seed": 43203,
+      "cell": [
+        "chebyshev",
+        "ema",
+        "fixed",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        }
+      },
+      "categories": 24,
+      "mixed_categories": 0
+    },
+    {
+      "seed": 43203,
+      "cell": [
+        "chebyshev",
+        "ema",
+        "adaptive",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 90,
+          "covered": 91,
+          "trials": 96,
+          "conditional_accuracy": 0.989010989010989
+        },
+        "new-after": {
+          "correct": 81,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.84375
+        }
+      },
+      "categories": 17,
+      "mixed_categories": 3
+    },
+    {
+      "seed": 43203,
+      "cell": [
+        "chebyshev",
+        "ema",
+        "adaptive",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 92,
+          "covered": 92,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        }
+      },
+      "categories": 18,
+      "mixed_categories": 1
+    },
+    {
+      "seed": 43203,
+      "cell": [
+        "rms",
+        "centroid",
+        "fixed",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 91,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.9479166666666666
+        }
+      },
+      "categories": 22,
+      "mixed_categories": 1
+    },
+    {
+      "seed": 43203,
+      "cell": [
+        "rms",
+        "centroid",
+        "fixed",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        }
+      },
+      "categories": 24,
+      "mixed_categories": 1
+    },
+    {
+      "seed": 43203,
+      "cell": [
+        "rms",
+        "centroid",
+        "adaptive",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 86,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.8958333333333334
+        }
+      },
+      "categories": 17,
+      "mixed_categories": 4
+    },
+    {
+      "seed": 43203,
+      "cell": [
+        "rms",
+        "centroid",
+        "adaptive",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        }
+      },
+      "categories": 19,
+      "mixed_categories": 3
+    },
+    {
+      "seed": 43203,
+      "cell": [
+        "rms",
+        "ema",
+        "fixed",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 79,
+          "covered": 79,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 93,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.96875
+        }
+      },
+      "categories": 20,
+      "mixed_categories": 1
+    },
+    {
+      "seed": 43203,
+      "cell": [
+        "rms",
+        "ema",
+        "fixed",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        }
+      },
+      "categories": 24,
+      "mixed_categories": 1
+    },
+    {
+      "seed": 43203,
+      "cell": [
+        "rms",
+        "ema",
+        "adaptive",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 85,
+          "covered": 89,
+          "trials": 96,
+          "conditional_accuracy": 0.9550561797752809
+        },
+        "new-after": {
+          "correct": 77,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.8020833333333334
+        }
+      },
+      "categories": 16,
+      "mixed_categories": 4
+    },
+    {
+      "seed": 43203,
+      "cell": [
+        "rms",
+        "ema",
+        "adaptive",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 90,
+          "covered": 91,
+          "trials": 96,
+          "conditional_accuracy": 0.989010989010989
+        },
+        "new-after": {
+          "correct": 80,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.8333333333333334
+        }
+      },
+      "categories": 18,
+      "mixed_categories": 2
+    },
+    {
+      "seed": 43204,
+      "cell": [
+        "manhattan",
+        "centroid",
+        "fixed",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 89,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.9270833333333334
+        }
+      },
+      "categories": 18,
+      "mixed_categories": 1
+    },
+    {
+      "seed": 43204,
+      "cell": [
+        "manhattan",
+        "centroid",
+        "fixed",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 88,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.9166666666666666
+        }
+      },
+      "categories": 23,
+      "mixed_categories": 1
+    },
+    {
+      "seed": 43204,
+      "cell": [
+        "manhattan",
+        "centroid",
+        "adaptive",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 95,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.9895833333333334
+        },
+        "new-after": {
+          "correct": 71,
+          "covered": 94,
+          "trials": 96,
+          "conditional_accuracy": 0.7553191489361702
+        }
+      },
+      "categories": 14,
+      "mixed_categories": 6
+    },
+    {
+      "seed": 43204,
+      "cell": [
+        "manhattan",
+        "centroid",
+        "adaptive",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 95,
+          "covered": 95,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 88,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.9166666666666666
+        }
+      },
+      "categories": 17,
+      "mixed_categories": 2
+    },
+    {
+      "seed": 43204,
+      "cell": [
+        "manhattan",
+        "ema",
+        "fixed",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 83,
+          "covered": 84,
+          "trials": 96,
+          "conditional_accuracy": 0.9880952380952381
+        },
+        "new-after": {
+          "correct": 88,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.9166666666666666
+        }
+      },
+      "categories": 17,
+      "mixed_categories": 2
+    },
+    {
+      "seed": 43204,
+      "cell": [
+        "manhattan",
+        "ema",
+        "fixed",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 88,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.9166666666666666
+        }
+      },
+      "categories": 23,
+      "mixed_categories": 1
+    },
+    {
+      "seed": 43204,
+      "cell": [
+        "manhattan",
+        "ema",
+        "adaptive",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 95,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.9895833333333334
+        },
+        "old-after": {
+          "correct": 90,
+          "covered": 92,
+          "trials": 96,
+          "conditional_accuracy": 0.9782608695652174
+        },
+        "new-after": {
+          "correct": 57,
+          "covered": 93,
+          "trials": 96,
+          "conditional_accuracy": 0.6129032258064516
+        }
+      },
+      "categories": 13,
+      "mixed_categories": 7
+    },
+    {
+      "seed": 43204,
+      "cell": [
+        "manhattan",
+        "ema",
+        "adaptive",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 81,
+          "covered": 81,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 74,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.7708333333333334
+        }
+      },
+      "categories": 17,
+      "mixed_categories": 5
+    },
+    {
+      "seed": 43204,
+      "cell": [
+        "chebyshev",
+        "centroid",
+        "fixed",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 88,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.9166666666666666
+        }
+      },
+      "categories": 23,
+      "mixed_categories": 1
+    },
+    {
+      "seed": 43204,
+      "cell": [
+        "chebyshev",
+        "centroid",
+        "fixed",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 88,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.9166666666666666
+        }
+      },
+      "categories": 26,
+      "mixed_categories": 1
+    },
+    {
+      "seed": 43204,
+      "cell": [
+        "chebyshev",
+        "centroid",
+        "adaptive",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 95,
+          "covered": 95,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 88,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.9166666666666666
+        }
+      },
+      "categories": 19,
+      "mixed_categories": 5
+    },
+    {
+      "seed": 43204,
+      "cell": [
+        "chebyshev",
+        "centroid",
+        "adaptive",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 93,
+          "covered": 93,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 91,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.9479166666666666
+        }
+      },
+      "categories": 21,
+      "mixed_categories": 3
+    },
+    {
+      "seed": 43204,
+      "cell": [
+        "chebyshev",
+        "ema",
+        "fixed",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 94,
+          "covered": 94,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 89,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.9270833333333334
+        }
+      },
+      "categories": 22,
+      "mixed_categories": 1
+    },
+    {
+      "seed": 43204,
+      "cell": [
+        "chebyshev",
+        "ema",
+        "fixed",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 88,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.9166666666666666
+        }
+      },
+      "categories": 26,
+      "mixed_categories": 1
+    },
+    {
+      "seed": 43204,
+      "cell": [
+        "chebyshev",
+        "ema",
+        "adaptive",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 88,
+          "covered": 90,
+          "trials": 96,
+          "conditional_accuracy": 0.9777777777777777
+        },
+        "new-after": {
+          "correct": 70,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.7291666666666666
+        }
+      },
+      "categories": 16,
+      "mixed_categories": 5
+    },
+    {
+      "seed": 43204,
+      "cell": [
+        "chebyshev",
+        "ema",
+        "adaptive",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 86,
+          "covered": 86,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 88,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.9166666666666666
+        }
+      },
+      "categories": 19,
+      "mixed_categories": 1
+    },
+    {
+      "seed": 43204,
+      "cell": [
+        "rms",
+        "centroid",
+        "fixed",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 89,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.9270833333333334
+        }
+      },
+      "categories": 21,
+      "mixed_categories": 1
+    },
+    {
+      "seed": 43204,
+      "cell": [
+        "rms",
+        "centroid",
+        "fixed",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 88,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.9166666666666666
+        }
+      },
+      "categories": 23,
+      "mixed_categories": 1
+    },
+    {
+      "seed": 43204,
+      "cell": [
+        "rms",
+        "centroid",
+        "adaptive",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 95,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.9895833333333334
+        },
+        "new-after": {
+          "correct": 69,
+          "covered": 91,
+          "trials": 96,
+          "conditional_accuracy": 0.7582417582417582
+        }
+      },
+      "categories": 13,
+      "mixed_categories": 5
+    },
+    {
+      "seed": 43204,
+      "cell": [
+        "rms",
+        "centroid",
+        "adaptive",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 95,
+          "covered": 95,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 88,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.9166666666666666
+        }
+      },
+      "categories": 17,
+      "mixed_categories": 2
+    },
+    {
+      "seed": 43204,
+      "cell": [
+        "rms",
+        "ema",
+        "fixed",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 84,
+          "covered": 84,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 91,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.9479166666666666
+        }
+      },
+      "categories": 19,
+      "mixed_categories": 1
+    },
+    {
+      "seed": 43204,
+      "cell": [
+        "rms",
+        "ema",
+        "fixed",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 88,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.9166666666666666
+        }
+      },
+      "categories": 23,
+      "mixed_categories": 1
+    },
+    {
+      "seed": 43204,
+      "cell": [
+        "rms",
+        "ema",
+        "adaptive",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 85,
+          "covered": 88,
+          "trials": 96,
+          "conditional_accuracy": 0.9659090909090909
+        },
+        "new-after": {
+          "correct": 62,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.6458333333333334
+        }
+      },
+      "categories": 14,
+      "mixed_categories": 6
+    },
+    {
+      "seed": 43204,
+      "cell": [
+        "rms",
+        "ema",
+        "adaptive",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 88,
+          "covered": 88,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 81,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.84375
+        }
+      },
+      "categories": 17,
+      "mixed_categories": 3
+    },
+    {
+      "seed": 43205,
+      "cell": [
+        "manhattan",
+        "centroid",
+        "fixed",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        }
+      },
+      "categories": 21,
+      "mixed_categories": 1
+    },
+    {
+      "seed": 43205,
+      "cell": [
+        "manhattan",
+        "centroid",
+        "fixed",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        }
+      },
+      "categories": 24,
+      "mixed_categories": 0
+    },
+    {
+      "seed": 43205,
+      "cell": [
+        "manhattan",
+        "centroid",
+        "adaptive",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 91,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.9479166666666666
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 70,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.7291666666666666
+        }
+      },
+      "categories": 14,
+      "mixed_categories": 4
+    },
+    {
+      "seed": 43205,
+      "cell": [
+        "manhattan",
+        "centroid",
+        "adaptive",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 95,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.9895833333333334
+        },
+        "new-after": {
+          "correct": 85,
+          "covered": 95,
+          "trials": 96,
+          "conditional_accuracy": 0.8947368421052632
+        }
+      },
+      "categories": 17,
+      "mixed_categories": 4
+    },
+    {
+      "seed": 43205,
+      "cell": [
+        "manhattan",
+        "ema",
+        "fixed",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 87,
+          "covered": 87,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        }
+      },
+      "categories": 19,
+      "mixed_categories": 1
+    },
+    {
+      "seed": 43205,
+      "cell": [
+        "manhattan",
+        "ema",
+        "fixed",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 90,
+          "covered": 90,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        }
+      },
+      "categories": 23,
+      "mixed_categories": 0
+    },
+    {
+      "seed": 43205,
+      "cell": [
+        "manhattan",
+        "ema",
+        "adaptive",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 95,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.9895833333333334
+        },
+        "old-after": {
+          "correct": 94,
+          "covered": 95,
+          "trials": 96,
+          "conditional_accuracy": 0.9894736842105263
+        },
+        "new-after": {
+          "correct": 69,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.71875
+        }
+      },
+      "categories": 13,
+      "mixed_categories": 4
+    },
+    {
+      "seed": 43205,
+      "cell": [
+        "manhattan",
+        "ema",
+        "adaptive",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 74,
+          "covered": 74,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 74,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.7708333333333334
+        }
+      },
+      "categories": 17,
+      "mixed_categories": 3
+    },
+    {
+      "seed": 43205,
+      "cell": [
+        "chebyshev",
+        "centroid",
+        "fixed",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        }
+      },
+      "categories": 25,
+      "mixed_categories": 0
+    },
+    {
+      "seed": 43205,
+      "cell": [
+        "chebyshev",
+        "centroid",
+        "fixed",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 94,
+          "covered": 94,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        }
+      },
+      "categories": 27,
+      "mixed_categories": 0
+    },
+    {
+      "seed": 43205,
+      "cell": [
+        "chebyshev",
+        "centroid",
+        "adaptive",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 94,
+          "covered": 94,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 88,
+          "covered": 95,
+          "trials": 96,
+          "conditional_accuracy": 0.9263157894736842
+        }
+      },
+      "categories": 17,
+      "mixed_categories": 4
+    },
+    {
+      "seed": 43205,
+      "cell": [
+        "chebyshev",
+        "centroid",
+        "adaptive",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        }
+      },
+      "categories": 22,
+      "mixed_categories": 2
+    },
+    {
+      "seed": 43205,
+      "cell": [
+        "chebyshev",
+        "ema",
+        "fixed",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 88,
+          "covered": 88,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        }
+      },
+      "categories": 22,
+      "mixed_categories": 0
+    },
+    {
+      "seed": 43205,
+      "cell": [
+        "chebyshev",
+        "ema",
+        "fixed",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 94,
+          "covered": 94,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        }
+      },
+      "categories": 27,
+      "mixed_categories": 0
+    },
+    {
+      "seed": 43205,
+      "cell": [
+        "chebyshev",
+        "ema",
+        "adaptive",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 91,
+          "covered": 91,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 81,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.84375
+        }
+      },
+      "categories": 18,
+      "mixed_categories": 2
+    },
+    {
+      "seed": 43205,
+      "cell": [
+        "chebyshev",
+        "ema",
+        "adaptive",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        }
+      },
+      "categories": 22,
+      "mixed_categories": 1
+    },
+    {
+      "seed": 43205,
+      "cell": [
+        "rms",
+        "centroid",
+        "fixed",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        }
+      },
+      "categories": 22,
+      "mixed_categories": 0
+    },
+    {
+      "seed": 43205,
+      "cell": [
+        "rms",
+        "centroid",
+        "fixed",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        }
+      },
+      "categories": 24,
+      "mixed_categories": 0
+    },
+    {
+      "seed": 43205,
+      "cell": [
+        "rms",
+        "centroid",
+        "adaptive",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 78,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.8125
+        }
+      },
+      "categories": 15,
+      "mixed_categories": 5
+    },
+    {
+      "seed": 43205,
+      "cell": [
+        "rms",
+        "centroid",
+        "adaptive",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        }
+      },
+      "categories": 20,
+      "mixed_categories": 4
+    },
+    {
+      "seed": 43205,
+      "cell": [
+        "rms",
+        "ema",
+        "fixed",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 89,
+          "covered": 89,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        }
+      },
+      "categories": 21,
+      "mixed_categories": 0
+    },
+    {
+      "seed": 43205,
+      "cell": [
+        "rms",
+        "ema",
+        "fixed",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 90,
+          "covered": 90,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        }
+      },
+      "categories": 23,
+      "mixed_categories": 0
+    },
+    {
+      "seed": 43205,
+      "cell": [
+        "rms",
+        "ema",
+        "adaptive",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 93,
+          "covered": 94,
+          "trials": 96,
+          "conditional_accuracy": 0.9893617021276596
+        },
+        "new-after": {
+          "correct": 75,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.78125
+        }
+      },
+      "categories": 15,
+      "mixed_categories": 5
+    },
+    {
+      "seed": 43205,
+      "cell": [
+        "rms",
+        "ema",
+        "adaptive",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 89,
+          "covered": 89,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 83,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.8645833333333334
+        }
+      },
+      "categories": 18,
+      "mixed_categories": 3
+    },
+    {
+      "seed": 43206,
+      "cell": [
+        "manhattan",
+        "centroid",
+        "fixed",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 95,
+          "covered": 95,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        }
+      },
+      "categories": 19,
+      "mixed_categories": 0
+    },
+    {
+      "seed": 43206,
+      "cell": [
+        "manhattan",
+        "centroid",
+        "fixed",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        }
+      },
+      "categories": 24,
+      "mixed_categories": 0
+    },
+    {
+      "seed": 43206,
+      "cell": [
+        "manhattan",
+        "centroid",
+        "adaptive",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 95,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.9895833333333334
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 67,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.6979166666666666
+        }
+      },
+      "categories": 14,
+      "mixed_categories": 5
+    },
+    {
+      "seed": 43206,
+      "cell": [
+        "manhattan",
+        "centroid",
+        "adaptive",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 94,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.9791666666666666
+        },
+        "new-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        }
+      },
+      "categories": 19,
+      "mixed_categories": 2
+    },
+    {
+      "seed": 43206,
+      "cell": [
+        "manhattan",
+        "ema",
+        "fixed",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 79,
+          "covered": 79,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        }
+      },
+      "categories": 19,
+      "mixed_categories": 0
+    },
+    {
+      "seed": 43206,
+      "cell": [
+        "manhattan",
+        "ema",
+        "fixed",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        }
+      },
+      "categories": 24,
+      "mixed_categories": 0
+    },
+    {
+      "seed": 43206,
+      "cell": [
+        "manhattan",
+        "ema",
+        "adaptive",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 94,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.9791666666666666
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 63,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.65625
+        }
+      },
+      "categories": 16,
+      "mixed_categories": 5
+    },
+    {
+      "seed": 43206,
+      "cell": [
+        "manhattan",
+        "ema",
+        "adaptive",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 94,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.9791666666666666
+        },
+        "new-after": {
+          "correct": 88,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.9166666666666666
+        }
+      },
+      "categories": 18,
+      "mixed_categories": 2
+    },
+    {
+      "seed": 43206,
+      "cell": [
+        "chebyshev",
+        "centroid",
+        "fixed",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        }
+      },
+      "categories": 24,
+      "mixed_categories": 0
+    },
+    {
+      "seed": 43206,
+      "cell": [
+        "chebyshev",
+        "centroid",
+        "fixed",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        }
+      },
+      "categories": 25,
+      "mixed_categories": 0
+    },
+    {
+      "seed": 43206,
+      "cell": [
+        "chebyshev",
+        "centroid",
+        "adaptive",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        }
+      },
+      "categories": 19,
+      "mixed_categories": 2
+    },
+    {
+      "seed": 43206,
+      "cell": [
+        "chebyshev",
+        "centroid",
+        "adaptive",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        }
+      },
+      "categories": 20,
+      "mixed_categories": 0
+    },
+    {
+      "seed": 43206,
+      "cell": [
+        "chebyshev",
+        "ema",
+        "fixed",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        }
+      },
+      "categories": 24,
+      "mixed_categories": 0
+    },
+    {
+      "seed": 43206,
+      "cell": [
+        "chebyshev",
+        "ema",
+        "fixed",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        }
+      },
+      "categories": 25,
+      "mixed_categories": 0
+    },
+    {
+      "seed": 43206,
+      "cell": [
+        "chebyshev",
+        "ema",
+        "adaptive",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 93,
+          "covered": 95,
+          "trials": 96,
+          "conditional_accuracy": 0.9789473684210527
+        },
+        "new-after": {
+          "correct": 86,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.8958333333333334
+        }
+      },
+      "categories": 17,
+      "mixed_categories": 3
+    },
+    {
+      "seed": 43206,
+      "cell": [
+        "chebyshev",
+        "ema",
+        "adaptive",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        }
+      },
+      "categories": 21,
+      "mixed_categories": 0
+    },
+    {
+      "seed": 43206,
+      "cell": [
+        "rms",
+        "centroid",
+        "fixed",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        }
+      },
+      "categories": 20,
+      "mixed_categories": 0
+    },
+    {
+      "seed": 43206,
+      "cell": [
+        "rms",
+        "centroid",
+        "fixed",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        }
+      },
+      "categories": 24,
+      "mixed_categories": 0
+    },
+    {
+      "seed": 43206,
+      "cell": [
+        "rms",
+        "centroid",
+        "adaptive",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 74,
+          "covered": 94,
+          "trials": 96,
+          "conditional_accuracy": 0.7872340425531915
+        }
+      },
+      "categories": 16,
+      "mixed_categories": 6
+    },
+    {
+      "seed": 43206,
+      "cell": [
+        "rms",
+        "centroid",
+        "adaptive",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        }
+      },
+      "categories": 19,
+      "mixed_categories": 1
+    },
+    {
+      "seed": 43206,
+      "cell": [
+        "rms",
+        "ema",
+        "fixed",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 83,
+          "covered": 83,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        }
+      },
+      "categories": 20,
+      "mixed_categories": 0
+    },
+    {
+      "seed": 43206,
+      "cell": [
+        "rms",
+        "ema",
+        "fixed",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        }
+      },
+      "categories": 24,
+      "mixed_categories": 0
+    },
+    {
+      "seed": 43206,
+      "cell": [
+        "rms",
+        "ema",
+        "adaptive",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 62,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.6458333333333334
+        }
+      },
+      "categories": 16,
+      "mixed_categories": 5
+    },
+    {
+      "seed": 43206,
+      "cell": [
+        "rms",
+        "ema",
+        "adaptive",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 88,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.9166666666666666
+        }
+      },
+      "categories": 18,
+      "mixed_categories": 1
+    },
+    {
+      "seed": 43207,
+      "cell": [
+        "manhattan",
+        "centroid",
+        "fixed",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 92,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.9583333333333334
+        }
+      },
+      "categories": 22,
+      "mixed_categories": 1
+    },
+    {
+      "seed": 43207,
+      "cell": [
+        "manhattan",
+        "centroid",
+        "fixed",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        }
+      },
+      "categories": 24,
+      "mixed_categories": 0
+    },
+    {
+      "seed": 43207,
+      "cell": [
+        "manhattan",
+        "centroid",
+        "adaptive",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 95,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.9895833333333334
+        },
+        "new-after": {
+          "correct": 80,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.8333333333333334
+        }
+      },
+      "categories": 16,
+      "mixed_categories": 4
+    },
+    {
+      "seed": 43207,
+      "cell": [
+        "manhattan",
+        "centroid",
+        "adaptive",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 95,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.9895833333333334
+        },
+        "new-after": {
+          "correct": 89,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.9270833333333334
+        }
+      },
+      "categories": 19,
+      "mixed_categories": 4
+    },
+    {
+      "seed": 43207,
+      "cell": [
+        "manhattan",
+        "ema",
+        "fixed",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 78,
+          "covered": 79,
+          "trials": 96,
+          "conditional_accuracy": 0.9873417721518988
+        },
+        "new-after": {
+          "correct": 90,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.9375
+        }
+      },
+      "categories": 19,
+      "mixed_categories": 2
+    },
+    {
+      "seed": 43207,
+      "cell": [
+        "manhattan",
+        "ema",
+        "fixed",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        }
+      },
+      "categories": 24,
+      "mixed_categories": 0
+    },
+    {
+      "seed": 43207,
+      "cell": [
+        "manhattan",
+        "ema",
+        "adaptive",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 90,
+          "covered": 90,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 70,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.7291666666666666
+        }
+      },
+      "categories": 15,
+      "mixed_categories": 5
+    },
+    {
+      "seed": 43207,
+      "cell": [
+        "manhattan",
+        "ema",
+        "adaptive",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 84,
+          "covered": 84,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 80,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.8333333333333334
+        }
+      },
+      "categories": 17,
+      "mixed_categories": 2
+    },
+    {
+      "seed": 43207,
+      "cell": [
+        "chebyshev",
+        "centroid",
+        "fixed",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        }
+      },
+      "categories": 24,
+      "mixed_categories": 0
+    },
+    {
+      "seed": 43207,
+      "cell": [
+        "chebyshev",
+        "centroid",
+        "fixed",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        }
+      },
+      "categories": 25,
+      "mixed_categories": 0
+    },
+    {
+      "seed": 43207,
+      "cell": [
+        "chebyshev",
+        "centroid",
+        "adaptive",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 91,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.9479166666666666
+        }
+      },
+      "categories": 18,
+      "mixed_categories": 3
+    },
+    {
+      "seed": 43207,
+      "cell": [
+        "chebyshev",
+        "centroid",
+        "adaptive",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        }
+      },
+      "categories": 20,
+      "mixed_categories": 1
+    },
+    {
+      "seed": 43207,
+      "cell": [
+        "chebyshev",
+        "ema",
+        "fixed",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 91,
+          "covered": 91,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        }
+      },
+      "categories": 23,
+      "mixed_categories": 0
+    },
+    {
+      "seed": 43207,
+      "cell": [
+        "chebyshev",
+        "ema",
+        "fixed",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        }
+      },
+      "categories": 25,
+      "mixed_categories": 0
+    },
+    {
+      "seed": 43207,
+      "cell": [
+        "chebyshev",
+        "ema",
+        "adaptive",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 87,
+          "covered": 91,
+          "trials": 96,
+          "conditional_accuracy": 0.9560439560439561
+        },
+        "new-after": {
+          "correct": 86,
+          "covered": 95,
+          "trials": 96,
+          "conditional_accuracy": 0.9052631578947369
+        }
+      },
+      "categories": 16,
+      "mixed_categories": 2
+    },
+    {
+      "seed": 43207,
+      "cell": [
+        "chebyshev",
+        "ema",
+        "adaptive",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 93,
+          "covered": 93,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        }
+      },
+      "categories": 19,
+      "mixed_categories": 1
+    },
+    {
+      "seed": 43207,
+      "cell": [
+        "rms",
+        "centroid",
+        "fixed",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 92,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.9583333333333334
+        }
+      },
+      "categories": 23,
+      "mixed_categories": 1
+    },
+    {
+      "seed": 43207,
+      "cell": [
+        "rms",
+        "centroid",
+        "fixed",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        }
+      },
+      "categories": 24,
+      "mixed_categories": 0
+    },
+    {
+      "seed": 43207,
+      "cell": [
+        "rms",
+        "centroid",
+        "adaptive",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 84,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.875
+        }
+      },
+      "categories": 16,
+      "mixed_categories": 3
+    },
+    {
+      "seed": 43207,
+      "cell": [
+        "rms",
+        "centroid",
+        "adaptive",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        }
+      },
+      "categories": 18,
+      "mixed_categories": 3
+    },
+    {
+      "seed": 43207,
+      "cell": [
+        "rms",
+        "ema",
+        "fixed",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 79,
+          "covered": 79,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        }
+      },
+      "categories": 20,
+      "mixed_categories": 0
+    },
+    {
+      "seed": 43207,
+      "cell": [
+        "rms",
+        "ema",
+        "fixed",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        }
+      },
+      "categories": 24,
+      "mixed_categories": 0
+    },
+    {
+      "seed": 43207,
+      "cell": [
+        "rms",
+        "ema",
+        "adaptive",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 95,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.9895833333333334
+        },
+        "new-after": {
+          "correct": 80,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.8333333333333334
+        }
+      },
+      "categories": 16,
+      "mixed_categories": 4
+    },
+    {
+      "seed": 43207,
+      "cell": [
+        "rms",
+        "ema",
+        "adaptive",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 84,
+          "covered": 84,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 87,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.90625
+        }
+      },
+      "categories": 17,
+      "mixed_categories": 1
+    },
+    {
+      "seed": 43208,
+      "cell": [
+        "manhattan",
+        "centroid",
+        "fixed",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 77,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.8020833333333334
+        }
+      },
+      "categories": 18,
+      "mixed_categories": 3
+    },
+    {
+      "seed": 43208,
+      "cell": [
+        "manhattan",
+        "centroid",
+        "fixed",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 73,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.7604166666666666
+        }
+      },
+      "categories": 22,
+      "mixed_categories": 6
+    },
+    {
+      "seed": 43208,
+      "cell": [
+        "manhattan",
+        "centroid",
+        "adaptive",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 95,
+          "covered": 95,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 51,
+          "covered": 93,
+          "trials": 96,
+          "conditional_accuracy": 0.5483870967741935
+        }
+      },
+      "categories": 12,
+      "mixed_categories": 6
+    },
+    {
+      "seed": 43208,
+      "cell": [
+        "manhattan",
+        "centroid",
+        "adaptive",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 89,
+          "covered": 90,
+          "trials": 96,
+          "conditional_accuracy": 0.9888888888888889
+        },
+        "new-after": {
+          "correct": 71,
+          "covered": 95,
+          "trials": 96,
+          "conditional_accuracy": 0.7473684210526316
+        }
+      },
+      "categories": 17,
+      "mixed_categories": 7
+    },
+    {
+      "seed": 43208,
+      "cell": [
+        "manhattan",
+        "ema",
+        "fixed",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 94,
+          "covered": 94,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 77,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.8020833333333334
+        }
+      },
+      "categories": 18,
+      "mixed_categories": 3
+    },
+    {
+      "seed": 43208,
+      "cell": [
+        "manhattan",
+        "ema",
+        "fixed",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 73,
+          "covered": 95,
+          "trials": 96,
+          "conditional_accuracy": 0.7684210526315789
+        }
+      },
+      "categories": 23,
+      "mixed_categories": 5
+    },
+    {
+      "seed": 43208,
+      "cell": [
+        "manhattan",
+        "ema",
+        "adaptive",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 78,
+          "covered": 78,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 54,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.5625
+        }
+      },
+      "categories": 12,
+      "mixed_categories": 6
+    },
+    {
+      "seed": 43208,
+      "cell": [
+        "manhattan",
+        "ema",
+        "adaptive",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 63,
+          "covered": 63,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 71,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.7395833333333334
+        }
+      },
+      "categories": 15,
+      "mixed_categories": 7
+    },
+    {
+      "seed": 43208,
+      "cell": [
+        "chebyshev",
+        "centroid",
+        "fixed",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 76,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.7916666666666666
+        }
+      },
+      "categories": 22,
+      "mixed_categories": 4
+    },
+    {
+      "seed": 43208,
+      "cell": [
+        "chebyshev",
+        "centroid",
+        "fixed",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 83,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.8645833333333334
+        }
+      },
+      "categories": 25,
+      "mixed_categories": 5
+    },
+    {
+      "seed": 43208,
+      "cell": [
+        "chebyshev",
+        "centroid",
+        "adaptive",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 93,
+          "covered": 93,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 65,
+          "covered": 92,
+          "trials": 96,
+          "conditional_accuracy": 0.7065217391304348
+        }
+      },
+      "categories": 15,
+      "mixed_categories": 7
+    },
+    {
+      "seed": 43208,
+      "cell": [
+        "chebyshev",
+        "centroid",
+        "adaptive",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 84,
+          "covered": 93,
+          "trials": 96,
+          "conditional_accuracy": 0.9032258064516129
+        }
+      },
+      "categories": 20,
+      "mixed_categories": 6
+    },
+    {
+      "seed": 43208,
+      "cell": [
+        "chebyshev",
+        "ema",
+        "fixed",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 81,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.84375
+        }
+      },
+      "categories": 22,
+      "mixed_categories": 4
+    },
+    {
+      "seed": 43208,
+      "cell": [
+        "chebyshev",
+        "ema",
+        "fixed",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 88,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.9166666666666666
+        }
+      },
+      "categories": 25,
+      "mixed_categories": 5
+    },
+    {
+      "seed": 43208,
+      "cell": [
+        "chebyshev",
+        "ema",
+        "adaptive",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 67,
+          "covered": 67,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 50,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.5208333333333334
+        }
+      },
+      "categories": 14,
+      "mixed_categories": 6
+    },
+    {
+      "seed": 43208,
+      "cell": [
+        "chebyshev",
+        "ema",
+        "adaptive",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 87,
+          "covered": 87,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 74,
+          "covered": 93,
+          "trials": 96,
+          "conditional_accuracy": 0.7956989247311828
+        }
+      },
+      "categories": 21,
+      "mixed_categories": 7
+    },
+    {
+      "seed": 43208,
+      "cell": [
+        "rms",
+        "centroid",
+        "fixed",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 78,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.8125
+        }
+      },
+      "categories": 19,
+      "mixed_categories": 4
+    },
+    {
+      "seed": 43208,
+      "cell": [
+        "rms",
+        "centroid",
+        "fixed",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 77,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.8020833333333334
+        }
+      },
+      "categories": 23,
+      "mixed_categories": 5
+    },
+    {
+      "seed": 43208,
+      "cell": [
+        "rms",
+        "centroid",
+        "adaptive",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 94,
+          "covered": 94,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 60,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.625
+        }
+      },
+      "categories": 14,
+      "mixed_categories": 6
+    },
+    {
+      "seed": 43208,
+      "cell": [
+        "rms",
+        "centroid",
+        "adaptive",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 90,
+          "covered": 90,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 68,
+          "covered": 92,
+          "trials": 96,
+          "conditional_accuracy": 0.7391304347826086
+        }
+      },
+      "categories": 17,
+      "mixed_categories": 8
+    },
+    {
+      "seed": 43208,
+      "cell": [
+        "rms",
+        "ema",
+        "fixed",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 92,
+          "covered": 92,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 80,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.8333333333333334
+        }
+      },
+      "categories": 18,
+      "mixed_categories": 3
+    },
+    {
+      "seed": 43208,
+      "cell": [
+        "rms",
+        "ema",
+        "fixed",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 77,
+          "covered": 95,
+          "trials": 96,
+          "conditional_accuracy": 0.8105263157894737
+        }
+      },
+      "categories": 23,
+      "mixed_categories": 4
+    },
+    {
+      "seed": 43208,
+      "cell": [
+        "rms",
+        "ema",
+        "adaptive",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 80,
+          "covered": 80,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 56,
+          "covered": 95,
+          "trials": 96,
+          "conditional_accuracy": 0.5894736842105263
+        }
+      },
+      "categories": 12,
+      "mixed_categories": 6
+    },
+    {
+      "seed": 43208,
+      "cell": [
+        "rms",
+        "ema",
+        "adaptive",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 62,
+          "covered": 62,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 51,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.53125
+        }
+      },
+      "categories": 15,
+      "mixed_categories": 8
+    },
+    {
+      "seed": 43209,
+      "cell": [
+        "manhattan",
+        "centroid",
+        "fixed",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 85,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.8854166666666666
+        }
+      },
+      "categories": 20,
+      "mixed_categories": 2
+    },
+    {
+      "seed": 43209,
+      "cell": [
+        "manhattan",
+        "centroid",
+        "fixed",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 87,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.90625
+        }
+      },
+      "categories": 23,
+      "mixed_categories": 2
+    },
+    {
+      "seed": 43209,
+      "cell": [
+        "manhattan",
+        "centroid",
+        "adaptive",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 69,
+          "covered": 92,
+          "trials": 96,
+          "conditional_accuracy": 0.75
+        }
+      },
+      "categories": 16,
+      "mixed_categories": 6
+    },
+    {
+      "seed": 43209,
+      "cell": [
+        "manhattan",
+        "centroid",
+        "adaptive",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 95,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.9895833333333334
+        },
+        "new-after": {
+          "correct": 81,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.84375
+        }
+      },
+      "categories": 18,
+      "mixed_categories": 6
+    },
+    {
+      "seed": 43209,
+      "cell": [
+        "manhattan",
+        "ema",
+        "fixed",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 88,
+          "covered": 88,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 86,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.8958333333333334
+        }
+      },
+      "categories": 19,
+      "mixed_categories": 2
+    },
+    {
+      "seed": 43209,
+      "cell": [
+        "manhattan",
+        "ema",
+        "fixed",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 87,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.90625
+        }
+      },
+      "categories": 23,
+      "mixed_categories": 2
+    },
+    {
+      "seed": 43209,
+      "cell": [
+        "manhattan",
+        "ema",
+        "adaptive",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 80,
+          "covered": 80,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 62,
+          "covered": 95,
+          "trials": 96,
+          "conditional_accuracy": 0.6526315789473685
+        }
+      },
+      "categories": 16,
+      "mixed_categories": 6
+    },
+    {
+      "seed": 43209,
+      "cell": [
+        "manhattan",
+        "ema",
+        "adaptive",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 77,
+          "covered": 77,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 67,
+          "covered": 92,
+          "trials": 96,
+          "conditional_accuracy": 0.7282608695652174
+        }
+      },
+      "categories": 17,
+      "mixed_categories": 5
+    },
+    {
+      "seed": 43209,
+      "cell": [
+        "chebyshev",
+        "centroid",
+        "fixed",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 87,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.90625
+        }
+      },
+      "categories": 22,
+      "mixed_categories": 2
+    },
+    {
+      "seed": 43209,
+      "cell": [
+        "chebyshev",
+        "centroid",
+        "fixed",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 89,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.9270833333333334
+        }
+      },
+      "categories": 28,
+      "mixed_categories": 3
+    },
+    {
+      "seed": 43209,
+      "cell": [
+        "chebyshev",
+        "centroid",
+        "adaptive",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 84,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.875
+        }
+      },
+      "categories": 18,
+      "mixed_categories": 3
+    },
+    {
+      "seed": 43209,
+      "cell": [
+        "chebyshev",
+        "centroid",
+        "adaptive",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 88,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.9166666666666666
+        }
+      },
+      "categories": 24,
+      "mixed_categories": 2
+    },
+    {
+      "seed": 43209,
+      "cell": [
+        "chebyshev",
+        "ema",
+        "fixed",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 95,
+          "covered": 95,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 86,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.8958333333333334
+        }
+      },
+      "categories": 22,
+      "mixed_categories": 2
+    },
+    {
+      "seed": 43209,
+      "cell": [
+        "chebyshev",
+        "ema",
+        "fixed",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 89,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.9270833333333334
+        }
+      },
+      "categories": 28,
+      "mixed_categories": 3
+    },
+    {
+      "seed": 43209,
+      "cell": [
+        "chebyshev",
+        "ema",
+        "adaptive",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 93,
+          "covered": 93,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 76,
+          "covered": 93,
+          "trials": 96,
+          "conditional_accuracy": 0.8172043010752689
+        }
+      },
+      "categories": 17,
+      "mixed_categories": 5
+    },
+    {
+      "seed": 43209,
+      "cell": [
+        "chebyshev",
+        "ema",
+        "adaptive",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 83,
+          "covered": 83,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 87,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.90625
+        }
+      },
+      "categories": 23,
+      "mixed_categories": 2
+    },
+    {
+      "seed": 43209,
+      "cell": [
+        "rms",
+        "centroid",
+        "fixed",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 85,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.8854166666666666
+        }
+      },
+      "categories": 20,
+      "mixed_categories": 2
+    },
+    {
+      "seed": 43209,
+      "cell": [
+        "rms",
+        "centroid",
+        "fixed",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 86,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.8958333333333334
+        }
+      },
+      "categories": 23,
+      "mixed_categories": 3
+    },
+    {
+      "seed": 43209,
+      "cell": [
+        "rms",
+        "centroid",
+        "adaptive",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 76,
+          "covered": 94,
+          "trials": 96,
+          "conditional_accuracy": 0.8085106382978723
+        }
+      },
+      "categories": 17,
+      "mixed_categories": 6
+    },
+    {
+      "seed": 43209,
+      "cell": [
+        "rms",
+        "centroid",
+        "adaptive",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 81,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.84375
+        }
+      },
+      "categories": 19,
+      "mixed_categories": 4
+    },
+    {
+      "seed": 43209,
+      "cell": [
+        "rms",
+        "ema",
+        "fixed",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 88,
+          "covered": 88,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 87,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.90625
+        }
+      },
+      "categories": 19,
+      "mixed_categories": 2
+    },
+    {
+      "seed": 43209,
+      "cell": [
+        "rms",
+        "ema",
+        "fixed",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 85,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.8854166666666666
+        }
+      },
+      "categories": 23,
+      "mixed_categories": 3
+    },
+    {
+      "seed": 43209,
+      "cell": [
+        "rms",
+        "ema",
+        "adaptive",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 85,
+          "covered": 90,
+          "trials": 96,
+          "conditional_accuracy": 0.9444444444444444
+        },
+        "new-after": {
+          "correct": 75,
+          "covered": 95,
+          "trials": 96,
+          "conditional_accuracy": 0.7894736842105263
+        }
+      },
+      "categories": 15,
+      "mixed_categories": 4
+    },
+    {
+      "seed": 43209,
+      "cell": [
+        "rms",
+        "ema",
+        "adaptive",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 85,
+          "covered": 85,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 73,
+          "covered": 92,
+          "trials": 96,
+          "conditional_accuracy": 0.7934782608695652
+        }
+      },
+      "categories": 17,
+      "mixed_categories": 4
+    },
+    {
+      "seed": 43210,
+      "cell": [
+        "manhattan",
+        "centroid",
+        "fixed",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 86,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.8958333333333334
+        }
+      },
+      "categories": 21,
+      "mixed_categories": 2
+    },
+    {
+      "seed": 43210,
+      "cell": [
+        "manhattan",
+        "centroid",
+        "fixed",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 80,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.8333333333333334
+        }
+      },
+      "categories": 22,
+      "mixed_categories": 2
+    },
+    {
+      "seed": 43210,
+      "cell": [
+        "manhattan",
+        "centroid",
+        "adaptive",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 94,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.9791666666666666
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 67,
+          "covered": 94,
+          "trials": 96,
+          "conditional_accuracy": 0.7127659574468085
+        }
+      },
+      "categories": 14,
+      "mixed_categories": 5
+    },
+    {
+      "seed": 43210,
+      "cell": [
+        "manhattan",
+        "centroid",
+        "adaptive",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 94,
+          "covered": 94,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 80,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.8333333333333334
+        }
+      },
+      "categories": 17,
+      "mixed_categories": 5
+    },
+    {
+      "seed": 43210,
+      "cell": [
+        "manhattan",
+        "ema",
+        "fixed",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 84,
+          "covered": 84,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 80,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.8333333333333334
+        }
+      },
+      "categories": 19,
+      "mixed_categories": 2
+    },
+    {
+      "seed": 43210,
+      "cell": [
+        "manhattan",
+        "ema",
+        "fixed",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 79,
+          "covered": 95,
+          "trials": 96,
+          "conditional_accuracy": 0.8315789473684211
+        }
+      },
+      "categories": 22,
+      "mixed_categories": 2
+    },
+    {
+      "seed": 43210,
+      "cell": [
+        "manhattan",
+        "ema",
+        "adaptive",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 94,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.9791666666666666
+        },
+        "old-after": {
+          "correct": 85,
+          "covered": 85,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 66,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.6875
+        }
+      },
+      "categories": 15,
+      "mixed_categories": 5
+    },
+    {
+      "seed": 43210,
+      "cell": [
+        "manhattan",
+        "ema",
+        "adaptive",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 78,
+          "covered": 78,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 61,
+          "covered": 93,
+          "trials": 96,
+          "conditional_accuracy": 0.6559139784946236
+        }
+      },
+      "categories": 16,
+      "mixed_categories": 5
+    },
+    {
+      "seed": 43210,
+      "cell": [
+        "chebyshev",
+        "centroid",
+        "fixed",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 88,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.9166666666666666
+        }
+      },
+      "categories": 23,
+      "mixed_categories": 1
+    },
+    {
+      "seed": 43210,
+      "cell": [
+        "chebyshev",
+        "centroid",
+        "fixed",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 95,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.9895833333333334
+        }
+      },
+      "categories": 24,
+      "mixed_categories": 0
+    },
+    {
+      "seed": 43210,
+      "cell": [
+        "chebyshev",
+        "centroid",
+        "adaptive",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 94,
+          "covered": 94,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 88,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.9166666666666666
+        }
+      },
+      "categories": 18,
+      "mixed_categories": 5
+    },
+    {
+      "seed": 43210,
+      "cell": [
+        "chebyshev",
+        "centroid",
+        "adaptive",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 92,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.9583333333333334
+        }
+      },
+      "categories": 18,
+      "mixed_categories": 4
+    },
+    {
+      "seed": 43210,
+      "cell": [
+        "chebyshev",
+        "ema",
+        "fixed",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 95,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.9895833333333334
+        }
+      },
+      "categories": 24,
+      "mixed_categories": 0
+    },
+    {
+      "seed": 43210,
+      "cell": [
+        "chebyshev",
+        "ema",
+        "fixed",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 95,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.9895833333333334
+        }
+      },
+      "categories": 24,
+      "mixed_categories": 0
+    },
+    {
+      "seed": 43210,
+      "cell": [
+        "chebyshev",
+        "ema",
+        "adaptive",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 83,
+          "covered": 83,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 80,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.8333333333333334
+        }
+      },
+      "categories": 17,
+      "mixed_categories": 4
+    },
+    {
+      "seed": 43210,
+      "cell": [
+        "chebyshev",
+        "ema",
+        "adaptive",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 87,
+          "covered": 87,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 88,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.9166666666666666
+        }
+      },
+      "categories": 17,
+      "mixed_categories": 2
+    },
+    {
+      "seed": 43210,
+      "cell": [
+        "rms",
+        "centroid",
+        "fixed",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 87,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.90625
+        }
+      },
+      "categories": 21,
+      "mixed_categories": 2
+    },
+    {
+      "seed": 43210,
+      "cell": [
+        "rms",
+        "centroid",
+        "fixed",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 88,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.9166666666666666
+        }
+      },
+      "categories": 23,
+      "mixed_categories": 2
+    },
+    {
+      "seed": 43210,
+      "cell": [
+        "rms",
+        "centroid",
+        "adaptive",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 68,
+          "covered": 90,
+          "trials": 96,
+          "conditional_accuracy": 0.7555555555555555
+        }
+      },
+      "categories": 15,
+      "mixed_categories": 6
+    },
+    {
+      "seed": 43210,
+      "cell": [
+        "rms",
+        "centroid",
+        "adaptive",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 94,
+          "covered": 94,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 80,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.8333333333333334
+        }
+      },
+      "categories": 17,
+      "mixed_categories": 5
+    },
+    {
+      "seed": 43210,
+      "cell": [
+        "rms",
+        "ema",
+        "fixed",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 89,
+          "covered": 89,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 86,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.8958333333333334
+        }
+      },
+      "categories": 20,
+      "mixed_categories": 1
+    },
+    {
+      "seed": 43210,
+      "cell": [
+        "rms",
+        "ema",
+        "fixed",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 88,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.9166666666666666
+        }
+      },
+      "categories": 23,
+      "mixed_categories": 2
+    },
+    {
+      "seed": 43210,
+      "cell": [
+        "rms",
+        "ema",
+        "adaptive",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 85,
+          "covered": 85,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 66,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.6875
+        }
+      },
+      "categories": 16,
+      "mixed_categories": 5
+    },
+    {
+      "seed": 43210,
+      "cell": [
+        "rms",
+        "ema",
+        "adaptive",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 80,
+          "covered": 80,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 67,
+          "covered": 91,
+          "trials": 96,
+          "conditional_accuracy": 0.7362637362637363
+        }
+      },
+      "categories": 17,
+      "mixed_categories": 6
+    },
+    {
+      "seed": 43211,
+      "cell": [
+        "manhattan",
+        "centroid",
+        "fixed",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 74,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.7708333333333334
+        }
+      },
+      "categories": 19,
+      "mixed_categories": 3
+    },
+    {
+      "seed": 43211,
+      "cell": [
+        "manhattan",
+        "centroid",
+        "fixed",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        }
+      },
+      "categories": 24,
+      "mixed_categories": 2
+    },
+    {
+      "seed": 43211,
+      "cell": [
+        "manhattan",
+        "centroid",
+        "adaptive",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 60,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.625
+        }
+      },
+      "categories": 13,
+      "mixed_categories": 6
+    },
+    {
+      "seed": 43211,
+      "cell": [
+        "manhattan",
+        "centroid",
+        "adaptive",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 70,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.7291666666666666
+        }
+      },
+      "categories": 16,
+      "mixed_categories": 6
+    },
+    {
+      "seed": 43211,
+      "cell": [
+        "manhattan",
+        "ema",
+        "fixed",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 84,
+          "covered": 84,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 82,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.8541666666666666
+        }
+      },
+      "categories": 18,
+      "mixed_categories": 3
+    },
+    {
+      "seed": 43211,
+      "cell": [
+        "manhattan",
+        "ema",
+        "fixed",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 90,
+          "covered": 95,
+          "trials": 96,
+          "conditional_accuracy": 0.9473684210526315
+        }
+      },
+      "categories": 23,
+      "mixed_categories": 2
+    },
+    {
+      "seed": 43211,
+      "cell": [
+        "manhattan",
+        "ema",
+        "adaptive",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 86,
+          "covered": 91,
+          "trials": 96,
+          "conditional_accuracy": 0.945054945054945
+        },
+        "new-after": {
+          "correct": 61,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.6354166666666666
+        }
+      },
+      "categories": 12,
+      "mixed_categories": 6
+    },
+    {
+      "seed": 43211,
+      "cell": [
+        "manhattan",
+        "ema",
+        "adaptive",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 94,
+          "covered": 95,
+          "trials": 96,
+          "conditional_accuracy": 0.9894736842105263
+        },
+        "new-after": {
+          "correct": 64,
+          "covered": 95,
+          "trials": 96,
+          "conditional_accuracy": 0.6736842105263158
+        }
+      },
+      "categories": 15,
+      "mixed_categories": 5
+    },
+    {
+      "seed": 43211,
+      "cell": [
+        "chebyshev",
+        "centroid",
+        "fixed",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        }
+      },
+      "categories": 24,
+      "mixed_categories": 0
+    },
+    {
+      "seed": 43211,
+      "cell": [
+        "chebyshev",
+        "centroid",
+        "fixed",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        }
+      },
+      "categories": 25,
+      "mixed_categories": 0
+    },
+    {
+      "seed": 43211,
+      "cell": [
+        "chebyshev",
+        "centroid",
+        "adaptive",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 72,
+          "covered": 92,
+          "trials": 96,
+          "conditional_accuracy": 0.782608695652174
+        }
+      },
+      "categories": 16,
+      "mixed_categories": 4
+    },
+    {
+      "seed": 43211,
+      "cell": [
+        "chebyshev",
+        "centroid",
+        "adaptive",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        }
+      },
+      "categories": 20,
+      "mixed_categories": 2
+    },
+    {
+      "seed": 43211,
+      "cell": [
+        "chebyshev",
+        "ema",
+        "fixed",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        }
+      },
+      "categories": 24,
+      "mixed_categories": 0
+    },
+    {
+      "seed": 43211,
+      "cell": [
+        "chebyshev",
+        "ema",
+        "fixed",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        }
+      },
+      "categories": 26,
+      "mixed_categories": 0
+    },
+    {
+      "seed": 43211,
+      "cell": [
+        "chebyshev",
+        "ema",
+        "adaptive",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 87,
+          "covered": 87,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 72,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.75
+        }
+      },
+      "categories": 16,
+      "mixed_categories": 4
+    },
+    {
+      "seed": 43211,
+      "cell": [
+        "chebyshev",
+        "ema",
+        "adaptive",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        }
+      },
+      "categories": 22,
+      "mixed_categories": 2
+    },
+    {
+      "seed": 43211,
+      "cell": [
+        "rms",
+        "centroid",
+        "fixed",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        }
+      },
+      "categories": 23,
+      "mixed_categories": 1
+    },
+    {
+      "seed": 43211,
+      "cell": [
+        "rms",
+        "centroid",
+        "fixed",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        }
+      },
+      "categories": 24,
+      "mixed_categories": 0
+    },
+    {
+      "seed": 43211,
+      "cell": [
+        "rms",
+        "centroid",
+        "adaptive",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 61,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.6354166666666666
+        }
+      },
+      "categories": 13,
+      "mixed_categories": 6
+    },
+    {
+      "seed": 43211,
+      "cell": [
+        "rms",
+        "centroid",
+        "adaptive",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 88,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.9166666666666666
+        }
+      },
+      "categories": 18,
+      "mixed_categories": 4
+    },
+    {
+      "seed": 43211,
+      "cell": [
+        "rms",
+        "ema",
+        "fixed",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 90,
+          "covered": 90,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 90,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.9375
+        }
+      },
+      "categories": 20,
+      "mixed_categories": 2
+    },
+    {
+      "seed": 43211,
+      "cell": [
+        "rms",
+        "ema",
+        "fixed",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        }
+      },
+      "categories": 24,
+      "mixed_categories": 0
+    },
+    {
+      "seed": 43211,
+      "cell": [
+        "rms",
+        "ema",
+        "adaptive",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 92,
+          "covered": 92,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 57,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.59375
+        }
+      },
+      "categories": 13,
+      "mixed_categories": 6
+    },
+    {
+      "seed": 43211,
+      "cell": [
+        "rms",
+        "ema",
+        "adaptive",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 87,
+          "covered": 87,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 72,
+          "covered": 95,
+          "trials": 96,
+          "conditional_accuracy": 0.7578947368421053
+        }
+      },
+      "categories": 16,
+      "mixed_categories": 5
+    },
+    {
+      "seed": 43212,
+      "cell": [
+        "manhattan",
+        "centroid",
+        "fixed",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        }
+      },
+      "categories": 23,
+      "mixed_categories": 0
+    },
+    {
+      "seed": 43212,
+      "cell": [
+        "manhattan",
+        "centroid",
+        "fixed",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        }
+      },
+      "categories": 24,
+      "mixed_categories": 0
+    },
+    {
+      "seed": 43212,
+      "cell": [
+        "manhattan",
+        "centroid",
+        "adaptive",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 72,
+          "covered": 92,
+          "trials": 96,
+          "conditional_accuracy": 0.782608695652174
+        }
+      },
+      "categories": 14,
+      "mixed_categories": 4
+    },
+    {
+      "seed": 43212,
+      "cell": [
+        "manhattan",
+        "centroid",
+        "adaptive",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 93,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.96875
+        },
+        "new-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        }
+      },
+      "categories": 19,
+      "mixed_categories": 2
+    },
+    {
+      "seed": 43212,
+      "cell": [
+        "manhattan",
+        "ema",
+        "fixed",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 87,
+          "covered": 87,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        }
+      },
+      "categories": 21,
+      "mixed_categories": 0
+    },
+    {
+      "seed": 43212,
+      "cell": [
+        "manhattan",
+        "ema",
+        "fixed",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        }
+      },
+      "categories": 24,
+      "mixed_categories": 0
+    },
+    {
+      "seed": 43212,
+      "cell": [
+        "manhattan",
+        "ema",
+        "adaptive",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 95,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.9895833333333334
+        },
+        "old-after": {
+          "correct": 94,
+          "covered": 94,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 66,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.6875
+        }
+      },
+      "categories": 16,
+      "mixed_categories": 4
+    },
+    {
+      "seed": 43212,
+      "cell": [
+        "manhattan",
+        "ema",
+        "adaptive",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 87,
+          "covered": 89,
+          "trials": 96,
+          "conditional_accuracy": 0.9775280898876404
+        },
+        "new-after": {
+          "correct": 88,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.9166666666666666
+        }
+      },
+      "categories": 18,
+      "mixed_categories": 2
+    },
+    {
+      "seed": 43212,
+      "cell": [
+        "chebyshev",
+        "centroid",
+        "fixed",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        }
+      },
+      "categories": 24,
+      "mixed_categories": 0
+    },
+    {
+      "seed": 43212,
+      "cell": [
+        "chebyshev",
+        "centroid",
+        "fixed",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        }
+      },
+      "categories": 28,
+      "mixed_categories": 0
+    },
+    {
+      "seed": 43212,
+      "cell": [
+        "chebyshev",
+        "centroid",
+        "adaptive",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 92,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.9583333333333334
+        }
+      },
+      "categories": 17,
+      "mixed_categories": 3
+    },
+    {
+      "seed": 43212,
+      "cell": [
+        "chebyshev",
+        "centroid",
+        "adaptive",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        }
+      },
+      "categories": 22,
+      "mixed_categories": 1
+    },
+    {
+      "seed": 43212,
+      "cell": [
+        "chebyshev",
+        "ema",
+        "fixed",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        }
+      },
+      "categories": 24,
+      "mixed_categories": 0
+    },
+    {
+      "seed": 43212,
+      "cell": [
+        "chebyshev",
+        "ema",
+        "fixed",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        }
+      },
+      "categories": 26,
+      "mixed_categories": 0
+    },
+    {
+      "seed": 43212,
+      "cell": [
+        "chebyshev",
+        "ema",
+        "adaptive",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 86,
+          "covered": 87,
+          "trials": 96,
+          "conditional_accuracy": 0.9885057471264368
+        },
+        "new-after": {
+          "correct": 84,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.875
+        }
+      },
+      "categories": 16,
+      "mixed_categories": 3
+    },
+    {
+      "seed": 43212,
+      "cell": [
+        "chebyshev",
+        "ema",
+        "adaptive",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 89,
+          "covered": 89,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        }
+      },
+      "categories": 22,
+      "mixed_categories": 2
+    },
+    {
+      "seed": 43212,
+      "cell": [
+        "rms",
+        "centroid",
+        "fixed",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        }
+      },
+      "categories": 23,
+      "mixed_categories": 0
+    },
+    {
+      "seed": 43212,
+      "cell": [
+        "rms",
+        "centroid",
+        "fixed",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        }
+      },
+      "categories": 24,
+      "mixed_categories": 0
+    },
+    {
+      "seed": 43212,
+      "cell": [
+        "rms",
+        "centroid",
+        "adaptive",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 76,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 0.7916666666666666
+        }
+      },
+      "categories": 14,
+      "mixed_categories": 4
+    },
+    {
+      "seed": 43212,
+      "cell": [
+        "rms",
+        "centroid",
+        "adaptive",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        }
+      },
+      "categories": 19,
+      "mixed_categories": 2
+    },
+    {
+      "seed": 43212,
+      "cell": [
+        "rms",
+        "ema",
+        "fixed",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 89,
+          "covered": 89,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        }
+      },
+      "categories": 21,
+      "mixed_categories": 0
+    },
+    {
+      "seed": 43212,
+      "cell": [
+        "rms",
+        "ema",
+        "fixed",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        }
+      },
+      "categories": 24,
+      "mixed_categories": 0
+    },
+    {
+      "seed": 43212,
+      "cell": [
+        "rms",
+        "ema",
+        "adaptive",
+        1
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 94,
+          "covered": 94,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "new-after": {
+          "correct": 75,
+          "covered": 95,
+          "trials": 96,
+          "conditional_accuracy": 0.7894736842105263
+        }
+      },
+      "categories": 16,
+      "mixed_categories": 4
+    },
+    {
+      "seed": 43212,
+      "cell": [
+        "rms",
+        "ema",
+        "adaptive",
+        16384
+      ],
+      "stats": {
+        "old-before": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        },
+        "old-after": {
+          "correct": 85,
+          "covered": 86,
+          "trials": 96,
+          "conditional_accuracy": 0.9883720930232558
+        },
+        "new-after": {
+          "correct": 96,
+          "covered": 96,
+          "trials": 96,
+          "conditional_accuracy": 1.0
+        }
+      },
+      "categories": 18,
+      "mixed_categories": 1
+    }
+  ],
+  "paired_new_fraction_gain": [
+    -0.10329861111111116,
+    -0.11631944444444442,
+    -0.10590277777777779,
+    -0.1171875,
+    -0.13975694444444442,
+    -0.125,
+    -0.08940972222222221,
+    -0.1605902777777778,
+    -0.10416666666666663,
+    -0.125,
+    -0.20399305555555558,
+    -0.10329861111111116
+  ],
+  "paired_old_fraction_gain": [
+    -0.02256944444444453,
+    -0.0390625,
+    -0.01041666666666663,
+    -0.03385416666666663,
+    -0.0017361111111111605,
+    0.02083333333333337,
+    -0.00434027777777779,
+    -0.13194444444444442,
+    -0.04947916666666674,
+    -0.05642361111111105,
+    -0.01388888888888884,
+    -0.02430555555555558
+  ],
+  "mean_new_gain": -0.12449363425925926,
+  "mean_old_gain": -0.030598958333333332,
+  "p_one_sided": 1.0,
+  "all_primary_requirements_met": false,
+  "evidence_promoted": false
+}

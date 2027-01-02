@@ -1,0 +1,13 @@
+{
+  "all_primary_requirements_met": false,
+  "analysis_sha256": "d31bff2540ed016eef2af98240733e5ecb171c79b47403801e93ceabe1b83125",
+  "evidence_id": null,
+  "evidence_promoted": false,
+  "experiment_id": "EXP-LOCAL-D01V9-OBSERVED-SPIKE-BUFFER-20270102",
+  "freeze_sha256": "f90477abec4a010e9e0c72d270eae47da78da401ce5144d86c48680d8c60f223",
+  "kind": "LOCAL_EVIDENCE_REVIEW_CANDIDATE_NOT_EVID",
+  "recount_sha256": "ddd1462b9174f5c49445935c2f518fef73174df8cfd4ff33adf91cea7f18476c",
+  "review_state": "AI_TECHNICAL_VERIFIED_HUMAN_REVIEW_PENDING",
+  "scope": "Native observed-spike gain with causal acquisition/replay 1692/1728, one seed misses A/B threshold and all 36 failures output-silent despite preserved feature activation; composite negative, no autonomy",
+  "source_commit": "6cc67715c09469e9e048d1ef7bf981789df6e442"
+}

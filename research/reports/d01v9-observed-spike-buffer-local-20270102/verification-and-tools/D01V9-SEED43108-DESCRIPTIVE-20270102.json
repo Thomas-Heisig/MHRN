@@ -1,0 +1,222 @@
+{
+  "classification": "RETROSPECTIVE_SINGLE_FAILED_SEED_DESCRIPTIVE_NO_NEW_DATA_OR_EVID",
+  "source_recount_sha256": "ddd1462b9174f5c49445935c2f518fef73174df8cfd4ff33adf91cea7f18476c",
+  "source_run_sha256": "8e89344bc03c5a787946f4b438e99dc2ccbe02204f6e09ab8d74fc5c8eac8241",
+  "seed": 43108,
+  "scope": "Record actual failing truth row and first silent stage only, no causal intervention or claim",
+  "holdout_summary": [
+    {
+      "split": "A",
+      "pair": [
+        0,
+        0
+      ],
+      "n": 12,
+      "correct": 12,
+      "silent": 0,
+      "hidden_silent": 0,
+      "hidden_patterns": {
+        "[4, 0, 0, 0]": 12
+      },
+      "output_patterns": {
+        "[3, 2]": 12
+      }
+    },
+    {
+      "split": "A",
+      "pair": [
+        0,
+        1
+      ],
+      "n": 12,
+      "correct": 0,
+      "silent": 12,
+      "hidden_silent": 0,
+      "hidden_patterns": {
+        "[0, 4, 0, 0]": 12
+      },
+      "output_patterns": {
+        "[0, 0]": 12
+      }
+    },
+    {
+      "split": "A",
+      "pair": [
+        1,
+        0
+      ],
+      "n": 12,
+      "correct": 12,
+      "silent": 0,
+      "hidden_silent": 0,
+      "hidden_patterns": {
+        "[0, 0, 4, 0]": 12
+      },
+      "output_patterns": {
+        "[2, 3]": 12
+      }
+    },
+    {
+      "split": "A",
+      "pair": [
+        1,
+        1
+      ],
+      "n": 12,
+      "correct": 12,
+      "silent": 0,
+      "hidden_silent": 0,
+      "hidden_patterns": {
+        "[0, 0, 0, 4]": 12
+      },
+      "output_patterns": {
+        "[3, 1]": 12
+      }
+    },
+    {
+      "split": "B",
+      "pair": [
+        0,
+        0
+      ],
+      "n": 12,
+      "correct": 12,
+      "silent": 0,
+      "hidden_silent": 0,
+      "hidden_patterns": {
+        "[4, 1, 0, 0]": 6,
+        "[4, 0, 0, 0]": 6
+      },
+      "output_patterns": {
+        "[3, 2]": 12
+      }
+    },
+    {
+      "split": "B",
+      "pair": [
+        0,
+        1
+      ],
+      "n": 12,
+      "correct": 0,
+      "silent": 12,
+      "hidden_silent": 0,
+      "hidden_patterns": {
+        "[1, 4, 0, 0]": 12
+      },
+      "output_patterns": {
+        "[0, 0]": 12
+      }
+    },
+    {
+      "split": "B",
+      "pair": [
+        1,
+        0
+      ],
+      "n": 12,
+      "correct": 12,
+      "silent": 0,
+      "hidden_silent": 0,
+      "hidden_patterns": {
+        "[0, 0, 4, 0]": 12
+      },
+      "output_patterns": {
+        "[2, 3]": 12
+      }
+    },
+    {
+      "split": "B",
+      "pair": [
+        1,
+        1
+      ],
+      "n": 12,
+      "correct": 12,
+      "silent": 0,
+      "hidden_silent": 0,
+      "hidden_patterns": {
+        "[0, 0, 0, 4]": 12
+      },
+      "output_patterns": {
+        "[3, 1]": 12
+      }
+    },
+    {
+      "split": "C",
+      "pair": [
+        0,
+        0
+      ],
+      "n": 12,
+      "correct": 12,
+      "silent": 0,
+      "hidden_silent": 0,
+      "hidden_patterns": {
+        "[4, 1, 0, 0]": 4,
+        "[4, 0, 0, 0]": 8
+      },
+      "output_patterns": {
+        "[3, 2]": 12
+      }
+    },
+    {
+      "split": "C",
+      "pair": [
+        0,
+        1
+      ],
+      "n": 12,
+      "correct": 0,
+      "silent": 12,
+      "hidden_silent": 0,
+      "hidden_patterns": {
+        "[1, 4, 0, 0]": 8,
+        "[0, 4, 0, 0]": 4
+      },
+      "output_patterns": {
+        "[0, 0]": 12
+      }
+    },
+    {
+      "split": "C",
+      "pair": [
+        1,
+        0
+      ],
+      "n": 12,
+      "correct": 12,
+      "silent": 0,
+      "hidden_silent": 0,
+      "hidden_patterns": {
+        "[0, 0, 4, 0]": 12
+      },
+      "output_patterns": {
+        "[2, 3]": 12
+      }
+    },
+    {
+      "split": "C",
+      "pair": [
+        1,
+        1
+      ],
+      "n": 12,
+      "correct": 12,
+      "silent": 0,
+      "hidden_silent": 0,
+      "hidden_patterns": {
+        "[0, 0, 0, 4]": 12
+      },
+      "output_patterns": {
+        "[3, 1]": 12
+      }
+    }
+  ],
+  "training_correct_by_pair": {
+    "(1, 1)": 104,
+    "(0, 0)": 108,
+    "(0, 1)": 57,
+    "(1, 0)": 110
+  }
+}

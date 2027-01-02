@@ -1,0 +1,13 @@
+{
+  "all_primary_requirements_met": false,
+  "analysis_sha256": "7a75da34b01bf4f006e616621362a56d8bed3b1a0f2296ef7962f06dc37458c1",
+  "evidence_id": null,
+  "evidence_promoted": false,
+  "experiment_id": "EXP-LOCAL-FLUT002-CPU-REFERENCE-20270102",
+  "freeze_sha256": "fde9e4e338a0523610027ff7fdd05421da2a04ae61df67295cfa6dff2529911d",
+  "kind": "LOCAL_EVIDENCE_REVIEW_CANDIDATE_NOT_EVID",
+  "recount_sha256": "f6c1c4edde6c2bf536a8b03ca987d20684541ff6de2e81eb2b074492cc2553b5",
+  "review_state": "AI_TECHNICAL_VERIFIED_HUMAN_REVIEW_PENDING",
+  "scope": "Reference-only controlled factorial negative: adaptive reward radii reduce new accuracy by 12.45 pp, retention by 3.06 pp, fewer categories more mixed; no general rejection or native SNN.",
+  "source_commit": "5902006d2bc2bdbef217440e0efb10e6fab64ceb"
+}
