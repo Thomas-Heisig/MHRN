@@ -16,6 +16,7 @@ import pytest
 from src.dashboard.gate_a_receipt import (
     BASELINE_COMMAND,
     REQUIRED_TEST_NODES_BY_FILE,
+    _validate_node_receipt,  # pyright: ignore[reportPrivateUsage]
     junit_node_results,
     receipt_digest,
     validate_node_receipt,
@@ -327,3 +328,38 @@ def test_collection_failure_remains_explicit_diagnostic(tmp_path: Path) -> None:
     )
     ev = evaluate_test_baseline(tmp_path)
     assert ev.available and ev.collection_errors == 1
+
+
+def test_local_display_receipt_does_not_authorize_any_canonical_gate() -> None:
+    baseline, _ = _fixture()
+    local = _validate_node_receipt(
+        baseline,
+        None,
+        current_tree=TREE,
+        current_scope=SCOPE,
+        source_stale=False,
+        local_display_only=True,
+    )
+    assert local.state == "local_verified"
+    assert local.nodes == {NODE: "passed", OPTIONAL: "skipped"}
+    assert local.evaluate((NODE,))[0] != "passed"
+    assert _evaluate(baseline, None).evaluate((NODE,))[0] == "pending"
+    stale = _validate_node_receipt(
+        baseline,
+        None,
+        current_tree="d" * 64,
+        current_scope=SCOPE,
+        source_stale=False,
+        local_display_only=True,
+    )
+    assert stale.state == "stale" and not stale.nodes
+    baseline["full_suite"]["passed"] = 999
+    bad = _validate_node_receipt(
+        baseline,
+        None,
+        current_tree=TREE,
+        current_scope=SCOPE,
+        source_stale=False,
+        local_display_only=True,
+    )
+    assert bad.state == "pending" and not bad.nodes

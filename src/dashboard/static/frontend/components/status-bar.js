@@ -32,12 +32,41 @@ function getBar() {
   return document.getElementById("mhrn-global-status");
 }
 
-function set(bar, key, value) {
+function set(bar, key, value, explicitState = null) {
   const target = bar.querySelector(`[data-gs="${key}"]`);
   if (!target) return;
   target.textContent = String(value);
   const normalized = String(value).toLowerCase();
-  target.dataset.state = /failed|blocked|error/.test(normalized) ? "failed" : /stale|pending|unknown/.test(normalized) ? "pending" : /passed|running|idle|operator|debug/.test(normalized) ? "ok" : "neutral";
+  target.dataset.state = explicitState || (/failed|blocked|error/.test(normalized) ? "failed" : /stale|pending|unknown/.test(normalized) ? "pending" : /passed|running|idle|operator|debug/.test(normalized) ? "ok" : "neutral");
+}
+
+export function renderVerificationFooter(bar, gate, observedAt, error = null) {
+  const ci = ciPresentation(gate);
+  const audited = gate?.local_verification;
+  const localOK = audited?.classification === "local_source_bound_qa_not_ci_or_release"
+    && audited.status === "local_verified" && audited.current_tree_matches === true;
+  const count = (name) => {
+    const items = gate?.scientific_gate?.[name]?.items || gate?.[name]?.items;
+    return Array.isArray(items) && items.length ? `${items.filter(item => item.status === "passed").length}/${items.length}` : "–";
+  };
+  const gateState = gate?.scientific_gate?.overall || gate?.overall || "unknown";
+  const localGood = localOK && audited.required_nodes_passed === audited.required_nodes_total;
+  const format = (number) => Number.isInteger(number) ? number.toLocaleString("de-DE") : "–";
+  set(bar, "local", localOK ? `${format(audited.passed)} bestanden` : audited?.status === "stale" ? "veraltet" : "kein Beleg", localGood ? "ok" : "pending");
+  const localSegment = bar.querySelector('[data-gs-wrap="local"]');
+  if (localSegment) localSegment.title = localOK
+    ? `Lokale QA (kein Hosted-CI): ${format(audited.passed)} bestanden, ${format(audited.skipped)} übersprungen; ${format(audited.required_nodes_passed)}/${format(audited.required_nodes_total)} erforderliche Testknoten; lokale A-Kriterien ${format(audited.local_gate_a_criteria_passed)}/${format(audited.local_gate_a_criteria_total)}. Geprüfter Commit ${audited.tested_commit || "–"}; Quellbaum stimmt überein.`
+    : `Lokaler Prüfnachweis nicht bestätigt: ${audited?.reason || error || "noch nicht verfügbar"}`;
+  set(bar, "ci", ci.sourceStatus === "passed" ? "bestätigt" : ci.sourceStatus === "stale" ? "veraltet" : "offen", ci.sourceStatus === "passed" ? "ok" : "pending");
+  const ciSegment = bar.querySelector('[data-gs-wrap="ci"]');
+  if (ciSegment) ciSegment.title = `Unabhängige Hosted-CI: ${ci.sourceStatus}; geprüfter SHA ${ci.testedCommit || "–"}; aktueller HEAD ${gate?.source_freeze?.current_commit || "–"}; HEAD-CI ${ci.headStatus}. Lokale Prüfungen sind kein CI-Ersatz.`;
+  set(bar, "gate", `A ${count("gate_a")} · B ${count("gate_b")} · C ${count("gate_c")}`, gateState === "passed" ? "ok" : gateState === "failed" || gateState === "blocked" ? "failed" : "pending");
+  const gateSegment = bar.querySelector('[data-gs-wrap="gate"]');
+  if (gateSegment) gateSegment.title = `Kanonische Gates: ${gateState}; letzte erfolgreiche Abfrage ${observedAt ? new Date(observedAt).toLocaleTimeString("de-DE") : "nicht vorhanden"}. ${error ? `Fehler: ${error}` : "Gate-Status setzt unabhängige CI voraus."}`;
+  const release = gate?.release_readiness;
+  set(bar, "release", release?.ready === true ? "bereit" : release ? "offen" : "unbekannt", release?.ready === true ? "ok" : "pending");
+  const releaseSegment = bar.querySelector('[data-gs-wrap="release"]');
+  if (releaseSegment) releaseSegment.title = release?.ready === true ? "Release-Reife bestätigt" : `Keine Release-Freigabe: ${(release?.blockers || []).join("; ") || "Prüfstand unbekannt"}`;
 }
 
 async function refresh() {
@@ -74,11 +103,7 @@ async function refresh() {
   if (tickEl) tickEl.textContent = runtimeTick(status);
 
   // Update footer CI / Gate / Age
-  const ci = ciPresentation(gate);
-  set(bar, "ci", ci.sourceStatus);
-  const ciSegment = bar.querySelector('[data-gs-wrap="ci"]');
-  if (ciSegment) ciSegment.title = `Quell-CI: ${ci.sourceStatus} · geprüfter SHA: ${ci.testedCommit || "unknown"} · aktueller HEAD: ${gate?.source_freeze?.current_commit || "unknown"} · HEAD-CI: ${ci.headStatus}`;
-  set(bar, "gate", gate?.overall || gate?.status || "unknown");
+  renderVerificationFooter(bar, gate, gateReceipt.observedAt, gateReceipt.error);
   set(bar, "age", ageLabel());
 
   // Update mode badge (top-right)

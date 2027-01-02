@@ -623,3 +623,33 @@ def test_release_readiness_not_ready_when_scientific_failed(tmp_path: Path) -> N
     readiness = cast(dict[str, Any], status["release_readiness"])
     assert readiness["ready"] is False
     assert readiness["overall"] == "not_ready"
+
+
+def test_local_summary_keeps_ci_and_release_separate() -> None:
+    from src.dashboard.gate_a_receipt import REQUIRED_TEST_NODES_BY_FILE, NodeReceipt
+
+    required = {
+        node: "passed"
+        for nodes in REQUIRED_TEST_NODES_BY_FILE.values()
+        for node in nodes
+    }
+    builder = GateStatusBuilder(repo_root=_repo_root())
+    official = builder._build_gate_a(
+        NodeReceipt("pending", "no independent receipt", {})
+    )
+    local = NodeReceipt("local_verified", "local display fixture", required)
+    summary = builder._local_verification_summary(
+        local, {"tested_commit": "a" * 40}, official
+    )
+    assert summary["required_nodes_passed"] == 110
+    assert summary["current_tree_matches"] is True
+    assert summary["hosted_ci_verified_by_local_receipt"] is False
+    assert all(
+        item["status"] == "pending"
+        for item in official
+        if item["source"] == "verified_baseline"
+    )
+    stale = builder._local_verification_summary(
+        NodeReceipt("stale", "changed", {}), {}, official
+    )
+    assert stale["passed"] is None and stale["local_gate_a_criteria_passed"] is None

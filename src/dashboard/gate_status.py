@@ -53,7 +53,12 @@ from pathlib import Path
 from typing import Any, cast
 
 from src.ci_provenance import valid_ci_receipt, valid_linux_verification_environment
-from src.dashboard.gate_a_receipt import REQUIRED_TEST_NODES_BY_FILE, load_node_receipt
+from src.dashboard.gate_a_receipt import (
+    REQUIRED_TEST_NODES_BY_FILE,
+    NodeReceipt,
+    load_node_receipt,
+    load_node_receipts,
+)
 from src.dashboard.models import JSONValue
 from src.dashboard.verification import (
     artifact_digest_matches,
@@ -284,7 +289,8 @@ class GateStatusBuilder:
         """
         self._tree_digest = None
         self._tree_digest_loaded = False
-        gate_a = self._build_gate_a()
+        canonical_receipt, local_receipt = load_node_receipts(self.repo_root)
+        gate_a = self._build_gate_a(canonical_receipt)
         gate_b = self._build_gate_b()
         gate_c = self._build_gate_c()
         live_runtime = self._build_live_runtime()
@@ -331,6 +337,9 @@ class GateStatusBuilder:
             "ci_status": ci,
             "release_readiness": release_readiness,
             "source_freeze": cast(JSONValue, source_freeze),
+            "local_verification": self._local_verification_summary(
+                local_receipt, source_freeze, gate_a
+            ),
             # Legacy flat keys kept for backward compatibility
             "overall": overall,
             "gate_a": {"items": cast(JSONValue, gate_a)},
@@ -338,6 +347,55 @@ class GateStatusBuilder:
             "gate_c": {"items": cast(JSONValue, gate_c)},
             "live_runtime": cast(JSONValue, live_runtime),
             "source": "live_backend",
+        }
+
+    @staticmethod
+    def _local_verification_summary(
+        receipt: NodeReceipt,
+        source_freeze: dict[str, JSONValue],
+        gate_a: list[dict[str, JSONValue]],
+    ) -> dict[str, JSONValue]:
+        """A display-only local QA summary; never a release gate or hosted CI."""
+        required = {
+            node for nodes in REQUIRED_TEST_NODES_BY_FILE.values() for node in nodes
+        }
+        local_valid = receipt.state == "local_verified"
+        passed = sum(outcome == "passed" for outcome in receipt.nodes.values())
+        skipped = sum(outcome == "skipped" for outcome in receipt.nodes.values())
+        required_passed = sum(receipt.nodes.get(node) == "passed" for node in required)
+        local_criteria_passed = 0
+        for item in gate_a:
+            evidence = item.get("evidence")
+            nodes = (
+                evidence.get("required_node_ids")
+                if isinstance(evidence, dict)
+                else None
+            )
+            if isinstance(nodes, list) and nodes:
+                local_criteria_passed += int(
+                    local_valid
+                    and all(
+                        isinstance(node, str) and receipt.nodes.get(node) == "passed"
+                        for node in nodes
+                    )
+                )
+            else:
+                local_criteria_passed += int(item.get("status") == G_PASSED)
+        return {
+            "classification": "local_source_bound_qa_not_ci_or_release",
+            "status": receipt.state,
+            "reason": receipt.reason,
+            "tested_commit": source_freeze.get("tested_commit"),
+            "current_tree_matches": local_valid,
+            "passed": passed if local_valid else None,
+            "skipped": skipped if local_valid else None,
+            "required_nodes_passed": required_passed if local_valid else None,
+            "required_nodes_total": len(required),
+            "local_gate_a_criteria_passed": (
+                local_criteria_passed if local_valid else None
+            ),
+            "local_gate_a_criteria_total": len(gate_a),
+            "hosted_ci_verified_by_local_receipt": False,
         }
 
     def _source_freeze_diagnostics(self) -> dict[str, JSONValue]:
@@ -606,7 +664,9 @@ class GateStatusBuilder:
     # Gate A -- Technical Integration
     # --------------------------------------------------------------------
 
-    def _build_gate_a(self) -> list[dict[str, JSONValue]]:
+    def _build_gate_a(
+        self, receipt: NodeReceipt | None = None
+    ) -> list[dict[str, JSONValue]]:
         """Gate A: technical integration criteria.
 
         Each criterion carries the test IDs that verify it. The gate
@@ -616,7 +676,7 @@ class GateStatusBuilder:
         items: list[dict[str, JSONValue]] = []
 
         # --- Source-bound verification of actual required test nodes ---
-        receipt = load_node_receipt(self.repo_root)
+        receipt = receipt if receipt is not None else load_node_receipt(self.repo_root)
         verified_a: list[tuple[str, str, list[str]]] = [
             (
                 "A-PROCESS",

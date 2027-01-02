@@ -300,6 +300,26 @@ def validate_node_receipt(
     current_scope: str | None,
     source_stale: bool,
 ) -> NodeReceipt:
+    """Canonical release receipt; independent hosted proof is mandatory."""
+    return _validate_node_receipt(
+        baseline,
+        phase,
+        current_tree=current_tree,
+        current_scope=current_scope,
+        source_stale=source_stale,
+        local_display_only=False,
+    )
+
+
+def _validate_node_receipt(
+    baseline: object,
+    phase: object,
+    *,
+    current_tree: str | None,
+    current_scope: str | None,
+    source_stale: bool,
+    local_display_only: bool,
+) -> NodeReceipt:
     """Validate identities, counts, source hashes and independent CI binding.
 
     Offline validation assumes the provenance published by the governed refresh
@@ -397,6 +417,12 @@ def validate_node_receipt(
         or collection["collection_errors"] != 0
     ):
         return pending
+    if local_display_only:
+        # Never a canonical release receipt. Only the local, source-bound
+        # node facts are returned for transparent engineering status display.
+        return NodeReceipt(
+            "local_verified", "Local source-bound node receipt; no hosted CI", nodes
+        )
     phase = _json_object(phase)
     if (
         phase is None
@@ -440,6 +466,11 @@ def validate_node_receipt(
 
 
 def load_node_receipt(repo_root: Path) -> NodeReceipt:
+    return load_node_receipts(repo_root)[0]
+
+
+def load_node_receipts(repo_root: Path) -> tuple[NodeReceipt, NodeReceipt]:
+    """Return canonical and strictly separate local-display receipts from one source scan."""
     baseline = read_test_baseline(repo_root)
     try:
         phase = json.loads((repo_root / CI_ARTIFACT_PATH).read_text(encoding="utf-8"))
@@ -448,12 +479,22 @@ def load_node_receipt(repo_root: Path) -> NodeReceipt:
     try:
         evaluation = evaluate_test_baseline(repo_root)
         scope = inspect_source_tree(repo_root, NODE_RECEIPT_SCOPE)
-        return validate_node_receipt(
+        canonical = validate_node_receipt(
             baseline,
             phase,
             current_tree=evaluation.current_tree_digest,
             current_scope=scope.digest,
             source_stale=evaluation.stale or bool(scope.mismatching_files),
         )
+        local = _validate_node_receipt(
+            baseline,
+            None,
+            current_tree=evaluation.current_tree_digest,
+            current_scope=scope.digest,
+            source_stale=evaluation.stale or bool(scope.mismatching_files),
+            local_display_only=True,
+        )
+        return canonical, local
     except (TypeError, ValueError, OSError):
-        return NodeReceipt("pending", "Malformed source-bound node receipt", {})
+        pending = NodeReceipt("pending", "Malformed source-bound node receipt", {})
+        return pending, pending
