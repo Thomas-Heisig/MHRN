@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "C:\Users\T_hei\MHRN-Alpha7-Git-QA-20270101\overnight-qa-20270101\branch-v4c-qa-queue.py", line 22, in <module>
+    else:execute(prefix,root,['-m','pytest','-q','tests',f'--junitxml={junit}'])
+         ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\T_hei\MHRN-Alpha7-Git-QA-20270101\overnight-qa-20270101\branch-v4c-qa-queue.py", line 11, in execute
+    if x.returncode:raise RuntimeError(f'{name} exit={x.returncode}')
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: pytest-develop-2b9b7fb2 exit=1
