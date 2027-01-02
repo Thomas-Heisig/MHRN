@@ -9,6 +9,7 @@ from pathlib import Path
 
 import pytest
 
+from src.research.catalog_answers import catalog_working_answers
 from src.research.cognition_governance import (
     CognitionGovernanceError,
     assess_candidate,
@@ -291,10 +292,27 @@ def test_registry_program_links_and_sources() -> None:
     catalogue = cognition_catalog(ROOT / "research")
     assert len(catalogue) == 22
     assert not registry.link_issues()
+    working_answers = catalog_working_answers(ROOT / "research", registry)
     for entry in catalogue:
         question = registry.questions[entry["research_question"]]
         hypothesis = registry.hypotheses[entry["hypothesis"]]
-        assert question.status == "open" and hypothesis.status == "untested"
+        # Source-verified engineering working answers may move a question to
+        # in_progress without changing its untested empirical hypothesis.
+        assert question.status in ("open", "in_progress")
+        if question.status == "in_progress":
+            answer = working_answers.get(question.id)
+            assert (
+                answer is not None
+            ), "in_progress requires a hash-verified working answer"
+            assert answer["answer_state"] == "bounded_working_answer"
+            assert answer["answer_summary"] == question.answer.current
+            assert answer["answer_source_sha256"]
+            assert not answer["answer_evidence_ids"]
+            assert not answer["answer_human_review_recorded"]
+            assert not answer["answer_independent_authorship_replication"]
+        else:
+            assert question.answer.current is None
+        assert hypothesis.status == "untested"
         assert not question.evidence and not hypothesis.evidence
         assert entry["native_adapter_validated"] is False
         assert entry["consciousness_inference"] == "not_established"
