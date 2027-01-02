@@ -1079,7 +1079,7 @@ async function refreshCudaStatus(){
 
 async function runCudaDiagnostic(nodeId, operation, renderResult = (result) => JSON.stringify(result, null, 2), statusId = null){
   const node=byId(nodeId);
-  const status=statusId?byId(statusId):node?.parentElement?.querySelector(`[data-pg-run-status][data-for="${nodeId}"]`);
+  const status=statusId?byId(statusId):node?.closest("article")?.querySelector(`[data-pg-run-status][data-for="${nodeId}"]`);
   const startedAt=new Date();
   const commit=cudaRuntimeStatus?.provenance?.git_commit||"unbekannt";
   let hardwareIdentity="nicht ausgewiesen";
@@ -1109,6 +1109,7 @@ async function runCudaDiagnostic(nodeId, operation, renderResult = (result) => J
     hardwareIdentity=result?.gpu_identity||result?.hardware?.gpu_identity||result?.preflight?.device_name||result?.first?.launch?.device_name||"nicht ausgewiesen";
     updateStatus(passed?"PASSED":failed?"FAILED":"COMPLETED",new Date(),result?.run_evidence);
     if(node)node.textContent=renderResult(result);
+    if(result?.run_evidence?.persistence_status==="persisted")void refreshCudaStatus().catch(()=>{});
     return result;
   }catch(error){
     updateStatus("FAILED",new Date(),error?.payload?.run_evidence);
@@ -1235,7 +1236,7 @@ async function runCancelableJob(route,payload,statusNode,labelPrefix){
 
 async function runCancelableDiagnostic(route,payload,nodeId,label,statusId=null){
   const node=byId(nodeId);
-  const status=statusId?byId(statusId):node?.parentElement?.querySelector(`[data-pg-run-status][data-for="${nodeId}"]`);
+  const status=statusId?byId(statusId):node?.closest("article")?.querySelector(`[data-pg-run-status][data-for="${nodeId}"]`);
   if(!node||!status)throw new Error("Status element missing");
   node.textContent="Lauf vorbereitet …";
   try{

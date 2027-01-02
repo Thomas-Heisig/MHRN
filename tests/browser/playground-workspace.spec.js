@@ -452,3 +452,21 @@ test("Playground exposes controlled MHRN integration transfer", async ({
     "INTEGRATED",
   );
 });
+
+
+test("wrapped CUDA diagnostic publishes actual status and refreshes receipts", async ({page}) => {
+  await selectRoute(page, "playground", "cuda");
+  const badge=page.locator('[data-pg-run-status][data-for="pg-cuda-parity-state"]');
+  await expect(badge).toContainText("PENDING");
+  let requests=0;
+  await page.route("**/api/playground/cuda/status", async route=>{
+    requests++;
+    await route.fulfill({json:{ptxas_available:true,cuda_driver_available:true,diagnostic_history:{status:"empty",records:[]},provenance:{git_commit:"fixture"}}});
+  });
+  await page.route("**/api/playground/cuda/smoke", route=>route.fulfill({json:{passed:true,gpu_repeat_exact:true,parity:{passed:true},run_evidence:{persistence_status:"persisted",artifact_url:"/api/playground/cuda/diagnostics/fixture",provenance:{git_commit:"fixture"}}}}));
+  await page.locator("#pg-cuda-smoke").click();
+  await expect(badge).toHaveAttribute("data-status","passed");
+  await expect(badge).toContainText("PASSED");
+  await expect(badge.getByRole("link",{name:"JSON-Artefakt"})).toBeVisible();
+  await expect.poll(()=>requests).toBeGreaterThan(0);
+});
