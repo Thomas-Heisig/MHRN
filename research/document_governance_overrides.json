@@ -1424,6 +1424,15 @@
       "citation": "cite_source_commit_exact_artifact_hash",
       "evidence_role": "data_candidate_not_accepted_evidence",
       "rationale": "Complete prospectively frozen V3 with failed composite endpoint, bounded positive secondary effects and independent raw technical recount; human review pending, no EVID."
+    },
+    "research/reports/d01v3-diagnostic-posthoc-20270102": {
+      "kind": "exploratory_local_diagnostic",
+      "status": "experimental",
+      "authority": "source_bound_local_research_artifact",
+      "mutability": "append_only",
+      "citation": "cite_source_commit_exact_artifact_hash",
+      "evidence_role": "data_candidate_not_accepted_evidence",
+      "rationale": "Post-hoc existing D01-V3 observations and prospective follow-up design, not evidence or a new run."
     }
   }
 }
