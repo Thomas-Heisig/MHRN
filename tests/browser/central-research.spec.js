@@ -20,6 +20,7 @@ test('central Research joins only explicit IDs and separates all review categori
     if(Object.hasOwn(responses,path))return route.fulfill({json:responses[path]});
     return route.abort();
   });
+  await page.clock.install();
   await page.goto('http://research-fixture.test/');
   await page.evaluate(async()=>{ const {initCentralResearch}=await import('/central-research.js'); initCentralResearch((a,r)=>{window.lastRoute=[a,r]}); });
   const panel=page.locator('#central-research');
@@ -40,4 +41,8 @@ test('central Research joins only explicit IDs and separates all review categori
   await expect(panel.locator('#central-research-results')).toContainText('OLD-PACKET');
   await panel.getByRole('button',{name:'Review Inbox (Prüfung)'}).click();
   expect(await page.evaluate(()=>window.lastRoute)).toEqual(['review','inbox']);
+  responses['/api/research/reviews'].report_owner_decisions.items.push({packet_id:'NEW-PACKET',title:'New registered decision',packet_path:'reports/new/packet.json',events:[]});
+  await page.clock.fastForward(61000);
+  await expect(panel.locator('#central-research-results')).toContainText('NEW-PACKET');
+  await expect(panel.locator('#central-research-category')).toHaveValue('owner');
 });
