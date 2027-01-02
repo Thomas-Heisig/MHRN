@@ -31,7 +31,7 @@
     "research/publications/2026-09-17_recursive-epistemics_v1.8/sources/prior_work.json": "3ab784c2161c42807a898d476926a95e4082272c30b6e9b7f2bada467d2b6806",
     "research/publications/2026-09-17_recursive-epistemics_v1.8/sources/content_integration.json": "3b8f2f6ba4af213113c8dabe699e0c2330891626581e40f78d690e3e09c3d7d6",
     "research/publications/2026-09-17_recursive-epistemics_v1.8/EXTENDING.md": "56116237a33ca2e8bb505ac75891877126e3b15febe9fa55bc9489e051a2fbfe",
-    "scripts/build_publication_edition.py": "eabd93c5d9e435aa745a1a5855225c6e37777a5c0e671621f6b1e18b46acec41"
+    "scripts/build_publication_edition.py": "ec31a37861d4b756e5c27d01e27d9d1fbaf2878a9be7d2cf02fd71e86c249c09"
   },
   "output_sha256": {
     "MANUSCRIPT.md": "25a63c6334f4119fd8c67ad96563f7e2f9cff7ca7901362a54e1a43ef54e5551",
