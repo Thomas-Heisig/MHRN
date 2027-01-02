@@ -5387,9 +5387,9 @@ Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry
   "evidence": [],
   "status": "in_progress",
   "answer": {
-    "current": "Drei native CPU-Versuche (20 Hz): HOM001 32 Zellen -76,62/60,89 %, HOM002 128 Zellen -74,83/59,86 %, HOM003 128 rekurrent -73,00/58,91 % Zielfehler vs fixed/yoked. Je 12 Seeds, alle Primärkriterien. V6: episodische Afferenz-Skalierung aktiv, aber keine Verbesserung von XOR bei starkem Dropout.",
+    "current": "Drei native CPU-Versuche (20 Hz): HOM001 32 Zellen -76,62/60,89 %, HOM002 128 -74,83/59,86 %, HOM003 128 rekurrent -73,00/58,91 % Zielfehler vs fixed/yoked. Je 12 Seeds alle Kriterien. V7: Skalierung mit starker Dropout-Exposition C 576/576, aber A 0/576 und kein Vorteil gegen open-yoked.",
     "confidence": "medium",
-    "limitations": "Drei getrennte kleine Rate-Control-Netze, HOM003 mit festen 192 rekurrenten Kanten, kein STDP/Reward. V6: Output-Reward und Afferenz-Skalierung, C: alle sieben Arme stumm ab Hidden, Gain=0, Holm-p=1; nicht übergreifende Unwirksamkeit von Homeostase. V6 trainiert C nicht. Kein kausaler Topologie-/Größenvergleich, kein Nachweis nachhaltiger autonomer Aktivität, CUDA, externe Replikation, Human Review oder EVID. Quellen: research/reports/rq-hom-v6-boundary-20270102/ANSWER-SOURCES.json."
+    "limitations": "HOM001-003 kleine separate Rate-Control-Netze ohne STDP/Reward; V7 supervised XOR mit partiellem Graph, kein Nachweis geschlossener Überlegenheit. A zeigt erhöhte Hidden-Aktivität und Ausgabetie, C Wiederherstellung; retrospektive Lokalisation keine Kausalintervention. V6 C stumm. Keine übergreifende Unwirksamkeit noch autonome Aktivität, CUDA, externe Replikation, Human Review oder EVID. Quellen: research/reports/rq-hom-v7-boundary-20270102/ANSWER-SOURCES.json."
   },
   "created": "2026-08-23",
   "updated": "2027-01-02"
@@ -5523,9 +5523,9 @@ Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry
   "evidence": [],
   "status": "in_progress",
   "answer": {
-    "current": "V4a: AND/OR/XOR je 576/576 A/B (12 Seeds). V4c2/V5 minimal umverdrahtetes XOR noch nicht zuverlässig. V6: Original, partiell nativ, closed und open-yoked je 576/576 A/B (12 weitere Seeds); C 0/576 je Arm, 4 Eingangsspikes, kein Hidden-/Output-Spike. Starkes Dropout bleibt ungelöst.",
+    "current": "V4a AND/OR/XOR je 576/576 A/B (12 Seeds); V6 XOR auch minimal umverdrahtet 576/576 A/B, C stumm. V7: closed und open-yoked bei zwei Ausfällen je Rail C 576/576 vs native/no-severe 0/576; beide A 0/576 (keine eindeutige Ausgabe), B 576/576 bzw. 570/576. Robuste Gesamtfunktion fehlt.",
     "confidence": "low",
-    "limitations": "V6 trainiert nur ohne/ein Dropout; C zwei Dropouts je Rail. V6 keine signifikante Homeostase-Verbesserung (Holm-p=1, Gain=0). V2/V3/V4a/V4c2/V5 erhalten; native vorstrukturierte Merkmale und externes Reward, keine autonome Merkmalsbildung, CUDA oder unabhängige Replikation. Retrospektive Signaldiagnose ist keine Kausalintervention; kein neuer Human Review oder EVID. Quellen: research/reports/rq-logic-v6-bounded-20270102/ANSWER-SOURCES.json."
+    "limitations": "V7 primäres Kriterium nicht erfüllt; C Holm-p 0,000732 vs native/closed-no-severe, vs open-yoked p=1. A: alle sechs Output-Zellen aktiv im Mittel, kein eindeutiges Ergebnis; bedingte Genauigkeit nicht definiert. V6 und frühere Ergebnisse unverändert erhalten. Überwachtes Reward und vorstrukturierte Merkmale, keine autonome Merkmalsbildung, CUDA, externe Replikation, Human Review oder EVID. Quellen: research/reports/rq-logic-v7-bounded-20270102/ANSWER-SOURCES.json."
   },
   "created": "2027-01-02",
   "updated": "2027-01-02"
@@ -5550,9 +5550,9 @@ Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry
   "evidence": [],
   "status": "in_progress",
   "answer": {
-    "current": "V2 Ausgabekanten-Plastizität positiv (Holm-p 0,00048828), Tie-Penalty allein ohne Vorteil. V5 Aktivitäts-Credit ohne Vorteil (vier Holm-p=1). V6 selektives Output-Reward-Lernen wiederholt A/B 576/576, aber in C keine Hidden-Aktivität; Homeostase-Kontraste Holm-p=1.",
+    "current": "V2 Ausgabekanten-Plastizität positiv (Holm-p 0,00048828), Tie-Penalty allein ohne Vorteil; V5 Aktivitäts-Credit ohne Vorteil (vier Holm-p=1). V7 Output-Reward + Afferenz-Skalierung C 576/576, aber A 0/576 und kein Vorteil gegen open-yoked. Robuste Credit-/Anti-Credit-Zuordnung bleibt offen.",
     "confidence": "low",
-    "limitations": "V6 ist kein neuer isolierter Masken-/Tie-Vergleich; seine C-Fehler sind eine beobachtete Aktivitätsgrenze, nicht ein Nachweis falscher Creditzuordnung. V5 nur im jeweiligen Zustand dosisgematcht. Alle Originaltests/Quellen erhalten. Kein autonomes System, CUDA, Human Review oder EVID. Quellen: research/reports/rq-logic-v6-bounded-20270102/ANSWER-SOURCES.json."
+    "limitations": "V7 ist kein isolierter Creditvergleich; kein autonomes System. A zeigt im Mittel 11,58 Hidden-Spikes vs 4,00 native, alle sechs Output-Zellen aktiv im Mittel ohne eindeutige Entscheidung; nur retrospektiv beobachtete Aktivität, keine gesicherte Kausalität. Keine Human Review, CUDA oder EVID. Quellen: research/reports/rq-logic-v7-bounded-20270102/ANSWER-SOURCES.json."
   },
   "created": "2027-01-02",
   "updated": "2027-01-02"
