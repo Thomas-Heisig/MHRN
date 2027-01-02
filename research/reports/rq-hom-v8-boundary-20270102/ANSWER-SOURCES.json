@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "kind": "BOUNDED_RQ_ANSWER_SYNTHESIS_NOT_NEW_EVID",
+  "source_commit_before_answers": "5368438ebb163a82fa41b67f584a569846d6db76",
+  "supersedes_source_bundle": "research/reports/rq-hom-v7-boundary-20270102/ANSWER-SOURCES.json",
+  "superseded_sha256": "a124abfcaad9bc685aa5de0cfe320948ded4d79de32deab99af7cb87885a35a2",
+  "answers": [
+    {
+      "rq": "RQ-HOM-001",
+      "answer": "Drei native CPU-Versuche (20 Hz): HOM001 32 Zellen -76,62/60,89 %, HOM002 128 -74,83/59,86 %, HOM003 128 rekurrent -73,00/58,91 % Zielfehler vs fixed/yoked. V8 Encoder-Gain statt endogener Skalierung: XOR A/B/C 576/576 je Split. Externe Verfügbarkeit korrigiert Sättigung und Stille.",
+      "limit": "HOM001-003 kleine separate Rate-Control-Netze ohne STDP/Reward. V8 benutzt bekannte Sensoranzahl, feste Basisgewichte und externes Reward; Gain 4/n bleibt externe/metadatenabhängige Regel. Beobachtete Hidden-Spikes 4,01/4,22/4,19 A/B/C sind deskriptiv. Kein Nachweis endogener Selbststabilisierung, CUDA, externe Replikation, Review oder EVID. Quellen: research/reports/rq-hom-v8-boundary-20270102/ANSWER-SOURCES.json.",
+      "basis": "ai_verified_data_human_review_pending",
+      "source_files": [
+        {
+          "path": "research/reports/rq-hom-v7-boundary-20270102/ANSWER-SOURCES.json",
+          "sha256": "a124abfcaad9bc685aa5de0cfe320948ded4d79de32deab99af7cb87885a35a2"
+        },
+        {
+          "path": "research/reports/d01v8-availability-normalization-local-20270102/verification-and-tools/D01V8-RAW-RECOUNT-20270102.json",
+          "sha256": "2a546460997f95ea3a03ee0c45112cd0e87172618e92b674f334ecd0dce3e544"
+        },
+        {
+          "path": "research/reports/d01v8-availability-normalization-local-20270102/verification-and-tools/D01V8-RETROSPECTIVE-SIGNAL-DIAGNOSTIC-20270102.json",
+          "sha256": "05d0a2841e4885be7437b8dc55436e6c1ac73917e5df1cd6084c560263da9caf"
+        },
+        {
+          "path": "research/reports/d01v8-availability-normalization-local-20270102/EVIDENCE-REVIEW-CANDIDATE.json",
+          "sha256": "f6e740073b1d9224b8e870ff30a4129aa22bbcfc0dd1a8aac77e546665e886f3"
+        }
+      ],
+      "confidence": "low"
+    }
+  ],
+  "evidence_promoted": false
+}

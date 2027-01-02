@@ -8,12 +8,11 @@
   literature: []
   hypotheses: []
   evidence: []
-  status: open
+  status: in_progress
   answer:
-    current: null
-    confidence: none
-    limitations: Design proposal only; protocol, falsification threshold, analysis and execution remain
-      to be frozen independently.
+    current: 'FLUT001: 216 Referenzarme, 41.472 Abfragen. Analog MAE 75,61/65535, gegenüber binär 21.330,47, nearest 1.533,09; nahezu identisch linear. Alle drei Vergleichsschätzungen inkl. exact Holm-p=0,000732; aber 100 % Falschakzeptanz nahe außerhalb. Gesamtkriterien gescheitert.'
+    confidence: low
+    limitations: 'Exact lookup enthielt sich auf ungesehenen Innenpunkten vollständig; MAE dort ist festgelegte Enthaltungskosten, keine bedingte Genauigkeit. Fuzzy-Guard extern und ebenfalls linear vergleichbar. 3 synthetische Funktionen, 12 Seeds, kein natives SNN oder kalibrierte Abstention, keine EVID / Review. Quellen: research/reports/rq-flut001-reference-boundary-20270102/ANSWER-SOURCES.json.'
   created: '2027-01-02'
   updated: '2027-01-02'
 - id: RQ-FLUT-002
@@ -99,9 +98,9 @@
   evidence: []
   status: in_progress
   answer:
-    current: 'Ja als begrenzte Akquisitionssemantik: außerhalb der bekannten Stützen bleibt Recall zunächst unbekannt (nicht Wert Null). Neue Beobachtung wird im Archiv abgelegt und kann eine neue Kategorie erzeugen. Technische Fixtures trennen begrenzte Slope-Extrapolation, Novelty und Rückgabe None.'
+    current: 'Technisch kann Novelty neue Kategorien erzeugen, ohne unbekannt mit Null gleichzusetzen. FLUT001: bei 216 Referenzarmen nah außerhalb der gelernten Anker 100 % fälschlich akzeptiert, außerhalb Radius 0 %. Externe Ankerhüllengrenze verhinderte nahe und ferne Falschakzeptanz, ohne Interpolation zu ändern.'
     confidence: low
-    limitations: 'Die weit außerhalb liegende Probe erzeugt ohne Ziel keinen bekannten Wert. Keine empirische Kalibrierung, OOD-Lernstudie oder Aussage über Extrapolationsgenauigkeit. 16 Referenzfixtures, keine DATA/EVID. Quellen: research/reports/rq-gate-fuzzy-contracts-bounded-20270102/ANSWER-SOURCES.json.'
+    limitations: 'Synthetische 1D-Referenz, fester Radius, 12 Seeds, keine native SNN-Extrapolationskalibrierung oder autonomer Lernnachweis. Separater externer Guard ist kein gelerntes Novelty-Modul. Keine EVID, Human Review oder Überlegenheit zu linearem Guard. Quellen: research/reports/rq-flut001-reference-boundary-20270102/ANSWER-SOURCES.json.'
   created: '2027-01-02'
   updated: '2027-01-02'
 - id: RQ-FLUT-007
