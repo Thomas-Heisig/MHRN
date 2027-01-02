@@ -4531,7 +4531,7 @@ Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry
 
 ## RQ-EVAL-004
 
-Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.empirical.yaml](../../registry/questions.empirical.yaml), JSON-Pointer `/3`.
+Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry/questions.empirical.yaml](../../registry/questions.empirical.yaml), JSON-Pointer `/3`.
 
 ```json
 {
@@ -4544,20 +4544,20 @@ Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questi
     "H-EVAL-004-A"
   ],
   "evidence": [],
-  "status": "open",
+  "status": "in_progress",
   "answer": {
-    "current": null,
-    "confidence": "none",
-    "limitations": "Protocol/data availability does not mean accepted EVID."
+    "current": "Deskriptiv auf Thomas-PC: 15/15 endliche 32-Tick-Arme, je vier Ausgangskanten. Median Ticks/s bei 128/1.024/5.000/25.000/100.000 Neuronen: 3455/480/91,28/15,72/2,93. Bei 100.000/400.000 Synapsen 729–730 MiB gemessene Prozess-RSS nach Lauf. 480/480 historische Spikeanzahlfelder gleich.",
+    "confidence": "low",
+    "limitations": "Alle vier originalen Manifeste dirty; nur verifizierte deskriptive 32-Tick-Messwerte, keine sauber eingefrorene Bestätigung oder EVID. RSS ist gesamter Prozessstichprobenwert, nicht Peak/isolierte Bytes. Keine vollständigen Zustandsdigests, Lern- oder CUDA-Parität, keine nachhaltige 50-Hz-Deadline oder p95/p99-Latenzen. Quellen: research/reports/rq-bounded-scaling-dirty-20270102/ANSWER-SOURCES.json."
   },
   "created": "2026-09-10",
-  "updated": "2026-09-10"
+  "updated": "2027-01-02"
 }
 ```
 
 ## RQ-EVAL-005
 
-Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.empirical.yaml](../../registry/questions.empirical.yaml), JSON-Pointer `/4`.
+Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry/questions.empirical.yaml](../../registry/questions.empirical.yaml), JSON-Pointer `/4`.
 
 ```json
 {
@@ -4570,14 +4570,14 @@ Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questi
     "H-EVAL-005-A"
   ],
   "evidence": [],
-  "status": "open",
+  "status": "in_progress",
   "answer": {
-    "current": null,
-    "confidence": "none",
-    "limitations": "Protocol/data availability does not mean accepted EVID."
+    "current": "Ja als gemessener Engineering-Teilbefund: korrigierte base256-Adressierung führt 15/15 finite 32-Tick-Arme 128–100.000 Neuronen mit exakt vier Kanten/Neuron aus; 100.000/400.000 Synapsen Median 3,06 Ticks/s, 728–731 MiB Prozess-RSS. 479/480 historische Spikeanzahlfelder und 15/15 Ereignissummen gleich; die eine Abweichung bleibt offen.",
+    "confidence": "low",
+    "limitations": "Alle vier originalen Manifeste dirty; nur verifizierte deskriptive 32-Tick-Messwerte, keine sauber eingefrorene Bestätigung oder EVID. RSS ist gesamter Prozessstichprobenwert, nicht Peak/isolierte Bytes. Keine vollständigen Zustandsdigests, Lern- oder CUDA-Parität, keine nachhaltige 50-Hz-Deadline oder p95/p99-Latenzen. Quellen: research/reports/rq-bounded-scaling-dirty-20270102/ANSWER-SOURCES.json."
   },
   "created": "2026-09-10",
-  "updated": "2026-09-10"
+  "updated": "2027-01-02"
 }
 ```
 
