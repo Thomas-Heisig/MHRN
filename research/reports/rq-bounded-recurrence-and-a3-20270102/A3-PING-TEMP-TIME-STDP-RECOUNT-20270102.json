@@ -1,0 +1,200 @@
+{
+  "classification": "EXISTING_CLEAN_EXPLORATORY_DATA_RECOUNT_NOT_NEW_EVID",
+  "source_blob_hashes_retrieved_from_frozen_commit": {
+    "src/research/experiment_suite.py": "5a11ea288e7e695c2dcd456642b533cbb3e6daf38b72e150134e60e69059531f",
+    "src/research/network_probe.py": "6fff43d0b162a2ada352e47c266abd8720012269518fb3e5acf26504d24bbbf9",
+    "research/preregistrations/operational/catalog_completion_v1.json": "96e5dc8a4c4afd55292a2f86a3c7239ec764581c444c119783b70ae21efbc4c0"
+  },
+  "results": {
+    "037-network_impulse_reproducibility_v1": {
+      "source_artifacts": {
+        "research/experiments/EXP-EMP-20260913-A3/037-network_impulse_reproducibility_v1/manifest.json": "1676f22312ed4f1eb0078233f5d5ec7b604040b7f4eb7052a4e67030e0707844",
+        "research/experiments/EXP-EMP-20260913-A3/037-network_impulse_reproducibility_v1/receipt.json": "43ad5e43c3bedd60115e6703560e836331fc2022b3e76873a8d9935bc8766cba",
+        "research/experiments/EXP-EMP-20260913-A3/037-network_impulse_reproducibility_v1/selection.json": "15edc3913913a301e7cd2c584a5368008d62cec0d7feb868675d490aac904e8b",
+        "research/experiments/EXP-EMP-20260913-A3/037-network_impulse_reproducibility_v1/runs.json.gz": "0299cfa2bf48f8cae97b11d4537dca570a3ff263f065745bf6ec8d4ae707702e"
+      },
+      "question": "RQ-PING-001",
+      "protocol": "network_impulse_reproducibility_v1",
+      "source_commit": "531f12335ebeebd7242beb4ba0bd95e81b3dfb8e",
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "runs": 12,
+      "exact_replica_pairs": 6,
+      "spikes_recounted": 216,
+      "with_recurrence_total_spikes": 33,
+      "without_recurrence_total_spikes": 3,
+      "with_recurrence_last_output_tick": 62,
+      "without_recurrence_last_output_tick": 2,
+      "returned_source_events_on": 10,
+      "returned_source_events_off": 0
+    },
+    "054-temporal_state_registered_v1": {
+      "source_artifacts": {
+        "research/experiments/EXP-EMP-20260913-A3/054-temporal_state_registered_v1/manifest.json": "e5b1b6c5b5c7e97cc1e2e915c4210023a7c2703ea640619af76b343316912ecf",
+        "research/experiments/EXP-EMP-20260913-A3/054-temporal_state_registered_v1/receipt.json": "730555ea7dbd31daf71238bc9730c004defb297c1b180ca3966afb628202d293",
+        "research/experiments/EXP-EMP-20260913-A3/054-temporal_state_registered_v1/selection.json": "b2703513b5628fcc73121b43c3570a2ee26c0f1ef434c421bba581f2fdc4387c",
+        "research/experiments/EXP-EMP-20260913-A3/054-temporal_state_registered_v1/runs.json.gz": "eb3cf00f4cb11ca9cb56eec03a9b300372f8e9a10288aeb0495173985a593df5"
+      },
+      "question": "RQ-TEMP-001",
+      "protocol": "temporal_state_registered_v1",
+      "source_commit": "531f12335ebeebd7242beb4ba0bd95e81b3dfb8e",
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "runs": 3,
+      "all_comparison_records": 2304,
+      "valid_reference_rows": {
+        "fast": 762,
+        "medium": 756,
+        "slow": 750
+      },
+      "warmup_missing_reference_rows": {
+        "fast": 6,
+        "medium": 12,
+        "slow": 18
+      },
+      "final_recorded_discrepancies": {
+        "42": {
+          "fast": 3.2804570229435136e-05,
+          "medium": 6.744354320176171e-05,
+          "slow": 0.00010401945866552371
+        },
+        "43": {
+          "fast": 3.2804570229435136e-05,
+          "medium": 6.744354320176171e-05,
+          "slow": 0.00010401945866552371
+        },
+        "44": {
+          "fast": 3.2804570229435136e-05,
+          "medium": 6.744354320176171e-05,
+          "slow": 0.00010401945866552371
+        }
+      },
+      "spikes": 0,
+      "scope": "Checked reference timing and recorded nonnegative comparison values; underlying frames not independently stored, cannot recalc discrepancies from original frame values; no novelty or prediction."
+    },
+    "055-learning_timescale_registered_v1": {
+      "source_artifacts": {
+        "research/experiments/EXP-EMP-20260913-A3/055-learning_timescale_registered_v1/manifest.json": "3ccffb123ab8bcf33988d2dedcdc3555a4b18800863b96739c5da338349c079f",
+        "research/experiments/EXP-EMP-20260913-A3/055-learning_timescale_registered_v1/receipt.json": "3e16644d73b288cf24c6d554ec3350abb4ed0670bdc0a6b018fe7cd7321a1122",
+        "research/experiments/EXP-EMP-20260913-A3/055-learning_timescale_registered_v1/selection.json": "1adb70d64cd89cecc8b21b722dfd3bf44ef4b98bce539b811fce4aa41345f7c4",
+        "research/experiments/EXP-EMP-20260913-A3/055-learning_timescale_registered_v1/runs.json.gz": "c76a2412b8955c6be45e26e95cee25139a95e0a4b9f79da38593917523670c5e"
+      },
+      "question": "RQ-TIME-001",
+      "protocol": "learning_timescale_registered_v1",
+      "source_commit": "531f12335ebeebd7242beb4ba0bd95e81b3dfb8e",
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "runs": 12,
+      "runtime_recount": {
+        "100": {
+          "median_seconds": 0.0006523370000053319,
+          "median_ticks_per_second": 153294.9993625728,
+          "min_ticks_per_second": 144325.34396359994,
+          "max_ticks_per_second": 154339.8037735117
+        },
+        "1000": {
+          "median_seconds": 0.006373346999993146,
+          "median_ticks_per_second": 156903.42923444705,
+          "min_ticks_per_second": 156095.92844063824,
+          "max_ticks_per_second": 157054.21574344215
+        },
+        "10000": {
+          "median_seconds": 0.06394742599999859,
+          "median_ticks_per_second": 156378.46001808145,
+          "min_ticks_per_second": 156268.86458199556,
+          "max_ticks_per_second": 156912.3244698359
+        },
+        "100000": {
+          "median_seconds": 0.6372965049999948,
+          "median_ticks_per_second": 156912.83290499265,
+          "min_ticks_per_second": 156367.39061959184,
+          "max_ticks_per_second": 157518.97706332113
+        }
+      },
+      "total_ticks": 333300,
+      "learning_metric_present": false
+    },
+    "046-stdp_pair_timing_registered_v1": {
+      "source_artifacts": {
+        "research/experiments/EXP-EMP-20260913-A3/046-stdp_pair_timing_registered_v1/manifest.json": "ab9a56874f303400feaf3c1b6b65f696af4e5b9c9de960075a333a6078786018",
+        "research/experiments/EXP-EMP-20260913-A3/046-stdp_pair_timing_registered_v1/receipt.json": "2bfcfd15cb15b5421b716d3d8badae23b413f11d59a9c9b092ed4ede012ea3de",
+        "research/experiments/EXP-EMP-20260913-A3/046-stdp_pair_timing_registered_v1/selection.json": "d3fb08aff4792304149a58f935e1808d7ef618ac43437d71964bb457c1af78bd",
+        "research/experiments/EXP-EMP-20260913-A3/046-stdp_pair_timing_registered_v1/runs.json.gz": "6c93e40260876a8d647a40200320532af40e67b2a660c6827a383e4d6bb73c37"
+      },
+      "question": "RQ-STDP-001",
+      "protocol": "stdp_pair_timing_registered_v1",
+      "source_commit": "531f12335ebeebd7242beb4ba0bd95e81b3dfb8e",
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "runs": 3,
+      "exact_formula_checks": 33,
+      "distinct_curves": 1,
+      "independent_runs": 0,
+      "scope": "Seed-labelled repeats of same deterministic isolated component; direct exploratory protocol but not 3 independent trials."
+    },
+    "044-stdp_weight_matrix_v1": {
+      "source_artifacts": {
+        "research/experiments/EXP-EMP-20260913-A3/044-stdp_weight_matrix_v1/manifest.json": "e05e7984a950792e218635b9512567c92320b94f59c66efca2db15dbbce9c15a",
+        "research/experiments/EXP-EMP-20260913-A3/044-stdp_weight_matrix_v1/receipt.json": "12c7d0589e9e18fa0017e505e585d6c19d919dd7f6b7c735d1668c3650fbdb99",
+        "research/experiments/EXP-EMP-20260913-A3/044-stdp_weight_matrix_v1/selection.json": "521aa5e816bb09ccc3083c5e0037ff9205c753facb6b8b75d05f24a1ca87a3df",
+        "research/experiments/EXP-EMP-20260913-A3/044-stdp_weight_matrix_v1/runs.json.gz": "f5da9eed97370f52aeaa45774df87b9c1676f89c29e485c039aaf92722cb452c"
+      },
+      "question": "RQ-SNN-004",
+      "protocol": "stdp_weight_matrix_v1",
+      "source_commit": "531f12335ebeebd7242beb4ba0bd95e81b3dfb8e",
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "runs": 3,
+      "seed_reported_weight_summary": [
+        {
+          "initial_mean_weight": 0.05,
+          "final_mean_weight": 0.517280469842843,
+          "mean_weight_delta": 0.46728046984284305,
+          "reward_weight_updates": 576,
+          "rewards_applied": 12,
+          "holdout_episodes_executed": 0,
+          "baseline_target_spiked": false,
+          "trained_target_spiked": true
+        },
+        {
+          "initial_mean_weight": 0.05,
+          "final_mean_weight": 0.517280469842843,
+          "mean_weight_delta": 0.46728046984284305,
+          "reward_weight_updates": 576,
+          "rewards_applied": 12,
+          "holdout_episodes_executed": 0,
+          "baseline_target_spiked": false,
+          "trained_target_spiked": true
+        },
+        {
+          "initial_mean_weight": 0.05,
+          "final_mean_weight": 0.517280469842843,
+          "mean_weight_delta": 0.46728046984284305,
+          "reward_weight_updates": 576,
+          "rewards_applied": 12,
+          "holdout_episodes_executed": 0,
+          "baseline_target_spiked": false,
+          "trained_target_spiked": true
+        }
+      ],
+      "scope": "Reported arithmetic and counters only; no full weight matrix or measured holdout; no independently verified native trajectory."
+    }
+  },
+  "human_review_completed": false,
+  "evidence_promoted": false
+}

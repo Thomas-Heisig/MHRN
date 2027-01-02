@@ -1,0 +1,269 @@
+{
+  "schema_version": 1,
+  "kind": "BOUNDED_RQ_ANSWER_SYNTHESIS_NOT_NEW_EVID",
+  "source_commit_before_answers": "4109fbf22df0b7200988fa2707dfd4e50e14c030",
+  "answers": [
+    {
+      "rq": "RQ-REC-001",
+      "file": "questions.yaml",
+      "confidence": "medium",
+      "status": "in_progress",
+      "basis": "ai_verified_data_human_review_pending",
+      "answer": "Im sauber eingefrorenen Dreineuronen-Rekurrenzgitter (20 Seeds, 300 Arme, 256 Ticks) erloschen alle 60 Gewicht-0-Kontrollen sofort. Bei Gewicht 125, Delay 2 persistierten 20/20 bis zum Fensterende; alle 11 übrigen positiven Gewicht/Delay-Kombinationen waren transient. Reproduzierbar aus 10.780 Originalspikes und den Primärkriterien nachgerechnet.",
+      "limit": "Endliches 256-Tick-Fenster, feste kleine Topologie; keine Aussage über unendliche Persistenz, Gedächtnis, Kognition, Skalierung oder externe Replikation. Keine neue DATA/EVID oder menschliche wissenschaftliche Review. Quellen: research/reports/rq-bounded-recurrence-and-a3-20270102/ANSWER-SOURCES.json.",
+      "source_files": [
+        {
+          "path": "research/experiments/EXP-S1-REC-CLEAN-R2-20260919/analysis/statistics.json",
+          "sha256": "f29de34c13c02137856d60509e2ca790dc14ee0b580366ad88622a53221c8da5"
+        },
+        {
+          "path": "research/experiments/EXP-S1-REC-CLEAN-R2-20260919/data/evaluation.json",
+          "sha256": "7960945ab9c213eea65d8e7d106f92aca37f7f271d5c5df950a89142942968d1"
+        },
+        {
+          "path": "research/experiments/EXP-S1-REC-CLEAN-R2-20260919/manifest.json",
+          "sha256": "88845e9dff9cfc389245cd55e36694a77fef002e42188a6d478d43d03e4f3f28"
+        },
+        {
+          "path": "research/experiments/EXP-S1-REC-CLEAN-R2-20260919/report.md",
+          "sha256": "61e620d566e82490aa9618755390fe041e236a218f13305d33c240d750495f03"
+        },
+        {
+          "path": "research/experiments/EXP-S1-REC-CLEAN-R2-20260919/review_request.json",
+          "sha256": "95cba0885e93abda9608a58984a40d925dcddda35217e823432bac444e99aac7"
+        },
+        {
+          "path": "research/reports/rq-bounded-recurrence-and-a3-20270102/RECURRENCE-R2-RAW-RECOUNT-20270102.json",
+          "sha256": "8ff0c7dda1e0d91e03eeece1e719ff8a11b4b0b6eef932a52ca824f02f505f0f"
+        }
+      ]
+    },
+    {
+      "rq": "RQ-REC-002",
+      "file": "questions.yaml",
+      "confidence": "medium",
+      "status": "in_progress",
+      "basis": "ai_verified_data_human_review_pending",
+      "answer": "Bei festem Rekurrenzgewicht 100 und 20 Seeds (80 Arme) ergaben Delays 1/2/4/8 letzte Output-Ticks 62/252/251/245, 10/33/28/20 rückkehrende Quellspikes und Propagationstiefen 61/251/250/244. Alle 20 gepaarten Verzögerungsgitter und Primärkriterien aus 5.660 Originalspikes nachgerechnet.",
+      "limit": "Dreineuronen-Loop, Delay als Proxy für Struktur; kein Nachweis echter Netzskalierung oder monoton besserer größerer Delays. Keine neue DATA/EVID oder menschliche wissenschaftliche Review. Quellen: research/reports/rq-bounded-recurrence-and-a3-20270102/ANSWER-SOURCES.json.",
+      "source_files": [
+        {
+          "path": "research/experiments/EXP-REC-002-CLEAN-R2-20260919/analysis/statistics.json",
+          "sha256": "4c79f9205fe9289e291a952db3f8c0a4ee70e0e256a095914d080d2a62d94299"
+        },
+        {
+          "path": "research/experiments/EXP-REC-002-CLEAN-R2-20260919/data/evaluation.json",
+          "sha256": "34a8e2c1d576d52eb817f6ee6c59c674057f855c79c131c176cde7df6ee8ce09"
+        },
+        {
+          "path": "research/experiments/EXP-REC-002-CLEAN-R2-20260919/manifest.json",
+          "sha256": "a37afb593f3ec5390942df19aa68581aadfd4ee02f3309e37cc30b16d3dbe2d3"
+        },
+        {
+          "path": "research/experiments/EXP-REC-002-CLEAN-R2-20260919/report.md",
+          "sha256": "98e9bd2d0f55237877f2ef9d3624e6eb7f01f94860b35f0b92ea3c1ec28cdbaa"
+        },
+        {
+          "path": "research/experiments/EXP-REC-002-CLEAN-R2-20260919/review_request.json",
+          "sha256": "5d2e6ab7a44000d18548d2c04513d5dd55ddb2b96f7796d926886cdc3621fe7d"
+        },
+        {
+          "path": "research/reports/rq-bounded-recurrence-and-a3-20270102/RECURRENCE-R2-RAW-RECOUNT-20270102.json",
+          "sha256": "8ff0c7dda1e0d91e03eeece1e719ff8a11b4b0b6eef932a52ca824f02f505f0f"
+        }
+      ]
+    },
+    {
+      "rq": "RQ-PING-001",
+      "file": "questions.yaml",
+      "confidence": "medium",
+      "status": "in_progress",
+      "basis": "ai_verified_data_human_review_pending",
+      "answer": "Ja im sauberen explorativen A3-Dreineuronen-Impulsversuch: 6/6 Replica-Paare (3 Seeds × Rekurrenz an/aus) stimmen in allen gespeicherten Metrics, Spike-Sequenzen und Start-/Endzustandshashes exakt überein. 216 Spikes nachgezählt; an 33 Spikes, letzter Output-Tick 62, aus 3 Spikes, Tick 2.",
+      "limit": "Interne deterministische Wiederholung unter festem Zustand, keine allgemeine Reproduzierbarkeitsgarantie oder externe Replikation. Keine neue DATA/EVID oder menschliche wissenschaftliche Review. Quellen: research/reports/rq-bounded-recurrence-and-a3-20270102/ANSWER-SOURCES.json.",
+      "source_files": [
+        {
+          "path": "research/experiments/EXP-EMP-20260913-A3/037-network_impulse_reproducibility_v1/manifest.json",
+          "sha256": "1676f22312ed4f1eb0078233f5d5ec7b604040b7f4eb7052a4e67030e0707844"
+        },
+        {
+          "path": "research/experiments/EXP-EMP-20260913-A3/037-network_impulse_reproducibility_v1/receipt.json",
+          "sha256": "43ad5e43c3bedd60115e6703560e836331fc2022b3e76873a8d9935bc8766cba"
+        },
+        {
+          "path": "research/experiments/EXP-EMP-20260913-A3/037-network_impulse_reproducibility_v1/selection.json",
+          "sha256": "15edc3913913a301e7cd2c584a5368008d62cec0d7feb868675d490aac904e8b"
+        },
+        {
+          "path": "research/experiments/EXP-EMP-20260913-A3/037-network_impulse_reproducibility_v1/runs.json.gz",
+          "sha256": "0299cfa2bf48f8cae97b11d4537dca570a3ff263f065745bf6ec8d4ae707702e"
+        },
+        {
+          "path": "research/reports/rq-bounded-recurrence-and-a3-20270102/A3-PING-TEMP-TIME-STDP-RECOUNT-20270102.json",
+          "sha256": "c2a3ba675dcaddae16c3ff4dc8e9b5a4714ad0a6eec3e47a25e28787446a4dc0"
+        }
+      ]
+    },
+    {
+      "rq": "RQ-TEMP-001",
+      "file": "questions.yaml",
+      "confidence": "low",
+      "status": "in_progress",
+      "basis": "ai_verified_data_human_review_pending",
+      "answer": "Saubere A3-Exploration: 3 Seeds × 256 Ticks × 3 Horizonte; 2.304 Vergleichsdatensätze, 2.268 gültige Referenzen und 36 erwartete Warmup-Lücken. FAST/MEDIUM/SLOW greifen exakt 2/4/6 Ticks zurück; terminal gespeicherte Discrepancy identisch je Seed: 0,0000328 / 0,0000674 / 0,0001040. Keine Spikes.",
+      "limit": "Zeitbezug, erfasste Vergleichswerte und Verfügbarkeit geprüft; ursprüngliche Frame-Werte nicht gespeichert, daher keine unabhängige Neuberechnung der Discrepancy. Keine Neuheit/Prognose oder Kognition. Keine neue DATA/EVID oder menschliche wissenschaftliche Review. Quellen: research/reports/rq-bounded-recurrence-and-a3-20270102/ANSWER-SOURCES.json.",
+      "source_files": [
+        {
+          "path": "research/experiments/EXP-EMP-20260913-A3/054-temporal_state_registered_v1/manifest.json",
+          "sha256": "e5b1b6c5b5c7e97cc1e2e915c4210023a7c2703ea640619af76b343316912ecf"
+        },
+        {
+          "path": "research/experiments/EXP-EMP-20260913-A3/054-temporal_state_registered_v1/receipt.json",
+          "sha256": "730555ea7dbd31daf71238bc9730c004defb297c1b180ca3966afb628202d293"
+        },
+        {
+          "path": "research/experiments/EXP-EMP-20260913-A3/054-temporal_state_registered_v1/selection.json",
+          "sha256": "b2703513b5628fcc73121b43c3570a2ee26c0f1ef434c421bba581f2fdc4387c"
+        },
+        {
+          "path": "research/experiments/EXP-EMP-20260913-A3/054-temporal_state_registered_v1/runs.json.gz",
+          "sha256": "eb3cf00f4cb11ca9cb56eec03a9b300372f8e9a10288aeb0495173985a593df5"
+        },
+        {
+          "path": "research/reports/rq-bounded-recurrence-and-a3-20270102/A3-PING-TEMP-TIME-STDP-RECOUNT-20270102.json",
+          "sha256": "c2a3ba675dcaddae16c3ff4dc8e9b5a4714ad0a6eec3e47a25e28787446a4dc0"
+        }
+      ]
+    },
+    {
+      "rq": "RQ-TIME-001",
+      "file": "questions.yaml",
+      "confidence": "low",
+      "status": "in_progress",
+      "basis": "ai_verified_data_human_review_pending",
+      "answer": "Saubere A3-Tick-Leiter: 12 Messungen, 333.300 Schritte. Median-Laufzeiten bei 100/1.000/10.000/100.000 Ticks 0,000652 / 0,006373 / 0,063947 / 0,637297 s; Durchsatz bei 100.000 rund 156.913 Ticks/s, Rechenformel vollständig nachgerechnet.",
+      "limit": "Nur damaliger kleiner CPU-Test, keine 50-Hz-Großnetz- oder CUDA-Messung; die registrierten Daten erfassen keine Lernaktivität. Teilfrage Lernaktivität bleibt offen. Keine neue DATA/EVID oder menschliche wissenschaftliche Review. Quellen: research/reports/rq-bounded-recurrence-and-a3-20270102/ANSWER-SOURCES.json.",
+      "source_files": [
+        {
+          "path": "research/experiments/EXP-EMP-20260913-A3/055-learning_timescale_registered_v1/manifest.json",
+          "sha256": "3ccffb123ab8bcf33988d2dedcdc3555a4b18800863b96739c5da338349c079f"
+        },
+        {
+          "path": "research/experiments/EXP-EMP-20260913-A3/055-learning_timescale_registered_v1/receipt.json",
+          "sha256": "3e16644d73b288cf24c6d554ec3350abb4ed0670bdc0a6b018fe7cd7321a1122"
+        },
+        {
+          "path": "research/experiments/EXP-EMP-20260913-A3/055-learning_timescale_registered_v1/selection.json",
+          "sha256": "1adb70d64cd89cecc8b21b722dfd3bf44ef4b98bce539b811fce4aa41345f7c4"
+        },
+        {
+          "path": "research/experiments/EXP-EMP-20260913-A3/055-learning_timescale_registered_v1/runs.json.gz",
+          "sha256": "c76a2412b8955c6be45e26e95cee25139a95e0a4b9f79da38593917523670c5e"
+        },
+        {
+          "path": "research/reports/rq-bounded-recurrence-and-a3-20270102/A3-PING-TEMP-TIME-STDP-RECOUNT-20270102.json",
+          "sha256": "c2a3ba675dcaddae16c3ff4dc8e9b5a4714ad0a6eec3e47a25e28787446a4dc0"
+        }
+      ]
+    },
+    {
+      "rq": "RQ-STDP-001",
+      "file": "questions.yaml",
+      "confidence": "medium",
+      "status": "in_progress",
+      "basis": "ai_verified_data_human_review_pending",
+      "answer": "Ja für die isolierte implementierte Paarregel: sauberer R2-Komponentenversuch zu RQ-SNN-004 und direkter sauberer A3-RQ-STDP-001-Explorationslauf. Alle fünf gespiegelten Timing-Paare |LTD| > LTP (A− 0,12, A+ 0,10, gleiche Zeitkonstante 20), simultan null. R2 11 Werte und A3 33 Werte über 3 Seed-Labels exakt per Formel reproduziert.",
+      "limit": "A3 und R2 wiederholen eine deterministische Komponente, null unabhängige Läufe; keine produktive Netzwerklernleistung, keine bestätigende H-STDP-001-A-Adjudikation aus Explorationslauf. Keine neue DATA/EVID oder menschliche wissenschaftliche Review. Quellen: research/reports/rq-bounded-recurrence-and-a3-20270102/ANSWER-SOURCES.json.",
+      "source_files": [
+        {
+          "path": "research/experiments/EXP-SNN004-STDP-ASYM-R2-20260919/analysis/statistics.json",
+          "sha256": "3cd1c68ea65edfe6b9cc97b9797f48dfe7ad3797ef5c2def1e56abf2fa902671"
+        },
+        {
+          "path": "research/experiments/EXP-SNN004-STDP-ASYM-R2-20260919/data/evaluation.json",
+          "sha256": "6e7208800ad9f607c966e6b974f49eb3f26042b3cc6cc09807909fb8697cda4e"
+        },
+        {
+          "path": "research/experiments/EXP-SNN004-STDP-ASYM-R2-20260919/manifest.json",
+          "sha256": "55a6ef353710e20f1c0e070e698675d9369c4f1b87a43c916e4ab98e5928d488"
+        },
+        {
+          "path": "research/reports/rq-bounded-stdp-pair-20270102/STDP-R2-EXISTING-DATA-RECOUNT-20270102.json",
+          "sha256": "ae9de926d4d0324ade8a6cccb3dffc25b859e2cc9fd39fe71713a7c0f1a8be63"
+        },
+        {
+          "path": "research/experiments/EXP-EMP-20260913-A3/046-stdp_pair_timing_registered_v1/manifest.json",
+          "sha256": "ab9a56874f303400feaf3c1b6b65f696af4e5b9c9de960075a333a6078786018"
+        },
+        {
+          "path": "research/experiments/EXP-EMP-20260913-A3/046-stdp_pair_timing_registered_v1/receipt.json",
+          "sha256": "2bfcfd15cb15b5421b716d3d8badae23b413f11d59a9c9b092ed4ede012ea3de"
+        },
+        {
+          "path": "research/experiments/EXP-EMP-20260913-A3/046-stdp_pair_timing_registered_v1/selection.json",
+          "sha256": "d3fb08aff4792304149a58f935e1808d7ef618ac43437d71964bb457c1af78bd"
+        },
+        {
+          "path": "research/experiments/EXP-EMP-20260913-A3/046-stdp_pair_timing_registered_v1/runs.json.gz",
+          "sha256": "6c93e40260876a8d647a40200320532af40e67b2a660c6827a383e4d6bb73c37"
+        },
+        {
+          "path": "research/reports/rq-bounded-recurrence-and-a3-20270102/A3-PING-TEMP-TIME-STDP-RECOUNT-20270102.json",
+          "sha256": "c2a3ba675dcaddae16c3ff4dc8e9b5a4714ad0a6eec3e47a25e28787446a4dc0"
+        }
+      ]
+    },
+    {
+      "rq": "RQ-SNN-004",
+      "file": "questions.yaml",
+      "confidence": "medium",
+      "status": "in_progress",
+      "basis": "ai_verified_data_human_review_pending",
+      "answer": "Isolierte sauber eingefrorene Paar-STDP-Regel: R2 fünf positive Zeitabstände verstärken, fünf negative schwächen, simultan 0; mittlere LTP +0,05573, LTD −0,06688. Zusätzlich produktiver sauberer A3 Reward-STDP-Pfad (3 Seed-Labels): berichteter Mittelwert 0,05→0,51728, 576 native Reward-Updates und 12 Rewards je Lauf; Differenzen nachgerechnet, Zielzelle nach Training aktiv.",
+      "limit": "R2 isolierte deterministic Komponente; A3 nur gespeicherte Mittelwerte/Counter, keine vollständige Gewichtsmatrix oder native Gewichtstrajektorie zur Neuberechnung. 0 tatsächlich ausgeführte Holdout-Episoden, daher kein Leistungs-/Generalisierungsnachweis. Keine neue DATA/EVID oder menschliche wissenschaftliche Review. Quellen: research/reports/rq-bounded-recurrence-and-a3-20270102/ANSWER-SOURCES.json.",
+      "source_files": [
+        {
+          "path": "research/experiments/EXP-SNN004-STDP-ASYM-R2-20260919/analysis/statistics.json",
+          "sha256": "3cd1c68ea65edfe6b9cc97b9797f48dfe7ad3797ef5c2def1e56abf2fa902671"
+        },
+        {
+          "path": "research/experiments/EXP-SNN004-STDP-ASYM-R2-20260919/data/evaluation.json",
+          "sha256": "6e7208800ad9f607c966e6b974f49eb3f26042b3cc6cc09807909fb8697cda4e"
+        },
+        {
+          "path": "research/experiments/EXP-SNN004-STDP-ASYM-R2-20260919/manifest.json",
+          "sha256": "55a6ef353710e20f1c0e070e698675d9369c4f1b87a43c916e4ab98e5928d488"
+        },
+        {
+          "path": "research/reports/rq-bounded-stdp-pair-20270102/STDP-R2-EXISTING-DATA-RECOUNT-20270102.json",
+          "sha256": "ae9de926d4d0324ade8a6cccb3dffc25b859e2cc9fd39fe71713a7c0f1a8be63"
+        },
+        {
+          "path": "research/experiments/EXP-EMP-20260913-A3/044-stdp_weight_matrix_v1/manifest.json",
+          "sha256": "e05e7984a950792e218635b9512567c92320b94f59c66efca2db15dbbce9c15a"
+        },
+        {
+          "path": "research/experiments/EXP-EMP-20260913-A3/044-stdp_weight_matrix_v1/receipt.json",
+          "sha256": "12c7d0589e9e18fa0017e505e585d6c19d919dd7f6b7c735d1668c3650fbdb99"
+        },
+        {
+          "path": "research/experiments/EXP-EMP-20260913-A3/044-stdp_weight_matrix_v1/selection.json",
+          "sha256": "521aa5e816bb09ccc3083c5e0037ff9205c753facb6b8b75d05f24a1ca87a3df"
+        },
+        {
+          "path": "research/experiments/EXP-EMP-20260913-A3/044-stdp_weight_matrix_v1/runs.json.gz",
+          "sha256": "f5da9eed97370f52aeaa45774df87b9c1676f89c29e485c039aaf92722cb452c"
+        },
+        {
+          "path": "research/reports/rq-bounded-recurrence-and-a3-20270102/A3-PING-TEMP-TIME-STDP-RECOUNT-20270102.json",
+          "sha256": "c2a3ba675dcaddae16c3ff4dc8e9b5a4714ad0a6eec3e47a25e28787446a4dc0"
+        }
+      ]
+    }
+  ],
+  "evidence_promoted": false,
+  "supersedes_bundle": {
+    "path": "research/reports/rq-bounded-stdp-pair-20270102/ANSWER-SOURCES.json",
+    "sha256": "cd39b210713bf0cac9d4d9c7f15fb148c9fdb3cf691f6980833aefb0882179b4"
+  }
+}

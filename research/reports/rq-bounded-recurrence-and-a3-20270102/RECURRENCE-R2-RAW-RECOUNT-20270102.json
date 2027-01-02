@@ -1,0 +1,136 @@
+{
+  "classification": "EXISTING_RAW_SPIKE_RECOUNT_NOT_NEW_DATA_OR_EVID",
+  "results": [
+    {
+      "id": "EXP-S1-REC-CLEAN-R2-20260919",
+      "source_freeze": "e3e2d63ff2ee1b73fbf37f77aebda2993e6b8fa5",
+      "source_hashes_at_frozen_commit": {
+        "src/research/followup_experiments.py": "f670a86f24506db59b8c6aa8f0b405571caad094e7566e099346e5055e51095d",
+        "configs/learning_experiment.yaml": "6f6cd457caf6216c286fee47ef03b529a0b496ed2dd53ee96b85d3b51e7b3a1c",
+        "research/preregistrations/PREREG-REC-001.json": "253a7e455ad0830267b87aa9c2cf113adb3851102c87de14fb4bb97dbee14a3a",
+        "research/preregistrations/PREREG-S1-REC-CLEAN-R2.json": "7134d6aca3e75bbc9f1055521c77e4aeaf06da6f9482c22e632b2139d1afe487",
+        "scripts/run_stage1_recurrence_clean_r2.py": "180597b2d1cf9efe9ac582841f7470db297dec9582efd541248de22c85380a80"
+      },
+      "original_artifact_sha256": {
+        "research/experiments/EXP-S1-REC-CLEAN-R2-20260919/analysis/statistics.json": "f29de34c13c02137856d60509e2ca790dc14ee0b580366ad88622a53221c8da5",
+        "research/experiments/EXP-S1-REC-CLEAN-R2-20260919/data/evaluation.json": "7960945ab9c213eea65d8e7d106f92aca37f7f271d5c5df950a89142942968d1",
+        "research/experiments/EXP-S1-REC-CLEAN-R2-20260919/manifest.json": "88845e9dff9cfc389245cd55e36694a77fef002e42188a6d478d43d03e4f3f28",
+        "research/experiments/EXP-S1-REC-CLEAN-R2-20260919/report.md": "61e620d566e82490aa9618755390fe041e236a218f13305d33c240d750495f03",
+        "research/experiments/EXP-S1-REC-CLEAN-R2-20260919/review_request.json": "95cba0885e93abda9608a58984a40d925dcddda35217e823432bac444e99aac7"
+      },
+      "mode": "map",
+      "runs": 300,
+      "seeds": 20,
+      "ticks_per_run": 256,
+      "native_spikes_recounted": 10780,
+      "metric_fields_verified": 3000,
+      "all_predefined_primary_gates_recounted": true,
+      "aggregate": {
+        "w0_d1": {
+          "immediate_decay": 20
+        },
+        "w0_d2": {
+          "immediate_decay": 20
+        },
+        "w0_d4": {
+          "immediate_decay": 20
+        },
+        "w100_d1": {
+          "transient": 20
+        },
+        "w100_d2": {
+          "transient": 20
+        },
+        "w100_d4": {
+          "transient": 20
+        },
+        "w125_d1": {
+          "transient": 20
+        },
+        "w125_d2": {
+          "persistent_to_window": 20
+        },
+        "w125_d4": {
+          "transient": 20
+        },
+        "w50_d1": {
+          "transient": 20
+        },
+        "w50_d2": {
+          "transient": 20
+        },
+        "w50_d4": {
+          "transient": 20
+        },
+        "w75_d1": {
+          "transient": 20
+        },
+        "w75_d2": {
+          "transient": 20
+        },
+        "w75_d4": {
+          "transient": 20
+        }
+      },
+      "scope": "Finite deterministic three-neuron circuit; no fully reconstructed canonical state or unlogged synaptic events, no extrapolated cognition, memory or independent replication."
+    },
+    {
+      "id": "EXP-REC-002-CLEAN-R2-20260919",
+      "source_freeze": "947e64c757540ca12bbc5eaad012d5a800f05672",
+      "source_hashes_at_frozen_commit": {
+        "src/research/followup_experiments.py": "f670a86f24506db59b8c6aa8f0b405571caad094e7566e099346e5055e51095d",
+        "configs/learning_experiment.yaml": "6f6cd457caf6216c286fee47ef03b529a0b496ed2dd53ee96b85d3b51e7b3a1c",
+        "research/preregistrations/PREREG-REC-002.json": "bf68052d2e8ce5ab2d608aa5b68eaa649c481e613a8375f116dd1f6d8a444f0c",
+        "research/preregistrations/PREREG-REC-002-CLEAN-R2.json": "dd194ea0ca16a9d0ede123c2cf79a0b272e0ec2eabbdb4fd7edd58e46adcbc77",
+        "scripts/run_rec002_clean_r2.py": "55e1bd99a4120d827d01c6ceee6140fe620b24312b6328423d6872484d28e120"
+      },
+      "original_artifact_sha256": {
+        "research/experiments/EXP-REC-002-CLEAN-R2-20260919/analysis/statistics.json": "4c79f9205fe9289e291a952db3f8c0a4ee70e0e256a095914d080d2a62d94299",
+        "research/experiments/EXP-REC-002-CLEAN-R2-20260919/data/evaluation.json": "34a8e2c1d576d52eb817f6ee6c59c674057f855c79c131c176cde7df6ee8ce09",
+        "research/experiments/EXP-REC-002-CLEAN-R2-20260919/manifest.json": "a37afb593f3ec5390942df19aa68581aadfd4ee02f3309e37cc30b16d3dbe2d3",
+        "research/experiments/EXP-REC-002-CLEAN-R2-20260919/report.md": "98e9bd2d0f55237877f2ef9d3624e6eb7f01f94860b35f0b92ea3c1ec28cdbaa",
+        "research/experiments/EXP-REC-002-CLEAN-R2-20260919/review_request.json": "5d2e6ab7a44000d18548d2c04513d5dd55ddb2b96f7796d926886cdc3621fe7d"
+      },
+      "mode": "scale",
+      "runs": 80,
+      "seeds": 20,
+      "ticks_per_run": 256,
+      "native_spikes_recounted": 5660,
+      "metric_fields_verified": 640,
+      "all_predefined_primary_gates_recounted": true,
+      "aggregate": {
+        "loop_delay_1": [
+          [
+            62,
+            10,
+            61
+          ]
+        ],
+        "loop_delay_2": [
+          [
+            252,
+            33,
+            251
+          ]
+        ],
+        "loop_delay_4": [
+          [
+            251,
+            28,
+            250
+          ]
+        ],
+        "loop_delay_8": [
+          [
+            245,
+            20,
+            244
+          ]
+        ]
+      },
+      "scope": "Finite deterministic three-neuron circuit; no fully reconstructed canonical state or unlogged synaptic events, no extrapolated cognition, memory or independent replication."
+    }
+  ],
+  "new_evidence_promoted": false,
+  "human_review_completed": false
+}

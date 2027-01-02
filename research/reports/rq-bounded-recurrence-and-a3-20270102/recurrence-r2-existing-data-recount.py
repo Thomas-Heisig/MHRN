@@ -1,0 +1,34 @@
+from pathlib import Path
+import hashlib,json,subprocess,sys,collections,itertools
+r=Path(sys.argv[1]);q=Path(sys.argv[2]);sha=lambda b:hashlib.sha256(b).hexdigest();j=lambda p:json.loads(p.read_bytes());result=[]
+for id,prereg,parent,runner,mode in [('EXP-S1-REC-CLEAN-R2-20260919','PREREG-S1-REC-CLEAN-R2.json','PREREG-REC-001.json','run_stage1_recurrence_clean_r2.py','map'),('EXP-REC-002-CLEAN-R2-20260919','PREREG-REC-002-CLEAN-R2.json','PREREG-REC-002.json','run_rec002_clean_r2.py','scale')]:
+ folder=r/'research/experiments'/id;m=j(folder/'manifest.json');stats=j(folder/'analysis/statistics.json');data=j(folder/'data/evaluation.json');freeze=m['source_freeze']['commit'];assert m['source_freeze']['dirty_before_execution'] is False and m['human_review_status']=='PENDING' and m['scientific_evidence'] is False
+ ref={};hist={}
+ for line in (folder/'checksums.sha256').read_text(encoding='utf-8').splitlines():
+  h,p=line.split(None,1);f=folder/p;assert sha(f.read_bytes())==h;ref[f.relative_to(r).as_posix()]=h
+ files={'canonical_recurrence_runner':'src/research/followup_experiments.py','config':'configs/learning_experiment.yaml','parent_preregistration':'research/preregistrations/'+parent,'preregistration':'research/preregistrations/'+prereg,'runner_source':'scripts/'+runner}
+ for key,path in files.items():
+  src=subprocess.check_output(['git','-C',str(r),'show',freeze+':'+path]);h=sha(src);assert h==m['artifacts_sha256'][key],(id,key,h,m['artifacts_sha256'][key]);hist[path]=h
+  if key=='preregistration':pr=j(r/path);assert sha((r/path).read_bytes())==h
+ # Manifest artifact hashes and report inputs are exact.
+ assert sha((folder/'data/evaluation.json').read_bytes())==m['artifacts_sha256']['evaluation_data'] and sha((folder/'analysis/statistics.json').read_bytes())==m['artifacts_sha256']['statistics']
+ seeds=pr['seeds'];conds={f'w{w}_d{d}' for w,d in itertools.product((0,50,75,100,125),(1,2,4))} if mode=='map' else {f'loop_delay_{d}' for d in (1,2,4,8)};rows={(x['seed'],x['condition']):x for x in data};assert len(seeds)==20 and len(rows)==len(data)==20*len(conds) and set(rows)==set(itertools.product(seeds,conds));metrics={};spikes_count=0;derived=0
+ for k,x in rows.items():
+  assert x['runtime_error'] is None and x['experiment_id']==id;y=x['metrics'];seq=[(i['tick'],i['neuron_id']) for i in y['spike_sequence']];assert len(seq)==len(set(seq)) and all(type(t) is int and 0<=t<256 and n in (0,1,2) for t,n in seq);assert seq==sorted(seq);output=[t for t,n in seq if n==2];returned=[t for t,n in seq if n==0 and t>0];first=output[0] if output else None;last=output[-1] if output else None;depth=last-first+1 if output else 0;recur=len(returned);cl='persistent_to_window' if last is not None and last>=255 else 'transient' if last is not None and last>2 else 'immediate_decay';computed={'first_response_latency':first,'last_response_latency':last,'propagation_depth':depth,'recurrent_events':recur,'return_latency':returned[0] if returned else None,'activated_neurons':len({n for t,n in seq}),'total_spikes':len(seq),'peak_spike_rate':float(max(collections.Counter(t for t,n in seq).values(),default=0))};assert all(y[k2]==v for k2,v in computed.items()),(id,k,computed,y);derived+=len(computed);spikes_count+=len(seq);assert y['ticks_executed']==y['ticks_requested']==256 and x['state_digest_after']==y['network_state_digest_after'] and x['state_digest_before']==y['network_state_digest_before']
+  if mode=='map':assert y['persistence_class']==cl and y['activity_fraction']==last/256 and x['condition']==f"w{y['recurrent_weight']:g}_d{y['recurrent_delay']}";derived+=2
+  else:assert x['condition']==f"loop_delay_{y['loop_delay_ticks']}"
+  metrics[k]={'last':last,'recurrent':recur,'depth':depth,'class':cl}
+ def sig(s,c):x=metrics[s,c];return (x['last'],x['recurrent'],x['depth'])
+ if mode=='map':
+  per=[]
+  for s in seeds:
+   controls=[metrics[s,c] for c in ('w0_d1','w0_d2','w0_d4')];treats=[metrics[s,c] for c in conds if not c.startswith('w0_')];classes={x['class'] for x in treats};c_last=max(x['last'] for x in controls);t_last=max(x['last'] for x in treats);d_sensitive=any(len({metrics[s,f'w{w}_d{d}']['last'] for d in (1,2,4)})>1 for w in (50,75,100,125));w_sensitive=any(len({metrics[s,f'w{w}_d{d}']['last'] for w in (50,75,100,125)})>1 for d in (1,2,4));per.append({'seed':s,'coverage_complete':True,'control_immediate_decay':all(x['recurrent']==0 and x['class']=='immediate_decay' for x in controls),'has_transient_recurrent_condition':'transient' in classes,'has_persistent_recurrent_condition':'persistent_to_window' in classes,'max_control_last_response_latency':c_last,'max_recurrent_last_response_latency':t_last,'recurrence_extends_response':t_last>c_last,'delay_sensitive':d_sensitive,'weight_sensitive':w_sensitive,'observed_recurrent_classes':sorted(classes)})
+  assert per==stats['analysis']['per_seed'];assert all(all(x[k] for k in ('coverage_complete','control_immediate_decay','has_transient_recurrent_condition','has_persistent_recurrent_condition','recurrence_extends_response','delay_sensitive','weight_sensitive')) for x in per)
+  aggregate={c:dict(collections.Counter(metrics[s,c]['class'] for s in seeds)) for c in sorted(conds)}
+ else:
+  per=[]
+  for s in seeds:
+   cs=sig(s,'loop_delay_1');ts={f'loop_delay_{d}':sig(s,f'loop_delay_{d}') for d in (2,4,8)};per.append({'seed':s,'coverage_complete':True,'control_signature':list(cs),'treatment_signatures':{k:list(v) for k,v in ts.items()},'each_treatment_differs_from_delay1':all(x!=cs for x in ts.values()),'unique_treatment_signature_count':len(set(ts.values())),'at_least_two_treatments_distinct':len(set(ts.values()))>=2})
+  assert per==stats['analysis']['per_seed'];aggregate={c:[list(t) for t in sorted({sig(s,c) for s in seeds})] for c in sorted(conds)};assert aggregate==stats['analysis']['summary']['condition_signatures'];assert all(x['each_treatment_differs_from_delay1'] and x['at_least_two_treatments_distinct'] for x in per)
+ result.append({'id':id,'source_freeze':freeze,'source_hashes_at_frozen_commit':hist,'original_artifact_sha256':ref,'mode':mode,'runs':len(rows),'seeds':len(seeds),'ticks_per_run':256,'native_spikes_recounted':spikes_count,'metric_fields_verified':derived,'all_predefined_primary_gates_recounted':True,'aggregate':aggregate,'scope':'Finite deterministic three-neuron circuit; no fully reconstructed canonical state or unlogged synaptic events, no extrapolated cognition, memory or independent replication.'})
+result={'classification':'EXISTING_RAW_SPIKE_RECOUNT_NOT_NEW_DATA_OR_EVID','results':result,'new_evidence_promoted':False,'human_review_completed':False};out=q/'RECURRENCE-R2-RAW-RECOUNT-20270102.json';out.open('x',encoding='utf-8').write(json.dumps(result,indent=2)+'\n');print(result)

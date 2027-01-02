@@ -92,9 +92,9 @@
   evidence: []
   status: in_progress
   answer:
-    current: 'Im isolierten, sauber eingefrorenen STDP-Paarversuch veränderte die definierte Regel das Einzelgewicht richtungsabhängig: 5/5 positive Pre-vor-Post-Abstände verstärkten, 5/5 negative schwächten, simultan 0. Mittlere LTP +0,05573, LTD −0,06688. Alle 11 gespeicherten Werte exakt per unabhängiger Formel nachgerechnet; 110 deterministische Evaluationen, 0 unabhängige Läufe.'
+    current: 'Isolierte sauber eingefrorene Paar-STDP-Regel: R2 fünf positive Zeitabstände verstärken, fünf negative schwächen, simultan 0; mittlere LTP +0,05573, LTD −0,06688. Zusätzlich produktiver sauberer A3 Reward-STDP-Pfad (3 Seed-Labels): berichteter Mittelwert 0,05→0,51728, 576 native Reward-Updates und 12 Rewards je Lauf; Differenzen nachgerechnet, Zielzelle nach Training aktiv.'
     confidence: medium
-    limitations: 'Isolierte deterministische Komponente, kein produktives Netzwerk, keine nützliche Lernleistung, keine biologischen Aussagen, keine unabhängigen Wiederholungen und keine neue EVID. Frühere Interpretation akzeptiert, Human Review ausdrücklich ausstehend. Keine Aussage zur gesamten produktiven synaptischen Gewichtsmatrix. Quellen: research/reports/rq-bounded-stdp-pair-20270102/ANSWER-SOURCES.json.'
+    limitations: 'R2 isolierte deterministic Komponente; A3 nur gespeicherte Mittelwerte/Counter, keine vollständige Gewichtsmatrix oder native Gewichtstrajektorie zur Neuberechnung. 0 tatsächlich ausgeführte Holdout-Episoden, daher kein Leistungs-/Generalisierungsnachweis. Keine neue DATA/EVID oder menschliche wissenschaftliche Review. Quellen: research/reports/rq-bounded-recurrence-and-a3-20270102/ANSWER-SOURCES.json.'
   created: '2026-08-23'
   updated: '2027-01-02'
 - id: RQ-SNN-005
@@ -124,13 +124,13 @@
   hypotheses:
   - H-PING-001-A
   evidence: []
-  status: open
+  status: in_progress
   answer:
-    current: null
-    confidence: none
-    limitations: null
+    current: 'Ja im sauberen explorativen A3-Dreineuronen-Impulsversuch: 6/6 Replica-Paare (3 Seeds × Rekurrenz an/aus) stimmen in allen gespeicherten Metrics, Spike-Sequenzen und Start-/Endzustandshashes exakt überein. 216 Spikes nachgezählt; an 33 Spikes, letzter Output-Tick 62, aus 3 Spikes, Tick 2.'
+    confidence: medium
+    limitations: 'Interne deterministische Wiederholung unter festem Zustand, keine allgemeine Reproduzierbarkeitsgarantie oder externe Replikation. Keine neue DATA/EVID oder menschliche wissenschaftliche Review. Quellen: research/reports/rq-bounded-recurrence-and-a3-20270102/ANSWER-SOURCES.json.'
   created: '2026-09-03'
-  updated: '2026-09-03'
+  updated: '2027-01-02'
 - id: RQ-TEMP-001
   domain: Temporal State
   question: Wie unterscheiden sich FAST-, MEDIUM- und SLOW-Referenzzustände unter
@@ -140,13 +140,13 @@
   hypotheses:
   - H-TEMP-001-A
   evidence: []
-  status: open
+  status: in_progress
   answer:
-    current: null
-    confidence: none
-    limitations: null
+    current: 'Saubere A3-Exploration: 3 Seeds × 256 Ticks × 3 Horizonte; 2.304 Vergleichsdatensätze, 2.268 gültige Referenzen und 36 erwartete Warmup-Lücken. FAST/MEDIUM/SLOW greifen exakt 2/4/6 Ticks zurück; terminal gespeicherte Discrepancy identisch je Seed: 0,0000328 / 0,0000674 / 0,0001040. Keine Spikes.'
+    confidence: low
+    limitations: 'Zeitbezug, erfasste Vergleichswerte und Verfügbarkeit geprüft; ursprüngliche Frame-Werte nicht gespeichert, daher keine unabhängige Neuberechnung der Discrepancy. Keine Neuheit/Prognose oder Kognition. Keine neue DATA/EVID oder menschliche wissenschaftliche Review. Quellen: research/reports/rq-bounded-recurrence-and-a3-20270102/ANSWER-SOURCES.json.'
   created: '2026-09-03'
-  updated: '2026-09-03'
+  updated: '2027-01-02'
 - id: RQ-TIME-001
   domain: Learning Timescale
   question: Wie verändert sich die messbare Laufzeit und Lernaktivität über die registrierte
@@ -156,13 +156,13 @@
   hypotheses:
   - H-TIME-001-A
   evidence: []
-  status: open
+  status: in_progress
   answer:
-    current: null
-    confidence: none
-    limitations: null
+    current: 'Saubere A3-Tick-Leiter: 12 Messungen, 333.300 Schritte. Median-Laufzeiten bei 100/1.000/10.000/100.000 Ticks 0,000652 / 0,006373 / 0,063947 / 0,637297 s; Durchsatz bei 100.000 rund 156.913 Ticks/s, Rechenformel vollständig nachgerechnet.'
+    confidence: low
+    limitations: 'Nur damaliger kleiner CPU-Test, keine 50-Hz-Großnetz- oder CUDA-Messung; die registrierten Daten erfassen keine Lernaktivität. Teilfrage Lernaktivität bleibt offen. Keine neue DATA/EVID oder menschliche wissenschaftliche Review. Quellen: research/reports/rq-bounded-recurrence-and-a3-20270102/ANSWER-SOURCES.json.'
   created: '2026-09-03'
-  updated: '2026-09-03'
+  updated: '2027-01-02'
 - id: RQ-REG-001
   domain: Regulation
   question: Wie reagieren Drives und funktionale Zustandsgrößen auf nominale, chronische
@@ -192,9 +192,9 @@
   evidence: []
   status: in_progress
   answer:
-    current: 'Ja für die isolierte implementierte Paarregel im R2-Komponentenversuch zu RQ-SNN-004: alle fünf gespiegelten Timing-Paare hatten |LTD| > LTP (A− 0,12, A+ 0,10, gleiche Zeitkonstante 20); simultan keine Änderung. Originaldaten und eingefrorene Quellhashes verifiziert.'
+    current: 'Ja für die isolierte implementierte Paarregel: sauberer R2-Komponentenversuch zu RQ-SNN-004 und direkter sauberer A3-RQ-STDP-001-Explorationslauf. Alle fünf gespiegelten Timing-Paare |LTD| > LTP (A− 0,12, A+ 0,10, gleiche Zeitkonstante 20), simultan null. R2 11 Werte und A3 33 Werte über 3 Seed-Labels exakt per Formel reproduziert.'
     confidence: medium
-    limitations: 'Isolierte deterministische Komponente, kein produktives Netzwerk, keine nützliche Lernleistung, keine biologischen Aussagen, keine unabhängigen Wiederholungen und keine neue EVID. Frühere Interpretation akzeptiert, Human Review ausdrücklich ausstehend. Querverweis auf RQ-SNN-004, keine separate formale Adjudikation von H-STDP-001-A. Quellen: research/reports/rq-bounded-stdp-pair-20270102/ANSWER-SOURCES.json.'
+    limitations: 'A3 und R2 wiederholen eine deterministische Komponente, null unabhängige Läufe; keine produktive Netzwerklernleistung, keine bestätigende H-STDP-001-A-Adjudikation aus Explorationslauf. Keine neue DATA/EVID oder menschliche wissenschaftliche Review. Quellen: research/reports/rq-bounded-recurrence-and-a3-20270102/ANSWER-SOURCES.json.'
   created: '2026-08-23'
   updated: '2027-01-02'
 - id: RQ-STDP-002
@@ -605,14 +605,13 @@
   hypotheses:
   - H-REC-001-A
   evidence: []
-  status: open
+  status: in_progress
   answer:
-    current: null
-    confidence: none
-    limitations: Abgeleitet aus EXP-GEN-0021; persistente Aktivität ist nicht gleichbedeutend
-      mit Gedächtnis oder Kognition.
+    current: 'Im sauber eingefrorenen Dreineuronen-Rekurrenzgitter (20 Seeds, 300 Arme, 256 Ticks) erloschen alle 60 Gewicht-0-Kontrollen sofort. Bei Gewicht 125, Delay 2 persistierten 20/20 bis zum Fensterende; alle 11 übrigen positiven Gewicht/Delay-Kombinationen waren transient. Reproduzierbar aus 10.780 Originalspikes und den Primärkriterien nachgerechnet.'
+    confidence: medium
+    limitations: 'Endliches 256-Tick-Fenster, feste kleine Topologie; keine Aussage über unendliche Persistenz, Gedächtnis, Kognition, Skalierung oder externe Replikation. Keine neue DATA/EVID oder menschliche wissenschaftliche Review. Quellen: research/reports/rq-bounded-recurrence-and-a3-20270102/ANSWER-SOURCES.json.'
   created: '2026-09-05'
-  updated: '2026-09-05'
+  updated: '2027-01-02'
 - id: RQ-GEN-001
   domain: Learning Generalization
   question: Verbessert reward-moduliertes lokales Lernen die Leistung auf Holdout-
@@ -730,14 +729,13 @@
   hypotheses:
   - H-REC-002-A
   evidence: []
-  status: open
+  status: in_progress
   answer:
-    current: null
-    confidence: none
-    limitations: Version 1 operationalisiert zunächst Loop-Delay als kontrollierten
-      Skalierungsparameter.
+    current: 'Bei festem Rekurrenzgewicht 100 und 20 Seeds (80 Arme) ergaben Delays 1/2/4/8 letzte Output-Ticks 62/252/251/245, 10/33/28/20 rückkehrende Quellspikes und Propagationstiefen 61/251/250/244. Alle 20 gepaarten Verzögerungsgitter und Primärkriterien aus 5.660 Originalspikes nachgerechnet.'
+    confidence: medium
+    limitations: 'Dreineuronen-Loop, Delay als Proxy für Struktur; kein Nachweis echter Netzskalierung oder monoton besserer größerer Delays. Keine neue DATA/EVID oder menschliche wissenschaftliche Review. Quellen: research/reports/rq-bounded-recurrence-and-a3-20270102/ANSWER-SOURCES.json.'
   created: '2026-09-05'
-  updated: '2026-09-05'
+  updated: '2027-01-02'
 - id: RQ-LIFE-001
   domain: Lifelong Learning
   question: Bleibt zuvor erworbene Lernleistung bei sequenziellen Aufgaben erhalten
