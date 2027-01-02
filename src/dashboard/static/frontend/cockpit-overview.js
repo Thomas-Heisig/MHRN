@@ -8,6 +8,7 @@ let questions = null;
 let hypotheses = null;
 let lastStatusAt = 0;
 let samples = [];
+let sampleGeneration = null;
 let page = 0;
 const byId = (id) => document.getElementById(id);
 const display = (value) => value === undefined || value === null || value === "" ? UNKNOWN : String(value);
@@ -99,14 +100,21 @@ async function refreshSources() {
   loading=false;
 }
 function renderLive({detail}) {
-  const status=detail?.status;const runtime=status?.runtime;const system=status?.system;const hasRuntime=Boolean(runtime && (runtime.controller_state||runtime.state));
+  const status=detail?.status;const runtime=status?.runtime;const system=status?.system;
+  // Canonical status binds the published snapshot to the native generation.
+  // An explicit null means that connection was not established: no stale samples.
+  const sourceBound=runtime && Object.hasOwn(runtime,"observation_controller_state");
+  const runtimeState=sourceBound?runtime.observation_controller_state:runtime?.controller_state||runtime?.state||status?.status;
+  const hasRuntime=typeof runtimeState==="string"&&runtimeState.length>0&&runtimeState!=="unknown";
+  const generation=runtime?.observation_generation??null;
+  if(generation!==sampleGeneration){samples=[];sampleGeneration=generation;}
   lastStatusAt=status?Date.now():0;text("cockpit-runtime-freshness",status?`Backend-Abruf ${new Date(lastStatusAt).toLocaleTimeString("de-DE")}${hasRuntime?"":" · Runtime unbekannt"}`:UNKNOWN);
-  text("cockpit-runtime-state",hasRuntime?display(runtime.controller_state||runtime.state):UNKNOWN);
-  text("cockpit-tick",hasRuntime?number(system?.tick):UNKNOWN);text("cockpit-neurons",hasRuntime?number(system?.neurons):UNKNOWN);text("cockpit-spikes",hasRuntime?number(system?.spikes_last_tick):UNKNOWN);text("cockpit-hz",hasRuntime?number(runtime.ticks_per_second):UNKNOWN);text("cockpit-dt",hasRuntime?number(runtime.dt_ms):UNKNOWN);text("cockpit-mode",display(detail?.mode?.current_mode));
+  text("cockpit-runtime-state",hasRuntime?display(runtimeState):UNKNOWN);
+  text("cockpit-tick",hasRuntime?number(system?.tick):UNKNOWN);text("cockpit-neurons",hasRuntime?number(system?.neurons):UNKNOWN);text("cockpit-spikes",hasRuntime?number(system?.spikes_last_tick):UNKNOWN);text("cockpit-hz",hasRuntime?number(runtime?.ticks_per_second):UNKNOWN);text("cockpit-dt",hasRuntime?number(runtime?.dt_ms??status?.parameters?.["simulation.dt_ms"]?.value):UNKNOWN);text("cockpit-mode",display(detail?.mode?.current_mode));
   if(hasRuntime&&typeof system?.tick==="number"&&Number.isFinite(system.tick)&&typeof system.spikes_last_tick==="number"&&Number.isFinite(system.spikes_last_tick)){
     if(samples.length&&system.tick<samples[samples.length-1].tick)samples=[];
     if(!samples.length||system.tick!==samples[samples.length-1].tick)samples=[...samples,{tick:system.tick,spikes:system.spikes_last_tick}].slice(-30);
-  }else if(!status){samples=[];}
+  }else {samples=[];}
   const emptyChart=byId("cockpit-chart-empty");if(emptyChart)emptyChart.hidden=samples.length>=2; const chart=byId("cockpit-chart");if(chart){const actualMax=samples.length?Math.max(...samples.map(s=>s.spikes)):null;const max=Math.max(1,actualMax??0);const first=samples[0]?.tick;const span=Math.max(1,(samples[samples.length-1]?.tick||0)-(first||0));chart.querySelector("polyline")?.setAttribute("points",samples.map(s=>`${(s.tick-first)/span*300},${105-(s.spikes/max)*95}`).join(" "));chart.setAttribute("aria-label",samples.length>=2?`${samples.length} beobachtete Punkte, letzte ${samples.at(-1).spikes} Spikes`:"Noch nicht genug beobachtete Messpunkte");text("cockpit-chart-caption",samples.length>=2?`${samples.length} Samples · letzte ${samples.at(-1).spikes} Spikes · Maximum ${actualMax}`:"Noch keine ausreichende Messreihe.");}
   const gate=detail?.gate;const freeze=gate?.source_freeze;const ci=ciPresentation(gate);const current=freeze?.current_commit;const tested=freeze?.tested_commit;
   text("cockpit-gate",display(gate?.release_readiness?.overall));text("cockpit-sha",display(current));text("cockpit-tested-sha",display(tested));
