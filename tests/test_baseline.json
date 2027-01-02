@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "tested_commit": "ff392719725d759e530b97c0e9ff4813fce6b3f7",
+  "tested_commit": "e38058b08e200b86ca40deb0c23bdb4419b92456",
   "tested_tree_digest": "cdf094dae8c5109442238ba5ccee42b3ca2fcd6a83ef2dc2944adc3fd088388e",
   "tree_digest_paths": [
     "src/",
@@ -12,9 +12,9 @@
   "tree_digest_excludes": [
     "tests/test_baseline.json"
   ],
-  "timestamp": "2027-01-01T19:49:48.478024+00:00",
+  "timestamp": "2027-01-02T16:24:16.673316+00:00",
   "python": "3.13.18",
-  "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
+  "platform": "Linux-7.0.0-1021-aws-x86_64-with-glibc2.43",
   "source_unchanged_during_run": true,
   "full_collection": {
     "status": "passed",
@@ -106,14 +106,14 @@
   },
   "node_receipt": {
     "schema_version": 1,
-    "tested_commit": "ff392719725d759e530b97c0e9ff4813fce6b3f7",
+    "tested_commit": "e38058b08e200b86ca40deb0c23bdb4419b92456",
     "tested_tree_digest": "cdf094dae8c5109442238ba5ccee42b3ca2fcd6a83ef2dc2944adc3fd088388e",
     "scope_digest": "7ca9ea12ada7c1f9f52cd3c812773107c2b8384f3b285632be8ba84c43b93282",
     "clean_input": true,
     "source_unchanged_during_run": true,
     "command": "python -m pytest tests/ -q -ra -p scripts.baseline_nodeids --junitxml=<temporary-report>",
     "selection": "complete tests/; no filters or ignored paths",
-    "junit_sha256": "82cc3466395c60f118ea3e684319166e1a3489b2a1bf4ce75e970fb0ace6aeae",
+    "junit_sha256": "5f5e55e8388ec4be692f5a59a9778cde49ae91b1b04ea14d8bb459eee1e350b5",
     "nodes": [
       {
         "node_id": "tests/test_5d_matched_r2.py::test_exhausted_budget_stops_before_spawning",
@@ -14667,7 +14667,7 @@
       }
     ]
   },
-  "node_receipt_sha256": "be71b404d333a81bb587236668cba08971bf42e2d58fd8ba2d8618faf4ee49de",
+  "node_receipt_sha256": "9e8932a680a6e002b25e45662ca878ed151c31b19bb7708d398cbb30dde4057d",
   "source_files": {
     "src/__init__.py": "d4338ff560ef4f0b3c7ef71a523cb7ed096448286b8643966ec94af43b8ffb6e",
     "src/acceleration/__init__.py": "9d5d763130bcdf7508bcc01ca025dd7f25d3f06501a6a6d4b76f52bb0f4eddf2",
