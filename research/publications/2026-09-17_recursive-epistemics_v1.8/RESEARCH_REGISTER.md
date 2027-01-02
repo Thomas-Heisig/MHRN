@@ -5456,7 +5456,7 @@ Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questi
 
 ## RQ-LIFE-001
 
-Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.yaml](../../registry/questions.yaml), JSON-Pointer `/43`.
+Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry/questions.yaml](../../registry/questions.yaml), JSON-Pointer `/43`.
 
 ```json
 {
@@ -5469,14 +5469,14 @@ Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questi
     "H-LIFE-001-A"
   ],
   "evidence": [],
-  "status": "open",
+  "status": "in_progress",
   "answer": {
-    "current": null,
-    "confidence": "none",
-    "limitations": "Der erste Runner ist ein Vorläufer-Screen; echte Catastrophic-Forgetting-Evidenz erfordert ein gemeinsames fortlaufend trainiertes Netzwerk."
+    "current": "Der historische Vorläufer-Screen meldet 60/60 erfolgreiche Aufgabeninstanzen in 20 lokalen Armen, ebenso im gematchten Archiv; gleiche Endgewichtstatistik (Gewichtsspanne 0). Dies beantwortet echte sequenzielle Retention ausdrücklich noch nicht.",
+    "confidence": "low",
+    "limitations": "Dirty Quellen und nur gespeicherte Aggregate; unabhängige Task-Instanzen statt eines gemeinsam forttrainierten Netzes, keine Aussage zum Vergessen oder lebenslangem Lernen. Quellen: research/reports/rq-bounded-four-components-20270102/ANSWER-SOURCES.json."
   },
   "created": "2026-09-05",
-  "updated": "2026-09-05"
+  "updated": "2027-01-02"
 }
 ```
 
@@ -5916,7 +5916,7 @@ Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questi
 
 ## RQ-PERF-001
 
-Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.yaml](../../registry/questions.yaml), JSON-Pointer `/41`.
+Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry/questions.yaml](../../registry/questions.yaml), JSON-Pointer `/41`.
 
 ```json
 {
@@ -5929,14 +5929,14 @@ Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questi
     "H-PERF-001-A"
   ],
   "evidence": [],
-  "status": "open",
+  "status": "in_progress",
   "answer": {
-    "current": null,
-    "confidence": "none",
-    "limitations": "Performanceänderungen mit veränderter numerischer oder zeitlicher Semantik gelten als Protokolländerung."
+    "current": "Im kleinen historischen Subsystemprofil entfielen im Mittel 99,46 % der gemessenen Konstruktions-/Step-/Digest-Zeit auf Core-Steps (98,49–99,71 %). 10 lokale Arme je 10.000 berichtete Ticks; Zeitformeln und 10/10 historische Spikeanzahlen stimmen.",
+    "confidence": "low",
+    "limitations": "Nur gespeicherte Phasenaggregate eines sehr kleinen Netzes und dirty Quellen, keine vollständigen Tickspuren, keine Skalierungs-/Optimierungsparität. Die konkrete Dirty-Cache-Optimierung ist erst ein separater paritätsgetesteter Kandidat ohne gemessenen Durchsatzgewinn. Quellen: research/reports/rq-bounded-four-components-20270102/ANSWER-SOURCES.json."
   },
   "created": "2026-09-05",
-  "updated": "2026-09-05"
+  "updated": "2027-01-02"
 }
 ```
 
@@ -5968,7 +5968,7 @@ Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry
 
 ## RQ-PROFILE-001
 
-Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.behavior_memory.yaml](../../registry/questions.behavior_memory.yaml), JSON-Pointer `/3`.
+Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry/questions.behavior_memory.yaml](../../registry/questions.behavior_memory.yaml), JSON-Pointer `/3`.
 
 ```json
 {
@@ -5981,14 +5981,14 @@ Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questi
     "H-PROFILE-001-A"
   ],
   "evidence": [],
-  "status": "open",
+  "status": "in_progress",
   "answer": {
-    "current": null,
-    "confidence": "none",
-    "limitations": "Profile effects require preregistered controls and must not alter safety or scientific gates."
+    "current": "Im expliziten Profil-Komponenten-Screen unterscheiden sich die Auswahl-Digests: adaptiv 68/120 korrekt, low-exploration 67/120, high 53/120, shuffled 73/120. Adaptiv 120 berichtete Updates; je 3 Seeds. Kein Vorteil gegenüber Shuffle.",
+    "confidence": "low",
+    "limitations": "Dirty Quellstand, nur gespeicherte Armaggregate und Auswahl-Digests, keine einzelnen Entscheidungen/Originalspikes. Deterministische Komponente ohne SNN, keine Persönlichkeit oder Aussage über Bewusstsein; keine externe Replikation. Quellen: research/reports/rq-bounded-four-components-20270102/ANSWER-SOURCES.json."
   },
   "created": "2026-09-10",
-  "updated": "2026-09-10"
+  "updated": "2027-01-02"
 }
 ```
 
@@ -6046,7 +6046,7 @@ Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry
 
 ## RQ-REG-001
 
-Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.yaml](../../registry/questions.yaml), JSON-Pointer `/9`.
+Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry/questions.yaml](../../registry/questions.yaml), JSON-Pointer `/9`.
 
 ```json
 {
@@ -6059,14 +6059,14 @@ Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questi
     "H-REG-001-A"
   ],
   "evidence": [],
-  "status": "open",
+  "status": "in_progress",
   "answer": {
-    "current": null,
-    "confidence": "none",
-    "limitations": null
+    "current": "Nominal: Aktivierung 0, Safety 1, Valenz 1. Chronischer Druck: Aktivierung 0,667, Safety 0, Valenz -1. Unbekannte Telemetrie: alle drei null/nicht verfügbar, Unsicherheit 0,964 statt 0,429. Alle 9 Snapshots lokal/historisch exakt gleich; mittlere Unsicherheit nachgerechnet.",
+    "confidence": "low",
+    "limitations": "Funktionale definierte Telemetriegrößen, keine emotionalen oder neuronalen Erlebenszustände. Dirty Quellen, drei Seeds, statische Komponenten-Snapshots ohne realen geschlossenen SNN-Regulationsnachweis. Quellen: research/reports/rq-bounded-four-components-20270102/ANSWER-SOURCES.json."
   },
   "created": "2026-09-03",
-  "updated": "2026-09-03"
+  "updated": "2027-01-02"
 }
 ```
 
