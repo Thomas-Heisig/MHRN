@@ -93,6 +93,113 @@ _EMBEDDED_KNOWLEDGE: dict[str, str] = {
     ),
 }
 
+
+# Local knowledge is static help, not a claim that retrieved run files were read.
+_EVIDENCE_HELP = {
+    "de": (
+        "DATA sind dokumentierte experimentelle Beobachtungen und Messartefakte mit "
+        "Provenienz; EVID sind erst nach menschlicher Prüfung ausdrücklich akzeptierte "
+        "wissenschaftliche Belege für eine begrenzte Aussage (research/README.md; "
+        "docs/05-quality/RESEARCH_INTEGRITY_GATE.md)."
+    ),
+    "en": (
+        "DATA are documented experimental observations and measurement artifacts with "
+        "provenance; EVID is evidence explicitly accepted after human review for a "
+        "bounded scientific claim (research/README.md; "
+        "docs/05-quality/RESEARCH_INTEGRITY_GATE.md)."
+    ),
+}
+_GERMAN_KNOWLEDGE = {
+    "what is mhrn": "MHRN ist ein Forschungsprojekt für rekurrente spikende neuronale Netze mit expliziter Plastizität, Homöostase und reproduzierbaren Experimenten.",
+    "what is brain-5d": "Brain-5D ist der frühere Projektname. Die Dimensionszahl ist eine experimentelle Variable, keine biologische Aussage.",
+    "firing rate": "Die Feuerrate wird aus der aktuellen Laufzeit berechnet; historische Versuche belegen keinen aktuellen Lauf.",
+    "homeostasis": "Homöostase reguliert neuronale Zustände in Richtung festgelegter Zielwerte. Die Wirkung muss in kontrollierten Versuchen gemessen werden.",
+    "stdp": "STDP ändert synaptische Gewichte anhand relativer Spike-Zeitpunkte. Regel und Parameter gehören zur Laufprovenienz.",
+    "synapse": "Synapsen sind gerichtete Netzwerkverbindungen mit eigenem Zustand, etwa Gewicht und Verzögerung.",
+    "neuron": "MHRN-Neuronen haben je nach Modell Zustände wie Membranpotential, Erholung, Energie, Spikezählung und Regulation.",
+    "experiment": "Experimente werden mit festgelegtem Protokoll und Provenienz dokumentiert. Ein erfolgreicher technischer Lauf wird nicht automatisch zu wissenschaftlicher Evidenz.",
+    "self-organization": "Selbstorganisation umfasst Strukturmechanismen wie Entfernen und Wachstum von Verbindungen. Ihre Wirkung erfordert kontrollierte Versuche.",
+    "dashboard": "Das Dashboard zeigt Zustände und bietet explizite Bedienfunktionen für Laufzeit, Forschung, Dateien, Reviews, Releases und Einstellungen.",
+    "energy": "Energie ist eine explizite Simulationsvariable. Ihre Bedeutung und Wirkung hängen von Modell und Konfiguration ab.",
+    "reward": "Modulatorische Belohnungssignale sind experimentelle Eingaben, keine Berechtigung für den Assistenten, das Netz zu verändern.",
+    "structural plasticity": "Strukturelle Plastizität verändert die Netzwerktopologie nach festgelegten Regeln, mit nachvollziehbarer Provenienz.",
+    "storage": "Checkpoints und Speichermechanismen halten Laufzustände fest. Gespeicherte Daten gelten nicht automatisch als akzeptierte Evidenz.",
+    "tick": "Ein Tick ist der diskrete Simulationsschritt. Ein fortlaufender Tick zeigt Fortschritt auch bei null Spikes an.",
+    "help": "Ich bin der regelbasierte lokale MHRN-Fallback. Ich beantworte grundlegende Fragen, kann aber keine Laufdaten prüfen oder Ergebnisse erfinden.",
+}
+_GERMAN_ALIASES = {
+    "mhrn": "what is mhrn",
+    "brain 5d": "what is brain-5d",
+    "feuerrate": "firing rate",
+    "homöostase": "homeostasis",
+    "homoeostase": "homeostasis",
+    "neuronen": "neuron",
+    "synapsen": "synapse",
+    "experimente": "experiment",
+    "selbstorganisation": "self-organization",
+    "energie": "energy",
+    "belohnung": "reward",
+    "speicher": "storage",
+    "strukturelle plastizität": "structural plasticity",
+    "hilfe": "help",
+}
+_GERMAN_QUESTION_WORDS = frozenset(
+    {
+        "was",
+        "wie",
+        "wo",
+        "warum",
+        "ist",
+        "sind",
+        "der",
+        "die",
+        "das",
+        "ein",
+        "eine",
+        "und",
+        "zwischen",
+        "unterschied",
+        "bedeutet",
+        "erkläre",
+        "bitte",
+        "welche",
+        "welcher",
+        "welches",
+        "antworte",
+        "frage",
+        "satz",
+        "welchen",
+        "wann",
+    }
+)
+
+
+def _user_question(prompt: str) -> str:
+    """Use only the explicit question field of a ResearchChat prompt.
+
+    Never match a keyword in system instructions, conversation history or repository
+    content as if that keyword had been asked by the user.
+    """
+    marker = "\nUser question: "
+    if (
+        "You are the MHRN Research Self-Knowledge Assistant." in prompt
+        and marker in prompt
+    ):
+        return (
+            prompt.split(marker, 1)[1].split("\n\nRepository context:\n", 1)[0].strip()
+        )
+    return prompt.strip()
+
+
+def _question_language(question: str) -> str:
+    words = set(re.findall(r"\b\w+\b", question.lower()))
+    return (
+        "de"
+        if words & _GERMAN_QUESTION_WORDS or re.search(r"[äöüß]", question.lower())
+        else "en"
+    )
+
+
 _STOP_WORDS: set[str] = {
     "der",
     "die",
@@ -268,6 +375,8 @@ class LocalFallbackBackend:
             "vision_enabled": False,
             "tools_enabled": False,
             "network_access": False,
+            "answer_basis": "embedded_help_not_run_data",
+            "uses_retrieved_context": False,
             "authority": "read_only_non_evidentiary",
         }
         return response, metadata
@@ -278,23 +387,49 @@ class LocalFallbackBackend:
         return {"response": text, "assessment": text}, metadata
 
     def _match_response(self, prompt: str) -> tuple[str, dict[str, Any]]:
-        clean = re.sub(r"[^\w\s]", " ", prompt.lower())
+        question = _user_question(prompt)
+        language = _question_language(question)
+        clean = re.sub(r"[^\w\s]", " ", question.lower())
+        tokens = set(clean.split())
+        if "data" in tokens and tokens.intersection({"evid", "evidence", "evidenz"}):
+            return _EVIDENCE_HELP[language], {
+                "method": "knowledge_match",
+                "confidence": 1.0,
+                "keywords": ["DATA", "EVID"],
+                "matched_key": "data-evid-distinction",
+            }
+        if re.search(r"\b(?:EXP|RQ|EVID)-[A-Z0-9-]+\b", question, re.I):
+            answer = (
+                "Der lokale regelbasierte Fallback liest keine konkreten Lauf- oder Registerdaten aus. "
+                "Bitte im Research-Katalog bzw. Experiment-Player den exakten Datensatz prüfen."
+                if language == "de"
+                else "The local rule-based fallback does not inspect specific run or registry records. "
+                "Use the research catalogue or experiment player to verify the exact record."
+            )
+            return answer, {"method": "template", "confidence": 0.0, "keywords": []}
         words = [word for word in clean.split() if len(word) > 2]
         keywords = list(
             dict.fromkeys(word for word in words if word not in _STOP_WORDS)
         )
         if not keywords:
-            return self._greeting_response(), {
+            return self._greeting_response(language), {
                 "method": "greeting",
                 "confidence": 1.0,
                 "keywords": [],
             }
 
-        normalized_prompt = " ".join(words)
-        direct_matches = [key for key in self._knowledge if key in normalized_prompt]
+        normalized_prompt = " ".join(clean.split())
+        aliases = _GERMAN_ALIASES if language == "de" else {}
+        lookup = {**{key: key for key in self._knowledge}, **aliases}
+        direct_matches = [
+            key for key in lookup if f" {key} " in f" {normalized_prompt} "
+        ]
         if direct_matches:
-            direct_best_key = max(direct_matches, key=len)
-            return self._knowledge[direct_best_key], {
+            direct_best_key = lookup[max(direct_matches, key=len)]
+            response = self._knowledge[direct_best_key]
+            if language == "de" and direct_best_key in _GERMAN_KNOWLEDGE:
+                response = _GERMAN_KNOWLEDGE[direct_best_key]
+            return response, {
                 "method": "knowledge_match",
                 "confidence": 1.0,
                 "keywords": keywords[:8],
@@ -313,20 +448,25 @@ class LocalFallbackBackend:
                 best_score = score
 
         if fuzzy_best_key is not None and best_score >= 0.25:
-            return self._knowledge[fuzzy_best_key], {
+            response = self._knowledge[fuzzy_best_key]
+            if language == "de" and fuzzy_best_key in _GERMAN_KNOWLEDGE:
+                response = _GERMAN_KNOWLEDGE[fuzzy_best_key]
+            return response, {
                 "method": "knowledge_match",
                 "confidence": round(best_score, 3),
                 "keywords": keywords[:8],
                 "matched_key": fuzzy_best_key,
             }
 
-        return self._template_response(keywords), {
+        return self._template_response(keywords, language), {
             "method": "template",
             "confidence": round(best_score, 3),
             "keywords": keywords[:8],
         }
 
-    def _greeting_response(self) -> str:
+    def _greeting_response(self, language: str) -> str:
+        if language == "en":
+            return "Hello! I am the local rule-based MHRN fallback; I cannot inspect current run data."
         greetings = (
             "Hallo! Ich bin der lokale MHRN-Fallback. Fragen Sie mich z. B. "
             "nach Neuronen, Synapsen, STDP, Homöostase oder Experimenten.",
@@ -335,7 +475,13 @@ class LocalFallbackBackend:
         )
         return self._rng.choice(greetings)
 
-    def _template_response(self, keywords: list[str]) -> str:
+    def _template_response(self, keywords: list[str], language: str) -> str:
+        if language == "en":
+            return (
+                "The local rule-based fallback has no specific answer to this question. "
+                "It does not inspect live run data or invent experimental results. "
+                "Use the corresponding research or runtime view for verified records."
+            )
         visible = ", ".join(keywords[:6]) if keywords else "keine"
         return (
             "Der lokale Fallback hat dafür keine ausreichend spezifische, "

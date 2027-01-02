@@ -363,3 +363,53 @@ def test_learning_preparation_api_persists_and_approves_guarded_plan(
         assert len(listed["plans"]) == 2
     finally:
         _stop(server, thread)
+
+
+def test_web_search_requires_confirmation_and_never_uses_local_fallback(
+    tmp_path: Path,
+    monkeypatch: Any,
+) -> None:
+    from src.dashboard.server import DashboardRequestHandler
+
+    root = tmp_path / "research"
+    root.mkdir()
+    server, thread, host, port = _start_server(root)
+    queries: list[str] = []
+
+    def search(_handler: DashboardRequestHandler, query: str) -> str:
+        queries.append(query)
+        return "Mock external search result; not evidence."
+
+    monkeypatch.setattr(DashboardRequestHandler, "_search_web", search)
+    server.research_chat_backend = lambda prompt: ("answer", {"provider": "test"})
+    server.research_chat_web_search_enabled = True
+    server.research_chat_settings["provider"] = "ollama"
+    try:
+        request = {"message": "test query", "web_search": True}
+        status, _ = _post(host, port, "/api/research/chat", request)
+        assert status == 400 and queries == []
+        status, _ = _post(
+            host,
+            port,
+            "/api/research/chat",
+            {**request, "web_search_confirmed": True, "images": "invalid"},
+        )
+        assert status == 400 and queries == []
+        server.research_chat_settings["provider"] = "local-fallback"
+        status, _ = _post(
+            host, port, "/api/research/chat", {**request, "web_search_confirmed": True}
+        )
+        assert status == 400 and queries == []
+        server.research_chat_settings["provider"] = "ollama"
+        status, data = _post(
+            host, port, "/api/research/chat", {"message": "local query"}
+        )
+        assert status == 200 and queries == []
+        assert data["metadata"]["retrieval"]["mode"] == "FROZEN_CORPUS"
+        status, data = _post(
+            host, port, "/api/research/chat", {**request, "web_search_confirmed": True}
+        )
+        assert status == 200 and queries == ["test query"]
+        assert data["metadata"]["retrieval"]["mode"] == "LIVE_NETWORK"
+    finally:
+        _stop(server, thread)

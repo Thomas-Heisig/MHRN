@@ -140,6 +140,11 @@ function renderReader(container) {
   const words = countWords(view.content);
   const readMinutes = Math.max(1, Math.ceil(words / 220));
   const isRoot = state.index === 0;
+  const chapterSequence = (Array.isArray(data.chapters) ? data.chapters : [])
+    .filter((chapter) => chapter.kind === "reader" && typeof chapter.path === "string")
+    .map((chapter) => ({ ...chapter, source: chapter.source === "docs" ? "docs" : "research", path: stripResearchPrefix(chapter.path) }));
+  const chapterIndex = chapterSequence.findIndex((chapter) => chapter.source === view.source && chapter.path === view.path);
+  const nextChapter = chapterSequence[chapterIndex + 1];
   const sourceLabel = view.source === "docs" ? "docs" : "research";
   const safeDigest = typeof data.sha256 === "string" ? data.sha256 : "";
   const uiLanguage = getLanguage();
@@ -186,9 +191,10 @@ function renderReader(container) {
 
       <div class="pub-reader-toolbar" aria-label="Lesewerkzeuge">
         <div class="pub-reader-history" aria-label="Dokumentnavigation">
-          <button type="button" class="pub-reader-icon-button" data-pub-action="back" ${state.index <= 0 ? "disabled" : ""} aria-label="Zurück">←</button>
-          <button type="button" class="pub-reader-icon-button" data-pub-action="home" ${isRoot ? "disabled" : ""} aria-label="Zum Publikationsindex">⌂</button>
-          <button type="button" class="pub-reader-icon-button" data-pub-action="forward" ${state.index >= state.views.length - 1 ? "disabled" : ""} aria-label="Vorwärts">→</button>
+          <button type="button" class="pub-reader-icon-button" data-pub-action="back" ${state.index <= 0 ? "disabled" : ""} aria-label="Zurück" title="Im bereits gelesenen Dokumentverlauf zurück">←</button>
+          <button type="button" class="pub-reader-icon-button" data-pub-action="home" aria-label="Zum Publikationsindex" title="Inhaltsverzeichnis des Gesamtmanuskripts öffnen">⌂</button>
+          <button type="button" class="pub-reader-icon-button" data-pub-action="forward" ${state.index >= state.views.length - 1 ? "disabled" : ""} aria-label="Vorwärts" title="Im bereits gelesenen Dokumentverlauf vorwärts">→</button>
+          ${nextChapter ? `<button type="button" class="pub-reader-button" data-pub-reader-link="${escapeHtml(nextChapter.path)}" data-pub-source="${escapeHtml(nextChapter.source)}" title="${escapeHtml(nextChapter.label || basename(nextChapter.path))}">${chapterIndex < 0 ? "Erstes Kapitel" : "Nächstes Kapitel"}</button>` : ""}
         </div>
         <div class="pub-reader-speech" id="pub-reader-speech-mount"></div>
         <div class="pub-reader-location" title="${escapeHtml(`${sourceLabel}/${view.path}`)}">
@@ -370,7 +376,24 @@ async function runReaderAction(container, action) {
   }
   if (action === "back" && state.index > 0) { state.index -= 1; return renderReader(container); }
   if (action === "forward" && state.index < state.views.length - 1) { state.index += 1; return renderReader(container); }
-  if (action === "home" && state.index !== 0) { state.index = 0; return renderReader(container); }
+  if (action === "home") {
+    if (state.index !== 0) { state.index = 0; renderReader(container); }
+    requestAnimationFrame(() => {
+      const heading = container.querySelector('[data-pub-slug="inhaltsverzeichnis"], [data-pub-slug="table-of-contents"]');
+      if (heading) {
+        scrollToPublicationAnchor(container, heading.dataset.pubSlug);
+      } else {
+        const toc = container.querySelector(".pub-reader-toc");
+        toc?.scrollIntoView({ block: "start" });
+        toc?.querySelector("a, button")?.focus({ preventScroll: true });
+      }
+    });
+    return;
+  }
+  if (action === "simple-overview") {
+    window.MHRNWorkspaceArchitecture?.selectRoute?.("publication", "overview");
+    return;
+  }
   if (action === "open-file") {
     const view = state.views[state.index];
     return openInFileViewer(view.source, view.path);

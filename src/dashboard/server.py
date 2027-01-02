@@ -4485,11 +4485,23 @@ class DashboardRequestHandler(BaseHTTPRequestHandler):
         docs = self.dashboard_server.docs_source or create_docs_source(
             _DEFAULT_DOCS_ROOT
         )
-        web_context = ""
-        if body.get("web_search") is True:
+        # No external request before explicit per-message approval and validation.
+        is_fallback = (
+            self.dashboard_server.research_chat_settings.get("provider")
+            == "local-fallback"
+        )
+        wants_web = body.get("web_search") is True
+        if wants_web:
+            if body.get("web_search_confirmed") is not True:
+                raise InvalidRequestError(
+                    "External web search requires explicit per-message confirmation."
+                )
+            if is_fallback:
+                raise InvalidRequestError(
+                    "The local fallback cannot use web results. No query was sent."
+                )
             if not self.dashboard_server.research_chat_web_search_enabled:
                 raise InvalidRequestError("Web search is disabled in chat settings.")
-            web_context = self._search_web(message)
         conversation_context = body.get("conversation_context", "")
         if (
             not isinstance(conversation_context, str)
@@ -4559,10 +4571,7 @@ class DashboardRequestHandler(BaseHTTPRequestHandler):
 
             request_backend = chat_backend_from_text_backend(_ollama_generate)
         # Reduziere Kontext für Fallback-Backend (sowieso kein LLM-Kontext nötig)
-        is_fallback = (
-            self.dashboard_server.research_chat_settings.get("provider")
-            == "local-fallback"
-        )
+        web_context = self._search_web(message) if wants_web else ""
         effective_context_chars = (
             min(context_chars, 8000) if is_fallback else context_chars
         )

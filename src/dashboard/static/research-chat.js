@@ -59,9 +59,24 @@ export function initResearchChat() {
   const imageInput = document.getElementById('chat-image-input');
   if (!form || !input || !log || !modal || !toggle || !close || !roomList || !newRoom || !childRoom || !archivedToggle || !settingsToggle || !settings || !settingsRefresh || !settingsSave || !promptGenerate || !settingsReset || !copilotLogin || !webSearch || !imageInput || !responseMode || !settingsBack || !chatView) return;
   const state = loadState();
-  // Initialize webSearch from persisted state; default to true if never set
-  if (state.webSearchEnabled === undefined) state.webSearchEnabled = true;
-  webSearch.checked = state.webSearchEnabled === true;
+  // Web search is opt-in for one message only, never persisted across sessions.
+  webSearch.checked = false;
+  webSearch.disabled = true;
+  const privacyHint = document.getElementById('chat-web-privacy');
+  function updateWebAvailability(payload) {
+    const enabled = payload?.web_search_enabled === true && payload?.provider !== 'local-fallback';
+    webSearch.disabled = !enabled;
+    if (!enabled) webSearch.checked = false;
+    if (privacyHint) privacyHint.textContent = enabled
+      ? 'Standard: lokal ohne Webzugriff; externe Websuche nur nach Bestätigung für diese Frage.'
+      : 'Lokal ohne Webzugriff. Externe Websuche ist für den gewählten Anbieter nicht verfügbar.';
+  }
+  async function refreshWebAvailability() {
+    try {
+      const response = await fetch('/api/research/chat/settings', {cache: 'no-store'});
+      updateWebAvailability(response.ok ? await response.json() : null);
+    } catch (_) { updateWebAvailability(null); }
+  }
 
   // ── View switching: chat vs settings ──
   function showChatView() {
@@ -95,10 +110,11 @@ function renderInteractionTrace(metadata) {
   const retrieval = metadata && metadata.retrieval;
   const model = trace.model_provenance && (trace.model_provenance.model || trace.model_provenance.model_name);
   const parts = [
+    metadata.answer_basis === 'embedded_help_not_run_data' ? 'Regelbasierte Hilfe · keine Laufdatenauswertung' : null,
     trace.exposure,
     trace.causal_effect,
     model,
-    retrieval && retrieval.enabled ? `retrieval ${retrieval.mode} · ${retrieval.source_count} sources` : 'retrieval disabled'
+    metadata.uses_retrieved_context === false ? 'Bereitgestellte Quellen nicht ausgewertet' : (retrieval && retrieval.enabled ? `retrieval ${retrieval.mode} · ${retrieval.source_count} sources` : 'retrieval disabled')
   ].filter(Boolean).map((value) => escapeChat(String(value)));
   return parts.length ? `<small class="chat-trace">AI trace · ${parts.join(' · ')}</small>` : '';
 }
@@ -134,6 +150,9 @@ function renderInteractionTrace(metadata) {
 
   function open() {
     modal.hidden = false;
+    webSearch.checked = false;
+    webSearch.disabled = true;
+    void refreshWebAvailability();
     toggle.setAttribute('aria-expanded', 'true');
     input.focus();
   }
@@ -211,6 +230,7 @@ function renderInteractionTrace(metadata) {
       ]);
       if (!settingsResp.ok) throw new Error(`Settings HTTP ${settingsResp.status}`);
       const payload = await settingsResp.json();
+      updateWebAvailability(payload);
       const providers = providersResp.ok ? await providersResp.json() : { providers: [], models: [] };
       document.getElementById('chat-setting-provider').value = payload.provider || '';
       const modelSelect = document.getElementById('chat-setting-model');
@@ -308,15 +328,17 @@ function renderInteractionTrace(metadata) {
       setTimeout(() => { settingsSave.textContent = '💾 Settings speichern'; }, 2000);
     }
   });
-  webSearch.addEventListener('change', () => {
-    state.webSearchEnabled = webSearch.checked;
-    saveState(state);
-  });
 
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
     const message = input.value.trim();
     if (!message) return;
+    const useWeb = !webSearch.disabled && webSearch.checked === true;
+    if (useWeb && !window.confirm('Diese einzelne Frage wird als Suchanfrage an api.duckduckgo.com gesendet. Chatverlauf, Dateien und Bilder werden nicht an die Websuche gesendet. Jetzt externe Websuche erlauben?')) {
+      webSearch.checked = false;
+      return;
+    }
+    webSearch.checked = false;
     const room = activeRoom();
     room.messages.push({ role: 'user', content: message });
     if (room.messages.length === 1) room.title = message.slice(0, 32);
@@ -326,7 +348,7 @@ function renderInteractionTrace(metadata) {
     try {
       const images = await Promise.all([...imageInput.files].slice(0, 4).map((file) => new Promise((resolve, reject) => { const reader = new FileReader(); reader.onload = () => resolve(String(reader.result).split(',')[1]); reader.onerror = reject; reader.readAsDataURL(file); })));
       log.insertAdjacentHTML('beforeend', '<div class="chat-message waiting" id="chat-waiting"><strong>MHRN</strong><p>Antwort wird im lokalen Provider verarbeitet …</p><span class="chat-waiting-dots"></span></div>');
-      const response = await fetch('/api/research/chat', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({message, images, response_mode: responseMode.value, web_search: webSearch.checked, conversation_context: hierarchyContext(room)}) });
+      const response = await fetch('/api/research/chat', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({message, images, response_mode: responseMode.value, web_search: useWeb, web_search_confirmed: useWeb, conversation_context: hierarchyContext(room)}) });
       const payload = await response.json();
       if (!response.ok) throw new Error(payload.error || `HTTP ${response.status}`);
       document.getElementById('chat-waiting')?.remove();

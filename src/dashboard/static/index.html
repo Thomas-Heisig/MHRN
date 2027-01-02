@@ -987,7 +987,7 @@
                   </select>
                 </label>
                 <label class="chat-tool-btn chat-toggle-label">
-                  <input id="chat-web-search" type="checkbox"> Web
+                  <input id="chat-web-search" type="checkbox" aria-describedby="chat-web-privacy"> Web (einmalig)
                 </label>
                 <label class="chat-tool-btn chat-toggle-label">
                   <input id="chat-image-input" type="file" accept="image/png,image/jpeg,image/webp" multiple> 📷
@@ -996,6 +996,7 @@
                 <button id="chat-speech-output" type="button" class="chat-tool-btn" title="Vorlesen" aria-label="Vorlesen">🔊</button>
                 <button type="submit" class="btn-primary chat-send-btn">Senden</button>
               </div>
+              <small id="chat-web-privacy">Standard: lokal ohne Webzugriff; externe Websuche nur nach Bestätigung für diese Frage.</small>
             </div>
           </form>
         </div>

@@ -86,3 +86,25 @@ def test_publication_reader_shows_title_author_date_and_edition_metadata() -> No
         "pub-reader-catalog-title",
     ):
         assert token in reader
+
+
+def test_reader_initial_index_and_chapter_navigation_are_available() -> None:
+    reader = _read("frontend/modules/publication-reader.js")
+    scholar = _read("frontend/modules/publication-scholar-tools.js")
+    assert 'data-pub-action="home" aria-label="Zum Publikationsindex"' in reader
+    assert 'data-pub-action="home" ${isRoot ? "disabled"' not in reader
+    assert "Erstes Kapitel" in reader
+    assert "data.chapters" in reader
+    assert 'data-pub-action="simple-overview"' in scholar
+    assert "keine geprüfte Fassung" in scholar
+    assert 'selectRoute?.("publication", "overview")' in reader
+
+
+def test_chat_web_option_is_unchecked_and_requires_per_message_consent() -> None:
+    chat = _read("research-chat.js")
+    html = _read("index.html")
+    assert "webSearch.checked = false;" in chat
+    assert "webSearchEnabled = true" not in chat
+    assert "web_search_confirmed: useWeb" in chat
+    assert "window.confirm(" in chat and "api.duckduckgo.com" in chat
+    assert 'aria-describedby="chat-web-privacy"' in html

@@ -296,3 +296,30 @@ def test_observation_stream_writes_and_validates_jsonl(tmp_path: Any) -> None:
     )
     with pytest.raises(ObservationStreamError, match="digest mismatch"):
         stream.read()
+
+
+def test_local_fallback_answers_actual_german_question_not_context_keywords() -> None:
+    from src.research_assistant.chat import chat_backend_from_text_backend
+    from src.research_assistant.local_fallback_backend import LocalFallbackBackend
+
+    fallback = LocalFallbackBackend()
+    chat = ResearchChat(
+        Source({"experiments.md": "Experiment results for some other question."}),
+        Source({}),
+        chat_backend_from_text_backend(fallback.generate_text),
+        response_mode="scientific",
+    )
+    answer, metadata = chat.answer(
+        "UI-Funktionstest (lokal): Was ist der Unterschied zwischen DATA und EVID? Antworte in einem Satz."
+    )
+    assert answer.startswith("DATA sind dokumentierte experimentelle Beobachtungen")
+    assert "menschlicher Prüfung" in answer
+    assert "research/README.md" in answer
+    assert metadata["uses_retrieved_context"] is False
+    assert metadata["answer_basis"] == "embedded_help_not_run_data"
+    assert metadata["network_access"] is False
+    english, _ = chat.answer("What is the difference between DATA and EVIDENCE?")
+    assert english.startswith("DATA are documented experimental observations")
+    unknown, _ = chat.answer("Wie viele Spikes lieferte EXP-UNKNOWN-TEST?")
+    assert "liest keine konkreten Lauf- oder Registerdaten" in unknown
+    assert "Experiment results for some other question" not in unknown

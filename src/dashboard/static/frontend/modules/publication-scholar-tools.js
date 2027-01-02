@@ -65,7 +65,8 @@ function injectModeControls(toolbar, reader) {
   group.innerHTML = `
     <button type="button" class="active" data-pub-width="full" title="Gesamte verfügbare Breite nutzen">Vollbreite</button>
     <button type="button" data-pub-width="focus" title="Kompaktere Lesebreite">Fokus</button>
-    <button type="button" disabled title="${EASY_LANGUAGE_STATUS}">Leichte Sprache · geplant</button>`;
+    <button type="button" data-pub-action="simple-overview">Einfach erklärt</button>
+    <span role="note" title="${EASY_LANGUAGE_STATUS}">Leichte Sprache: geplant (keine geprüfte Fassung)</span>`;
   toolbar.append(group);
   group.addEventListener("click", (event) => {
     const button = event.target.closest("[data-pub-width]");
