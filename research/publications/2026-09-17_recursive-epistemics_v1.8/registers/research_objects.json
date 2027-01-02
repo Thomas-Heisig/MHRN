@@ -5085,7 +5085,7 @@
       "status": "open",
       "source_path": "research/registry/questions.design-20270102.yaml",
       "source_pointer": "/14",
-      "source_sha256": "48cd4af9ff2b4724ed7a17fb9b9a5c089c2ddb5873811a5fee8f4325bc19dd86",
+      "source_sha256": "588ab01811c2c8ef65781607b2d009b35a582088d49122a1afaf1dde77cfc779",
       "source_object": {
         "id": "RQ-BIO-001",
         "domain": "Biophysics",
@@ -5118,7 +5118,7 @@
       "status": "open",
       "source_path": "research/registry/questions.design-20270102.yaml",
       "source_pointer": "/15",
-      "source_sha256": "48cd4af9ff2b4724ed7a17fb9b9a5c089c2ddb5873811a5fee8f4325bc19dd86",
+      "source_sha256": "588ab01811c2c8ef65781607b2d009b35a582088d49122a1afaf1dde77cfc779",
       "source_object": {
         "id": "RQ-BIO-002",
         "domain": "Biophysics",
@@ -5151,7 +5151,7 @@
       "status": "open",
       "source_path": "research/registry/questions.design-20270102.yaml",
       "source_pointer": "/16",
-      "source_sha256": "48cd4af9ff2b4724ed7a17fb9b9a5c089c2ddb5873811a5fee8f4325bc19dd86",
+      "source_sha256": "588ab01811c2c8ef65781607b2d009b35a582088d49122a1afaf1dde77cfc779",
       "source_object": {
         "id": "RQ-BIO-003",
         "domain": "Biophysics",
@@ -5184,7 +5184,7 @@
       "status": "open",
       "source_path": "research/registry/questions.design-20270102.yaml",
       "source_pointer": "/17",
-      "source_sha256": "48cd4af9ff2b4724ed7a17fb9b9a5c089c2ddb5873811a5fee8f4325bc19dd86",
+      "source_sha256": "588ab01811c2c8ef65781607b2d009b35a582088d49122a1afaf1dde77cfc779",
       "source_object": {
         "id": "RQ-BIO-004",
         "domain": "Biophysics",
@@ -5217,7 +5217,7 @@
       "status": "open",
       "source_path": "research/registry/questions.design-20270102.yaml",
       "source_pointer": "/18",
-      "source_sha256": "48cd4af9ff2b4724ed7a17fb9b9a5c089c2ddb5873811a5fee8f4325bc19dd86",
+      "source_sha256": "588ab01811c2c8ef65781607b2d009b35a582088d49122a1afaf1dde77cfc779",
       "source_object": {
         "id": "RQ-BIO-005",
         "domain": "Biophysics",
@@ -5250,7 +5250,7 @@
       "status": "open",
       "source_path": "research/registry/questions.design-20270102.yaml",
       "source_pointer": "/19",
-      "source_sha256": "48cd4af9ff2b4724ed7a17fb9b9a5c089c2ddb5873811a5fee8f4325bc19dd86",
+      "source_sha256": "588ab01811c2c8ef65781607b2d009b35a582088d49122a1afaf1dde77cfc779",
       "source_object": {
         "id": "RQ-BIO-006",
         "domain": "Biophysics",
@@ -5283,7 +5283,7 @@
       "status": "open",
       "source_path": "research/registry/questions.design-20270102.yaml",
       "source_pointer": "/20",
-      "source_sha256": "48cd4af9ff2b4724ed7a17fb9b9a5c089c2ddb5873811a5fee8f4325bc19dd86",
+      "source_sha256": "588ab01811c2c8ef65781607b2d009b35a582088d49122a1afaf1dde77cfc779",
       "source_object": {
         "id": "RQ-BIO-007",
         "domain": "Biophysics",
@@ -7126,7 +7126,7 @@
       "status": "open",
       "source_path": "research/registry/questions.design-20270102.yaml",
       "source_pointer": "/0",
-      "source_sha256": "48cd4af9ff2b4724ed7a17fb9b9a5c089c2ddb5873811a5fee8f4325bc19dd86",
+      "source_sha256": "588ab01811c2c8ef65781607b2d009b35a582088d49122a1afaf1dde77cfc779",
       "source_object": {
         "id": "RQ-FLUT-001",
         "domain": "Fuzzy LUT hierarchy",
@@ -7159,7 +7159,7 @@
       "status": "open",
       "source_path": "research/registry/questions.design-20270102.yaml",
       "source_pointer": "/1",
-      "source_sha256": "48cd4af9ff2b4724ed7a17fb9b9a5c089c2ddb5873811a5fee8f4325bc19dd86",
+      "source_sha256": "588ab01811c2c8ef65781607b2d009b35a582088d49122a1afaf1dde77cfc779",
       "source_object": {
         "id": "RQ-FLUT-002",
         "domain": "Fuzzy LUT hierarchy",
@@ -7189,10 +7189,10 @@
         "IV",
         "XI"
       ],
-      "status": "open",
+      "status": "in_progress",
       "source_path": "research/registry/questions.design-20270102.yaml",
       "source_pointer": "/2",
-      "source_sha256": "48cd4af9ff2b4724ed7a17fb9b9a5c089c2ddb5873811a5fee8f4325bc19dd86",
+      "source_sha256": "588ab01811c2c8ef65781607b2d009b35a582088d49122a1afaf1dde77cfc779",
       "source_object": {
         "id": "RQ-FLUT-003",
         "domain": "Fuzzy LUT hierarchy",
@@ -7201,11 +7201,11 @@
         "literature": [],
         "hypotheses": [],
         "evidence": [],
-        "status": "open",
+        "status": "in_progress",
         "answer": {
-          "current": null,
-          "confidence": "none",
-          "limitations": "Design proposal only; protocol, falsification threshold, analysis and execution remain to be frozen independently."
+          "current": "Teilweise im CPU-Referenzmodell: 8/8 Hierarchie- und 8/8 Konfigurationsfixtures grün. Drei getrennte Beobachtungsepisoden erzeugen ohne vorbereitete Prototypen eine Kategorie und Promotion; Rohjournal geht Verarbeitung voraus, ein blockierter Eintrag kann später ohne zweite Journalzeile verarbeitet werden.",
+          "confidence": "low",
+          "limitations": "Nur kleine fest entworfene Referenztests; kein gemessener Vergleich von Rohspeicher vs Referenz-DAG, Speicherbytes oder SNN-Generalisierung. Prototypen speichern Zentren; keine Behauptung, alle Rohwertkopien beseitigt zu haben. Keine wissenschaftliche DATA/EVID oder menschliche Review. Quellen: research/reports/rq-gate-fuzzy-contracts-bounded-20270102/ANSWER-SOURCES.json."
         },
         "created": "2027-01-02",
         "updated": "2027-01-02"
@@ -7222,10 +7222,10 @@
         "IV",
         "XI"
       ],
-      "status": "open",
+      "status": "in_progress",
       "source_path": "research/registry/questions.design-20270102.yaml",
       "source_pointer": "/3",
-      "source_sha256": "48cd4af9ff2b4724ed7a17fb9b9a5c089c2ddb5873811a5fee8f4325bc19dd86",
+      "source_sha256": "588ab01811c2c8ef65781607b2d009b35a582088d49122a1afaf1dde77cfc779",
       "source_object": {
         "id": "RQ-FLUT-004",
         "domain": "Fuzzy LUT hierarchy",
@@ -7234,11 +7234,11 @@
         "literature": [],
         "hypotheses": [],
         "evidence": [],
-        "status": "open",
+        "status": "in_progress",
         "answer": {
-          "current": null,
-          "confidence": "none",
-          "limitations": "Design proposal only; protocol, falsification threshold, analysis and execution remain to be frozen independently."
+          "current": "Im CPU-Referenzcode technisch möglich: gleichzeitige Coactivation und geordnete Sequenz sind getrennte Bindungen. Wiederholung desselben Ereignisses innerhalb einer Episode reicht nicht; über verschiedene Episoden entstehen Promotionen. Umgekehrte Reihenfolge ist nicht automatisch bekannt.",
+          "confidence": "low",
+          "limitations": "8 Hierarchie- und 8 Konfigurationsfixtures, keine trainierte native SNN-Komposition, keine präregistrierte Heldout-Generalisation oder matched Ablations. Keine Aussage über autonome Begriffsbildung; keine DATA/EVID. Quellen: research/reports/rq-gate-fuzzy-contracts-bounded-20270102/ANSWER-SOURCES.json."
         },
         "created": "2027-01-02",
         "updated": "2027-01-02"
@@ -7258,7 +7258,7 @@
       "status": "open",
       "source_path": "research/registry/questions.design-20270102.yaml",
       "source_pointer": "/4",
-      "source_sha256": "48cd4af9ff2b4724ed7a17fb9b9a5c089c2ddb5873811a5fee8f4325bc19dd86",
+      "source_sha256": "588ab01811c2c8ef65781607b2d009b35a582088d49122a1afaf1dde77cfc779",
       "source_object": {
         "id": "RQ-FLUT-005",
         "domain": "Fuzzy LUT hierarchy",
@@ -7288,10 +7288,10 @@
         "IV",
         "XI"
       ],
-      "status": "open",
+      "status": "in_progress",
       "source_path": "research/registry/questions.design-20270102.yaml",
       "source_pointer": "/5",
-      "source_sha256": "48cd4af9ff2b4724ed7a17fb9b9a5c089c2ddb5873811a5fee8f4325bc19dd86",
+      "source_sha256": "588ab01811c2c8ef65781607b2d009b35a582088d49122a1afaf1dde77cfc779",
       "source_object": {
         "id": "RQ-FLUT-006",
         "domain": "Fuzzy LUT hierarchy",
@@ -7300,11 +7300,11 @@
         "literature": [],
         "hypotheses": [],
         "evidence": [],
-        "status": "open",
+        "status": "in_progress",
         "answer": {
-          "current": null,
-          "confidence": "none",
-          "limitations": "Design proposal only; protocol, falsification threshold, analysis and execution remain to be frozen independently."
+          "current": "Ja als begrenzte Akquisitionssemantik: außerhalb der bekannten Stützen bleibt Recall zunächst unbekannt (nicht Wert Null). Neue Beobachtung wird im Archiv abgelegt und kann eine neue Kategorie erzeugen. Technische Fixtures trennen begrenzte Slope-Extrapolation, Novelty und Rückgabe None.",
+          "confidence": "low",
+          "limitations": "Die weit außerhalb liegende Probe erzeugt ohne Ziel keinen bekannten Wert. Keine empirische Kalibrierung, OOD-Lernstudie oder Aussage über Extrapolationsgenauigkeit. 16 Referenzfixtures, keine DATA/EVID. Quellen: research/reports/rq-gate-fuzzy-contracts-bounded-20270102/ANSWER-SOURCES.json."
         },
         "created": "2027-01-02",
         "updated": "2027-01-02"
@@ -7324,7 +7324,7 @@
       "status": "open",
       "source_path": "research/registry/questions.design-20270102.yaml",
       "source_pointer": "/6",
-      "source_sha256": "48cd4af9ff2b4724ed7a17fb9b9a5c089c2ddb5873811a5fee8f4325bc19dd86",
+      "source_sha256": "588ab01811c2c8ef65781607b2d009b35a582088d49122a1afaf1dde77cfc779",
       "source_object": {
         "id": "RQ-FLUT-007",
         "domain": "Fuzzy LUT hierarchy",
@@ -7357,7 +7357,7 @@
       "status": "open",
       "source_path": "research/registry/questions.design-20270102.yaml",
       "source_pointer": "/7",
-      "source_sha256": "48cd4af9ff2b4724ed7a17fb9b9a5c089c2ddb5873811a5fee8f4325bc19dd86",
+      "source_sha256": "588ab01811c2c8ef65781607b2d009b35a582088d49122a1afaf1dde77cfc779",
       "source_object": {
         "id": "RQ-FLUT-008",
         "domain": "Fuzzy LUT benchmarks",
@@ -7390,7 +7390,7 @@
       "status": "open",
       "source_path": "research/registry/questions.design-20270102.yaml",
       "source_pointer": "/8",
-      "source_sha256": "48cd4af9ff2b4724ed7a17fb9b9a5c089c2ddb5873811a5fee8f4325bc19dd86",
+      "source_sha256": "588ab01811c2c8ef65781607b2d009b35a582088d49122a1afaf1dde77cfc779",
       "source_object": {
         "id": "RQ-FLUT-009",
         "domain": "Fuzzy LUT benchmarks",
@@ -7423,7 +7423,7 @@
       "status": "open",
       "source_path": "research/registry/questions.design-20270102.yaml",
       "source_pointer": "/9",
-      "source_sha256": "48cd4af9ff2b4724ed7a17fb9b9a5c089c2ddb5873811a5fee8f4325bc19dd86",
+      "source_sha256": "588ab01811c2c8ef65781607b2d009b35a582088d49122a1afaf1dde77cfc779",
       "source_object": {
         "id": "RQ-FLUT-010",
         "domain": "Fuzzy LUT benchmarks",
@@ -7456,7 +7456,7 @@
       "status": "open",
       "source_path": "research/registry/questions.design-20270102.yaml",
       "source_pointer": "/10",
-      "source_sha256": "48cd4af9ff2b4724ed7a17fb9b9a5c089c2ddb5873811a5fee8f4325bc19dd86",
+      "source_sha256": "588ab01811c2c8ef65781607b2d009b35a582088d49122a1afaf1dde77cfc779",
       "source_object": {
         "id": "RQ-FLUT-011",
         "domain": "Fuzzy LUT benchmarks",
@@ -7486,10 +7486,10 @@
         "IV",
         "XI"
       ],
-      "status": "open",
+      "status": "in_progress",
       "source_path": "research/registry/questions.design-20270102.yaml",
       "source_pointer": "/11",
-      "source_sha256": "48cd4af9ff2b4724ed7a17fb9b9a5c089c2ddb5873811a5fee8f4325bc19dd86",
+      "source_sha256": "588ab01811c2c8ef65781607b2d009b35a582088d49122a1afaf1dde77cfc779",
       "source_object": {
         "id": "RQ-FLUT-012",
         "domain": "Fuzzy LUT benchmarks",
@@ -7498,11 +7498,11 @@
         "literature": [],
         "hypotheses": [],
         "evidence": [],
-        "status": "open",
+        "status": "in_progress",
         "answer": {
-          "current": null,
-          "confidence": "none",
-          "limitations": "Design proposal only; protocol, falsification threshold, analysis and execution remain to be frozen independently."
+          "current": "Teilweise technisch: Tombstone-Retirement wurde mit negativer Rückmeldung geprüft. Die betroffene Kategorie bleibt identifizierbar, ist nicht mehr aktiv, Recall wird unbekannt; abhängige promotete Coactivation verschwindet aus aktiver Auswahl. Alle fünf Roh-Episoden bleiben archiviert.",
+          "confidence": "low",
+          "limitations": "Ein kleiner konfigurierter CPU-Referenzfall; kein kompletter GC- und Restore-Test aller dynamischen Referenzen, keine Lagerkosten- oder Retentionsmessung. Keine wissenschaftliche DATA/EVID. Quellen: research/reports/rq-gate-fuzzy-contracts-bounded-20270102/ANSWER-SOURCES.json."
         },
         "created": "2027-01-02",
         "updated": "2027-01-02"
@@ -7522,7 +7522,7 @@
       "status": "open",
       "source_path": "research/registry/questions.design-20270102.yaml",
       "source_pointer": "/12",
-      "source_sha256": "48cd4af9ff2b4724ed7a17fb9b9a5c089c2ddb5873811a5fee8f4325bc19dd86",
+      "source_sha256": "588ab01811c2c8ef65781607b2d009b35a582088d49122a1afaf1dde77cfc779",
       "source_object": {
         "id": "RQ-FLUT-013",
         "domain": "Fuzzy LUT benchmarks",
@@ -7555,7 +7555,7 @@
       "status": "open",
       "source_path": "research/registry/questions.design-20270102.yaml",
       "source_pointer": "/13",
-      "source_sha256": "48cd4af9ff2b4724ed7a17fb9b9a5c089c2ddb5873811a5fee8f4325bc19dd86",
+      "source_sha256": "588ab01811c2c8ef65781607b2d009b35a582088d49122a1afaf1dde77cfc779",
       "source_object": {
         "id": "RQ-FLUT-014",
         "domain": "Fuzzy LUT benchmarks",
@@ -7585,10 +7585,10 @@
         "IV",
         "XI"
       ],
-      "status": "open",
+      "status": "in_progress",
       "source_path": "research/registry/questions.design-20270102.yaml",
       "source_pointer": "/21",
-      "source_sha256": "48cd4af9ff2b4724ed7a17fb9b9a5c089c2ddb5873811a5fee8f4325bc19dd86",
+      "source_sha256": "588ab01811c2c8ef65781607b2d009b35a582088d49122a1afaf1dde77cfc779",
       "source_object": {
         "id": "RQ-GATE-001",
         "domain": "Signal gates",
@@ -7597,11 +7597,11 @@
         "literature": [],
         "hypotheses": [],
         "evidence": [],
-        "status": "open",
+        "status": "in_progress",
         "answer": {
-          "current": null,
-          "confidence": "none",
-          "limitations": "Design proposal only; protocol, falsification threshold, analysis and execution remain to be frozen independently."
+          "current": "Im geprüften typisierten CPU-Gate-Referenzgraphen: 5/5 Fixtures grün. Neun verzögerte Abhängigkeitsticks, Ausgabewert zuerst 0, ab Tick 2 Wert 200; Tick 3 inhibitorisches Signal -3. Identischer Re-Run, unmittelbarer Zyklus abgewiesen, Gewicht Null unterdrückt Ausgabe.",
+          "confidence": "low",
+          "limitations": "Begrenzte deterministische Referenzgraphen; noch kein vollständiger Permutationsversuch aller Stufen/Delay-Konfigurationen, native SNN-Lernsemantik oder allgemeiner Kausalbeweis. Engineering, nicht DATA/EVID. Quellen: research/reports/rq-gate-fuzzy-contracts-bounded-20270102/ANSWER-SOURCES.json."
         },
         "created": "2027-01-02",
         "updated": "2027-01-02"
@@ -7621,7 +7621,7 @@
       "status": "open",
       "source_path": "research/registry/questions.design-20270102.yaml",
       "source_pointer": "/22",
-      "source_sha256": "48cd4af9ff2b4724ed7a17fb9b9a5c089c2ddb5873811a5fee8f4325bc19dd86",
+      "source_sha256": "588ab01811c2c8ef65781607b2d009b35a582088d49122a1afaf1dde77cfc779",
       "source_object": {
         "id": "RQ-GATE-002",
         "domain": "Signal gates",
@@ -7651,10 +7651,10 @@
         "IV",
         "XI"
       ],
-      "status": "open",
+      "status": "in_progress",
       "source_path": "research/registry/questions.design-20270102.yaml",
       "source_pointer": "/23",
-      "source_sha256": "48cd4af9ff2b4724ed7a17fb9b9a5c089c2ddb5873811a5fee8f4325bc19dd86",
+      "source_sha256": "588ab01811c2c8ef65781607b2d009b35a582088d49122a1afaf1dde77cfc779",
       "source_object": {
         "id": "RQ-GATE-003",
         "domain": "Signal gates",
@@ -7663,11 +7663,11 @@
         "literature": [],
         "hypotheses": [],
         "evidence": [],
-        "status": "open",
+        "status": "in_progress",
         "answer": {
-          "current": null,
-          "confidence": "none",
-          "limitations": "Design proposal only; protocol, falsification threshold, analysis and execution remain to be frozen independently."
+          "current": "Teilweise: physische RTX 3060, G_ADD binary64 1000/1000; 14/44/110/149/181-Gate-Referenzen je 100 Läufe ×12 Ticks, 597.600 numerische Signalwerte samt Typ-Tags exakt CPU/GPU-gleich. Zusätzlich 4/4 CUDA-Lowering-Fixtures grün.",
+          "confidence": "low",
+          "limitations": "Dies ist ausdrücklich binary64-/Typ-Referenzparität, nicht vollständiger Fixed-point- oder native CUDA-SNN-Checkpoint-/Grid-Barrier-Vertrag. Frühere Fehlversuche erhalten. Keine Performance-/Lernparität, DATA/EVID oder unabhängige externe Replikation. Quellen: research/reports/rq-gate-fuzzy-contracts-bounded-20270102/ANSWER-SOURCES.json."
         },
         "created": "2027-01-02",
         "updated": "2027-01-02"
@@ -7687,7 +7687,7 @@
       "status": "open",
       "source_path": "research/registry/questions.design-20270102.yaml",
       "source_pointer": "/24",
-      "source_sha256": "48cd4af9ff2b4724ed7a17fb9b9a5c089c2ddb5873811a5fee8f4325bc19dd86",
+      "source_sha256": "588ab01811c2c8ef65781607b2d009b35a582088d49122a1afaf1dde77cfc779",
       "source_object": {
         "id": "RQ-GATE-004",
         "domain": "Signal gates",
@@ -10267,7 +10267,7 @@
       "status": "open",
       "source_path": "research/registry/questions.design-20270102.yaml",
       "source_pointer": "/25",
-      "source_sha256": "48cd4af9ff2b4724ed7a17fb9b9a5c089c2ddb5873811a5fee8f4325bc19dd86",
+      "source_sha256": "588ab01811c2c8ef65781607b2d009b35a582088d49122a1afaf1dde77cfc779",
       "source_object": {
         "id": "RQ-TIER-001",
         "domain": "Memory tiers / 50 Hz",
@@ -10300,7 +10300,7 @@
       "status": "in_progress",
       "source_path": "research/registry/questions.design-20270102.yaml",
       "source_pointer": "/26",
-      "source_sha256": "48cd4af9ff2b4724ed7a17fb9b9a5c089c2ddb5873811a5fee8f4325bc19dd86",
+      "source_sha256": "588ab01811c2c8ef65781607b2d009b35a582088d49122a1afaf1dde77cfc779",
       "source_object": {
         "id": "RQ-TIER-002",
         "domain": "Memory tiers / 50 Hz",
@@ -10333,7 +10333,7 @@
       "status": "open",
       "source_path": "research/registry/questions.design-20270102.yaml",
       "source_pointer": "/27",
-      "source_sha256": "48cd4af9ff2b4724ed7a17fb9b9a5c089c2ddb5873811a5fee8f4325bc19dd86",
+      "source_sha256": "588ab01811c2c8ef65781607b2d009b35a582088d49122a1afaf1dde77cfc779",
       "source_object": {
         "id": "RQ-TIER-003",
         "domain": "Memory tiers / 50 Hz",
@@ -10366,7 +10366,7 @@
       "status": "open",
       "source_path": "research/registry/questions.design-20270102.yaml",
       "source_pointer": "/28",
-      "source_sha256": "48cd4af9ff2b4724ed7a17fb9b9a5c089c2ddb5873811a5fee8f4325bc19dd86",
+      "source_sha256": "588ab01811c2c8ef65781607b2d009b35a582088d49122a1afaf1dde77cfc779",
       "source_object": {
         "id": "RQ-TIER-004",
         "domain": "Memory tiers / 50 Hz",
@@ -10399,7 +10399,7 @@
       "status": "open",
       "source_path": "research/registry/questions.design-20270102.yaml",
       "source_pointer": "/29",
-      "source_sha256": "48cd4af9ff2b4724ed7a17fb9b9a5c089c2ddb5873811a5fee8f4325bc19dd86",
+      "source_sha256": "588ab01811c2c8ef65781607b2d009b35a582088d49122a1afaf1dde77cfc779",
       "source_object": {
         "id": "RQ-TIER-005",
         "domain": "Memory tiers / 50 Hz",
