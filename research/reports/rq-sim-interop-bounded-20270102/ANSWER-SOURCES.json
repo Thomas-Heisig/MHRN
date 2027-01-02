@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "kind": "BOUNDED_RQ_ANSWER_SYNTHESIS_NOT_NEW_EVID",
+  "source_commit_before_answers": "12792aac8e6c8355a750129197fd149c6722f6bc",
+  "answers": [
+    {
+      "rq": "RQ-SIM-INTEROP-001",
+      "file": "questions.acceleration.yaml",
+      "confidence": "low",
+      "status": "in_progress",
+      "basis": "ai_verified_data_human_review_pending",
+      "answer": "Ja, begrenzt auf den isolierten CPU-Membranvertrag mit Brian2 2.10.1: 768 gemeinsame Zustände und 120.000 Replay-Übergänge mit identischen Spikeentscheidungen, Fehler < 7e-13 (pre-v). Frei laufend 0/12 Legacy- und 10/12 seeded-Envelopes bestanden; V1 0/3. Keine allgemeine Backend-Gleichwertigkeit.",
+      "limit": "Explizit eingeschränkte Membransemantik, keine rekurrente Netz-, Lern-, CUDA- oder Geschwindigkeitsparität und kein unabhängiger Autor/Peer-Review. 132 Rohdateien und 60 generierte Codebelege hash-verifiziert, 15.000 CSV-Zeilen und 787 Spike-Zeilen rückgeprüft, 60 V2 Vergleichsarme quantitativ neu nachgezählt. Kein neuer Lauf und keine neue EVID. Quellen: research/reports/rq-sim-interop-bounded-20270102/ANSWER-SOURCES.json.",
+      "source_files": [
+        {
+          "path": "research/experiments/EXP-LOCAL-EVAL003-CLI-20270101/001-brian2_single_neuron_v1/manifest.json",
+          "sha256": "51bb53e80973e88b99b593c5fbe859276cef0b6b382fb5359a878a068fd5f528"
+        },
+        {
+          "path": "research/reports/benchmark-exchange-brian2-20270101/manifest.json",
+          "sha256": "cce8c5b755e8ad22d749e5d6ced1f853cb7f249efcc888aa6ccaad57e26bf7c9"
+        },
+        {
+          "path": "research/experiments/EXP-LOCAL-EVAL003-V2-20270101/DATA/raw_index.json",
+          "sha256": "026bd08e645f386d1d4581ea726b6e5a036a1b5fb144b75ad6dbbdc3f0e40b3f"
+        },
+        {
+          "path": "research/experiments/EXP-LOCAL-EVAL003-V2-20270101/analysis/statistics.json",
+          "sha256": "cfdf898288f35f87f8ba94cff20e34f79149fa94dda92f4407d8d533c0ef3515"
+        },
+        {
+          "path": "research/reports/rq-sim-interop-bounded-20270102/RQ-SIM-INTEROP-RECOUNT-20270102.json",
+          "sha256": "69bd343c1944429fd4f6c1888943e3a3493f9c3323810079aeef78a749f1e7ad"
+        }
+      ]
+    }
+  ],
+  "evidence_promoted": false
+}
