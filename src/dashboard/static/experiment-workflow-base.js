@@ -965,7 +965,7 @@ export class ExperimentWorkflowPanel {
       ? seeds.length === expectedSeeds.length && seeds.every((seed, index) => seed === expectedSeeds[index])
       : seeds.length >= minimum;
     const tickChanged = contract.default_ticks != null && ticks !== Number(contract.default_ticks);
-    const eligible = seedOk && !tickChanged && !localAuthorization;
+    const eligible = seedOk && !tickChanged && !localAuthorization && contract.mode === "CONFIRMATORY";
     badge.textContent = localAuthorization ? "LOKALE EINMALFREIGABE AUSSTEHEND" : eligible ? "CONFIRMATORY ELIGIBLE" : "EXPLORATORY ONLY";
     badge.className = `gate-badge ${eligible ? "pass" : "warning"}`;
 

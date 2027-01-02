@@ -653,3 +653,38 @@ def test_local_summary_keeps_ci_and_release_separate() -> None:
         NodeReceipt("stale", "changed", {}), {}, official
     )
     assert stale["passed"] is None and stale["local_gate_a_criteria_passed"] is None
+
+
+def test_local_research_readiness_is_not_release_authority() -> None:
+    local = {
+        "classification": "local_source_bound_qa_not_ci_or_release",
+        "status": "local_verified",
+        "current_tree_matches": True,
+        "required_nodes_total": 110,
+        "required_nodes_passed": 110,
+        "local_gate_a_criteria_total": 22,
+        "local_gate_a_criteria_passed": 22,
+    }
+    b = [{"status": G_PASSED}] * 24
+    c = [{"status": G_PASSED}] * 17
+    result = GateStatusBuilder._research_execution_summary(local, b, c)
+    assert result["ready"] is True
+    assert result["requires_public_release"] is False
+    assert result["protocol_authorization_required"] is True
+    assert result["automatic_evidence_promotion"] is False
+    for changes in (
+        {"current_tree_matches": False},
+        {"status": "stale"},
+        {"required_nodes_total": 0, "required_nodes_passed": 0},
+        {"required_nodes_passed": 109},
+        {"local_gate_a_criteria_total": None},
+        {"local_gate_a_criteria_passed": 21},
+    ):
+        result = GateStatusBuilder._research_execution_summary(
+            {**local, **changes}, b, c
+        )
+        assert result["ready"] is False
+    assert GateStatusBuilder._research_execution_summary(local, [], c)["ready"] is False
+    assert GateStatusBuilder._research_execution_summary(
+        local, b, [{"status": G_PENDING}]
+    )["ready"] is False

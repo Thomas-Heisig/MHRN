@@ -188,6 +188,7 @@ body[data-cockpit="true"] #capability-provenance .commit-pin {background:var(--p
 .cockpit-metric[data-kind="review"] .cockpit-metric-icon {background:var(--amber-wash);color:var(--amber);}
 .cockpit-metric[data-kind="gate"] .cockpit-metric-icon {background:var(--indigo-wash);color:var(--indigo);}
 #cockpit-summary .cockpit-metric h3 {font:720 clamp(1.2rem,1.7vw,1.7rem)/1.15 var(--font-ui);letter-spacing:-.035em;overflow-wrap:anywhere;}
+#cockpit-summary #cockpit-research-ready[data-state="passed"] {color:var(--ev-gate-pass);}
 #cockpit-summary .cockpit-metric dl {font-size:.82rem;gap:8px 12px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);}
 #cockpit-summary .cockpit-metric dd {font:650 .82rem/1.35 var(--font-ui);text-align:right;overflow-wrap:anywhere;}
 #cockpit-summary .cockpit-metric small {font-size:.73rem;line-height:1.45;color:var(--ink-3);}

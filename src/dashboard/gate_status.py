@@ -324,12 +324,20 @@ class GateStatusBuilder:
             "overall": "ready" if release_ready else "not_ready",
             "scientific_gate": overall,
             "ci_status": ci_overall,
+            "scope": "public_release_candidate",
+            "required_for_local_exploration": False,
             "blockers": cast(
                 list[JSONValue],
                 self._release_blockers(overall, ci_overall, deployment_scope_verified),
             ),
         }
         source_freeze = self._source_freeze_diagnostics()
+        local_verification = self._local_verification_summary(
+            local_receipt, source_freeze, gate_a
+        )
+        research_execution = self._research_execution_summary(
+            local_verification, gate_b, gate_c
+        )
 
         return {
             # New canonical sections
@@ -337,9 +345,8 @@ class GateStatusBuilder:
             "ci_status": ci,
             "release_readiness": release_readiness,
             "source_freeze": cast(JSONValue, source_freeze),
-            "local_verification": self._local_verification_summary(
-                local_receipt, source_freeze, gate_a
-            ),
+            "local_verification": local_verification,
+            "research_execution": research_execution,
             # Legacy flat keys kept for backward compatibility
             "overall": overall,
             "gate_a": {"items": cast(JSONValue, gate_a)},
@@ -396,6 +403,47 @@ class GateStatusBuilder:
             ),
             "local_gate_a_criteria_total": len(gate_a),
             "hosted_ci_verified_by_local_receipt": False,
+        }
+
+    @staticmethod
+    def _research_execution_summary(
+        local: dict[str, JSONValue],
+        gate_b: list[dict[str, JSONValue]],
+        gate_c: list[dict[str, JSONValue]],
+    ) -> dict[str, JSONValue]:
+        """Technical readiness of this local research source, not run authority."""
+        nodes = local.get("required_nodes_total")
+        criteria = local.get("local_gate_a_criteria_total")
+        checks = (
+            local.get("classification") == "local_source_bound_qa_not_ci_or_release"
+            and local.get("status") == "local_verified"
+            and local.get("current_tree_matches") is True
+            and type(nodes) is int
+            and nodes > 0
+            and local.get("required_nodes_passed") == nodes
+            and type(criteria) is int
+            and criteria > 0
+            and local.get("local_gate_a_criteria_passed") == criteria
+        )
+        b_passed = sum(i.get("status") == G_PASSED for i in gate_b)
+        c_passed = sum(i.get("status") == G_PASSED for i in gate_c)
+        ready = bool(
+            checks and gate_b and gate_c
+            and b_passed == len(gate_b) and c_passed == len(gate_c)
+        )
+        return {
+            "classification": "local_research_technical_readiness",
+            "ready": ready,
+            "status": "local_ready" if ready else "local_not_ready",
+            "gate_a_passed": local.get("local_gate_a_criteria_passed"),
+            "gate_a_total": criteria,
+            "gate_b_passed": b_passed,
+            "gate_b_total": len(gate_b),
+            "gate_c_passed": c_passed,
+            "gate_c_total": len(gate_c),
+            "requires_public_release": False,
+            "protocol_authorization_required": True,
+            "automatic_evidence_promotion": False,
         }
 
     def _source_freeze_diagnostics(self) -> dict[str, JSONValue]:
