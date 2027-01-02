@@ -147,11 +147,18 @@ class HiddenCircuit:
 
 
 def build_circuit(
-    state: HiddenPolicyState, *, hidden_wiring: Wiring | None = None
+    state: HiddenPolicyState,
+    *,
+    hidden_wiring: Wiring | None = None,
+    sensor_delay: int = 1,
 ) -> HiddenCircuit:
+    if type(sensor_delay) is not int or not 1 <= sensor_delay <= 4:
+        raise ValueError("invalid experimental sensor delay")
     config = Brain5DConfig(
         dimensions=(3, 4, POPULATION, 2, 1),
-        simulation=SimulationConfig(max_delay=2, debug_invariants=True),
+        simulation=SimulationConfig(
+            max_delay=max(2, sensor_delay), debug_invariants=True
+        ),
         neuron=NeuronConfig.isolated_reference(
             "lif-current-v1", lif_tau_m_ms=20.0, refractory_ticks=6
         ),
@@ -186,7 +193,9 @@ def build_circuit(
 
     def connect(pre: int, post: int) -> None:
         weight = next(weights)
-        if not net.connect(pre, post, weight, 1):
+        if not net.connect(
+            pre, post, weight, sensor_delay if len(edges) < HIDDEN_EDGES else 1
+        ):
             raise RuntimeError("native connection was rejected")
         edges.append((pre, post))
 
