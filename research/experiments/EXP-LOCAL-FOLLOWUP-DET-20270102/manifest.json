@@ -1,0 +1,183 @@
+{
+  "ai_exposure": "none",
+  "ai_interactions": [],
+  "ai_protocol": {
+    "bump_reason": "initial registration",
+    "version": 1
+  },
+  "ai_reproducibility": "R0",
+  "artifacts": {
+    "ai_packet": "analysis/ai_packet.json",
+    "ai_packet_digest": "analysis/ai_packet_digest.json",
+    "current_run": "DATA/current_run.json",
+    "data": "DATA/runs_compact.json",
+    "data_index": "DATA/runs_index.json",
+    "preregistration": "preregistrations/operational/catalog_completion_v1.json",
+    "raw_run_index": "DATA/runs_index.json",
+    "report": "report.md",
+    "statistics": "analysis/statistics.json",
+    "workflow": "workflow.json"
+  },
+  "causal_card": {
+    "classification": "PURE",
+    "interaction_ids": [],
+    "roles": []
+  },
+  "causal_taint": "PURE",
+  "config": {
+    "path": "F:\\MHRN\\configs\\learning_experiment.yaml",
+    "sha256": "6f6cd457caf6216c286fee47ef03b529a0b496ed2dd53ee96b85d3b51e7b3a1c"
+  },
+  "created_at": "2027-01-02T15:22:23.047449+00:00",
+  "data_partitions": [],
+  "epistemic_layers": {
+    "data": "DATA artifacts and deterministic statistics are authoritative run outputs",
+    "evid": "not_created; requires semantic validation, clean freeze and human review",
+    "interpretation": "post-hoc AI or human interpretation; never execution input",
+    "ui_state": "operator/dashboard progress only; not a scientific result"
+  },
+  "execution_contract": {
+    "hypothesis_id": "H-SNN-003-A",
+    "protocol": "deterministic_replica_v1",
+    "question_id": "RQ-DET-001",
+    "resolved_runner": "run_ping_v2",
+    "runtime_runner_bytecode_sha256": "081dead496ee9c41f46f4e41462de8cf0c768622675a435f72084e07d48418ca",
+    "runtime_summary_bytecode_sha256": "462bf872a28910b7747790c4aae29f288f6aa5361c27799f0ea52a1fdc09f7a6",
+    "source_runner_bytecode_sha256": "081dead496ee9c41f46f4e41462de8cf0c768622675a435f72084e07d48418ca",
+    "source_runtime_consistency": "MATCH",
+    "source_summary_bytecode_sha256": "462bf872a28910b7747790c4aae29f288f6aa5361c27799f0ea52a1fdc09f7a6",
+    "tick_validation": {
+      "mode": "minimum_per_run",
+      "observed_max": 256,
+      "observed_min": 256,
+      "requested_ticks": 256,
+      "status": "SATISFIED"
+    },
+    "ticks_requested": 256
+  },
+  "execution_semantics": {
+    "automatic_evidence_promotion": false,
+    "claim_scope": "direct_technical_measurement_not_automatic_evidence",
+    "direct_test_of_hypothesis": true,
+    "external_review": "external_review/INTEGRATION.md",
+    "human_assessment": "not_recorded",
+    "kind": "functional_experiment",
+    "scientific_evidence": false,
+    "snn_involved": true
+  },
+  "experiment_id": "EXP-LOCAL-FOLLOWUP-DET-20270102",
+  "experiment_status": "completed",
+  "git": {
+    "branch": "research",
+    "commit": "461a8abc14f4e9c80d9e104cec7c1470b5bb667b",
+    "dirty": false
+  },
+  "hypotheses": [
+    "H-SNN-003-A"
+  ],
+  "network_mode": "OFFLINE",
+  "provenance_digests": {
+    "code": "914e1f9f99a8c9bea0644d7f63dbe18630c74fa070773a08e5809d0d5212cd7d",
+    "config": "6f6cd457caf6216c286fee47ef03b529a0b496ed2dd53ee96b85d3b51e7b3a1c",
+    "data": "d0ad644ba29f0b500a1435eccf9c1e3528bc8659971f40e7feef929d0b6f74c5",
+    "prompt": "dd18e473908e7e75b1717c240bac221729ea38753abfd28b701b37b20d5f5e14"
+  },
+  "research_questions": [
+    "RQ-DET-001"
+  ],
+  "research_run_mode": "EXPLORATORY",
+  "resource_observation": {
+    "attribution": "host_and_dashboard_process_tree_not_experiment_exclusive",
+    "elapsed_seconds": 0.041375900007551536,
+    "experiment_id": "EXP-LOCAL-FOLLOWUP-DET-20270102",
+    "finished_at": "2027-01-02T15:22:23.328671+00:00",
+    "gpu": {
+      "captured_at": null,
+      "devices": null,
+      "provider": "nvidia-smi",
+      "sampled_vram_peak_bytes": {},
+      "scope": "physical_devices_host_wide_not_cuda_usage_proof",
+      "status": "not_sampled"
+    },
+    "gpu_interval_target_seconds": 10.0,
+    "latest": {
+      "captured_at": "2027-01-02T15:22:23.297231+00:00",
+      "dashboard_process_cpu_percent": null,
+      "dashboard_tree_rss_bytes": 322621440,
+      "host_cpu_percent": null,
+      "host_ram_available_bytes": 8829931520,
+      "host_ram_total_bytes": 33460604928,
+      "host_ram_used_bytes": 24630673408
+    },
+    "peak": {
+      "dashboard_tree_rss_bytes": 322621440.0,
+      "host_ram_used_bytes": 24630673408.0
+    },
+    "peak_definition": "maximum_observed_sample_not_absolute_peak",
+    "rss_caveat": "process-tree RSS sum may count shared pages multiple times",
+    "sample_count": 1,
+    "sample_interval_target_seconds": 1.0,
+    "schema_version": 1,
+    "scientific_evidence": false,
+    "source": "psutil + optional nvidia-smi",
+    "started_at": "2027-01-02T15:22:23.287296+00:00",
+    "status": "completed_sampling",
+    "workload": {
+      "measurement_scope": "all_rows_required",
+      "metric_source": "runner_observed_metrics",
+      "neuron_tick_updates": null,
+      "observed_ticks": 3072,
+      "observed_ticks_per_wall_second": 74164.38322103577,
+      "row_count": 12,
+      "synapse_operations": null
+    }
+  },
+  "results": {
+    "protocol": "deterministic_replica_v1",
+    "run_count": 12,
+    "runner": "run_ping_v2",
+    "tick_contract": {
+      "mode": "minimum_per_run",
+      "observed_max": 256,
+      "observed_min": 256,
+      "requested_ticks": 256,
+      "status": "SATISFIED"
+    },
+    "ticks_requested": 256
+  },
+  "runtime": {
+    "duration_seconds": 0.054240700002992526
+  },
+  "runtime_errors": [],
+  "simulation": {
+    "protocol": "deterministic_replica_v1",
+    "seed": 101,
+    "seeds": [
+      101,
+      102,
+      103
+    ],
+    "ticks": 256
+  },
+  "software": {
+    "brain5d_version": "0.7.0a1",
+    "os": "Windows 11",
+    "python": "3.13.14"
+  },
+  "source_freeze_sha": "648ba3cdb74df754cce0f002da784db0269e36e869cdc9da5189de37c2318ce5",
+  "timestamp": "2027-01-02T16:22:23.047441",
+  "validity": {
+    "fatal_error_count": 0,
+    "reason": null,
+    "runtime_error_count": 0,
+    "valid": true
+  },
+  "workflow_submission": {
+    "lineage": null,
+    "protocol": "deterministic_replica_v1",
+    "requested_seeds": "101-103",
+    "requested_ticks": 256,
+    "scientific_evidence": false,
+    "source_freeze_commit": null
+  }
+}
