@@ -1,7 +1,7 @@
 {
   "schema_version": 3,
-  "tested_commit": "3e1cf15615bc459ffd56930cef80d37442d5ae34",
-  "tested_tree_digest": "b10445ea6e535bb6e02e82964e1c2cb7783bbcce1e6d03efe0d5da88384d158f",
+  "tested_commit": "2f2430c2dca64bb7f54702042571275230512237",
+  "tested_tree_digest": "782c5c69971f54974f5bf9896798e1b73e5f6a393631633516996ef730a2bbec",
   "tree_digest_paths": [
     "src/",
     "configs/",
@@ -12,20 +12,20 @@
   "tree_digest_excludes": [
     "tests/test_baseline.json"
   ],
-  "timestamp": "2027-01-02T05:28:46.106480+00:00",
+  "timestamp": "2027-01-02T07:03:09.087058+00:00",
   "python": "3.13.14",
   "platform": "Windows-11-10.0.26300-SP0",
   "source_unchanged_during_run": true,
   "full_collection": {
     "status": "passed",
-    "collected": 3075,
+    "collected": 3082,
     "collection_errors": 0
   },
   "full_suite": {
     "command": "python -m pytest tests/ -q -ra -p scripts.baseline_nodeids --junitxml=<temporary-report>",
     "status": "passed",
     "exit_code": 0,
-    "passed": 3000,
+    "passed": 3007,
     "failed": 0,
     "errors": 0,
     "skipped": 75,
@@ -111,14 +111,14 @@
   },
   "node_receipt": {
     "schema_version": 1,
-    "tested_commit": "3e1cf15615bc459ffd56930cef80d37442d5ae34",
-    "tested_tree_digest": "b10445ea6e535bb6e02e82964e1c2cb7783bbcce1e6d03efe0d5da88384d158f",
-    "scope_digest": "c86be9035712d459e76c3e6203319dfee1ed223a14771b9692c327c21c7243b0",
+    "tested_commit": "2f2430c2dca64bb7f54702042571275230512237",
+    "tested_tree_digest": "782c5c69971f54974f5bf9896798e1b73e5f6a393631633516996ef730a2bbec",
+    "scope_digest": "d7802fd339afb521fc74b77e459967eda2f9c41b408941d1d332b91a63696b62",
     "clean_input": true,
     "source_unchanged_during_run": true,
     "command": "python -m pytest tests/ -q -ra -p scripts.baseline_nodeids --junitxml=<temporary-report>",
     "selection": "complete tests/; no filters or ignored paths",
-    "junit_sha256": "273d30ebe0bcb03657a4ee02b3239aedfb9998a77d1876576eea88b3d529081a",
+    "junit_sha256": "a80392c83b68ba484ee4d2ccc148f41cf28f7efddf6cab16e077977e5d4271e0",
     "nodes": [
       {
         "node_id": "tests/test_5d_matched_r2.py::test_exhausted_budget_stops_before_spawning",
@@ -6677,6 +6677,41 @@
       },
       {
         "node_id": "tests/test_hidden_coincidence_engineering.py::test_single_rail_does_not_activate_coincidence_group",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_hom2_scaling.py::test_hom2_build_native_graph",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_hom2_scaling.py::test_hom2_paired_statistics_known_fixture",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_hom2_scaling.py::test_hom2_protocol_fixed_scale",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_hom3_recurrent.py::test_hom3_build_native_graph",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_hom3_recurrent.py::test_hom3_fixed_recurrence_and_real_delivery_fixture",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_hom3_recurrent.py::test_hom3_paired_statistics_known_fixture",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_hom3_recurrent.py::test_hom3_protocol_fixed_recurrent",
         "outcome": "passed",
         "skip_reason": ""
       },
@@ -15497,7 +15532,7 @@
       }
     ]
   },
-  "node_receipt_sha256": "54d579ea433a6686624228ec4f0669fa1ecfc76813a2d0758e3cb7daaffb1de9",
+  "node_receipt_sha256": "babfbc5f85443ba33e60beb7098461a752fa01e009e91ff3a1cedd106c960956",
   "source_files": {
     "src/__init__.py": "d4338ff560ef4f0b3c7ef71a523cb7ed096448286b8643966ec94af43b8ffb6e",
     "src/acceleration/__init__.py": "9d5d763130bcdf7508bcc01ca025dd7f25d3f06501a6a6d4b76f52bb0f4eddf2",
@@ -15979,6 +16014,10 @@
     "src/research/gen001_v2_plan.py": "9ef8e6741ebe8a32c99187d40a6e604ccac42f06cb521dd7b377a33073363b83",
     "src/research/gen16_confirmation.py": "4030604c825e6851cf1694ea5764f1a4232dc4d6539587d63363534058d35008",
     "src/research/generalization_episode_v2.py": "033611d011b0fe7b2b03952395f7ce1d589da2c929b203b1d59293315baa4ed6",
+    "src/research/hom2_scaling_plan.py": "5eacd755e96e7741460b1826c43389c110ae1db62f01935d4caedeb0bd669241",
+    "src/research/hom2_scaling_runner.py": "94502ea38d49949ef5f9fa412a5aa6d9d880e23e80205d394f499230eb12f4a0",
+    "src/research/hom3_recurrent_plan.py": "45afae150fd62079d49d763d4644377a882c10638905052edf6e51f9b2c0521c",
+    "src/research/hom3_recurrent_runner.py": "c913c03bb14eb39bcbe5fb5539c33b0339f97696d2c633dc47efdbd1be8c84be",
     "src/research/hom_synaptic_scaling_plan.py": "32eb63fe6597b21db65ad7f7e25ae7ce605a5a6caabd1943fbf5cd45c8fe952b",
     "src/research/hom_synaptic_scaling_runner.py": "7f43b88bac6a9ef294a69f55ced323388ba33032bff97919f15d456236d32fb2",
     "src/research/literature_registry.py": "c2a311a9a7d2e8a6660dae24847e77b2d0d8272fe7b26562108e7520480304f5",
@@ -16327,6 +16366,8 @@
     "tests/test_golden_chain.py": "e6beaefb0fb66b6dc6e670b8309a43f7ab91b33641cc3e7baec2f5a61b19acf0",
     "tests/test_heatmap.py": "d6ed96dafc9cde4f7e8612ff57c58786681cfb613dff121117ad3c365a87ce2c",
     "tests/test_hidden_coincidence_engineering.py": "e3b492d02b41e4a1fa44591fd370498bc57acfeed18f278cec0fcf33aedd3414",
+    "tests/test_hom2_scaling.py": "22af673cf65a112f71d1e3ab869a52fb047c0a3e3b72373a0f938e81ea1e3ade",
+    "tests/test_hom3_recurrent.py": "66bb4666099b57cc1e29f169f3aa9161646c1684f2dbf93fd9dbfbceb433168d",
     "tests/test_hom_synaptic_scaling_runner.py": "9d56f4172c1c217459b283c6965e04f7b82c3417d9b4e4da3114086122982073",
     "tests/test_homeostasis_engine.py": "eed0e6c93e4e2920a6a41411c7b5789bc6308ca677ed35e8085d8aa870a25055",
     "tests/test_incremental_storage_hot_path.py": "afcfde8ce16d0d27799d2c4ea0e48685cd5c6513e5e31cca1436204070b500eb",

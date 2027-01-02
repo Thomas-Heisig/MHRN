@@ -1,0 +1,71 @@
+{
+  "classification": "LOCAL_ENGINEERING_NOT_RELEASE",
+  "candidates": {
+    "main": {
+      "base": "9cf521312e8ada73950d803830cd06c57c3efef4",
+      "head": "463816b415a60c3a1927723cf380c35e670fac49",
+      "changed_paths": {
+        "src/research/hom2_scaling_runner.py": "94502ea38d49949ef5f9fa412a5aa6d9d880e23e80205d394f499230eb12f4a0",
+        "tests/test_hom2_scaling.py": "22af673cf65a112f71d1e3ab869a52fb047c0a3e3b72373a0f938e81ea1e3ade",
+        "src/research/hom2_scaling_plan.py": "5eacd755e96e7741460b1826c43389c110ae1db62f01935d4caedeb0bd669241",
+        "docs/08-roadmap/HOM002-NATIVE-SYNAPTIC-SCALING-128-20270102.md": "011d10e218d3bbad022916697cae416470e72580f79637896029d96f9d7637da",
+        "tests/test_hom3_recurrent.py": "66bb4666099b57cc1e29f169f3aa9161646c1684f2dbf93fd9dbfbceb433168d",
+        "docs/08-roadmap/HOM003-NATIVE-RECURRENT-SCALING-128-20270102.md": "d69ba012a4cf07a2536fccb44718ae4495fe6ab9b33e1d97530ec6e09eea85c7",
+        "src/research/hom3_recurrent_plan.py": "45afae150fd62079d49d763d4644377a882c10638905052edf6e51f9b2c0521c",
+        "src/research/hom3_recurrent_runner.py": "c913c03bb14eb39bcbe5fb5539c33b0339f97696d2c633dc47efdbd1be8c84be"
+      },
+      "junit_sha256": "76a3a2cced08a6812d777e45758381ff9c3260d8fc2409ced7569ab1b39f6a27",
+      "tests": {
+        "tests": 3082,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 75
+      },
+      "exact_prior_source_qa": "hom003-local-queue.jsonl",
+      "freeze_sha256": "9a991d54e5ef9cef79e8647ef6694fda53108fc78296f040021def1ebf69b17c"
+    },
+    "develop": {
+      "base": "7682a0750f50411bcecc5113fd640ecc5f7cc160",
+      "head": "8d86cf1b8829f6bcc24aac0a6173f5d8c4c09c3a",
+      "changed_paths": {
+        "src/research/hom2_scaling_runner.py": "94502ea38d49949ef5f9fa412a5aa6d9d880e23e80205d394f499230eb12f4a0",
+        "tests/test_hom2_scaling.py": "22af673cf65a112f71d1e3ab869a52fb047c0a3e3b72373a0f938e81ea1e3ade",
+        "src/research/hom2_scaling_plan.py": "5eacd755e96e7741460b1826c43389c110ae1db62f01935d4caedeb0bd669241",
+        "docs/08-roadmap/HOM002-NATIVE-SYNAPTIC-SCALING-128-20270102.md": "011d10e218d3bbad022916697cae416470e72580f79637896029d96f9d7637da",
+        "tests/test_hom3_recurrent.py": "66bb4666099b57cc1e29f169f3aa9161646c1684f2dbf93fd9dbfbceb433168d",
+        "docs/08-roadmap/HOM003-NATIVE-RECURRENT-SCALING-128-20270102.md": "d69ba012a4cf07a2536fccb44718ae4495fe6ab9b33e1d97530ec6e09eea85c7",
+        "src/research/hom3_recurrent_plan.py": "45afae150fd62079d49d763d4644377a882c10638905052edf6e51f9b2c0521c",
+        "src/research/hom3_recurrent_runner.py": "c913c03bb14eb39bcbe5fb5539c33b0339f97696d2c633dc47efdbd1be8c84be"
+      },
+      "junit_sha256": "2b73db7f6722a949acbb21415ffe8094c680b7552ad8f6ace66405934ac70e46",
+      "tests": {
+        "tests": 3082,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 75
+      }
+    },
+    "research": {
+      "base": "16cac0a0854908a480d8dbd500c8349f6002dc97",
+      "head": "2f2430c2dca64bb7f54702042571275230512237",
+      "changed_paths": {
+        "src/research/hom2_scaling_runner.py": "94502ea38d49949ef5f9fa412a5aa6d9d880e23e80205d394f499230eb12f4a0",
+        "tests/test_hom2_scaling.py": "22af673cf65a112f71d1e3ab869a52fb047c0a3e3b72373a0f938e81ea1e3ade",
+        "src/research/hom2_scaling_plan.py": "5eacd755e96e7741460b1826c43389c110ae1db62f01935d4caedeb0bd669241",
+        "docs/08-roadmap/HOM002-NATIVE-SYNAPTIC-SCALING-128-20270102.md": "011d10e218d3bbad022916697cae416470e72580f79637896029d96f9d7637da",
+        "tests/test_hom3_recurrent.py": "66bb4666099b57cc1e29f169f3aa9161646c1684f2dbf93fd9dbfbceb433168d",
+        "docs/08-roadmap/HOM003-NATIVE-RECURRENT-SCALING-128-20270102.md": "d69ba012a4cf07a2536fccb44718ae4495fe6ab9b33e1d97530ec6e09eea85c7",
+        "src/research/hom3_recurrent_plan.py": "45afae150fd62079d49d763d4644377a882c10638905052edf6e51f9b2c0521c",
+        "src/research/hom3_recurrent_runner.py": "c913c03bb14eb39bcbe5fb5539c33b0339f97696d2c633dc47efdbd1be8c84be"
+      },
+      "junit_sha256": "a80392c83b68ba484ee4d2ccc148f41cf28f7efddf6cab16e077977e5d4271e0",
+      "tests": {
+        "tests": 3082,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 75
+      }
+    }
+  },
+  "all_finished": true
+}

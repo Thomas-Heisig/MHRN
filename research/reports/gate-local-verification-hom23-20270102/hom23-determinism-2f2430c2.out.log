@@ -1,0 +1,24 @@
+============================================================
+Determinism Infrastructure Artifact Generator
+============================================================
+
+Computing source tree digest...
+  tested_tree_digest = 782c5c69971f54974f5bf9896798e1b73e5f6a393631633516996ef730a2bbec
+  scope_digest = dfdf1db2c9479f2f95c59ec75edd88863c7ad91babb78a1520c1467e4e543fa6
+
+Running 8 determinism test files...
+
+  RUN   tests/test_rng_persistence.py ... PASSED
+  RUN   tests/test_iteration_determinism.py ... PASSED
+  RUN   tests/test_structural_determinism.py ... PASSED
+  RUN   tests/test_canonical_state.py ... PASSED
+  RUN   tests/test_checkpoint_v4.py ... PASSED
+  RUN   tests/test_engine_restore.py ... PASSED
+  RUN   tests/test_production_restore.py ... PASSED
+  RUN   tests/test_experiment_validity.py ... PASSED
+
+Artifact written to: C:\Users\T_hei\MHRN-Alpha7-Git-QA-20270101\research-integration-d4f317ce\research\generated\verification\determinism_infrastructure.json
+  status  = verified
+  proofs  = 7/7 passed
+
+✓ All determinism infrastructure tests pass.

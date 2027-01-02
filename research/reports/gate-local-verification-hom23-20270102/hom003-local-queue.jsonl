@@ -1,0 +1,25 @@
+{"stage": "prior-hom002", "status": "passed", "detail": "", "utc": "2027-01-02T06:43:30.465653+00:00"}
+{"stage": "pytest-hom003", "status": "started", "detail": "", "utc": "2027-01-02T06:43:30.571442+00:00"}
+{"stage": "pytest-hom003", "status": "passed", "detail": "", "utc": "2027-01-02T06:48:33.139249+00:00"}
+{"stage": "source-bound-regression", "status": "passed", "detail": "{'tests': 3082, 'errors': 0, 'failures': 0, 'skipped': 75}", "utc": "2027-01-02T06:48:33.613215+00:00"}
+{"stage": "hom003-black", "status": "started", "detail": "", "utc": "2027-01-02T06:48:33.613469+00:00"}
+{"stage": "hom003-black", "status": "passed", "detail": "", "utc": "2027-01-02T06:48:37.339573+00:00"}
+{"stage": "hom003-ruff", "status": "started", "detail": "", "utc": "2027-01-02T06:48:37.339818+00:00"}
+{"stage": "hom003-ruff", "status": "passed", "detail": "", "utc": "2027-01-02T06:48:37.501625+00:00"}
+{"stage": "hom003-mypy", "status": "started", "detail": "", "utc": "2027-01-02T06:48:37.501872+00:00"}
+{"stage": "hom003-mypy", "status": "passed", "detail": "", "utc": "2027-01-02T06:48:39.237737+00:00"}
+{"stage": "hom003-pyright", "status": "started", "detail": "", "utc": "2027-01-02T06:48:39.237975+00:00"}
+{"stage": "hom003-pyright", "status": "passed", "detail": "", "utc": "2027-01-02T06:48:49.075389+00:00"}
+{"stage": "hom003-publication", "status": "started", "detail": "", "utc": "2027-01-02T06:48:49.075611+00:00"}
+{"stage": "hom003-publication", "status": "passed", "detail": "", "utc": "2027-01-02T06:48:50.911940+00:00"}
+{"stage": "hom003-governance", "status": "started", "detail": "", "utc": "2027-01-02T06:48:50.912126+00:00"}
+{"stage": "hom003-governance", "status": "passed", "detail": "", "utc": "2027-01-02T06:48:52.792706+00:00"}
+{"stage": "hom003-freeze", "status": "started", "detail": "", "utc": "2027-01-02T06:48:52.852000+00:00"}
+{"stage": "hom003-freeze", "status": "passed", "detail": "", "utc": "2027-01-02T06:49:02.154173+00:00"}
+{"stage": "frozen", "status": "passed", "detail": "9a991d54e5ef9cef79e8647ef6694fda53108fc78296f040021def1ebf69b17c", "utc": "2027-01-02T06:49:02.241107+00:00"}
+{"stage": "hom003-run", "status": "started", "detail": "", "utc": "2027-01-02T06:49:02.241312+00:00"}
+{"stage": "hom003-run", "status": "passed", "detail": "", "utc": "2027-01-02T06:49:53.169729+00:00"}
+{"stage": "experiment", "status": "complete", "detail": "True", "utc": "2027-01-02T06:49:53.184887+00:00"}
+{"stage": "hom003-independent-recount", "status": "started", "detail": "", "utc": "2027-01-02T06:49:53.185097+00:00"}
+{"stage": "hom003-independent-recount", "status": "passed", "detail": "", "utc": "2027-01-02T06:49:58.369189+00:00"}
+{"stage": "queue", "status": "complete", "detail": "HOM003 native 128-cell recurrent ring and independent raw recount complete; no EVID or release.", "utc": "2027-01-02T06:49:58.369359+00:00"}
