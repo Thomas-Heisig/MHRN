@@ -1955,6 +1955,15 @@
       "citation": "cite_exact_original_source_hashes_and_predeclared_limits",
       "evidence_role": "working_answers_not_new_evidence",
       "rationale": "Bounded V8 or FLUT001 data, prior source bundles retained; no human review or scientific EVID promotion."
+    },
+    "research/reports/evidence-review-queue-v8-flut001-20270102": {
+      "kind": "research_review_dossier",
+      "status": "current_wip",
+      "authority": "source_bound_ai_technical_review_pending_human_review",
+      "mutability": "append_only_new_review_states",
+      "citation": "cite_exact_candidate_freeze_analysis_recount_and_report_hashes",
+      "evidence_role": "data_review_queue_not_evidence",
+      "rationale": "Thirteen exact local review candidates with positive/negative recommendations; no canonical review or evidence created."
     }
   }
 }
