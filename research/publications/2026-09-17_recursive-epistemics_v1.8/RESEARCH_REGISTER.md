@@ -5370,7 +5370,7 @@ Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questi
 
 ## RQ-HOM-001
 
-Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.yaml](../../registry/questions.yaml), JSON-Pointer `/12`.
+Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry/questions.yaml](../../registry/questions.yaml), JSON-Pointer `/12`.
 
 ```json
 {
@@ -5385,14 +5385,14 @@ Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questi
     "H-HOM-001-A"
   ],
   "evidence": [],
-  "status": "open",
+  "status": "in_progress",
   "answer": {
-    "current": null,
-    "confidence": "none",
-    "limitations": null
+    "current": "Ja, im vorab festgelegten kleinen nativen SNN: 12 Seeds, 36 Arme, 64.800 Ticks. Ziel 20 Hz. Mittlerer absoluter Feuerratenfehler Closed-Live 2,369 Hz, fixed-off 10,131 Hz, Open-Yoked 6,057 Hz; 76,62 % bzw. 60,89 % reduziert (beide Holm-p 0,00048828). Alle Primärkriterien und Nichtstummheit erfüllt; unabhängige Rohdatenauszählung exakt.",
+    "confidence": "medium",
+    "limitations": "32 native CPU-Neuronen, 96 erregende Synapsen, drei Phasen je 600 ms, nur der neue explizite experimentelle Skalierungsmechanismus. Kein Reward/STDP, keine intrinsische Homeostase, keine Strukturplastizität. Keine biologische oder allgemeine rekurrente Stabilität, CUDA, extern unabhängige Replikation, menschliche Review oder EVID. Frühere HOM001-Audits bleiben Nichtmessungen. Quellen: research/reports/rq-hom001-bounded-native-scaling-20270102/ANSWER-SOURCES.json."
   },
   "created": "2026-08-23",
-  "updated": "2026-08-23"
+  "updated": "2027-01-02"
 }
 ```
 
