@@ -1,0 +1,13 @@
+{
+  "all_primary_requirements_met": false,
+  "analysis_sha256": "862d85a76ad8e584b70cce346a9251075d5d85e10204cb7426cb71ea7f6fbbf7",
+  "evidence_id": null,
+  "evidence_promoted": false,
+  "experiment_id": "EXP-LOCAL-D01V11-LEARNED-GAIN-20270102",
+  "freeze_sha256": "6628400633fbe3b8de5f3556365e79abf478c57252b1038f27dbe43d7c61c89c",
+  "kind": "LOCAL_EVIDENCE_REVIEW_CANDIDATE_NOT_EVID",
+  "recount_sha256": "f4f32693d7ce5500e73ba572cf4ef95e38bb6346426324ed2360257bf48c95a8",
+  "review_state": "AI_TECHNICAL_VERIFIED_HUMAN_REVIEW_PENDING",
+  "scope": "Learned gain external table 1689/1728 XOR, contrasts met, seed43501 learned/oracle A/B 36/48 violates per-seed threshold. Seed43502 three learned C misses. Negative composite, fixed native engineered readout, no autonomous/native gain learning, CUDA or EVID.",
+  "source_commit": "e587701cc1bcd31dea76168183d70522437cca63"
+}

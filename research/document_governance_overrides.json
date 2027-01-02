@@ -2117,6 +2117,15 @@
       "citation": "cite_primary_sources_and_mapping_sha256",
       "evidence_role": "background_literature_not_mhrn_data_or_evidence",
       "rationale": "Thirty-two newly registered questions receive verified background/comparator links; no experimental or evidence status altered."
+    },
+    "research/reports/d01v11-learned-gain-local-20270102": {
+      "kind": "local_scientific_measurement_archive",
+      "status": "archive",
+      "authority": "source_bound_local_development_data",
+      "mutability": "immutable_originals",
+      "citation": "cite_exact_frozen_protocol_and_original_artifact_hashes",
+      "evidence_role": "data_candidate_not_scientific_evidence",
+      "rationale": "V11 negative composite despite successful contrasts; exact full independent native recount, two-seed retrospective diagnosis, all outcomes preserved; no human review."
     }
   }
 }
