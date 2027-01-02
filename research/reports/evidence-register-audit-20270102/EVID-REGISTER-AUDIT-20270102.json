@@ -1,0 +1,489 @@
+{
+  "classification": "READ_ONLY_EVIDENCE_REGISTER_AUDIT_NOT_NEW_EVID",
+  "source_research_commit": "7c9e1ae4f207b651107c6626c06450b8ce07dc47",
+  "record_count": 19,
+  "human_review_records": 3,
+  "legacy_no_explicit_review_records": 16,
+  "missing_manifest_count": 0,
+  "missing_data_path_records": 0,
+  "no_declared_data_paths": 16,
+  "retired_ids": {
+    "schema_version": 1,
+    "retired_evidence_ids": [
+      {
+        "evidence_id": "EVID-2026-17",
+        "status": "retired",
+        "retired_on": "2026-09-18",
+        "reason": "Withdrawn because the originating EXP-STDP-0001 run had a dirty Git tree and was not eligible for scientific evidence under the current validity contract. The identifier remains reserved and must not be reused.",
+        "source": "research/experiments/EXP-STDP-0001/report.md"
+      }
+    ]
+  },
+  "retired_registry_sha256": "f63f29233d259ae604fe1d7a864d5e30289449ca8d359e5b21dc037b50ba2458",
+  "new_promotion": false,
+  "records": [
+    {
+      "evidence_id": "EVID-2026-01",
+      "evidence_file_sha256": "7dd1460535e9aefa51b250d15fcb0f5e9802bc6a1c9dde5444de792d0788cd6f",
+      "experiment": "EXP-DET-0001",
+      "status_recorded": "supports",
+      "classification": "legacy_record_not_new_review",
+      "evidence_mode": null,
+      "manifest_present": true,
+      "manifest_sha256": "c5f86d81dad075c8d372eda140387927df1833651740193203f6e4ea419545a6",
+      "manifest_git_dirty": true,
+      "human_review_recorded": false,
+      "source_freeze_recorded": false,
+      "independent_authorship": null,
+      "linked_rqs": [],
+      "linked_hypotheses": [],
+      "linked_claims": [],
+      "declared_data_files": [],
+      "limitations": ""
+    },
+    {
+      "evidence_id": "EVID-2026-02",
+      "evidence_file_sha256": "1ca8335e029f37f13157c960704f2c6538552b0829d88b3b6bd4c3dbc899e092",
+      "experiment": "EXP-STOR-0001",
+      "status_recorded": "supports",
+      "classification": "legacy_record_not_new_review",
+      "evidence_mode": null,
+      "manifest_present": true,
+      "manifest_sha256": "cb8b6190e36d3793f72fd2e16a4404e3739508b5ee803cc8ed7929efeb565b40",
+      "manifest_git_dirty": true,
+      "human_review_recorded": false,
+      "source_freeze_recorded": false,
+      "independent_authorship": null,
+      "linked_rqs": [],
+      "linked_hypotheses": [],
+      "linked_claims": [],
+      "declared_data_files": [],
+      "limitations": ""
+    },
+    {
+      "evidence_id": "EVID-2026-03",
+      "evidence_file_sha256": "ac5c2f11635e7e2720c31b7812ea93f49b467af3e83d5fe72ff834bd528dfc1d",
+      "experiment": "EXP-DET-0001",
+      "status_recorded": "supports",
+      "classification": "legacy_record_not_new_review",
+      "evidence_mode": null,
+      "manifest_present": true,
+      "manifest_sha256": "c5f86d81dad075c8d372eda140387927df1833651740193203f6e4ea419545a6",
+      "manifest_git_dirty": true,
+      "human_review_recorded": false,
+      "source_freeze_recorded": false,
+      "independent_authorship": null,
+      "linked_rqs": [],
+      "linked_hypotheses": [
+        "H-SNN-003-A"
+      ],
+      "linked_claims": [
+        "CLAIM-DET-001"
+      ],
+      "declared_data_files": [],
+      "limitations": ""
+    },
+    {
+      "evidence_id": "EVID-2026-04",
+      "evidence_file_sha256": "0af4487cd454d82d042f48e7599c67595f97d92aafb27e5971785b19816d4e72",
+      "experiment": "EXP-STOR-0001",
+      "status_recorded": "supports",
+      "classification": "legacy_record_not_new_review",
+      "evidence_mode": null,
+      "manifest_present": true,
+      "manifest_sha256": "cb8b6190e36d3793f72fd2e16a4404e3739508b5ee803cc8ed7929efeb565b40",
+      "manifest_git_dirty": true,
+      "human_review_recorded": false,
+      "source_freeze_recorded": false,
+      "independent_authorship": null,
+      "linked_rqs": [],
+      "linked_hypotheses": [
+        "H-STOR-001-A"
+      ],
+      "linked_claims": [
+        "CLAIM-STOR-001"
+      ],
+      "declared_data_files": [],
+      "limitations": ""
+    },
+    {
+      "evidence_id": "EVID-2026-05",
+      "evidence_file_sha256": "bf35cdcd97f27272dbe1103cebe7fb241ddab512c10a61346a567e5f8ad6e628",
+      "experiment": "EXP-DET-0001",
+      "status_recorded": "supports",
+      "classification": "legacy_record_not_new_review",
+      "evidence_mode": null,
+      "manifest_present": true,
+      "manifest_sha256": "c5f86d81dad075c8d372eda140387927df1833651740193203f6e4ea419545a6",
+      "manifest_git_dirty": true,
+      "human_review_recorded": false,
+      "source_freeze_recorded": false,
+      "independent_authorship": null,
+      "linked_rqs": [],
+      "linked_hypotheses": [
+        "H-SNN-003-A"
+      ],
+      "linked_claims": [
+        "CLAIM-DET-001"
+      ],
+      "declared_data_files": [],
+      "limitations": ""
+    },
+    {
+      "evidence_id": "EVID-2026-06",
+      "evidence_file_sha256": "5545dfb880d6316bf2416859ee6ff0b97ded9bf5b2cd73628f2f65676ea61b9f",
+      "experiment": "EXP-STOR-0001",
+      "status_recorded": "supports",
+      "classification": "legacy_record_not_new_review",
+      "evidence_mode": null,
+      "manifest_present": true,
+      "manifest_sha256": "cb8b6190e36d3793f72fd2e16a4404e3739508b5ee803cc8ed7929efeb565b40",
+      "manifest_git_dirty": true,
+      "human_review_recorded": false,
+      "source_freeze_recorded": false,
+      "independent_authorship": null,
+      "linked_rqs": [],
+      "linked_hypotheses": [
+        "H-STOR-001-A"
+      ],
+      "linked_claims": [
+        "CLAIM-STOR-001"
+      ],
+      "declared_data_files": [],
+      "limitations": ""
+    },
+    {
+      "evidence_id": "EVID-2026-07",
+      "evidence_file_sha256": "2bfe7d5a041703938f57cc04517cbfa2f1bf822040e5aea6c1f23b2833a12459",
+      "experiment": "EXP-DET-0001",
+      "status_recorded": "supports",
+      "classification": "legacy_record_not_new_review",
+      "evidence_mode": null,
+      "manifest_present": true,
+      "manifest_sha256": "c5f86d81dad075c8d372eda140387927df1833651740193203f6e4ea419545a6",
+      "manifest_git_dirty": true,
+      "human_review_recorded": false,
+      "source_freeze_recorded": false,
+      "independent_authorship": null,
+      "linked_rqs": [],
+      "linked_hypotheses": [
+        "H-SNN-003-A"
+      ],
+      "linked_claims": [
+        "CLAIM-DET-001"
+      ],
+      "declared_data_files": [],
+      "limitations": ""
+    },
+    {
+      "evidence_id": "EVID-2026-08",
+      "evidence_file_sha256": "0dc14f5a262329cb221a3bb13bc401e7e1e8f8c94cf9d99909a2801cd596b9dc",
+      "experiment": "EXP-STOR-0001",
+      "status_recorded": "supports",
+      "classification": "legacy_record_not_new_review",
+      "evidence_mode": null,
+      "manifest_present": true,
+      "manifest_sha256": "cb8b6190e36d3793f72fd2e16a4404e3739508b5ee803cc8ed7929efeb565b40",
+      "manifest_git_dirty": true,
+      "human_review_recorded": false,
+      "source_freeze_recorded": false,
+      "independent_authorship": null,
+      "linked_rqs": [],
+      "linked_hypotheses": [
+        "H-STOR-001-A"
+      ],
+      "linked_claims": [
+        "CLAIM-STOR-001"
+      ],
+      "declared_data_files": [],
+      "limitations": ""
+    },
+    {
+      "evidence_id": "EVID-2026-09",
+      "evidence_file_sha256": "66e78c5481fa585346bbba05a465bbebc59f243a4a7cd76fc860bacf0a3f8d9f",
+      "experiment": "EXP-DET-0001",
+      "status_recorded": "supports",
+      "classification": "legacy_record_not_new_review",
+      "evidence_mode": null,
+      "manifest_present": true,
+      "manifest_sha256": "c5f86d81dad075c8d372eda140387927df1833651740193203f6e4ea419545a6",
+      "manifest_git_dirty": true,
+      "human_review_recorded": false,
+      "source_freeze_recorded": false,
+      "independent_authorship": null,
+      "linked_rqs": [],
+      "linked_hypotheses": [
+        "H-SNN-003-A"
+      ],
+      "linked_claims": [
+        "CLAIM-DET-001"
+      ],
+      "declared_data_files": [],
+      "limitations": ""
+    },
+    {
+      "evidence_id": "EVID-2026-10",
+      "evidence_file_sha256": "0699f584b123d3b727daad3969dd4a91c91407ae7c3559aa056dc1a3d53ac456",
+      "experiment": "EXP-STOR-0001",
+      "status_recorded": "supports",
+      "classification": "legacy_record_not_new_review",
+      "evidence_mode": null,
+      "manifest_present": true,
+      "manifest_sha256": "cb8b6190e36d3793f72fd2e16a4404e3739508b5ee803cc8ed7929efeb565b40",
+      "manifest_git_dirty": true,
+      "human_review_recorded": false,
+      "source_freeze_recorded": false,
+      "independent_authorship": null,
+      "linked_rqs": [],
+      "linked_hypotheses": [
+        "H-STOR-001-A"
+      ],
+      "linked_claims": [
+        "CLAIM-STOR-001"
+      ],
+      "declared_data_files": [],
+      "limitations": ""
+    },
+    {
+      "evidence_id": "EVID-2026-11",
+      "evidence_file_sha256": "e6addf55ede01b94bcbf1209ce2ff4082fd79b782fdb7f8694a0bdf852840893",
+      "experiment": "EXP-DET-0001",
+      "status_recorded": "supports",
+      "classification": "legacy_record_not_new_review",
+      "evidence_mode": null,
+      "manifest_present": true,
+      "manifest_sha256": "c5f86d81dad075c8d372eda140387927df1833651740193203f6e4ea419545a6",
+      "manifest_git_dirty": true,
+      "human_review_recorded": false,
+      "source_freeze_recorded": false,
+      "independent_authorship": null,
+      "linked_rqs": [],
+      "linked_hypotheses": [
+        "H-SNN-003-A"
+      ],
+      "linked_claims": [
+        "CLAIM-DET-001"
+      ],
+      "declared_data_files": [],
+      "limitations": ""
+    },
+    {
+      "evidence_id": "EVID-2026-12",
+      "evidence_file_sha256": "4e8ec22d1b012148dd95d9d3fd7a938e08151f2f21a9758d804eed8f8736363d",
+      "experiment": "EXP-STOR-0001",
+      "status_recorded": "supports",
+      "classification": "legacy_record_not_new_review",
+      "evidence_mode": null,
+      "manifest_present": true,
+      "manifest_sha256": "cb8b6190e36d3793f72fd2e16a4404e3739508b5ee803cc8ed7929efeb565b40",
+      "manifest_git_dirty": true,
+      "human_review_recorded": false,
+      "source_freeze_recorded": false,
+      "independent_authorship": null,
+      "linked_rqs": [],
+      "linked_hypotheses": [
+        "H-STOR-001-A"
+      ],
+      "linked_claims": [
+        "CLAIM-STOR-001"
+      ],
+      "declared_data_files": [],
+      "limitations": ""
+    },
+    {
+      "evidence_id": "EVID-2026-13",
+      "evidence_file_sha256": "96447b4a1df5035a238cab7a354174d3e0811e1325b1dda39e3aa216b2fc5ab6",
+      "experiment": "EXP-DET-0001",
+      "status_recorded": "supports",
+      "classification": "legacy_record_not_new_review",
+      "evidence_mode": null,
+      "manifest_present": true,
+      "manifest_sha256": "c5f86d81dad075c8d372eda140387927df1833651740193203f6e4ea419545a6",
+      "manifest_git_dirty": true,
+      "human_review_recorded": false,
+      "source_freeze_recorded": false,
+      "independent_authorship": null,
+      "linked_rqs": [],
+      "linked_hypotheses": [
+        "H-SNN-003-A"
+      ],
+      "linked_claims": [
+        "CLAIM-DET-001"
+      ],
+      "declared_data_files": [],
+      "limitations": ""
+    },
+    {
+      "evidence_id": "EVID-2026-14",
+      "evidence_file_sha256": "71172afd1a1fb7f46925ce18dabb05979bc94e6b815ffca0efb20f1119608c79",
+      "experiment": "EXP-STOR-0001",
+      "status_recorded": "supports",
+      "classification": "legacy_record_not_new_review",
+      "evidence_mode": null,
+      "manifest_present": true,
+      "manifest_sha256": "cb8b6190e36d3793f72fd2e16a4404e3739508b5ee803cc8ed7929efeb565b40",
+      "manifest_git_dirty": true,
+      "human_review_recorded": false,
+      "source_freeze_recorded": false,
+      "independent_authorship": null,
+      "linked_rqs": [],
+      "linked_hypotheses": [
+        "H-STOR-001-A"
+      ],
+      "linked_claims": [
+        "CLAIM-STOR-001"
+      ],
+      "declared_data_files": [],
+      "limitations": ""
+    },
+    {
+      "evidence_id": "EVID-2026-15",
+      "evidence_file_sha256": "edd6f463ed13722d93190f7fc771ae006bd3f813b2a7694541e15093e549e6c4",
+      "experiment": "EXP-DET-0001",
+      "status_recorded": "supports",
+      "classification": "legacy_record_not_new_review",
+      "evidence_mode": null,
+      "manifest_present": true,
+      "manifest_sha256": "c5f86d81dad075c8d372eda140387927df1833651740193203f6e4ea419545a6",
+      "manifest_git_dirty": true,
+      "human_review_recorded": false,
+      "source_freeze_recorded": false,
+      "independent_authorship": null,
+      "linked_rqs": [],
+      "linked_hypotheses": [
+        "H-SNN-003-A"
+      ],
+      "linked_claims": [
+        "CLAIM-DET-001"
+      ],
+      "declared_data_files": [
+        {
+          "path": "research/generated/data/DATA-2026-15.json",
+          "present": true,
+          "sha256": "a6ae6751843f0fbc63edde628e62b2834cbbacd10fb47ed661263a4960be8fd3"
+        }
+      ],
+      "limitations": ""
+    },
+    {
+      "evidence_id": "EVID-2026-16",
+      "evidence_file_sha256": "cdfb6b3f84651f75dd67c613d4454ef3ed520982aa6ae840bcd0f9a3972e383d",
+      "experiment": "EXP-STOR-0001",
+      "status_recorded": "supports",
+      "classification": "legacy_record_not_new_review",
+      "evidence_mode": null,
+      "manifest_present": true,
+      "manifest_sha256": "cb8b6190e36d3793f72fd2e16a4404e3739508b5ee803cc8ed7929efeb565b40",
+      "manifest_git_dirty": true,
+      "human_review_recorded": false,
+      "source_freeze_recorded": false,
+      "independent_authorship": null,
+      "linked_rqs": [],
+      "linked_hypotheses": [
+        "H-STOR-001-A"
+      ],
+      "linked_claims": [
+        "CLAIM-STOR-001"
+      ],
+      "declared_data_files": [
+        {
+          "path": "research/generated/data/DATA-2026-16.json",
+          "present": true,
+          "sha256": "3d1d7f43d6aac28e4297148f8cb5b0539b5c9e9bd1a8b5f97bedce1be7e3569d"
+        }
+      ],
+      "limitations": ""
+    },
+    {
+      "evidence_id": "EVID-2026-18",
+      "evidence_file_sha256": "0c2663200975f74fee9012408a77beaea0e9bdb73bfac355eb7988ff1dc92ab5",
+      "experiment": "EXP-STAGE0-20260918-MODEL-CONFORMANCE-V2-PROMO-R1",
+      "status_recorded": "supports",
+      "classification": "historical_explicit_scoped_review",
+      "evidence_mode": "deterministic_verification",
+      "manifest_present": true,
+      "manifest_sha256": "17b32e4978512e6774a7e91739a2e9722d9aa8b2e5a313dd458ac7812f7e30b9",
+      "manifest_git_dirty": false,
+      "human_review_recorded": true,
+      "source_freeze_recorded": true,
+      "independent_authorship": false,
+      "linked_rqs": [
+        "RQ-EVAL-006"
+      ],
+      "linked_hypotheses": [
+        "H-EVAL-006-A"
+      ],
+      "linked_claims": [
+        "CLAIM-EVAL-006"
+      ],
+      "declared_data_files": [
+        {
+          "path": "research/experiments/EXP-STAGE0-20260918-MODEL-CONFORMANCE-V2-PROMO-R1/DATA/confirmatory_result.json",
+          "present": true,
+          "sha256": "06f5e550685c2c4dba351f9d79f29df13883dceae492a8ad3c1f3df55ddbf241"
+        },
+        {
+          "path": "research/experiments/EXP-STAGE0-20260918-MODEL-CONFORMANCE-V2-PROMO-R1/manifest.json",
+          "present": true,
+          "sha256": "17b32e4978512e6774a7e91739a2e9722d9aa8b2e5a313dd458ac7812f7e30b9"
+        },
+        {
+          "path": "research/experiments/EXP-STAGE0-20260918-MODEL-CONFORMANCE-V2-PROMO-R1/human_review.json",
+          "present": true,
+          "sha256": "39eaef6abc44615b7ea240e42401756e519c08fe40d9f19c4351b419a404a474"
+        }
+      ],
+      "limitations": "Internal promotion replication within the frozen V2 operating envelope. No biological equivalence, no universal long-horizon trajectory identity, no generalization to untested neuron models or parameter regimes, and no independent authorship replication."
+    },
+    {
+      "evidence_id": "EVID-2026-19",
+      "evidence_file_sha256": "6aaff7b749abc20bd1f819522a0dfe8129ff21871965255578c8a538939af913",
+      "experiment": "EXP-S1-TOPO-PROMO-R1-20260927",
+      "status_recorded": "supports",
+      "classification": "historical_explicit_scoped_review",
+      "evidence_mode": "stochastic_experiment",
+      "manifest_present": true,
+      "manifest_sha256": "7f9e02560e45c647f3d17d15688bd0ad99545398a3c20a9902180a39274bf699",
+      "manifest_git_dirty": false,
+      "human_review_recorded": true,
+      "source_freeze_recorded": true,
+      "independent_authorship": false,
+      "linked_rqs": [
+        "RQ-SNN-003"
+      ],
+      "linked_hypotheses": [
+        "H-SNN-003-B"
+      ],
+      "linked_claims": [
+        "CLAIM-S1-TOPO-001"
+      ],
+      "declared_data_files": [],
+      "limitations": "Internal promotion replication only. Scope is limited to the registered 64-neuron, 246-edge, weight-55, 128-tick Small-SNN operating envelope. No 5D superiority, no scaling claim, no cognition/learning/memory claim, no biological equivalence, and no independent external replication. The non-significant half-activation-latency contrasts are preserved."
+    },
+    {
+      "evidence_id": "EVID-2026-20",
+      "evidence_file_sha256": "2e805d440e3c2f638ae79c69f0dec3a22768c866533f8dc6cca78a91c8968cc8",
+      "experiment": "EXP-S1-TEMP-PROMO-R1-20260927",
+      "status_recorded": "supports",
+      "classification": "historical_explicit_scoped_review",
+      "evidence_mode": "stochastic_experiment",
+      "manifest_present": true,
+      "manifest_sha256": "ae467231a234f43df21041409ae4280326b38170084fa993cf58920481e7a9a6",
+      "manifest_git_dirty": false,
+      "human_review_recorded": true,
+      "source_freeze_recorded": true,
+      "independent_authorship": false,
+      "linked_rqs": [
+        "RQ-TEMP-002"
+      ],
+      "linked_hypotheses": [
+        "H-TEMP-002-A"
+      ],
+      "linked_claims": [
+        "CLAIM-S1-TEMP-001"
+      ],
+      "declared_data_files": [],
+      "limitations": "Internal promotion replication only. Scope is limited to the registered six-neuron, four-synapse, two-channel acyclic Small-SNN task and the frozen decoder. Perfect ceiling/floor separation limits mechanistic resolution and motivates a separate prospective stress test. No learning, memory, order memory, cognition, general temporal reasoning, biological equivalence, scaling, 5D superiority or independent external replication is established."
+    }
+  ]
+}

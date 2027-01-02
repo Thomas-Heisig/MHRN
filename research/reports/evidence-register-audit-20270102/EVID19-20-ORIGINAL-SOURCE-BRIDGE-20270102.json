@@ -1,0 +1,86 @@
+{
+  "classification": "READ_ONLY_LINK_BRIDGE_FOR_EXISTING_SCOPED_EVIDENCE_NOT_PROMOTION",
+  "purpose": "EVID19/20 original artifact arrays are empty; these locators and exact source hashes enable inspection without rewriting the existing evidence object or review.",
+  "rows": [
+    {
+      "evidence_id": "EVID-2026-19",
+      "evidence_sha256": "6aaff7b749abc20bd1f819522a0dfe8129ff21871965255578c8a538939af913",
+      "original_evidence_unchanged": true,
+      "existing_review_packet": {
+        "path": "research/reports/human-review-20270101/REVIEW-HIST-EVID19.json",
+        "sha256": "e7bd755a5d212880b2ca50c3638549d9b701dbf1b32842209cf3abf83fd2bba8"
+      },
+      "existing_owner_confirmation": {
+        "path": "research/reports/human-review-20270101/REVIEW-HIST-EVID19.json.owner-confirmation.json",
+        "sha256": "70188a7cd9ba385a38230d13851bbf095bc2d597f9e9c2b564ad9d0bec091763"
+      },
+      "original_sources_verified": [
+        {
+          "path": "research/experiments/EXP-S1-TOPO-PROMO-R1-20260927/manifest.json",
+          "sha256": "7f9e02560e45c647f3d17d15688bd0ad99545398a3c20a9902180a39274bf699"
+        },
+        {
+          "path": "research/experiments/EXP-S1-TOPO-PROMO-R1-20260927/human_review.json",
+          "sha256": "e3b92e97ed4b5c1c774fe8f750795e3861e51dd4a2d8e89b9d90f1aa1b92a089"
+        },
+        {
+          "path": "research/experiments/EXP-S1-TOPO-PROMO-R1-20260927/data/evaluation.json",
+          "sha256": "d131e0350f6097bc9467cc975ef83a86afad160cd56beb2c5bec584f0ce3465b"
+        },
+        {
+          "path": "research/experiments/EXP-S1-TOPO-PROMO-R1-20260927/analysis/statistics.json",
+          "sha256": "c3bd1830573adef5c843ce8ee17ef108296a7dbbf52d9db5e0d1bd6493fae6fe"
+        },
+        {
+          "path": "research/experiments/EXP-S1-TOPO-PROMO-R1-20260927/review_request.json.review.json",
+          "sha256": "0582592182ddc91f72b44f82234988a489942b35b8a4e429279c5f41f956c590"
+        }
+      ],
+      "limitations": [
+        "64 neurons 246 edges; no 5D superiority",
+        "Same research authors, no independent external replication"
+      ],
+      "new_evidence_promotion": false
+    },
+    {
+      "evidence_id": "EVID-2026-20",
+      "evidence_sha256": "2e805d440e3c2f638ae79c69f0dec3a22768c866533f8dc6cca78a91c8968cc8",
+      "original_evidence_unchanged": true,
+      "existing_review_packet": {
+        "path": "research/reports/human-review-20270101/REVIEW-HIST-EVID20.json",
+        "sha256": "63e92870550f387cada185175aca00782b47017c7dbf89f08e15662860065e4a"
+      },
+      "existing_owner_confirmation": {
+        "path": "research/reports/human-review-20270101/REVIEW-HIST-EVID20.json.owner-confirmation.json",
+        "sha256": "d7c86ae517e2dd43e16e9fde8a9843a4b2ab37c4fae37f277085a12ec9e7cf12"
+      },
+      "original_sources_verified": [
+        {
+          "path": "research/experiments/EXP-S1-TEMP-PROMO-R1-20260927/manifest.json",
+          "sha256": "ae467231a234f43df21041409ae4280326b38170084fa993cf58920481e7a9a6"
+        },
+        {
+          "path": "research/experiments/EXP-S1-TEMP-PROMO-R1-20260927/human_review.json",
+          "sha256": "22ee0879023c173a78509564978d888994f5c17ef780334c9143eb993ce3f317"
+        },
+        {
+          "path": "research/experiments/EXP-S1-TEMP-PROMO-R1-20260927/data/evaluation.json",
+          "sha256": "adf3e2755d9598a0202021cee1d67b52953fdc270690504b5b5442160f5dc41c"
+        },
+        {
+          "path": "research/experiments/EXP-S1-TEMP-PROMO-R1-20260927/analysis/statistics.json",
+          "sha256": "c40458eb5ba19803e8fb0365880058a528caa74c3c5527e21fe1d0d2844b5ecc"
+        },
+        {
+          "path": "research/experiments/EXP-S1-TEMP-PROMO-R1-20260927/review_request.json.review.json",
+          "sha256": "9d75990876a816db1543cde9411cf628b296e78b3454d3b83a75d9614dee6499"
+        }
+      ],
+      "limitations": [
+        "6 neurons 4 edges; designed channel identity discrimination not learning or general memory",
+        "Same research authors, no independent external replication"
+      ],
+      "new_evidence_promotion": false
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+# EVID-Register: getrennte Altbelege und bestätigter enger Geltungsbereich
+
+19 vorhandene EVID-Dateien, sämtliche ursprünglichen Experiment-Manifeste vorhanden. 16 historische Einträge EVID01–16 stammen aus dirty Quellständen, ohne dokumentierte heutige menschliche Review und ohne direkte Verknüpfung an eine RQ. Sie bleiben als Original erhalten; ihr damaliges Statusfeld „supports“ ist keine aktuelle freigegebene Evidenz. EVID17 bleibt dauerhaft zurückgezogen. Drei eng begrenzte intern bestätigte und menschlich dokumentierte EVID18/19/20, keine unabhängige externe Replikation: Modellkonformität, Topologie-Propagation (keine 5D-Überlegenheit), Zwei-Kanal-Zeitordnungsdiskrimination (kein Gedächtnis/Lernen). EVID19 und 20 hatten leere Original-Artefaktlisten; separate Quelle-Brücke mit 10 exakt nachgewiesenen Originaldaten, Manifesten und Reviews ermöglicht Nachprüfung ohne Umschreiben der Evidenzdateien. EVID18 besitzt bereits eine eigene Quellbrücke.
+
+Keine neuen EVID erzeugt, keine Altbelege umbewertet oder gelöscht. Die neuen Working Answers sind davon strikt getrennt.
