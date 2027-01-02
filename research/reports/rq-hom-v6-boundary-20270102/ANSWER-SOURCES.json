@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "kind": "BOUNDED_RQ_ANSWER_SYNTHESIS_NOT_NEW_EVID",
+  "source_commit_before_answers": "2a1e903d9057acfc66285652c6b20684a256c8e9",
+  "supersedes_source_bundle": "research/reports/rq-hom003-bounded-native-recurrent-20270102/ANSWER-SOURCES.json",
+  "superseded_sha256": "b76581688edb8e3f1647e31617b127597850574f5ef1f737815746422342835d",
+  "answers": [
+    {
+      "rq": "RQ-HOM-001",
+      "answer": "Drei native CPU-Versuche (20 Hz): HOM001 32 Zellen -76,62/60,89 %, HOM002 128 Zellen -74,83/59,86 %, HOM003 128 rekurrent -73,00/58,91 % Zielfehler vs fixed/yoked. Je 12 Seeds, alle Primärkriterien. V6: episodische Afferenz-Skalierung aktiv, aber keine Verbesserung von XOR bei starkem Dropout.",
+      "limit": "Drei getrennte kleine Rate-Control-Netze, HOM003 mit festen 192 rekurrenten Kanten, kein STDP/Reward. V6: Output-Reward und Afferenz-Skalierung, C: alle sieben Arme stumm ab Hidden, Gain=0, Holm-p=1; nicht übergreifende Unwirksamkeit von Homeostase. V6 trainiert C nicht. Kein kausaler Topologie-/Größenvergleich, kein Nachweis nachhaltiger autonomer Aktivität, CUDA, externe Replikation, Human Review oder EVID. Quellen: research/reports/rq-hom-v6-boundary-20270102/ANSWER-SOURCES.json.",
+      "basis": "ai_verified_data_human_review_pending",
+      "source_files": [
+        {
+          "path": "research/reports/rq-hom002-bounded-native-scaling-20270102/ANSWER-SOURCES.json",
+          "sha256": "12ff662e88933833a4a6e0a9c647f94b2342c1f60ab79b66698005d649834f33"
+        },
+        {
+          "path": "research/reports/hom003-native-recurrent-scaling-128-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+          "sha256": "dc910afeab125e6a0c84ca5e226b29f991c2f9ce35390482cf54717ce25d3c08"
+        },
+        {
+          "path": "research/reports/hom003-native-recurrent-scaling-128-local-20270102/verification-and-tools/HOM003-RECURRENT-128-RECOUNT-20270102.json",
+          "sha256": "4fc618b3272f55bec9ebea03ddd969c5132a1df46474738c90a62c067cbd01f9"
+        },
+        {
+          "path": "research/reports/hom003-native-recurrent-scaling-128-local-20270102/original-run/analysis.json",
+          "sha256": "0f0e13aca39ec970d6b4405d8d2fcb75f5dc93fde134a67f8dfb970ce7cfbc9a"
+        },
+        {
+          "path": "research/reports/hom003-native-recurrent-scaling-128-local-20270102/original-run/frozen.json",
+          "sha256": "9a991d54e5ef9cef79e8647ef6694fda53108fc78296f040021def1ebf69b17c"
+        },
+        {
+          "path": "research/reports/hom003-native-recurrent-scaling-128-local-20270102/EVIDENCE-REVIEW-CANDIDATE.json",
+          "sha256": "0ac0a144ea796112c5081aa07e70ad1d2075da7447da2b4d06355a4e586ad7e8"
+        },
+        {
+          "path": "research/reports/hom003-native-recurrent-scaling-128-local-20270102/archive-index.json",
+          "sha256": "fbb13aa2198a7fcd982975fc3ca8dfa65a3d1f462624c3624eb708cb323f5483"
+        },
+        {
+          "path": "research/reports/d01v6-episodic-homeostasis-local-20270102/verification-and-tools/D01V6-RAW-RECOUNT-20270102.json",
+          "sha256": "95296359b60f6507209ee3ef4cbc3147bbdc05704f9098a885babd87f64ee0c6"
+        },
+        {
+          "path": "research/reports/d01v6-episodic-homeostasis-local-20270102/verification-and-tools/D01V6-RETROSPECTIVE-SIGNAL-DIAGNOSTIC-20270102.json",
+          "sha256": "fb4bcfbc3854ace90eade9ec87432af9579dfc0c8ef709904419c86ef0421c0d"
+        },
+        {
+          "path": "research/reports/d01v6-episodic-homeostasis-local-20270102/EVIDENCE-REVIEW-CANDIDATE.json",
+          "sha256": "b1ec013318195215b26a5249442d76291716cf8bc7d27a25d01f9505dcff26ca"
+        }
+      ]
+    }
+  ],
+  "evidence_promoted": false
+}
