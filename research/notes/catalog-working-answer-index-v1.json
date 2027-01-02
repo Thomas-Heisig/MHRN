@@ -3,12 +3,12 @@
   "purpose": "Source-hash-bound working RQ syntheses; no new EVID or human scientific review.",
   "bundles": [
     {
-      "path": "reports/rq-bounded-answers-review-20270102/ANSWER-SOURCES.json",
-      "sha256": "0bf9aee30f65303b5a004b0583d6455faebb8f46a485d83fb2613508f8b43dea"
+      "path": "reports/rq-source-portability-bundle-1-20270102/ANSWER-SOURCES.json",
+      "sha256": "3abad60ec4705ef6932aa77a788f1c6f8454f6f8003ba63eb0d1263bef9d8ae4"
     },
     {
-      "path": "reports/rq-bounded-answers-addendum-20270102/ANSWER-SOURCES.json",
-      "sha256": "116b7626366a0a4d708ca7caeda942065524e9f4875b9c7a2d2b2eefe4cf6754"
+      "path": "reports/rq-source-portability-bundle-2-20270102/ANSWER-SOURCES.json",
+      "sha256": "bb6a82cece7d41035d5e28500c48c19ebefc7a9e68715267f23a1bb3c10ce154"
     },
     {
       "path": "reports/d01v2-factorial-local-20270102/ANSWER-SOURCES.json",

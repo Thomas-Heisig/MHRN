@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "kind": "BOUNDED_RQ_ANSWER_SYNTHESIS_NOT_NEW_EVID",
+  "source_commit_before_answers": "2b006172484b9989474ead0dd7f0463e7076b799",
+  "answers": [
+    {
+      "rq": "RQ-SNN-001",
+      "file": "questions.yaml",
+      "confidence": "low",
+      "status": "in_progress",
+      "basis": "ai_verified_data_human_review_pending",
+      "answer": "Ja im registrierten V1-Aufbau unter konstantem Reiz: zwei saubere, byte-hashgeprüfte Reihen mit je 20 Läufen à 100.000 Ticks. In der Tonic-Drive-Bedingung stabil 300 Spikes pro 1.000-Tick-Fenster nach Einlauf, Variationskoeffizient und relativer Drift 0; alle Stabilitätsflags erfüllt.",
+      "limit": "Wiederholung derselben Seeds und Parameter, keine unabhängige Replikation, keine autonome Aktivität. V2/RQ-SNN-006 betrachtet lokale Parameterrobustheit getrennt; fachliche EVID-Freigabe offen.",
+      "source_files": [
+        {
+          "path": "research/experiments/EXP-GEN-0038/manifest.json",
+          "sha256": "70f7c3fc5964acefcfe38fd95aea2188ff10473487b11b9b47117808efd4d6c5"
+        },
+        {
+          "path": "research/experiments/EXP-GEN-0038/report.md",
+          "sha256": "1c1521aae1df9857f4831dcd871b64c5b78bbc8f02c59f2c832d085aa77d9803"
+        },
+        {
+          "path": "research/experiments/EXP-GEN-0038/analysis/statistics.json",
+          "sha256": "1091eba905d5b248714083430d8ad46e0b8207b908c55eeeb9a345488d714c37"
+        },
+        {
+          "path": "research/experiments/EXP-GEN-0039/manifest.json",
+          "sha256": "350bc5b2578d02930c36fedc1477aa120804b4301ddce87807bb4aaf002aa781"
+        },
+        {
+          "path": "research/experiments/EXP-GEN-0039/analysis/statistics.json",
+          "sha256": "1091eba905d5b248714083430d8ad46e0b8207b908c55eeeb9a345488d714c37"
+        },
+        {
+          "path": "research/reports/rq-aggregate-data-provenance-20270102/AGGREGATE-RECHECK.json",
+          "sha256": "158738da885955439d12e2d606a8ffb732a327f58a49dce858d2ec1fd3034270"
+        }
+      ]
+    },
+    {
+      "rq": "RQ-SNN-002",
+      "file": "questions.yaml",
+      "confidence": "medium",
+      "status": "in_progress",
+      "basis": "owner_accepted_bounded_technical_interpretation",
+      "answer": "Im getesteten CPU-Scope reproduzierbar: V83 bestätigte 20/20 gepaarte CPU-Trajektorien einschließlich aller Tick-Spikehashes und finaler Zustände exakt. Zwei SNN001-V1-Wiederholungen mit Tonic-Drive 50 lieferten dieselben aggregierten Stabilitätsmetriken bei identischen Seeds.",
+      "limit": "Die SNN001-Metrikgleichheit ist nicht automatisch ein Nachweis vollständiger Ereignisfolge; V83 bezieht sich auf seinen eingefrorenen CPU-Vertrag. Keine GPU- oder Universalparität, keine neue EVID.",
+      "source_files": [
+        {
+          "path": "research/reports/human-review-20270101/REVIEW-CAND-V79-V80-V83.json.owner-interpretation.json",
+          "sha256": "7e383428e8e0402a92e21ceb33238ad0b61d3978e67b8b3672df6295d17ced1e"
+        },
+        {
+          "path": "research/reports/human-review-20270101/V79-V80B-V83-ORIGINAL-ARCHIVE-TECHNICAL-RECONCILIATION-20270101.json",
+          "sha256": "8bbca91aafb52f947972eff8906c0a36c707a481499aac361677a4a0ad3dc3ab"
+        },
+        {
+          "path": "research/experiments/EXP-GEN-0038/analysis/statistics.json",
+          "sha256": "1091eba905d5b248714083430d8ad46e0b8207b908c55eeeb9a345488d714c37"
+        },
+        {
+          "path": "research/experiments/EXP-GEN-0039/analysis/statistics.json",
+          "sha256": "1091eba905d5b248714083430d8ad46e0b8207b908c55eeeb9a345488d714c37"
+        },
+        {
+          "path": "research/reports/rq-aggregate-data-provenance-20270102/AGGREGATE-RECHECK.json",
+          "sha256": "158738da885955439d12e2d606a8ffb732a327f58a49dce858d2ec1fd3034270"
+        }
+      ]
+    },
+    {
+      "rq": "RQ-5D-004",
+      "file": "questions.yaml",
+      "confidence": "medium",
+      "status": "in_progress",
+      "basis": "owner_accepted_bounded_negative_interpretation",
+      "answer": "Im V77-Aufbau tragen reine zusätzliche Koordinaten bei unveränderter Verdrahtung keinen nachgewiesenen Zusatznutzen: 48 gematchte Readressierungsvergleiche waren exakt identisch. Geometrisch neu erzeugte Kanten ändern dagegen die gemessene Strukturmodularität.",
+      "limit": "Keine Aussage über lernbare oder dynamisch wirksame Zusatzdimensionen in anderen Architekturen; nur ausgewählte 128/512-Neuronen-Graphen. Begrenzte Autorinterpretation, keine neue EVID.",
+      "source_files": [
+        {
+          "path": "research/reports/human-review-20270101/REVIEW-CAND-V77.json",
+          "sha256": "d6c594261893ed57b84e3d682583f450621344306c9648c03fa4df196a5cafb6"
+        },
+        {
+          "path": "research/reports/human-review-20270101/REVIEW-CAND-V77.json.owner-interpretation.json",
+          "sha256": "c8281fe266a8173881acb0fb9fa6e7ffc11745de82a8ecb9d47e5d1d96a6b845"
+        },
+        {
+          "path": "research/reports/human-review-20270101/V77-ORIGINAL-ARCHIVE-TECHNICAL-RECONCILIATION-20270101.json",
+          "sha256": "6b44afca28b7ebac2fe2b59260549dffe0985ae6ff5f07cf0999c04b6f867832"
+        }
+      ]
+    },
+    {
+      "rq": "RQ-5D-001",
+      "file": "questions.yaml",
+      "confidence": "low",
+      "status": "in_progress",
+      "basis": "owner_accepted_bounded_negative_interpretation",
+      "answer": "V77 liefert einen begrenzten Strukturhinweis, keinen generellen Dynamikvorteil: reine Readressierung bei exakt gleicher Verdrahtung war identisch; beim Wechsel der geometrisch erzeugten Kanten änderte sich Modularität. In der getesteten Konstruktion lag 5D unter 2D–4D.",
+      "limit": "Die umfassende Frage der Netzwerkdynamik, Lernleistung und 5D-Funktion braucht weitere kontrollierte Experimente; kein pauschales 5D-Urteil. Autor akzeptierte nur den V77-Scope, keine neue EVID.",
+      "source_files": [
+        {
+          "path": "research/reports/human-review-20270101/REVIEW-CAND-V77.json.owner-interpretation.json",
+          "sha256": "c8281fe266a8173881acb0fb9fa6e7ffc11745de82a8ecb9d47e5d1d96a6b845"
+        },
+        {
+          "path": "research/reports/human-review-20270101/V77-ORIGINAL-ARCHIVE-TECHNICAL-RECONCILIATION-20270101.json",
+          "sha256": "6b44afca28b7ebac2fe2b59260549dffe0985ae6ff5f07cf0999c04b6f867832"
+        }
+      ]
+    }
+  ],
+  "evidence_promoted": false
+}
