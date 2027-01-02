@@ -263,7 +263,30 @@ def test_integrated_catalog_preserves_local_authorization_and_no_batch(
         question["execution_status"]
         == "REVIEW_READY_LOCAL_SOURCE_ENVIRONMENT_AUTHORIZATION_REQUIRED"
     )
-    assert question["answer_state"] == "unknown"
+    # Local DATA or an existing source-bound interpretation is compatible
+    # with a fresh one-use execution guard. Never assume a maintained Research
+    # checkout is empty, and never infer EVID from completion.
+    from src.research.catalog_answers import (
+        catalog_answers,
+        catalog_data_candidates,
+        catalog_working_answers,
+    )
+    from src.research.registry import ResearchRegistry
+
+    research = ROOT / "research"
+    registry = ResearchRegistry(research / "registry").load_all()
+    expected = catalog_working_answers(research, registry)
+    expected.update(catalog_data_candidates(research, registry))
+    expected.update(catalog_answers(research, registry))
+    projection = expected.get(c.QUESTION)
+    if projection is None:
+        assert question["answer_state"] == "unknown"
+        assert question["answer_evidence_ids"] == []
+    else:
+        assert all(question[key] == value for key, value in projection.items())
+        if projection["answer_state"] == "bounded_working_answer":
+            assert question["answer_evidence_ids"] == []
+            assert question["answer_human_review_recorded"] is False
     service = ExperimentWorkflowService(tmp_path)
     # This guard is exercised before any registry, authorization or output access.
     with pytest.raises(WorkflowValidationError, match="no batch"):

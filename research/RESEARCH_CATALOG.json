@@ -4,9 +4,9 @@
   "scope": "research",
   "warning": "Classification describes document role; it does not promote DATA to EVID or certify scientific validity.",
   "summary": {
-    "file_count": 18729,
+    "file_count": 18730,
     "status": {
-      "archive": 6245,
+      "archive": 6246,
       "current": 307,
       "current_wip": 132,
       "experimental": 11491,
@@ -33,7 +33,7 @@
       "engineering_closure": 2,
       "engineering_contract": 1,
       "engineering_verification_and_prospective_protocol": 17,
-      "engineering_verification_artifact": 219,
+      "engineering_verification_artifact": 220,
       "engineering_verification_manifest": 2,
       "ethics_policy": 4,
       "experiment": 11428,
@@ -131,7 +131,7 @@
       "descriptive_taxonomy_coordinates": 1,
       "diagnostic_result": 1,
       "editorial_draft_not_current_publication": 42,
-      "engineering_verification": 213,
+      "engineering_verification": 214,
       "execution_authorization_contract": 1,
       "execution_record": 1,
       "experiment_artifact": 11428,
@@ -238148,6 +238148,19 @@
       "evidence_role": "engineering_verification_not_scientific_evidence",
       "rationale": "Repeated physical exact scalar and typed graph checks after refactor plus actual local browser QA; immutable duplicate raw values referenced by SHA-256, new bytes preserved; no DATA/EVID or learned function.",
       "classification_rule": "override:research/reports/engineering-reverification-e01c1342-20270101",
+      "review_required": false
+    },
+    {
+      "path": "research/reports/gate-local-correction-20270102/FAILED-CHECK.json",
+      "domain": "research",
+      "kind": "engineering_verification_artifact",
+      "status": "archive",
+      "authority": "engineering_verification",
+      "mutability": "immutable_originals_with_append_only_reviews",
+      "citation": "cite_source_commit_exact_artifact_hash",
+      "evidence_role": "engineering_verification_not_scientific_evidence",
+      "rationale": "Actual failed local verification preserved with exact receipt hashes, correction tested separately.",
+      "classification_rule": "override:research/reports/gate-local-correction-20270102",
       "review_required": false
     },
     {

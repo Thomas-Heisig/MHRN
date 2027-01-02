@@ -1343,6 +1343,15 @@
       "citation": "cite_plan_version_and_exact_hash",
       "evidence_role": "proposal_not_scientific_evidence",
       "rationale": "D01-V3 prospective draft only, no execution or formal freeze."
+    },
+    "research/reports/gate-local-correction-20270102": {
+      "kind": "engineering_verification_artifact",
+      "status": "archive",
+      "authority": "engineering_verification",
+      "mutability": "immutable_originals_with_append_only_reviews",
+      "citation": "cite_source_commit_exact_artifact_hash",
+      "evidence_role": "engineering_verification_not_scientific_evidence",
+      "rationale": "Actual failed local verification preserved with exact receipt hashes, correction tested separately."
     }
   }
 }

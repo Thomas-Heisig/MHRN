@@ -1,0 +1,16 @@
+{
+  "kind": "FAILED_LOCAL_ENGINEERING_GATE_NO_EVID",
+  "source_commit": "cc50c21f13675924741431087d6d75cb3c3e84b2",
+  "passed": 2959,
+  "failed": 1,
+  "skipped": 75,
+  "source_unchanged": true,
+  "failure": "test_integrated_catalog_preserves_local_authorization_and_no_batch wrongly assumed unknown answer on maintained Research; actual source-bound response must remain visible and authorization guard independent",
+  "raw_junit_sha256": "f1c834791a0ba75163372c54e85630e2530d245b54eaaa32edc2cf5e7a465707",
+  "stdout_sha256": "3ac2b0c7a768d75b2e231d0f8ab70a3be3aaf19b40c8772e629838a493e4406c",
+  "stderr_sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6",
+  "failed_baseline_sha256": "f447eb0b0bae7493396c907e1367cfe8cb7131ec506bfb994244d0d44f4485ea",
+  "scientific_evidence": false,
+  "corrected_focused_passed": 22,
+  "fresh_full_verification": "pending"
+}
