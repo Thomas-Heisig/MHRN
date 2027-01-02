@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "kind": "BOUNDED_RQ_ANSWER_SYNTHESIS_NOT_NEW_EVID",
+  "source_commit_before_answers": "5ccbaf8c353fecfd726961a7db7c95a373513eba",
+  "supersedes_source_bundle": "research/reports/rq-hom001-bounded-native-scaling-20270102/ANSWER-SOURCES.json",
+  "superseded_sha256": "aa988e0e4f4fc5e2232bc55850dd4f55863b21bf6e9c93763beaece86b9902fc",
+  "answers": [
+    {
+      "rq": "RQ-HOM-001",
+      "answer": "Ja, in zwei nativen CPU-Netzen: HOM001 mit 32 Neuronen reduzierte 20-Hz-Zielfehler um 76,62 %/60,89 % (fixed/yoked). HOM002 mit 128 Neuronen, 384 Synapsen, 12 neuen Seeds: Closed 2,459 Hz, fixed 9,767, yoked 6,126; Reduktion 74,83 %/59,86 %. Alle vier Holm-p 0,00048828; alle Primärkriterien je Versuch erfüllt.",
+      "limit": "Zwei getrennte frische Feedforward-Versuche, jeweils 36 Arme/64.800 native Ticks. Keine kausale Größenvergleichsstudie, kein STDP/Reward, intrinsische Homeostase, rekurrente Stabilität, CUDA, biologische oder externe Replikation. Originale erhalten; unabhängige Rohdatenauszählung ist keine externe Replikation oder menschliche Review; keine neue EVID. Quellen: research/reports/rq-hom002-bounded-native-scaling-20270102/ANSWER-SOURCES.json.",
+      "basis": "ai_verified_data_human_review_pending",
+      "source_files": [
+        {
+          "path": "research/reports/rq-hom001-bounded-native-scaling-20270102/ANSWER-SOURCES.json",
+          "sha256": "aa988e0e4f4fc5e2232bc55850dd4f55863b21bf6e9c93763beaece86b9902fc"
+        },
+        {
+          "path": "research/reports/hom002-native-synaptic-scaling-128-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+          "sha256": "643334648ddbecb0030646733491edc365b7a818aa3879e6a55a62ac355fd5bc"
+        },
+        {
+          "path": "research/reports/hom002-native-synaptic-scaling-128-local-20270102/verification-and-tools/HOM002-SYN-SCALING-128-RECOUNT-20270102.json",
+          "sha256": "e2e0c3c249e85c133ba0d47d7d414dfad58789f699699d9b1d73ed05b17d596f"
+        },
+        {
+          "path": "research/reports/hom002-native-synaptic-scaling-128-local-20270102/original-run/analysis.json",
+          "sha256": "8d2e07c7a412609fbae0c2f62aeab44854a549f7bf21a66de3e770b8098cd420"
+        },
+        {
+          "path": "research/reports/hom002-native-synaptic-scaling-128-local-20270102/original-run/frozen.json",
+          "sha256": "f84d9839be299d7f7ec474ac698cdd898cf173f2466c5240da14e00a23ae65cc"
+        },
+        {
+          "path": "research/reports/hom002-native-synaptic-scaling-128-local-20270102/EVIDENCE-REVIEW-CANDIDATE.json",
+          "sha256": "6708ac43007388bac3aaffbc1aaf7b9e0c2ff83b433caff2f694dfffd0f07c88"
+        },
+        {
+          "path": "research/reports/hom002-native-synaptic-scaling-128-local-20270102/archive-index.json",
+          "sha256": "a281656090fac0d41bcd5955eecad72c76b2267cc2d7e4e2d248cf071df74180"
+        }
+      ]
+    }
+  ],
+  "evidence_promoted": false
+}

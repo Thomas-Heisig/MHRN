@@ -225,9 +225,9 @@
   evidence: []
   status: in_progress
   answer:
-    current: 'Ja, im vorab festgelegten kleinen nativen SNN: 12 Seeds, 36 Arme, 64.800 Ticks. Ziel 20 Hz. Mittlerer absoluter Feuerratenfehler Closed-Live 2,369 Hz, fixed-off 10,131 Hz, Open-Yoked 6,057 Hz; 76,62 % bzw. 60,89 % reduziert (beide Holm-p 0,00048828). Alle Primärkriterien und Nichtstummheit erfüllt; unabhängige Rohdatenauszählung exakt.'
+    current: 'Ja, in zwei nativen CPU-Netzen: HOM001 mit 32 Neuronen reduzierte 20-Hz-Zielfehler um 76,62 %/60,89 % (fixed/yoked). HOM002 mit 128 Neuronen, 384 Synapsen, 12 neuen Seeds: Closed 2,459 Hz, fixed 9,767, yoked 6,126; Reduktion 74,83 %/59,86 %. Alle vier Holm-p 0,00048828; alle Primärkriterien je Versuch erfüllt.'
     confidence: medium
-    limitations: '32 native CPU-Neuronen, 96 erregende Synapsen, drei Phasen je 600 ms, nur der neue explizite experimentelle Skalierungsmechanismus. Kein Reward/STDP, keine intrinsische Homeostase, keine Strukturplastizität. Keine biologische oder allgemeine rekurrente Stabilität, CUDA, extern unabhängige Replikation, menschliche Review oder EVID. Frühere HOM001-Audits bleiben Nichtmessungen. Quellen: research/reports/rq-hom001-bounded-native-scaling-20270102/ANSWER-SOURCES.json.'
+    limitations: 'Zwei getrennte frische Feedforward-Versuche, jeweils 36 Arme/64.800 native Ticks. Keine kausale Größenvergleichsstudie, kein STDP/Reward, intrinsische Homeostase, rekurrente Stabilität, CUDA, biologische oder externe Replikation. Originale erhalten; unabhängige Rohdatenauszählung ist keine externe Replikation oder menschliche Review; keine neue EVID. Quellen: research/reports/rq-hom002-bounded-native-scaling-20270102/ANSWER-SOURCES.json.'
   created: '2026-08-23'
   updated: '2027-01-02'
 - id: RQ-HOM-002
