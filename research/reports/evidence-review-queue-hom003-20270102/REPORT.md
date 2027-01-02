@@ -1,0 +1,42 @@
+# Scientific review queue: nine local DATA candidates
+
+Six positive bounded candidates, three negative robustness/composite candidates. 19 historical EVID records byte-hash identical to previous audit (16 legacy without documented review; 3 limited original human-reviewed; retired EVID17 absent). No new evidence number, no owner decision or external replication asserted. Exact freeze, analysis, recount and report pointers checked.
+
+## EXP-LOCAL-GEN16-CONFIRM-20270102
+Recommendation: positive. Native supervised association on novel partial patterns of two trained families: 562/576; not arbitrary unseen families, autonomous logic or generalization. Prior GEN001-V2 negative preserved.
+Human review: pending. Source report: `research/reports/gen16-confirmation-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md`.
+
+## EXP-LOCAL-D01V2-FACTORIAL-20270102
+Recommendation: positive. Native consequence-modulated learned AND/OR/XOR in a fixed engineered coincidence architecture. All primary thresholds met; isolated mask benefit, tie-only effect null. No self-organized hidden features.
+Human review: pending. Source report: `research/reports/d01v2-factorial-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md`.
+
+## EXP-LOCAL-D01V3-TOPOLOGY-20270102
+Recommendation: negative_composite. Strong fixed topology result but AND seed41308 failed 36/48; full composite fails despite control contrasts. No topology robustness or universal generalization.
+Human review: pending. Source report: `research/reports/d01v3-topology-transfer-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md`.
+
+## EXP-LOCAL-D01V4A-RECRUITMENT-20270102
+Recommendation: positive. 160-epoch fixed architecture AND/OR/XOR 576/576 in A and B on twelve seeds. AND secondary budget benefit null. No autonomous logic formation.
+Human review: pending. Source report: `research/reports/d01v4a-readout-recruitment-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md`.
+
+## EXP-LOCAL-D01V4C2-LEARNING-20270102
+Recommendation: negative_composite. Minimal 2/128 rewired graph XOR 564/576 A/B, one seed 36/48; predeclared robustness criterion not met. Random topology not activity-matched.
+Human review: pending. Source report: `research/reports/d01v4c2-xor-partial-confirmation-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md`.
+
+## EXP-LOCAL-D01V5-CREDIT-20270102
+Recommendation: negative_composite. Activity-dependent credit allocation failed both superiority and per-seed threshold against native/shuffled controls. Original graph repeated positive; no canonical superiority.
+Human review: pending. Source report: `research/reports/d01v5-native-credit-allocation-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md`.
+
+## EXP-LOCAL-HOM001-SYN-SCALING-20270102
+Recommendation: positive. Native 32-neuron feedforward synaptic regulation reduced rate error against fixed and donor-yoked controls. No intrinsic, recurrent or learned control claim.
+Human review: pending. Source report: `research/reports/hom001-native-synaptic-scaling-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md`.
+
+## EXP-LOCAL-HOM002-SYN-SCALING-128-20270102
+Recommendation: positive. Fresh 128-neuron feedforward fourfold-size rate-control confirmation, 74.83/59.86 percent relative reductions. Not a matched size causal comparison or recurrent/learning generalization.
+Human review: pending. Source report: `research/reports/hom002-native-synaptic-scaling-128-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md`.
+
+## EXP-LOCAL-HOM003-RECURRENT-128-20270102
+Recommendation: positive. Fresh 128-neuron fixed recurrent ring confirmed bounded afferent rate regulation; 73.00/58.91 percent relative error reductions against fixed and donor-yoked controls. Actual recurrent transmission checked. Does not establish learned control, general recurrent stability or biological truth.
+Human review: pending. Source report: `research/reports/hom003-native-recurrent-scaling-128-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md`.
+
+## Boundary for review
+Do not promote a positive trial on the strength of green QA alone. Review EACH claim and controls, retain negative observations, link exact frozen source and raw artifacts, and record actual reviewer/decision only when authorized. Strict separation of source-bound working answers, experimental DATA, EVID, and independent external replication.
