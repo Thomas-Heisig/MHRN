@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "kind": "BOUNDED_RQ_ANSWER_SYNTHESIS_NOT_NEW_EVID",
+  "source_commit_before_answers": "716b8008240214b4493e9ee34ee165f8e65a1e49",
+  "answers": [
+    {
+      "rq": "RQ-TIER-002",
+      "answer": "CPU-Referenz, je 3 Seeds: 128/1.024 Neuronen ohne 20-ms-Verletzung (je 768 Messticks). 5.000: 89,34–90,18 Hz, 8/768 Verletzungen; 10.000: 42,37–42,82 Hz, 25.000: 15,44–15,74 Hz, 100.000: 3,07–3,08 Hz (je 768/768 Verletzungen). Größte im kurzen Fenster bestandene Größe 1.024, keine Echtzeitgarantie.",
+      "limit": "Nur festgelegte native CPU-Referenzgraphen (4 Kanten/Neuron), 256 Messticks pro Arm, getrennte Warmup-Ticks. Kein nachhaltiger 50-Hz-Nachweis, keine Energie-/Speicherbandbreitenmessung, CUDA oder Hochrechnung. Gemessene Mean/p50/p95/p99/max, Events, RSS und CPU-Zeit im Rohbericht. 18 Originalarme vollständig unabhängig nachgerechnet; Engineering, nicht EVID. Quellen: research/reports/rq-tier002-bounded-cpu-deadline-20270102/ANSWER-SOURCES.json.",
+      "basis": "ai_verified_data_human_review_pending",
+      "source_files": [
+        {
+          "path": "research/reports/tier50-cpu-latency-local-20270102/REPORT.md",
+          "sha256": "3c43db16402e9e35bbd2786f0534fa57302fa81ded69da3c83d7e779e62425be"
+        },
+        {
+          "path": "research/reports/tier50-cpu-latency-local-20270102/verification-and-tools/TIER50-CPU-RAW-RECOUNT-20270102.json",
+          "sha256": "bdc4de5c22239b249be21d86e4c37c2b4b35ee7057173b365ba1c410e553736b"
+        },
+        {
+          "path": "research/reports/tier50-cpu-latency-local-20270102/original-run/analysis.json",
+          "sha256": "3198dddc7cf66d200402c2004b75eeb3caae34700332b9e7eb66ef19311d109e"
+        },
+        {
+          "path": "research/reports/tier50-cpu-latency-local-20270102/original-run/frozen.json",
+          "sha256": "abcf81e8371241b91c120a3c63e7be9480844e167e3bb27cd38aeb99f5e7b97d"
+        },
+        {
+          "path": "research/reports/tier50-cpu-latency-local-20270102/archive-index.json",
+          "sha256": "7e7810ce88bc8466f593a972a380d8d2f1ce92e5e33f8d69e65da5267757e3d1"
+        }
+      ]
+    }
+  ],
+  "evidence_promoted": false
+}

@@ -45,6 +45,10 @@
     {
       "path": "reports/rq-bounded-propagation-components-20270102/ANSWER-SOURCES.json",
       "sha256": "d054f372824a623710fd8e7bd7c64e7dda2420d4009859a9cabc72123f28b3bd"
+    },
+    {
+      "path": "reports/rq-tier002-bounded-cpu-deadline-20270102/ANSWER-SOURCES.json",
+      "sha256": "8e9c90a805e40daa4698b3e05aabc3b35a1d1db68b99323b5df7b09e5ae959a5"
     }
   ]
 }
