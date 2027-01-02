@@ -21,6 +21,7 @@ from src.core.neuron import NeuronConfig
 from src.core.spatial_index import unpack_coords
 from src.core.synapse import SynapseConfig
 from src.learning.learning_engine import LearningEngine
+from src.playground.native_hidden_topology import Wiring, validate_wiring
 
 DRIVE = 400.0
 POPULATION = 4
@@ -145,7 +146,9 @@ class HiddenCircuit:
         )
 
 
-def build_circuit(state: HiddenPolicyState) -> HiddenCircuit:
+def build_circuit(
+    state: HiddenPolicyState, *, hidden_wiring: Wiring | None = None
+) -> HiddenCircuit:
     config = Brain5DConfig(
         dimensions=(3, 4, POPULATION, 2, 1),
         simulation=SimulationConfig(max_delay=2, debug_invariants=True),
@@ -191,11 +194,21 @@ def build_circuit(state: HiddenPolicyState) -> HiddenCircuit:
     # initialization, differing only in which of the two rails it receives.
     # This is generic nonlinear feature wiring, not a learned hidden topology.
     # The output topology is identical for every possible future task.
-    for a in range(2):
-        for b in range(2):
-            for post in hidden[2 * a + b]:
-                for pre in inputs[0][a] + inputs[1][b]:
-                    connect(pre, post)
+    if hidden_wiring is None:
+        for a in range(2):
+            for b in range(2):
+                for post in hidden[2 * a + b]:
+                    for pre in inputs[0][a] + inputs[1][b]:
+                        connect(pre, post)
+    else:
+        validate_wiring(hidden_wiring)
+        sensor_ids = tuple(
+            cell for variable in inputs for rail in variable for cell in rail
+        )
+        hidden_ids = tuple(cell for group in hidden for cell in group)
+        for post, row in zip(hidden_ids, hidden_wiring, strict=True):
+            for index in row:
+                connect(sensor_ids[index], post)
     for group in hidden:
         for pre in group:
             for rail in outputs:
@@ -236,6 +249,7 @@ def commit(
     explore: bool,
     learning: bool,
     plasticity_scope: Literal["all", "output_only"] = "all",
+    hidden_wiring: Wiring | None = None,
 ) -> HiddenEpisode:
     """The native graph and action are independent of any task or reward."""
     if (
@@ -247,7 +261,7 @@ def commit(
         raise ValueError("invalid binary rails")
     if plasticity_scope not in ("all", "output_only"):
         raise ValueError("unsupported native hidden CPU plasticity scope")
-    circuit = build_circuit(state)
+    circuit = build_circuit(state, hidden_wiring=hidden_wiring)
     net = circuit.network
     engine = None
     if learning:

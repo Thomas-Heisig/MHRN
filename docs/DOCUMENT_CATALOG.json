@@ -4,10 +4,10 @@
   "scope": "docs",
   "warning": "Classification describes document role; it does not promote DATA to EVID or certify scientific validity.",
   "summary": {
-    "file_count": 232,
+    "file_count": 233,
     "status": {
       "archive": 8,
-      "current": 148,
+      "current": 149,
       "current_wip": 6,
       "experimental": 2,
       "historical": 68
@@ -37,7 +37,7 @@
       "release_record": 12,
       "research_documentation": 21,
       "research_roadmap": 1,
-      "roadmap": 21,
+      "roadmap": 22,
       "sprint_record": 10,
       "update_record": 4
     },
@@ -66,7 +66,7 @@
       "normative_quality_contract": 21,
       "normative_structural_approval_contract_draft": 1,
       "operator_or_developer_guidance": 9,
-      "planning": 21,
+      "planning": 22,
       "planning_status": 2,
       "research_context": 13,
       "technical_interface_documentation": 10
@@ -1710,6 +1710,19 @@
       "evidence_role": "historical_only",
       "rationale": "Rule-classified repository documentation; exact scientific authority depends on referenced DATA/EVID.",
       "classification_rule": "docs-zone:07-changelog",
+      "review_required": false
+    },
+    {
+      "path": "docs/08-roadmap/D01-V3-TOPOLOGY-TRANSFER.md",
+      "domain": "docs",
+      "kind": "roadmap",
+      "status": "current",
+      "authority": "planning",
+      "mutability": "editable",
+      "citation": "cite_as_planning_not_result",
+      "evidence_role": "planning_only",
+      "rationale": "Roadmap/TODO material expresses plans and must not be read as achieved evidence.",
+      "classification_rule": "override:docs/08-roadmap",
       "review_required": false
     },
     {
