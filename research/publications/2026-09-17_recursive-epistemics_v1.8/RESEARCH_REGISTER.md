@@ -7047,7 +7047,7 @@ Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questi
 
 ## RQ-TIER-002
 
-Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.design-20270102.yaml](../../registry/questions.design-20270102.yaml), JSON-Pointer `/26`.
+Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry/questions.design-20270102.yaml](../../registry/questions.design-20270102.yaml), JSON-Pointer `/26`.
 
 ```json
 {
@@ -7058,11 +7058,11 @@ Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questi
   "literature": [],
   "hypotheses": [],
   "evidence": [],
-  "status": "open",
+  "status": "in_progress",
   "answer": {
-    "current": null,
-    "confidence": "none",
-    "limitations": "Design proposal only; protocol, falsification threshold, analysis and execution remain to be frozen independently."
+    "current": "CPU-Referenz, je 3 Seeds: 128/1.024 Neuronen ohne 20-ms-Verletzung (je 768 Messticks). 5.000: 89,34–90,18 Hz, 8/768 Verletzungen; 10.000: 42,37–42,82 Hz, 25.000: 15,44–15,74 Hz, 100.000: 3,07–3,08 Hz (je 768/768 Verletzungen). Größte im kurzen Fenster bestandene Größe 1.024, keine Echtzeitgarantie.",
+    "confidence": "medium",
+    "limitations": "Nur festgelegte native CPU-Referenzgraphen (4 Kanten/Neuron), 256 Messticks pro Arm, getrennte Warmup-Ticks. Kein nachhaltiger 50-Hz-Nachweis, keine Energie-/Speicherbandbreitenmessung, CUDA oder Hochrechnung. Gemessene Mean/p50/p95/p99/max, Events, RSS und CPU-Zeit im Rohbericht. 18 Originalarme vollständig unabhängig nachgerechnet; Engineering, nicht EVID. Quellen: research/reports/rq-tier002-bounded-cpu-deadline-20270102/ANSWER-SOURCES.json."
   },
   "created": "2027-01-02",
   "updated": "2027-01-02"
