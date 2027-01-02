@@ -391,10 +391,12 @@ test("Release workspace renders the documentation timeline", async ({ page }) =>
   await selectRoute(page, "release", "development");
   await expect(page.locator("#development-timeline-track .dev-node-marker-tech")).toContainText("hier");
   await expect(page.locator('#development-timeline-track .dev-node')).toHaveCount(11);
-  await expect(page.locator('#development-timeline-track .dev-node-marker-sci')).toContainText('Evidenz');
+  await expect(page.locator('#development-timeline-track .dev-node-marker-sci')).toContainText('Forschungs-Infrastruktur');
   await expect(page.locator('#development-timeline-track [data-development-stage="3"]')).toHaveClass(/is-tech-here/);
   await expect(page.locator('#development-timeline-track [data-development-stage="2"]')).toHaveClass(/is-sci-here/);
-  await expect(page.locator("#development-score-grid")).toContainText("Scientific Evidence");
+  await expect(page.locator("#development-score-grid")).toContainText("EVID-Verknüpfungsquote");
+  await expect(page.locator("#development-score-grid .dev-stat").filter({hasText:"EVID-Verknüpfungsquote"})).toContainText("nicht bewertet");
+  await expect(page.locator("#development-score-grid .dev-stat").filter({hasText:"Unabhängig replizierte Claims"})).toContainText("unbekannt");
   await expect(page.locator("#development-scale-grid .dev-scale")).toHaveCount(2);
   await expect(page.locator("#development-scale-grid")).toContainText("5.000");
   await page.locator('#development-stage-list [data-development-stage="3"]').click();
