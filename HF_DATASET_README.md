@@ -15,7 +15,7 @@ pretty_name: MHRN Research Data
 
 # MHRN Research Data
 
-This dataset repository is an automatically generated public mirror of the `research/` tree from the canonical MHRN GitHub repository.
+This dataset repository is a rolling discovery mirror of research material from the canonical MHRN GitHub repository. The latest published software is [v0.6.0-alpha.10](https://github.com/Thomas-Heisig/MHRN/releases/tag/v0.6.0-alpha.10), DOI [10.5281/zenodo.25866616](https://doi.org/10.5281/zenodo.25866616). The software DOI is not a dataset DOI. Source candidate 0.7.0-alpha.1 is not a published release. Check the mirror manifest for its exact source and scope.
 
 Canonical source: https://github.com/Thomas-Heisig/MHRN
 

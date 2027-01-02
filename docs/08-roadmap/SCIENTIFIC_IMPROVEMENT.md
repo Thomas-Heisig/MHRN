@@ -40,3 +40,24 @@ Finish frozen comparison and review queue before deploying the refactor to
 Research. Verify clean installation, run independent reference checks and
 establish replication packages before scientific outreach. No autonomous release
 or EVID promotion is authorized by this document.
+
+## Execution priorities confirmed 2027-01-02
+
+These are three active, unresolved gaps, not completed milestones. Order work by
+dependency rather than by a release date. Keep the existing research questions
+and frozen protocols unchanged.
+
+| Workstream | Next executable step | Completion definition | Stop / next decision |
+| --- | --- | --- | --- |
+| P0 external independent replication | Inventory release-safe V82b/V84 (bounded supervised association) and GEN001-V2 (valid negative) packages; checksum the exact source, controls, raw-data locators, and clean installation instructions. Separately verify independent reviewer availability. | An unaffiliated operator executes the frozen protocol independently and returns all seeds, controls, deviations and raw measurement digests; independent review is recorded, including negative/null outcomes. | No external transfer before rights/privacy/export check; no claim based on internal re-run or an unanswered invitation. |
+| P1 functional learning | Use the V85 proposal to investigate native teacher-free retrieval after frozen supervised association, including overlap and interference. Then define disjoint AND/OR and XOR experiments with explicit learning-off, sham, random-label, majority and leakage controls. | Pre-register thresholds before execution; for the proposed Boolean study, XOR >90% on each of at least three seeds, AND/OR >90%, learning-off <50% under a defined balanced evaluation, random-label <60%. Report every seed, failure and uncertainty; classify as DATA until review. | If teacher-free output is silent, data leakage occurs, or a control fails, retain the result, stop escalation, and diagnose the measurement chain. No retroactive threshold changes. |
+| P1 numerical calibration | Read the existing R2 freeze, verify every named digest, seed freshness, mapping parity, runner independence and decision-rule tests against the exact source; only then obtain the separate explicit execution record. Start with fixed membrane trajectories and event timing; progress to matched networks and plasticity. | Independently implemented reference trajectories with the same equations, units, initial states, numerical method, step, input, event order, delays and reset; predeclared tolerances and complete residual/negative-conformance report. Separate exact digital state parity from floating-point tolerance and scientific outcomes. | Missing independence, mismatch, incomplete calibration or absent source-specific authorization blocks the formal run. Do not waive these constraints to make the dashboard green. |
+
+Existing source pointers: [Replication invitation](../../INDEPENDENT_REPLICATION.md),
+[V85 prospective native association](../../research/reports/cloud-import-20270101/PROPOSED-V85-NATIVE-ASSOCIATIVE-MODEL-20270101.md),
+[GEN001-V2 proposal](../../research/proposals/PROPOSED-GEN001-V2.json),
+[R2 frozen preregistration](../../research/preregistrations/PREREG-S1-TOPO-REFERENCE-R2.freeze.json).
+The V85 and Boolean criteria above are planning proposals, not a new preregistration,
+authorization or empirical result. Record status in the canonical registries
+rather than inventing separate evidence IDs. Local experimental readiness is
+not the same as authorization for protected protocols or publication.
