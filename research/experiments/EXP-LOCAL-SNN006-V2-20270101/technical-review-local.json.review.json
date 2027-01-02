@@ -1,0 +1,8 @@
+{
+  "artifact_path": "experiments/EXP-LOCAL-SNN006-V2-20270101/technical-review-local.json",
+  "review_status": "accepted_as_interpretation",
+  "reviewer": "Thomas Heisig",
+  "reviewed_at": "2027-01-02T11:24:11.026151+00:00",
+  "comments": "Express owner decision 'Begrenzte Interpretation akzeptieren' at 2027-01-02T11:21:01+00:00; transcribed by AI assistant, not reviewer authorship or external peer review. 20 runs, 2 million ticks; 10/10 tonic realizations meet frozen three-neuron stimulus stability limits and no-input quiescence. 20/20 historical criterion decisions; 19/20 exact spike-window trajectories, one difference unresolved. No autonomous, biological, independent external or EVID claim. Private confirmation record SHA-256 ae259d2bcc73d032b5f5a5dfe49f553c92ca2a45618e4d55214d9108c05a9a81; no signature. No automatic evidence promotion or publication authorization. The current archived manifest and raw-index serialized hashes differ from the original technical-review recorded hashes; the exact technical review and all 20 indexed raw files have been verified. This is a bounded interpretation of the technical result, not a byte-equivalence claim for those two metadata files.",
+  "artifact_content_digest": "e17d6da2486688e0624924eb763484d83227f9fc1a7e0a08588a6139e730f4ec"
+}
