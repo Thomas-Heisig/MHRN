@@ -1,0 +1,319 @@
+{
+  "schema_version": 1,
+  "kind": "LOCAL_DATA_REVIEW_DOSSIER_NOT_EVID",
+  "source_commit": "82290a81d28f9af76688f293ef3e66a489280bdd",
+  "checked_at_utc": "2027-01-02T07:28:40.051958+00:00",
+  "existing_evid_exactly_unchanged": {
+    "EVID-2026-01": "7dd1460535e9aefa51b250d15fcb0f5e9802bc6a1c9dde5444de792d0788cd6f",
+    "EVID-2026-02": "1ca8335e029f37f13157c960704f2c6538552b0829d88b3b6bd4c3dbc899e092",
+    "EVID-2026-03": "ac5c2f11635e7e2720c31b7812ea93f49b467af3e83d5fe72ff834bd528dfc1d",
+    "EVID-2026-04": "0af4487cd454d82d042f48e7599c67595f97d92aafb27e5971785b19816d4e72",
+    "EVID-2026-05": "bf35cdcd97f27272dbe1103cebe7fb241ddab512c10a61346a567e5f8ad6e628",
+    "EVID-2026-06": "5545dfb880d6316bf2416859ee6ff0b97ded9bf5b2cd73628f2f65676ea61b9f",
+    "EVID-2026-07": "2bfe7d5a041703938f57cc04517cbfa2f1bf822040e5aea6c1f23b2833a12459",
+    "EVID-2026-08": "0dc14f5a262329cb221a3bb13bc401e7e1e8f8c94cf9d99909a2801cd596b9dc",
+    "EVID-2026-09": "66e78c5481fa585346bbba05a465bbebc59f243a4a7cd76fc860bacf0a3f8d9f",
+    "EVID-2026-10": "0699f584b123d3b727daad3969dd4a91c91407ae7c3559aa056dc1a3d53ac456",
+    "EVID-2026-11": "e6addf55ede01b94bcbf1209ce2ff4082fd79b782fdb7f8694a0bdf852840893",
+    "EVID-2026-12": "4e8ec22d1b012148dd95d9d3fd7a938e08151f2f21a9758d804eed8f8736363d",
+    "EVID-2026-13": "96447b4a1df5035a238cab7a354174d3e0811e1325b1dda39e3aa216b2fc5ab6",
+    "EVID-2026-14": "71172afd1a1fb7f46925ce18dabb05979bc94e6b815ffca0efb20f1119608c79",
+    "EVID-2026-15": "edd6f463ed13722d93190f7fc771ae006bd3f813b2a7694541e15093e549e6c4",
+    "EVID-2026-16": "cdfb6b3f84651f75dd67c613d4454ef3ed520982aa6ae840bcd0f9a3972e383d",
+    "EVID-2026-18": "0c2663200975f74fee9012408a77beaea0e9bdb73bfac355eb7988ff1dc92ab5",
+    "EVID-2026-19": "6aaff7b749abc20bd1f819522a0dfe8129ff21871965255578c8a538939af913",
+    "EVID-2026-20": "2e805d440e3c2f638ae79c69f0dec3a22768c866533f8dc6cca78a91c8968cc8"
+  },
+  "original_audit": {
+    "path": "research/reports/evidence-register-audit-20270102/EVID-REGISTER-AUDIT-20270102.json",
+    "sha256": "b9cf821eac65ae3a64b3eabf72f0fdb863003f74f2cae09117c8d4cc67b71452"
+  },
+  "candidate_count": 10,
+  "positive_bounded": 6,
+  "negative_composite": 4,
+  "entries": [
+    {
+      "experiment_id": "EXP-LOCAL-GEN16-CONFIRM-20270102",
+      "candidate_path": "research/reports/gen16-confirmation-local-20270102/EVIDENCE-REVIEW-CANDIDATE.json",
+      "candidate_sha256": "c2c13bfc8644546e48bb0e182e4b5976a109581bb31dd49f31145b17bae3d4ec",
+      "source_commit": "505e24c4f2bfc57c13cbe7089341791b73a5106c",
+      "source_artifact_references": {
+        "freeze_sha256": {
+          "path": "research/reports/gen16-confirmation-local-20270102/gen16-frozen-505e24c4.json",
+          "sha256": "1da3559bdfed30699f4ab544a3c7c5df343a7437cdb625409011e9288b181682"
+        },
+        "analysis_sha256": {
+          "path": "research/reports/gen16-confirmation-local-20270102/original-run/analysis.json",
+          "sha256": "ad50e0242d6d1cc1ec6cae0e05997f4a8ee4a06439247fc3e66fb030046af091"
+        },
+        "recount_sha256": {
+          "path": "research/reports/gen16-confirmation-local-20270102/GEN16-RECOUNT-20270102.json",
+          "sha256": "1badacd1eb229bb3a2a91dbcbf1e0707b4eadde1ccaba5f6c6175e985ef84939"
+        }
+      },
+      "review_report_path": "research/reports/gen16-confirmation-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+      "review_report_sha256": "ece76ef73685d531f6b1074dcd4ea8b66fa77f32928c8af299e922e38faeab0c",
+      "recommended_disposition": "positive",
+      "recommended_scope": "Native supervised association on novel partial patterns of two trained families: 562/576; not arbitrary unseen families, autonomous logic or generalization. Prior GEN001-V2 negative preserved.",
+      "human_review_completed": false,
+      "reviewer": null,
+      "decision": null,
+      "evidence_promoted": false
+    },
+    {
+      "experiment_id": "EXP-LOCAL-D01V2-FACTORIAL-20270102",
+      "candidate_path": "research/reports/d01v2-factorial-local-20270102/EVIDENCE-REVIEW-CANDIDATE.json",
+      "candidate_sha256": "1df86288db22ed4ad0e5daabec94fbab506c006588592dd512f82db834b312f2",
+      "source_commit": "4b4c01926edfc762da01508dc5418fdb3e36d36e",
+      "source_artifact_references": {
+        "freeze_sha256": {
+          "path": "research/reports/d01v2-factorial-local-20270102/d01v2-frozen-4b4c0192.json",
+          "sha256": "18d3f785e3d7a2c9dbca92f02b2c3566c9b682287f043c87adf4551357fb51cb"
+        },
+        "analysis_sha256": {
+          "path": "research/reports/d01v2-factorial-local-20270102/original-run/analysis.json",
+          "sha256": "ae39350d5901e55ab9212d0ad0068e03b04dc515dc80b39fb7415a6b2f14d095"
+        },
+        "recount_sha256": {
+          "path": "research/reports/d01v2-factorial-local-20270102/D01V2-RECOUNT-20270102.json",
+          "sha256": "7ff93c0a21bed960be799b69cff340aa1898ce635182e6a152c4a230133b5d47"
+        }
+      },
+      "review_report_path": "research/reports/d01v2-factorial-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+      "review_report_sha256": "9b7e35ab83c4870c4aee629d35711d2255188d077d18d41abae0d33f806169b1",
+      "recommended_disposition": "positive",
+      "recommended_scope": "Native consequence-modulated learned AND/OR/XOR in a fixed engineered coincidence architecture. All primary thresholds met; isolated mask benefit, tie-only effect null. No self-organized hidden features.",
+      "human_review_completed": false,
+      "reviewer": null,
+      "decision": null,
+      "evidence_promoted": false
+    },
+    {
+      "experiment_id": "EXP-LOCAL-D01V3-TOPOLOGY-20270102",
+      "candidate_path": "research/reports/d01v3-topology-transfer-local-20270102/EVIDENCE-REVIEW-CANDIDATE.json",
+      "candidate_sha256": "3b25414e45223cb1d7ee5d5cb629de9f4e2c446ba6b53504daa889d82c5481e3",
+      "source_commit": "21a367ced3f65f9984f39b891a15b4e2fd44d248",
+      "source_artifact_references": {
+        "freeze_sha256": {
+          "path": "research/reports/d01v3-topology-transfer-local-20270102/d01v3-frozen-21a367ce.json",
+          "sha256": "b750e41f50964b085620753df85282b7f0bc07a3915627e8ed721f7db8ffdbd8"
+        },
+        "analysis_sha256": {
+          "path": "research/reports/d01v3-topology-transfer-local-20270102/original-run/analysis.json",
+          "sha256": "17d5646963ab8a4cb524fcfbdd801b9e2496b3707140875dfd3782055706c9dd"
+        },
+        "recount_sha256": {
+          "path": "research/reports/d01v3-topology-transfer-local-20270102/D01V3-RECOUNT-20270102.json",
+          "sha256": "470dffe7d4bcb6ea8d4a268d856f7360b43770dfdf5e995868aa7234bd3bd268"
+        }
+      },
+      "review_report_path": "research/reports/d01v3-topology-transfer-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+      "review_report_sha256": "bec14e60b8a83ae82f7ac4399865bf6fb19a25fe4727ba228d0f20f56a7aedef",
+      "recommended_disposition": "negative_composite",
+      "recommended_scope": "Strong fixed topology result but AND seed41308 failed 36/48; full composite fails despite control contrasts. No topology robustness or universal generalization.",
+      "human_review_completed": false,
+      "reviewer": null,
+      "decision": null,
+      "evidence_promoted": false
+    },
+    {
+      "experiment_id": "EXP-LOCAL-D01V4A-RECRUITMENT-20270102",
+      "candidate_path": "research/reports/d01v4a-readout-recruitment-local-20270102/EVIDENCE-REVIEW-CANDIDATE.json",
+      "candidate_sha256": "5133a68d2c10a1aa427f501e421892781e4a2b3712e8c80da68db0c2c872be6b",
+      "source_commit": "4c2391012fcc219810d7a1d4e2141c8e13b3da4f",
+      "source_artifact_references": {
+        "freeze_sha256": {
+          "path": "research/reports/d01v4a-readout-recruitment-local-20270102/original-run/frozen.json",
+          "sha256": "f72db219f2560283b761cadd07ca355b242d922dc70b742c8b1d2eb311e819f3"
+        },
+        "analysis_sha256": {
+          "path": "research/reports/d01v4a-readout-recruitment-local-20270102/original-run/analysis.json",
+          "sha256": "b2dc157a9bba39a4c8f45b113ba95a2a8c3b2032add789a0b8f05c0f877702f3"
+        },
+        "recount_sha256": {
+          "path": "research/reports/d01v4a-readout-recruitment-local-20270102/verification-and-tools/D01V4A-RECOUNT-20270102.json",
+          "sha256": "458e3ce442e71df6c41eabb17be3df2cb7924a88cef5a2298fa7e9bd91c85a00"
+        }
+      },
+      "review_report_path": "research/reports/d01v4a-readout-recruitment-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+      "review_report_sha256": "96974fc4f1550f51d83710b6e9429a4368487219e6e909129d100f971e7b7508",
+      "recommended_disposition": "positive",
+      "recommended_scope": "160-epoch fixed architecture AND/OR/XOR 576/576 in A and B on twelve seeds. AND secondary budget benefit null. No autonomous logic formation.",
+      "human_review_completed": false,
+      "reviewer": null,
+      "decision": null,
+      "evidence_promoted": false
+    },
+    {
+      "experiment_id": "EXP-LOCAL-D01V4C2-LEARNING-20270102",
+      "candidate_path": "research/reports/d01v4c2-xor-partial-confirmation-local-20270102/EVIDENCE-REVIEW-CANDIDATE.json",
+      "candidate_sha256": "122c033fb0b3f90d8084cd149d904f865f2dbecde9e5d5078c3c5163720cadd7",
+      "source_commit": "dc27fb4c48de1d805cc61c5503ee596e0d3b6e2a",
+      "source_artifact_references": {
+        "freeze_sha256": {
+          "path": "research/reports/d01v4c2-xor-partial-confirmation-local-20270102/original-run/frozen.json",
+          "sha256": "fa19a96752e900a7d82b5d9c43eaa5c595f821a93c19e1fb72b1ff242b6338a0"
+        },
+        "analysis_sha256": {
+          "path": "research/reports/d01v4c2-xor-partial-confirmation-local-20270102/original-run/analysis.json",
+          "sha256": "b24b31ffe4a4f2fe0d0c41c87718555436a40b5540ac8db72b3de9192d3efa09"
+        },
+        "recount_sha256": {
+          "path": "research/reports/d01v4c2-xor-partial-confirmation-local-20270102/verification-and-tools/D01V4C2-RECOUNT-20270102.json",
+          "sha256": "3cfe7a4e15249a292287346990eccd4d5691ac42223817cf53aa1076675e916b"
+        }
+      },
+      "review_report_path": "research/reports/d01v4c2-xor-partial-confirmation-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+      "review_report_sha256": "06f010cb241ada535a4f4a92a446374730f2b29100fc6a07ff18b3b401eee1d3",
+      "recommended_disposition": "negative_composite",
+      "recommended_scope": "Minimal 2/128 rewired graph XOR 564/576 A/B, one seed 36/48; predeclared robustness criterion not met. Random topology not activity-matched.",
+      "human_review_completed": false,
+      "reviewer": null,
+      "decision": null,
+      "evidence_promoted": false
+    },
+    {
+      "experiment_id": "EXP-LOCAL-D01V5-CREDIT-20270102",
+      "candidate_path": "research/reports/d01v5-native-credit-allocation-local-20270102/EVIDENCE-REVIEW-CANDIDATE.json",
+      "candidate_sha256": "ad5ff808b7c3c106b6414078201fc105caca44838a7365f70456b7f3da72cfae",
+      "source_commit": "74dc22717f12db92717a6db1d7736444fe0f5cf8",
+      "source_artifact_references": {
+        "freeze_sha256": {
+          "path": "research/reports/d01v5-native-credit-allocation-local-20270102/original-run/frozen.json",
+          "sha256": "fd6cee5ac7290e640a287fe3ecd8ce9847bd5e6e11c5564017d8167525def571"
+        },
+        "analysis_sha256": {
+          "path": "research/reports/d01v5-native-credit-allocation-local-20270102/original-run/analysis.json",
+          "sha256": "f66a1e3bff71abddc3140772a6cdc6fec750037e60f8f4b3da367dbb32e3718b"
+        },
+        "recount_sha256": {
+          "path": "research/reports/d01v5-native-credit-allocation-local-20270102/verification-and-tools/D01V5-RAW-RECOUNT-20270102.json",
+          "sha256": "23d03741f3fc763d5dba9977186a4e8ab7e2b504f7823cd8451d1de7b9a1ff21"
+        }
+      },
+      "review_report_path": "research/reports/d01v5-native-credit-allocation-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+      "review_report_sha256": "f97643e8622effcc8b96f743f24e1ed52cf5cedeb86fd363c43b0ed5ad22d80f",
+      "recommended_disposition": "negative_composite",
+      "recommended_scope": "Activity-dependent credit allocation failed both superiority and per-seed threshold against native/shuffled controls. Original graph repeated positive; no canonical superiority.",
+      "human_review_completed": false,
+      "reviewer": null,
+      "decision": null,
+      "evidence_promoted": false
+    },
+    {
+      "experiment_id": "EXP-LOCAL-HOM001-SYN-SCALING-20270102",
+      "candidate_path": "research/reports/hom001-native-synaptic-scaling-local-20270102/EVIDENCE-REVIEW-CANDIDATE.json",
+      "candidate_sha256": "0f1a3f0942ad04fc77185db4cc470e2750e03c7b42c2655a4751784e9c450552",
+      "source_commit": "0a929268c3031413fcf072aa2fa3b2ab85b78ac6",
+      "source_artifact_references": {
+        "freeze_sha256": {
+          "path": "research/reports/hom001-native-synaptic-scaling-local-20270102/original-run/frozen.json",
+          "sha256": "c408f4c64d5c8da923aabca402c76d75437e30224f822e918f443d8c3866947a"
+        },
+        "analysis_sha256": {
+          "path": "research/reports/hom001-native-synaptic-scaling-local-20270102/original-run/analysis.json",
+          "sha256": "7e8da7da8dc0438e7b0117508d14a4d56c2845a0b057629387eabb73312377f3"
+        },
+        "recount_sha256": {
+          "path": "research/reports/hom001-native-synaptic-scaling-local-20270102/verification-and-tools/HOM001-SYN-SCALING-RECOUNT-20270102.json",
+          "sha256": "258f079bb78464914a4562f8464e4267306c3706106ba0eb5b6ae99905107495"
+        }
+      },
+      "review_report_path": "research/reports/hom001-native-synaptic-scaling-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+      "review_report_sha256": "52f04bb87aca2c5fbebca75ef4c02747974d4d0c70fd8b45aeef377645c59045",
+      "recommended_disposition": "positive",
+      "recommended_scope": "Native 32-neuron feedforward synaptic regulation reduced rate error against fixed and donor-yoked controls. No intrinsic, recurrent or learned control claim.",
+      "human_review_completed": false,
+      "reviewer": null,
+      "decision": null,
+      "evidence_promoted": false
+    },
+    {
+      "experiment_id": "EXP-LOCAL-HOM002-SYN-SCALING-128-20270102",
+      "candidate_path": "research/reports/hom002-native-synaptic-scaling-128-local-20270102/EVIDENCE-REVIEW-CANDIDATE.json",
+      "candidate_sha256": "6708ac43007388bac3aaffbc1aaf7b9e0c2ff83b433caff2f694dfffd0f07c88",
+      "source_commit": "d5a16b078eb85cb21cf99ac7d7a68476adc10efc",
+      "source_artifact_references": {
+        "freeze_sha256": {
+          "path": "research/reports/hom002-native-synaptic-scaling-128-local-20270102/original-run/frozen.json",
+          "sha256": "f84d9839be299d7f7ec474ac698cdd898cf173f2466c5240da14e00a23ae65cc"
+        },
+        "analysis_sha256": {
+          "path": "research/reports/hom002-native-synaptic-scaling-128-local-20270102/original-run/analysis.json",
+          "sha256": "8d2e07c7a412609fbae0c2f62aeab44854a549f7bf21a66de3e770b8098cd420"
+        },
+        "recount_sha256": {
+          "path": "research/reports/hom002-native-synaptic-scaling-128-local-20270102/verification-and-tools/HOM002-SYN-SCALING-128-RECOUNT-20270102.json",
+          "sha256": "e2e0c3c249e85c133ba0d47d7d414dfad58789f699699d9b1d73ed05b17d596f"
+        }
+      },
+      "review_report_path": "research/reports/hom002-native-synaptic-scaling-128-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+      "review_report_sha256": "643334648ddbecb0030646733491edc365b7a818aa3879e6a55a62ac355fd5bc",
+      "recommended_disposition": "positive",
+      "recommended_scope": "Fresh 128-neuron feedforward fourfold-size rate-control confirmation, 74.83/59.86 percent relative reductions. Not a matched size causal comparison or recurrent/learning generalization.",
+      "human_review_completed": false,
+      "reviewer": null,
+      "decision": null,
+      "evidence_promoted": false
+    },
+    {
+      "experiment_id": "EXP-LOCAL-HOM003-RECURRENT-128-20270102",
+      "candidate_path": "research/reports/hom003-native-recurrent-scaling-128-local-20270102/EVIDENCE-REVIEW-CANDIDATE.json",
+      "candidate_sha256": "0ac0a144ea796112c5081aa07e70ad1d2075da7447da2b4d06355a4e586ad7e8",
+      "source_commit": "463816b415a60c3a1927723cf380c35e670fac49",
+      "source_artifact_references": {
+        "freeze_sha256": {
+          "path": "research/reports/hom003-native-recurrent-scaling-128-local-20270102/original-run/frozen.json",
+          "sha256": "9a991d54e5ef9cef79e8647ef6694fda53108fc78296f040021def1ebf69b17c"
+        },
+        "analysis_sha256": {
+          "path": "research/reports/hom003-native-recurrent-scaling-128-local-20270102/original-run/analysis.json",
+          "sha256": "0f0e13aca39ec970d6b4405d8d2fcb75f5dc93fde134a67f8dfb970ce7cfbc9a"
+        },
+        "recount_sha256": {
+          "path": "research/reports/hom003-native-recurrent-scaling-128-local-20270102/verification-and-tools/HOM003-RECURRENT-128-RECOUNT-20270102.json",
+          "sha256": "4fc618b3272f55bec9ebea03ddd969c5132a1df46474738c90a62c067cbd01f9"
+        }
+      },
+      "review_report_path": "research/reports/hom003-native-recurrent-scaling-128-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+      "review_report_sha256": "dc910afeab125e6a0c84ca5e226b29f991c2f9ce35390482cf54717ce25d3c08",
+      "recommended_disposition": "positive",
+      "recommended_scope": "Fresh 128-neuron fixed recurrent ring confirmed bounded afferent rate regulation; 73.00/58.91 percent relative error reductions against fixed and donor-yoked controls. Actual recurrent transmission checked. Does not establish learned control, general recurrent stability or biological truth.",
+      "human_review_completed": false,
+      "reviewer": null,
+      "decision": null,
+      "evidence_promoted": false
+    },
+    {
+      "experiment_id": "EXP-LOCAL-D01V6-EPISODIC-HOM-20270102",
+      "candidate_path": "research/reports/d01v6-episodic-homeostasis-local-20270102/EVIDENCE-REVIEW-CANDIDATE.json",
+      "candidate_sha256": "b1ec013318195215b26a5249442d76291716cf8bc7d27a25d01f9505dcff26ca",
+      "source_commit": "20d5bfa34d54f91974195e004c8c09e03e005077",
+      "source_artifact_references": {
+        "freeze_sha256": {
+          "path": "research/reports/d01v6-episodic-homeostasis-local-20270102/original-run/frozen.json",
+          "sha256": "c17072ef68cb9a0a3472bc108fd93ebbe4ff92976704efd68af8a7d0badc6d8c"
+        },
+        "analysis_sha256": {
+          "path": "research/reports/d01v6-episodic-homeostasis-local-20270102/original-run/analysis.json",
+          "sha256": "6bf047d6ba06adda64ee287010ef98cbc50324a59ec84d0ce644f04ffa845e27"
+        },
+        "recount_sha256": {
+          "path": "research/reports/d01v6-episodic-homeostasis-local-20270102/verification-and-tools/D01V6-RAW-RECOUNT-20270102.json",
+          "sha256": "95296359b60f6507209ee3ef4cbc3147bbdc05704f9098a885babd87f64ee0c6"
+        }
+      },
+      "review_report_path": "research/reports/d01v6-episodic-homeostasis-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+      "review_report_sha256": "d837eef62c7aa207a2ff1832f30ff16b5c1ee8837c0dbd7cdf67821103aaa1fd",
+      "recommended_disposition": "negative_composite",
+      "recommended_scope": "84 arms: partial and original/native XOR A/B 576/576, all seven arms C 0/576. Afferent scaling active, both Holm p=1, no advantage. Retrospective signal loss at hidden layer in all 4032 C trials; not causal or autonomous learning.",
+      "human_review_completed": false,
+      "reviewer": null,
+      "decision": null,
+      "evidence_promoted": false
+    }
+  ],
+  "human_reviews_added": 0,
+  "evidence_promoted": false,
+  "publication_authorized": false
+}
