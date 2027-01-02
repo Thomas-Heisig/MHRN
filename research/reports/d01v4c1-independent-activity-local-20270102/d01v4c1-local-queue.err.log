@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\T_hei\MHRN-Alpha7-Git-QA-20270101\overnight-qa-20270101\d01v4c1-local-queue.py", line 19, in <module>
+    branch=[json.loads(x) for x in (q/'branch-v4c-qa-queue.jsonl').read_text(encoding='utf-8').splitlines()];assert branch[-1]['stage']=='queue' and branch[-1]['status']=='complete','branch integration QA did not complete successfully'
+                                                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: branch integration QA did not complete successfully

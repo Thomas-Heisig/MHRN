@@ -1,0 +1,5 @@
+# V4c1 independent activity opportunity confirmation
+
+Thomas-PC CPU, 2 January 2027, 05:21:43–05:22:20 CET. Exact frozen source 172f03ebc974de68acbf8e62148f111491687b1a. 36/36 arms, 3,456 held-out stimulus probes, 41,472 native ticks; independently recounted all hidden spike counts and the selection condition. The prespecified minimal partial-1 (2/128 changed original hidden edges) passed with worst stratum mean difference 0.5 spikes, silence difference 0, median difference 0, against fixed thresholds 1, 0.05, 1. Random-100 failed all three (3.95139, 0.951389, 4). No activity-matched fully random graph. No output scoring, learning, labels, teacher, reward or EVID used in this experiment. This is the independent activity prerequisite only, allowing the separate pre-frozen XOR learning test; not equivalence, topology superiority, autonomous structure/learning or a scientific review.
+
+Freeze `e15c917a4c305fe3d36cb092d9a7c37e6a7765d3772aa10bc6e018473804b487`, analysis `d7b7d5ecf9651194078b6b9ce3b55b56fae4a4632a83aa8c123250e0ec7d3b04`. Original queue stop, repaired queue and exact full QA preserved.

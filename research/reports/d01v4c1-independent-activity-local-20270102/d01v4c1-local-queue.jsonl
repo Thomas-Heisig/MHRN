@@ -1,0 +1,24 @@
+{"stage": "branch-integration-qa", "status": "waiting", "detail": "PID29568", "utc": "2027-01-02T03:49:14.799768+00:00"}
+{"stage": "queue", "status": "failed", "detail": "AssertionError('branch integration QA did not complete successfully')", "utc": "2027-01-02T03:55:42.605366+00:00"}
+{"stage": "branch-integration-qa", "status": "waiting", "detail": "PID33380", "utc": "2027-01-02T04:06:00.143251+00:00"}
+{"stage": "prior-calibration-complete", "status": "passed", "detail": "fixed partial-1", "utc": "2027-01-02T04:16:23.823020+00:00"}
+{"stage": "pytest-d01v4c1-172f03eb", "status": "started", "detail": "", "utc": "2027-01-02T04:16:23.879828+00:00"}
+{"stage": "pytest-d01v4c1-172f03eb", "status": "passed", "detail": "", "utc": "2027-01-02T04:21:19.508730+00:00"}
+{"stage": "source-bound-regression", "status": "passed", "detail": "{'tests': 3062, 'errors': 0, 'failures': 0, 'skipped': 75}", "utc": "2027-01-02T04:21:19.933323+00:00"}
+{"stage": "v4c1-black", "status": "started", "detail": "", "utc": "2027-01-02T04:21:19.933585+00:00"}
+{"stage": "v4c1-black", "status": "passed", "detail": "", "utc": "2027-01-02T04:21:23.530764+00:00"}
+{"stage": "v4c1-ruff", "status": "started", "detail": "", "utc": "2027-01-02T04:21:23.531002+00:00"}
+{"stage": "v4c1-ruff", "status": "passed", "detail": "", "utc": "2027-01-02T04:21:23.698129+00:00"}
+{"stage": "v4c1-mypy", "status": "started", "detail": "", "utc": "2027-01-02T04:21:23.698355+00:00"}
+{"stage": "v4c1-mypy", "status": "passed", "detail": "", "utc": "2027-01-02T04:21:25.144352+00:00"}
+{"stage": "v4c1-pyright", "status": "started", "detail": "", "utc": "2027-01-02T04:21:25.144606+00:00"}
+{"stage": "v4c1-pyright", "status": "passed", "detail": "", "utc": "2027-01-02T04:21:34.204537+00:00"}
+{"stage": "v4c1-freeze-172f03eb", "status": "started", "detail": "", "utc": "2027-01-02T04:21:34.268526+00:00"}
+{"stage": "v4c1-freeze-172f03eb", "status": "passed", "detail": "", "utc": "2027-01-02T04:21:43.433525+00:00"}
+{"stage": "frozen", "status": "passed", "detail": "e15c917a4c305fe3d36cb092d9a7c37e6a7765d3772aa10bc6e018473804b487", "utc": "2027-01-02T04:21:43.526861+00:00"}
+{"stage": "v4c1-run-172f03eb", "status": "started", "detail": "", "utc": "2027-01-02T04:21:43.527080+00:00"}
+{"stage": "v4c1-run-172f03eb", "status": "passed", "detail": "", "utc": "2027-01-02T04:22:20.026741+00:00"}
+{"stage": "calibration", "status": "complete", "detail": "CONFIRMED_ACTIVITY_OPPORTUNITY", "utc": "2027-01-02T04:22:20.034496+00:00"}
+{"stage": "d01v4c1-independent-recount", "status": "started", "detail": "", "utc": "2027-01-02T04:22:20.034690+00:00"}
+{"stage": "d01v4c1-independent-recount", "status": "passed", "detail": "", "utc": "2027-01-02T04:22:20.487620+00:00"}
+{"stage": "queue", "status": "complete", "detail": "Independent activity confirmation and hidden-spike recount complete; no learning run.", "utc": "2027-01-02T04:22:20.487810+00:00"}
