@@ -1,0 +1,5 @@
+# TIER50 – prospektives lokales CPU-Referenzbenchmark
+
+Plan SHA `328ff1b6a6b2c3bdfe9729d9429bd8b5a7f3c9f99838aaab3ed42b46fc84a845`. RQ-TIER-002 als begrenzte Engineering-Messung, keine wissenschaftliche EVID. 3 frische Seeds 42001–42003, 128/1.024/5.000/10.000/25.000/100.000 Neuronen, je vier belegte ausgehende Synapsen; 32 Warmup und 256 Mess-Ticks pro Arm, 18 Arme, 5.184 native Ticks. Jeder Arm eigener Prozess. Unveränderte native CPU-Dynamik mit Debug-Invarianten, feste Input- und Graphparameter, kein Lernen.
+
+Compute-Dauer und End-to-End-Tickintervall inkl. Messaufwand getrennt, p50/p95/p99/max, Deadlineverletzungen >20 ms, tatsächlich erzielter Gesamtdurchsatz, Ereignisse und gesampelte Gesamt-RSS/CPU-Zeit. Keine ausgelassenen Ticks, keine Speicher-/Energieextrapolation. Einheitliches vorheriges Kriterium: drei Seeds vollständig, null Deadlineverletzungen und Gesamt-Wallrate mindestens 50 Hz. Nur im begrenzten Messfenster, nicht unbegrenzt. 4 GiB freier Host-RAM, 8 GiB freier Datenträger, 8 GiB Worker-RSS, 30 Minuten Kampagnenlimit. Fehler bleiben gesichert, kein Ersatzseed.
