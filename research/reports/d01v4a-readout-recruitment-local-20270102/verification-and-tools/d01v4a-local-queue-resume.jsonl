@@ -1,0 +1,10 @@
+{"stage": "verified-configured-local-gates", "status": "passed", "detail": "2978 passed 75 conditional skips; black/ruff/mypy/configured pyright passed; broad legacy diagnostics identical open work", "utc": "2027-01-02T02:55:10.821492+00:00"}
+{"stage": "v4a-freeze-4c239101", "status": "started", "detail": "", "utc": "2027-01-02T02:55:10.821727+00:00"}
+{"stage": "v4a-freeze-4c239101", "status": "passed", "detail": "", "utc": "2027-01-02T02:55:19.649767+00:00"}
+{"stage": "frozen", "status": "passed", "detail": "f72db219f2560283b761cadd07ca355b242d922dc70b742c8b1d2eb311e819f3", "utc": "2027-01-02T02:55:19.757790+00:00"}
+{"stage": "v4a-run-4c239101", "status": "started", "detail": "", "utc": "2027-01-02T02:55:19.759415+00:00"}
+{"stage": "v4a-run-4c239101", "status": "passed", "detail": "", "utc": "2027-01-02T03:06:50.836452+00:00"}
+{"stage": "measurement", "status": "complete", "detail": "", "utc": "2027-01-02T03:06:50.843739+00:00"}
+{"stage": "d01v4a-independent-recount", "status": "started", "detail": "", "utc": "2027-01-02T03:06:50.843949+00:00"}
+{"stage": "d01v4a-independent-recount", "status": "passed", "detail": "", "utc": "2027-01-02T03:07:09.633948+00:00"}
+{"stage": "queue", "status": "complete", "detail": "Measurement and independent count complete; bounded interpretation and archive pending", "utc": "2027-01-02T03:07:09.634170+00:00"}

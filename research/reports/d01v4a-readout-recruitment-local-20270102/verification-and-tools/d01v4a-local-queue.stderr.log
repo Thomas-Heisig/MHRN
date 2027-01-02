@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "C:\Users\T_hei\MHRN-Alpha7-Git-QA-20270101\overnight-qa-20270101\d01v4a-local-queue.py", line 28, in <module>
+    current=env['PYTHONPATH'];env['PYTHONPATH']=str(q/'lint-tooling');execute('v4a-'+name,['-m',module,*args],900);env['PYTHONPATH']=current
+                                                                      ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\T_hei\MHRN-Alpha7-Git-QA-20270101\overnight-qa-20270101\d01v4a-local-queue.py", line 13, in execute
+    if result.returncode:raise RuntimeError(f'{name} exit={result.returncode}')
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: v4a-pyright exit=1

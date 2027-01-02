@@ -1,0 +1,13 @@
+{
+  "classification": "SCOPE_COMPARISON_NOT_WAVIER",
+  "actual_configured_ci_command": "python -m pyright",
+  "canonical_ci_passed": true,
+  "broader_non_ci_src_diagnostics": 902,
+  "identical_main_and_v4a_broad_diagnostics": true,
+  "broad_issues_remain_open": true,
+  "hashes": {
+    "v4a-pyright.out.log": "f5d199627a45ca63794c7240b352371228f19c2156671d3274cb9f79258553f8",
+    "v4a-broad-pyright-exact-main-comparison.log": "9d2e33bf5e8b42cd24869f86e7c902f20e2ca2ce5e10ac94c1aa4726e18c7505",
+    "v4a-canonical-pyright-4c239101.log": "c584b21ee012de391dc2799d5455db619d3fefbb192ab07ea4ba83fb0d704c14"
+  }
+}

@@ -1,0 +1,509 @@
+{
+  "schema": "MHRN_D01_NATIVE_READOUT_RECRUITMENT_V4A",
+  "classification": "LOCAL_DATA_CANDIDATE_NOT_EVID",
+  "complete_arms": 360,
+  "primary_numeric_thresholds": true,
+  "all_primary_requirements_met": true,
+  "primary_holm_p": {
+    "learning-off": 0.0009765625,
+    "random-label": 0.0009765625,
+    "yoked": 0.0009765625,
+    "zero": 0.0009765625
+  },
+  "primary_seed_differences": {
+    "learning-off": [
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48
+    ],
+    "zero": [
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48
+    ],
+    "yoked": [
+      48,
+      48,
+      48,
+      48,
+      48,
+      36,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48
+    ],
+    "random-label": [
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48
+    ]
+  },
+  "secondary_holm_p": {
+    "AND_A_silence_reduction": 1.0,
+    "AND_B_correct_gain": 1.0
+  },
+  "secondary_seed_differences": {
+    "AND_A_silence_reduction": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "AND_B_correct_gain": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "groups": {
+    "80": {
+      "A": {
+        "AND": {
+          "learn": {
+            "correct": 576,
+            "covered": 576,
+            "silent": 0,
+            "trials": 576
+          },
+          "learning-off": {
+            "correct": 0,
+            "covered": 0,
+            "silent": 576,
+            "trials": 576
+          },
+          "zero": {
+            "correct": 0,
+            "covered": 0,
+            "silent": 576,
+            "trials": 576
+          },
+          "yoked": {
+            "correct": 96,
+            "covered": 216,
+            "silent": 24,
+            "trials": 576
+          },
+          "random-label": {
+            "correct": 0,
+            "covered": 0,
+            "silent": 576,
+            "trials": 576
+          }
+        },
+        "OR": {
+          "learn": {
+            "correct": 564,
+            "covered": 564,
+            "silent": 12,
+            "trials": 576
+          },
+          "learning-off": {
+            "correct": 0,
+            "covered": 0,
+            "silent": 576,
+            "trials": 576
+          },
+          "zero": {
+            "correct": 0,
+            "covered": 0,
+            "silent": 576,
+            "trials": 576
+          },
+          "yoked": {
+            "correct": 108,
+            "covered": 180,
+            "silent": 24,
+            "trials": 576
+          },
+          "random-label": {
+            "correct": 0,
+            "covered": 0,
+            "silent": 576,
+            "trials": 576
+          }
+        },
+        "XOR": {
+          "learn": {
+            "correct": 564,
+            "covered": 564,
+            "silent": 12,
+            "trials": 576
+          },
+          "learning-off": {
+            "correct": 0,
+            "covered": 0,
+            "silent": 576,
+            "trials": 576
+          },
+          "zero": {
+            "correct": 0,
+            "covered": 0,
+            "silent": 576,
+            "trials": 576
+          },
+          "yoked": {
+            "correct": 60,
+            "covered": 132,
+            "silent": 60,
+            "trials": 576
+          },
+          "random-label": {
+            "correct": 0,
+            "covered": 0,
+            "silent": 576,
+            "trials": 576
+          }
+        }
+      },
+      "B": {
+        "AND": {
+          "learn": {
+            "correct": 576,
+            "covered": 576,
+            "silent": 0,
+            "trials": 576
+          },
+          "learning-off": {
+            "correct": 0,
+            "covered": 0,
+            "silent": 576,
+            "trials": 576
+          },
+          "zero": {
+            "correct": 0,
+            "covered": 0,
+            "silent": 576,
+            "trials": 576
+          },
+          "yoked": {
+            "correct": 96,
+            "covered": 216,
+            "silent": 24,
+            "trials": 576
+          },
+          "random-label": {
+            "correct": 0,
+            "covered": 0,
+            "silent": 576,
+            "trials": 576
+          }
+        },
+        "OR": {
+          "learn": {
+            "correct": 564,
+            "covered": 564,
+            "silent": 12,
+            "trials": 576
+          },
+          "learning-off": {
+            "correct": 0,
+            "covered": 0,
+            "silent": 576,
+            "trials": 576
+          },
+          "zero": {
+            "correct": 0,
+            "covered": 0,
+            "silent": 576,
+            "trials": 576
+          },
+          "yoked": {
+            "correct": 108,
+            "covered": 180,
+            "silent": 24,
+            "trials": 576
+          },
+          "random-label": {
+            "correct": 0,
+            "covered": 0,
+            "silent": 576,
+            "trials": 576
+          }
+        },
+        "XOR": {
+          "learn": {
+            "correct": 564,
+            "covered": 564,
+            "silent": 12,
+            "trials": 576
+          },
+          "learning-off": {
+            "correct": 0,
+            "covered": 0,
+            "silent": 576,
+            "trials": 576
+          },
+          "zero": {
+            "correct": 0,
+            "covered": 0,
+            "silent": 576,
+            "trials": 576
+          },
+          "yoked": {
+            "correct": 60,
+            "covered": 132,
+            "silent": 60,
+            "trials": 576
+          },
+          "random-label": {
+            "correct": 0,
+            "covered": 0,
+            "silent": 576,
+            "trials": 576
+          }
+        }
+      }
+    },
+    "160": {
+      "A": {
+        "AND": {
+          "learn": {
+            "correct": 576,
+            "covered": 576,
+            "silent": 0,
+            "trials": 576
+          },
+          "learning-off": {
+            "correct": 0,
+            "covered": 0,
+            "silent": 576,
+            "trials": 576
+          },
+          "zero": {
+            "correct": 0,
+            "covered": 0,
+            "silent": 576,
+            "trials": 576
+          },
+          "yoked": {
+            "correct": 12,
+            "covered": 12,
+            "silent": 0,
+            "trials": 576
+          },
+          "random-label": {
+            "correct": 0,
+            "covered": 0,
+            "silent": 576,
+            "trials": 576
+          }
+        },
+        "OR": {
+          "learn": {
+            "correct": 576,
+            "covered": 576,
+            "silent": 0,
+            "trials": 576
+          },
+          "learning-off": {
+            "correct": 0,
+            "covered": 0,
+            "silent": 576,
+            "trials": 576
+          },
+          "zero": {
+            "correct": 0,
+            "covered": 0,
+            "silent": 576,
+            "trials": 576
+          },
+          "yoked": {
+            "correct": 0,
+            "covered": 0,
+            "silent": 0,
+            "trials": 576
+          },
+          "random-label": {
+            "correct": 0,
+            "covered": 0,
+            "silent": 576,
+            "trials": 576
+          }
+        },
+        "XOR": {
+          "learn": {
+            "correct": 576,
+            "covered": 576,
+            "silent": 0,
+            "trials": 576
+          },
+          "learning-off": {
+            "correct": 0,
+            "covered": 0,
+            "silent": 576,
+            "trials": 576
+          },
+          "zero": {
+            "correct": 0,
+            "covered": 0,
+            "silent": 576,
+            "trials": 576
+          },
+          "yoked": {
+            "correct": 12,
+            "covered": 12,
+            "silent": 0,
+            "trials": 576
+          },
+          "random-label": {
+            "correct": 0,
+            "covered": 0,
+            "silent": 576,
+            "trials": 576
+          }
+        }
+      },
+      "B": {
+        "AND": {
+          "learn": {
+            "correct": 576,
+            "covered": 576,
+            "silent": 0,
+            "trials": 576
+          },
+          "learning-off": {
+            "correct": 0,
+            "covered": 0,
+            "silent": 576,
+            "trials": 576
+          },
+          "zero": {
+            "correct": 0,
+            "covered": 0,
+            "silent": 576,
+            "trials": 576
+          },
+          "yoked": {
+            "correct": 12,
+            "covered": 12,
+            "silent": 0,
+            "trials": 576
+          },
+          "random-label": {
+            "correct": 0,
+            "covered": 0,
+            "silent": 576,
+            "trials": 576
+          }
+        },
+        "OR": {
+          "learn": {
+            "correct": 576,
+            "covered": 576,
+            "silent": 0,
+            "trials": 576
+          },
+          "learning-off": {
+            "correct": 0,
+            "covered": 0,
+            "silent": 576,
+            "trials": 576
+          },
+          "zero": {
+            "correct": 0,
+            "covered": 0,
+            "silent": 576,
+            "trials": 576
+          },
+          "yoked": {
+            "correct": 0,
+            "covered": 0,
+            "silent": 0,
+            "trials": 576
+          },
+          "random-label": {
+            "correct": 0,
+            "covered": 0,
+            "silent": 576,
+            "trials": 576
+          }
+        },
+        "XOR": {
+          "learn": {
+            "correct": 576,
+            "covered": 576,
+            "silent": 0,
+            "trials": 576
+          },
+          "learning-off": {
+            "correct": 0,
+            "covered": 0,
+            "silent": 576,
+            "trials": 576
+          },
+          "zero": {
+            "correct": 0,
+            "covered": 0,
+            "silent": 576,
+            "trials": 576
+          },
+          "yoked": {
+            "correct": 12,
+            "covered": 12,
+            "silent": 0,
+            "trials": 576
+          },
+          "random-label": {
+            "correct": 0,
+            "covered": 0,
+            "silent": 576,
+            "trials": 576
+          }
+        }
+      }
+    }
+  },
+  "evidence_promoted": false,
+  "scope": "Fixed original topology, native reward readout recruitment, new-seed internal replication; no autonomous topology, CUDA, thinking or external replication.",
+  "source_commit": "4c2391012fcc219810d7a1d4e2141c8e13b3da4f",
+  "frozen_sha256": "f72db219f2560283b761cadd07ca355b242d922dc70b742c8b1d2eb311e819f3",
+  "train_episodes": 172800,
+  "holdout_episodes": 34560
+}

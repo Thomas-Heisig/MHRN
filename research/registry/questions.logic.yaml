@@ -10,14 +10,9 @@
   evidence: []
   status: in_progress
   answer:
-    current: 'D01-V2: AND/OR/XOR je 576/576. D01-V3 mit 12 neuen Seeds: A und stärkerer Holdout B je AND
-      564/576, OR/XOR 576/576; AND-Seed 41308 nur 36/48. Gesamtprimärkriterium verfehlt; XOR alle vier
-      Kontrollen Holm-p 0,00097656 (A), 0,00146484 (B). Begrenzter Transfer einer vorstrukturierten Architektur,
-      keine autonome Merkmalsbildung.'
+    current: 'D01-V2: AND/OR/XOR je 576/576. D01-V3: AND 564/576, OR/XOR 576/576 in A und B, Gesamtprimärkriterium verfehlt. D01-V4a mit 12 neuen Seeds und 160 Epochen: jede Aufgabe je 576/576 in A und B (3.456/3.456), 36/36 Seed-Aufgaben-Lernarme je 48/48, alle vier XOR-Kontrollen Holm-p 0,00097656; Hauptkriterien bestanden. Begrenztes natives Reward-Lernen in vorstrukturierter Architektur.'
     confidence: low
-    limitations: 'Neue Reizrealisierungen bekannter Wahrheitstabellen, feste Koinzidenztopologie, lokales
-      belohnungsmoduliertes CPU-Lernen. Kein positives V3-Gesamturteil, keine autonome Struktur, keine
-      externe Replikation oder EVID. Menschliche Review offen. Quelle: research/reports/d01v3-topology-transfer-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md'
+    limitations: 'Bekannte Wahrheitstabellen, neue Timing-/Ausfallmuster. 160-Epochen-AND-Sekundärkriterien ohne Gewinn (p=1); OR/XOR je ein 80-Epochen-Seed mit 36/48, bei 160 deskriptiv 48/48. Keine autonome Merkmals-/Strukturbildung, allgemeine Lernleistung, CUDA-Parität, unabhängige externe Replikation oder EVID. Menschliche Review offen. Quelle: research/reports/d01v4a-readout-recruitment-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md'
   created: '2027-01-02'
   updated: '2027-01-02'
 - id: RQ-LOGIC-002
@@ -33,13 +28,8 @@
   evidence: []
   status: in_progress
   answer:
-    current: 'D01-V2: Ausgabekanten-Plastizität positiv (Holm-p 0,00048828), Tie-Penalty allein ohne Vorteil
-      (p=1). V3: XOR Original/output-only 576/576 vs gradgleich zufällig 1/576 (A; Holm-p 0,00146484);
-      Original/all 12/576 deskriptiv. Random/all vs Random/output-only nicht unterschieden (p=1). Keine
-      allgemeine Topologieüberlegenheit.'
+    current: 'D01-V2: Ausgabekanten-Plastizität positiv (Holm-p 0,00048828), Tie-Penalty allein ohne Vorteil (p=1). V3: XOR Original/output-only 576/576 vs gradgleich zufällig 1/576 (A; Holm-p 0,00146484); Original/all 12/576 deskriptiv. V4a: fester Originalgraph/output-only mit Tie-Penalty, XOR bei 160 Epochen 576/576 A und B. Kein weiterer isolierter Masken-/Tie-Vergleich.'
     confidence: low
-    limitations: 'V2 und V3 getrennte Designs; V3 vergleicht feste Topologien und hält Tie-Policy konstant.
-      Keine kausale Zerlegung einzelner Motive oder allgemeine Maskenwirkung. Menschliche Review/EVID
-      offen. Quelle: research/reports/d01v3-topology-transfer-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md'
+    limitations: 'V4a hält Topologie und Tie-Policy konstant; V3-Aktivitätskonfundierung bleibt offen. AND-Budgetgewinn nicht nachgewiesen. Keine allgemeine Masken- oder Topologieüberlegenheit. Menschliche Review/EVID weiterhin offen. Quelle: research/reports/d01v4a-readout-recruitment-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md'
   created: '2027-01-02'
   updated: '2027-01-02'
