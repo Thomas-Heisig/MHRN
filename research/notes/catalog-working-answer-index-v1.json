@@ -17,6 +17,10 @@
     {
       "path": "reports/rq-bounded-answers-addendum-3-20270102/ANSWER-SOURCES.json",
       "sha256": "bb332ef6a43b5f044a3c05945a55adeb22eca08c277c0d75bf5bfc12398c6e61"
+    },
+    {
+      "path": "reports/rq-bounded-embodiment-answers-20270102/ANSWER-SOURCES.json",
+      "sha256": "5906ace7616cf7fb0831e00e6afbc5baedb6f87e149bb8ea915393c0addfba87"
     }
   ]
 }

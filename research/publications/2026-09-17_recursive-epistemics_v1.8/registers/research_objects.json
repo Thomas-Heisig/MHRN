@@ -4873,7 +4873,7 @@
       "status": "in_progress",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/14",
-      "source_sha256": "234df3fc9ef1aa186bdc7ddeca9f08774e4051c6f2873f1aba3670e3311dec6c",
+      "source_sha256": "f4b765987104971298c1946202f49e28cd89c07cd0fba96f5ceefb59359e6ba2",
       "source_object": {
         "id": "RQ-5D-001",
         "domain": "5D Topology",
@@ -4910,7 +4910,7 @@
       "status": "open",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/15",
-      "source_sha256": "234df3fc9ef1aa186bdc7ddeca9f08774e4051c6f2873f1aba3670e3311dec6c",
+      "source_sha256": "f4b765987104971298c1946202f49e28cd89c07cd0fba96f5ceefb59359e6ba2",
       "source_object": {
         "id": "RQ-5D-002",
         "domain": "5D Topology",
@@ -4945,7 +4945,7 @@
       "status": "in_progress",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/16",
-      "source_sha256": "234df3fc9ef1aa186bdc7ddeca9f08774e4051c6f2873f1aba3670e3311dec6c",
+      "source_sha256": "f4b765987104971298c1946202f49e28cd89c07cd0fba96f5ceefb59359e6ba2",
       "source_object": {
         "id": "RQ-5D-003",
         "domain": "5D Topology",
@@ -4980,7 +4980,7 @@
       "status": "in_progress",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/17",
-      "source_sha256": "234df3fc9ef1aa186bdc7ddeca9f08774e4051c6f2873f1aba3670e3311dec6c",
+      "source_sha256": "f4b765987104971298c1946202f49e28cd89c07cd0fba96f5ceefb59359e6ba2",
       "source_object": {
         "id": "RQ-5D-004",
         "domain": "5D Topology",
@@ -5015,7 +5015,7 @@
       "status": "in_progress",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/38",
-      "source_sha256": "234df3fc9ef1aa186bdc7ddeca9f08774e4051c6f2873f1aba3670e3311dec6c",
+      "source_sha256": "f4b765987104971298c1946202f49e28cd89c07cd0fba96f5ceefb59359e6ba2",
       "source_object": {
         "id": "RQ-5D-005",
         "domain": "5D Topology",
@@ -5050,7 +5050,7 @@
       "status": "open",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/33",
-      "source_sha256": "234df3fc9ef1aa186bdc7ddeca9f08774e4051c6f2873f1aba3670e3311dec6c",
+      "source_sha256": "f4b765987104971298c1946202f49e28cd89c07cd0fba96f5ceefb59359e6ba2",
       "source_object": {
         "id": "RQ-AIR-001",
         "domain": "AI-Assisted Research",
@@ -5955,7 +5955,7 @@
       "status": "open",
       "source_path": "research/registry/questions.connectome.yaml",
       "source_pointer": "/5",
-      "source_sha256": "f45d0657517f6c91507d4e44d882952c2a490e6785534720d634a09e8f6bebd6",
+      "source_sha256": "f2d8a7a839be779e50585fe56f11732f7c2c5ebb3eadb972dd5c44a98514058d",
       "source_object": {
         "id": "RQ-CONN-001",
         "domain": "Connectome-Informed Embodiment",
@@ -5993,10 +5993,10 @@
         "IV",
         "XI"
       ],
-      "status": "open",
+      "status": "in_progress",
       "source_path": "research/registry/questions.connectome.yaml",
       "source_pointer": "/6",
-      "source_sha256": "f45d0657517f6c91507d4e44d882952c2a490e6785534720d634a09e8f6bebd6",
+      "source_sha256": "f2d8a7a839be779e50585fe56f11732f7c2c5ebb3eadb972dd5c44a98514058d",
       "source_object": {
         "id": "RQ-CONN-002",
         "domain": "Connectome-Informed Embodiment",
@@ -6013,14 +6013,14 @@
           "H-CONN-002-A"
         ],
         "evidence": [],
-        "status": "open",
+        "status": "in_progress",
         "answer": {
-          "current": null,
-          "confidence": "none",
-          "limitations": "Native screen uses a SYNTHETIC six-neuron fixture, not fly data. Biological motif transfer and 3D/4D/5D superiority require separate matched experiments linked to RQ-5D-005."
+          "current": "Der strukturierte synthetische 6-Neuronen-Graph (0,160 rad) lag in den 12 Armen vor gradgleicher Umverdrahtung (0,544), Gewichtsmischung (0,383) und Zufallskanten (0,566). Ein Strukturbeitrag ist in diesem begrenzten Regler beobachtet.",
+          "confidence": "low",
+          "limitations": "Drei Seeds; kein Fly-Connectome, kein allgemeiner 5D- oder Lernvorteil und keine unabhängige Replikation. Explorativ. Vorherige Eingrenzung: Native screen uses a SYNTHETIC six-neuron fixture, not fly data. Biological motif transfer and 3D/4D/5D superiority require separate matched experiments linked to RQ-5D-005. Quellen: research/reports/rq-bounded-embodiment-answers-20270102/ANSWER-SOURCES.json."
         },
         "created": "2026-09-09",
-        "updated": "2026-09-09"
+        "updated": "2027-01-02"
       }
     },
     {
@@ -6306,7 +6306,7 @@
       "status": "in_progress",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/2",
-      "source_sha256": "234df3fc9ef1aa186bdc7ddeca9f08774e4051c6f2873f1aba3670e3311dec6c",
+      "source_sha256": "f4b765987104971298c1946202f49e28cd89c07cd0fba96f5ceefb59359e6ba2",
       "source_object": {
         "id": "RQ-DET-001",
         "domain": "Determinism",
@@ -6340,10 +6340,10 @@
         "IV",
         "XI"
       ],
-      "status": "open",
+      "status": "in_progress",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/27",
-      "source_sha256": "234df3fc9ef1aa186bdc7ddeca9f08774e4051c6f2873f1aba3670e3311dec6c",
+      "source_sha256": "f4b765987104971298c1946202f49e28cd89c07cd0fba96f5ceefb59359e6ba2",
       "source_object": {
         "id": "RQ-EMB-001",
         "domain": "Embodiment",
@@ -6355,14 +6355,14 @@
           "H-EMB-001-B"
         ],
         "evidence": [],
-        "status": "open",
+        "status": "in_progress",
         "answer": {
-          "current": null,
-          "confidence": "none",
-          "limitations": null
+          "current": "Die feste synthetische 6-Neuronen-Regelung zeigte über 3 Seeds × 3 Bedingungen einen geringeren mittleren Gelenkfehler mit geschlossener Rückkopplung (0,160 rad) als mit aufgezeichnetem Yoked-Replay (0,359) oder ohne Feedback (0,477).",
+          "confidence": "low",
+          "limitations": "Explorativer 1.000-Tick-Screen, kein Lernen, kein direkter formaler Hypothesentest und keine biologische oder externe Replikation. Quellen: research/reports/rq-bounded-embodiment-answers-20270102/ANSWER-SOURCES.json."
         },
         "created": "2026-08-23",
-        "updated": "2026-08-23"
+        "updated": "2027-01-02"
       }
     },
     {
@@ -6376,10 +6376,10 @@
         "IV",
         "XI"
       ],
-      "status": "open",
+      "status": "in_progress",
       "source_path": "research/registry/questions.connectome.yaml",
       "source_pointer": "/0",
-      "source_sha256": "f45d0657517f6c91507d4e44d882952c2a490e6785534720d634a09e8f6bebd6",
+      "source_sha256": "f2d8a7a839be779e50585fe56f11732f7c2c5ebb3eadb972dd5c44a98514058d",
       "source_object": {
         "id": "RQ-EMB-002",
         "domain": "Connectome-Informed Embodiment",
@@ -6395,14 +6395,14 @@
           "H-EMB-002-B"
         ],
         "evidence": [],
-        "status": "open",
+        "status": "in_progress",
         "answer": {
-          "current": null,
-          "confidence": "none",
-          "limitations": "Temporal shuffle uses a declared offline donor tape, not future online observations."
+          "current": "Über 12 Arme war fehlende Rückkopplung (0,477 rad) und zeitlich gemischtes Feedback (0,478) schlechter als geschlossene Regelung (0,160); die getestete Verzögerung ergab 0,158. Ein Nachteil der konkreten Verzögerung ist hier nicht beobachtet.",
+          "confidence": "low",
+          "limitations": "Drei Seeds, fester synthetischer Regler, Offline-Donor-Tape; keine Aussage über beliebige Verzögerungen oder Lernen. Explorativ. Vorherige Eingrenzung: Temporal shuffle uses a declared offline donor tape, not future online observations. Quellen: research/reports/rq-bounded-embodiment-answers-20270102/ANSWER-SOURCES.json."
         },
         "created": "2026-09-09",
-        "updated": "2026-09-24"
+        "updated": "2027-01-02"
       }
     },
     {
@@ -6419,7 +6419,7 @@
       "status": "open",
       "source_path": "research/registry/questions.connectome.yaml",
       "source_pointer": "/1",
-      "source_sha256": "f45d0657517f6c91507d4e44d882952c2a490e6785534720d634a09e8f6bebd6",
+      "source_sha256": "f2d8a7a839be779e50585fe56f11732f7c2c5ebb3eadb972dd5c44a98514058d",
       "source_object": {
         "id": "RQ-EMB-003",
         "domain": "Connectome-Informed Embodiment",
@@ -6455,10 +6455,10 @@
         "IV",
         "XI"
       ],
-      "status": "open",
+      "status": "in_progress",
       "source_path": "research/registry/questions.connectome.yaml",
       "source_pointer": "/2",
-      "source_sha256": "f45d0657517f6c91507d4e44d882952c2a490e6785534720d634a09e8f6bebd6",
+      "source_sha256": "f2d8a7a839be779e50585fe56f11732f7c2c5ebb3eadb972dd5c44a98514058d",
       "source_object": {
         "id": "RQ-EMB-004",
         "domain": "Connectome-Informed Embodiment",
@@ -6473,14 +6473,14 @@
           "H-EMB-004-A"
         ],
         "evidence": [],
-        "status": "open",
+        "status": "in_progress",
         "answer": {
-          "current": null,
-          "confidence": "none",
-          "limitations": "Diagnostic fixed-network perturbation screen. Recovery is not evidence of learning; adaptive extension remains open."
+          "current": "In 12 Armen erhöhte Aktuatorschwächung (0,365 rad) und Blockade (0,389) den Fehler gegenüber der geschlossenen Regelung (0,160). Wiederherstellung erreichte 0,312 rad: bessere, aber nicht wieder normale Regelgüte.",
+          "confidence": "low",
+          "limitations": "Drei Seeds, fester Controller, keine adaptive Plastizität und keine biologische Replikation. Wiederherstellung ist nur technische Reaktion, nicht Lernbeweis. Vorherige Eingrenzung: Diagnostic fixed-network perturbation screen. Recovery is not evidence of learning; adaptive extension remains open. Quellen: research/reports/rq-bounded-embodiment-answers-20270102/ANSWER-SOURCES.json."
         },
         "created": "2026-09-09",
-        "updated": "2026-09-09"
+        "updated": "2027-01-02"
       }
     },
     {
@@ -6497,7 +6497,7 @@
       "status": "open",
       "source_path": "research/registry/questions.connectome.yaml",
       "source_pointer": "/3",
-      "source_sha256": "f45d0657517f6c91507d4e44d882952c2a490e6785534720d634a09e8f6bebd6",
+      "source_sha256": "f2d8a7a839be779e50585fe56f11732f7c2c5ebb3eadb972dd5c44a98514058d",
       "source_object": {
         "id": "RQ-EMB-007",
         "domain": "Connectome-Informed Embodiment",
@@ -6536,7 +6536,7 @@
       "status": "open",
       "source_path": "research/registry/questions.connectome.yaml",
       "source_pointer": "/4",
-      "source_sha256": "f45d0657517f6c91507d4e44d882952c2a490e6785534720d634a09e8f6bebd6",
+      "source_sha256": "f2d8a7a839be779e50585fe56f11732f7c2c5ebb3eadb972dd5c44a98514058d",
       "source_object": {
         "id": "RQ-EMB-008",
         "domain": "Connectome-Informed Embodiment",
@@ -6572,10 +6572,10 @@
         "IV",
         "XI"
       ],
-      "status": "open",
+      "status": "in_progress",
       "source_path": "research/registry/questions.connectome.yaml",
       "source_pointer": "/7",
-      "source_sha256": "f45d0657517f6c91507d4e44d882952c2a490e6785534720d634a09e8f6bebd6",
+      "source_sha256": "f2d8a7a839be779e50585fe56f11732f7c2c5ebb3eadb972dd5c44a98514058d",
       "source_object": {
         "id": "RQ-EMB-009",
         "domain": "Connectome-Informed Embodiment",
@@ -6590,14 +6590,14 @@
           "H-EMB-009-A"
         ],
         "evidence": [],
-        "status": "open",
+        "status": "in_progress",
         "answer": {
-          "current": null,
-          "confidence": "none",
-          "limitations": "No claim that a hand-designed decoder is unintelligent or that SNN activity alone proves learned competence."
+          "current": "In 12 Armen lagen Closed-loop (0,160 rad), Controller allein (0,199), gemischter Motorpfad (0,340) und getrennter Motorpfad (0,468) auseinander. Der gekoppelte SNN-Pfad trägt in diesem festen Vergleich messbar zur Regelgüte bei.",
+          "confidence": "low",
+          "limitations": "Kein prozentualer universeller Kausalanteil; fest entworfener Decoder und Regler bleiben Teil der Wirkung, kein gelerntes Verhalten. Explorativ, drei Seeds. Vorherige Eingrenzung: No claim that a hand-designed decoder is unintelligent or that SNN activity alone proves learned competence. Quellen: research/reports/rq-bounded-embodiment-answers-20270102/ANSWER-SOURCES.json."
         },
         "created": "2026-09-09",
-        "updated": "2026-09-09"
+        "updated": "2027-01-02"
       }
     },
     {
@@ -6689,7 +6689,7 @@
       "status": "open",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/31",
-      "source_sha256": "234df3fc9ef1aa186bdc7ddeca9f08774e4051c6f2873f1aba3670e3311dec6c",
+      "source_sha256": "f4b765987104971298c1946202f49e28cd89c07cd0fba96f5ceefb59359e6ba2",
       "source_object": {
         "id": "RQ-EPIST-001",
         "domain": "Epistemology",
@@ -6724,7 +6724,7 @@
       "status": "open",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/32",
-      "source_sha256": "234df3fc9ef1aa186bdc7ddeca9f08774e4051c6f2873f1aba3670e3311dec6c",
+      "source_sha256": "f4b765987104971298c1946202f49e28cd89c07cd0fba96f5ceefb59359e6ba2",
       "source_object": {
         "id": "RQ-EPIST-002",
         "domain": "Epistemology",
@@ -6759,7 +6759,7 @@
       "status": "open",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/29",
-      "source_sha256": "234df3fc9ef1aa186bdc7ddeca9f08774e4051c6f2873f1aba3670e3311dec6c",
+      "source_sha256": "f4b765987104971298c1946202f49e28cd89c07cd0fba96f5ceefb59359e6ba2",
       "source_object": {
         "id": "RQ-ETH-001",
         "domain": "Ethics",
@@ -6798,7 +6798,7 @@
       "status": "open",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/30",
-      "source_sha256": "234df3fc9ef1aa186bdc7ddeca9f08774e4051c6f2873f1aba3670e3311dec6c",
+      "source_sha256": "f4b765987104971298c1946202f49e28cd89c07cd0fba96f5ceefb59359e6ba2",
       "source_object": {
         "id": "RQ-ETH-002",
         "domain": "Ethics",
@@ -7759,7 +7759,7 @@
       "status": "in_progress",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/36",
-      "source_sha256": "234df3fc9ef1aa186bdc7ddeca9f08774e4051c6f2873f1aba3670e3311dec6c",
+      "source_sha256": "f4b765987104971298c1946202f49e28cd89c07cd0fba96f5ceefb59359e6ba2",
       "source_object": {
         "id": "RQ-GEN-001",
         "domain": "Learning Generalization",
@@ -8074,7 +8074,7 @@
       "status": "open",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/12",
-      "source_sha256": "234df3fc9ef1aa186bdc7ddeca9f08774e4051c6f2873f1aba3670e3311dec6c",
+      "source_sha256": "f4b765987104971298c1946202f49e28cd89c07cd0fba96f5ceefb59359e6ba2",
       "source_object": {
         "id": "RQ-HOM-001",
         "domain": "Homeostasis",
@@ -8111,7 +8111,7 @@
       "status": "in_progress",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/13",
-      "source_sha256": "234df3fc9ef1aa186bdc7ddeca9f08774e4051c6f2873f1aba3670e3311dec6c",
+      "source_sha256": "f4b765987104971298c1946202f49e28cd89c07cd0fba96f5ceefb59359e6ba2",
       "source_object": {
         "id": "RQ-HOM-002",
         "domain": "Homeostasis",
@@ -8187,7 +8187,7 @@
       "status": "open",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/43",
-      "source_sha256": "234df3fc9ef1aa186bdc7ddeca9f08774e4051c6f2873f1aba3670e3311dec6c",
+      "source_sha256": "f4b765987104971298c1946202f49e28cd89c07cd0fba96f5ceefb59359e6ba2",
       "source_object": {
         "id": "RQ-LIFE-001",
         "domain": "Lifelong Learning",
@@ -8222,7 +8222,7 @@
       "status": "open",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/28",
-      "source_sha256": "234df3fc9ef1aa186bdc7ddeca9f08774e4051c6f2873f1aba3670e3311dec6c",
+      "source_sha256": "f4b765987104971298c1946202f49e28cd89c07cd0fba96f5ceefb59359e6ba2",
       "source_object": {
         "id": "RQ-LLM-001",
         "domain": "Language Organ",
@@ -8328,7 +8328,7 @@
       "status": "in_progress",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/26",
-      "source_sha256": "234df3fc9ef1aa186bdc7ddeca9f08774e4051c6f2873f1aba3670e3311dec6c",
+      "source_sha256": "f4b765987104971298c1946202f49e28cd89c07cd0fba96f5ceefb59359e6ba2",
       "source_object": {
         "id": "RQ-MEM-001",
         "domain": "Memory",
@@ -8800,7 +8800,7 @@
       "status": "open",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/41",
-      "source_sha256": "234df3fc9ef1aa186bdc7ddeca9f08774e4051c6f2873f1aba3670e3311dec6c",
+      "source_sha256": "f4b765987104971298c1946202f49e28cd89c07cd0fba96f5ceefb59359e6ba2",
       "source_object": {
         "id": "RQ-PERF-001",
         "domain": "Runtime Performance",
@@ -8835,7 +8835,7 @@
       "status": "open",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/6",
-      "source_sha256": "234df3fc9ef1aa186bdc7ddeca9f08774e4051c6f2873f1aba3670e3311dec6c",
+      "source_sha256": "f4b765987104971298c1946202f49e28cd89c07cd0fba96f5ceefb59359e6ba2",
       "source_object": {
         "id": "RQ-PING-001",
         "domain": "Network Dynamics",
@@ -8905,7 +8905,7 @@
       "status": "open",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/35",
-      "source_sha256": "234df3fc9ef1aa186bdc7ddeca9f08774e4051c6f2873f1aba3670e3311dec6c",
+      "source_sha256": "f4b765987104971298c1946202f49e28cd89c07cd0fba96f5ceefb59359e6ba2",
       "source_object": {
         "id": "RQ-REC-001",
         "domain": "Recurrent Dynamics",
@@ -8940,7 +8940,7 @@
       "status": "open",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/42",
-      "source_sha256": "234df3fc9ef1aa186bdc7ddeca9f08774e4051c6f2873f1aba3670e3311dec6c",
+      "source_sha256": "f4b765987104971298c1946202f49e28cd89c07cd0fba96f5ceefb59359e6ba2",
       "source_object": {
         "id": "RQ-REC-002",
         "domain": "Recurrent Dynamics",
@@ -8975,7 +8975,7 @@
       "status": "open",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/9",
-      "source_sha256": "234df3fc9ef1aa186bdc7ddeca9f08774e4051c6f2873f1aba3670e3311dec6c",
+      "source_sha256": "f4b765987104971298c1946202f49e28cd89c07cd0fba96f5ceefb59359e6ba2",
       "source_object": {
         "id": "RQ-REG-001",
         "domain": "Regulation",
@@ -9010,7 +9010,7 @@
       "status": "open",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/39",
-      "source_sha256": "234df3fc9ef1aa186bdc7ddeca9f08774e4051c6f2873f1aba3670e3311dec6c",
+      "source_sha256": "f4b765987104971298c1946202f49e28cd89c07cd0fba96f5ceefb59359e6ba2",
       "source_object": {
         "id": "RQ-REG-002",
         "domain": "Closed-loop Regulation",
@@ -9046,7 +9046,7 @@
       "status": "open",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/37",
-      "source_sha256": "234df3fc9ef1aa186bdc7ddeca9f08774e4051c6f2873f1aba3670e3311dec6c",
+      "source_sha256": "f4b765987104971298c1946202f49e28cd89c07cd0fba96f5ceefb59359e6ba2",
       "source_object": {
         "id": "RQ-REPL-001",
         "domain": "Replication",
@@ -9493,7 +9493,7 @@
       "status": "in_progress",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/22",
-      "source_sha256": "234df3fc9ef1aa186bdc7ddeca9f08774e4051c6f2873f1aba3670e3311dec6c",
+      "source_sha256": "f4b765987104971298c1946202f49e28cd89c07cd0fba96f5ceefb59359e6ba2",
       "source_object": {
         "id": "RQ-SCALE-001",
         "domain": "Scaling",
@@ -9528,7 +9528,7 @@
       "status": "open",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/23",
-      "source_sha256": "234df3fc9ef1aa186bdc7ddeca9f08774e4051c6f2873f1aba3670e3311dec6c",
+      "source_sha256": "f4b765987104971298c1946202f49e28cd89c07cd0fba96f5ceefb59359e6ba2",
       "source_object": {
         "id": "RQ-SELF-001",
         "domain": "Self-Organization",
@@ -9565,7 +9565,7 @@
       "status": "open",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/24",
-      "source_sha256": "234df3fc9ef1aa186bdc7ddeca9f08774e4051c6f2873f1aba3670e3311dec6c",
+      "source_sha256": "f4b765987104971298c1946202f49e28cd89c07cd0fba96f5ceefb59359e6ba2",
       "source_object": {
         "id": "RQ-SELF-002",
         "domain": "Self-Organization",
@@ -9642,7 +9642,7 @@
       "status": "in_progress",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/0",
-      "source_sha256": "234df3fc9ef1aa186bdc7ddeca9f08774e4051c6f2873f1aba3670e3311dec6c",
+      "source_sha256": "f4b765987104971298c1946202f49e28cd89c07cd0fba96f5ceefb59359e6ba2",
       "source_object": {
         "id": "RQ-SNN-001",
         "domain": "Spiking Neural Networks",
@@ -9680,7 +9680,7 @@
       "status": "in_progress",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/1",
-      "source_sha256": "234df3fc9ef1aa186bdc7ddeca9f08774e4051c6f2873f1aba3670e3311dec6c",
+      "source_sha256": "f4b765987104971298c1946202f49e28cd89c07cd0fba96f5ceefb59359e6ba2",
       "source_object": {
         "id": "RQ-SNN-002",
         "domain": "Spiking Neural Networks",
@@ -9718,7 +9718,7 @@
       "status": "inconclusive",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/3",
-      "source_sha256": "234df3fc9ef1aa186bdc7ddeca9f08774e4051c6f2873f1aba3670e3311dec6c",
+      "source_sha256": "f4b765987104971298c1946202f49e28cd89c07cd0fba96f5ceefb59359e6ba2",
       "source_object": {
         "id": "RQ-SNN-003",
         "domain": "Spiking Neural Networks",
@@ -9760,7 +9760,7 @@
       "status": "open",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/4",
-      "source_sha256": "234df3fc9ef1aa186bdc7ddeca9f08774e4051c6f2873f1aba3670e3311dec6c",
+      "source_sha256": "f4b765987104971298c1946202f49e28cd89c07cd0fba96f5ceefb59359e6ba2",
       "source_object": {
         "id": "RQ-SNN-004",
         "domain": "Spiking Neural Networks",
@@ -9798,7 +9798,7 @@
       "status": "in_progress",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/5",
-      "source_sha256": "234df3fc9ef1aa186bdc7ddeca9f08774e4051c6f2873f1aba3670e3311dec6c",
+      "source_sha256": "f4b765987104971298c1946202f49e28cd89c07cd0fba96f5ceefb59359e6ba2",
       "source_object": {
         "id": "RQ-SNN-005",
         "domain": "Spiking Neural Networks",
@@ -9836,7 +9836,7 @@
       "status": "in_progress",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/44",
-      "source_sha256": "234df3fc9ef1aa186bdc7ddeca9f08774e4051c6f2873f1aba3670e3311dec6c",
+      "source_sha256": "f4b765987104971298c1946202f49e28cd89c07cd0fba96f5ceefb59359e6ba2",
       "source_object": {
         "id": "RQ-SNN-006",
         "domain": "Spiking Neural Networks",
@@ -9874,7 +9874,7 @@
       "status": "open",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/10",
-      "source_sha256": "234df3fc9ef1aa186bdc7ddeca9f08774e4051c6f2873f1aba3670e3311dec6c",
+      "source_sha256": "f4b765987104971298c1946202f49e28cd89c07cd0fba96f5ceefb59359e6ba2",
       "source_object": {
         "id": "RQ-STDP-001",
         "domain": "STDP",
@@ -9912,7 +9912,7 @@
       "status": "in_progress",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/11",
-      "source_sha256": "234df3fc9ef1aa186bdc7ddeca9f08774e4051c6f2873f1aba3670e3311dec6c",
+      "source_sha256": "f4b765987104971298c1946202f49e28cd89c07cd0fba96f5ceefb59359e6ba2",
       "source_object": {
         "id": "RQ-STDP-002",
         "domain": "STDP",
@@ -9949,7 +9949,7 @@
       "status": "in_progress",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/18",
-      "source_sha256": "234df3fc9ef1aa186bdc7ddeca9f08774e4051c6f2873f1aba3670e3311dec6c",
+      "source_sha256": "f4b765987104971298c1946202f49e28cd89c07cd0fba96f5ceefb59359e6ba2",
       "source_object": {
         "id": "RQ-STORAGE-001",
         "domain": "Storage",
@@ -9984,7 +9984,7 @@
       "status": "in_progress",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/19",
-      "source_sha256": "234df3fc9ef1aa186bdc7ddeca9f08774e4051c6f2873f1aba3670e3311dec6c",
+      "source_sha256": "f4b765987104971298c1946202f49e28cd89c07cd0fba96f5ceefb59359e6ba2",
       "source_object": {
         "id": "RQ-STORAGE-002",
         "domain": "Storage",
@@ -10019,7 +10019,7 @@
       "status": "open",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/20",
-      "source_sha256": "234df3fc9ef1aa186bdc7ddeca9f08774e4051c6f2873f1aba3670e3311dec6c",
+      "source_sha256": "f4b765987104971298c1946202f49e28cd89c07cd0fba96f5ceefb59359e6ba2",
       "source_object": {
         "id": "RQ-STORAGE-003",
         "domain": "Storage",
@@ -10054,7 +10054,7 @@
       "status": "open",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/21",
-      "source_sha256": "234df3fc9ef1aa186bdc7ddeca9f08774e4051c6f2873f1aba3670e3311dec6c",
+      "source_sha256": "f4b765987104971298c1946202f49e28cd89c07cd0fba96f5ceefb59359e6ba2",
       "source_object": {
         "id": "RQ-STORAGE-004",
         "domain": "Storage",
@@ -10089,7 +10089,7 @@
       "status": "open",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/25",
-      "source_sha256": "234df3fc9ef1aa186bdc7ddeca9f08774e4051c6f2873f1aba3670e3311dec6c",
+      "source_sha256": "f4b765987104971298c1946202f49e28cd89c07cd0fba96f5ceefb59359e6ba2",
       "source_object": {
         "id": "RQ-STRUCT-001",
         "domain": "Structural Plasticity",
@@ -10160,7 +10160,7 @@
       "status": "open",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/34",
-      "source_sha256": "234df3fc9ef1aa186bdc7ddeca9f08774e4051c6f2873f1aba3670e3311dec6c",
+      "source_sha256": "f4b765987104971298c1946202f49e28cd89c07cd0fba96f5ceefb59359e6ba2",
       "source_object": {
         "id": "RQ-SUITE-001",
         "domain": "Research Infrastructure",
@@ -10195,7 +10195,7 @@
       "status": "open",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/7",
-      "source_sha256": "234df3fc9ef1aa186bdc7ddeca9f08774e4051c6f2873f1aba3670e3311dec6c",
+      "source_sha256": "f4b765987104971298c1946202f49e28cd89c07cd0fba96f5ceefb59359e6ba2",
       "source_object": {
         "id": "RQ-TEMP-001",
         "domain": "Temporal State",
@@ -10230,7 +10230,7 @@
       "status": "inconclusive",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/40",
-      "source_sha256": "234df3fc9ef1aa186bdc7ddeca9f08774e4051c6f2873f1aba3670e3311dec6c",
+      "source_sha256": "f4b765987104971298c1946202f49e28cd89c07cd0fba96f5ceefb59359e6ba2",
       "source_object": {
         "id": "RQ-TEMP-002",
         "domain": "Temporal Learning",
@@ -10432,7 +10432,7 @@
       "status": "open",
       "source_path": "research/registry/questions.yaml",
       "source_pointer": "/8",
-      "source_sha256": "234df3fc9ef1aa186bdc7ddeca9f08774e4051c6f2873f1aba3670e3311dec6c",
+      "source_sha256": "f4b765987104971298c1946202f49e28cd89c07cd0fba96f5ceefb59359e6ba2",
       "source_object": {
         "id": "RQ-TIME-001",
         "domain": "Learning Timescale",
@@ -10464,10 +10464,10 @@
         "IV",
         "XI"
       ],
-      "status": "open",
+      "status": "in_progress",
       "source_path": "research/registry/questions.connectome.yaml",
       "source_pointer": "/8",
-      "source_sha256": "f45d0657517f6c91507d4e44d882952c2a490e6785534720d634a09e8f6bebd6",
+      "source_sha256": "f2d8a7a839be779e50585fe56f11732f7c2c5ebb3eadb972dd5c44a98514058d",
       "source_object": {
         "id": "RQ-TIME-002",
         "domain": "Connectome-Informed Embodiment",
@@ -10482,14 +10482,14 @@
           "H-TIME-002-A"
         ],
         "evidence": [],
-        "status": "open",
+        "status": "in_progress",
         "answer": {
-          "current": null,
-          "confidence": "none",
-          "limitations": "Batching is not a change of neural dt; wall time is excluded from canonical state. Cross-hardware bitwise identity is not asserted."
+          "current": "Über 21 Arme waren 1/16/128-Tick-Batches bei je drei Seeds zustandshash-identisch (RMSE 0,160 rad). Physik 5/15 ms ergab 0,158/0,151; Sensor 5/15 ms 0,160/0,160. Zeitparameter wirken in diesem Aufbau begrenzt.",
+          "confidence": "low",
+          "limitations": "Fester synthetischer Regler, keine Aussage über UI-Latenz, Hardwareparität, Skalierung oder Lernen. Explorative Messung, drei Seeds. Vorherige Eingrenzung: Batching is not a change of neural dt; wall time is excluded from canonical state. Cross-hardware bitwise identity is not asserted. Quellen: research/reports/rq-bounded-embodiment-answers-20270102/ANSWER-SOURCES.json."
         },
         "created": "2026-09-09",
-        "updated": "2026-09-09"
+        "updated": "2027-01-02"
       }
     },
     {

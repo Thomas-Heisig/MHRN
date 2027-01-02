@@ -3814,7 +3814,7 @@ Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questi
 
 ## RQ-CONN-002
 
-Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.connectome.yaml](../../registry/questions.connectome.yaml), JSON-Pointer `/6`.
+Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry/questions.connectome.yaml](../../registry/questions.connectome.yaml), JSON-Pointer `/6`.
 
 ```json
 {
@@ -3833,14 +3833,14 @@ Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questi
     "H-CONN-002-A"
   ],
   "evidence": [],
-  "status": "open",
+  "status": "in_progress",
   "answer": {
-    "current": null,
-    "confidence": "none",
-    "limitations": "Native screen uses a SYNTHETIC six-neuron fixture, not fly data. Biological motif transfer and 3D/4D/5D superiority require separate matched experiments linked to RQ-5D-005."
+    "current": "Der strukturierte synthetische 6-Neuronen-Graph (0,160 rad) lag in den 12 Armen vor gradgleicher Umverdrahtung (0,544), Gewichtsmischung (0,383) und Zufallskanten (0,566). Ein Strukturbeitrag ist in diesem begrenzten Regler beobachtet.",
+    "confidence": "low",
+    "limitations": "Drei Seeds; kein Fly-Connectome, kein allgemeiner 5D- oder Lernvorteil und keine unabhängige Replikation. Explorativ. Vorherige Eingrenzung: Native screen uses a SYNTHETIC six-neuron fixture, not fly data. Biological motif transfer and 3D/4D/5D superiority require separate matched experiments linked to RQ-5D-005. Quellen: research/reports/rq-bounded-embodiment-answers-20270102/ANSWER-SOURCES.json."
   },
   "created": "2026-09-09",
-  "updated": "2026-09-09"
+  "updated": "2027-01-02"
 }
 ```
 
@@ -4080,7 +4080,7 @@ Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry
 
 ## RQ-EMB-001
 
-Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.yaml](../../registry/questions.yaml), JSON-Pointer `/27`.
+Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry/questions.yaml](../../registry/questions.yaml), JSON-Pointer `/27`.
 
 ```json
 {
@@ -4094,20 +4094,20 @@ Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questi
     "H-EMB-001-B"
   ],
   "evidence": [],
-  "status": "open",
+  "status": "in_progress",
   "answer": {
-    "current": null,
-    "confidence": "none",
-    "limitations": null
+    "current": "Die feste synthetische 6-Neuronen-Regelung zeigte über 3 Seeds × 3 Bedingungen einen geringeren mittleren Gelenkfehler mit geschlossener Rückkopplung (0,160 rad) als mit aufgezeichnetem Yoked-Replay (0,359) oder ohne Feedback (0,477).",
+    "confidence": "low",
+    "limitations": "Explorativer 1.000-Tick-Screen, kein Lernen, kein direkter formaler Hypothesentest und keine biologische oder externe Replikation. Quellen: research/reports/rq-bounded-embodiment-answers-20270102/ANSWER-SOURCES.json."
   },
   "created": "2026-08-23",
-  "updated": "2026-08-23"
+  "updated": "2027-01-02"
 }
 ```
 
 ## RQ-EMB-002
 
-Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.connectome.yaml](../../registry/questions.connectome.yaml), JSON-Pointer `/0`.
+Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry/questions.connectome.yaml](../../registry/questions.connectome.yaml), JSON-Pointer `/0`.
 
 ```json
 {
@@ -4125,14 +4125,14 @@ Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questi
     "H-EMB-002-B"
   ],
   "evidence": [],
-  "status": "open",
+  "status": "in_progress",
   "answer": {
-    "current": null,
-    "confidence": "none",
-    "limitations": "Temporal shuffle uses a declared offline donor tape, not future online observations."
+    "current": "Über 12 Arme war fehlende Rückkopplung (0,477 rad) und zeitlich gemischtes Feedback (0,478) schlechter als geschlossene Regelung (0,160); die getestete Verzögerung ergab 0,158. Ein Nachteil der konkreten Verzögerung ist hier nicht beobachtet.",
+    "confidence": "low",
+    "limitations": "Drei Seeds, fester synthetischer Regler, Offline-Donor-Tape; keine Aussage über beliebige Verzögerungen oder Lernen. Explorativ. Vorherige Eingrenzung: Temporal shuffle uses a declared offline donor tape, not future online observations. Quellen: research/reports/rq-bounded-embodiment-answers-20270102/ANSWER-SOURCES.json."
   },
   "created": "2026-09-09",
-  "updated": "2026-09-24"
+  "updated": "2027-01-02"
 }
 ```
 
@@ -4168,7 +4168,7 @@ Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questi
 
 ## RQ-EMB-004
 
-Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.connectome.yaml](../../registry/questions.connectome.yaml), JSON-Pointer `/2`.
+Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry/questions.connectome.yaml](../../registry/questions.connectome.yaml), JSON-Pointer `/2`.
 
 ```json
 {
@@ -4185,14 +4185,14 @@ Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questi
     "H-EMB-004-A"
   ],
   "evidence": [],
-  "status": "open",
+  "status": "in_progress",
   "answer": {
-    "current": null,
-    "confidence": "none",
-    "limitations": "Diagnostic fixed-network perturbation screen. Recovery is not evidence of learning; adaptive extension remains open."
+    "current": "In 12 Armen erhöhte Aktuatorschwächung (0,365 rad) und Blockade (0,389) den Fehler gegenüber der geschlossenen Regelung (0,160). Wiederherstellung erreichte 0,312 rad: bessere, aber nicht wieder normale Regelgüte.",
+    "confidence": "low",
+    "limitations": "Drei Seeds, fester Controller, keine adaptive Plastizität und keine biologische Replikation. Wiederherstellung ist nur technische Reaktion, nicht Lernbeweis. Vorherige Eingrenzung: Diagnostic fixed-network perturbation screen. Recovery is not evidence of learning; adaptive extension remains open. Quellen: research/reports/rq-bounded-embodiment-answers-20270102/ANSWER-SOURCES.json."
   },
   "created": "2026-09-09",
-  "updated": "2026-09-09"
+  "updated": "2027-01-02"
 }
 ```
 
@@ -4258,7 +4258,7 @@ Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questi
 
 ## RQ-EMB-009
 
-Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.connectome.yaml](../../registry/questions.connectome.yaml), JSON-Pointer `/7`.
+Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry/questions.connectome.yaml](../../registry/questions.connectome.yaml), JSON-Pointer `/7`.
 
 ```json
 {
@@ -4275,14 +4275,14 @@ Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questi
     "H-EMB-009-A"
   ],
   "evidence": [],
-  "status": "open",
+  "status": "in_progress",
   "answer": {
-    "current": null,
-    "confidence": "none",
-    "limitations": "No claim that a hand-designed decoder is unintelligent or that SNN activity alone proves learned competence."
+    "current": "In 12 Armen lagen Closed-loop (0,160 rad), Controller allein (0,199), gemischter Motorpfad (0,340) und getrennter Motorpfad (0,468) auseinander. Der gekoppelte SNN-Pfad trägt in diesem festen Vergleich messbar zur Regelgüte bei.",
+    "confidence": "low",
+    "limitations": "Kein prozentualer universeller Kausalanteil; fest entworfener Decoder und Regler bleiben Teil der Wirkung, kein gelerntes Verhalten. Explorativ, drei Seeds. Vorherige Eingrenzung: No claim that a hand-designed decoder is unintelligent or that SNN activity alone proves learned competence. Quellen: research/reports/rq-bounded-embodiment-answers-20270102/ANSWER-SOURCES.json."
   },
   "created": "2026-09-09",
-  "updated": "2026-09-09"
+  "updated": "2027-01-02"
 }
 ```
 
@@ -7169,7 +7169,7 @@ Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questi
 
 ## RQ-TIME-002
 
-Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questions.connectome.yaml](../../registry/questions.connectome.yaml), JSON-Pointer `/8`.
+Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry/questions.connectome.yaml](../../registry/questions.connectome.yaml), JSON-Pointer `/8`.
 
 ```json
 {
@@ -7186,14 +7186,14 @@ Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questi
     "H-TIME-002-A"
   ],
   "evidence": [],
-  "status": "open",
+  "status": "in_progress",
   "answer": {
-    "current": null,
-    "confidence": "none",
-    "limitations": "Batching is not a change of neural dt; wall time is excluded from canonical state. Cross-hardware bitwise identity is not asserted."
+    "current": "Über 21 Arme waren 1/16/128-Tick-Batches bei je drei Seeds zustandshash-identisch (RMSE 0,160 rad). Physik 5/15 ms ergab 0,158/0,151; Sensor 5/15 ms 0,160/0,160. Zeitparameter wirken in diesem Aufbau begrenzt.",
+    "confidence": "low",
+    "limitations": "Fester synthetischer Regler, keine Aussage über UI-Latenz, Hardwareparität, Skalierung oder Lernen. Explorative Messung, drei Seeds. Vorherige Eingrenzung: Batching is not a change of neural dt; wall time is excluded from canonical state. Cross-hardware bitwise identity is not asserted. Quellen: research/reports/rq-bounded-embodiment-answers-20270102/ANSWER-SOURCES.json."
   },
   "created": "2026-09-09",
-  "updated": "2026-09-09"
+  "updated": "2027-01-02"
 }
 ```
 

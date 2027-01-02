@@ -1,7 +1,7 @@
 {
   "schema_version": 3,
-  "tested_commit": "ff392719725d759e530b97c0e9ff4813fce6b3f7",
-  "tested_tree_digest": "cdf094dae8c5109442238ba5ccee42b3ca2fcd6a83ef2dc2944adc3fd088388e",
+  "tested_commit": "023f49a3e751faf23db6003d98ff89a51df4fee9",
+  "tested_tree_digest": "884a7a125782a1242e5dfe7b096023ebdf167cc7428f9bde0190c108cc335fdc",
   "tree_digest_paths": [
     "src/",
     "configs/",
@@ -12,108 +12,113 @@
   "tree_digest_excludes": [
     "tests/test_baseline.json"
   ],
-  "timestamp": "2027-01-01T19:49:48.478024+00:00",
-  "python": "3.13.18",
-  "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
+  "timestamp": "2027-01-02T01:29:03.154828+00:00",
+  "python": "3.13.14",
+  "platform": "Windows-11-10.0.26300-SP0",
   "source_unchanged_during_run": true,
   "full_collection": {
     "status": "passed",
-    "collected": 2910,
+    "collected": 3035,
     "collection_errors": 0
   },
   "full_suite": {
     "command": "python -m pytest tests/ -q -ra -p scripts.baseline_nodeids --junitxml=<temporary-report>",
     "status": "passed",
     "exit_code": 0,
-    "passed": 2840,
+    "passed": 2960,
     "failed": 0,
     "errors": 0,
-    "skipped": 70,
+    "skipped": 75,
     "xfailed": 0,
     "xpassed": 0,
     "skipped_reasons": [
-      "/home/runner/work/MHRN/MHRN/tests/test_b5d_storage.py:380: set BRAIN5D_RUN_LARGE_STORAGE_TEST=1 for the 50k storage smoke test",
-      "/home/runner/work/MHRN/MHRN/tests/test_brian2_reference_benchmark.py:98: could not import 'brian2': No module named 'brian2'",
-      "/home/runner/work/MHRN/MHRN/tests/test_cuda_wave4_backend.py:206: opt-in physical CUDA test",
-      "/home/runner/work/MHRN/MHRN/tests/test_cuda_wave4_backend.py:302: opt-in physical CUDA cross-backend acceptance",
-      "/home/runner/work/MHRN/MHRN/tests/test_cuda_wave4_backend.py:426: opt-in physical CUDA cross-backend acceptance",
-      "/home/runner/work/MHRN/MHRN/tests/test_cuda_wave4_backend.py:450: opt-in physical CUDA cross-backend acceptance",
-      "/home/runner/work/MHRN/MHRN/tests/test_delta_journal.py:120: set BRAIN5D_RUN_LARGE_STORAGE_TESTS=1 to enable",
-      "/home/runner/work/MHRN/MHRN/tests/test_frozen_environment_backend_adapter.py:123: opt-in physical CUDA FE-3 acceptance",
-      "/home/runner/work/MHRN/MHRN/tests/test_frozen_environment_backend_adapter.py:287: opt-in physical CUDA FE-3 acceptance",
-      "/home/runner/work/MHRN/MHRN/tests/test_frozen_environment_backend_adapter.py:306: opt-in physical CUDA FE-3 reward acceptance",
-      "/home/runner/work/MHRN/MHRN/tests/test_neural_io_contracts.py:155: opt-in physical CUDA test",
-      "/home/runner/work/MHRN/MHRN/tests/test_neural_io_contracts.py:273: opt-in physical CUDA test",
-      "/home/runner/work/MHRN/MHRN/tests/test_neural_io_contracts.py:273: opt-in physical CUDA test",
-      "/home/runner/work/MHRN/MHRN/tests/test_neural_io_contracts.py:420: opt-in physical CUDA test",
-      "/home/runner/work/MHRN/MHRN/tests/test_neural_io_contracts.py:420: opt-in physical CUDA test",
-      "/home/runner/work/MHRN/MHRN/tests/test_neural_io_contracts.py:549: opt-in physical CUDA test",
-      "/home/runner/work/MHRN/MHRN/tests/test_playground_cuda_builder.py:58: opt-in physical CUDA test",
-      "/home/runner/work/MHRN/MHRN/tests/test_playground_cuda_builder.py:58: opt-in physical CUDA test",
-      "/home/runner/work/MHRN/MHRN/tests/test_playground_cuda_builder.py:58: opt-in physical CUDA test",
-      "/home/runner/work/MHRN/MHRN/tests/test_playground_cuda_builder_synapses.py:51: opt-in physical CUDA test",
-      "/home/runner/work/MHRN/MHRN/tests/test_playground_cuda_builder_synapses.py:51: opt-in physical CUDA test",
-      "/home/runner/work/MHRN/MHRN/tests/test_playground_cuda_builder_synapses.py:172: opt-in physical CUDA test",
-      "/home/runner/work/MHRN/MHRN/tests/test_playground_cuda_builder_synapses.py:272: opt-in physical CUDA test",
-      "/home/runner/work/MHRN/MHRN/tests/test_playground_cuda_builder_synapses.py:272: opt-in physical CUDA test",
-      "/home/runner/work/MHRN/MHRN/tests/test_playground_cuda_builder_synapses.py:272: opt-in physical CUDA test",
-      "/home/runner/work/MHRN/MHRN/tests/test_playground_cuda_builder_synapses.py:272: opt-in physical CUDA test",
-      "/home/runner/work/MHRN/MHRN/tests/test_playground_cuda_builder_synapses.py:272: opt-in physical CUDA test",
-      "/home/runner/work/MHRN/MHRN/tests/test_playground_cuda_builder_synapses.py:272: opt-in physical CUDA test",
-      "/home/runner/work/MHRN/MHRN/tests/test_playground_cuda_builder_synapses.py:272: opt-in physical CUDA test",
-      "/home/runner/work/MHRN/MHRN/tests/test_playground_cuda_delay_queue.py:78: opt-in physical CUDA test",
-      "/home/runner/work/MHRN/MHRN/tests/test_playground_cuda_delay_queue.py:127: opt-in physical CUDA test",
-      "/home/runner/work/MHRN/MHRN/tests/test_playground_cuda_feedback_history.py:67: opt-in physical CUDA test",
-      "/home/runner/work/MHRN/MHRN/tests/test_playground_cuda_feedback_history.py:141: opt-in physical CUDA test",
-      "/home/runner/work/MHRN/MHRN/tests/test_playground_cuda_neuron_traces.py:78: opt-in physical CUDA test",
-      "/home/runner/work/MHRN/MHRN/tests/test_playground_cuda_pan_state.py:62: opt-in physical CUDA test",
-      "/home/runner/work/MHRN/MHRN/tests/test_playground_cuda_pan_state.py:168: opt-in physical CUDA test",
-      "/home/runner/work/MHRN/MHRN/tests/test_playground_cuda_pan_state.py:168: opt-in physical CUDA test",
-      "/home/runner/work/MHRN/MHRN/tests/test_playground_cuda_pan_state.py:168: opt-in physical CUDA test",
-      "/home/runner/work/MHRN/MHRN/tests/test_playground_cuda_pan_state.py:210: opt-in physical CUDA test",
-      "/home/runner/work/MHRN/MHRN/tests/test_playground_cuda_pan_state.py:210: opt-in physical CUDA test",
-      "/home/runner/work/MHRN/MHRN/tests/test_playground_cuda_pan_state.py:210: opt-in physical CUDA test",
-      "/home/runner/work/MHRN/MHRN/tests/test_playground_cuda_pan_state.py:279: opt-in physical CUDA test",
-      "/home/runner/work/MHRN/MHRN/tests/test_playground_cuda_plasticity.py:122: opt-in physical CUDA test",
-      "/home/runner/work/MHRN/MHRN/tests/test_playground_cuda_plasticity.py:122: opt-in physical CUDA test",
-      "/home/runner/work/MHRN/MHRN/tests/test_playground_cuda_plasticity.py:122: opt-in physical CUDA test",
-      "/home/runner/work/MHRN/MHRN/tests/test_playground_cuda_plasticity.py:122: opt-in physical CUDA test",
-      "/home/runner/work/MHRN/MHRN/tests/test_playground_cuda_plasticity.py:122: opt-in physical CUDA test",
-      "/home/runner/work/MHRN/MHRN/tests/test_playground_cuda_plasticity.py:122: opt-in physical CUDA test",
-      "/home/runner/work/MHRN/MHRN/tests/test_playground_cuda_plasticity.py:122: opt-in physical CUDA test",
-      "/home/runner/work/MHRN/MHRN/tests/test_playground_cuda_plasticity.py:122: opt-in physical CUDA test",
-      "/home/runner/work/MHRN/MHRN/tests/test_playground_cuda_plasticity.py:122: opt-in physical CUDA test",
-      "/home/runner/work/MHRN/MHRN/tests/test_playground_cuda_plasticity.py:122: opt-in physical CUDA test",
-      "/home/runner/work/MHRN/MHRN/tests/test_playground_cuda_plasticity.py:122: opt-in physical CUDA test",
-      "/home/runner/work/MHRN/MHRN/tests/test_playground_cuda_plasticity.py:122: opt-in physical CUDA test",
-      "/home/runner/work/MHRN/MHRN/tests/test_playground_cuda_plasticity.py:178: opt-in physical CUDA test",
-      "/home/runner/work/MHRN/MHRN/tests/test_playground_cuda_recurrent.py:134: opt-in physical CUDA test",
-      "/home/runner/work/MHRN/MHRN/tests/test_playground_cuda_recurrent.py:134: opt-in physical CUDA test",
-      "/home/runner/work/MHRN/MHRN/tests/test_playground_cuda_recurrent.py:134: opt-in physical CUDA test",
-      "/home/runner/work/MHRN/MHRN/tests/test_playground_cuda_recurrent.py:134: opt-in physical CUDA test",
-      "/home/runner/work/MHRN/MHRN/tests/test_playground_cuda_recurrent.py:134: opt-in physical CUDA test",
-      "/home/runner/work/MHRN/MHRN/tests/test_playground_cuda_recurrent.py:134: opt-in physical CUDA test",
-      "/home/runner/work/MHRN/MHRN/tests/test_playground_cuda_recurrent.py:134: opt-in physical CUDA test",
-      "/home/runner/work/MHRN/MHRN/tests/test_playground_cuda_recurrent.py:134: opt-in physical CUDA test",
-      "/home/runner/work/MHRN/MHRN/tests/test_playground_cuda_recurrent.py:151: opt-in physical CUDA test",
-      "/home/runner/work/MHRN/MHRN/tests/test_playground_cuda_recurrent.py:151: opt-in physical CUDA test",
-      "/home/runner/work/MHRN/MHRN/tests/test_playground_cuda_recurrent.py:151: opt-in physical CUDA test",
-      "/home/runner/work/MHRN/MHRN/tests/test_restricted_brian2_candidate.py:45: could not import 'brian2': No module named 'brian2'",
-      "/home/runner/work/MHRN/MHRN/tests/test_runtime_bundle.py:245: opt-in physical CUDA test",
-      "/home/runner/work/MHRN/MHRN/tests/test_runtime_bundle.py:324: opt-in physical CUDA test",
-      "/home/runner/work/MHRN/MHRN/tests/test_runtime_bundle.py:324: opt-in physical CUDA test"
+      "F:\\MHRN\\tests\\test_b5d_storage.py:380: set BRAIN5D_RUN_LARGE_STORAGE_TEST=1 for the 50k storage smoke test",
+      "F:\\MHRN\\tests\\test_cuda_wave4_backend.py:206: opt-in physical CUDA test",
+      "F:\\MHRN\\tests\\test_cuda_wave4_backend.py:302: opt-in physical CUDA cross-backend acceptance",
+      "F:\\MHRN\\tests\\test_cuda_wave4_backend.py:426: opt-in physical CUDA cross-backend acceptance",
+      "F:\\MHRN\\tests\\test_cuda_wave4_backend.py:450: opt-in physical CUDA cross-backend acceptance",
+      "F:\\MHRN\\tests\\test_delta_journal.py:120: set BRAIN5D_RUN_LARGE_STORAGE_TESTS=1 to enable",
+      "F:\\MHRN\\tests\\test_file_rendering.py:199: Host does not permit creating test symlinks",
+      "F:\\MHRN\\tests\\test_file_rendering.py:510: Host cannot create symlinks",
+      "F:\\MHRN\\tests\\test_frozen_environment_backend_adapter.py:123: opt-in physical CUDA FE-3 acceptance",
+      "F:\\MHRN\\tests\\test_frozen_environment_backend_adapter.py:287: opt-in physical CUDA FE-3 acceptance",
+      "F:\\MHRN\\tests\\test_frozen_environment_backend_adapter.py:306: opt-in physical CUDA FE-3 reward acceptance",
+      "F:\\MHRN\\tests\\test_isolated_experiment_authorization.py:101: filesystem does not support symlinks",
+      "F:\\MHRN\\tests\\test_neural_io_contracts.py:155: opt-in physical CUDA test",
+      "F:\\MHRN\\tests\\test_neural_io_contracts.py:273: opt-in physical CUDA test",
+      "F:\\MHRN\\tests\\test_neural_io_contracts.py:273: opt-in physical CUDA test",
+      "F:\\MHRN\\tests\\test_neural_io_contracts.py:420: opt-in physical CUDA test",
+      "F:\\MHRN\\tests\\test_neural_io_contracts.py:420: opt-in physical CUDA test",
+      "F:\\MHRN\\tests\\test_neural_io_contracts.py:549: opt-in physical CUDA test",
+      "F:\\MHRN\\tests\\test_playground_cuda_builder.py:58: opt-in physical CUDA test",
+      "F:\\MHRN\\tests\\test_playground_cuda_builder.py:58: opt-in physical CUDA test",
+      "F:\\MHRN\\tests\\test_playground_cuda_builder.py:58: opt-in physical CUDA test",
+      "F:\\MHRN\\tests\\test_playground_cuda_builder_synapses.py:51: opt-in physical CUDA test",
+      "F:\\MHRN\\tests\\test_playground_cuda_builder_synapses.py:51: opt-in physical CUDA test",
+      "F:\\MHRN\\tests\\test_playground_cuda_builder_synapses.py:172: opt-in physical CUDA test",
+      "F:\\MHRN\\tests\\test_playground_cuda_builder_synapses.py:272: opt-in physical CUDA test",
+      "F:\\MHRN\\tests\\test_playground_cuda_builder_synapses.py:272: opt-in physical CUDA test",
+      "F:\\MHRN\\tests\\test_playground_cuda_builder_synapses.py:272: opt-in physical CUDA test",
+      "F:\\MHRN\\tests\\test_playground_cuda_builder_synapses.py:272: opt-in physical CUDA test",
+      "F:\\MHRN\\tests\\test_playground_cuda_builder_synapses.py:272: opt-in physical CUDA test",
+      "F:\\MHRN\\tests\\test_playground_cuda_builder_synapses.py:272: opt-in physical CUDA test",
+      "F:\\MHRN\\tests\\test_playground_cuda_builder_synapses.py:272: opt-in physical CUDA test",
+      "F:\\MHRN\\tests\\test_playground_cuda_delay_queue.py:78: opt-in physical CUDA test",
+      "F:\\MHRN\\tests\\test_playground_cuda_delay_queue.py:127: opt-in physical CUDA test",
+      "F:\\MHRN\\tests\\test_playground_cuda_feedback_history.py:67: opt-in physical CUDA test",
+      "F:\\MHRN\\tests\\test_playground_cuda_feedback_history.py:141: opt-in physical CUDA test",
+      "F:\\MHRN\\tests\\test_playground_cuda_neuron_traces.py:78: opt-in physical CUDA test",
+      "F:\\MHRN\\tests\\test_playground_cuda_pan_state.py:62: opt-in physical CUDA test",
+      "F:\\MHRN\\tests\\test_playground_cuda_pan_state.py:168: opt-in physical CUDA test",
+      "F:\\MHRN\\tests\\test_playground_cuda_pan_state.py:168: opt-in physical CUDA test",
+      "F:\\MHRN\\tests\\test_playground_cuda_pan_state.py:168: opt-in physical CUDA test",
+      "F:\\MHRN\\tests\\test_playground_cuda_pan_state.py:210: opt-in physical CUDA test",
+      "F:\\MHRN\\tests\\test_playground_cuda_pan_state.py:210: opt-in physical CUDA test",
+      "F:\\MHRN\\tests\\test_playground_cuda_pan_state.py:210: opt-in physical CUDA test",
+      "F:\\MHRN\\tests\\test_playground_cuda_pan_state.py:279: opt-in physical CUDA test",
+      "F:\\MHRN\\tests\\test_playground_cuda_plasticity.py:122: opt-in physical CUDA test",
+      "F:\\MHRN\\tests\\test_playground_cuda_plasticity.py:122: opt-in physical CUDA test",
+      "F:\\MHRN\\tests\\test_playground_cuda_plasticity.py:122: opt-in physical CUDA test",
+      "F:\\MHRN\\tests\\test_playground_cuda_plasticity.py:122: opt-in physical CUDA test",
+      "F:\\MHRN\\tests\\test_playground_cuda_plasticity.py:122: opt-in physical CUDA test",
+      "F:\\MHRN\\tests\\test_playground_cuda_plasticity.py:122: opt-in physical CUDA test",
+      "F:\\MHRN\\tests\\test_playground_cuda_plasticity.py:122: opt-in physical CUDA test",
+      "F:\\MHRN\\tests\\test_playground_cuda_plasticity.py:122: opt-in physical CUDA test",
+      "F:\\MHRN\\tests\\test_playground_cuda_plasticity.py:122: opt-in physical CUDA test",
+      "F:\\MHRN\\tests\\test_playground_cuda_plasticity.py:122: opt-in physical CUDA test",
+      "F:\\MHRN\\tests\\test_playground_cuda_plasticity.py:122: opt-in physical CUDA test",
+      "F:\\MHRN\\tests\\test_playground_cuda_plasticity.py:122: opt-in physical CUDA test",
+      "F:\\MHRN\\tests\\test_playground_cuda_plasticity.py:178: opt-in physical CUDA test",
+      "F:\\MHRN\\tests\\test_playground_cuda_recurrent.py:134: opt-in physical CUDA test",
+      "F:\\MHRN\\tests\\test_playground_cuda_recurrent.py:134: opt-in physical CUDA test",
+      "F:\\MHRN\\tests\\test_playground_cuda_recurrent.py:134: opt-in physical CUDA test",
+      "F:\\MHRN\\tests\\test_playground_cuda_recurrent.py:134: opt-in physical CUDA test",
+      "F:\\MHRN\\tests\\test_playground_cuda_recurrent.py:134: opt-in physical CUDA test",
+      "F:\\MHRN\\tests\\test_playground_cuda_recurrent.py:134: opt-in physical CUDA test",
+      "F:\\MHRN\\tests\\test_playground_cuda_recurrent.py:134: opt-in physical CUDA test",
+      "F:\\MHRN\\tests\\test_playground_cuda_recurrent.py:134: opt-in physical CUDA test",
+      "F:\\MHRN\\tests\\test_playground_cuda_recurrent.py:151: opt-in physical CUDA test",
+      "F:\\MHRN\\tests\\test_playground_cuda_recurrent.py:151: opt-in physical CUDA test",
+      "F:\\MHRN\\tests\\test_playground_cuda_recurrent.py:151: opt-in physical CUDA test",
+      "F:\\MHRN\\tests\\test_runtime_bundle.py:245: opt-in physical CUDA test",
+      "F:\\MHRN\\tests\\test_runtime_bundle.py:324: opt-in physical CUDA test",
+      "F:\\MHRN\\tests\\test_runtime_bundle.py:324: opt-in physical CUDA test",
+      "F:\\MHRN\\tests\\test_single_listener_linux_parser.py:109: /proc filesystem not available on this platform",
+      "F:\\MHRN\\tests\\test_single_listener_linux_parser.py:109: /proc filesystem not available on this platform",
+      "F:\\MHRN\\tests\\test_single_listener_linux_parser.py:109: /proc filesystem not available on this platform",
+      "F:\\MHRN\\tests\\test_verification_publish_scope.py:110: This host does not permit symbolic link creation"
     ]
   },
   "node_receipt": {
     "schema_version": 1,
-    "tested_commit": "ff392719725d759e530b97c0e9ff4813fce6b3f7",
-    "tested_tree_digest": "cdf094dae8c5109442238ba5ccee42b3ca2fcd6a83ef2dc2944adc3fd088388e",
-    "scope_digest": "7ca9ea12ada7c1f9f52cd3c812773107c2b8384f3b285632be8ba84c43b93282",
+    "tested_commit": "023f49a3e751faf23db6003d98ff89a51df4fee9",
+    "tested_tree_digest": "884a7a125782a1242e5dfe7b096023ebdf167cc7428f9bde0190c108cc335fdc",
+    "scope_digest": "c7a85ce6d118e919a2f6340291d46619e12d3c2789367448142f53cf84072e45",
     "clean_input": true,
     "source_unchanged_during_run": true,
     "command": "python -m pytest tests/ -q -ra -p scripts.baseline_nodeids --junitxml=<temporary-report>",
     "selection": "complete tests/; no filters or ignored paths",
-    "junit_sha256": "82cc3466395c60f118ea3e684319166e1a3489b2a1bf4ce75e970fb0ace6aeae",
+    "junit_sha256": "2ffce0af02a0f1a824f4ebcae227e466a73b56f6a80c54299d7514a4954facd8",
     "nodes": [
       {
         "node_id": "tests/test_5d_matched_r2.py::test_exhausted_budget_stops_before_spawning",
@@ -227,6 +232,21 @@
       },
       {
         "node_id": "tests/test_a0_comparison.py::test_tiny_native_and_playground_receipts",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_adaptive_threshold_reference.py::test_activity_window_is_only_proposal",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_adaptive_threshold_reference.py::test_real_gate_reference_neutral_and_modulated",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_adaptive_threshold_reference.py::test_threshold_distinguishes_membership_spike_and_modulation",
         "outcome": "passed",
         "skip_reason": ""
       },
@@ -553,7 +573,7 @@
       {
         "node_id": "tests/test_b5d_storage.py::test_large_storage_50k_neurons",
         "outcome": "skipped",
-        "skip_reason": "set BRAIN5D_RUN_LARGE_STORAGE_TEST=1 for the 50k storage smoke test /home/runner/work/MHRN/MHRN/tests/test_b5d_storage.py:380: set BRAIN5D_RUN_LARGE_STORAGE_TEST=1 for the 50k storage smoke test"
+        "skip_reason": "set BRAIN5D_RUN_LARGE_STORAGE_TEST=1 for the 50k storage smoke test F:\\MHRN\\tests\\test_b5d_storage.py:380: set BRAIN5D_RUN_LARGE_STORAGE_TEST=1 for the 50k storage smoke test"
       },
       {
         "node_id": "tests/test_b5d_storage.py::test_metadata_limit_and_invalid_json_are_rejected",
@@ -622,6 +642,16 @@
       },
       {
         "node_id": "tests/test_batch_20260910_regressions.py::test_research_assistant_reads_registry_fragments_and_rejects_duplicates",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_benchmark_exchange.py::test_adapters_distinguish_operating_status",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_benchmark_exchange.py::test_reject_destination_in_source",
         "outcome": "passed",
         "skip_reason": ""
       },
@@ -777,8 +807,8 @@
       },
       {
         "node_id": "tests/test_brian2_reference_benchmark.py::test_real_brian2_fixtures_are_engineering_only",
-        "outcome": "skipped",
-        "skip_reason": "could not import 'brian2': No module named 'brian2' /home/runner/work/MHRN/MHRN/tests/test_brian2_reference_benchmark.py:98: could not import 'brian2': No module named 'brian2'"
+        "outcome": "passed",
+        "skip_reason": ""
       },
       {
         "node_id": "tests/test_brian2_reference_benchmark.py::test_single_comparison_rejects_missing_spikes_bad_state_and_short_runs",
@@ -896,7 +926,47 @@
         "skip_reason": ""
       },
       {
+        "node_id": "tests/test_catalog_answers.py::test_candidate_duplicate_and_path_traversal_fail_closed",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_catalog_answers.py::test_candidate_review_claim_even_when_rehashed_blocks_display",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
         "node_id": "tests/test_catalog_answers.py::test_duplicate_contract_is_unknown",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_catalog_answers.py::test_local_data_candidate_distinct_from_reviewed_evidence[False]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_catalog_answers.py::test_local_data_candidate_distinct_from_reviewed_evidence[True]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_catalog_answers.py::test_local_data_candidate_tampering_blocks_display[EVIDENCE-REVIEW-CANDIDATE.json]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_catalog_answers.py::test_local_data_candidate_tampering_blocks_display[SYNTHETIC-RECOUNT.json]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_catalog_answers.py::test_local_data_candidate_tampering_blocks_display[original-run/analysis.json]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_catalog_answers.py::test_local_data_candidate_tampering_blocks_display[original-run/frozen.json]",
         "outcome": "passed",
         "skip_reason": ""
       },
@@ -942,6 +1012,21 @@
       },
       {
         "node_id": "tests/test_catalog_answers.py::test_source_tamper_fails_closed[manifest.json]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_catalog_answers.py::test_working_answer_requires_exact_registry_and_sources",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_catalog_answers.py::test_working_data_candidate_precedence",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_catalog_answers.py::test_working_owner_basis_without_actual_owner_record_is_unknown",
         "outcome": "passed",
         "skip_reason": ""
       },
@@ -1212,6 +1297,11 @@
       },
       {
         "node_id": "tests/test_clean_template_export.py::test_actual_scientific_progress_export_preserves_stage_rubric_only",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_clean_template_export.py::test_dated_design_registry_keeps_definitions_without_results",
         "outcome": "passed",
         "skip_reason": ""
       },
@@ -2198,7 +2288,7 @@
       {
         "node_id": "tests/test_cuda_wave4_backend.py::test_live_reward_matches_fixed_replay_and_survives_checkpoint[CUDABackend]",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test /home/runner/work/MHRN/MHRN/tests/test_cuda_wave4_backend.py:206: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_cuda_wave4_backend.py:206: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_cuda_wave4_backend.py::test_live_reward_validation_is_fail_closed[CPUReferenceBackend]",
@@ -2213,17 +2303,17 @@
       {
         "node_id": "tests/test_cuda_wave4_backend.py::test_physical_cpu_cuda_cross_backend_d1_d2_parity",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA cross-backend acceptance /home/runner/work/MHRN/MHRN/tests/test_cuda_wave4_backend.py:450: opt-in physical CUDA cross-backend acceptance"
+        "skip_reason": "opt-in physical CUDA cross-backend acceptance F:\\MHRN\\tests\\test_cuda_wave4_backend.py:450: opt-in physical CUDA cross-backend acceptance"
       },
       {
         "node_id": "tests/test_cuda_wave4_backend.py::test_physical_explicit_ids_parallel_edges_and_delayed_replay",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA cross-backend acceptance /home/runner/work/MHRN/MHRN/tests/test_cuda_wave4_backend.py:426: opt-in physical CUDA cross-backend acceptance"
+        "skip_reason": "opt-in physical CUDA cross-backend acceptance F:\\MHRN\\tests\\test_cuda_wave4_backend.py:426: opt-in physical CUDA cross-backend acceptance"
       },
       {
         "node_id": "tests/test_cuda_wave4_backend.py::test_physical_versioned_bounded_plasticity_parity",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA cross-backend acceptance /home/runner/work/MHRN/MHRN/tests/test_cuda_wave4_backend.py:302: opt-in physical CUDA cross-backend acceptance"
+        "skip_reason": "opt-in physical CUDA cross-backend acceptance F:\\MHRN\\tests\\test_cuda_wave4_backend.py:302: opt-in physical CUDA cross-backend acceptance"
       },
       {
         "node_id": "tests/test_cuda_wave4_backend.py::test_playground_recurrent_and_plasticity_paths_are_compatibility_consumers",
@@ -2242,6 +2332,101 @@
       },
       {
         "node_id": "tests/test_cuda_wave4_backend.py::test_version_tag_does_not_change_bounded_reference_rule",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_d01_factorial_plan.py::test_factorial_cannot_promote_nonprimary_winner",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_d01_factorial_plan.py::test_factorial_frozen_primary_and_new_seeds",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_d01_factorial_runner.py::test_factorial_off_zero_and_holdout_do_not_mutate",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_d01_factorial_runner.py::test_factorial_raw_fixture_recount_rejects_tampering",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_d01_factorial_runner.py::test_factorial_training_tie_penalty_and_scope_are_native",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_d01_local_progress.py::test_complete_without_exact_analysis_fails_closed",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_d01_local_progress.py::test_live_progress_reads_only_configured_path",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_d01_native_plan.py::test_frozen_plan_sizes_seeded_splits_and_no_label_leakage",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_d01_native_plan.py::test_missing_duplicate_invalid_scores_fail_closed",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_d01_native_plan.py::test_synthetic_analysis_exact_strict_numeric_and_holm",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_d01_native_runner.py::test_freeze_is_exact_and_consumed_receipt_cannot_launch",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_d01_native_runner.py::test_progress_markers_are_immutable_and_exclusive",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_d01_native_runner.py::test_record_recount_uses_native_spikes_and_sparse_weights_without_training",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_d01_native_runner.py::test_single_zero_control_fixture_writes_and_recounts_real_raw_receipt",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_d01_native_runner.py::test_verification_receipt_requires_actual_matching_cases_and_gates",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_d03_gain_diagnostic.py::test_calibration_new_seeds_matched_disjoint_schedules",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_d03_gain_diagnostic.py::test_d03_decision_keeps_control_and_numeric_boundaries",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_d03_gain_diagnostic.py::test_fixed_gain_mapping_and_measurement_controls",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_d03_gain_diagnostic.py::test_training_teacher_recount_distinct_from_inference",
         "outcome": "passed",
         "skip_reason": ""
       },
@@ -2327,6 +2512,11 @@
       },
       {
         "node_id": "tests/test_dashboard_cell_model_route_visibility.py::test_settings_navigation_has_fallback_for_legacy_three_area_shell",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_dashboard_cockpit.py::test_capability_taxonomy_has_explicit_science_and_storage_homes",
         "outcome": "passed",
         "skip_reason": ""
       },
@@ -2711,6 +2901,11 @@
         "skip_reason": ""
       },
       {
+        "node_id": "tests/test_dashboard_embodiment_routes.py::test_slow_device_discovery_never_blocks_read_only_catalog",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
         "node_id": "tests/test_dashboard_experience.py::test_experience_has_responsive_and_accessible_contracts",
         "outcome": "passed",
         "skip_reason": ""
@@ -3091,12 +3286,37 @@
         "skip_reason": ""
       },
       {
+        "node_id": "tests/test_dashboard_model_lab.py::test_rejected_post_with_missing_body_has_absolute_deadline",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
         "node_id": "tests/test_dashboard_model_lab.py::test_routes_local_origin_and_fail_closed",
         "outcome": "passed",
         "skip_reason": ""
       },
       {
         "node_id": "tests/test_dashboard_model_lab.py::test_validation_limits_and_no_implicit_storage",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_dashboard_network_design.py::test_d01_progress_http_is_loopback_read_only",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_dashboard_network_design.py::test_local_dashboard_network_design_and_real_trace",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_dashboard_network_design.py::test_native_hidden_core_http_contract_isolated_and_hash_bound",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_dashboard_network_design.py::test_recurrent_design_http_contract_and_active_session_guard",
         "outcome": "passed",
         "skip_reason": ""
       },
@@ -3132,6 +3352,16 @@
       },
       {
         "node_id": "tests/test_dashboard_observation_generation.py::test_unknown_or_backend_owned_sources_have_no_native_identity",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_dashboard_openapi.py::test_openapi_contract_is_unique_and_read_only",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_dashboard_openapi.py::test_openapi_is_json_from_real_http_server",
         "outcome": "passed",
         "skip_reason": ""
       },
@@ -3603,7 +3833,7 @@
       {
         "node_id": "tests/test_delta_journal.py::test_large_journal_100k_entries_opt_in",
         "outcome": "skipped",
-        "skip_reason": "set BRAIN5D_RUN_LARGE_STORAGE_TESTS=1 to enable /home/runner/work/MHRN/MHRN/tests/test_delta_journal.py:120: set BRAIN5D_RUN_LARGE_STORAGE_TESTS=1 to enable"
+        "skip_reason": "set BRAIN5D_RUN_LARGE_STORAGE_TESTS=1 to enable F:\\MHRN\\tests\\test_delta_journal.py:120: set BRAIN5D_RUN_LARGE_STORAGE_TESTS=1 to enable"
       },
       {
         "node_id": "tests/test_delta_journal.py::test_partial_payload_is_recoverable_tail",
@@ -4961,6 +5191,26 @@
         "skip_reason": ""
       },
       {
+        "node_id": "tests/test_extended_biophysics.py::test_astrocyte_threshold_recovery_and_seed",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_extended_biophysics.py::test_independent_modulators_and_dendritic_modes",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_extended_biophysics.py::test_interaction_order_reference_and_gradient_shapes",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_extended_biophysics.py::test_population_and_strict_extension_config",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
         "node_id": "tests/test_external_evidence_gate.py::test_external_evidence_gate_remains_not_complete",
         "outcome": "passed",
         "skip_reason": ""
@@ -5132,8 +5382,8 @@
       },
       {
         "node_id": "tests/test_file_rendering.py::test_internal_symlink_cannot_bypass_research_protection",
-        "outcome": "passed",
-        "skip_reason": ""
+        "outcome": "skipped",
+        "skip_reason": "Host cannot create symlinks F:\\MHRN\\tests\\test_file_rendering.py:510: Host cannot create symlinks"
       },
       {
         "node_id": "tests/test_file_rendering.py::test_json_pretty_preview_keeps_exact_editor_source",
@@ -5267,8 +5517,8 @@
       },
       {
         "node_id": "tests/test_file_rendering.py::test_symlink_escape_and_backup_symlink_rejected",
-        "outcome": "passed",
-        "skip_reason": ""
+        "outcome": "skipped",
+        "skip_reason": "Host does not permit creating test symlinks F:\\MHRN\\tests\\test_file_rendering.py:199: Host does not permit creating test symlinks"
       },
       {
         "node_id": "tests/test_file_rendering.py::test_unsafe_document_xml_never_expands_entities",
@@ -5378,7 +5628,7 @@
       {
         "node_id": "tests/test_frozen_environment_backend_adapter.py::test_fe3_reward_feedback_is_causal_and_changes_learning[CUDABackend]",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA FE-3 acceptance /home/runner/work/MHRN/MHRN/tests/test_frozen_environment_backend_adapter.py:123: opt-in physical CUDA FE-3 acceptance"
+        "skip_reason": "opt-in physical CUDA FE-3 acceptance F:\\MHRN\\tests\\test_frozen_environment_backend_adapter.py:123: opt-in physical CUDA FE-3 acceptance"
       },
       {
         "node_id": "tests/test_frozen_environment_backend_adapter.py::test_fe3_reward_feedback_rejects_backend_that_discards_rewards",
@@ -5398,12 +5648,12 @@
       {
         "node_id": "tests/test_frozen_environment_backend_adapter.py::test_physical_fe3_cpu_cuda_d3c_exact",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA FE-3 acceptance /home/runner/work/MHRN/MHRN/tests/test_frozen_environment_backend_adapter.py:287: opt-in physical CUDA FE-3 acceptance"
+        "skip_reason": "opt-in physical CUDA FE-3 acceptance F:\\MHRN\\tests\\test_frozen_environment_backend_adapter.py:287: opt-in physical CUDA FE-3 acceptance"
       },
       {
         "node_id": "tests/test_frozen_environment_backend_adapter.py::test_physical_fe3_live_reward_cpu_cuda_parity",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA FE-3 reward acceptance /home/runner/work/MHRN/MHRN/tests/test_frozen_environment_backend_adapter.py:306: opt-in physical CUDA FE-3 reward acceptance"
+        "skip_reason": "opt-in physical CUDA FE-3 reward acceptance F:\\MHRN\\tests\\test_frozen_environment_backend_adapter.py:306: opt-in physical CUDA FE-3 reward acceptance"
       },
       {
         "node_id": "tests/test_frozen_environment_contract.py::test_fe1_boundary_replay_roundtrip_is_exact_and_ordered",
@@ -5472,6 +5722,86 @@
       },
       {
         "node_id": "tests/test_functional_completion.py::test_neuron_viewer_uses_real_runtime_contracts_for_cumulative_hz",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_fuzzy_lut_config.py::test_alternative_interpolation_and_extrapolation_are_explicit",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_fuzzy_lut_config.py::test_binding_cap_relevance_and_retirement_preserve_raw",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_fuzzy_lut_config.py::test_coactivation_and_temporal_sequence_are_separate_and_self_form",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_fuzzy_lut_config.py::test_config_roundtrip_and_effective_receipt",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_fuzzy_lut_config.py::test_credit_timebase_window_intrinsic_and_no_feedback_are_distinct",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_fuzzy_lut_config.py::test_distance_and_center_learning_switches_change_behavior",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_fuzzy_lut_config.py::test_negatives_omission_inhibition_and_credit_configuration",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_fuzzy_lut_config.py::test_schema_covers_every_configuration_and_presets_are_resolved",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_fuzzy_lut_hierarchy.py::test_all_four_outcomes_and_negative_evidence",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_fuzzy_lut_hierarchy.py::test_analog_interpolation_and_unknown_are_distinct_from_zero",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_fuzzy_lut_hierarchy.py::test_backpressure_retains_prior_archive_and_is_explicit",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_fuzzy_lut_hierarchy.py::test_composition_self_forms_and_requires_distinct_episodes",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_fuzzy_lut_hierarchy.py::test_higher_level_analog_targets_and_configured_composition_fallback",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_fuzzy_lut_hierarchy.py::test_novelty_archives_and_recurrence_promotes_without_preseeded_prototypes",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_fuzzy_lut_hierarchy.py::test_positive_negative_credit_only_touches_eligible_nodes",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_fuzzy_lut_hierarchy.py::test_raw_journal_precedes_processing_and_pending_can_recover",
         "outcome": "passed",
         "skip_reason": ""
       },
@@ -6056,6 +6386,21 @@
         "skip_reason": ""
       },
       {
+        "node_id": "tests/test_gen16_confirmation.py::test_gen16_exact_seed_randomization_and_thresholds",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_gen16_confirmation.py::test_gen16_independent_plan_and_balanced_controls",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_gen16_confirmation.py::test_gen16_native_tiny_training_and_probe_are_separate",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
         "node_id": "tests/test_generalization_episode_v2.py::test_cross_scale_alias_rejected_even_when_nominal_inputs_differ",
         "outcome": "passed",
         "skip_reason": ""
@@ -6152,6 +6497,46 @@
       },
       {
         "node_id": "tests/test_heatmap.py::test_weight_projection_averages_incoming_weights_per_neuron",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_hidden_coincidence_engineering.py::test_episode_checkpoint_preserves_weight_order_and_rng",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_hidden_coincidence_engineering.py::test_generic_native_hidden_layer_is_symmetric[0-0]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_hidden_coincidence_engineering.py::test_generic_native_hidden_layer_is_symmetric[0-1]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_hidden_coincidence_engineering.py::test_generic_native_hidden_layer_is_symmetric[1-0]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_hidden_coincidence_engineering.py::test_generic_native_hidden_layer_is_symmetric[1-1]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_hidden_coincidence_engineering.py::test_native_graph_trace_reports_actual_core_state_and_coordinates",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_hidden_coincidence_engineering.py::test_native_signed_reward_is_post_commit_and_learning_off_is_immutable",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_hidden_coincidence_engineering.py::test_single_rail_does_not_activate_coincidence_group",
         "outcome": "passed",
         "skip_reason": ""
       },
@@ -6772,8 +7157,8 @@
       },
       {
         "node_id": "tests/test_isolated_experiment_authorization.py::test_reject_modified_preregistration_and_symlink_paths",
-        "outcome": "passed",
-        "skip_reason": ""
+        "outcome": "skipped",
+        "skip_reason": "filesystem does not support symlinks F:\\MHRN\\tests\\test_isolated_experiment_authorization.py:101: filesystem does not support symlinks"
       },
       {
         "node_id": "tests/test_isolated_experiment_authorization.py::test_reject_unregistered_runner_id_or_regression_injection[../../untrusted.py-scripts/verify_snn005_holdout_r2.py-EXP-SNN005-HOLDOUT-R2-20260919-tests0]",
@@ -7302,6 +7687,56 @@
       },
       {
         "node_id": "tests/test_live_projection.py::TestWeightProjection::test_weight_projection_matches_synapses",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_lut_comparison.py::test_candidate_partitions_are_disjoint_balanced_and_complete[4]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_lut_comparison.py::test_candidate_partitions_are_disjoint_balanced_and_complete[8]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_lut_comparison.py::test_control_and_read_only_evaluation",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_lut_reference.py::test_decay_is_bounded_and_only_for_inactive_entries",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_lut_reference.py::test_holdout_reads_do_not_change_state",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_lut_reference.py::test_invalid_projection_and_delays_fail_closed",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_lut_reference.py::test_local_confidence_saturates_without_wraparound",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_lut_reference.py::test_projection_is_explicit_and_compact_not_learned",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_lut_reference.py::test_tick_delivery_and_iteration_order[1]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_lut_reference.py::test_tick_delivery_and_iteration_order[2]",
         "outcome": "passed",
         "skip_reason": ""
       },
@@ -7886,6 +8321,21 @@
         "skip_reason": ""
       },
       {
+        "node_id": "tests/test_native_hidden_preview.py::test_native_hidden_preview_reports_actual_plasticity_mask",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_native_hidden_preview.py::test_real_native_preview_and_episode_state",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_native_hidden_preview.py::test_signed_scalar_is_post_commit_and_no_task_keys",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
         "node_id": "tests/test_native_logic_gate.py::test_acquisition_preserves_same_topology_and_initial_weights",
         "outcome": "passed",
         "skip_reason": ""
@@ -7926,6 +8376,21 @@
         "skip_reason": ""
       },
       {
+        "node_id": "tests/test_native_plasticity_scope.py::test_output_only_mask_native_spikes_and_updates",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_native_plasticity_scope.py::test_scope_fails_closed_invalid_or_absent_ids",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_native_plasticity_scope.py::test_scoped_trace_restore_and_corrupted_frozen_edge_rejected",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
         "node_id": "tests/test_network.py::test_dirty_ids_are_emitted_once_per_tick_and_include_topology",
         "outcome": "passed",
         "skip_reason": ""
@@ -7942,6 +8407,31 @@
       },
       {
         "node_id": "tests/test_network.py::test_step_batch_matches_single_tick_execution",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_network_configurator.py::test_catalog_is_derived_from_actual_config_contracts",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_network_configurator.py::test_existing_biophysical_and_new_extensions_in_central_plan",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_network_configurator.py::test_free_declarative_plan_validates_distinct_regions_and_causal_links",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_network_configurator.py::test_gate_graph_as_central_network_region",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_network_configurator.py::test_profile_uses_existing_validators_and_reports_dropped_core_options",
         "outcome": "passed",
         "skip_reason": ""
       },
@@ -8013,7 +8503,7 @@
       {
         "node_id": "tests/test_neural_io_contracts.py::test_backend_neural_io_can_advance_through_controller[CUDABackend]",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test /home/runner/work/MHRN/MHRN/tests/test_neural_io_contracts.py:549: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_neural_io_contracts.py:549: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_neural_io_contracts.py::test_backend_neural_io_continuation_can_use_restored_controller",
@@ -8033,7 +8523,7 @@
       {
         "node_id": "tests/test_neural_io_contracts.py::test_backend_neural_io_maps_logical_ids_and_decodes_actual_spikes[CUDABackend]",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test /home/runner/work/MHRN/MHRN/tests/test_neural_io_contracts.py:155: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_neural_io_contracts.py:155: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_neural_io_contracts.py::test_backend_neural_io_rejects_bad_configuration_before_mutation[overrides0-remaining backend ticks]",
@@ -8098,7 +8588,7 @@
       {
         "node_id": "tests/test_neural_io_contracts.py::test_backend_neural_io_restores_session_and_delayed_output[1-CUDABackend]",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test /home/runner/work/MHRN/MHRN/tests/test_neural_io_contracts.py:420: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_neural_io_contracts.py:420: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_neural_io_contracts.py::test_backend_neural_io_restores_session_and_delayed_output[2-CPUReferenceBackend]",
@@ -8108,7 +8598,7 @@
       {
         "node_id": "tests/test_neural_io_contracts.py::test_backend_neural_io_restores_session_and_delayed_output[2-CUDABackend]",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test /home/runner/work/MHRN/MHRN/tests/test_neural_io_contracts.py:420: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_neural_io_contracts.py:420: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_neural_io_contracts.py::test_backend_neural_io_reward_continues_through_controller_and_checkpoint[False-CPUReferenceBackend]",
@@ -8118,7 +8608,7 @@
       {
         "node_id": "tests/test_neural_io_contracts.py::test_backend_neural_io_reward_continues_through_controller_and_checkpoint[False-CUDABackend]",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test /home/runner/work/MHRN/MHRN/tests/test_neural_io_contracts.py:273: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_neural_io_contracts.py:273: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_neural_io_contracts.py::test_backend_neural_io_reward_continues_through_controller_and_checkpoint[True-CPUReferenceBackend]",
@@ -8128,7 +8618,7 @@
       {
         "node_id": "tests/test_neural_io_contracts.py::test_backend_neural_io_reward_continues_through_controller_and_checkpoint[True-CUDABackend]",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test /home/runner/work/MHRN/MHRN/tests/test_neural_io_contracts.py:273: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_neural_io_contracts.py:273: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_neural_io_contracts.py::test_backend_neural_io_supports_legacy_dense_neuron_ids",
@@ -9088,17 +9578,17 @@
       {
         "node_id": "tests/test_playground_cuda_builder.py::test_full_pan_builder_hardware_d3[12345]",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test /home/runner/work/MHRN/MHRN/tests/test_playground_cuda_builder.py:58: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_playground_cuda_builder.py:58: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_playground_cuda_builder.py::test_full_pan_builder_hardware_d3[42]",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test /home/runner/work/MHRN/MHRN/tests/test_playground_cuda_builder.py:58: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_playground_cuda_builder.py:58: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_playground_cuda_builder.py::test_full_pan_builder_hardware_d3[777]",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test /home/runner/work/MHRN/MHRN/tests/test_playground_cuda_builder.py:58: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_playground_cuda_builder.py:58: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_playground_cuda_builder.py::test_live_session_rejects_unsupported_cuda_selection",
@@ -9128,37 +9618,37 @@
       {
         "node_id": "tests/test_playground_cuda_builder_synapses.py::test_actual_builder_plasticity_modes_hardware[eligibility_trace]",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test /home/runner/work/MHRN/MHRN/tests/test_playground_cuda_builder_synapses.py:272: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_playground_cuda_builder_synapses.py:272: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_playground_cuda_builder_synapses.py::test_actual_builder_plasticity_modes_hardware[homeostatic]",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test /home/runner/work/MHRN/MHRN/tests/test_playground_cuda_builder_synapses.py:272: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_playground_cuda_builder_synapses.py:272: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_playground_cuda_builder_synapses.py::test_actual_builder_plasticity_modes_hardware[metaplasticity]",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test /home/runner/work/MHRN/MHRN/tests/test_playground_cuda_builder_synapses.py:272: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_playground_cuda_builder_synapses.py:272: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_playground_cuda_builder_synapses.py::test_actual_builder_plasticity_modes_hardware[none]",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test /home/runner/work/MHRN/MHRN/tests/test_playground_cuda_builder_synapses.py:272: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_playground_cuda_builder_synapses.py:272: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_playground_cuda_builder_synapses.py::test_actual_builder_plasticity_modes_hardware[stdp]",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test /home/runner/work/MHRN/MHRN/tests/test_playground_cuda_builder_synapses.py:272: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_playground_cuda_builder_synapses.py:272: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_playground_cuda_builder_synapses.py::test_actual_builder_plasticity_modes_hardware[three_factor]",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test /home/runner/work/MHRN/MHRN/tests/test_playground_cuda_builder_synapses.py:272: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_playground_cuda_builder_synapses.py:272: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_playground_cuda_builder_synapses.py::test_actual_builder_plasticity_modes_hardware[triplet_stdp]",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test /home/runner/work/MHRN/MHRN/tests/test_playground_cuda_builder_synapses.py:272: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_playground_cuda_builder_synapses.py:272: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_playground_cuda_builder_synapses.py::test_cuda_preset_inherits_pan_with_explicit_backend",
@@ -9173,17 +9663,17 @@
       {
         "node_id": "tests/test_playground_cuda_builder_synapses.py::test_emission_inhibition_recovery_and_frozen_amplitude[False]",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test /home/runner/work/MHRN/MHRN/tests/test_playground_cuda_builder_synapses.py:51: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_playground_cuda_builder_synapses.py:51: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_playground_cuda_builder_synapses.py::test_emission_inhibition_recovery_and_frozen_amplitude[True]",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test /home/runner/work/MHRN/MHRN/tests/test_playground_cuda_builder_synapses.py:51: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_playground_cuda_builder_synapses.py:51: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_playground_cuda_builder_synapses.py::test_plasticity_gpu_preserves_event_order_and_clamps",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test /home/runner/work/MHRN/MHRN/tests/test_playground_cuda_builder_synapses.py:172: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_playground_cuda_builder_synapses.py:172: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_playground_cuda_delay_queue.py::test_queue_validation_precedes_transfer_and_partial_allocation_cleans",
@@ -9193,12 +9683,12 @@
       {
         "node_id": "tests/test_playground_cuda_delay_queue.py::test_resident_queue_preserves_builder_execution_transition",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test /home/runner/work/MHRN/MHRN/tests/test_playground_cuda_delay_queue.py:127: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_playground_cuda_delay_queue.py:127: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_playground_cuda_delay_queue.py::test_resident_queue_wrap_order_restore_and_overflow",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test /home/runner/work/MHRN/MHRN/tests/test_playground_cuda_delay_queue.py:78: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_playground_cuda_delay_queue.py:78: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_playground_cuda_determinism.py::test_cpu_determinism_projection_ignores_session_identity_and_wall_clock",
@@ -9493,12 +9983,12 @@
       {
         "node_id": "tests/test_playground_cuda_feedback_history.py::test_builder_delayed_hypervector_feedback",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test /home/runner/work/MHRN/MHRN/tests/test_playground_cuda_feedback_history.py:141: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_playground_cuda_feedback_history.py:141: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_playground_cuda_feedback_history.py::test_feedback_ring_wrap_retention_and_external_edits",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test /home/runner/work/MHRN/MHRN/tests/test_playground_cuda_feedback_history.py:67: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_playground_cuda_feedback_history.py:67: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_playground_cuda_feedback_history.py::test_invalid_initial_feedback_never_transfers_and_cleans[delay]",
@@ -9608,7 +10098,7 @@
       {
         "node_id": "tests/test_playground_cuda_neuron_traces.py::test_device_owned_trace_order_and_history",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test /home/runner/work/MHRN/MHRN/tests/test_playground_cuda_neuron_traces.py:78: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_playground_cuda_neuron_traces.py:78: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_playground_cuda_neuron_traces.py::test_trace_validation_and_partial_allocation_cleanup",
@@ -9623,27 +10113,27 @@
       {
         "node_id": "tests/test_playground_cuda_pan_state.py::test_gpu_feedback_projection_all_modes",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test /home/runner/work/MHRN/MHRN/tests/test_playground_cuda_pan_state.py:279: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_playground_cuda_pan_state.py:279: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_playground_cuda_pan_state.py::test_gpu_population_order_and_overflow",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test /home/runner/work/MHRN/MHRN/tests/test_playground_cuda_pan_state.py:62: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_playground_cuda_pan_state.py:62: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_playground_cuda_pan_state.py::test_pan_gpu_state_and_apoptosis_match_cpu[10-80.0]",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test /home/runner/work/MHRN/MHRN/tests/test_playground_cuda_pan_state.py:168: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_playground_cuda_pan_state.py:168: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_playground_cuda_pan_state.py::test_pan_gpu_state_and_apoptosis_match_cpu[32-0.0]",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test /home/runner/work/MHRN/MHRN/tests/test_playground_cuda_pan_state.py:168: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_playground_cuda_pan_state.py:168: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_playground_cuda_pan_state.py::test_pan_gpu_state_and_apoptosis_match_cpu[5-0.0]",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test /home/runner/work/MHRN/MHRN/tests/test_playground_cuda_pan_state.py:168: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_playground_cuda_pan_state.py:168: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_playground_cuda_pan_state.py::test_pan_parity_requires_full_finite_state_and_gpu_ticks",
@@ -9678,17 +10168,17 @@
       {
         "node_id": "tests/test_playground_cuda_pan_state.py::test_pan_state_real_builder_d3[12345]",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test /home/runner/work/MHRN/MHRN/tests/test_playground_cuda_pan_state.py:210: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_playground_cuda_pan_state.py:210: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_playground_cuda_pan_state.py::test_pan_state_real_builder_d3[42]",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test /home/runner/work/MHRN/MHRN/tests/test_playground_cuda_pan_state.py:210: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_playground_cuda_pan_state.py:210: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_playground_cuda_pan_state.py::test_pan_state_real_builder_d3[777]",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test /home/runner/work/MHRN/MHRN/tests/test_playground_cuda_pan_state.py:210: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_playground_cuda_pan_state.py:210: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_playground_cuda_pan_state.py::test_population_order_retains_dead_vectors_and_rejects_overflow[10]",
@@ -9723,67 +10213,67 @@
       {
         "node_id": "tests/test_playground_cuda_plasticity.py::test_physical_plastic_delay_64_keeps_send_time_amplitudes",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test /home/runner/work/MHRN/MHRN/tests/test_playground_cuda_plasticity.py:178: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_playground_cuda_plasticity.py:178: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_playground_cuda_plasticity.py::test_physical_stp_stdp_trace_and_weight_parity[-1.0-1000]",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test /home/runner/work/MHRN/MHRN/tests/test_playground_cuda_plasticity.py:122: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_playground_cuda_plasticity.py:122: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_playground_cuda_plasticity.py::test_physical_stp_stdp_trace_and_weight_parity[-1.0-100]",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test /home/runner/work/MHRN/MHRN/tests/test_playground_cuda_plasticity.py:122: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_playground_cuda_plasticity.py:122: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_playground_cuda_plasticity.py::test_physical_stp_stdp_trace_and_weight_parity[-1.0-10]",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test /home/runner/work/MHRN/MHRN/tests/test_playground_cuda_plasticity.py:122: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_playground_cuda_plasticity.py:122: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_playground_cuda_plasticity.py::test_physical_stp_stdp_trace_and_weight_parity[-1.0-2000]",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test /home/runner/work/MHRN/MHRN/tests/test_playground_cuda_plasticity.py:122: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_playground_cuda_plasticity.py:122: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_playground_cuda_plasticity.py::test_physical_stp_stdp_trace_and_weight_parity[0.0-1000]",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test /home/runner/work/MHRN/MHRN/tests/test_playground_cuda_plasticity.py:122: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_playground_cuda_plasticity.py:122: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_playground_cuda_plasticity.py::test_physical_stp_stdp_trace_and_weight_parity[0.0-100]",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test /home/runner/work/MHRN/MHRN/tests/test_playground_cuda_plasticity.py:122: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_playground_cuda_plasticity.py:122: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_playground_cuda_plasticity.py::test_physical_stp_stdp_trace_and_weight_parity[0.0-10]",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test /home/runner/work/MHRN/MHRN/tests/test_playground_cuda_plasticity.py:122: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_playground_cuda_plasticity.py:122: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_playground_cuda_plasticity.py::test_physical_stp_stdp_trace_and_weight_parity[0.0-2000]",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test /home/runner/work/MHRN/MHRN/tests/test_playground_cuda_plasticity.py:122: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_playground_cuda_plasticity.py:122: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_playground_cuda_plasticity.py::test_physical_stp_stdp_trace_and_weight_parity[1.0-1000]",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test /home/runner/work/MHRN/MHRN/tests/test_playground_cuda_plasticity.py:122: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_playground_cuda_plasticity.py:122: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_playground_cuda_plasticity.py::test_physical_stp_stdp_trace_and_weight_parity[1.0-100]",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test /home/runner/work/MHRN/MHRN/tests/test_playground_cuda_plasticity.py:122: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_playground_cuda_plasticity.py:122: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_playground_cuda_plasticity.py::test_physical_stp_stdp_trace_and_weight_parity[1.0-10]",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test /home/runner/work/MHRN/MHRN/tests/test_playground_cuda_plasticity.py:122: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_playground_cuda_plasticity.py:122: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_playground_cuda_plasticity.py::test_physical_stp_stdp_trace_and_weight_parity[1.0-2000]",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test /home/runner/work/MHRN/MHRN/tests/test_playground_cuda_plasticity.py:122: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_playground_cuda_plasticity.py:122: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_playground_cuda_plasticity.py::test_plasticity_configuration_fails_closed[config0]",
@@ -9838,57 +10328,57 @@
       {
         "node_id": "tests/test_playground_cuda_recurrent.py::test_physical_multiblock_delay_parity[10-lif]",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test /home/runner/work/MHRN/MHRN/tests/test_playground_cuda_recurrent.py:134: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_playground_cuda_recurrent.py:134: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_playground_cuda_recurrent.py::test_physical_multiblock_delay_parity[10-pan_adex_5d]",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test /home/runner/work/MHRN/MHRN/tests/test_playground_cuda_recurrent.py:134: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_playground_cuda_recurrent.py:134: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_playground_cuda_recurrent.py::test_physical_multiblock_delay_parity[100-lif]",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test /home/runner/work/MHRN/MHRN/tests/test_playground_cuda_recurrent.py:134: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_playground_cuda_recurrent.py:134: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_playground_cuda_recurrent.py::test_physical_multiblock_delay_parity[100-pan_adex_5d]",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test /home/runner/work/MHRN/MHRN/tests/test_playground_cuda_recurrent.py:134: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_playground_cuda_recurrent.py:134: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_playground_cuda_recurrent.py::test_physical_multiblock_delay_parity[1000-lif]",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test /home/runner/work/MHRN/MHRN/tests/test_playground_cuda_recurrent.py:134: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_playground_cuda_recurrent.py:134: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_playground_cuda_recurrent.py::test_physical_multiblock_delay_parity[1000-pan_adex_5d]",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test /home/runner/work/MHRN/MHRN/tests/test_playground_cuda_recurrent.py:134: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_playground_cuda_recurrent.py:134: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_playground_cuda_recurrent.py::test_physical_multiblock_delay_parity[2000-lif]",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test /home/runner/work/MHRN/MHRN/tests/test_playground_cuda_recurrent.py:134: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_playground_cuda_recurrent.py:134: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_playground_cuda_recurrent.py::test_physical_multiblock_delay_parity[2000-pan_adex_5d]",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test /home/runner/work/MHRN/MHRN/tests/test_playground_cuda_recurrent.py:134: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_playground_cuda_recurrent.py:134: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_playground_cuda_recurrent.py::test_physical_ring_wrap_and_partial_blocks[128]",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test /home/runner/work/MHRN/MHRN/tests/test_playground_cuda_recurrent.py:151: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_playground_cuda_recurrent.py:151: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_playground_cuda_recurrent.py::test_physical_ring_wrap_and_partial_blocks[256]",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test /home/runner/work/MHRN/MHRN/tests/test_playground_cuda_recurrent.py:151: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_playground_cuda_recurrent.py:151: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_playground_cuda_recurrent.py::test_physical_ring_wrap_and_partial_blocks[32]",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test /home/runner/work/MHRN/MHRN/tests/test_playground_cuda_recurrent.py:151: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_playground_cuda_recurrent.py:151: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_playground_cuda_recurrent.py::test_recurrent_boundary_rejects_invalid_inputs[updates0]",
@@ -10231,6 +10721,16 @@
         "skip_reason": ""
       },
       {
+        "node_id": "tests/test_publication_edition.py::test_publication_registry_matches_actual_canonical_registry",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_publication_edition.py::test_registry_projection_includes_fragments_and_parent_link",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
         "node_id": "tests/test_publication_edition.py::test_registry_projection_preserves_source_object",
         "outcome": "passed",
         "skip_reason": ""
@@ -10531,6 +11031,11 @@
         "skip_reason": ""
       },
       {
+        "node_id": "tests/test_publication_v17_document_governance.py::test_governance_git_inventory_distinguishes_local_projections",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
         "node_id": "tests/test_publication_v17_document_governance.py::test_project_identity_points_to_v18_and_governance",
         "outcome": "passed",
         "skip_reason": ""
@@ -10617,6 +11122,71 @@
       },
       {
         "node_id": "tests/test_recurrence_map_contract.py::test_recurrence_map_covers_registered_weight_delay_grid",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_recurrent_preview.py::test_preview_actual_delayed_spikes_and_configuration_roundtrip",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_recurrent_preview.py::test_preview_invalid_configuration_fails_closed[change0]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_recurrent_preview.py::test_preview_invalid_configuration_fails_closed[change1]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_recurrent_preview.py::test_preview_invalid_configuration_fails_closed[change2]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_recurrent_preview.py::test_preview_invalid_configuration_fails_closed[change3]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_recurrent_preview.py::test_preview_invalid_configuration_fails_closed[change4]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_recurrent_preview.py::test_preview_invalid_configuration_fails_closed[change5]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_recurrent_preview.py::test_preview_invalid_configuration_fails_closed[change6]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_recurrent_preview.py::test_preview_invalid_configuration_fails_closed[change7]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_recurrent_preview.py::test_preview_invalid_configuration_fails_closed[change8]",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_recurrent_preview.py::test_preview_plan_binds_validated_hash_and_rejects_mixed_plan",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_recurrent_preview.py::test_preview_plasticity_records_actual_weight_and_eligibility",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_recurrent_preview.py::test_preview_preserves_uint64_identity_across_json_roundtrip",
         "outcome": "passed",
         "skip_reason": ""
       },
@@ -10847,6 +11417,21 @@
       },
       {
         "node_id": "tests/test_research_catalog_audit.py::test_catalog_audit_reports_unregistered_references",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_research_catalog_audit.py::test_catalog_distinguishes_archived_node_ids_and_real_references",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_research_catalog_audit.py::test_catalog_resolves_local_path_and_explicit_hypothesis_family",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_research_catalog_audit.py::test_git_catalog_excludes_only_ignored_untracked_archives",
         "outcome": "passed",
         "skip_reason": ""
       },
@@ -11187,8 +11772,8 @@
       },
       {
         "node_id": "tests/test_restricted_brian2_candidate.py::test_restricted_four_cell_real_engineering_fixture",
-        "outcome": "skipped",
-        "skip_reason": "could not import 'brian2': No module named 'brian2' /home/runner/work/MHRN/MHRN/tests/test_restricted_brian2_candidate.py:45: could not import 'brian2': No module named 'brian2'"
+        "outcome": "passed",
+        "skip_reason": ""
       },
       {
         "node_id": "tests/test_review_inbox.py::test_review_inbox_does_not_close_on_ai_review",
@@ -11368,7 +11953,7 @@
       {
         "node_id": "tests/test_runtime_bundle.py::test_replay_checkpoint_bundle_restores_delayed_plasticity_suffix[CUDABackend]",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test /home/runner/work/MHRN/MHRN/tests/test_runtime_bundle.py:245: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_runtime_bundle.py:245: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_runtime_bundle.py::test_replay_checkpoint_fingerprint_includes_updated_live_input",
@@ -11448,7 +12033,7 @@
       {
         "node_id": "tests/test_runtime_bundle.py::test_runtime_bundle_restores_bounded_neural_io_session[False-CUDABackend]",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test /home/runner/work/MHRN/MHRN/tests/test_runtime_bundle.py:324: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_runtime_bundle.py:324: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_runtime_bundle.py::test_runtime_bundle_restores_bounded_neural_io_session[True-CPUReferenceBackend]",
@@ -11458,7 +12043,7 @@
       {
         "node_id": "tests/test_runtime_bundle.py::test_runtime_bundle_restores_bounded_neural_io_session[True-CUDABackend]",
         "outcome": "skipped",
-        "skip_reason": "opt-in physical CUDA test /home/runner/work/MHRN/MHRN/tests/test_runtime_bundle.py:324: opt-in physical CUDA test"
+        "skip_reason": "opt-in physical CUDA test F:\\MHRN\\tests\\test_runtime_bundle.py:324: opt-in physical CUDA test"
       },
       {
         "node_id": "tests/test_runtime_bundle.py::test_runtime_bundle_roundtrip_binds_checkpoint_and_cognition",
@@ -11991,6 +12576,51 @@
         "skip_reason": ""
       },
       {
+        "node_id": "tests/test_signal_gate_cuda.py::test_exact_add_lowering_and_refusal",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_signal_gate_cuda.py::test_example_scalar_lowering",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_signal_gate_cuda.py::test_scalar_lowering_unavailable_does_not_fallback",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_signal_gate_cuda.py::test_typed_frame_rejects_nonfinite_and_excessive_values",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_signal_gate_graph.py::test_adaptive_graph_real_weight_state_and_analog_values",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_signal_gate_graph.py::test_catalog_no_unimplemented_cuda_claims",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_signal_gate_graph.py::test_cycle_invalid_and_weights_effect",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_signal_gate_graph.py::test_example_actual_signals_and_delay",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_signal_gate_graph.py::test_real_interpolation",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
         "node_id": "tests/test_signal_processing_contracts.py::test_signal_frame_is_deterministic_and_bounded",
         "outcome": "passed",
         "skip_reason": ""
@@ -12047,18 +12677,18 @@
       },
       {
         "node_id": "tests/test_single_listener_linux_parser.py::test_resolve_inode_to_pid_negative_inode",
-        "outcome": "passed",
-        "skip_reason": ""
+        "outcome": "skipped",
+        "skip_reason": "/proc filesystem not available on this platform F:\\MHRN\\tests\\test_single_listener_linux_parser.py:109: /proc filesystem not available on this platform"
       },
       {
         "node_id": "tests/test_single_listener_linux_parser.py::test_resolve_inode_to_pid_returns_none_for_nonexistent_inode",
-        "outcome": "passed",
-        "skip_reason": ""
+        "outcome": "skipped",
+        "skip_reason": "/proc filesystem not available on this platform F:\\MHRN\\tests\\test_single_listener_linux_parser.py:109: /proc filesystem not available on this platform"
       },
       {
         "node_id": "tests/test_single_listener_linux_parser.py::test_resolve_inode_to_pid_with_brain_pid_hint",
-        "outcome": "passed",
-        "skip_reason": ""
+        "outcome": "skipped",
+        "skip_reason": "/proc filesystem not available on this platform F:\\MHRN\\tests\\test_single_listener_linux_parser.py:109: /proc filesystem not available on this platform"
       },
       {
         "node_id": "tests/test_single_neuron_contract.py::test_current_components_are_kept_separate",
@@ -14277,8 +14907,8 @@
       },
       {
         "node_id": "tests/test_verification_publish_scope.py::test_missing_or_symlink_receipt_fails_closed",
-        "outcome": "passed",
-        "skip_reason": ""
+        "outcome": "skipped",
+        "skip_reason": "This host does not permit symbolic link creation F:\\MHRN\\tests\\test_verification_publish_scope.py:110: This host does not permit symbolic link creation"
       },
       {
         "node_id": "tests/test_verification_publish_scope.py::test_receipt_bundle_retains_only_exact_seven_public_paths",
@@ -14667,7 +15297,7 @@
       }
     ]
   },
-  "node_receipt_sha256": "be71b404d333a81bb587236668cba08971bf42e2d58fd8ba2d8618faf4ee49de",
+  "node_receipt_sha256": "11938b47d6a7c0d3be157f90e71ddc021a6c9bf3c680f3fe443eb9cff754ffce",
   "source_files": {
     "src/__init__.py": "d4338ff560ef4f0b3c7ef71a523cb7ed096448286b8643966ec94af43b8ffb6e",
     "src/acceleration/__init__.py": "9d5d763130bcdf7508bcc01ca025dd7f25d3f06501a6a6d4b76f52bb0f4eddf2",
@@ -14708,7 +15338,7 @@
     "src/core/glia/microglia.py": "5d60615528e69a81cfb9b03298542074e72f9e3b3e011afbd05abd424d1de796",
     "src/core/hh_neuron.py": "12a2dc4b6dd5c0c7af8ffa7d8f0a973cf5af18f77ab2e035ab1f41fd1b92b2e4",
     "src/core/network.py": "9ec16307adce858c4df6b9f35bb410c7c2612844f718f1d60a01e087d9de50a5",
-    "src/core/neural_tissue.py": "ed5c37810799b8ce496f456c32292d7e431f200743c46e243b1f70177967e87b",
+    "src/core/neural_tissue.py": "226a941fc9b498f1b651459ea657b20a8d60aa6fdcdd2114928eedca3b398093",
     "src/core/neuron.py": "7b49f62209232b5a9e29ab2b33108e91b338a759c2a083ff4f94a0a25b2de1d7",
     "src/core/neuron_models.py": "8dee90a3c8f4510f8f0521a77e0cf779959954b9cfb4181f7ef2ebcfb6689c0e",
     "src/core/slow/__init__.py": "7682c7076d42ec6e84f93ceda26804d5f82b1209b5300754d1068e100f4f4aa2",
@@ -14722,6 +15352,7 @@
     "src/dashboard/adapters.py": "abfc9be6e6001bab58be2b751e91dfa8bcb96a8d8e86b98347eb1d6996064cbe",
     "src/dashboard/control_http.py": "5998aec2d16593b17af7f40d46440a482967c55afe12b74e41a190161b134b6b",
     "src/dashboard/control_service.py": "a00bda3524a92aa14a5c13900cf466b517bb6558b0d8775c0c25787559bcd487",
+    "src/dashboard/d01_local_progress.py": "b8fced9a0d91968875df6b113f22ad8e3551f4d41e6ee34a749589dbf65ca367",
     "src/dashboard/development_timeline.py": "b9e2b7006feb3b67fb5d4f344442d48f8356b39afd603f2109232ebbdc27bae1",
     "src/dashboard/docs_source.py": "033f72554c7dad70d69582e563ae188de11dbc429164bb6f80dfb673af3f3a49",
     "src/dashboard/embedding_jobs.py": "ef6424bf5e26068f9ff631a31235e59655a59fc5f4f15aca17b4a0b0d50289da",
@@ -14742,9 +15373,11 @@
     "src/dashboard/model_lab_api.py": "db805ac1f05a8d70d787eed9ed91f467b04979ad6f314cca344fc0fc4ac888b6",
     "src/dashboard/model_lab_reference_worker.py": "c7ba2a420e90e76b83504cb89b8ef978f946b502f73d227aee6c087ed4d1bc16",
     "src/dashboard/models.py": "79d9ae98df92908053ac9a74ebc033594b4dc9e58028b027324f9b4d8e8877d8",
+    "src/dashboard/network_design_api.py": "a740892ca84866e2bbd88c6bc1467e2a5f97526728f8ff7c17b23041cc156167",
     "src/dashboard/network_inspector.py": "ae35e65979738022eef2cfb70207688ae06ad670aa28bfe67df4f5f30c2667eb",
     "src/dashboard/network_settings.py": "9d9d0838541390526501aebee9f5817236e6ac33a204d246f0809dfb391b6589",
     "src/dashboard/observation_identity.py": "f8af81f8ccd42a86fcec4ba72afc221d834148cb97e0d70b9c00db193b032394",
+    "src/dashboard/openapi_contract.py": "50487dc8c5b3e7d58e10d9a3241a18a07e49b4649b4fca1832217ad0a30026c0",
     "src/dashboard/operator_bridge.py": "bd405d1c9fc70712680055f8cc1f727e6fb0f7649f7204e417e3a1335b4e8ffe",
     "src/dashboard/playground_api.py": "6ee85991ee749a62ef1925a1e8baa749a39dd8c4bdac1b5d7a552a6c1e430ad1",
     "src/dashboard/release_timeline.py": "3a0549c7b297306b79c435220d2b4b4f5df19cad160fa25627ca2336da396637",
@@ -14752,10 +15385,10 @@
     "src/dashboard/research_source.py": "63e824dc4a93b8640d4ed269d24b21148c8b35e4eb33c53cf0b7a08e37fd5d0d",
     "src/dashboard/review_inbox.py": "60f5f53494ea070eb84ba0392eb690f35bf48cb8814a8d4f8b5b7ea0f653f824",
     "src/dashboard/scientific_metrics.py": "f52b68d9bb2e4411960100e0ccb4aff039415c37399bc52da31aabd0a8a317c4",
-    "src/dashboard/server.py": "a2b1a585ed1156f07c32009017e7bb1c44d8e828e3eae2cb74a90ce3272add97",
+    "src/dashboard/server.py": "efc7a7dd1608b9fbc906b09f791a124f4d99b5eaad52e1396a9610d85ccfd963",
     "src/dashboard/state.py": "02af7cd9ee4b6fd2da22ad621ae4e88e22b5b58c5dad5c578ad12cbd2560c3f2",
     "src/dashboard/static/api-client.js": "7db916ea1e5c8225511c7fcfc5fe0585daec8f40384d22a1e51a5d82788ccb32",
-    "src/dashboard/static/app.js": "1ae1084d02b98f12986618230d46383fbf8df3e4952bebc9a430fd54f6de82be",
+    "src/dashboard/static/app.js": "51dbed8ff7046cd9ce6cef3f53c3d5dc02836f05561da4744c1dcad4f3ff6313",
     "src/dashboard/static/assets/brain5d-being.svg": "6985a80410def3fee578be48f08fefba74e45d0c10e3b6a2042fe64f0259fb6a",
     "src/dashboard/static/bibtex-viewer.js": "87a223bc4b62e55ab3afa1b376dd3032c4b9ec52d3811db7549dcbbe0f939857",
     "src/dashboard/static/box-state-controller.js": "df5ea362776d559f5b99967fd2edc7e6cec2de2fc8672c203ec708fff51ba570",
@@ -14768,7 +15401,7 @@
     "src/dashboard/static/embodiment-self-model.js": "f6fae2f893155594c0c9d7b3ad5aab48ca147cbcd657a4fea4042cf006e2d03c",
     "src/dashboard/static/experiment-mode.js": "71ed15187d96619d2209b7c2bf3f0ff8b692d54eb082ee67f3de96856cba5a8e",
     "src/dashboard/static/experiment-workflow-base.js": "a2be9a74588153d420d061e9fc3812136d9981fdc696f2836b20c0fd59eef03e",
-    "src/dashboard/static/experiment-workflow.js": "1f4e37058c5f8339a92c699cb1d4aed9737f72c72d0430141a53ecdf4220be27",
+    "src/dashboard/static/experiment-workflow.js": "ccde2af7b21c4e06e5b64d9a9a669e3887e09712dde09a71a2f0c3791172c2ec",
     "src/dashboard/static/external-review.js": "8c7d11379d8c718e1492c6112e00f43196e67da7e2143d5cc311d906ea9df37e",
     "src/dashboard/static/file-renderer.js": "ba3e249e5118140b14d712c5f8f4d1282286ef5aaa0f38b8b1e4aa95b008d855",
     "src/dashboard/static/file-viewer.js": "3a777d1ca1b8ce0fc2e37ed05dfc491177486371470780b68f5bf4506bb3768b",
@@ -14776,8 +15409,10 @@
     "src/dashboard/static/formula-renderer.js": "82dadfbe0f1ed8bcc7fac4880ba1609f097335faa5895f8ea40f99bfc39a29d2",
     "src/dashboard/static/frontend/beginner-flow.js": "f671f46339d7fb0ba702b6e29cf276cde600d903dc08dc546a4dd7b8e808d338",
     "src/dashboard/static/frontend/beginner-mode.js": "e83e714c752297f241528c271a8a50a9998a2359845f2df7135c9385ee4bb8d5",
-    "src/dashboard/static/frontend/cockpit-navigation.js": "c483e52106b8ffb442bd0c94477d2a1bc310edddde1bb4486659e9cff88552ad",
-    "src/dashboard/static/frontend/cockpit-overview.js": "02032793c8caf10b2cd60f7ab32beb34fd1a1350d3f227b68a6a4034fce3d9bc",
+    "src/dashboard/static/frontend/cockpit-navigation.js": "bd1666e3b86be943e7054085b982b6f1c7a938a773cace100e5a4a99c80bc46d",
+    "src/dashboard/static/frontend/cockpit-overview.js": "9f00b0f4f17f4021f0f5dafa5fa2c9a78422f3f2a3665e92d066b90b7eedbadc",
+    "src/dashboard/static/frontend/components/capability-status.js": "533b392976446d5544cf73331e6bf5ed887db483fc88912e3aae5b37afbe49e4",
+    "src/dashboard/static/frontend/components/evidence-badge.js": "bfa2e38ca5fa29ce902ae5b13533e84cc0131a4d26a674095762c8f8b79dcd66",
     "src/dashboard/static/frontend/components/help.js": "14d3cc1095654d922595126625e498e8ec66b91e2cb79596a0d3485d1aad8066",
     "src/dashboard/static/frontend/components/notification-center.js": "1be0242fb55ba40db527aae30f06af71791d66ec6c8595586d20e236d3950bbf",
     "src/dashboard/static/frontend/components/status-bar.js": "7804fa24e1a7c1571bc4971a5a5ef98678c268b49301f0c8ce30c072727f5a1b",
@@ -14792,7 +15427,7 @@
     "src/dashboard/static/frontend/modules/cognition.js": "00e93bf8760158b479a85b132c6183466f243e97bea9cef85647477506df3d69",
     "src/dashboard/static/frontend/modules/data-styles.js": "782877cce3e9c8ecd91c37fe92ee6c19f395fef4637c9a9d90a191c587e63d98",
     "src/dashboard/static/frontend/modules/docs-browser.js": "2d80ed55edd4bbe37931bf367af0df097a39dd55a5a260b5d06526d37cd4467a",
-    "src/dashboard/static/frontend/modules/experiment-lab.js": "cd1d929f6b2e162a2ef8854ef36f14c0bc991e0cbda8eafd7bb8939c3e272fcc",
+    "src/dashboard/static/frontend/modules/experiment-lab.js": "3203fb6b89e61e8feccbcc2c4f79b8d427deed2ef3f7b3165dfa6b5e63007ef9",
     "src/dashboard/static/frontend/modules/experiment-resources.js": "1b7c7c6720bcaabfda698ec69f0d7468bb0a43b27af532e3b22c4af9a5c883d1",
     "src/dashboard/static/frontend/modules/functional-completion.js": "db5f7e2b18dc6015592c96a701b8c6a4540d150c782e647e05c818f9e6993ce1",
     "src/dashboard/static/frontend/modules/gateway-monitor.js": "943df315c5b75b97818800a5238ae261ea8d41c9c4abdffd453943483da1d23c",
@@ -14802,7 +15437,7 @@
     "src/dashboard/static/frontend/modules/neuron-model-science.js": "f4877457013360ddd5b1f1a233af0ba9bbfbe7d6be30e1fc7607415f7f4fa329",
     "src/dashboard/static/frontend/modules/overview-subtabs.js": "be9efe972ebacaaf48b4d4df0550bc6788ece812b3b11c76eedca98e1b903abd",
     "src/dashboard/static/frontend/modules/playground-workspace.js": "e6950b3b14c2ce24a94c58873088f759aa0ee6aea74380d306e6c3a94260e709",
-    "src/dashboard/static/frontend/modules/playground.js": "ab56cf0f4705cb2faadc756d1111d5b8ca64c29a18e01dd4127a1f13cce23fa9",
+    "src/dashboard/static/frontend/modules/playground.js": "9ca5eb18c2cd40f6f8489695e6ed3c215b229546e9cbe03ad0d015530543d91f",
     "src/dashboard/static/frontend/modules/publication-explainer.js": "9b0d676d0968d3a95d91400d6784799857f58bf94f539e9af75477cbe3e75f2f",
     "src/dashboard/static/frontend/modules/publication-imprint.js": "a0b15001845a5cdb3d2622a93f370e849320511086efdd5941211d7e9d585b86",
     "src/dashboard/static/frontend/modules/publication-reader-polish.js": "f5906bdb2918cfe09ac1f10c81e221e7d26e3b2f0bfada043ebcdd1ec21aca17",
@@ -14821,13 +15456,14 @@
     "src/dashboard/static/frontend/modules/snapshot-history.js": "1ef28a111659038d664640edd2868c4943c2b9584e9ac33eda5dcbed4a385754",
     "src/dashboard/static/frontend/modules/structural-inspector.js": "84eb59ea253ede10820fb00f29794f2b40670bdc05b389035edd5786d218c016",
     "src/dashboard/static/frontend/modules/system-info.js": "aae2e63e10183a4d1dcea211f3f80b234c7c55b5ad5f0e5c42ccec2b1c242d2e",
-    "src/dashboard/static/frontend/quick-navigation.js": "36ecccb0d43c0187e7cd2236132bab428c4ed3f1b94b14059c77f1a87812b3ab",
+    "src/dashboard/static/frontend/quick-navigation.js": "49c6cdfb8506310f22608827075d3f92e3fcac842cef05fd4b383b863080cac4",
     "src/dashboard/static/frontend/report-owner-decisions.js": "773f8886dd22b7ffdc7a339bc2517d24e10feb194ff31247c22748a284229fb8",
     "src/dashboard/static/frontend/research-network-links.js": "2f8140cef5e130291a98fc2f9316828562c5894b6eb58be54b0a31863f43fa1f",
     "src/dashboard/static/frontend/styles/beginner-mode.css": "c61bd99dfaf62362162042afbe2e0f1cda0dec89d932a4069d2b395f728bea8b",
     "src/dashboard/static/frontend/styles/experiment-lab.css": "9994ab8c327f87ebd95584a8d4bd042ff2e982bb931046baa0661bf290e056ca",
-    "src/dashboard/static/frontend/styles/index.css": "68f9df22c7926097c7da7e1cbe053662c713fbd76e7438af499b33b94b1445c3",
+    "src/dashboard/static/frontend/styles/index.css": "a5fd07deaca72b484b66bac9bb3f84754db3714aed2ad0ecb5e78ee77e33a6e5",
     "src/dashboard/static/frontend/styles/learning-prep.css": "a927c6908bd0a4f0967d045b92a861789b7f2f1281482a92e129ea5bb523a177",
+    "src/dashboard/static/frontend/styles/mhrn.css": "a16ce476e9ae263a368f89d3d2d6ac0b02015b89829e808ecaeca64fa7662a3b",
     "src/dashboard/static/frontend/styles/model-lab.css": "962ee0d1d9a41fb5ca45207566fe5221d781bbeb732b8e0f8114e370643a0c96",
     "src/dashboard/static/frontend/styles/observational-canvas.css": "446751de0a9b09777f0de70721396b2dc7ce4488b31ea3e2ecc09e8458c2dc9e",
     "src/dashboard/static/frontend/styles/observational-compat.css": "547a26239292403d6f1b8f5bd54d6d20e3f5732e708528c8ce4ce46acedd1da0",
@@ -14843,16 +15479,17 @@
     "src/dashboard/static/frontend/styles/shell.css": "0941c68259acc53c7838115bc0fc8179b02017b947d4a9db0eeeee3dfadc1d1c",
     "src/dashboard/static/frontend/styles/small-snn.css": "3791cd0e2191d42309bd4c53fbc9921f90e6683072e1cac3625d360ce97c1b69",
     "src/dashboard/static/frontend/styles/workspace-architecture.css": "af0a60e395d5fa06735796f4b2ceb24e2b28728084539d2585685fa55a976dfb",
-    "src/dashboard/static/frontend/workspace-router.js": "591dc36208530eec827706cece1ff8879c3c955de9af7e8061ddc49a3ee83569",
+    "src/dashboard/static/frontend/workspace-router.js": "f8a8a685354b19d5eb0cd3c710536ae2a5da284497e6bfa386821c74027ec165",
     "src/dashboard/static/frontend-architecture.js": "293cecef58fece18332c02cb9af9ec31c1130d3a1bccb1872dc69f71f7378f50",
     "src/dashboard/static/gate-board.js": "06320f62f1b42a7d16742ab6a45eb8fe380afa4ec52e6fb0916d4d6bd2829cce",
     "src/dashboard/static/health-drawer.js": "68821881562a30935ce55ac2569d80028890d94578e82b4d3d4231a6496428c5",
-    "src/dashboard/static/index.html": "c9ac589b32dd1badb929ca9a902f3149d6377ffda72f3bf8c8c241e16c99b4c8",
+    "src/dashboard/static/index.html": "78b6e3176872f8ff089fd691f1603a0810422dba44ebac533cd1a8ac3c6e32bd",
     "src/dashboard/static/learning-studio.js": "847f9f755e33c86f170d6ce628c1697ba4af01e918a2659b7c2d90a8a2128934",
     "src/dashboard/static/msba/index.html": "4d22fccd41de86194d750d93e004dba9b9877f3566f0122ca21418824ca6f010",
     "src/dashboard/static/msba/msba.css": "6ecf867ae352fe878e02ed6989953f0179265d1c7e585fddad84c24655d656d6",
     "src/dashboard/static/msba/msba.js": "65e323e07d11e12eb18eff2017e17d53d45910dc075d74c3ddc9d0ab61d3dc31",
     "src/dashboard/static/msba.html": "2d702caad6cb1c1cab3fcc044897aae8c0cd765e9f2b2ae3e0f517c153e6c480",
+    "src/dashboard/static/network-configurator-preview.html": "ec190c9d72639a830f212bc7bfd6332b7c5aa76321563442841591254a973e8a",
     "src/dashboard/static/neural-symbiosis.html": "2d702caad6cb1c1cab3fcc044897aae8c0cd765e9f2b2ae3e0f517c153e6c480",
     "src/dashboard/static/neuron-model-settings.css": "9700774a776d48be8fac6eb210d48b84fb08e91e2eb330b5012a4db391dba198",
     "src/dashboard/static/neuron-model-viewer.js": "ba3d143b80ae1ac17ec08bbb8cc62fb248bb56cdfef49e8f545c741267c42f2d",
@@ -14871,10 +15508,11 @@
     "src/dashboard/static/scientific-progress.js": "a589ed82c23e9f40660193ee745cbdb6993c87ac2846251f0b7dd95c0d9c7825",
     "src/dashboard/static/scientific-progress.json": "f2a1775328adde738caf994bc41ca72fe606f9f5c6a9f8ef98c67aee3dfc38b2",
     "src/dashboard/static/settings-panel.js": "f623ce58a5305a775dd2385416a151cf10158482ee7336a7e7d13d2f29c05a04",
+    "src/dashboard/static/signal-gate-room.html": "7fe37848bdb235c6dde8a5a516532cf94144faa4deb40f5047342ac97d21d5f4",
     "src/dashboard/static/speech-reader.js": "b4d585a6c57bb0d58e466e730f5f01588672499c965badb5db7cc1e6a61d38a9",
     "src/dashboard/static/state-store.js": "970d51d6650aa5d7d642b446d54ca084cfec296bc31691ee18f691b05d94a100",
     "src/dashboard/static/structural-proposal-panel.js": "73c730ae3f1906be2bdf183dd006db71606308db64fca3c42da400e78a984800",
-    "src/dashboard/static/styles.css": "e14f39a942538b4553226a05b3d63ca0ec6415ab3081583f00a5a30a00042e37",
+    "src/dashboard/static/styles.css": "9290d65f27b27cf88cfb277e9132a65d270a6b6b9a2180a359c6cb9649997c26",
     "src/dashboard/static/visualizations/dynamics.js": "375dad878312b10552b89d0b1683180b8c39bdf3b2889e0ca2a3576ca55250be",
     "src/dashboard/static/visualizations/heatmap.js": "fc2d723b514aa3809253c4e389ea0516805439fbf79c95dd7b6f2b2332c7da54",
     "src/dashboard/static/visualizations/inspector.js": "fe72907a3f4565704e8f41d6afb7e159f8cd5f48bfcf7a59db32437a7fba7b94",
@@ -14887,7 +15525,7 @@
     "src/dashboard/static/wesen-organism-v2.js": "fb34d7f66ab4a3f490b1a170e50a9b31d6c74b12a4e2c68715de80c18697eb35",
     "src/dashboard/static/wesen-profile.js": "eb690a4c3680a5cca493055da40f71c39de282eb124898932f191fee4238bfa9",
     "src/dashboard/static/wesen.js": "f8fb7a43ed060d1abaff09998f36619d2645dbcfbb3e3ac421b4165c9f39e485",
-    "src/dashboard/static/workspace-panels.js": "1ee152bed3a3cb89366caeb2a4b510e25e511a0923b4206a927ac876d4a4f248",
+    "src/dashboard/static/workspace-panels.js": "3f14d61bb30e8e3fb0dd4f4d706a883f1ed8813d25878e82282a619c35670259",
     "src/dashboard/structural_api.py": "2c77a69bac1b8cc531adafb7f9a148280d3b0ead8431eefcc8fe8ac43eb0044a",
     "src/dashboard/verification.py": "5277d6ff7f3e225becf665691cf809f18fffed743a7729af11d8784e133e585f",
     "src/diagnostics/__init__.py": "7d98999f8b37bf4e78977bf69c76f710612c9e3d81316ba864ddeed3c1f6dbe0",
@@ -14900,7 +15538,7 @@
     "src/embodiment/actuator_hub.py": "be7889641e9d93f7094866a13a84b3d015a5c556456c9bed354f6a39915dd232",
     "src/embodiment/agent.py": "b347dde260750d2f35f42ca17fabe59b006b4954e9f690393c7dc2dde0887598",
     "src/embodiment/audit.py": "42e8ee485625bd288c11c5f5416e8e9db1bbf2afabf149f903a180fd98ca2ec9",
-    "src/embodiment/connections.py": "0107035729b63204b52b47fba987086b75431606778c1cc74048daf8908284c4",
+    "src/embodiment/connections.py": "1194b435dff885d35de0197d99f83fb6d70c48384c5bd576f8903057759fc671",
     "src/embodiment/controlled.py": "cba9fb97c7e818b8a70da12cf0d38164e43e9dbff0faecbc20769c304a2252ee",
     "src/embodiment/deterministic.py": "8993d5881276fcd63d3e059e1d878613626ec6b364d394022eb0f7f6a020443d",
     "src/embodiment/environment.py": "c14537069e974ab80b8e2ad42d44ebccaca1c2618b684880f3a3bddb53f906da",
@@ -14918,7 +15556,7 @@
     "src/embodiment/neural_symbiosis.py": "517c56c78d049ecf2a00857966c76b59d674901ad30f8204558adc14f264de36",
     "src/embodiment/peripheral_adapters.py": "be80aa8d9e02d85372c708b5f23bb54955d3ae59a6336fd8b23ef38055e436e2",
     "src/embodiment/pipeline.py": "bb2f1e74ec2201f5d0fe60b6908d38ca52aec5d7f517edb63e928016c0ba6c49",
-    "src/embodiment/real_body.py": "277f93e31ee49c7c3b87e063f09c413bd8e2afb79dd2db1205b2f874a50103a3",
+    "src/embodiment/real_body.py": "50d8a7b6aaac3176cf3179f2036f475fde8465c33254057e67bc427559001438",
     "src/embodiment/registry.py": "7eb1ff26222413cf7c6473c7472f7289c410ab9d000862c855e233af99c8e878",
     "src/embodiment/sensor.py": "a433db5afcf60e41561cfa45d54b29ce0ed1fed4d245e3a4f83e382c1320d259",
     "src/embodiment/sensor_activation.py": "8bf9a8eb8cb16fe7fa2edf0b56906e7a8f129a52da7ce9749c7c996f7c10b18e",
@@ -14952,7 +15590,7 @@
     "src/learning/__init__.py": "881588fccace9e865200d3e05240762b7214b35e8607e9304e2ac124772f0cf6",
     "src/learning/contract.py": "1cc4101ee158d05f8e8916bea4fa3de1626d7fafcadb74ae62520dfd5499e4cf",
     "src/learning/eligibility.py": "21660122afd3639026eb4a9654298c8d6a6037bfe995281459d25154024a77af",
-    "src/learning/learning_engine.py": "023c0bf83055740a71520c9a2f6dfd5c93c6704166478f4bc9bac23afceb8138",
+    "src/learning/learning_engine.py": "98561cd94cd3fc90f07485aaec9b25a09864660a8b2d39593640a0a6826708c0",
     "src/learning/prediction_error.py": "a0b93145e8bec7323f552cc27aa2d77cc819d6918652968f47687c90f01222f2",
     "src/learning/preparation.py": "227fd3bfa1d00b0bf577af81bdb693c622c82e1cf59663f9b5bb8a278a73b9f2",
     "src/learning/reward.py": "ccf303371445cd9b253bd00c394b4835fb72d0256431fd64b61f7cb827defa88",
@@ -15002,6 +15640,9 @@
     "src/playground/cuda/recurrent.py": "dbb9b268150155be1c1df0b2070bbccb00f7d7e5cb7630baf17b282c1540dd37",
     "src/playground/cuda/runtime.py": "414a91d7136143e836548416361f5601768c63aa78b392f565c48d26be097c3a",
     "src/playground/cuda/synapses.py": "0ed90eb9fca638548abba3aa32cf41b383a4c97fa239ad8177f932b7bea0695d",
+    "src/playground/extended_biophysics.py": "6180fc55c2dcaa239e67ac5a8c529342825db0506d5b0bef914ceffd91a06759",
+    "src/playground/fuzzy_lut_config.py": "f043e88991d49b1e632fe87fe94b8fb7d5e34b9884b703907480756a86b037cb",
+    "src/playground/fuzzy_lut_hierarchy.py": "922e9dbce419c537c99cf4f6f083c5e263450b2121aee94aeda923ff97995aa4",
     "src/playground/geometry/__init__.py": "68d84e0acc0837619cc7bedb147c86702d8d0b18c40bbefff8af2c5b3984ce5e",
     "src/playground/geometry/literature.py": "a9ec276a1a4d26bd76aade155373f68f6de29448c0ae39e5540158da4b00467d",
     "src/playground/geometry/metrics.py": "6c13d2d6340d5fc8d9c622795d22a3852bf8d9f8661a356ad328ad61de41d07a",
@@ -15015,8 +15656,13 @@
     "src/playground/instruments/spike_monitor.py": "b4c0893af37ef2301d77770d27af4aa68ac74dd33eead19989d8ada289a461f5",
     "src/playground/instruments/state_monitor.py": "f8dd1c8fc01732c2e512d7d2d072f0ad5b89fc3f587520be6c8012b6e8658437",
     "src/playground/integration.py": "cd2d9d6b8ea37cea959e57d0a96b9becabdbca9405b5ac26cf1293e814b74eeb",
+    "src/playground/lut_comparison.py": "8b16b8b848f44ff498e4cc4f3360d2d110adfacac843d295a0f2f37c1bfcee46",
+    "src/playground/lut_reference.py": "6daed7e618d5db8784da5cbbbc4e379018e90f66d14b1c5b813db87e8ab1958f",
     "src/playground/meta_learning.py": "8b39208aa794c8b6f6e66ed72bcd50e8eff54865a5c769e30cca90d2ea640fe1",
     "src/playground/models.py": "8325876d3bb4d855eb9cbd304edec117bd315c5574f43c8e19a7029a2f649e64",
+    "src/playground/native_hidden_coincidence.py": "e50946879bc9e199aa7fefd67a9018a86fdfba84635f0b41eece1930aca2b613",
+    "src/playground/native_hidden_preview.py": "ba4470a5b31e46b66e4cdcd4b75d438ee646eb82c605ec2163c22021c98f7f64",
+    "src/playground/network_configurator.py": "5b32940689a6253cbfac60a54db0709210ee90dea785de621c4c1221b080f9e6",
     "src/playground/neural_io/__init__.py": "3b974b0856177cc12628634466df634079d1dd50f8b8b1f882e58b272ebf358a",
     "src/playground/neural_io/adapter.py": "387961eebbf986a9aadceacd850e9845dd7a32430c916ee4825313db82b7d919",
     "src/playground/neural_io/codecs.py": "df6b3159439acdda708045e19c6a4733759c93730a71d5003eb89df4a56dfec0",
@@ -15049,6 +15695,7 @@
     "src/playground/persist/__init__.py": "2fcc45332368bc011f1130c38e21f290458ea3edf5bc8321d69035bb71f10aff",
     "src/playground/persist/session_recorder.py": "ca10b2b1de7804b51fde470a7e62cbf0d0c44d863989598b733498f200a36039",
     "src/playground/persist/session_replayer.py": "caab3465414fe3fa3032c4941d35c7e84f813782f3b26666407f441d3c787ee7",
+    "src/playground/recurrent_preview.py": "219dc1177240926126fe7db8531390ea566a0d037ef9bacf0f6cec2cc664498e",
     "src/playground/registry/__init__.py": "851569e7546fa6d30f1c0342e611aa22ce9589757a448973935d3199f7391cfb",
     "src/playground/registry/neuron_models.py": "b8435d8388491c1d74e40b6ca48e60d1148c348fd88d19f7dd330350105f09f1",
     "src/playground/registry/plasticity_rules.py": "3f1ddc32ed5f9c827e23dc9ae3ab4ad9fced03e6d44c9d8fe1b38742f549d9ee",
@@ -15057,6 +15704,8 @@
     "src/playground/registry/synapse_models.py": "4e2a08e1c8fb921fd606c0b11bc84d248fda19a827244550fb1ae2021dec0a6c",
     "src/playground/registry/topology_generators.py": "68f1d5b880f818fb034fa6dda3bad7e54cad41a7cc4beb95fe7cfaf9018529fd",
     "src/playground/service.py": "bc20ed9ceab279064b6ed5e56ff09283450237ada1beb84c9fe2cbcaefb8010d",
+    "src/playground/signal_gate_cuda.py": "45f5a61c06e36280260fe86409d2975d44c32c54a72f9da19928f4a32f727766",
+    "src/playground/signal_gate_graph.py": "751c3bb183a299d7d66a0efd2448bb117e476a8bc5ea9cc8ca71c92dfaad6868",
     "src/playground/visualize/__init__.py": "b8fb467c53d071b61498a6c5b2f15de9b818e0a4aef27057f22c86a8946ae964",
     "src/playground/visualize/raster.py": "cdc19a8a5697aa7970bfed3fcf0be6cd1af8da724fed65d75f6e6a455f7ef391",
     "src/playground/visualize/rate.py": "d0fe0a803e55be3a916d3ca9bb767ed782c8598feef157c368b129a1126f393f",
@@ -15072,11 +15721,12 @@
     "src/research/a0_comparison_authority.py": "8e1187ed81a8551a945662089b0c4c1034518cbb6068f225a20e69f82d21e92c",
     "src/research/a0_comparison_local.py": "d52b576a8759685e0ab3fcbb1a1805e2aa2f8f93f6979472d3b4717a0cf49cdc",
     "src/research/associative_model.py": "edf757ea89b2b7846eec9920e7b8f5aa73acc1a197b099ce1a5f1a5b97c3c71a",
+    "src/research/benchmark_exchange.py": "4d8a23623cd44a06d83231a65b97d44381c54f4661e27c6c3d79e35a1f4968a8",
     "src/research/brian2_worker.py": "afca28efcadbec395c009f41b7df37c54db237a4eadc0fec7b9a762091bcfbfb",
     "src/research/canonical_state.py": "00c5697a6e506e56bcab3d205436029180810c11f313a51da0136924657efb27",
-    "src/research/catalog_answers.py": "e88cef925fca01f16097586592a55f035d09b8c7d45a87c48552d7a498b80f80",
-    "src/research/catalog_audit.py": "b523f85c3161ba167bc14728e3488ce2771ea30e977e55f3254432d32c70bfc5",
-    "src/research/catalog_status.py": "776855ef703ee54a1fb01af7c1b0dfd1be4dc65511c1a3d6e130bcadadadae95",
+    "src/research/catalog_answers.py": "d60a2f0846c6c24e0bd9e8130e8aba3a3d44dcc3e946b70c886db3ae316e42f6",
+    "src/research/catalog_audit.py": "c8070954e35506f92231816dfd0dcf9daa31ff27567454f138c8cd68913a14a8",
+    "src/research/catalog_status.py": "117395add638225c5badf85d7667d5559a3a9b63fa9db536ba096007bdee0471",
     "src/research/cognition_experiments.py": "7bba33ec5b5be92b34f72d33c9264892efa48de32a69727a7c42e21a51bba5d0",
     "src/research/cognition_governance.py": "c94b963665805b24824322ef44c0fa0dc25d4280e75510c055df30d5f50d05c7",
     "src/research/cognition_metrics.py": "e846081a8011967e54bc4722d1dcdbf7feb84580b7ce2143b44ca6721452f3b4",
@@ -15088,6 +15738,11 @@
     "src/research/continual_semantization.py": "ae2e17384fed1888751a5f2c3e29b20a54cb569f06fd57dd14b7ce3f176f4744",
     "src/research/continual_semantization_controls.py": "51ea011ca8c0b2ebf7e4d5b5098f44b3efd370a6d51243ea4c0498ffd26fe248",
     "src/research/continual_semantization_dose.py": "68cb5763b19fe71f44bd426f5f192e097210aab1df1bf6e71d988c61b8605555",
+    "src/research/d01_factorial_plan.py": "a12017bce534ccb49dd9d0c89bcde92981a445800345e569a22d4830dd4190c2",
+    "src/research/d01_factorial_runner.py": "70b1c36eda861462078579c729affa81685790d88441c4d322a1ce66a3f1ef2f",
+    "src/research/d01_native_plan.py": "0eccbf29acec22c2f018ce2911f1e0800d809496c958e611f6e8a9d6be8aef07",
+    "src/research/d01_native_runner.py": "f7e7039172e29baa2cb9e9eeb34471a6a27ec6d995d23012ee346ec388a917fd",
+    "src/research/d03_gain_diagnostic.py": "d5ae2bf333f1158a1203196da6b8c59ef67b4d4db3ede80b7c86ca95c54530d9",
     "src/research/data_v2.py": "3a8fcc42fe1f7649f2611bf240c690fd52436a3b7195d1dd0ca9e727bb298131",
     "src/research/embodied_candidate.py": "a1d0f319f235499a2e607071636ddcd091995bebedd6f99724f37ff6aeb8f527",
     "src/research/empirical_evaluation.py": "47eeaebc0861d238aa8dacfe701e1c036a2a7050eb65a044d377af9ef6cf83c1",
@@ -15108,6 +15763,7 @@
     "src/research/gen001_v2_execution.py": "c553c3d6e6ebdfc77ce8e3f7e4fe2bc4e449674ed6d85097285d3c2ed74cac56",
     "src/research/gen001_v2_local.py": "e9d58466d3d8b6f03a7f3987468ba8c4aeab1730060eae54cb07f314d88794b7",
     "src/research/gen001_v2_plan.py": "9ef8e6741ebe8a32c99187d40a6e604ccac42f06cb521dd7b377a33073363b83",
+    "src/research/gen16_confirmation.py": "4030604c825e6851cf1694ea5764f1a4232dc4d6539587d63363534058d35008",
     "src/research/generalization_episode_v2.py": "033611d011b0fe7b2b03952395f7ce1d589da2c929b203b1d59293315baa4ed6",
     "src/research/literature_registry.py": "c2a311a9a7d2e8a6660dae24847e77b2d0d8272fe7b26562108e7520480304f5",
     "src/research/meta_system.py": "969cb19019366e3e843ce89e26d664283ef9d72cc8b4897cd32c9f5e5b7d99d8",
@@ -15182,7 +15838,7 @@
     "src/storage/b5d.py": "f34fc85c663be474b6fb62750f862bf26914596163f7de94a92b0f91249d258c",
     "src/storage/checkpoint.py": "581f5c14def4a9416a948a95addcf28e0d33036e0f775d291a263db088450f19",
     "src/storage/compaction.py": "148730b1499c026df803bab1c32300dd11194d878a4c6da89c1624a9f28cafa5",
-    "src/storage/core_restore.py": "9e87b031af3ee70da1891ac0613c56d41e62b9191b7d38e93317ff2380556961",
+    "src/storage/core_restore.py": "73d088bd4fc1cd5fe91681843119c97e33830b43a8809157d45a30d4a71301b1",
     "src/storage/crc.py": "095902fa3d2e8625a67b0ec3300fa294cfbdc25ad9bef8fe936003cf5d1ebbf6",
     "src/storage/delta_codec.py": "829f9c3903e9075df3320e6963033d78b37beae157443eacfd16a4e81719fc01",
     "src/storage/delta_journal.py": "0a62cd76ed9598523deb525020cfe9f510d81f521b3a906c4329a0c694aa5470",
@@ -15222,6 +15878,7 @@
     "src/visualization/observatory.py": "99a28e3b82fd36edad445ae1655bb970b3a9aba16d5f7e944dd210d99ad4796c",
     "src/visualization/structural_heatmap.py": "19806519239e9f3a6a54e4a72c94fa982750ef8419c79769e8f75e057fb43ddc",
     "configs/examples/configuration-units-v1.json": "0fc3f4529dabbc25510b39227ff51e5761388a77fa41aaf35b5d34dbb7c396bd",
+    "configs/examples/fuzzy_lut_hierarchy.json": "9ee0a7f3681c51d624537a28c37b2a658eca5ebe00809bb27ebf2135e1bd81cb",
     "configs/examples/model-description-lif-v1.json": "e0fd3481c4df62c989e599b934031c84e8a654bfe46eafeeee979cb161558de8",
     "configs/learning_experiment.yaml": "6f6cd457caf6216c286fee47ef03b529a0b496ed2dd53ee96b85d3b51e7b3a1c",
     "configs/llm_organ.example.yaml": "fbf93867daa9566d73aa5e96b2b2755f740860276c09208c2999434dc29ec8ac",
@@ -15253,8 +15910,9 @@
     "tests/_restore_worker.py": "d7692ea535f338ccb335b811033c481f2b8dcf4ed3420e1f4a2b84ca97276c42",
     "tests/browser/acceleration-integration.spec.js": "69744c9226bf73cf50c696abf1c356113faed9e1f3d888b4f64ea568d21a4541",
     "tests/browser/beginner-mode.spec.js": "3ef8d30ff3ab65bb5b8373102be0905201186caf5105394a9534012d529dab20",
-    "tests/browser/catalog-answers.spec.js": "5b3558f8dea037edfd60f36a4d942f24e01c83913253a8bae48ba6ceb02b2034",
-    "tests/browser/cockpit-navigation.spec.js": "260c600f27a44159f2b92c6daec958409551a6ea2e56f16ac99dc7174f089ffe",
+    "tests/browser/capability-refactor.spec.js": "d6b287404f794aa9463a97268a540a8e249b7d7ddcf903fc04e73bc7f456d4dc",
+    "tests/browser/catalog-answers.spec.js": "efa90c051616689e20c9eed631baabae105c83985e91dba48ea12032589ae121",
+    "tests/browser/cockpit-navigation.spec.js": "d48acb5f30ca5175149cc4797d20c2149d73fb48cab82c39413f0266505bfe3f",
     "tests/browser/cognition.spec.js": "848a1c307757e979f146ac4deacfb2b4bc31f8e3afbe0ba498c73f0b2719a4c8",
     "tests/browser/dashboard.spec.js": "2bef5a788390aede7882ed08c1e87b7f87e3e6594c06fee12222a37144f611de",
     "tests/browser/development_frontier.spec.js": "8def7589bdc9f47bfb24b721dd982c30b194d957c2a77b1f4dc04147571702e0",
@@ -15268,7 +15926,7 @@
     "tests/browser/playground-workspace.spec.js": "9be55014e7d69c6c7b6b4bd3ad08b92434c89746b1b5858b43e9243017d1ce5a",
     "tests/browser/polling-governor.spec.js": "4b1b1d8f7894dfa9c1a63513a4ee0ffee7a2c793391a595fd1922e45f9dd24b0",
     "tests/browser/publication.spec.js": "5ebe22eb584595d31962736eefcb769c3169ce1bd46927cca7b02485aeeabe78",
-    "tests/browser/quick-navigation.spec.js": "7abf42652ad276991a35dfa1dd212f19501442ea4b0cb131ec8fd1e4f37f02d0",
+    "tests/browser/quick-navigation.spec.js": "b930e8f97da62d5d233dc0f7cb90c4626d43a4b4085442b21beafefb02f7763a",
     "tests/browser/report-owner-decisions.spec.js": "19cf4e62701abad55ba8fbdd252e058887385816c69a493fdd910f841c3c8f5e",
     "tests/browser/research-networks.spec.js": "53a24d20d96943b39d07c6cfdc520ec9c22101ec7f067390d56e14357d0558fa",
     "tests/browser/routes.js": "41d6a2a3c1d2849a7581a124ac479e43a1523339086f0a2a33c574e3e7f080bb",
@@ -15285,6 +15943,7 @@
     "tests/js/polling-governor.test.mjs": "bf4cf714839e4fb608488373f3196a3f7cde985a220faea1f1ceb2f0d1ed498c",
     "tests/test_5d_matched_r2.py": "37995bd123152f5f63bd22666ec3ebf08249d5494ed209c9bb7d84b8ec43841d",
     "tests/test_a0_comparison.py": "4f47166d69fb9c875e37ced363081c9a265ca4db4895d968c5a3beaa7b4c61dc",
+    "tests/test_adaptive_threshold_reference.py": "76839ab8ce5dee1c1d5c195836d4fea85a25bf5e5b8efcdc6db262dd0c2e0c09",
     "tests/test_ai_boundaries.py": "1cff924a5824b609e6cbf54d21a08c6b0ed4eed56027f97119b32c6b5f6a24e6",
     "tests/test_ai_governance.py": "31ad81a944a15c34acfa6c42fb90beacf62cfa431d075598e32af58c11b84695",
     "tests/test_ai_research_object.py": "b6f048af0afc5b59cd31564867beeda72e60dad3aa92c00466524a2797e13999",
@@ -15300,6 +15959,7 @@
     "tests/test_b5d_storage.py": "597a66a3d9e433e7d7a1035b731d5cb0a3dc52798837725fbb95d12d1f86bffe",
     "tests/test_backend_frontend_coverage.py": "c532c7275eaaf1265d6fb9d8c838c859f4f7b565f821fe5db08ad4a7aea9e346",
     "tests/test_batch_20260910_regressions.py": "c54192e75d4df202ec9a0733becb5c52c5c867a3b91e4480ba080bfff3432ae5",
+    "tests/test_benchmark_exchange.py": "4e1513ec5734116309527000c525c5c1adbc575450b2b85c1d07e7384344f217",
     "tests/test_benchmark_ladder.py": "256888f63b5c868feab8a6c1eca5fc2a0d0156bf7a0b18843d86376b8855435c",
     "tests/test_bilingual_science_ui.py": "a90d73c2960d400d624db9ae4012abadf34bdf17ac6a576f41a84a376d95f5b5",
     "tests/test_biophysical_ablation_models.py": "47a1b67a1940b7c837ab112417ba05918853f244eabaa4ed5d49e2cf723f1045",
@@ -15308,7 +15968,7 @@
     "tests/test_brian2_reference_benchmark.py": "1fa608c9d333ef13aebe0adfa4ea773d610a3875aedd71d64fc1620d4a8b1b0b",
     "tests/test_brian2_worker.py": "a0f474c1c5dd4c550429c3838d26b117a71f09be190ca2ad6baf4b63bace70bc",
     "tests/test_canonical_state.py": "c79a8106a6f0677e6778b8e8a13a3a2c4148ca9675172e5d59645b966a5b52b9",
-    "tests/test_catalog_answers.py": "817203a1a72c78300115dff449d75d0838d1470c0fb2dc97dc858ebd966b040b",
+    "tests/test_catalog_answers.py": "05d1c8ca7a8fd2def4c07dd70d43f24c433f34a2bd01c44866965cc5517921b0",
     "tests/test_catalog_audit_report.py": "9890a190644e7923c6e243008cf310db41c55e3256ffeffc30e7d34eeb8d00fe",
     "tests/test_catalog_namespace_prefixes.py": "23434abe48e892bc019fd7e5b446fa61aa534ed917b11c43ab4d9ce3b67979f6",
     "tests/test_catalog_status.py": "280d88b722b99fc9d1049b86d20c0973be4457338f9ca372d9d9e1f7868b9b39",
@@ -15316,7 +15976,7 @@
     "tests/test_checkpoint.py": "9c7e8c3dd3fbcbad963e0e2e1e3fcc92ae6c2279746125d512fe764ba7959640",
     "tests/test_checkpoint_v4.py": "946ce2c0267debf9494eaa971582a90f8d5db54d70a7c16f7823a27398ae3f87",
     "tests/test_ci_smoke.py": "faaf7c9c526a7540cf22d6ba585c75f46b78288111f944da0c2863600ffb2f42",
-    "tests/test_clean_template_export.py": "fcd7c7d6deac513b0d3f746a475a19ff1ffcdf9aa3e617c280828d3bade5c257",
+    "tests/test_clean_template_export.py": "1f2f93fcf21760d028df14f5db3f8785f2bd6f9be0e61a8059279e595a2cd529",
     "tests/test_cognition_operational_experiments.py": "49463303e7f0ace534b1344c34e232823532609fd0fffc4e741d8f7d3578f765",
     "tests/test_cognition_program.py": "1e14931e973138532877feafbe09e1f4444e0fca43ade0e359115c245aebb464",
     "tests/test_compaction.py": "fb5268afc66d46c1c957384d71529bf415dd2fe606d90157db2113c979c21855",
@@ -15332,6 +15992,12 @@
     "tests/test_cuda_acceleration_extraction.py": "c21ff030df1c739515438d0502058a170ae19899f31fb3981f89b10d05baa3bf",
     "tests/test_cuda_hardware_acceptance_runner.py": "41392a741adca43983b731200f72d8a80b220581b19cce13d26d4fa826d496b3",
     "tests/test_cuda_wave4_backend.py": "aa0dfc2e04ded5b17038375a387f1095aa1c38e2be2fd20332ab3d211fc867a8",
+    "tests/test_d01_factorial_plan.py": "aa9c7d8dbe2bf3ec39343a5d28bf5c1b10977aa4283b7a5e25fe507188128827",
+    "tests/test_d01_factorial_runner.py": "866d02e9892924b749d906e1223e1a05b723af3d311611abc8b2dbf91ee49bea",
+    "tests/test_d01_local_progress.py": "6e53ea038d1acbba0908680b3de92d2e3bd9f5ad6c0d8d12528600805d721104",
+    "tests/test_d01_native_plan.py": "8d684f582139e26a5acf3cdd0cc3ec8fd3c53a3ae9e43cf9335034fa2f10a312",
+    "tests/test_d01_native_runner.py": "4e750c8d8973e51389eefba16ea92d3cf944e3d5ef5d345128972dd05d471705",
+    "tests/test_d03_gain_diagnostic.py": "bec7bfbe85f8db282a027a10e87941a385b93d72668e95a5ff0adc514a1a723b",
     "tests/test_dashboard.py": "ba9ee183a4433c90b4c1d72f4ad02fceae0a45b1a012f67a84b9e01f1b1041f3",
     "tests/test_dashboard_acceleration_frontend.py": "1e3a3582edf7d710755878e966b41223e12cf335d740f767a0f7a28c355dffa1",
     "tests/test_dashboard_acceleration_integration.py": "4aeffb4a3195843f323a4cf87be614febbb44b0a9e4e57dded10bef8517c4c39",
@@ -15339,14 +16005,14 @@
     "tests/test_dashboard_alpha7.py": "984e4bda3173316396b6785fa768df79b1a0a1bca1e263f704e38dcea9f9bf56",
     "tests/test_dashboard_batch_routes.py": "c9aba5305f00c1e0f2f37a41a64369f097033d94db0adbb29806e6332b406ae0",
     "tests/test_dashboard_cell_model_route_visibility.py": "6853db7d218bebf89a8a1a9ed31f582c2f64bedc4bf226e0215e12ad8135ba50",
-    "tests/test_dashboard_cockpit.py": "6b8b5a159242f1891d17c4fdd80b8e74c8ff8c9aea724e8265b9b3ee8939c54c",
+    "tests/test_dashboard_cockpit.py": "d4bdcf3fb1756f65df2d3a2fd043df6e8fadfb80d50eb6f2502400c3bbbf9d0e",
     "tests/test_dashboard_compatibility_v050a2.py": "d707db06999fe5cbf8aa423e153f3a995821aea6570cdf4844c1d7396938c19d",
     "tests/test_dashboard_completion.py": "aee4084789dc952ec2f158e6fbd61d5a6a8ecaa81a78b47ed7445704040811de",
     "tests/test_dashboard_control_api.py": "5a6167d21bb66ca97c393e4ad9643edda4568914dd2410891c5d35e9aaae96b0",
     "tests/test_dashboard_control_service.py": "d39ca8c8dfd40811487544c579773a4f5877d38de24c126a77925042d75ad2b1",
     "tests/test_dashboard_disconnect_hardening.py": "c81fc3c4a94d733bff1dab997f96968b7851446b5f2fd23172ddddf9fe60d596",
     "tests/test_dashboard_embodiment_frontend.py": "fee863fe3983232e91d99ee9e28135f6148fbc043865d50d0358f1f21eef51f9",
-    "tests/test_dashboard_embodiment_routes.py": "8768e630d349d2a45b9ee158d04871022189f40c4b79d569a038176517229826",
+    "tests/test_dashboard_embodiment_routes.py": "b8bcc387e60e49b9cfc5cb99e70f10903c68aacd786b4d7ce5a320fcdf5452b2",
     "tests/test_dashboard_experience.py": "8ec0d90e0b5c5cf86a500c4699816b33f3558a5220d5f41a3a373bb9e2f7e21c",
     "tests/test_dashboard_experiment_mode.py": "8bf70c0033c3b82eb36bdd83e7213e004bb2c152d3dd12958774a471b1b50dbb",
     "tests/test_dashboard_experiment_mode_wiring.py": "9cb132f09ed88de7ce121dc06f0d844c30e6dc387c64117bc6548122b2257042",
@@ -15355,12 +16021,14 @@
     "tests/test_dashboard_homeostasis.py": "d938ac83db4e25a35d5388c105e6f99da29f5d88435bdc5e5710e44287d15816",
     "tests/test_dashboard_learning_studio_wiring.py": "c0106a683e01ffecb67ce9397ce342edc0df82f6890533ea15162b5419404719",
     "tests/test_dashboard_live_telemetry.py": "bfa9ad46e83121373a1fd27ae91926f33e0bff0c45317062851ad8ef40c241d5",
-    "tests/test_dashboard_model_lab.py": "39a7c2d9535d7aa4a26bda782f594c5f76848fba9adf322ccd61b4d845ecd584",
+    "tests/test_dashboard_model_lab.py": "8a7eb0069ead60b161021f558301b1d3b9bc6645a09c992466fd0e4966ede020",
+    "tests/test_dashboard_network_design.py": "d928f1258e015aaa1577ddd860711ca8357215913fbfea197ebb26e81eb2baa2",
     "tests/test_dashboard_neuron_model_settings_ui.py": "7688c038d74613c4132c15acaaca707520a14a044ddbc348dab7128bfd3d8860",
     "tests/test_dashboard_observation_generation.py": "fbecc1228c432a6edc46b18136b0f8e101f03cb057c325e5a3c826428dfc0207",
+    "tests/test_dashboard_openapi.py": "f8adf98b37902ad4fa7aa45ed8c8d7496f6e9c4c13486a5f3ac0a8eb9f93f79f",
     "tests/test_dashboard_operational_protocol_routes.py": "9e8b860c92aca9d1260178eb7ec1659d4ae3ab520b9dfe60369f0516d21d8011",
     "tests/test_dashboard_pending_parameters.py": "04b83c5e258b3e953b6fd5947755cfdb49ffb9502632490cbb53c34a6f53ca73",
-    "tests/test_dashboard_playground.py": "de0e60e5170cfbf9b7ebb6f59f3298c0839811aa3c8902c95c2ec065d28f627c",
+    "tests/test_dashboard_playground.py": "43b4cd72915349424147ca0611d7ae6b2455263a26a9ae162972d8522b2240ed",
     "tests/test_dashboard_polling_governor.py": "6391a834b033a0838bf36c4d24838596e0af7c5b88cbe38576e64eab6e7af356",
     "tests/test_dashboard_profiles.py": "f8b3ab286ca8666fe4a70dae5ef7f8c79cff9b6df79f8469c3c0215076f3cbdc",
     "tests/test_dashboard_science_neuron_model.py": "3b8f4edb853f3640b5901b452235ecb85ca1e1da3f40836c2923e91782ae9466",
@@ -15391,7 +16059,7 @@
     "tests/test_engineering_supervisor.py": "58ed737c59faf32ba39a1b83d91cdd2be25e20e3e6c66956e9775d3025b9a260",
     "tests/test_episodic_replay.py": "c7543c0108ec1b4ce9538c01054bfbf23d9131b9c55433e161ab94424630af37",
     "tests/test_error_visibility.py": "e7b97084ab72c6d3f86eb9a96bb901705f9fec6d2b76526ccc32b4d3f51e7d09",
-    "tests/test_eval003_precision_v2.py": "4f6e15a3a4f320e1d09709de55c60b9a15469776d071b2eb318ce9b001d71c29",
+    "tests/test_eval003_precision_v2.py": "04997bd5b4b0181b415f1027c560a19b1094eed6beeecc53022b269335198b09",
     "tests/test_execution_backend_contract.py": "a928a36941926ea273174727c6d5b616ff40333c997880d468ca2d6da1ccfc29",
     "tests/test_exp21_followup_runners.py": "ff3698ecb71ff605322c64b4e6c1c9ef5665f03325228ad1dad04223d1596155",
     "tests/test_exp21_operational_protocols.py": "262d3ee2bf175dcc1b0ae15a121c67dd9a339283825b2cffe6c6a5d66a42556e",
@@ -15403,6 +16071,7 @@
     "tests/test_experiment_resources.py": "8160efa34d6acd21120f3880c1328f7f1cfa8ef454c891f081902795c6dd881a",
     "tests/test_experiment_suite.py": "6b9fe182cdaed148082d7239b4121a6f9f665fda1f07570705afa85d23353f1b",
     "tests/test_experiment_validity.py": "2b56f4760c674568b66ea0c6710999897b12a78ffdf39442afc204f32f4ad1d9",
+    "tests/test_extended_biophysics.py": "b1bce4076d2a9cfed4d79904e9edf9ed7d08da14c4a1a34e96abdaff6319d9f6",
     "tests/test_external_evidence_gate.py": "48c329f91ee1bca4e41529dee1c5c04906e3ab77ba14fdfc8e67f8fffa09d573",
     "tests/test_external_review_integration.py": "877462fc7096a31dd1bf827d4460c558a3e96fa2f3e161388315dac95ddcacb8",
     "tests/test_external_snn_benchmark_contract.py": "d27f72bb968acc0c12788b3d10031de253d12f4b750db9657ba6f6abb17ec616",
@@ -15413,6 +16082,8 @@
     "tests/test_frozen_environment_backend_adapter.py": "8e60a3c2ee1b3380e7b1208bbc4779ca9b894c95ea5ed0e5e7add30f6a62009f",
     "tests/test_frozen_environment_contract.py": "b9f88a507bf39fe6a56ea667131d079a5b690aa228b69c9323fe303c4b6d494e",
     "tests/test_functional_completion.py": "6f41060c789ccc99a29ba9ee981b66c3c929c4dd7720fb0786a7e9218b9d54ec",
+    "tests/test_fuzzy_lut_config.py": "b217db2ec73ea71072b5f1a02ba165e53d3e32f0917f20396a1f2f62ffa7ab72",
+    "tests/test_fuzzy_lut_hierarchy.py": "60a60e98f6a0daeaa5f46a7348d4061845941c9f7a5199147d3e15630c0dc22e",
     "tests/test_gate_a_node_receipt.py": "5a94db3d3262f893dab29f2a7d2e07ee38de4cef4e942bbc088c2f3b31336e85",
     "tests/test_gate_frontend_layout.py": "c62e09e1fc969acef54dbf5ed0365702736603bef2c3f2f6dba0ab45ecc445d5",
     "tests/test_gate_status.py": "a0fe97555ada2fdc473cefb2dec94d4e799d1f3de95671c51fe79460271280e9",
@@ -15421,9 +16092,11 @@
     "tests/test_gen001_v2_execution.py": "24c566cfcaf4d0a6dcc3745fe5ca778737ec62294a500baa69fdb9ba3dc2d126",
     "tests/test_gen001_v2_local.py": "b81848e41961c253200d81f0ba703847a965830e85ea9c3ff74c7d37f267038b",
     "tests/test_gen001_v2_plan.py": "0ba8387b70ec44837470744297fc939ca53ae8ba9d11a0fa97aeaf52081a0ea5",
+    "tests/test_gen16_confirmation.py": "5fd8208517b297562167a32a0dc4d7d04dfa96261ee5cbc2950c3c185f484b63",
     "tests/test_generalization_episode_v2.py": "22664dd0d3e611009bf6afed24e16f0d4b6b22b9f0bb84087353cfee8237c352",
     "tests/test_golden_chain.py": "e6beaefb0fb66b6dc6e670b8309a43f7ab91b33641cc3e7baec2f5a61b19acf0",
     "tests/test_heatmap.py": "d6ed96dafc9cde4f7e8612ff57c58786681cfb613dff121117ad3c365a87ce2c",
+    "tests/test_hidden_coincidence_engineering.py": "e3b492d02b41e4a1fa44591fd370498bc57acfeed18f278cec0fcf33aedd3414",
     "tests/test_homeostasis_engine.py": "eed0e6c93e4e2920a6a41411c7b5789bc6308ca677ed35e8085d8aa870a25055",
     "tests/test_incremental_storage_hot_path.py": "afcfde8ce16d0d27799d2c4ea0e48685cd5c6513e5e31cca1436204070b500eb",
     "tests/test_integration_audit_regressions.py": "a4659905de4b4271c425773d90c939c3d88e2aa69aa36ad28da68f353617006b",
@@ -15440,6 +16113,8 @@
     "tests/test_learning_lab.py": "cf063f86fa249cec1fa260bde75a89a6b38934837f24d306136554a13e1a634a",
     "tests/test_learning_preparation.py": "b7ece8ca911d93b69a9fd065fda0aa8f0c6027b34a945b9210b31ac35887be71",
     "tests/test_live_projection.py": "51b85e7b42d443f6b98360221c03f02edc38131622db10fba828132787c26d7e",
+    "tests/test_lut_comparison.py": "9704872a22ee9751da6a60ab7e6bb24d4378fc4cfac92c2d1458e00eeb9554ff",
+    "tests/test_lut_reference.py": "400a1c2e7f07962eecbcc342fe4d170c2820e85d48203622dc75b9d290d1cb44",
     "tests/test_manipulator.py": "045c26645a0936813250b807c6402e8d10b3551fe972758cf9d4dde473485a92",
     "tests/test_mem_compression_contract.py": "258af5a97fb79edfe4c0b2c0a6cf1496cd5a24fd936ca63463b03aaf050c4ceb",
     "tests/test_memory_layer.py": "2ee0a7826811981ca14d558df27ddc89bf018b0a0cdab8d7b0522104410b8e28",
@@ -15452,8 +16127,11 @@
     "tests/test_msba_publication.py": "d95abc920e9f56f12c258ec461f122f45c5d8e5b0ed8e3536bb92a00b737a90a",
     "tests/test_msba_variable_dimensions.py": "eb4188aac6ca546d07b766048d04dcce033d6b6836e552f33b5a619d9f5a89d4",
     "tests/test_multistep_world_model.py": "29e7213d9a9cdb0477b32268ce9a8e6a305b8023189b52cf2ecfef7ea061baa6",
+    "tests/test_native_hidden_preview.py": "86e70c1ad56f4d62eb8f62cd5d3a421601ccf2e994c301cf8b23299c9d9d661d",
     "tests/test_native_logic_gate.py": "bcb211710370f7b939ef63dafc18695bb805ac69437859947ffdc7493ba2713c",
+    "tests/test_native_plasticity_scope.py": "ff24d43b6f972274ce2f6d5c71a1e8edb9608f5d89f03510c15d75e2ee69b159",
     "tests/test_network.py": "cdfdfea506e9bafd435d3c4c3994204729ec2b7b488c60724846fea7fd71e98f",
+    "tests/test_network_configurator.py": "670188d34da814039ffdd1fbda383cdd38d353627cc9d1fc9811b34e1a390338",
     "tests/test_network_hooks.py": "4b0cf1a48aa676fe1711fdf25050623b0305cafe9a6d5be6cfa186a081ed5a90",
     "tests/test_network_probe_quiescence_contract.py": "9744991cce0966f02ed81cc31bec764919be3a102a08b22c37d70b694491295d",
     "tests/test_network_probe_temporal.py": "f114639725b3b6272619bb9db7ea5741afbbe45728ef783d55bab8662d10768d",
@@ -15495,16 +16173,17 @@
     "tests/test_productive_learning_protocol.py": "a8a108e1ad909eba31a11cb43891025936e5cb60955d655feb1c80e8bd6ebb8d",
     "tests/test_profiles.py": "2100eaf2c0827588422b6ca30c35762ecbe48939805407b5c12d5b086b12ba2d",
     "tests/test_publication_alpha3.py": "5a46f2dd97d855f15b3733d9ae7e0443fbe59a73528ed34ca493f83df917d324",
-    "tests/test_publication_edition.py": "1d2f21ed8fa0f5cfac984742c5ca8918a6355e21d9124fa315cc3f00d3ff7637",
+    "tests/test_publication_edition.py": "ede95bf0ab87b529066b80d5a81372721d7b24fca7e2a81e0815839c0e3e2cbf",
     "tests/test_publication_integration.py": "510284bfa2163ffcc7562806279ac2defdb27a4021113c3ff0da930570861678",
     "tests/test_publication_reader.py": "ea680211bad98fd1b91c9e40a4856920fb4fa98aa145bf16f18d4ae32ed854da",
     "tests/test_publication_revision.py": "bf17fdfc7068c60db850f4b5ad00fb2cc6d1d6db2275a4abe0db59d3f3efb2fd",
     "tests/test_publication_scholar_reader.py": "e4a46133c62751a42fa4112e68ff043c8dea252f483942929661a810a9550762",
     "tests/test_publication_v16_scientific_maturity.py": "86b0bf2accd16a018bbd36a47401c3c09a256053f8435f151154c1cc72f63f45",
-    "tests/test_publication_v17_document_governance.py": "0bf07c4724d40da27662f7c4b632f008c16468056c560e2601a10993bdea0e45",
+    "tests/test_publication_v17_document_governance.py": "9399a338f702495263fde9b77af23275839de34ae11b49d0360b07a528fed935",
     "tests/test_publication_v18_audit_metadata.py": "e7cc06dc0f5108919842766c1b2402878f62d94408658fe628b2a206e01c37d7",
     "tests/test_recovery.py": "ca39582eda259f5220eff7f6a1831c79bf2457ca334c79212b3fc88e63ac1378",
     "tests/test_recurrence_map_contract.py": "36c779d46ba4167636a24f17fb9be6ba252d186a51d41eef3be1539648fb076a",
+    "tests/test_recurrent_preview.py": "71a880b05896cb6423b17d48d8138d3fe6654912bc12f91b90f2e996da742c81",
     "tests/test_recurrent_snn_contract.py": "341f638e07640c0f754b30e17cb4a8dfa31c34df501fa3ca1e0e8e32d53de22b",
     "tests/test_recurrent_snn_frontend.py": "2551827166b9cae85191583327fec99bb41750576f886fdaae970e8222958363",
     "tests/test_recurrent_snn_timeline.py": "8550940978e6d783a2ecd063684d906049466f8117d405fc3aac3dd765df77b2",
@@ -15517,7 +16196,7 @@
     "tests/test_research_assistant.py": "78e7947d1faf454c7c666d3611c4ded2e81a7945a5543be3521c5413afd48884",
     "tests/test_research_assistant_output_normalization.py": "7b8bfb1b7ffd0caf83fdbc04cff599ec8be6af09594b072373b23e66d67e7001",
     "tests/test_research_assistant_reporting_policy.py": "95bbb34e257626f6a32139a00001bdad1fe765016f55d89dbf28f734e5ee5f85",
-    "tests/test_research_catalog_audit.py": "f9ca2b444eed5018a9f94f5095bf00d21e41e45b32518b540edfe4bd4d8ab526",
+    "tests/test_research_catalog_audit.py": "a66b5b04aab8089b3b0bb69dbe99884716bad4f2b6e434f532f0a559cf87de59",
     "tests/test_research_chat.py": "f1b603da41c0ddde71a6a2a820bd8e85a1371a9a310f32ae2d0e0ebb87bbbeae",
     "tests/test_research_dashboard_routes.py": "0bb0bde0066a9e30cf1002ef1ddb355ad04380bf92473ab22d89db5016742af0",
     "tests/test_research_data_v2.py": "4ac64998a608e1c2ad609d0df1a8b2ae9463376982be2f4a01a2eac96beeb98c",
@@ -15526,7 +16205,7 @@
     "tests/test_research_registry.py": "422af105226f8a5db7711bbe4b315432fe99de7b52a8dda32c6d4ff40753709e",
     "tests/test_research_registry_fragments.py": "9590011dcdac45dec1c9fa26da9210ac2a252110875fa163598f502a909513d9",
     "tests/test_research_report_generation.py": "bdfd3e0ba64c9c730b5768d10c44b2be900b0d70db3ccb45ff2d9980364cd5f1",
-    "tests/test_research_workspace_v06.py": "18a8bd01bf738ae1ae1d305843dcee1ccc1d87ffeba21b5b99e15682d91815be",
+    "tests/test_research_workspace_v06.py": "44c7de071ed7f8cc91a21737a56f1693fac7c34ba1a21b657c6ec8b3fd705b88",
     "tests/test_restore_continue.py": "e885050dd271cc2e43fc7e9b5f9567f1cc2ef943ce64dd00fcc00d9514df82d3",
     "tests/test_restore_determinism_abc.py": "6c371b66c08fcfa37c1ba4abe084c70036d322b028e7b5c2c5e22ed6c1ff5ab9",
     "tests/test_restricted_brian2_candidate.py": "f5fa1bac8a57383d1a3017d71be3a695160010b0a8ed765fe665e1c98ba8a215",
@@ -15540,7 +16219,7 @@
     "tests/test_runtime_hot_path.py": "2194c5caaa0914dbe14d416504e21786e4eacc6a05828f6f3aa183cb25ea64b0",
     "tests/test_runtime_modes.py": "6288f6e3a1c691eaefe99f97b963c65178dd6369902acf358e350d24fe6ecb25",
     "tests/test_runtime_pacing_benchmark.py": "c43a860bf091d32b0424724de2043eb99585d0816c4b8a3b8ac29dbe4dc2105e",
-    "tests/test_runtime_single_neuron_view.py": "5162b762d3f907b100e969a9e98f7e904888368b3b17ecbc74a4589354d0a302",
+    "tests/test_runtime_single_neuron_view.py": "3276d424c0daeb47a2739ec7f83fcf208eadfb3041bb1a2e17f5afb94b974141",
     "tests/test_safety_research_program.py": "12f4b9edf6d7e5792fdfb53e580ed6ad9a71f184bc5713ad28fa384a2ea017e5",
     "tests/test_scientific_audit_regressions.py": "65a4a67959036b75bf8c331f4785d953eaa817079a44d41978ee794c901ff2a4",
     "tests/test_scientific_execution_contract.py": "5a1725ac25491f4c26278714c655456090152fb9ef2e70b940e7cd89fe5a06ae",
@@ -15553,6 +16232,8 @@
     "tests/test_self_organization_alpha4.py": "bcc5e127af46e6bf664dff61cb7915fddff64570023360e5b0feb567127fad03",
     "tests/test_self_organization_policy_alpha3.py": "526d90f52d9c20ea48f1ed564e29c0ea2bdc5dc9786a480780cd114b18b18d7c",
     "tests/test_semantic_memory.py": "9d5bcb06be89645410095b268f8796f5cb10a6aa7b92c878a467b31c8dcc1f35",
+    "tests/test_signal_gate_cuda.py": "17b617a5dc0f624f64560b8ce071fd09f8f3bb5617464de1fc935f8f8d13ae07",
+    "tests/test_signal_gate_graph.py": "cb6dd27e3756fa7fec57e504595ea66d0314ab183cf971b075f96b06b0889ae8",
     "tests/test_signal_processing_contracts.py": "0f621943d463b9bb1602b6b9ea513f6389b8246f7e411f036961cad838c49800",
     "tests/test_single_listener.py": "ff98b4c0fc9fd0ef9ab5321aef3bde29d92e33413d6dae5e39507e38d8ea28df",
     "tests/test_single_listener_linux_parser.py": "f00df765594b2f002dd8a28000e05fc550cd2c57a923e85b9f84d334d704244d",
@@ -15623,7 +16304,7 @@
     "tests/test_wave6_7_governance_closeout.py": "0c208d5dc9b58bb6880c2a2f2de89486ade6a83f84ed79057a33504fc63fb809",
     "tests/test_windows_dashboard_start.py": "6227cf209438d4b442f82f6e84b487175e2e7ab11a96b7e6a6150303ebecab74",
     "tests/test_workflow_recovery.py": "cca9b3790f2173b82f8a7ca15a7ea88804033928ff9ea07007fa52b110087d94",
-    "tests/test_workspace_architecture.py": "2a16a388d1b792d1cf6364b6b15bfa5c05df5aba2667b12ea26bd60984aebeb8",
+    "tests/test_workspace_architecture.py": "cdc0c9d61f7be15c725595680dea3e7ead2fbc2cc6f2dfb03b4b5fe37f6209a9",
     "tests/test_world_model_evaluation.py": "9c72d9078838342295aaeaff0846e9c4435965e58908896963290f4cf9cf79cd",
     "tests/verification/frozen_environment/test_acceptance.py": "838fe9d24856dfae4aa0cde01287c540d3f7e1106e4710b945f148af08ac74c6",
     "tests/verification/frozen_environment/test_artifacts.py": "92be92135e27b7f11e27a47fac64577cba4589bcc9319309d4068ef8f788ba05",

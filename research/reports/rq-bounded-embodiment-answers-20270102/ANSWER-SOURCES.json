@@ -1,0 +1,218 @@
+{
+  "schema_version": 1,
+  "kind": "BOUNDED_RQ_ANSWER_SYNTHESIS_NOT_NEW_EVID",
+  "source_commit_before_answers": "023f49a3e751faf23db6003d98ff89a51df4fee9",
+  "answers": [
+    {
+      "rq": "RQ-EMB-001",
+      "file": "questions.yaml",
+      "confidence": "low",
+      "status": "in_progress",
+      "basis": "ai_verified_data_human_review_pending",
+      "answer": "Die feste synthetische 6-Neuronen-Regelung zeigte über 3 Seeds × 3 Bedingungen einen geringeren mittleren Gelenkfehler mit geschlossener Rückkopplung (0,160 rad) als mit aufgezeichnetem Yoked-Replay (0,359) oder ohne Feedback (0,477).",
+      "limit": "Explorativer 1.000-Tick-Screen, kein Lernen, kein direkter formaler Hypothesentest und keine biologische oder externe Replikation.",
+      "source_files": [
+        {
+          "path": "research/experiments/EXP-LOCAL-EMB1000-20270101-001/manifest.json",
+          "sha256": "610b58297729f704c6cc37db603608aab480dc1787306901f3ea3125f3c1b796"
+        },
+        {
+          "path": "research/experiments/EXP-LOCAL-EMB1000-20270101-001/selection.json",
+          "sha256": "1a38626b22193964caef6c98c724e89fd2bb23f66bcf49202a1e84ca1cb91f79"
+        },
+        {
+          "path": "research/experiments/EXP-LOCAL-EMB1000-20270101-001/receipt.json",
+          "sha256": "30577c0dae26c0b10ac8614f0e493b19489c3547b31607c28ed7af2c3bf7b576"
+        },
+        {
+          "path": "research/experiments/EXP-LOCAL-EMB1000-20270101-001/technical-review-local.json",
+          "sha256": "1537566fdb6a00c03a96ee3990dedfe42e6f0dc421916765e80ec8c133098d4f"
+        },
+        {
+          "path": "research/experiments/EXP-LOCAL-EMB1000-20270101-001/runs.json.gz",
+          "sha256": "f17156a4c65b9b784e67cf663ceb8eb303c9aaffa46a2a56bfdaacc663380b11"
+        },
+        {
+          "path": "research/reports/rq-bounded-embodiment-answers-20270102/EMB1000-RAW-RECOUNT-20270102.json",
+          "sha256": "58901d3e6e849da5ca2006b8741a7f0cbbfb04d2b6dfbbd533bfd31902d4e689"
+        }
+      ]
+    },
+    {
+      "rq": "RQ-EMB-002",
+      "file": "questions.connectome.yaml",
+      "confidence": "low",
+      "status": "in_progress",
+      "basis": "ai_verified_data_human_review_pending",
+      "answer": "Über 12 Arme war fehlende Rückkopplung (0,477 rad) und zeitlich gemischtes Feedback (0,478) schlechter als geschlossene Regelung (0,160); die getestete Verzögerung ergab 0,158. Ein Nachteil der konkreten Verzögerung ist hier nicht beobachtet.",
+      "limit": "Drei Seeds, fester synthetischer Regler, Offline-Donor-Tape; keine Aussage über beliebige Verzögerungen oder Lernen. Explorativ.",
+      "source_files": [
+        {
+          "path": "research/experiments/EXP-LOCAL-EMB1000-20270101-002/manifest.json",
+          "sha256": "5da827684d7debe68de65b7c22fb712a7dcc474f1ebf20096b29aaf059effcda"
+        },
+        {
+          "path": "research/experiments/EXP-LOCAL-EMB1000-20270101-002/selection.json",
+          "sha256": "4e747609eeaf5c7c41e3db927dc522b7ec8a06a676958d8e057696cdcaab6377"
+        },
+        {
+          "path": "research/experiments/EXP-LOCAL-EMB1000-20270101-002/receipt.json",
+          "sha256": "e35668c780c175ecaa0c9dc4a4c4a45f6a5dddc7c5a10958fdd985141cfd1046"
+        },
+        {
+          "path": "research/experiments/EXP-LOCAL-EMB1000-20270101-002/technical-review-local.json",
+          "sha256": "b38aceac5815c2e9f0505135ed7bcc7640cb7473a370619d388596a2f14cfca7"
+        },
+        {
+          "path": "research/experiments/EXP-LOCAL-EMB1000-20270101-002/runs.json.gz",
+          "sha256": "beeeef37ca32902dc848a2a6d779e55a8374fd94f569294c6c5041a9f31c2936"
+        },
+        {
+          "path": "research/reports/rq-bounded-embodiment-answers-20270102/EMB1000-RAW-RECOUNT-20270102.json",
+          "sha256": "58901d3e6e849da5ca2006b8741a7f0cbbfb04d2b6dfbbd533bfd31902d4e689"
+        }
+      ]
+    },
+    {
+      "rq": "RQ-EMB-004",
+      "file": "questions.connectome.yaml",
+      "confidence": "low",
+      "status": "in_progress",
+      "basis": "ai_verified_data_human_review_pending",
+      "answer": "In 12 Armen erhöhte Aktuatorschwächung (0,365 rad) und Blockade (0,389) den Fehler gegenüber der geschlossenen Regelung (0,160). Wiederherstellung erreichte 0,312 rad: bessere, aber nicht wieder normale Regelgüte.",
+      "limit": "Drei Seeds, fester Controller, keine adaptive Plastizität und keine biologische Replikation. Wiederherstellung ist nur technische Reaktion, nicht Lernbeweis.",
+      "source_files": [
+        {
+          "path": "research/experiments/EXP-LOCAL-EMB1000-20270101-003/manifest.json",
+          "sha256": "b02ca614485dbb381f5eab37dbe6d862cb128642eb35fc239168a4bbc9bf4392"
+        },
+        {
+          "path": "research/experiments/EXP-LOCAL-EMB1000-20270101-003/selection.json",
+          "sha256": "a1102de19309e284cc9b8b2b6602da7e573a2ee87b660ef8531bb8409f606455"
+        },
+        {
+          "path": "research/experiments/EXP-LOCAL-EMB1000-20270101-003/receipt.json",
+          "sha256": "df59f05b9f3aafcab256bc103fd3dd9ee1b25e1fdb84fceaf2ae1606b0c30970"
+        },
+        {
+          "path": "research/experiments/EXP-LOCAL-EMB1000-20270101-003/technical-review-local.json",
+          "sha256": "cc882d6305d9e40fbf3df6cd63972297a8f15db6dc7bcf95f0da2a43973af97a"
+        },
+        {
+          "path": "research/experiments/EXP-LOCAL-EMB1000-20270101-003/runs.json.gz",
+          "sha256": "595b6d4170de1697e496e331c7c67eae9ea56b31674f3e602ac0517981a47ecc"
+        },
+        {
+          "path": "research/reports/rq-bounded-embodiment-answers-20270102/EMB1000-RAW-RECOUNT-20270102.json",
+          "sha256": "58901d3e6e849da5ca2006b8741a7f0cbbfb04d2b6dfbbd533bfd31902d4e689"
+        }
+      ]
+    },
+    {
+      "rq": "RQ-CONN-002",
+      "file": "questions.connectome.yaml",
+      "confidence": "low",
+      "status": "in_progress",
+      "basis": "ai_verified_data_human_review_pending",
+      "answer": "Der strukturierte synthetische 6-Neuronen-Graph (0,160 rad) lag in den 12 Armen vor gradgleicher Umverdrahtung (0,544), Gewichtsmischung (0,383) und Zufallskanten (0,566). Ein Strukturbeitrag ist in diesem begrenzten Regler beobachtet.",
+      "limit": "Drei Seeds; kein Fly-Connectome, kein allgemeiner 5D- oder Lernvorteil und keine unabhängige Replikation. Explorativ.",
+      "source_files": [
+        {
+          "path": "research/experiments/EXP-LOCAL-EMB1000-20270101-004/manifest.json",
+          "sha256": "7cab0af3c685b39e3d53d51a981701a45896513a0b97e96160129c14b1f0d69f"
+        },
+        {
+          "path": "research/experiments/EXP-LOCAL-EMB1000-20270101-004/selection.json",
+          "sha256": "d67d17c887e9c0a2384b6565e512c80319a711343593bfe9138e8238a16af825"
+        },
+        {
+          "path": "research/experiments/EXP-LOCAL-EMB1000-20270101-004/receipt.json",
+          "sha256": "a1bddf34d58390b6fc4e955c75dc3399d42d42a8e016f36aa3fd039746507ecb"
+        },
+        {
+          "path": "research/experiments/EXP-LOCAL-EMB1000-20270101-004/technical-review-local.json",
+          "sha256": "6ba5e7c8f299339fab374bc0c08147d512c0b8ecb7be5a7afebb3c01865a67e9"
+        },
+        {
+          "path": "research/experiments/EXP-LOCAL-EMB1000-20270101-004/runs.json.gz",
+          "sha256": "8cff2980eddb6bebbe30e37cac84a574352ac40163a938f045901cfd7f3dfb1b"
+        },
+        {
+          "path": "research/reports/rq-bounded-embodiment-answers-20270102/EMB1000-RAW-RECOUNT-20270102.json",
+          "sha256": "58901d3e6e849da5ca2006b8741a7f0cbbfb04d2b6dfbbd533bfd31902d4e689"
+        }
+      ]
+    },
+    {
+      "rq": "RQ-EMB-009",
+      "file": "questions.connectome.yaml",
+      "confidence": "low",
+      "status": "in_progress",
+      "basis": "ai_verified_data_human_review_pending",
+      "answer": "In 12 Armen lagen Closed-loop (0,160 rad), Controller allein (0,199), gemischter Motorpfad (0,340) und getrennter Motorpfad (0,468) auseinander. Der gekoppelte SNN-Pfad trägt in diesem festen Vergleich messbar zur Regelgüte bei.",
+      "limit": "Kein prozentualer universeller Kausalanteil; fest entworfener Decoder und Regler bleiben Teil der Wirkung, kein gelerntes Verhalten. Explorativ, drei Seeds.",
+      "source_files": [
+        {
+          "path": "research/experiments/EXP-LOCAL-EMB1000-20270101-005/manifest.json",
+          "sha256": "8ab0dfdf7974ceaeb1ed3255d32f2fb26d26471053003e9329368495a1f70dcc"
+        },
+        {
+          "path": "research/experiments/EXP-LOCAL-EMB1000-20270101-005/selection.json",
+          "sha256": "d5c1be6b224ed5232056ad5c439373d050d3090d01cc51da08fa4f8e02afe330"
+        },
+        {
+          "path": "research/experiments/EXP-LOCAL-EMB1000-20270101-005/receipt.json",
+          "sha256": "85475669e6266c9d08bc437a582f23428dd0dcab83a2503ab8dcdeedbeb019f2"
+        },
+        {
+          "path": "research/experiments/EXP-LOCAL-EMB1000-20270101-005/technical-review-local.json",
+          "sha256": "436fe6fd8e7dcbf546d05f995d63c95aec4990864014131e642f924f11cc079e"
+        },
+        {
+          "path": "research/experiments/EXP-LOCAL-EMB1000-20270101-005/runs.json.gz",
+          "sha256": "945cd21f751e6e5b36cc0d0b93b24c38585a0cf016c8fda5c6a98f12e98c878e"
+        },
+        {
+          "path": "research/reports/rq-bounded-embodiment-answers-20270102/EMB1000-RAW-RECOUNT-20270102.json",
+          "sha256": "58901d3e6e849da5ca2006b8741a7f0cbbfb04d2b6dfbbd533bfd31902d4e689"
+        }
+      ]
+    },
+    {
+      "rq": "RQ-TIME-002",
+      "file": "questions.connectome.yaml",
+      "confidence": "low",
+      "status": "in_progress",
+      "basis": "ai_verified_data_human_review_pending",
+      "answer": "Über 21 Arme waren 1/16/128-Tick-Batches bei je drei Seeds zustandshash-identisch (RMSE 0,160 rad). Physik 5/15 ms ergab 0,158/0,151; Sensor 5/15 ms 0,160/0,160. Zeitparameter wirken in diesem Aufbau begrenzt.",
+      "limit": "Fester synthetischer Regler, keine Aussage über UI-Latenz, Hardwareparität, Skalierung oder Lernen. Explorative Messung, drei Seeds.",
+      "source_files": [
+        {
+          "path": "research/experiments/EXP-LOCAL-EMB1000-20270101-006/manifest.json",
+          "sha256": "328caf2548aacd01e781a68ce592cec5ea845a37ac0f90428f0d14b377356759"
+        },
+        {
+          "path": "research/experiments/EXP-LOCAL-EMB1000-20270101-006/selection.json",
+          "sha256": "a34e0966ec76e75a4f78440205a0a2cf5f1a2ef406a33ec0ca74355851600f7f"
+        },
+        {
+          "path": "research/experiments/EXP-LOCAL-EMB1000-20270101-006/receipt.json",
+          "sha256": "be849cc5060db4c167dc281fd2efc02649efb8c7e1d1fae51a8f902bb05cac18"
+        },
+        {
+          "path": "research/experiments/EXP-LOCAL-EMB1000-20270101-006/technical-review-local.json",
+          "sha256": "27aa306ecc038b85d96011844f88e8a2ba1730275f432f97243e47f0ddff23d3"
+        },
+        {
+          "path": "research/experiments/EXP-LOCAL-EMB1000-20270101-006/runs.json.gz",
+          "sha256": "e74e40a68366c1b6959d1d7954b48479356741deff0cbc4e84f2c139e369045b"
+        },
+        {
+          "path": "research/reports/rq-bounded-embodiment-answers-20270102/EMB1000-RAW-RECOUNT-20270102.json",
+          "sha256": "58901d3e6e849da5ca2006b8741a7f0cbbfb04d2b6dfbbd533bfd31902d4e689"
+        }
+      ]
+    }
+  ],
+  "evidence_promoted": false
+}

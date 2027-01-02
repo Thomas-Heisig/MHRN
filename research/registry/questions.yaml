@@ -461,13 +461,13 @@
   - H-EMB-001-A
   - H-EMB-001-B
   evidence: []
-  status: open
+  status: in_progress
   answer:
-    current: null
-    confidence: none
-    limitations: null
+    current: 'Die feste synthetische 6-Neuronen-Regelung zeigte über 3 Seeds × 3 Bedingungen einen geringeren mittleren Gelenkfehler mit geschlossener Rückkopplung (0,160 rad) als mit aufgezeichnetem Yoked-Replay (0,359) oder ohne Feedback (0,477).'
+    confidence: low
+    limitations: 'Explorativer 1.000-Tick-Screen, kein Lernen, kein direkter formaler Hypothesentest und keine biologische oder externe Replikation. Quellen: research/reports/rq-bounded-embodiment-answers-20270102/ANSWER-SOURCES.json.'
   created: '2026-08-23'
-  updated: '2026-08-23'
+  updated: '2027-01-02'
 - id: RQ-LLM-001
   domain: Language Organ
   question: Kann ein Language Organ (SNM ↔ LLM) sinnvolle Kommunikation ermöglichen?
