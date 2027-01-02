@@ -180,12 +180,12 @@ async function refreshNeuronRates() {
   output.title = `Kumulative Feuerrate über ${tick.toLocaleString("de-DE")} Ticks (${durationSeconds.toFixed(3)} s) der dargestellten ${sample.method}-Stichprobe. Keine Instantanrate, kein EVIDENCE-Claim.`;
 }
 function feedbackStatus(pipeline, state) {
-  if (state?.last_observation_state) return ["observation received", `Rückkopplung gemessen: ${state.last_observation_state}`];
   const stage = pipeline?.stages?.feedback;
   if (!stage) return ["state unknown", "Der Pipeline-Vertrag hat keinen Feedback-Status geliefert."];
-  if (stage.implemented === false) return ["adapter feedback unavailable", "Die aktuelle Adapter-/Runtime-Konfiguration veröffentlicht keinen implementierten Feedback-Pfad."];
-  if (stage.enabled) return ["enabled · waiting for observation", "Feedback-Pipeline ist freigegeben; noch keine EnvironmentObservation empfangen."];
-  return ["ready · disabled", "Feedback-Pipeline ist implementiert, aktuell aber deaktiviert."];
+  if (stage.cycle_observed === true) return ["observation received", `Tatsächliche Rückmeldung am Tick ${stage.observation_tick}; ${JSON.stringify(state?.details?.environment_state ?? null)}`];
+  if (stage.implemented === false) return ["adapter feedback unavailable", "Die aktuelle Adapter-/Runtime-Konfiguration hat keinen Feedback-Pfad."];
+  if (stage.enabled) return ["intent saved · waiting for observation", "Konfigurationsabsicht gespeichert, keine tatsächliche Aktivierung oder Rückmeldung."];
+  return ["available · not observed", "Feedback-Pfad vorhanden; noch keine Rückmeldung eines ausgeführten Zyklus gemessen."];
 }
 
 async function refreshEmbodimentFeedback() {

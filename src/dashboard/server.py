@@ -1655,15 +1655,27 @@ class DashboardRequestHandler(BaseHTTPRequestHandler):
         snapshot = self.dashboard_server.dashboard_state.snapshot()
         embodiment = snapshot.embodiment
         metrics = embodiment.to_json()
+        controller_state = None
+        dt = snapshot.parameters.get("simulation.dt_ms")
         if self.dashboard_server.structural_bridge is not None:
-            runtime = self.dashboard_server.structural_bridge.controller.telemetry
+            controller = self.dashboard_server.structural_bridge.controller
+            runtime = controller.telemetry
+            current = native_observation_generation(
+                controller, getattr(controller, "network", None)
+            )
+            if current is not None and current == snapshot.runtime.get(
+                "observation_generation"
+            ):
+                controller_state = str(
+                    getattr(controller.state, "value", controller.state)
+                )
             metrics["runtime_clock"] = cast(
                 JSONValue,
                 {
                     "target_hz": runtime.target_hz,
                     "achieved_hz": runtime.ticks_per_second,
                     "simulation_speed_ratio": runtime.simulation_speed_ratio,
-                    "dt_ms": 1.0,
+                    "dt_ms": dt.value if dt is not None else None,
                     "tick_latency_ms": runtime.tick_latency_ms,
                     "jitter_ms": runtime.jitter_ms,
                     "compute_saturation": runtime.compute_saturation,
@@ -1738,7 +1750,11 @@ class DashboardRequestHandler(BaseHTTPRequestHandler):
                         )
                     ),
                 },
-                {"id": "snn", "label": "SNN", "status": snapshot.status},
+                {
+                    "id": "snn",
+                    "label": "SNN",
+                    "status": controller_state or "unavailable",
+                },
                 {
                     "id": "decoder",
                     "label": "Decoder",
@@ -2556,13 +2572,25 @@ class DashboardRequestHandler(BaseHTTPRequestHandler):
         metrics = self.dashboard_server.dashboard_state.snapshot().embodiment
         with self.dashboard_server.embodiment_pipeline_lock:
             enabled = dict(self.dashboard_server.embodiment_pipeline_config)
+        experience = self.dashboard_server.experience
+        last_step = getattr(experience, "last_step", None)
+        attached = experience is not None
         implemented = {
             "sensor": metrics.active_sensors > 0,
-            "encoder": False,
+            "encoder": attached and callable(getattr(experience, "encoder", None)),
             "snn": True,
-            "decoder": False,
+            "decoder": attached and callable(getattr(experience, "decoder", None)),
             "actuator": metrics.active_actuators > 0,
-            "feedback": metrics.last_observation_state is not None,
+            "feedback": attached
+            and getattr(experience, "embodiment", None) is not None,
+        }
+        observed = {
+            "sensor": last_step is not None and metrics.active_sensors > 0,
+            "encoder": last_step is not None and implemented["encoder"],
+            "snn": last_step is not None,
+            "decoder": last_step is not None and implemented["decoder"],
+            "actuator": getattr(last_step, "action", None) is not None,
+            "feedback": getattr(last_step, "observation", None) is not None,
         }
         self._send_json(
             {
@@ -2570,10 +2598,16 @@ class DashboardRequestHandler(BaseHTTPRequestHandler):
                     stage: {
                         "enabled": enabled[stage],
                         "implemented": implemented[stage],
+                        "cycle_observed": observed[stage],
+                        "observation_tick": (
+                            getattr(last_step, "tick", None)
+                            if observed[stage]
+                            else None
+                        ),
                     }
                     for stage in enabled
                 },
-                "message": "Enabled stages are configuration intent; unavailable adapters remain inactive.",
+                "message": "Enabled is operator intent only; cycle_observed describes the attached runtime. Switches do not activate or stop adapters.",
             }
         )
 

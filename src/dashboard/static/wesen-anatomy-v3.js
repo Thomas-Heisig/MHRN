@@ -224,19 +224,31 @@ function renderEmpirical() {
 function pipelineObject() {
   const p = anatomy.pipeline;
   if (!p || typeof p !== "object") return {};
-  return p.pipeline && typeof p.pipeline === "object" ? p.pipeline : p;
+  return p.stages && typeof p.stages === "object" ? p.stages : {};
 }
 
 function renderPipeline() {
   const root = $("#wesen-pipeline-body"); if (!root) return;
   const p = pipelineObject();
   const stages = ["sensor", "encoder", "snn", "decoder", "actuator", "feedback"];
-  root.innerHTML = stages.map((name) => {
-    const raw = firstValue(p, [`${name}.status`, `${name}.enabled`, name]);
-    const active = raw === true || /^(active|ready|enabled|ok|connected)$/i.test(String(raw));
-    const unknown = raw === null;
-    return `<span class="${active ? "active" : unknown ? "unknown" : "inactive"}" title="${name}: ${String(safe(raw)).replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}">${name === "sensor" ? "◉" : name === "encoder" ? "◇" : name === "snn" ? "◆" : name === "decoder" ? "◈" : name === "actuator" ? "▷" : "↻"}</span>`;
-  }).join('<b aria-hidden="true">→</b>');
+  root.replaceChildren();
+  stages.forEach((name, index) => {
+    if (index) {
+      const arrow = document.createElement("b");
+      arrow.setAttribute("aria-hidden", "true");
+      arrow.textContent = "→";
+      root.append(arrow);
+    }
+    const stage = p[name];
+    const observed = stage?.cycle_observed === true;
+    const status = !stage ? "unbekannt" : observed ? `beobachtet · Tick ${stage.observation_tick}` : stage.implemented ? "verfügbar · nicht beobachtet" : "Adapter fehlt";
+    const node = document.createElement("span");
+    node.className = observed ? "active" : !stage ? "unknown" : "inactive";
+    node.title = `${name}: ${status}`;
+    node.setAttribute("aria-label", node.title);
+    node.textContent = name;
+    root.append(node);
+  });
 }
 
 function applyEmpiricalBodyState() {

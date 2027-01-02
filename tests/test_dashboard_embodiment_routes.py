@@ -568,3 +568,38 @@ def test_slow_device_discovery_never_blocks_read_only_catalog() -> None:
     finally:
         release.set()
         _stop(server, thread)
+
+
+def test_pipeline_distinguishes_observed_cycle_from_operator_intent() -> None:
+    state = DashboardStateStore(
+        initial=DashboardSnapshot(
+            system=SystemMetrics(tick=4),
+            embodiment=EmbodimentMetrics(
+                environment_kind="simulated", active_sensors=1, active_actuators=1
+            ),
+        )
+    )
+    experience = SimpleNamespace(
+        encoder=lambda frame: {},
+        decoder=lambda result, frame: None,
+        embodiment=object(),
+        last_step=SimpleNamespace(tick=4, action=None, observation=None),
+    )
+    server = DashboardServer(
+        ("127.0.0.1", 0), state, heatmaps=None, experience=experience
+    )
+    thread = Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    host, port = server.server_address[:2]
+    try:
+        stages = _get(host, port, "/api/embodiment/pipeline")["stages"]
+        for name in ("sensor", "encoder", "snn", "decoder"):
+            assert stages[name]["enabled"] is False
+            assert stages[name]["implemented"] is True
+            assert stages[name]["cycle_observed"] is True
+            assert stages[name]["observation_tick"] == 4
+        for name in ("actuator", "feedback"):
+            assert stages[name]["cycle_observed"] is False
+            assert stages[name]["observation_tick"] is None
+    finally:
+        _stop(server, thread)

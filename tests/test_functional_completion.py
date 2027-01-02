@@ -48,8 +48,8 @@ def test_embodiment_feedback_uses_pipeline_and_state_contracts() -> None:
     for state in (
         "observation received",
         "adapter feedback unavailable",
-        "enabled · waiting for observation",
-        "ready · disabled",
+        "intent saved · waiting for observation",
+        "available · not observed",
         "state unknown",
     ):
         assert state in source

@@ -139,7 +139,7 @@ async function setPipelineStage(stage, enabled, input) {
       body: JSON.stringify({ stage, enabled }),
     });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    input.title = enabled ? "Pipeline-Stufe freigegeben" : "Pipeline-Stufe deaktiviert";
+    input.title = enabled ? "Konfigurationsabsicht gespeichert (keine Aktivierung)" : "Konfigurationsabsicht aus (kein Runtime-Stopp)";
   } catch (error) {
     input.checked = !enabled;
     input.title = `Konfiguration nicht übernommen: ${error.message}`;
@@ -153,7 +153,7 @@ function renderPipelineToggles(pipeline) {
     if (!state) continue;
     input.checked = Boolean(state.enabled);
     input.dataset.implemented = String(Boolean(state.implemented));
-    input.title = state.implemented ? "Implementierte Pipeline-Stufe" : "Noch nicht implementiert; Häkchen speichert nur Konfigurationsabsicht";
+    input.title = `${state.cycle_observed ? `Beobachtet · Tick ${state.observation_tick}` : state.implemented ? "Adapter verfügbar; nicht beobachtet" : "Adapter fehlt"}; Häkchen speichert nur Konfigurationsabsicht, steuert nicht den laufenden Adapter.`;
   }
 }
 

@@ -44,9 +44,10 @@ function set(panel, key, value, title = "") {
 
 function stageStatus(stage) {
   if (!stage) return "unbekannt";
+  if (stage.cycle_observed === true) return `Beobachtet · Tick ${stage.observation_tick ?? "?"}`;
   if (stage.implemented === false) return "Adapter fehlt";
-  if (stage.enabled) return "aktiv";
-  return "bereit · deaktiviert";
+  if (stage.enabled) return "Absicht gespeichert · nicht beobachtet";
+  return "Verfügbar · kein Zyklus beobachtet";
 }
 
 async function refresh() {
