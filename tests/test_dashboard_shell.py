@@ -51,13 +51,19 @@ def test_dashboard_shell_is_loaded_from_main_dashboard_module_graph() -> None:
 
 
 def test_dashboard_tabs_are_hidden_before_external_styles_load() -> None:
-    """Tab visibility rules are now in shell.css, not inline in index.html."""
+    """Keep normal tab rules external and guard the pre-router first paint."""
     css = (STATIC / "frontend" / "styles" / "shell.css").read_text(encoding="utf-8")
     assert ".tab-content { display: none; }" in css
     assert ".tab-content.active { display: block; }" in css
-    # index.html must NOT contain inline <style> blocks
     html = (STATIC / "index.html").read_text(encoding="utf-8")
-    assert "<style>" not in html
+    assert html.count("<style>") == 1
+    boot_style = html.split("<style>", 1)[1].split("</style>", 1)[0]
+    assert html.index("<style>") < html.index('<link rel="stylesheet"')
+    assert 'data-mhrn-boot="pending"' in html
+    assert "html[data-mhrn-boot] body > :not(#mhrn-boot-status)" in boot_style
+    assert "visibility: hidden !important" in boot_style
+    assert "#mhrn-boot-status" in boot_style
+    assert ".tab-content" not in boot_style
 
 
 def test_print_styles_do_not_capture_screen_rules() -> None:

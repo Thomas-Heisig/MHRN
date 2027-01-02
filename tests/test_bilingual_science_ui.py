@@ -15,7 +15,7 @@ def test_frontend_language_controller_defaults_to_english() -> None:
         encoding="utf-8"
     )
 
-    assert '<html lang="en">' in index
+    assert '<html lang="en" data-mhrn-boot="pending">' in index
     assert 'import { initI18n } from "./core/i18n.js' in frontend
     assert "initI18n();" in frontend
     assert 'const DEFAULT_LANGUAGE = "en";' in i18n
