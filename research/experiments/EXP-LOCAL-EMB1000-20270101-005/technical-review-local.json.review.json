@@ -1,0 +1,8 @@
+{
+  "artifact_path": "experiments/EXP-LOCAL-EMB1000-20270101-005/technical-review-local.json",
+  "review_status": "accepted_as_interpretation",
+  "reviewer": "Thomas Heisig",
+  "reviewed_at": "2027-01-02T11:32:54.703336+00:00",
+  "comments": "Express owner decision 'Begrenzte positive Interpretation akzeptieren' at 2027-01-02T11:28:24+00:00; transcribed by AI assistant, not reviewer authorship or external peer review. 12 arms, 12000 ticks, fixed synthetic 6-neuron controller: closed-loop 0.15956979060921073 rad, controller only 0.19943082092845446, shuffled motor 0.3396987422037188, disconnected motor 0.467789770047349. Bounded contribution of correct coupling; no learned control, general embodiment, biological equivalence, independence or EVID claim. Private confirmation record SHA-256 63988a629a97e630741445a23261ea529527ea5b9dcc68b8d63d544ec3e86ee6; no signature. No automatic evidence promotion or publication authorization.",
+  "artifact_content_digest": "436fe6fd8e7dcbf546d05f995d63c95aec4990864014131e642f924f11cc079e"
+}

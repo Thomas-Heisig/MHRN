@@ -1,0 +1,10 @@
+
+Running 5 tests using 1 worker
+
+  ok 1 tests\browser\central-research.spec.js:6:5 ÔÇ║ central Research joins only explicit IDs and separates all review categories (513ms)
+  ok 2 tests\browser\cockpit-experiment-player.spec.js:17:5 ÔÇ║ actual dashboard route selects latest saved experiment and supports bounded read-only playback (2.0s)
+  ok 3 tests\browser\cockpit-runtime.spec.js:5:5 ÔÇ║ cockpit displays real source-bound status fields and rejects unbound samples (181ms)
+  ok 4 tests\browser\local-gate-footer.spec.js:5:5 ÔÇ║ actual footer presents local verified receipt separately from independent CI and handles stale or offline (215ms)
+  ok 5 tests\browser\local-gate-footer.spec.js:41:5 ÔÇ║ runtime advances during hung gate read; HTTP failure, timeout and recovery use independent gate age (8.2s)
+
+  5 passed (12.2s)

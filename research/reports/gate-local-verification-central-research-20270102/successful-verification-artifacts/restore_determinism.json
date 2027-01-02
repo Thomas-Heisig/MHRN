@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "suite": "restore_determinism",
+  "status": "verified",
+  "test_run_head": "e8907f9f14be34ab54aa07b2dcde7f7428d7a740",
+  "tested_commit": "e8907f9f14be34ab54aa07b2dcde7f7428d7a740",
+  "tested_tree_digest": "b1e96196d5296ba8c5fe86bd4e31ed5b225b8b7a926e8530e88c43367283d3b6",
+  "scope": "restore_determinism",
+  "scope_digest": "dfdf1db2c9479f2f95c59ec75edd88863c7ad91babb78a1520c1467e4e543fa6",
+  "timestamp": "2027-01-02T12:30:17+0100",
+  "python": "3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:03:48) [MSC v.1944 64 bit (AMD64)]",
+  "K": 500,
+  "N": 1000,
+  "seed": 42,
+  "config_sha256": "b9dbcba2952663b8f75c839bcf935e66539f35c7ddcc1294f4157f869aae42d4",
+  "pid_C1": 39004,
+  "pid_C2": 17644,
+  "digest_A": "eca7a8b2b81bc9bf3045933bd12113a31204d01355636bfd0e4432f11bed77b7",
+  "digest_B": "eca7a8b2b81bc9bf3045933bd12113a31204d01355636bfd0e4432f11bed77b7",
+  "digest_C": "eca7a8b2b81bc9bf3045933bd12113a31204d01355636bfd0e4432f11bed77b7",
+  "proofs": {
+    "uninterrupted_completed": true,
+    "in_process_restore_completed": true,
+    "fresh_process_restore_completed": true,
+    "A_equals_B": true,
+    "A_equals_C": true,
+    "B_equals_C": true,
+    "fresh_process_is_real": true,
+    "production_restore_path_used": true
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "artifact_path": "experiments/EXP-LOCAL-EMB1000-20270101-006/technical-review-local.json",
+  "review_status": "accepted_as_interpretation",
+  "reviewer": "Thomas Heisig",
+  "reviewed_at": "2027-01-02T11:32:54.708954+00:00",
+  "comments": "Express owner decision 'Begrenzte positive Interpretation akzeptieren' at 2027-01-02T11:30:42+00:00; transcribed by AI assistant, not reviewer authorship or external peer review. 21 arms, 21000 ticks, fixed synthetic 6-neuron controller: batch 1/16/128 same digest and RMSE 0.15956979060921073 rad; physics/sensor 5/15 ms 0.15106162179495106 to 0.15993426656024587. Scoped batch-invariance; no general real-time, CUDA, scaling, biological equivalence, independence or EVID claim. Private confirmation record SHA-256 6e85cdce6105ff4e35b91c6c75fb8c82a661b96d8585757b6c7ebf65907f8e5e; no signature. No automatic evidence promotion or publication authorization.",
+  "artifact_content_digest": "27aa306ecc038b85d96011844f88e8a2ba1730275f432f97243e47f0ddff23d3"
+}
