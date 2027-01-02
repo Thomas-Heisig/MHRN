@@ -1,0 +1,27 @@
+[
+  {
+    "path": "research/generated/verification/restore_determinism.json",
+    "sha256": "4E306BDFC9787B86ECC5C5EAD1A02E36F92FB6F3CA3C5CF69A0067D441FC05E3",
+    "bytes": 1293
+  },
+  {
+    "path": "research/generated/verification/single_listener.json",
+    "sha256": "067650F476B9C2186AD93F368C4A64C146220A6831F8FD11730DF026BDD4D92E",
+    "bytes": 896
+  },
+  {
+    "path": "research/generated/verification/structural_e2e.json",
+    "sha256": "240C5283827E241D6C72C280A38B18DC4F6977C667C8D9E2281DD000E8DCA2BD",
+    "bytes": 1479
+  },
+  {
+    "path": "research/generated/verification/structural_live_loop.json",
+    "sha256": "72A60050096DC51D353B632D5F91887B415E0817CD739AD5AA2721C9F0BB1D58",
+    "bytes": 1038
+  },
+  {
+    "path": "tests/test_baseline.json",
+    "sha256": "011D4B379EB7102723F85AE51C12896B347CE7E4EA51157ED4FCB80A6B6C5C8A",
+    "bytes": 750037
+  }
+]

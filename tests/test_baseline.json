@@ -1,7 +1,7 @@
 {
   "schema_version": 3,
-  "tested_commit": "2f2430c2dca64bb7f54702042571275230512237",
-  "tested_tree_digest": "782c5c69971f54974f5bf9896798e1b73e5f6a393631633516996ef730a2bbec",
+  "tested_commit": "da407c622b50921fe845e028719f728bff5565f8",
+  "tested_tree_digest": "da6954fde8fb012617b37bf32b4cb5bb4b98c059cf84507cfdffd9ee61eb7c9d",
   "tree_digest_paths": [
     "src/",
     "configs/",
@@ -12,20 +12,20 @@
   "tree_digest_excludes": [
     "tests/test_baseline.json"
   ],
-  "timestamp": "2027-01-02T07:03:09.087058+00:00",
+  "timestamp": "2027-01-02T09:12:11.424312+00:00",
   "python": "3.13.14",
   "platform": "Windows-11-10.0.26300-SP0",
   "source_unchanged_during_run": true,
   "full_collection": {
     "status": "passed",
-    "collected": 3082,
+    "collected": 3106,
     "collection_errors": 0
   },
   "full_suite": {
     "command": "python -m pytest tests/ -q -ra -p scripts.baseline_nodeids --junitxml=<temporary-report>",
     "status": "passed",
     "exit_code": 0,
-    "passed": 3007,
+    "passed": 3031,
     "failed": 0,
     "errors": 0,
     "skipped": 75,
@@ -111,14 +111,14 @@
   },
   "node_receipt": {
     "schema_version": 1,
-    "tested_commit": "2f2430c2dca64bb7f54702042571275230512237",
-    "tested_tree_digest": "782c5c69971f54974f5bf9896798e1b73e5f6a393631633516996ef730a2bbec",
-    "scope_digest": "d7802fd339afb521fc74b77e459967eda2f9c41b408941d1d332b91a63696b62",
+    "tested_commit": "da407c622b50921fe845e028719f728bff5565f8",
+    "tested_tree_digest": "da6954fde8fb012617b37bf32b4cb5bb4b98c059cf84507cfdffd9ee61eb7c9d",
+    "scope_digest": "5619c8840eb97de827f651d652834134427c334037dd4eae7c9b810b8ab5c287",
     "clean_input": true,
     "source_unchanged_during_run": true,
     "command": "python -m pytest tests/ -q -ra -p scripts.baseline_nodeids --junitxml=<temporary-report>",
     "selection": "complete tests/; no filters or ignored paths",
-    "junit_sha256": "a80392c83b68ba484ee4d2ccc148f41cf28f7efddf6cab16e077977e5d4271e0",
+    "junit_sha256": "ea24a76a8bea8514ab6148ca07039c2656640d6a1b81cc9bd7aca37398eae866",
     "nodes": [
       {
         "node_id": "tests/test_5d_matched_r2.py::test_exhausted_budget_stops_before_spawning",
@@ -2507,6 +2507,106 @@
       },
       {
         "node_id": "tests/test_d01_topology_transfer_runner.py::test_d01v3_native_raw_recount_binds_topology_and_both_holdouts",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_d01_v10_native_event_gain.py::test_v10_analysis_fail_closed",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_d01_v10_native_event_gain.py::test_v10_native_event_gain_and_feedback",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_d01_v10_native_event_gain.py::test_v10_no_learning_or_persistent_gain",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_d01_v10_native_event_gain.py::test_v10_plan_schedule_and_gain",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_d01_v6_episodic_homeostasis.py::test_v6_analysis_missing_or_failed_seed",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_d01_v6_episodic_homeostasis.py::test_v6_native_window_scaling_and_frozen_scope",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_d01_v6_episodic_homeostasis.py::test_v6_plan_complete_fixed_matrix_and_splits",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_d01_v6_episodic_homeostasis.py::test_v6_yoked_factors_are_replayed_and_fixed_is_inert",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_d01_v7_severe_exposure.py::test_v7_analysis_missing_or_failed_seed",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_d01_v7_severe_exposure.py::test_v7_native_window_scaling_and_frozen_scope",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_d01_v7_severe_exposure.py::test_v7_plan_complete_fixed_matrix_and_splits",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_d01_v7_severe_exposure.py::test_v7_yoked_factors_are_replayed_and_fixed_is_inert",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_d01_v8_availability_normalization.py::test_v8_analysis_fail_closed",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_d01_v8_availability_normalization.py::test_v8_native_transient_gain_and_feedback",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_d01_v8_availability_normalization.py::test_v8_no_learning_or_persistent_gain",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_d01_v8_availability_normalization.py::test_v8_plan_schedule_and_gain",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_d01_v9_observed_spike_buffer.py::test_v9_analysis_fail_closed",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_d01_v9_observed_spike_buffer.py::test_v9_native_observed_spikes_and_feedback",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_d01_v9_observed_spike_buffer.py::test_v9_no_learning_or_persistent_gain",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_d01_v9_observed_spike_buffer.py::test_v9_plan_schedule_and_gain",
         "outcome": "passed",
         "skip_reason": ""
       },
@@ -8587,6 +8687,26 @@
       },
       {
         "node_id": "tests/test_native_plasticity_scope.py::test_scoped_trace_restore_and_corrupted_frozen_edge_rejected",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_native_queued_gain.py::test_default_commit_still_12_ticks",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_native_queued_gain.py::test_native_gain_failed_gate_is_transactional",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_native_queued_gain.py::test_native_gain_observed_future_events_without_replay",
+        "outcome": "passed",
+        "skip_reason": ""
+      },
+      {
+        "node_id": "tests/test_native_queued_gain.py::test_native_gain_reward_after_actual_commitment_preserves_afferent_weights",
         "outcome": "passed",
         "skip_reason": ""
       },
@@ -15532,7 +15652,7 @@
       }
     ]
   },
-  "node_receipt_sha256": "babfbc5f85443ba33e60beb7098461a752fa01e009e91ff3a1cedd106c960956",
+  "node_receipt_sha256": "ad23f5d950912d34970f417b5246f3daaa255fe7dd66fe51f20e82f9f15b8df5",
   "source_files": {
     "src/__init__.py": "d4338ff560ef4f0b3c7ef71a523cb7ed096448286b8643966ec94af43b8ffb6e",
     "src/acceleration/__init__.py": "9d5d763130bcdf7508bcc01ca025dd7f25d3f06501a6a6d4b76f52bb0f4eddf2",
@@ -15896,9 +16016,10 @@
     "src/playground/lut_reference.py": "6daed7e618d5db8784da5cbbbc4e379018e90f66d14b1c5b813db87e8ab1958f",
     "src/playground/meta_learning.py": "8b39208aa794c8b6f6e66ed72bcd50e8eff54865a5c769e30cca90d2ea640fe1",
     "src/playground/models.py": "8325876d3bb4d855eb9cbd304edec117bd315c5574f43c8e19a7029a2f649e64",
-    "src/playground/native_hidden_coincidence.py": "57f7acc67705757dfecfdf5cb9147f6e227040c1a7aa33044de1c66669314fbd",
+    "src/playground/native_hidden_coincidence.py": "50c892ffa1b9417a70b6712114f8167a6a1c7b015defbcac0cf7e3415159040d",
     "src/playground/native_hidden_preview.py": "ba4470a5b31e46b66e4cdcd4b75d438ee646eb82c605ec2163c22021c98f7f64",
     "src/playground/native_hidden_topology.py": "14c2d24898d486d5fd9c4a6255c041d81f1fcb0b77d2b341dd6f815f5fdb37a2",
+    "src/playground/native_queued_gain.py": "25f2045a0b8046462fe3f2c99cfb6d57d5b1d1b77474d023424499e07dbc1d86",
     "src/playground/network_configurator.py": "5b32940689a6253cbfac60a54db0709210ee90dea785de621c4c1221b080f9e6",
     "src/playground/neural_io/__init__.py": "3b974b0856177cc12628634466df634079d1dd50f8b8b1f882e58b272ebf358a",
     "src/playground/neural_io/adapter.py": "387961eebbf986a9aadceacd850e9845dd7a32430c916ee4825313db82b7d919",
@@ -15991,6 +16112,16 @@
     "src/research/d01_topology_calibration_runner.py": "bfcb4433a46b9d0907c0fe914bd9f2a14be2a46a45b493d9ddaaa3a9ab129dbc",
     "src/research/d01_topology_transfer_plan.py": "a48697fb26b36cbaea008abb76febc630ada01d1a2fcfcfcc38b463555bfec37",
     "src/research/d01_topology_transfer_runner.py": "1370f0bd25fe5413b9ef28036058314c39982fe55c99f65df747251906743ab1",
+    "src/research/d01_v10_native_event_gain_plan.py": "6ec017765f16846306676920b8da9899977dd31532dde96e49d67a3f8c659e10",
+    "src/research/d01_v10_native_event_gain_runner.py": "c50d2a7088b5150706712bc7570f58d12261b424c06cc93daa874a4d25f1adfe",
+    "src/research/d01_v6_episodic_homeostasis_plan.py": "422c1148384ee1c28fb4258ea3ed96bcc3d005db76d2c0655b6e646278be0817",
+    "src/research/d01_v6_episodic_homeostasis_runner.py": "3944fd4513fe5e3dca36d2ca4abb1a099db9fb761b407a5bba7b7cdbe88a42fa",
+    "src/research/d01_v7_severe_exposure_plan.py": "ec1f5342426b67f285e0756d108ce22644e2ffdc15e94886bd2a041bb992a328",
+    "src/research/d01_v7_severe_exposure_runner.py": "925748eccd70b7052f69aea760f6261c79f629a1c715aada09371511f1e3a26d",
+    "src/research/d01_v8_availability_normalization_plan.py": "3039721d5301c524d14eb7763d40da166c5743fc00fe4b63ae8d3d9901c23c91",
+    "src/research/d01_v8_availability_normalization_runner.py": "7032526eb2a3f09658ac98de314713bea77f3c1df76dff0f3abc1a96aca166c9",
+    "src/research/d01_v9_observed_spike_buffer_plan.py": "10d7ad22f47ad0ed2e5833a77183f1e7a45f2d9c8fcbc8064f44a90b56cc2f34",
+    "src/research/d01_v9_observed_spike_buffer_runner.py": "e888882d2fa1d8daadf0e459d6c4b56f68503fdb198dda24370f716d0581a197",
     "src/research/d03_gain_diagnostic.py": "d5ae2bf333f1158a1203196da6b8c59ef67b4d4db3ede80b7c86ca95c54530d9",
     "src/research/data_v2.py": "3a8fcc42fe1f7649f2611bf240c690fd52436a3b7195d1dd0ca9e727bb298131",
     "src/research/embodied_candidate.py": "a1d0f319f235499a2e607071636ddcd091995bebedd6f99724f37ff6aeb8f527",
@@ -16235,7 +16366,7 @@
     "tests/test_ci_smoke.py": "faaf7c9c526a7540cf22d6ba585c75f46b78288111f944da0c2863600ffb2f42",
     "tests/test_clean_template_export.py": "1f2f93fcf21760d028df14f5db3f8785f2bd6f9be0e61a8059279e595a2cd529",
     "tests/test_cognition_operational_experiments.py": "49463303e7f0ace534b1344c34e232823532609fd0fffc4e741d8f7d3578f765",
-    "tests/test_cognition_program.py": "1e14931e973138532877feafbe09e1f4444e0fca43ade0e359115c245aebb464",
+    "tests/test_cognition_program.py": "53717a1198ee4a4346570fd3d3dc083fbfa7d6fa07bcecadce6ea9bea3e5e8b0",
     "tests/test_compaction.py": "fb5268afc66d46c1c957384d71529bf415dd2fe606d90157db2113c979c21855",
     "tests/test_connectome_backlog_contract.py": "0091982628f7e25a3146ac20be1aba1e6ae0606a689ba41af12ff6f1ae856df6",
     "tests/test_connectome_candidate_adapters.py": "e589d4b1b7340dd93db88939a443673d87531ae2ba389a414fd4e1110e602792",
@@ -16266,6 +16397,11 @@
     "tests/test_d01_topology_calibration_runner.py": "4484e74a27c997116ee904027bb4b9e9b955c3bc469459a19773649cbe0323f7",
     "tests/test_d01_topology_transfer_plan.py": "980b226ee4e575ddb63d317be58323dc6455901dba4503701554e477669df250",
     "tests/test_d01_topology_transfer_runner.py": "ddf60c86047eb0622f13f74881aac2b587059d28b3cb1da9b114bf7920b5a13f",
+    "tests/test_d01_v10_native_event_gain.py": "c79b8f38e29727ac78b2844fa6c7a2a399ac96fcd3693060f440708aafeb5170",
+    "tests/test_d01_v6_episodic_homeostasis.py": "c8fd4fb19485fbca4c6f4c5c0e3027764f3b4638eca0ee16fe914c15d8f44133",
+    "tests/test_d01_v7_severe_exposure.py": "a97e1eb6e05b970d72d027b59ac0e481b8f19c901f72991ef6be3d7fb24b53b9",
+    "tests/test_d01_v8_availability_normalization.py": "df025ea534678af586ddd5dd2a6566a8e06f1ac3c41998997ea965673563185c",
+    "tests/test_d01_v9_observed_spike_buffer.py": "079a5df972a22d6c5484c586b3936f63d331d45d3e1bf7d866de6b427d07d060",
     "tests/test_d03_gain_diagnostic.py": "bec7bfbe85f8db282a027a10e87941a385b93d72668e95a5ff0adc514a1a723b",
     "tests/test_dashboard.py": "ba9ee183a4433c90b4c1d72f4ad02fceae0a45b1a012f67a84b9e01f1b1041f3",
     "tests/test_dashboard_acceleration_frontend.py": "1e3a3582edf7d710755878e966b41223e12cf335d740f767a0f7a28c355dffa1",
@@ -16403,6 +16539,7 @@
     "tests/test_native_hidden_topology.py": "404352ef0dc89d41b978e10b49e2a3f6aca29b790d27b0b92911f9d9ec58d879",
     "tests/test_native_logic_gate.py": "bcb211710370f7b939ef63dafc18695bb805ac69437859947ffdc7493ba2713c",
     "tests/test_native_plasticity_scope.py": "ff24d43b6f972274ce2f6d5c71a1e8edb9608f5d89f03510c15d75e2ee69b159",
+    "tests/test_native_queued_gain.py": "6d3f4fb3f3b15942d7153bc9682fee12ef0410a81e7ecee84785ad4c8b4fd49f",
     "tests/test_network.py": "cdfdfea506e9bafd435d3c4c3994204729ec2b7b488c60724846fea7fd71e98f",
     "tests/test_network_configurator.py": "670188d34da814039ffdd1fbda383cdd38d353627cc9d1fc9811b34e1a390338",
     "tests/test_network_hooks.py": "4b0cf1a48aa676fe1711fdf25050623b0305cafe9a6d5be6cfa186a081ed5a90",

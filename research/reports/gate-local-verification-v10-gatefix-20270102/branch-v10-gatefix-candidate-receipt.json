@@ -1,0 +1,49 @@
+{
+  "classification": "LOCAL_ENGINEERING_NOT_RELEASE",
+  "failed_original_junit_sha256": "b30a2bec6aa67c716c5ac9b46f16eae878e3963a58c40ed2cd7a6894731b6b4c",
+  "candidates": {
+    "research": {
+      "base": "aacf5ae6a905e183e6bc18bfadd1d64cdb23cebe",
+      "head": "da407c622b50921fe845e028719f728bff5565f8",
+      "changed_paths": {
+        "tests/test_cognition_program.py": "53717a1198ee4a4346570fd3d3dc083fbfa7d6fa07bcecadce6ea9bea3e5e8b0"
+      },
+      "junit_sha256": "ea24a76a8bea8514ab6148ca07039c2656640d6a1b81cc9bd7aca37398eae866",
+      "tests": {
+        "tests": 3106,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 75
+      }
+    },
+    "develop": {
+      "base": "cd6ff2add5c205d2649c0d31b2ed6efcfd057efb",
+      "head": "9a74028d0a7de1d0f612abcfb768bc8f096214b3",
+      "changed_paths": {
+        "tests/test_cognition_program.py": "53717a1198ee4a4346570fd3d3dc083fbfa7d6fa07bcecadce6ea9bea3e5e8b0"
+      },
+      "junit_sha256": "09cb40ad82620af2dcf3c1b3de4f1a4e7c3da9efff2a76d635fd215a6885931a",
+      "tests": {
+        "tests": 3106,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 75
+      }
+    },
+    "main": {
+      "base": "242fd5edb27d65ccc12438d2bfcae46e07f7d88d",
+      "head": "094579fc696fc6111c9d8854533e7028b4d82c30",
+      "changed_paths": {
+        "tests/test_cognition_program.py": "53717a1198ee4a4346570fd3d3dc083fbfa7d6fa07bcecadce6ea9bea3e5e8b0"
+      },
+      "junit_sha256": "96621ca8907b770206e79d5a852b74732891010c67932029f6835c01ce98218b",
+      "tests": {
+        "tests": 3106,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 75
+      }
+    }
+  },
+  "all_finished": true
+}

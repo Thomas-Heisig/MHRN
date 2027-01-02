@@ -1,0 +1,298 @@
+{
+  ".gitattributes": {
+    "bytes": 8,
+    "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+  },
+  "REPORT.md": {
+    "bytes": 819,
+    "sha256": "0c97091c21ecac89a03db0eeed987f11088a6bddfc5a4a20c8de1e056b257848"
+  },
+  "branch-v10-gatefix-candidate-receipt.json": {
+    "bytes": 1715,
+    "sha256": "961d19f973a2fe9f280a7ca69c17a32b116c3f3f1a74850a31bab3b6d502fe90"
+  },
+  "branch-v10-gatefix-queue.jsonl": {
+    "bytes": 7351,
+    "sha256": "444f6db0b04b1df5640a87595bbcc544d83e2bb833f6c84b000553e0ab6d5235"
+  },
+  "failed-before-correction/generated/archive-index.json": {
+    "bytes": 896,
+    "sha256": "88293d6feb922a1105f100cb749ad044eff851fde60b49280dc29e69cebe3f10"
+  },
+  "failed-before-correction/generated/restore_determinism.json": {
+    "bytes": 1293,
+    "sha256": "4e306bdfc9787b86ecc5c5ead1a02e36f92fb6f3ca3c5cf69a0067d441fc05e3"
+  },
+  "failed-before-correction/generated/single_listener.json": {
+    "bytes": 896,
+    "sha256": "067650f476b9c2186ad93f368c4a64c146220a6831f8fd11730df026bdd4d92e"
+  },
+  "failed-before-correction/generated/structural_e2e.json": {
+    "bytes": 1479,
+    "sha256": "240c5283827e241d6c72c280a38b18dc4f6977c667c8d9e2281dd000e8dca2bd"
+  },
+  "failed-before-correction/generated/structural_live_loop.json": {
+    "bytes": 1038,
+    "sha256": "72a60050096dc51d353b632d5f91887b415e0817cd739ad5aa2721c9f0bb1d58"
+  },
+  "failed-before-correction/generated/test_baseline.json": {
+    "bytes": 750037,
+    "sha256": "011d4b379eb7102723f85ae51c12896b347ce7e4ea51157ed4fcb80a6b6c5c8a"
+  },
+  "failed-before-correction/v10-research-aacf5ae6.err.log": {
+    "bytes": 2,
+    "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+  },
+  "failed-before-correction/v10-research-aacf5ae6.junit.xml": {
+    "bytes": 958641,
+    "sha256": "b30a2bec6aa67c716c5ac9b46f16eae878e3963a58c40ed2cd7a6894731b6b4c"
+  },
+  "failed-before-correction/v10-research-aacf5ae6.out.log": {
+    "bytes": 9477,
+    "sha256": "2204ba8e380c679801d2a41158fda6f596bf5e5a30c459d53bf3521b43f912a9"
+  },
+  "gate-status-da407c62.json": {
+    "bytes": 172813,
+    "sha256": "f4629b816aa8da6b7a73ac3dd9d365844b694e9ba59eec010178538fce175d68"
+  },
+  "local-gate-a-nodes-da407c62.json": {
+    "bytes": 11964,
+    "sha256": "5a9ed53df02f6b18ca2f864246f12d044dca447b7dcdd3e958715be913bc628a"
+  },
+  "successful-verification-artifacts/determinism_infrastructure.json": {
+    "bytes": 1515,
+    "sha256": "24d4bd7b136009705a174471b5657f2af20ee8241447a392623d2fe63d63e8d9"
+  },
+  "successful-verification-artifacts/restore_determinism.json": {
+    "bytes": 1293,
+    "sha256": "8613a8b134ab4a1bc714068dcb1c3cfc6f5a5316a0ba343de5cfdd39e2d6df64"
+  },
+  "successful-verification-artifacts/single_listener.json": {
+    "bytes": 896,
+    "sha256": "0b06fa8d8ad9d37556966623222fdf8c0729ec13423ecc4bfcc380073aa5585b"
+  },
+  "successful-verification-artifacts/structural_e2e.json": {
+    "bytes": 1479,
+    "sha256": "e85f5229ee69d89e05846004adf53ce099e269446166b172093894c3380c31bd"
+  },
+  "successful-verification-artifacts/structural_live_loop.json": {
+    "bytes": 1038,
+    "sha256": "b95cfc2f77bad8b83b3308d7faa90a3a3dc40e1fcc31960c8d9b507f41018653"
+  },
+  "successful-verification-artifacts/test_baseline.json": {
+    "bytes": 750037,
+    "sha256": "b0b4426cdf53b9fe67abdf7d14b5b3915890abea586cbdfa3308f4fe4f15fe89"
+  },
+  "v10-gatefix-connectome-integrity-da407c62.err.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "v10-gatefix-connectome-integrity-da407c62.out.log": {
+    "bytes": 692,
+    "sha256": "7aeb27ba7570495310db363a22f5d42120e693d51237ba4c8b9c6df57e3f0d48"
+  },
+  "v10-gatefix-determinism-da407c62.err.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "v10-gatefix-determinism-da407c62.out.log": {
+    "bytes": 1093,
+    "sha256": "0342828f19fa08a75c47e6a7a6b81b09eadfa20604feae7a40823d706b453026"
+  },
+  "v10-gatefix-develop-9a74028d-black.err.log": {
+    "bytes": 61,
+    "sha256": "67192ec8c4c374aee7d5e549d6691573df025270db4c610928778f32f629d536"
+  },
+  "v10-gatefix-develop-9a74028d-black.out.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "v10-gatefix-develop-9a74028d-governance.err.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "v10-gatefix-develop-9a74028d-governance.out.log": {
+    "bytes": 335,
+    "sha256": "fec2d190892c2fcce202ab1c74329f0675bb05c915c08a6f606a130452b3598d"
+  },
+  "v10-gatefix-develop-9a74028d-mypy.err.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "v10-gatefix-develop-9a74028d-mypy.out.log": {
+    "bytes": 46,
+    "sha256": "b994c2ed6f31970f4f7d999c2a799561a8b65be78095f4288113fcf4cd639ca2"
+  },
+  "v10-gatefix-develop-9a74028d-publication.err.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "v10-gatefix-develop-9a74028d-publication.out.log": {
+    "bytes": 194,
+    "sha256": "1da1450fb90776e4ccf7afc0476829585d757a02329c253a85771a6b4ec61586"
+  },
+  "v10-gatefix-develop-9a74028d-pyright.err.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "v10-gatefix-develop-9a74028d-pyright.out.log": {
+    "bytes": 37,
+    "sha256": "6d88a1b220adb7a3d62092b6e38431f0b3fe8babe9864fab90e5849766260332"
+  },
+  "v10-gatefix-develop-9a74028d-ruff.err.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "v10-gatefix-develop-9a74028d-ruff.out.log": {
+    "bytes": 19,
+    "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+  },
+  "v10-gatefix-develop-9a74028d.err.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "v10-gatefix-develop-9a74028d.junit.xml": {
+    "bytes": 435406,
+    "sha256": "09cb40ad82620af2dcf3c1b3de4f1a4e7c3da9efff2a76d635fd215a6885931a"
+  },
+  "v10-gatefix-develop-9a74028d.out.log": {
+    "bytes": 8434,
+    "sha256": "e390d919c892f01afc7298ca113dcc0a2cbb079f838a1a98c306934174a066df"
+  },
+  "v10-gatefix-doc-consistency-da407c62.err.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "v10-gatefix-doc-consistency-da407c62.out.log": {
+    "bytes": 42,
+    "sha256": "ed64f5ed61c62b20842e4a7997253aef11b891d83e379e512253afd1f46c11f6"
+  },
+  "v10-gatefix-main-094579fc-black.err.log": {
+    "bytes": 61,
+    "sha256": "67192ec8c4c374aee7d5e549d6691573df025270db4c610928778f32f629d536"
+  },
+  "v10-gatefix-main-094579fc-black.out.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "v10-gatefix-main-094579fc-governance.err.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "v10-gatefix-main-094579fc-governance.out.log": {
+    "bytes": 331,
+    "sha256": "61158ee065b68152b1bdb9c71a6189803462be2bdd02695eea67f7010b5748f1"
+  },
+  "v10-gatefix-main-094579fc-mypy.err.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "v10-gatefix-main-094579fc-mypy.out.log": {
+    "bytes": 46,
+    "sha256": "b994c2ed6f31970f4f7d999c2a799561a8b65be78095f4288113fcf4cd639ca2"
+  },
+  "v10-gatefix-main-094579fc-publication.err.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "v10-gatefix-main-094579fc-publication.out.log": {
+    "bytes": 194,
+    "sha256": "1da1450fb90776e4ccf7afc0476829585d757a02329c253a85771a6b4ec61586"
+  },
+  "v10-gatefix-main-094579fc-pyright.err.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "v10-gatefix-main-094579fc-pyright.out.log": {
+    "bytes": 37,
+    "sha256": "6d88a1b220adb7a3d62092b6e38431f0b3fe8babe9864fab90e5849766260332"
+  },
+  "v10-gatefix-main-094579fc-ruff.err.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "v10-gatefix-main-094579fc-ruff.out.log": {
+    "bytes": 19,
+    "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+  },
+  "v10-gatefix-main-094579fc.err.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "v10-gatefix-main-094579fc.junit.xml": {
+    "bytes": 435783,
+    "sha256": "96621ca8907b770206e79d5a852b74732891010c67932029f6835c01ce98218b"
+  },
+  "v10-gatefix-main-094579fc.out.log": {
+    "bytes": 8434,
+    "sha256": "1253e1022a696398c170b5e8be24eca02bd99d4cc1f02ecff72082c1e7006400"
+  },
+  "v10-gatefix-research-da407c62-black.err.log": {
+    "bytes": 61,
+    "sha256": "67192ec8c4c374aee7d5e549d6691573df025270db4c610928778f32f629d536"
+  },
+  "v10-gatefix-research-da407c62-black.out.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "v10-gatefix-research-da407c62-governance.err.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "v10-gatefix-research-da407c62-governance.out.log": {
+    "bytes": 338,
+    "sha256": "de600b61daa66e7db1343077c72811f6278714066e7bb9bd0fee02ce5c29142e"
+  },
+  "v10-gatefix-research-da407c62-mypy.err.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "v10-gatefix-research-da407c62-mypy.out.log": {
+    "bytes": 46,
+    "sha256": "b994c2ed6f31970f4f7d999c2a799561a8b65be78095f4288113fcf4cd639ca2"
+  },
+  "v10-gatefix-research-da407c62-publication.err.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "v10-gatefix-research-da407c62-publication.out.log": {
+    "bytes": 194,
+    "sha256": "6813f91d99d26107b12776a1cca87c357bcf88228b05110766711702602cac4e"
+  },
+  "v10-gatefix-research-da407c62-pyright.err.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "v10-gatefix-research-da407c62-pyright.out.log": {
+    "bytes": 37,
+    "sha256": "6d88a1b220adb7a3d62092b6e38431f0b3fe8babe9864fab90e5849766260332"
+  },
+  "v10-gatefix-research-da407c62-ruff.err.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "v10-gatefix-research-da407c62-ruff.out.log": {
+    "bytes": 19,
+    "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+  },
+  "v10-gatefix-research-da407c62.err.log": {
+    "bytes": 2,
+    "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+  },
+  "v10-gatefix-research-da407c62.junit.xml": {
+    "bytes": 957808,
+    "sha256": "ea24a76a8bea8514ab6148ca07039c2656640d6a1b81cc9bd7aca37398eae866"
+  },
+  "v10-gatefix-research-da407c62.out.log": {
+    "bytes": 8507,
+    "sha256": "490e9b24c353b14ec70317ef3ac2a9509b80b25138d8ac4a8b41ee7c15147fee"
+  },
+  "v10-gatefix-scientific-maturity-da407c62.err.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "v10-gatefix-scientific-maturity-da407c62.out.log": {
+    "bytes": 149,
+    "sha256": "0d9744792afd10ca91454fcc630366abd9953861df6f7fb37d7adefb985a589f"
+  }
+}

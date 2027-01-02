@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "suite": "structural_e2e",
+  "status": "verified",
+  "timestamp": "2027-01-02T10:11:58.981395",
+  "python_version": "3.13.14",
+  "test_run_head": "da407c622b50921fe845e028719f728bff5565f8",
+  "tested_commit": "da407c622b50921fe845e028719f728bff5565f8",
+  "tested_tree_digest": "da6954fde8fb012617b37bf32b4cb5bb4b98c059cf84507cfdffd9ee61eb7c9d",
+  "scope": "structural_e2e",
+  "scope_digest": "660065a2a036e203de768d553e169adca8b9511683ab9d65c18ff2ae6a8958b0",
+  "test_command": "python -m pytest tests/test_structural_e2e.py -q",
+  "proofs": {
+    "test_proof_01_coordinator_instantiated": true,
+    "test_proof_02_plasticity_engine_instantiated": true,
+    "test_proof_03_bridge_identity": true,
+    "test_proof_04_real_signal_proposal": true,
+    "test_proof_05_proposal_no_mutation": true,
+    "test_proof_06_reject_no_mutation": true,
+    "test_proof_07_approve_exactly_one_mutation": true,
+    "test_proof_08_exactly_one_change_record": true,
+    "test_proof_09_undo_restores_topology": true,
+    "test_proof_10_restart_replay_identity": true,
+    "test_complete_canonical_e2e": true
+  },
+  "topology_digest_before": "2d92c14cc2809bc873f4ee3338ee744b03d59cb991cc5ddabaa9f3ba998124a7",
+  "topology_digest_after_mutation": "94851a89638fb557a95d04f60b569157a25366c5273539085fe4ec3f03990c64",
+  "topology_digest_after_undo": "2d92c14cc2809bc873f4ee3338ee744b03d59cb991cc5ddabaa9f3ba998124a7",
+  "journal_record_count": 1
+}

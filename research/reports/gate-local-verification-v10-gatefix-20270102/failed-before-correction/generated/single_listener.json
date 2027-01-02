@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "suite": "single_listener",
+  "status": "verified",
+  "timestamp": "2027-01-02T10:01:10.664473",
+  "python_version": "3.13.14",
+  "test_run_head": "aacf5ae6a905e183e6bc18bfadd1d64cdb23cebe",
+  "tested_commit": "aacf5ae6a905e183e6bc18bfadd1d64cdb23cebe",
+  "tested_tree_digest": "ce88d86c791ccae1ef2a84b0b9ebee8198e07053dc94ca2e34c20e5a23c10b46",
+  "scope": "runtime_integration",
+  "scope_digest": "50ed874a47155c6fdb17f70010596a11c37a0336249808c982b9cefbdad6f857",
+  "test_command": "python -m pytest tests/test_single_listener.py -q",
+  "proofs": {
+    "port_initially_free_or_explicitly_rejected": true,
+    "brain5d_process_started": true,
+    "listener_pid_matches_process_pid": true,
+    "exactly_one_listener_socket": true,
+    "no_other_listener_pid": true,
+    "healthz_reachable": true,
+    "process_alive_during_verification": true
+  }
+}
