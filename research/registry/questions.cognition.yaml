@@ -338,14 +338,13 @@
   hypotheses:
   - H-EPI-101-A
   evidence: []
-  status: open
+  status: in_progress
   answer:
-    current: null
-    confidence: none
-    limitations: A completeness check cannot authenticate external people or establish
-      the underlying scientific claim
+    current: 'Die Trennung funktioniert für geprüfte technische Schranken: Kandidaten können sich nicht selbst akzeptieren; fehlerhafte Quellenbindung, fehlendes Review oder manipulierte öffentliche Metadaten werden abgewiesen. Externe Replikation bleibt ausdrücklich offen.'
+    confidence: low
+    limitations: 'Nur exakte Engineering-Fixtures, keine kausale Studie zirkulärer Freigabe und keine Authentifikation externer Prüfer. 19 historische EVID, davon 16 ohne explizites Review, bleiben ein eigener Altbestand; elf neue DATA-Kandidaten ohne automatische Promotion. Keine EVID für diese Hypothese. Quellen: research/reports/rq-governance-boundaries-20270102/ANSWER-SOURCES.json.'
   created: '2026-09-07'
-  updated: '2026-09-07'
+  updated: '2027-01-02'
 - id: RQ-EPI-102
   domain: Critical methodology
   question: Welche Kritikpunkte sind belegt, theorieabhängig, normativ oder rhetorisch,
@@ -377,14 +376,13 @@
   hypotheses:
   - H-WEL-101-A
   evidence: []
-  status: open
+  status: in_progress
   answer:
-    current: null
-    confidence: none
-    limitations: This revision tests launch boundaries, not a complete live-process
-      safe-state controller
+    current: 'Teilweise technisch: HOLD, REVIEW_REQUIRED, unbekannter Zustand sowie fehlende oder fehlerhafte installierte Ethik-Konfiguration blockieren neue Starts; generischer Fallback für die Welfare-Frage und ungeprüfte EVID-Promotion werden abgewiesen.'
+    confidence: low
+    limitations: 'Geprüfte Start- und Freigabegrenzen, kein Beweis der sicheren Pause, Isolation oder des Stopps eines bereits aktiven lernenden Prozesses. Kein Welfare-Experiment, keine Aussage über Empfindungsfähigkeit oder allgemeine Sicherheit. Keine DATA/EVID. Quellen: research/reports/rq-governance-boundaries-20270102/ANSWER-SOURCES.json.'
   created: '2026-09-07'
-  updated: '2026-09-07'
+  updated: '2027-01-02'
 - id: RQ-WEL-102
   domain: AI welfare under uncertainty
   question: Welche verhältnismäßigen Schutzmaßnahmen sind bei mehrdeutigen Empfindungsindikatoren

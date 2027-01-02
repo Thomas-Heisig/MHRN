@@ -1,0 +1,187 @@
+{
+  "kind": "SOURCE_BOUND_ENGINEERING_VERIFICATION_NOT_SCIENTIFIC_DATA",
+  "tested_commit": "2f2430c2dca64bb7f54702042571275230512237",
+  "archive_commit": "11a9c184ea268892d1da3af0b126887fdbc4dbd1",
+  "junit_path": "research/reports/gate-local-verification-hom23-20270102/hom23-research-2f2430c2.junit.xml",
+  "junit_sha256": "a80392c83b68ba484ee4d2ccc148f41cf28f7efddf6cab16e077977e5d4271e0",
+  "modules": {
+    "test_cognition_program": {
+      "source_path": "tests/test_cognition_program.py",
+      "source_git_blob_sha256": "1e14931e973138532877feafbe09e1f4444e0fca43ade0e359115c245aebb464",
+      "node_counts": {
+        "passed": 21
+      },
+      "nodes": [
+        {
+          "node": "tests.test_cognition_program::test_no_generic_fallback[RQ-CNS-105-runtime_ticks_v1]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_cognition_program::test_no_generic_fallback[RQ-CNS-102-science_all_v1]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_cognition_program::test_no_generic_fallback[RQ-WEL-101-science_suite_v1]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_cognition_program::test_no_generic_fallback[RQ-EPI-101-runtime_ticks_v1]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_cognition_program::test_no_generic_fallback[RQ-SNN-001-cog_cns_105_v1]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_cognition_program::test_hold_blocks_legacy_new_launch[HOLD]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_cognition_program::test_hold_blocks_legacy_new_launch[REVIEW_REQUIRED]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_cognition_program::test_hold_blocks_legacy_new_launch[unknown]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_cognition_program::test_legacy_without_program_still_available",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_cognition_program::test_promotion_guard",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_cognition_program::test_candidate_never_accepts_or_authenticates",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_cognition_program::test_candidate_malformed_field_cannot_pass[source_commit]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_cognition_program::test_candidate_malformed_field_cannot_pass[raw_artifacts]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_cognition_program::test_candidate_malformed_field_cannot_pass[measurement_validity]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_cognition_program::test_candidate_malformed_field_cannot_pass[human_review]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_cognition_program::test_candidate_malformed_field_cannot_pass[limitations]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_cognition_program::test_candidate_cannot_self_accept",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_cognition_program::test_missing_installed_ethics_state_fails_closed",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_cognition_program::test_malformed_ethics_state_fails_closed",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_cognition_program::test_evidence_entrypoints_block_before_any_write[evaluate_experiment]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_cognition_program::test_evidence_entrypoints_block_before_any_write[promote_validated_experiment]",
+          "status": "passed"
+        }
+      ]
+    },
+    "test_experiment_validity": {
+      "source_path": "tests/test_experiment_validity.py",
+      "source_git_blob_sha256": "2b56f4760c674568b66ea0c6710999897b12a78ffdf39442afc204f32f4ad1d9",
+      "node_counts": {
+        "passed": 7
+      },
+      "nodes": [
+        {
+          "node": "tests.test_experiment_validity.TestEvidenceRejection::test_failed_rejected",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_experiment_validity.TestEvidenceRejection::test_invalid_rejected",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_experiment_validity.TestEvidenceRejection::test_ai_influenced_run_requires_registered_treatment",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_experiment_validity.TestEvidenceRejection::test_dirty_worktree_rejected",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_experiment_validity.TestEvidenceRejection::test_evidence_engine_raises_for_invalid",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_experiment_validity.TestEvidenceRejection::test_validated_promotion_requires_review_and_source_freeze",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_experiment_validity.TestEvidenceRejection::test_validated_promotion_rejects_mismatched_source_freeze",
+          "status": "passed"
+        }
+      ]
+    },
+    "test_external_review_integration": {
+      "source_path": "tests/test_external_review_integration.py",
+      "source_git_blob_sha256": "877462fc7096a31dd1bf827d4460c558a3e96fa2f3e161388315dac95ddcacb8",
+      "node_counts": {
+        "passed": 6
+      },
+      "nodes": [
+        {
+          "node": "tests.test_external_review_integration::test_public_metadata_cannot_grant_review_or_ethics_authority[automatic_evidence_promotion-True]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_external_review_integration::test_public_metadata_cannot_grant_review_or_ethics_authority[external_ethics_approval-approved]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_external_review_integration::test_public_metadata_cannot_grant_review_or_ethics_authority[human_review_status-completed]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_external_review_integration::test_public_metadata_cannot_grant_review_or_ethics_authority[schema_version-99]",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_external_review_integration::test_instrument_drift_fails_closed",
+          "status": "passed"
+        },
+        {
+          "node": "tests.test_external_review_integration::test_review_readiness_api_is_read_only",
+          "status": "passed"
+        }
+      ]
+    },
+    "test_external_evidence_gate": {
+      "source_path": "tests/test_external_evidence_gate.py",
+      "source_git_blob_sha256": "48c329f91ee1bca4e41529dee1c5c04906e3ab77ba14fdfc8e67f8fffa09d573",
+      "node_counts": {
+        "passed": 1
+      },
+      "nodes": [
+        {
+          "node": "tests.test_external_evidence_gate::test_external_evidence_gate_remains_not_complete",
+          "status": "passed"
+        }
+      ]
+    }
+  },
+  "scientific_evidence": false,
+  "external_replication": false
+}

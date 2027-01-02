@@ -1901,6 +1901,15 @@
       "citation": "cite_exact_original_plan_and_checked_sources",
       "evidence_role": "working_roadmap_not_evidence",
       "rationale": "V7 update with partial robustness and bounded engineering answers; no global release readiness."
+    },
+    "research/reports/rq-governance-boundaries-20270102": {
+      "kind": "research_question_answer_synthesis",
+      "status": "current_wip",
+      "authority": "source_bound_local_engineering_verification",
+      "mutability": "append_only_reviews_and_source_bound_updates",
+      "citation": "cite_exact_original_source_hashes_and_predeclared_limits",
+      "evidence_role": "working_answers_not_new_evidence",
+      "rationale": "Three bounded engineering and descriptive governance answers; eleven earlier engineering answers preserved. No causal or live safety claims, no EVID."
     }
   }
 }

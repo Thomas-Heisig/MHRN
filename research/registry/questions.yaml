@@ -549,15 +549,13 @@
   hypotheses:
   - H-EPIST-002-A
   evidence: []
-  status: open
+  status: in_progress
   answer:
-    current: null
-    confidence: none
-    limitations: Die historischen Korrekturfaelle motivieren das Design, sind aber
-      keine konfirmatorische Evidenz fuer einen kausalen Governance-Nutzen. Das Vergleichsprotokoll
-      ist noch nicht praeregistriert oder autorisiert.
+    current: 'Ein technischer und deskriptiver Zwischenbefund: Quellen-, Review- und Freeze-Kontrollen weisen ungültige oder nicht autorisierte Freigaben ab. Am 02.01. bleiben 19 historische EVID unverändert, EVID17 zurückgezogen und elf neue Kandidaten getrennt.'
+    confidence: low
+    limitations: 'Keine prospektive randomisierte Vergleichsstudie zur Häufigkeit epistemischer Fehlklassifikation; keine kausale Wirksamkeit des Governance-Systems oder externe Validierung. Die elf neuen Kandidaten besitzen keine neue menschliche Review-Entscheidung. Kein neuer EVID. Quellen: research/reports/rq-governance-boundaries-20270102/ANSWER-SOURCES.json.'
   created: '2026-09-19'
-  updated: '2026-09-19'
+  updated: '2027-01-02'
 - id: RQ-AIR-001
   domain: AI-Assisted Research
   question: Kann ein LLM-basierter Scientific Research Assistant methodische Fehler
