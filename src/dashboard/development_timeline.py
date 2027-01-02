@@ -1169,6 +1169,7 @@ def _claim_coverage(repo_root: Path, registry: ResearchRegistry) -> ClaimCoverag
         "basis": "registry-recorded valid linked EVID, not new verification or claim success",
     }
 
+
 def build_development_timeline(
     repo_root: Path,
     *,

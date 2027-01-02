@@ -198,7 +198,9 @@ def test_development_timeline_api_is_read_only_and_reachable() -> None:
         thread.join(timeout=5)
 
 
-def test_claim_coverage_excludes_unlinked_retired_and_mismatched(tmp_path: Path) -> None:
+def test_claim_coverage_excludes_unlinked_retired_and_mismatched(
+    tmp_path: Path,
+) -> None:
     from src.dashboard.development_timeline import _claim_coverage
     from src.research.registry import Claim, ResearchRegistry
 
@@ -208,21 +210,49 @@ def test_claim_coverage_excludes_unlinked_retired_and_mismatched(tmp_path: Path)
     registry = ResearchRegistry(registry_dir)
     registry.claims = {
         "A": Claim(
-            {"id": "A", "claim": "first", "research_question": "RQ-A",
-             "hypothesis": "H-A", "evidence": ["EVID-1", "EVID-2", "EVID-3"]}
+            {
+                "id": "A",
+                "claim": "first",
+                "research_question": "RQ-A",
+                "hypothesis": "H-A",
+                "evidence": ["EVID-1", "EVID-2", "EVID-3"],
+            }
         ),
         "B": Claim(
-            {"id": "B", "claim": "second", "research_question": "RQ-B",
-             "hypothesis": "H-B", "evidence": []}
+            {
+                "id": "B",
+                "claim": "second",
+                "research_question": "RQ-B",
+                "hypothesis": "H-B",
+                "evidence": [],
+            }
         ),
     }
-    for eid, cid in [("EVID-1", "A"), ("EVID-2", "A"), ("EVID-3", "B"), ("EVID-4", "B")]:
-        (evidence_dir / f"{eid}.json").write_text(json.dumps({
-            "evidence_id": eid, "claim_id": cid, "experiment_validity": {"valid": True},
-            "status": "refutes", "evidence_mode": "stochastic_experiment",
-            "verification": {"independent_authorship_replication": eid != "EVID-1"},
-        }), encoding="utf-8")
-    (evidence_dir / "retired_ids.json").write_text(json.dumps({"retired_evidence_ids": [{"evidence_id": "EVID-2"}]}), encoding="utf-8")
+    for eid, cid in [
+        ("EVID-1", "A"),
+        ("EVID-2", "A"),
+        ("EVID-3", "B"),
+        ("EVID-4", "B"),
+    ]:
+        (evidence_dir / f"{eid}.json").write_text(
+            json.dumps(
+                {
+                    "evidence_id": eid,
+                    "claim_id": cid,
+                    "experiment_validity": {"valid": True},
+                    "status": "refutes",
+                    "evidence_mode": "stochastic_experiment",
+                    "verification": {
+                        "independent_authorship_replication": eid != "EVID-1"
+                    },
+                }
+            ),
+            encoding="utf-8",
+        )
+    (evidence_dir / "retired_ids.json").write_text(
+        json.dumps({"retired_evidence_ids": [{"evidence_id": "EVID-2"}]}),
+        encoding="utf-8",
+    )
     coverage = _claim_coverage(tmp_path, registry)
     assert coverage["registered_claims"] == 2
     assert coverage["claims_with_linked_evid"] == 1
