@@ -1,0 +1,47 @@
+{
+  "automatic_evid_promotion": false,
+  "canonical_experiment_id": null,
+  "canonical_experiment_review": false,
+  "decision_literal": "Begrenzte negative Interpretation akzeptieren",
+  "decision_source": {
+    "channel": "private owner confirmation",
+    "fingerprint_scope": "Exact private owner record SHA-256; private locators omitted. Not a digital signature.",
+    "original_queue_sha256": "4dd12252f0dbc7840d03aca0c73e420c6bd8efffee4a1e01f22dcae9f06e35e6",
+    "private_original_record_sha256": "fc4234ff22e20a8eade1a2d6dc5cad60812fc3d94cd15b186dc443d0fa520938"
+  },
+  "experiment_id": "EXP-LOCAL-D01V7-SEVERE-EXPOSURE-20270102",
+  "human_review_completed_for_this_interpretation": true,
+  "independent_external_review": false,
+  "publication_authorized": false,
+  "record_type": "owner_interpretation_decision_for_local_data_report",
+  "recorded_by": "AI assistant transcribing the express owner decision, not reviewer authorship",
+  "review_status": "accept_bounded_negative_interpretation",
+  "reviewed_at": "2027-01-02T10:35:48+00:00",
+  "reviewer": "Thomas Heisig",
+  "reviewer_role": "project_owner",
+  "schema_version": 1,
+  "scientific_evidence": false,
+  "scope": "108 arms: closed and donor-yoked C 576/576 vs native and closed-no-severe 0/576; both scaled arms A 0/576 with no unique output; C benefit not specific to closed-loop. Negative composite, partial robustness trade-off, no autonomy.",
+  "signature": null,
+  "source": {
+    "artifact_references": {
+      "analysis_sha256": {
+        "path": "research/reports/d01v7-severe-exposure-local-20270102/original-run/analysis.json",
+        "sha256": "89ded912564d2e135fef48dcda58f0b8aa44d5055e59a051e50a4eb6668c43cf"
+      },
+      "freeze_sha256": {
+        "path": "research/reports/d01v7-severe-exposure-local-20270102/original-run/frozen.json",
+        "sha256": "9fab3c2a334abaf2cbbb9f77f7124a809f983fd9e17e0798549068fe2a9c9660"
+      },
+      "recount_sha256": {
+        "path": "research/reports/d01v7-severe-exposure-local-20270102/verification-and-tools/D01V7-RAW-RECOUNT-20270102.json",
+        "sha256": "6c8fcee3d50d5cdd7393f88c04f7d9bd09b8ee8c5be2621f48ed8674e3da2cf0"
+      }
+    },
+    "candidate_path": "research/reports/d01v7-severe-exposure-local-20270102/EVIDENCE-REVIEW-CANDIDATE.json",
+    "candidate_sha256": "07ab05cfdf71af226f8bac80e4a864d955932a26b73fc1bc8634025b856f2c21",
+    "source_commit": "6b023e20224467526d289ea3f3a777ed0e9eef46",
+    "technical_review_report_path": "research/reports/d01v7-severe-exposure-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+    "technical_review_report_sha256": "d7df4d2a1b8f23d1e14c3a7851b9a1e5d66925a8a697303ad14d3aed7ea86656"
+  }
+}

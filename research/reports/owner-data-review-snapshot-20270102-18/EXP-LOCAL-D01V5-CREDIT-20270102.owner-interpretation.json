@@ -1,0 +1,47 @@
+{
+  "automatic_evid_promotion": false,
+  "canonical_experiment_id": null,
+  "canonical_experiment_review": false,
+  "decision_literal": "Begrenzte negative Interpretation akzeptieren",
+  "decision_source": {
+    "channel": "private owner confirmation",
+    "fingerprint_scope": "Exact private owner record SHA-256; private locators omitted. Not a digital signature.",
+    "original_queue_sha256": "4dd12252f0dbc7840d03aca0c73e420c6bd8efffee4a1e01f22dcae9f06e35e6",
+    "private_original_record_sha256": "b9b981dd1e63a21f3ab05ed91560f6875df01c19c157138696d5a9f51b942148"
+  },
+  "experiment_id": "EXP-LOCAL-D01V5-CREDIT-20270102",
+  "human_review_completed_for_this_interpretation": true,
+  "independent_external_review": false,
+  "publication_authorized": false,
+  "record_type": "owner_interpretation_decision_for_local_data_report",
+  "recorded_by": "AI assistant transcribing the express owner decision, not reviewer authorship",
+  "review_status": "accept_bounded_negative_interpretation",
+  "reviewed_at": "2027-01-02T10:42:14+00:00",
+  "reviewer": "Thomas Heisig",
+  "reviewer_role": "project_owner",
+  "schema_version": 1,
+  "scientific_evidence": false,
+  "scope": "Activity-dependent credit allocation failed both superiority and per-seed threshold against native/shuffled controls. Original graph repeated positive; no canonical superiority.",
+  "signature": null,
+  "source": {
+    "artifact_references": {
+      "analysis_sha256": {
+        "path": "research/reports/d01v5-native-credit-allocation-local-20270102/original-run/analysis.json",
+        "sha256": "f66a1e3bff71abddc3140772a6cdc6fec750037e60f8f4b3da367dbb32e3718b"
+      },
+      "freeze_sha256": {
+        "path": "research/reports/d01v5-native-credit-allocation-local-20270102/original-run/frozen.json",
+        "sha256": "fd6cee5ac7290e640a287fe3ecd8ce9847bd5e6e11c5564017d8167525def571"
+      },
+      "recount_sha256": {
+        "path": "research/reports/d01v5-native-credit-allocation-local-20270102/verification-and-tools/D01V5-RAW-RECOUNT-20270102.json",
+        "sha256": "23d03741f3fc763d5dba9977186a4e8ab7e2b504f7823cd8451d1de7b9a1ff21"
+      }
+    },
+    "candidate_path": "research/reports/d01v5-native-credit-allocation-local-20270102/EVIDENCE-REVIEW-CANDIDATE.json",
+    "candidate_sha256": "ad5ff808b7c3c106b6414078201fc105caca44838a7365f70456b7f3da72cfae",
+    "source_commit": "74dc22717f12db92717a6db1d7736444fe0f5cf8",
+    "technical_review_report_path": "research/reports/d01v5-native-credit-allocation-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+    "technical_review_report_sha256": "f97643e8622effcc8b96f743f24e1ed52cf5cedeb86fd363c43b0ed5ad22d80f"
+  }
+}

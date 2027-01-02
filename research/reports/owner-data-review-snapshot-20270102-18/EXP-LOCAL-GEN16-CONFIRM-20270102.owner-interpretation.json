@@ -1,0 +1,47 @@
+{
+  "automatic_evid_promotion": false,
+  "canonical_experiment_id": null,
+  "canonical_experiment_review": false,
+  "decision_literal": "Begrenzte positive Interpretation akzeptieren",
+  "decision_source": {
+    "channel": "private owner confirmation",
+    "fingerprint_scope": "Exact private owner record SHA-256; private locators omitted. Not a digital signature.",
+    "original_queue_sha256": "4dd12252f0dbc7840d03aca0c73e420c6bd8efffee4a1e01f22dcae9f06e35e6",
+    "private_original_record_sha256": "eaf2dcb367f4cbd2566a8471ebca1a5f0f1c618c9182da6fc8844a124beb05dd"
+  },
+  "experiment_id": "EXP-LOCAL-GEN16-CONFIRM-20270102",
+  "human_review_completed_for_this_interpretation": true,
+  "independent_external_review": false,
+  "publication_authorized": false,
+  "record_type": "owner_interpretation_decision_for_local_data_report",
+  "recorded_by": "AI assistant transcribing the express owner decision, not reviewer authorship",
+  "review_status": "accept_bounded_positive_interpretation",
+  "reviewed_at": "2027-01-02T10:51:59+00:00",
+  "reviewer": "Thomas Heisig",
+  "reviewer_role": "project_owner",
+  "schema_version": 1,
+  "scientific_evidence": false,
+  "scope": "Native supervised association on novel partial patterns of two trained families: 562/576; not arbitrary unseen families, autonomous logic or generalization. Prior GEN001-V2 negative preserved.",
+  "signature": null,
+  "source": {
+    "artifact_references": {
+      "analysis_sha256": {
+        "path": "research/reports/gen16-confirmation-local-20270102/original-run/analysis.json",
+        "sha256": "ad50e0242d6d1cc1ec6cae0e05997f4a8ee4a06439247fc3e66fb030046af091"
+      },
+      "freeze_sha256": {
+        "path": "research/reports/gen16-confirmation-local-20270102/gen16-frozen-505e24c4.json",
+        "sha256": "1da3559bdfed30699f4ab544a3c7c5df343a7437cdb625409011e9288b181682"
+      },
+      "recount_sha256": {
+        "path": "research/reports/gen16-confirmation-local-20270102/GEN16-RECOUNT-20270102.json",
+        "sha256": "1badacd1eb229bb3a2a91dbcbf1e0707b4eadde1ccaba5f6c6175e985ef84939"
+      }
+    },
+    "candidate_path": "research/reports/gen16-confirmation-local-20270102/EVIDENCE-REVIEW-CANDIDATE.json",
+    "candidate_sha256": "c2c13bfc8644546e48bb0e182e4b5976a109581bb31dd49f31145b17bae3d4ec",
+    "source_commit": "505e24c4f2bfc57c13cbe7089341791b73a5106c",
+    "technical_review_report_path": "research/reports/gen16-confirmation-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+    "technical_review_report_sha256": "ece76ef73685d531f6b1074dcd4ea8b66fa77f32928c8af299e922e38faeab0c"
+  }
+}

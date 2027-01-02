@@ -1,0 +1,47 @@
+{
+  "automatic_evid_promotion": false,
+  "canonical_experiment_id": null,
+  "canonical_experiment_review": false,
+  "decision_literal": "Begrenzte positive Interpretation akzeptieren",
+  "decision_source": {
+    "channel": "private owner confirmation",
+    "fingerprint_scope": "Exact private owner record SHA-256; private locators omitted. Not a digital signature.",
+    "original_queue_sha256": "4dd12252f0dbc7840d03aca0c73e420c6bd8efffee4a1e01f22dcae9f06e35e6",
+    "private_original_record_sha256": "a6d9d7ec9f5a32122e6838004645909e55f856d7bed54306f752376fa60765e2"
+  },
+  "experiment_id": "EXP-LOCAL-D01V2-FACTORIAL-20270102",
+  "human_review_completed_for_this_interpretation": true,
+  "independent_external_review": false,
+  "publication_authorized": false,
+  "record_type": "owner_interpretation_decision_for_local_data_report",
+  "recorded_by": "AI assistant transcribing the express owner decision, not reviewer authorship",
+  "review_status": "accept_bounded_positive_interpretation",
+  "reviewed_at": "2027-01-02T10:50:00+00:00",
+  "reviewer": "Thomas Heisig",
+  "reviewer_role": "project_owner",
+  "schema_version": 1,
+  "scientific_evidence": false,
+  "scope": "Native consequence-modulated learned AND/OR/XOR in a fixed engineered coincidence architecture. All primary thresholds met; isolated mask benefit, tie-only effect null. No self-organized hidden features.",
+  "signature": null,
+  "source": {
+    "artifact_references": {
+      "analysis_sha256": {
+        "path": "research/reports/d01v2-factorial-local-20270102/original-run/analysis.json",
+        "sha256": "ae39350d5901e55ab9212d0ad0068e03b04dc515dc80b39fb7415a6b2f14d095"
+      },
+      "freeze_sha256": {
+        "path": "research/reports/d01v2-factorial-local-20270102/d01v2-frozen-4b4c0192.json",
+        "sha256": "18d3f785e3d7a2c9dbca92f02b2c3566c9b682287f043c87adf4551357fb51cb"
+      },
+      "recount_sha256": {
+        "path": "research/reports/d01v2-factorial-local-20270102/D01V2-RECOUNT-20270102.json",
+        "sha256": "7ff93c0a21bed960be799b69cff340aa1898ce635182e6a152c4a230133b5d47"
+      }
+    },
+    "candidate_path": "research/reports/d01v2-factorial-local-20270102/EVIDENCE-REVIEW-CANDIDATE.json",
+    "candidate_sha256": "1df86288db22ed4ad0e5daabec94fbab506c006588592dd512f82db834b312f2",
+    "source_commit": "4b4c01926edfc762da01508dc5418fdb3e36d36e",
+    "technical_review_report_path": "research/reports/d01v2-factorial-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+    "technical_review_report_sha256": "9b7e35ab83c4870c4aee629d35711d2255188d077d18d41abae0d33f806169b1"
+  }
+}

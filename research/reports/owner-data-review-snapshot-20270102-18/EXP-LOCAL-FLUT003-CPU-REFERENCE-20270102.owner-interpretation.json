@@ -1,0 +1,47 @@
+{
+  "automatic_evid_promotion": false,
+  "canonical_experiment_id": null,
+  "canonical_experiment_review": false,
+  "decision_literal": "Begrenzte negative Interpretation akzeptieren",
+  "decision_source": {
+    "channel": "private owner confirmation",
+    "fingerprint_scope": "Exact private owner record SHA-256; private locators omitted. Not a digital signature.",
+    "original_queue_sha256": "4dd12252f0dbc7840d03aca0c73e420c6bd8efffee4a1e01f22dcae9f06e35e6",
+    "private_original_record_sha256": "7e25010ea564d7e6efd910b5c635233c33f7a2a398670c04c5b42b8647e9c377"
+  },
+  "experiment_id": "EXP-LOCAL-FLUT003-CPU-REFERENCE-20270102",
+  "human_review_completed_for_this_interpretation": true,
+  "independent_external_review": false,
+  "publication_authorized": false,
+  "record_type": "owner_interpretation_decision_for_local_data_report",
+  "recorded_by": "AI assistant transcribing the express owner decision, not reviewer authorship",
+  "review_status": "accept_bounded_negative_interpretation",
+  "reviewed_at": "2027-01-02T10:58:32+00:00",
+  "reviewer": "Thomas Heisig",
+  "reviewer_role": "project_owner",
+  "schema_version": 1,
+  "scientific_evidence": false,
+  "scope": "504 CPU reference cells, 76608 episodes; credit and delay exactly reconstructed but all 72 in-window reversal composites failed, 12 expiry controls passed. Old positive episodes retain obsolete bindings. No native SNN or asynchronous transport.",
+  "signature": null,
+  "source": {
+    "artifact_references": {
+      "analysis_sha256": {
+        "path": "research/reports/flut003-reference-credit-reversal-local-20270102/original-run/receipt.json",
+        "sha256": "2438ea23e18bf04c38feead2c8dc2a2a48c1a448e0f1d693e1dc48386b4fcbef"
+      },
+      "freeze_sha256": {
+        "path": "research/reports/flut003-reference-credit-reversal-local-20270102/original-run/frozen.json",
+        "sha256": "0a93fab0e193de6461dcfc641ae49091c2089735fa5f76fd393b253ffd5b7ce8"
+      },
+      "recount_sha256": {
+        "path": "research/reports/flut003-reference-credit-reversal-local-20270102/verification-and-tools/FLUT003-RAW-RECOUNT-20270102.json",
+        "sha256": "e5088435fc7d60d050860a7d361c9016a16005c0dc649ceeb205633a0651f766"
+      }
+    },
+    "candidate_path": "research/reports/flut003-reference-credit-reversal-local-20270102/EVIDENCE-REVIEW-CANDIDATE.json",
+    "candidate_sha256": "656024c8896cd1504a8368b42b774af6d157ee14449c5db89e5faf6e01dee6f4",
+    "source_commit": "c938e926519b7353317ee2c0113ac948cb67f1ef",
+    "technical_review_report_path": "research/reports/flut003-reference-credit-reversal-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+    "technical_review_report_sha256": "d836c5541d744771107f9cdf1be8c416597b4e1f1a5aeea4c01f0c351d9a80f0"
+  }
+}

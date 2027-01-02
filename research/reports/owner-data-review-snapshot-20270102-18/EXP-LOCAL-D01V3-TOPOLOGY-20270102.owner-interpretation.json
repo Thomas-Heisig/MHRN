@@ -1,0 +1,47 @@
+{
+  "automatic_evid_promotion": false,
+  "canonical_experiment_id": null,
+  "canonical_experiment_review": false,
+  "decision_literal": "Begrenzte negative Interpretation akzeptieren",
+  "decision_source": {
+    "channel": "private owner confirmation",
+    "fingerprint_scope": "Exact private owner record SHA-256; private locators omitted. Not a digital signature.",
+    "original_queue_sha256": "4dd12252f0dbc7840d03aca0c73e420c6bd8efffee4a1e01f22dcae9f06e35e6",
+    "private_original_record_sha256": "65ad9f5144dec6a9e90e2b05d6da33fb78cbb0c85b3e11ec98e8f2434eadb940"
+  },
+  "experiment_id": "EXP-LOCAL-D01V3-TOPOLOGY-20270102",
+  "human_review_completed_for_this_interpretation": true,
+  "independent_external_review": false,
+  "publication_authorized": false,
+  "record_type": "owner_interpretation_decision_for_local_data_report",
+  "recorded_by": "AI assistant transcribing the express owner decision, not reviewer authorship",
+  "review_status": "accept_bounded_negative_interpretation",
+  "reviewed_at": "2027-01-02T10:49:18+00:00",
+  "reviewer": "Thomas Heisig",
+  "reviewer_role": "project_owner",
+  "schema_version": 1,
+  "scientific_evidence": false,
+  "scope": "Strong fixed topology result but AND seed41308 failed 36/48; full composite fails despite control contrasts. No topology robustness or universal generalization.",
+  "signature": null,
+  "source": {
+    "artifact_references": {
+      "analysis_sha256": {
+        "path": "research/reports/d01v3-topology-transfer-local-20270102/original-run/analysis.json",
+        "sha256": "17d5646963ab8a4cb524fcfbdd801b9e2496b3707140875dfd3782055706c9dd"
+      },
+      "freeze_sha256": {
+        "path": "research/reports/d01v3-topology-transfer-local-20270102/d01v3-frozen-21a367ce.json",
+        "sha256": "b750e41f50964b085620753df85282b7f0bc07a3915627e8ed721f7db8ffdbd8"
+      },
+      "recount_sha256": {
+        "path": "research/reports/d01v3-topology-transfer-local-20270102/D01V3-RECOUNT-20270102.json",
+        "sha256": "470dffe7d4bcb6ea8d4a268d856f7360b43770dfdf5e995868aa7234bd3bd268"
+      }
+    },
+    "candidate_path": "research/reports/d01v3-topology-transfer-local-20270102/EVIDENCE-REVIEW-CANDIDATE.json",
+    "candidate_sha256": "3b25414e45223cb1d7ee5d5cb629de9f4e2c446ba6b53504daa889d82c5481e3",
+    "source_commit": "21a367ced3f65f9984f39b891a15b4e2fd44d248",
+    "technical_review_report_path": "research/reports/d01v3-topology-transfer-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+    "technical_review_report_sha256": "bec14e60b8a83ae82f7ac4399865bf6fb19a25fe4727ba228d0f20f56a7aedef"
+  }
+}

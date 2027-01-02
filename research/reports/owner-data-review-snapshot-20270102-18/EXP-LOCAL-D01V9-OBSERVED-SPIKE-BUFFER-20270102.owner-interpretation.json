@@ -1,0 +1,47 @@
+{
+  "automatic_evid_promotion": false,
+  "canonical_experiment_id": null,
+  "canonical_experiment_review": false,
+  "decision_literal": "Begrenzte negative Interpretation akzeptieren",
+  "decision_source": {
+    "channel": "private owner confirmation",
+    "fingerprint_scope": "Exact private owner record SHA-256; private locators omitted. Not a digital signature.",
+    "original_queue_sha256": "4dd12252f0dbc7840d03aca0c73e420c6bd8efffee4a1e01f22dcae9f06e35e6",
+    "private_original_record_sha256": "672e890dfe03a53aa64edba7b1c0813920d613adf064b0a65626a0545424603e"
+  },
+  "experiment_id": "EXP-LOCAL-D01V9-OBSERVED-SPIKE-BUFFER-20270102",
+  "human_review_completed_for_this_interpretation": true,
+  "independent_external_review": false,
+  "publication_authorized": false,
+  "record_type": "owner_interpretation_decision_for_local_data_report",
+  "recorded_by": "AI assistant transcribing the express owner decision, not reviewer authorship",
+  "review_status": "accept_bounded_negative_interpretation",
+  "reviewed_at": "2027-01-02T10:26:54+00:00",
+  "reviewer": "Thomas Heisig",
+  "reviewer_role": "project_owner",
+  "schema_version": 1,
+  "scientific_evidence": false,
+  "scope": "96 native arms: actual observed spike-count gain and 75,264 exact acquisition/replay pairs, 1692/1728 and eleven seeds perfect; seed43108 output silence in 01 across A/B/C, A/B threshold missed. All contrasts significant; no autonomous or continuous-state proof.",
+  "signature": null,
+  "source": {
+    "artifact_references": {
+      "analysis_sha256": {
+        "path": "research/reports/d01v9-observed-spike-buffer-local-20270102/original-run/analysis.json",
+        "sha256": "d31bff2540ed016eef2af98240733e5ecb171c79b47403801e93ceabe1b83125"
+      },
+      "freeze_sha256": {
+        "path": "research/reports/d01v9-observed-spike-buffer-local-20270102/original-run/frozen.json",
+        "sha256": "f90477abec4a010e9e0c72d270eae47da78da401ce5144d86c48680d8c60f223"
+      },
+      "recount_sha256": {
+        "path": "research/reports/d01v9-observed-spike-buffer-local-20270102/verification-and-tools/D01V9-RAW-RECOUNT-20270102.json",
+        "sha256": "ddd1462b9174f5c49445935c2f518fef73174df8cfd4ff33adf91cea7f18476c"
+      }
+    },
+    "candidate_path": "research/reports/d01v9-observed-spike-buffer-local-20270102/EVIDENCE-REVIEW-CANDIDATE.json",
+    "candidate_sha256": "a2bf060a5314e1e1a5a76602b408402af3c985a8421186041c6831ef304d9145",
+    "source_commit": "6cc67715c09469e9e048d1ef7bf981789df6e442",
+    "technical_review_report_path": "research/reports/d01v9-observed-spike-buffer-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+    "technical_review_report_sha256": "a2d4803119db09a939331a39314205da3533183937479b64abd4fb06be4b3aed"
+  }
+}

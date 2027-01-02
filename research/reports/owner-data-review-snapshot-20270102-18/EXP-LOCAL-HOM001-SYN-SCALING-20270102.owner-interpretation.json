@@ -1,0 +1,47 @@
+{
+  "automatic_evid_promotion": false,
+  "canonical_experiment_id": null,
+  "canonical_experiment_review": false,
+  "decision_literal": "Begrenzte positive Interpretation akzeptieren",
+  "decision_source": {
+    "channel": "private owner confirmation",
+    "fingerprint_scope": "Exact private owner record SHA-256; private locators omitted. Not a digital signature.",
+    "original_queue_sha256": "4dd12252f0dbc7840d03aca0c73e420c6bd8efffee4a1e01f22dcae9f06e35e6",
+    "private_original_record_sha256": "021faa037fa0fdd911b1f2dd57edd94b4ff255f24efce82a04349664a64d930c"
+  },
+  "experiment_id": "EXP-LOCAL-HOM001-SYN-SCALING-20270102",
+  "human_review_completed_for_this_interpretation": true,
+  "independent_external_review": false,
+  "publication_authorized": false,
+  "record_type": "owner_interpretation_decision_for_local_data_report",
+  "recorded_by": "AI assistant transcribing the express owner decision, not reviewer authorship",
+  "review_status": "accept_bounded_positive_interpretation",
+  "reviewed_at": "2027-01-02T10:52:47+00:00",
+  "reviewer": "Thomas Heisig",
+  "reviewer_role": "project_owner",
+  "schema_version": 1,
+  "scientific_evidence": false,
+  "scope": "Native 32-neuron feedforward synaptic regulation reduced rate error against fixed and donor-yoked controls. No intrinsic, recurrent or learned control claim.",
+  "signature": null,
+  "source": {
+    "artifact_references": {
+      "analysis_sha256": {
+        "path": "research/reports/hom001-native-synaptic-scaling-local-20270102/original-run/analysis.json",
+        "sha256": "7e8da7da8dc0438e7b0117508d14a4d56c2845a0b057629387eabb73312377f3"
+      },
+      "freeze_sha256": {
+        "path": "research/reports/hom001-native-synaptic-scaling-local-20270102/original-run/frozen.json",
+        "sha256": "c408f4c64d5c8da923aabca402c76d75437e30224f822e918f443d8c3866947a"
+      },
+      "recount_sha256": {
+        "path": "research/reports/hom001-native-synaptic-scaling-local-20270102/verification-and-tools/HOM001-SYN-SCALING-RECOUNT-20270102.json",
+        "sha256": "258f079bb78464914a4562f8464e4267306c3706106ba0eb5b6ae99905107495"
+      }
+    },
+    "candidate_path": "research/reports/hom001-native-synaptic-scaling-local-20270102/EVIDENCE-REVIEW-CANDIDATE.json",
+    "candidate_sha256": "0f1a3f0942ad04fc77185db4cc470e2750e03c7b42c2655a4751784e9c450552",
+    "source_commit": "0a929268c3031413fcf072aa2fa3b2ab85b78ac6",
+    "technical_review_report_path": "research/reports/hom001-native-synaptic-scaling-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+    "technical_review_report_sha256": "52f04bb87aca2c5fbebca75ef4c02747974d4d0c70fd8b45aeef377645c59045"
+  }
+}

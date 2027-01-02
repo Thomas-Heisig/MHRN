@@ -2189,6 +2189,15 @@
       "citation": "cite_exact_candidate_hash_and_owner_decision_event",
       "evidence_role": "scoped_review_or_provenance_not_accepted_evidence",
       "rationale": "Append-only owner interpretation projections for locally reviewed DATA candidates; not independent external review, canonical experiment review, or EVID. Private locators omitted, original digest and literal/date/scope preserved; no signature claim."
+    },
+    "research/reports/owner-data-review-snapshot-20270102-18": {
+      "kind": "owner_review_bundle_record",
+      "status": "experimental",
+      "authority": "owner_interpretation_or_provenance_record",
+      "mutability": "immutable_after_snapshot",
+      "citation": "cite_exact_candidate_hash_and_owner_decision_event",
+      "evidence_role": "scoped_review_or_provenance_not_accepted_evidence",
+      "rationale": "Append-only owner interpretation projections for locally reviewed DATA candidates; not independent external review, canonical experiment review, or EVID. Private locators omitted, original digest and literal/date/scope preserved; no signature claim."
     }
   }
 }

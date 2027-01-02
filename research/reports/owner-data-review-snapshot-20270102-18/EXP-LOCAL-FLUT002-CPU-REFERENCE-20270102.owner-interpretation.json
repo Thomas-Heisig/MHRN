@@ -1,0 +1,47 @@
+{
+  "automatic_evid_promotion": false,
+  "canonical_experiment_id": null,
+  "canonical_experiment_review": false,
+  "decision_literal": "Begrenzte negative Interpretation akzeptieren",
+  "decision_source": {
+    "channel": "private owner confirmation",
+    "fingerprint_scope": "Exact private owner record SHA-256; private locators omitted. Not a digital signature.",
+    "original_queue_sha256": "4dd12252f0dbc7840d03aca0c73e420c6bd8efffee4a1e01f22dcae9f06e35e6",
+    "private_original_record_sha256": "a92d8a8df5e05cd9e951d3886fe50daeef2a56b59d822eccc9d5513fc9a95ec2"
+  },
+  "experiment_id": "EXP-LOCAL-FLUT002-CPU-REFERENCE-20270102",
+  "human_review_completed_for_this_interpretation": true,
+  "independent_external_review": false,
+  "publication_authorized": false,
+  "record_type": "owner_interpretation_decision_for_local_data_report",
+  "recorded_by": "AI assistant transcribing the express owner decision, not reviewer authorship",
+  "review_status": "accept_bounded_negative_interpretation",
+  "reviewed_at": "2027-01-02T10:56:37+00:00",
+  "reviewer": "Thomas Heisig",
+  "reviewer_role": "project_owner",
+  "schema_version": 1,
+  "scientific_evidence": false,
+  "scope": "288 CPU-reference arms, 55296 train and 82944 test queries independently reconstructed; adaptive radius compared to fixed loses 12.45 pp new accuracy and 3.06 pp old, fewer categories more mixed. Scoped negative, no native SNN.",
+  "signature": null,
+  "source": {
+    "artifact_references": {
+      "analysis_sha256": {
+        "path": "research/reports/flut002-reference-stability-plasticity-local-20270102/original-run/receipt.json",
+        "sha256": "7a75da34b01bf4f006e616621362a56d8bed3b1a0f2296ef7962f06dc37458c1"
+      },
+      "freeze_sha256": {
+        "path": "research/reports/flut002-reference-stability-plasticity-local-20270102/original-run/frozen.json",
+        "sha256": "fde9e4e338a0523610027ff7fdd05421da2a04ae61df67295cfa6dff2529911d"
+      },
+      "recount_sha256": {
+        "path": "research/reports/flut002-reference-stability-plasticity-local-20270102/verification-and-tools/FLUT002-RAW-RECOUNT-20270102.json",
+        "sha256": "f6c1c4edde6c2bf536a8b03ca987d20684541ff6de2e81eb2b074492cc2553b5"
+      }
+    },
+    "candidate_path": "research/reports/flut002-reference-stability-plasticity-local-20270102/EVIDENCE-REVIEW-CANDIDATE.json",
+    "candidate_sha256": "73fb37787a5aaac6dffea24544570eaf4d33caf99b0b026ca80f4931c41f49f7",
+    "source_commit": "5902006d2bc2bdbef217440e0efb10e6fab64ceb",
+    "technical_review_report_path": "research/reports/flut002-reference-stability-plasticity-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+    "technical_review_report_sha256": "159ac3218bebd080538c013f18f6506029dca6fad44d86afd6ba3c02466054e2"
+  }
+}
