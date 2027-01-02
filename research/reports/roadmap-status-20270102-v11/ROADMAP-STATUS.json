@@ -1,0 +1,2668 @@
+{
+  "schema_version": 1,
+  "kind": "SOURCE_BOUND_INTERIM_ROADMAP_STATUS_NOT_RELEASE_OR_EVIDENCE",
+  "checked_at_utc": "2027-01-02T09:39:38.376750+00:00",
+  "source_commit": "3e6e7c490fb43f97e867e8fdbfe773728530885b",
+  "plan": {
+    "path": "docs/08-roadmap/MHRN-UMSETZUNGSPLAN-2027-01-01.json",
+    "git_blob_sha256": "9c798d581f52da5ef463fc27ec32cc0d453ee7abde8c400ef3bf56173e9df1bc",
+    "worktree_sha256": "772a260545e33394a1791a4fc797a1136461dbb0cf4a8e80fa8292cfc9d88eef"
+  },
+  "items": [
+    {
+      "id": "A01",
+      "priority": "P0",
+      "dependencies": [],
+      "acceptance": "Alle vier bekannten Regressionen repariert; vollständige lokale Suite und neuer CI-Run ohne unerklärte Fehler, Skips begründet.",
+      "person_days": {
+        "min": 0.5,
+        "max": 2.0
+      },
+      "roles": [
+        "E"
+      ],
+      "status": "PARTIAL_LOCAL_VERIFICATION",
+      "assessment": "All three local V10 integration branches 3031 passed/75 skips, archived original pre-fix failure. Isolated V11 3035/75, four statics and publication/governance passed; no hosted CI.",
+      "sources": [
+        {
+          "path": "research/reports/gate-local-verification-v4c-20270102/REPORT.md",
+          "git_blob_sha256": "1d0f58e999c2952bcb9b91aebdbd419dc31a7ff0d0390048d56e265f2346ba7d",
+          "worktree_sha256": "1d0f58e999c2952bcb9b91aebdbd419dc31a7ff0d0390048d56e265f2346ba7d"
+        },
+        {
+          "path": "research/reports/gate-local-verification-v4c-20270102/local-gate-a-nodes-09b54a74.json",
+          "git_blob_sha256": "6ad555505680b280a035c69ed6069354b7814c9b1ea5fe18afdffc933a052dfb",
+          "worktree_sha256": "6ad555505680b280a035c69ed6069354b7814c9b1ea5fe18afdffc933a052dfb"
+        },
+        {
+          "path": "research/reports/gate-local-verification-v4c2-tier50-hom-20270102/REPORT.md",
+          "git_blob_sha256": "ef987a21d4cbf3dc5448b0e3fa61433b1526a678daf7470a0a545daf21de1e1f",
+          "worktree_sha256": "ef987a21d4cbf3dc5448b0e3fa61433b1526a678daf7470a0a545daf21de1e1f"
+        },
+        {
+          "path": "research/reports/gate-local-verification-hom23-20270102/REPORT.md",
+          "git_blob_sha256": "5dafcd97a7149acdc4d6b17679ec7e55ab08226cb4697f73165901e940cbb549",
+          "worktree_sha256": "5dafcd97a7149acdc4d6b17679ec7e55ab08226cb4697f73165901e940cbb549"
+        },
+        {
+          "path": "research/reports/d01v6-episodic-homeostasis-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+          "git_blob_sha256": "d837eef62c7aa207a2ff1832f30ff16b5c1ee8837c0dbd7cdf67821103aaa1fd",
+          "worktree_sha256": "d837eef62c7aa207a2ff1832f30ff16b5c1ee8837c0dbd7cdf67821103aaa1fd"
+        },
+        {
+          "path": "research/reports/d01v7-severe-exposure-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+          "git_blob_sha256": "d7df4d2a1b8f23d1e14c3a7851b9a1e5d66925a8a697303ad14d3aed7ea86656",
+          "worktree_sha256": "d7df4d2a1b8f23d1e14c3a7851b9a1e5d66925a8a697303ad14d3aed7ea86656"
+        },
+        {
+          "path": "research/reports/d01v8-availability-normalization-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+          "git_blob_sha256": "9b5d9a9dc33230d9ea59913c4697a7da2ae1671351af2618dd4cecca1589f23d",
+          "worktree_sha256": "9b5d9a9dc33230d9ea59913c4697a7da2ae1671351af2618dd4cecca1589f23d"
+        },
+        {
+          "path": "research/reports/d01v9-observed-spike-buffer-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+          "git_blob_sha256": "a2d4803119db09a939331a39314205da3533183937479b64abd4fb06be4b3aed",
+          "worktree_sha256": "a2d4803119db09a939331a39314205da3533183937479b64abd4fb06be4b3aed"
+        },
+        {
+          "path": "research/reports/d01v10-native-event-gain-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+          "git_blob_sha256": "8b3c0cee8c1874f2e0817f304c66e24f039fddd4573c747e5fd6bd0761560958",
+          "worktree_sha256": "8b3c0cee8c1874f2e0817f304c66e24f039fddd4573c747e5fd6bd0761560958"
+        },
+        {
+          "path": "research/reports/gate-local-verification-v10-gatefix-20270102/REPORT.md",
+          "git_blob_sha256": "0c97091c21ecac89a03db0eeed987f11088a6bddfc5a4a20c8de1e056b257848",
+          "worktree_sha256": "0c97091c21ecac89a03db0eeed987f11088a6bddfc5a4a20c8de1e056b257848"
+        },
+        {
+          "path": "research/reports/d01v11-learned-gain-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+          "git_blob_sha256": "c97f06d9f334ee3205825d67259775d253b9bc7629d01ac8101a7e16902e7243",
+          "worktree_sha256": "c97f06d9f334ee3205825d67259775d253b9bc7629d01ac8101a7e16902e7243"
+        }
+      ],
+      "new_evidence_promoted": false
+    },
+    {
+      "id": "A02",
+      "priority": "P0",
+      "dependencies": [
+        "A01"
+      ],
+      "acceptance": "Generierte Edition reproduzierbar aus Quellen; --write/--check, Referenzledger, Links, eingefrorene Editionen unverändert.",
+      "person_days": {
+        "min": 1.0,
+        "max": 3.0
+      },
+      "roles": [
+        "E",
+        "S"
+      ],
+      "status": "PARTIAL_LOCAL_VERIFICATION",
+      "assessment": "21 generated publication outputs previously verified; 411 historic files maintained. Additional bounded V10/FLUT003 answers; full independent audit still open. 33 new RQs now have literature; 19 new verified primary sources, 86 total; all 19 EVID untouched.",
+      "sources": [
+        {
+          "path": "research/publications/2026-09-17_recursive-epistemics_v1.8/manifest.json",
+          "git_blob_sha256": "bd9cf88f670394ee16d9e00f7ae099c427890ac7df12a9c6fb2eb2ed88f5781d",
+          "worktree_sha256": "bd9cf88f670394ee16d9e00f7ae099c427890ac7df12a9c6fb2eb2ed88f5781d"
+        },
+        {
+          "path": "research/reports/gate-local-verification-v4c-20270102/doc-consistency-09b54a74.out.log",
+          "git_blob_sha256": "ed64f5ed61c62b20842e4a7997253aef11b891d83e379e512253afd1f46c11f6",
+          "worktree_sha256": "ed64f5ed61c62b20842e4a7997253aef11b891d83e379e512253afd1f46c11f6"
+        },
+        {
+          "path": "research/reports/rq-backend-contracts-bounded-20270102/ANSWER-SOURCES.json",
+          "git_blob_sha256": "fcf6cbf499d5c8e34c662d751ec132aa2a2c2c47bd663aaad97f0934d5fc0fde",
+          "worktree_sha256": "fcf6cbf499d5c8e34c662d751ec132aa2a2c2c47bd663aaad97f0934d5fc0fde"
+        },
+        {
+          "path": "research/reports/rq-gate-fuzzy-contracts-bounded-20270102/ANSWER-SOURCES.json",
+          "git_blob_sha256": "3e217e6599495a6f17b2ed8671d3c0d24069e5b14d2c4b046632f13a799ae131",
+          "worktree_sha256": "3e217e6599495a6f17b2ed8671d3c0d24069e5b14d2c4b046632f13a799ae131"
+        },
+        {
+          "path": "research/reports/d01v7-severe-exposure-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+          "git_blob_sha256": "d7df4d2a1b8f23d1e14c3a7851b9a1e5d66925a8a697303ad14d3aed7ea86656",
+          "worktree_sha256": "d7df4d2a1b8f23d1e14c3a7851b9a1e5d66925a8a697303ad14d3aed7ea86656"
+        },
+        {
+          "path": "research/reports/rq-flut001-reference-boundary-20270102/ANSWER-SOURCES.json",
+          "git_blob_sha256": "faa421c333b51235e0156d13fe1035c45ad4ad344a9b32f4ddff1d273d1b3144",
+          "worktree_sha256": "faa421c333b51235e0156d13fe1035c45ad4ad344a9b32f4ddff1d273d1b3144"
+        },
+        {
+          "path": "research/reports/d01v8-availability-normalization-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+          "git_blob_sha256": "9b5d9a9dc33230d9ea59913c4697a7da2ae1671351af2618dd4cecca1589f23d",
+          "worktree_sha256": "9b5d9a9dc33230d9ea59913c4697a7da2ae1671351af2618dd4cecca1589f23d"
+        },
+        {
+          "path": "research/reports/rq-flut002-reference-boundary-20270102/ANSWER-SOURCES.json",
+          "git_blob_sha256": "82749a66ecace410b097762b170747236df5dc3e016e7de108ca5449282576fc",
+          "worktree_sha256": "82749a66ecace410b097762b170747236df5dc3e016e7de108ca5449282576fc"
+        },
+        {
+          "path": "research/reports/d01v9-observed-spike-buffer-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+          "git_blob_sha256": "a2d4803119db09a939331a39314205da3533183937479b64abd4fb06be4b3aed",
+          "worktree_sha256": "a2d4803119db09a939331a39314205da3533183937479b64abd4fb06be4b3aed"
+        },
+        {
+          "path": "research/reports/rq-flut003-reference-boundary-20270102/ANSWER-SOURCES.json",
+          "git_blob_sha256": "9a68fc992ee2ab8c0a13690303d7323ed61f5f53eada3912f28b7b66e0f0cc7a",
+          "worktree_sha256": "9a68fc992ee2ab8c0a13690303d7323ed61f5f53eada3912f28b7b66e0f0cc7a"
+        },
+        {
+          "path": "research/reports/d01v10-native-event-gain-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+          "git_blob_sha256": "8b3c0cee8c1874f2e0817f304c66e24f039fddd4573c747e5fd6bd0761560958",
+          "worktree_sha256": "8b3c0cee8c1874f2e0817f304c66e24f039fddd4573c747e5fd6bd0761560958"
+        },
+        {
+          "path": "research/reports/rq-literature-mapping-20270102/VALIDATION.json",
+          "git_blob_sha256": "a69721a5dab2d120d9eab1e9577a2f364fe3e6af83cf2f9e0f9813f5b1eb218d",
+          "worktree_sha256": "a69721a5dab2d120d9eab1e9577a2f364fe3e6af83cf2f9e0f9813f5b1eb218d"
+        },
+        {
+          "path": "research/reports/rq-logic-v11-bounded-20270102/ANSWER-SOURCES.json",
+          "git_blob_sha256": "f2de501e22c80eaae8a27a9a6c0deaa15984e49c090698d16426ffd5656db7ed",
+          "worktree_sha256": "f2de501e22c80eaae8a27a9a6c0deaa15984e49c090698d16426ffd5656db7ed"
+        }
+      ],
+      "new_evidence_promoted": false
+    },
+    {
+      "id": "A03",
+      "priority": "P0",
+      "dependencies": [
+        "A02"
+      ],
+      "acceptance": "Strict governance audit PASS; alle neuen Dateien klassifiziert, DATA/EVID unverändert.",
+      "person_days": {
+        "min": 0.5,
+        "max": 1.0
+      },
+      "roles": [
+        "E",
+        "S"
+      ],
+      "status": "LOCAL_CRITERION_VERIFIED",
+      "assessment": "Strict document governance audit PASS after archiving and two new bounded answers; original EVID unchanged and archived originals hash-checked. No general scientific proof.",
+      "sources": [
+        {
+          "path": "research/reports/gate-local-verification-v4c-20270102/archive-index.json",
+          "git_blob_sha256": "d98d36ceacfd017cbf7942bd030c0e9e0233d80e561d8e47ab835239edafb65e",
+          "worktree_sha256": "d98d36ceacfd017cbf7942bd030c0e9e0233d80e561d8e47ab835239edafb65e"
+        },
+        {
+          "path": "research/reports/evidence-register-audit-20270102/EVID-REGISTER-AUDIT-20270102.json",
+          "git_blob_sha256": "b9cf821eac65ae3a64b3eabf72f0fdb863003f74f2cae09117c8d4cc67b71452",
+          "worktree_sha256": "b9cf821eac65ae3a64b3eabf72f0fdb863003f74f2cae09117c8d4cc67b71452"
+        },
+        {
+          "path": "research/document_governance_overrides.json",
+          "git_blob_sha256": "78f12538ce747962ae57df30d23bf548ce0e8a5f8810df312ced3da9772ac65f",
+          "worktree_sha256": "78f12538ce747962ae57df30d23bf548ce0e8a5f8810df312ced3da9772ac65f"
+        }
+      ],
+      "new_evidence_promoted": false
+    },
+    {
+      "id": "A04",
+      "priority": "P0",
+      "dependencies": [
+        "A01",
+        "A02",
+        "A03"
+      ],
+      "acceptance": "Alle verpflichtenden Checks, Python-Matrix und Browser-/Security-Protokoll am exakt selben SHA grün.",
+      "person_days": {
+        "min": 2.0,
+        "max": 5.0
+      },
+      "roles": [
+        "E"
+      ],
+      "status": "PARTIAL_LOCAL_VERIFICATION",
+      "assessment": "Three branch QA, 110 exact local Gate A test nodes; A8 passed/14 hosted pending, B24/C17. No hosted release readiness.",
+      "sources": [
+        {
+          "path": "research/reports/gate-local-verification-v4c-20270102/gate-status-09b54a74.json",
+          "git_blob_sha256": "7908eac3b1e0e4713add37335f74fe02b1d19f910ded8a379cbe1c5d98529efb",
+          "worktree_sha256": "7908eac3b1e0e4713add37335f74fe02b1d19f910ded8a379cbe1c5d98529efb"
+        },
+        {
+          "path": "research/reports/gate-local-verification-v4c-20270102/local-gate-a-nodes-09b54a74.json",
+          "git_blob_sha256": "6ad555505680b280a035c69ed6069354b7814c9b1ea5fe18afdffc933a052dfb",
+          "worktree_sha256": "6ad555505680b280a035c69ed6069354b7814c9b1ea5fe18afdffc933a052dfb"
+        },
+        {
+          "path": "research/reports/gate-local-verification-v4c2-tier50-hom-20270102/REPORT.md",
+          "git_blob_sha256": "ef987a21d4cbf3dc5448b0e3fa61433b1526a678daf7470a0a545daf21de1e1f",
+          "worktree_sha256": "ef987a21d4cbf3dc5448b0e3fa61433b1526a678daf7470a0a545daf21de1e1f"
+        },
+        {
+          "path": "research/reports/gate-local-verification-hom23-20270102/REPORT.md",
+          "git_blob_sha256": "5dafcd97a7149acdc4d6b17679ec7e55ab08226cb4697f73165901e940cbb549",
+          "worktree_sha256": "5dafcd97a7149acdc4d6b17679ec7e55ab08226cb4697f73165901e940cbb549"
+        }
+      ],
+      "new_evidence_promoted": false
+    },
+    {
+      "id": "A05",
+      "priority": "P0",
+      "dependencies": [
+        "A04"
+      ],
+      "acceptance": "Merge-Diff mit vollständiger Dateiliste, keine nicht autorisierten Löschungen, Core/Research-Bestand verifiziert.",
+      "person_days": {
+        "min": 2.0,
+        "max": 5.0
+      },
+      "roles": [
+        "E"
+      ],
+      "status": "PARTIAL_LOCAL_VERIFICATION",
+      "assessment": "Local Main 463816b4, Develop 8d86cf1b, Research code 2f2430c2 + source-bound research-only FF. V6 experimental source retained separately after negative criterion. No remote merge or 0.7 release. V7 experiment source, 108 native arms and archived raw data kept separate; no public merge. V8 and FLUT001 experiments exact archived separately; successful V8 code may be integrated after source-bound branch QA; no remote merge. V9 and FLUT002 experiment artifacts archived. V10 prepared separately; no remote merge. V10 and FLUT003 experiment artifacts archived. No remote merge. V11 complete archive with 72 exact originals.",
+      "sources": [
+        {
+          "path": "research/reports/gate-local-verification-v4c-20270102/REPORT.md",
+          "git_blob_sha256": "1d0f58e999c2952bcb9b91aebdbd419dc31a7ff0d0390048d56e265f2346ba7d",
+          "worktree_sha256": "1d0f58e999c2952bcb9b91aebdbd419dc31a7ff0d0390048d56e265f2346ba7d"
+        },
+        {
+          "path": "research/reports/gate-local-verification-v4c-20270102/archive-index.json",
+          "git_blob_sha256": "d98d36ceacfd017cbf7942bd030c0e9e0233d80e561d8e47ab835239edafb65e",
+          "worktree_sha256": "d98d36ceacfd017cbf7942bd030c0e9e0233d80e561d8e47ab835239edafb65e"
+        },
+        {
+          "path": "research/publications/2026-09-17_recursive-epistemics_v1.8/manifest.json",
+          "git_blob_sha256": "bd9cf88f670394ee16d9e00f7ae099c427890ac7df12a9c6fb2eb2ed88f5781d",
+          "worktree_sha256": "bd9cf88f670394ee16d9e00f7ae099c427890ac7df12a9c6fb2eb2ed88f5781d"
+        },
+        {
+          "path": "research/reports/gate-local-verification-v4c2-tier50-hom-20270102/REPORT.md",
+          "git_blob_sha256": "ef987a21d4cbf3dc5448b0e3fa61433b1526a678daf7470a0a545daf21de1e1f",
+          "worktree_sha256": "ef987a21d4cbf3dc5448b0e3fa61433b1526a678daf7470a0a545daf21de1e1f"
+        },
+        {
+          "path": "research/reports/tier50-cache-v2-local-20270102/REPORT.md",
+          "git_blob_sha256": "dafde785842a211c7fbb3028090ea52669bd01c538a2f8c2ee40f0dd687aca9b",
+          "worktree_sha256": "dafde785842a211c7fbb3028090ea52669bd01c538a2f8c2ee40f0dd687aca9b"
+        },
+        {
+          "path": "research/reports/gate-local-verification-hom23-20270102/REPORT.md",
+          "git_blob_sha256": "5dafcd97a7149acdc4d6b17679ec7e55ab08226cb4697f73165901e940cbb549",
+          "worktree_sha256": "5dafcd97a7149acdc4d6b17679ec7e55ab08226cb4697f73165901e940cbb549"
+        },
+        {
+          "path": "research/reports/d01v6-episodic-homeostasis-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+          "git_blob_sha256": "d837eef62c7aa207a2ff1832f30ff16b5c1ee8837c0dbd7cdf67821103aaa1fd",
+          "worktree_sha256": "d837eef62c7aa207a2ff1832f30ff16b5c1ee8837c0dbd7cdf67821103aaa1fd"
+        },
+        {
+          "path": "research/reports/d01v7-severe-exposure-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+          "git_blob_sha256": "d7df4d2a1b8f23d1e14c3a7851b9a1e5d66925a8a697303ad14d3aed7ea86656",
+          "worktree_sha256": "d7df4d2a1b8f23d1e14c3a7851b9a1e5d66925a8a697303ad14d3aed7ea86656"
+        },
+        {
+          "path": "research/reports/d01v8-availability-normalization-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+          "git_blob_sha256": "9b5d9a9dc33230d9ea59913c4697a7da2ae1671351af2618dd4cecca1589f23d",
+          "worktree_sha256": "9b5d9a9dc33230d9ea59913c4697a7da2ae1671351af2618dd4cecca1589f23d"
+        },
+        {
+          "path": "research/reports/flut001-reference-interpolation-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+          "git_blob_sha256": "52b0cc1075b4328b8abbb354d54462fea6b615210afae3286978a48ffd5a2325",
+          "worktree_sha256": "52b0cc1075b4328b8abbb354d54462fea6b615210afae3286978a48ffd5a2325"
+        },
+        {
+          "path": "research/reports/d01v9-observed-spike-buffer-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+          "git_blob_sha256": "a2d4803119db09a939331a39314205da3533183937479b64abd4fb06be4b3aed",
+          "worktree_sha256": "a2d4803119db09a939331a39314205da3533183937479b64abd4fb06be4b3aed"
+        },
+        {
+          "path": "research/reports/flut002-reference-stability-plasticity-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+          "git_blob_sha256": "159ac3218bebd080538c013f18f6506029dca6fad44d86afd6ba3c02466054e2",
+          "worktree_sha256": "159ac3218bebd080538c013f18f6506029dca6fad44d86afd6ba3c02466054e2"
+        },
+        {
+          "path": "research/reports/d01v10-native-event-gain-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+          "git_blob_sha256": "8b3c0cee8c1874f2e0817f304c66e24f039fddd4573c747e5fd6bd0761560958",
+          "worktree_sha256": "8b3c0cee8c1874f2e0817f304c66e24f039fddd4573c747e5fd6bd0761560958"
+        },
+        {
+          "path": "research/reports/flut003-reference-credit-reversal-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+          "git_blob_sha256": "d836c5541d744771107f9cdf1be8c416597b4e1f1a5aeea4c01f0c351d9a80f0",
+          "worktree_sha256": "d836c5541d744771107f9cdf1be8c416597b4e1f1a5aeea4c01f0c351d9a80f0"
+        },
+        {
+          "path": "research/reports/d01v11-learned-gain-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+          "git_blob_sha256": "c97f06d9f334ee3205825d67259775d253b9bc7629d01ac8101a7e16902e7243",
+          "worktree_sha256": "c97f06d9f334ee3205825d67259775d253b9bc7629d01ac8101a7e16902e7243"
+        }
+      ],
+      "new_evidence_promoted": false
+    },
+    {
+      "id": "A06",
+      "priority": "P0",
+      "dependencies": [
+        "A05"
+      ],
+      "acceptance": "Reproduzierbare Clean-/Research-Builds, Release-ID/Hashes, Restore-/Rollback-Test und getrennte DATA-Pakete; Freigabe durch T.",
+      "person_days": {
+        "min": 1.0,
+        "max": 3.0
+      },
+      "roles": [
+        "E",
+        "T"
+      ],
+      "status": "BLOCKED_SEPARATE_CLEAN_AUTHORITY",
+      "assessment": "Clean export strips frozen authority material required by maintained runtime. No claimed release, restore or rollback verification on clean template. Need separate canonical numerical design and fresh authority path.",
+      "sources": [],
+      "new_evidence_promoted": false
+    },
+    {
+      "id": "B01",
+      "priority": "P0",
+      "dependencies": [
+        "A01"
+      ],
+      "acceptance": "Alle Core/Playground/Alt-Routen und Konfigurationen im maschinenlesbaren Register; kein unbekannter Eintrag, Status + Quelle je Element.",
+      "person_days": {
+        "min": 2.0,
+        "max": 5.0
+      },
+      "roles": [
+        "E"
+      ],
+      "status": "NOT_REASSESSED",
+      "assessment": "No new completion verified in this assessment; original DoD and dependencies remain binding.",
+      "sources": [],
+      "new_evidence_promoted": false
+    },
+    {
+      "id": "B02",
+      "priority": "P0",
+      "dependencies": [
+        "B01",
+        "C01"
+      ],
+      "acceptance": "Gemeinsame schema-validierte API; alle verfügbaren Parameter an genau einer Stelle editierbar, Roundtrip ohne Verlust, ungültige Kombinationen abgelehnt.",
+      "person_days": {
+        "min": 3.0,
+        "max": 8.0
+      },
+      "roles": [
+        "E"
+      ],
+      "status": "NOT_REASSESSED",
+      "assessment": "No new completion verified in this assessment; original DoD and dependencies remain binding.",
+      "sources": [],
+      "new_evidence_promoted": false
+    },
+    {
+      "id": "B03",
+      "priority": "P0",
+      "dependencies": [
+        "B02",
+        "C03"
+      ],
+      "acceptance": "Reale Graph-Kanten/Einheiten/Parameter stimmen mit Compiler-Receipt überein; sichtbare Trace-Werte aus tatsächlichen Signalen; Änderungs-Roundtrip.",
+      "person_days": {
+        "min": 5.0,
+        "max": 12.0
+      },
+      "roles": [
+        "E"
+      ],
+      "status": "NOT_REASSESSED",
+      "assessment": "No new completion verified in this assessment; original DoD and dependencies remain binding.",
+      "sources": [],
+      "new_evidence_promoted": false
+    },
+    {
+      "id": "B04",
+      "priority": "P0",
+      "dependencies": [
+        "B01"
+      ],
+      "acceptance": "Alle vorhandenen Funktionen erreichbar; Desktop/Tablet/Mobile Navigation, Tastatur, keine verwaiste Route, Migrationstest.",
+      "person_days": {
+        "min": 3.0,
+        "max": 6.0
+      },
+      "roles": [
+        "E"
+      ],
+      "status": "NOT_REASSESSED",
+      "assessment": "No new completion verified in this assessment; original DoD and dependencies remain binding.",
+      "sources": [],
+      "new_evidence_promoted": false
+    },
+    {
+      "id": "B05",
+      "priority": "P0",
+      "dependencies": [
+        "B04"
+      ],
+      "acceptance": "Einsteiger durchläuft Tutorial ohne Vorkenntnis, Profi-Funktionen bleiben erreichbar; echte Datenanimation auch bei leerem Zustand korrekt.",
+      "person_days": {
+        "min": 2.0,
+        "max": 5.0
+      },
+      "roles": [
+        "E",
+        "T"
+      ],
+      "status": "NOT_REASSESSED",
+      "assessment": "No new completion verified in this assessment; original DoD and dependencies remain binding.",
+      "sources": [],
+      "new_evidence_promoted": false
+    },
+    {
+      "id": "B06",
+      "priority": "P0",
+      "dependencies": [
+        "I01",
+        "I06"
+      ],
+      "acceptance": "Karten für alle RQ mit Quelle/Status/Antwort/Grenze; kein falscher EVID-Verweis, alle Links/Filter geprüft.",
+      "person_days": {
+        "min": 2.0,
+        "max": 5.0
+      },
+      "roles": [
+        "E",
+        "S"
+      ],
+      "status": "PARTIAL_LOCAL_VERIFICATION",
+      "assessment": "83/160 catalog responses; 77 unresolved. All 33 new RQ literature linked (32 corrected); 17 open new questions now have explicit prospective plans, not frozen or run.",
+      "sources": [
+        {
+          "path": "research/notes/catalog-working-answer-index-v1.json",
+          "git_blob_sha256": "bb3e826ef80abada18616c238d50c44cb4bd650e2f325d4ab7949da929852b68",
+          "worktree_sha256": "bb3e826ef80abada18616c238d50c44cb4bd650e2f325d4ab7949da929852b68"
+        },
+        {
+          "path": "research/reports/rq-bounded-scaling-dirty-20270102/ANSWER-SOURCES.json",
+          "git_blob_sha256": "710e95eb28b2d6fe19ecbc6463cc9d71db8edc11c580886a00999d10de4f9b42",
+          "worktree_sha256": "710e95eb28b2d6fe19ecbc6463cc9d71db8edc11c580886a00999d10de4f9b42"
+        },
+        {
+          "path": "research/reports/rq-sim-interop-bounded-20270102/ANSWER-SOURCES.json",
+          "git_blob_sha256": "9406988b0e957518ca2a78f07419025efde3ed8c5c0a8075a8a4dfee73cc8d19",
+          "worktree_sha256": "9406988b0e957518ca2a78f07419025efde3ed8c5c0a8075a8a4dfee73cc8d19"
+        },
+        {
+          "path": "research/reports/rq-backend-contracts-bounded-20270102/ANSWER-SOURCES.json",
+          "git_blob_sha256": "fcf6cbf499d5c8e34c662d751ec132aa2a2c2c47bd663aaad97f0934d5fc0fde",
+          "worktree_sha256": "fcf6cbf499d5c8e34c662d751ec132aa2a2c2c47bd663aaad97f0934d5fc0fde"
+        },
+        {
+          "path": "research/reports/rq-gate-fuzzy-contracts-bounded-20270102/ANSWER-SOURCES.json",
+          "git_blob_sha256": "3e217e6599495a6f17b2ed8671d3c0d24069e5b14d2c4b046632f13a799ae131",
+          "worktree_sha256": "3e217e6599495a6f17b2ed8671d3c0d24069e5b14d2c4b046632f13a799ae131"
+        },
+        {
+          "path": "research/reports/d01v7-severe-exposure-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+          "git_blob_sha256": "d7df4d2a1b8f23d1e14c3a7851b9a1e5d66925a8a697303ad14d3aed7ea86656",
+          "worktree_sha256": "d7df4d2a1b8f23d1e14c3a7851b9a1e5d66925a8a697303ad14d3aed7ea86656"
+        },
+        {
+          "path": "research/reports/rq-flut001-reference-boundary-20270102/ANSWER-SOURCES.json",
+          "git_blob_sha256": "faa421c333b51235e0156d13fe1035c45ad4ad344a9b32f4ddff1d273d1b3144",
+          "worktree_sha256": "faa421c333b51235e0156d13fe1035c45ad4ad344a9b32f4ddff1d273d1b3144"
+        },
+        {
+          "path": "research/reports/d01v8-availability-normalization-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+          "git_blob_sha256": "9b5d9a9dc33230d9ea59913c4697a7da2ae1671351af2618dd4cecca1589f23d",
+          "worktree_sha256": "9b5d9a9dc33230d9ea59913c4697a7da2ae1671351af2618dd4cecca1589f23d"
+        },
+        {
+          "path": "research/reports/rq-flut002-reference-boundary-20270102/ANSWER-SOURCES.json",
+          "git_blob_sha256": "82749a66ecace410b097762b170747236df5dc3e016e7de108ca5449282576fc",
+          "worktree_sha256": "82749a66ecace410b097762b170747236df5dc3e016e7de108ca5449282576fc"
+        },
+        {
+          "path": "research/reports/d01v9-observed-spike-buffer-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+          "git_blob_sha256": "a2d4803119db09a939331a39314205da3533183937479b64abd4fb06be4b3aed",
+          "worktree_sha256": "a2d4803119db09a939331a39314205da3533183937479b64abd4fb06be4b3aed"
+        },
+        {
+          "path": "research/reports/rq-flut003-reference-boundary-20270102/ANSWER-SOURCES.json",
+          "git_blob_sha256": "9a68fc992ee2ab8c0a13690303d7323ed61f5f53eada3912f28b7b66e0f0cc7a",
+          "worktree_sha256": "9a68fc992ee2ab8c0a13690303d7323ed61f5f53eada3912f28b7b66e0f0cc7a"
+        },
+        {
+          "path": "research/reports/d01v10-native-event-gain-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+          "git_blob_sha256": "8b3c0cee8c1874f2e0817f304c66e24f039fddd4573c747e5fd6bd0761560958",
+          "worktree_sha256": "8b3c0cee8c1874f2e0817f304c66e24f039fddd4573c747e5fd6bd0761560958"
+        },
+        {
+          "path": "research/reports/rq-logic-v11-bounded-20270102/ANSWER-SOURCES.json",
+          "git_blob_sha256": "f2de501e22c80eaae8a27a9a6c0deaa15984e49c090698d16426ffd5656db7ed",
+          "worktree_sha256": "f2de501e22c80eaae8a27a9a6c0deaa15984e49c090698d16426ffd5656db7ed"
+        },
+        {
+          "path": "research/reports/rq-literature-mapping-20270102/VALIDATION.json",
+          "git_blob_sha256": "a69721a5dab2d120d9eab1e9577a2f364fe3e6af83cf2f9e0f9813f5b1eb218d",
+          "worktree_sha256": "a69721a5dab2d120d9eab1e9577a2f364fe3e6af83cf2f9e0f9813f5b1eb218d"
+        },
+        {
+          "path": "research/reports/rq-new-experiment-queue-plan-20270102/PROSPECTIVE-QUEUE-DRAFT.md",
+          "git_blob_sha256": "6583f134eeb579bb60503354f30e0619f70534aaea54c1c8b8d0522e5680cbd8",
+          "worktree_sha256": "6583f134eeb579bb60503354f30e0619f70534aaea54c1c8b8d0522e5680cbd8"
+        }
+      ],
+      "new_evidence_promoted": false
+    },
+    {
+      "id": "B07",
+      "priority": "P0",
+      "dependencies": [
+        "G02"
+      ],
+      "acceptance": "CPU/RAM/GPU/VRAM/SSD-Ausgabe mit Messzeit/Einheiten, Null/Unavailable statt Fake; unabhängige OS-Abgleichsfixture.",
+      "person_days": {
+        "min": 2.0,
+        "max": 5.0
+      },
+      "roles": [
+        "E"
+      ],
+      "status": "NOT_REASSESSED",
+      "assessment": "No new completion verified in this assessment; original DoD and dependencies remain binding.",
+      "sources": [],
+      "new_evidence_promoted": false
+    },
+    {
+      "id": "B08",
+      "priority": "P0",
+      "dependencies": [
+        "B04",
+        "H06"
+      ],
+      "acceptance": "Links zu tatsächlichen Profilen und Git geprüft; Benchmark-Export und Vergleichsrouten per Browser-Test nutzbar.",
+      "person_days": {
+        "min": 1.0,
+        "max": 3.0
+      },
+      "roles": [
+        "E"
+      ],
+      "status": "NOT_REASSESSED",
+      "assessment": "No new completion verified in this assessment; original DoD and dependencies remain binding.",
+      "sources": [],
+      "new_evidence_promoted": false
+    },
+    {
+      "id": "C01",
+      "priority": "P0",
+      "dependencies": [
+        "A01"
+      ],
+      "acceptance": "Gemeinsame versionierte Backend-/Zustandsschnittstelle mit fail-closed Vertrag, unabhängige CPU/CUDA-Adaptertests.",
+      "person_days": {
+        "min": 5.0,
+        "max": 12.0
+      },
+      "roles": [
+        "E"
+      ],
+      "status": "PARTIAL_LOCAL_VERIFICATION",
+      "assessment": "30/30 exact backend contract fixtures passed: identity, fingerprint, D1/D2 and continuation fail-closed. No general physical CPU/CUDA execution equivalence.",
+      "sources": [
+        {
+          "path": "research/reports/rq-backend-contracts-bounded-20270102/CONTRACT-TEST-NODES.json",
+          "git_blob_sha256": "4085e376d48465b65f48ebf68a621746884c74a0398804533f20941796965eba",
+          "worktree_sha256": "4085e376d48465b65f48ebf68a621746884c74a0398804533f20941796965eba"
+        }
+      ],
+      "new_evidence_promoted": false
+    },
+    {
+      "id": "C02",
+      "priority": "P0",
+      "dependencies": [
+        "C01"
+      ],
+      "acceptance": "Jeder deklarierte Gate-Typ hat dokumentierte Ein-/Ausgänge, Datentyp, Rundung, Fehlersemantik, Referenz oder explizit unsupported; keine Schein-Unterstützung.",
+      "person_days": {
+        "min": 3.0,
+        "max": 7.0
+      },
+      "roles": [
+        "E"
+      ],
+      "status": "NOT_REASSESSED",
+      "assessment": "No new completion verified in this assessment; original DoD and dependencies remain binding.",
+      "sources": [],
+      "new_evidence_promoted": false
+    },
+    {
+      "id": "C03",
+      "priority": "P0",
+      "dependencies": [
+        "C01",
+        "C02"
+      ],
+      "acceptance": "G_ADD 1.000 CPU/GPU-Läufe bit-exakt 0 Abweichungen; eingefrorene N2-14-Gate-Sequenz 100/100, eingefrorener 110-Gate-5-Neuronen-Cluster 100/100; Test/Hash/Commit/CPU-Rohoutput committed. Bei 149/181-Gate-Variante eigene Kennung und zusätzliche Parität; nicht als 110 zählen. Engineering Verification, nicht DATA/EVID.",
+      "person_days": {
+        "min": 5.0,
+        "max": 15.0
+      },
+      "roles": [
+        "E",
+        "H"
+      ],
+      "status": "NUMERIC_CRITERION_MET_SCOPED_ENGINEERING",
+      "assessment": "Physical RTX3060 scalar G_ADD 1000/1000; current 14-gate N2 and new 110-gate five-neuron nine-synapse fixture 100/100 each, zero mismatch. 44/149/181 separately checked 300 runs, zero final mismatches after two preserved failures. Historical exact graph unavailable; no native SNN CUDA learning, full backend or performance claim. Engineering verification only.",
+      "sources": [
+        {
+          "path": "research/reports/c03-scalar-gate-20270101/TECHNICAL-RECOUNT.json",
+          "git_blob_sha256": "c3f042bdb26ac1ee8e1d5167075a28081a40630429fe56f70643bd453949fb27",
+          "worktree_sha256": "c3f042bdb26ac1ee8e1d5167075a28081a40630429fe56f70643bd453949fb27"
+        },
+        {
+          "path": "research/reports/c03-n2-and-focused-cluster-20270101/TECHNICAL-RECOUNT.json",
+          "git_blob_sha256": "640b032df81341a951c4f20089d6e62a0a0087d95680d80a94821e303cb1c4ef",
+          "worktree_sha256": "640b032df81341a951c4f20089d6e62a0a0087d95680d80a94821e303cb1c4ef"
+        },
+        {
+          "path": "research/reports/c03-scalar-graphs-20270101/TECHNICAL-RECOUNT.json",
+          "git_blob_sha256": "710e4868b37ccdd12f9388322d6b842d02300de0fe94683aaaa2a195b3827b71",
+          "worktree_sha256": "710e4868b37ccdd12f9388322d6b842d02300de0fe94683aaaa2a195b3827b71"
+        }
+      ],
+      "new_evidence_promoted": false
+    },
+    {
+      "id": "C04",
+      "priority": "P0",
+      "dependencies": [
+        "C03",
+        "B02"
+      ],
+      "acceptance": "Zentrale Konfiguration löst tatsächlich native Runtime-Ausführung aus; Signal-/State-Trace deckt konfigurierte Operationen; Backend-Vertragsfixtures grün.",
+      "person_days": {
+        "min": 5.0,
+        "max": 12.0
+      },
+      "roles": [
+        "E",
+        "H"
+      ],
+      "status": "NOT_REASSESSED",
+      "assessment": "No new completion verified in this assessment; original DoD and dependencies remain binding.",
+      "sources": [],
+      "new_evidence_promoted": false
+    },
+    {
+      "id": "C05",
+      "priority": "P0",
+      "dependencies": [
+        "C01"
+      ],
+      "acceptance": "Alle Lern-/Synapsenregeln besitzen versionierte Semantik, Reihenfolge und Grenztests; CPU/CUDA gleich bzw. vorab numerisch begrenzte Abweichung.",
+      "person_days": {
+        "min": 5.0,
+        "max": 15.0
+      },
+      "roles": [
+        "E",
+        "S"
+      ],
+      "status": "PARTIAL_LOCAL_VERIFICATION",
+      "assessment": "Four exact learning contract draft fixtures passed; identity, pair timing and defaults documented. STP, stable edge ID, credit, weight decay and CUDA learning semantics still draft blockers.",
+      "sources": [
+        {
+          "path": "research/reports/rq-backend-contracts-bounded-20270102/CONTRACT-TEST-NODES.json",
+          "git_blob_sha256": "4085e376d48465b65f48ebf68a621746884c74a0398804533f20941796965eba",
+          "worktree_sha256": "4085e376d48465b65f48ebf68a621746884c74a0398804533f20941796965eba"
+        }
+      ],
+      "new_evidence_promoted": false
+    },
+    {
+      "id": "C06",
+      "priority": "P0",
+      "dependencies": [
+        "C01",
+        "C05"
+      ],
+      "acceptance": "Checkpoint/RNG/Queues/Lernen/Metadaten unverändert; Restore-Suffix-Trace und State-Digest in mehreren Modellfamilien; Datenverlusttest.",
+      "person_days": {
+        "min": 4.0,
+        "max": 10.0
+      },
+      "roles": [
+        "E"
+      ],
+      "status": "PARTIAL_LOCAL_VERIFICATION",
+      "assessment": "22 PAN checkpoint fixtures pass, including small binary64 exact split continuation and transactional failed restore in 5/10/32 dimensions. Not full canonical cross-family checkpoint/RNG/learning parity.",
+      "sources": [
+        {
+          "path": "research/reports/rq-backend-contracts-bounded-20270102/CONTRACT-TEST-NODES.json",
+          "git_blob_sha256": "4085e376d48465b65f48ebf68a621746884c74a0398804533f20941796965eba",
+          "worktree_sha256": "4085e376d48465b65f48ebf68a621746884c74a0398804533f20941796965eba"
+        }
+      ],
+      "new_evidence_promoted": false
+    },
+    {
+      "id": "C07",
+      "priority": "P0",
+      "dependencies": [
+        "C01",
+        "C06"
+      ],
+      "acceptance": "Strukturmutation ausschließlich über kanonische Barriere, Journal + Undo; reproduzierbarer CSR-Rebuild und Trace nach Resume.",
+      "person_days": {
+        "min": 4.0,
+        "max": 10.0
+      },
+      "roles": [
+        "E"
+      ],
+      "status": "PARTIAL_LOCAL_VERIFICATION",
+      "assessment": "35 structural approval descriptor tests pass, fail-closed for missing authority, journal, barrier, freeze. Not full runtime GPU barrier, undo/CSR or structural learning evidence.",
+      "sources": [
+        {
+          "path": "research/reports/rq-backend-contracts-bounded-20270102/CONTRACT-TEST-NODES.json",
+          "git_blob_sha256": "4085e376d48465b65f48ebf68a621746884c74a0398804533f20941796965eba",
+          "worktree_sha256": "4085e376d48465b65f48ebf68a621746884c74a0398804533f20941796965eba"
+        }
+      ],
+      "new_evidence_promoted": false
+    },
+    {
+      "id": "C08",
+      "priority": "P0",
+      "dependencies": [
+        "C03",
+        "C06",
+        "C07"
+      ],
+      "acceptance": "FE1–3 vorab definierte physische Daten-/Zeit-/I/O-Parität; lokale RTX3060-Messung mit Rohdaten, keine CPU-Ersatzbehauptung.",
+      "person_days": {
+        "min": 5.0,
+        "max": 15.0
+      },
+      "roles": [
+        "E",
+        "H"
+      ],
+      "status": "PARTIAL_LOCAL_VERIFICATION",
+      "assessment": "6 FE and 13 backend-adapter tests passed, 3 CUDA-dependent cases skipped. CPU self-replay and causal feedback checks only; physical FE1–3 equivalence still open.",
+      "sources": [
+        {
+          "path": "research/reports/rq-backend-contracts-bounded-20270102/CONTRACT-TEST-NODES.json",
+          "git_blob_sha256": "4085e376d48465b65f48ebf68a621746884c74a0398804533f20941796965eba",
+          "worktree_sha256": "4085e376d48465b65f48ebf68a621746884c74a0398804533f20941796965eba"
+        }
+      ],
+      "new_evidence_promoted": false
+    },
+    {
+      "id": "D01",
+      "priority": "P0",
+      "dependencies": [
+        "C01",
+        "C04",
+        "C05",
+        "I03"
+      ],
+      "acceptance": "XOR >90% pro ≥3 Seeds, Learning-Off <50% auf allen Seeds, AND/OR >90%, Random-Labels <60%, alle Seeds/Kontrollen/Fehlerfälle vollständig. DATA erst nach formalem Lauf; EVID nach Review. Balanced chance=50%; strenge <50%-Regel bleibt bis vorab begründeter Revision unverändert.",
+      "person_days": {
+        "min": 5.0,
+        "max": 15.0
+      },
+      "roles": [
+        "E",
+        "S",
+        "H"
+      ],
+      "status": "MEASUREMENT_CRITERION_MET_DATA_REVIEW_PENDING",
+      "assessment": "Prior V4a controlled AND/OR/XOR successes and V6/V7 limits retained. V8 native learned XOR 1728/1728 under 0/1/2 symmetric dropout with known encoder availability-conditioned gain; all 12 seeds and every predeclared contrast/control pass, 96 arms and independent raw recount. Worst-split mean gains 48,47.67,48/48; Holm .000732 each. No endogenous gain or autonomous feature formation; human evidence review pending. V9 actual observed-spike buffering 1692/1728 and eleven perfect seeds; seed43108 fails A/B thresholds. All contrasts significant; no general robust performance. V10 continuous within-episode observed spike driven future event gain 1728/1728, all 12 seeds and predeclared controls, Holm p=.000732 each. No learned gain or autonomy. V11 external feedback-driven gain 1689/1728, oracle 1692/1728; all contrast tests pass but seed43501 A/B per-seed threshold fails both, composite negative.",
+      "sources": [
+        {
+          "path": "research/reports/d01v4a-readout-recruitment-local-20270102/EVIDENCE-REVIEW-CANDIDATE.json",
+          "git_blob_sha256": "5133a68d2c10a1aa427f501e421892781e4a2b3712e8c80da68db0c2c872be6b",
+          "worktree_sha256": "5133a68d2c10a1aa427f501e421892781e4a2b3712e8c80da68db0c2c872be6b"
+        },
+        {
+          "path": "research/reports/d01v4a-readout-recruitment-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+          "git_blob_sha256": "96974fc4f1550f51d83710b6e9429a4368487219e6e909129d100f971e7b7508",
+          "worktree_sha256": "96974fc4f1550f51d83710b6e9429a4368487219e6e909129d100f971e7b7508"
+        },
+        {
+          "path": "research/reports/d01v4a-readout-recruitment-local-20270102/archive-index.json",
+          "git_blob_sha256": "620677bcb96837c058fb4292da22c865b0e4445162a3179e5205987901f50543",
+          "worktree_sha256": "620677bcb96837c058fb4292da22c865b0e4445162a3179e5205987901f50543"
+        },
+        {
+          "path": "research/reports/d01v4c2-xor-partial-confirmation-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+          "git_blob_sha256": "06f010cb241ada535a4f4a92a446374730f2b29100fc6a07ff18b3b401eee1d3",
+          "worktree_sha256": "06f010cb241ada535a4f4a92a446374730f2b29100fc6a07ff18b3b401eee1d3"
+        },
+        {
+          "path": "research/reports/d01v6-episodic-homeostasis-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+          "git_blob_sha256": "d837eef62c7aa207a2ff1832f30ff16b5c1ee8837c0dbd7cdf67821103aaa1fd",
+          "worktree_sha256": "d837eef62c7aa207a2ff1832f30ff16b5c1ee8837c0dbd7cdf67821103aaa1fd"
+        },
+        {
+          "path": "research/reports/d01v6-episodic-homeostasis-local-20270102/verification-and-tools/D01V6-RAW-RECOUNT-20270102.json",
+          "git_blob_sha256": "95296359b60f6507209ee3ef4cbc3147bbdc05704f9098a885babd87f64ee0c6",
+          "worktree_sha256": "95296359b60f6507209ee3ef4cbc3147bbdc05704f9098a885babd87f64ee0c6"
+        },
+        {
+          "path": "research/reports/d01v7-severe-exposure-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+          "git_blob_sha256": "d7df4d2a1b8f23d1e14c3a7851b9a1e5d66925a8a697303ad14d3aed7ea86656",
+          "worktree_sha256": "d7df4d2a1b8f23d1e14c3a7851b9a1e5d66925a8a697303ad14d3aed7ea86656"
+        },
+        {
+          "path": "research/reports/d01v7-severe-exposure-local-20270102/verification-and-tools/D01V7-RAW-RECOUNT-20270102.json",
+          "git_blob_sha256": "6c8fcee3d50d5cdd7393f88c04f7d9bd09b8ee8c5be2621f48ed8674e3da2cf0",
+          "worktree_sha256": "6c8fcee3d50d5cdd7393f88c04f7d9bd09b8ee8c5be2621f48ed8674e3da2cf0"
+        },
+        {
+          "path": "research/reports/d01v8-availability-normalization-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+          "git_blob_sha256": "9b5d9a9dc33230d9ea59913c4697a7da2ae1671351af2618dd4cecca1589f23d",
+          "worktree_sha256": "9b5d9a9dc33230d9ea59913c4697a7da2ae1671351af2618dd4cecca1589f23d"
+        },
+        {
+          "path": "research/reports/d01v8-availability-normalization-local-20270102/verification-and-tools/D01V8-RAW-RECOUNT-20270102.json",
+          "git_blob_sha256": "2a546460997f95ea3a03ee0c45112cd0e87172618e92b674f334ecd0dce3e544",
+          "worktree_sha256": "2a546460997f95ea3a03ee0c45112cd0e87172618e92b674f334ecd0dce3e544"
+        },
+        {
+          "path": "research/reports/d01v9-observed-spike-buffer-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+          "git_blob_sha256": "a2d4803119db09a939331a39314205da3533183937479b64abd4fb06be4b3aed",
+          "worktree_sha256": "a2d4803119db09a939331a39314205da3533183937479b64abd4fb06be4b3aed"
+        },
+        {
+          "path": "research/reports/d01v9-observed-spike-buffer-local-20270102/verification-and-tools/D01V9-RAW-RECOUNT-20270102.json",
+          "git_blob_sha256": "ddd1462b9174f5c49445935c2f518fef73174df8cfd4ff33adf91cea7f18476c",
+          "worktree_sha256": "ddd1462b9174f5c49445935c2f518fef73174df8cfd4ff33adf91cea7f18476c"
+        },
+        {
+          "path": "research/reports/d01v10-native-event-gain-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+          "git_blob_sha256": "8b3c0cee8c1874f2e0817f304c66e24f039fddd4573c747e5fd6bd0761560958",
+          "worktree_sha256": "8b3c0cee8c1874f2e0817f304c66e24f039fddd4573c747e5fd6bd0761560958"
+        },
+        {
+          "path": "research/reports/d01v10-native-event-gain-local-20270102/verification-and-tools/D01V10-RAW-RECOUNT-20270102.json",
+          "git_blob_sha256": "87de0b5a5312d4b397e4a5c95434468ee2a3ad6cf10c16bec3dc4467d1e57c54",
+          "worktree_sha256": "87de0b5a5312d4b397e4a5c95434468ee2a3ad6cf10c16bec3dc4467d1e57c54"
+        },
+        {
+          "path": "research/reports/d01v11-learned-gain-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+          "git_blob_sha256": "c97f06d9f334ee3205825d67259775d253b9bc7629d01ac8101a7e16902e7243",
+          "worktree_sha256": "c97f06d9f334ee3205825d67259775d253b9bc7629d01ac8101a7e16902e7243"
+        },
+        {
+          "path": "research/reports/d01v11-learned-gain-local-20270102/verification-and-tools/D01V11-RAW-RECOUNT-20270102.json",
+          "git_blob_sha256": "f4f32693d7ce5500e73ba572cf4ef95e38bb6346426324ed2360257bf48c95a8",
+          "worktree_sha256": "f4f32693d7ce5500e73ba572cf4ef95e38bb6346426324ed2360257bf48c95a8"
+        }
+      ],
+      "new_evidence_promoted": false
+    },
+    {
+      "id": "D02",
+      "priority": "P0",
+      "dependencies": [
+        "D01",
+        "E02",
+        "E03"
+      ],
+      "acceptance": "Gleiche vorher definierte Teilmuster-, Overlap- und Sequenz-Splits; 25/50/75% + Controls, Recall/Mehrfachausgaben/Abstention, Holdout getrennt.",
+      "person_days": {
+        "min": 4.0,
+        "max": 12.0
+      },
+      "roles": [
+        "E",
+        "S"
+      ],
+      "status": "NOT_REASSESSED",
+      "assessment": "No new completion verified in this assessment; original DoD and dependencies remain binding.",
+      "sources": [],
+      "new_evidence_promoted": false
+    },
+    {
+      "id": "D03",
+      "priority": "P0",
+      "dependencies": [
+        "D01",
+        "I03"
+      ],
+      "acceptance": "Positivkontrolle erkennt bekanntes Muster, Zufallsmuster nicht erkannt, Learning-Off kein Effekt, mindestens eine Ursache für 0/480 prospektiv widerlegt oder gestützt. Neues DATA; alter GEN001-V2 unverändert. EVID17 gehört separat zurückgezogenem EXP-STDP-0001, nicht GEN001.",
+      "person_days": {
+        "min": 3.0,
+        "max": 8.0
+      },
+      "roles": [
+        "E",
+        "S"
+      ],
+      "status": "MEASUREMENT_CRITERION_MET_DATA_REVIEW_PENDING",
+      "assessment": "12 seeds, 2,640 episodes, 42,240 native ticks. Gain256 96/96 activity vs gain1 0/96; known positive 24/24, neutral 24/24 silent, no updates off/sham. All output channels active at overgain: no selective learning there. Independent Gain16 562/576 correct (97.5694%), random82, permutation112, off/sham zero, seven Holm p=2.384e-7; supervised known families, not generalization to arbitrary classes. Original GEN001 negative unchanged.",
+      "sources": [
+        {
+          "path": "research/reports/d03-gain-diagnostic-fix01-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+          "git_blob_sha256": "640c1a42814c04adddf016666ab5af95df9494eb46451911a1b80a305151245b",
+          "worktree_sha256": "640c1a42814c04adddf016666ab5af95df9494eb46451911a1b80a305151245b"
+        },
+        {
+          "path": "research/reports/d03-gain-diagnostic-fix01-20270102/D03-RECOUNT-FIX01-20270101.json",
+          "git_blob_sha256": "37d816d07f1fb494436717b55ef6d43d73217d8dc4ad9e256f2eb71bee1c0575",
+          "worktree_sha256": "37d816d07f1fb494436717b55ef6d43d73217d8dc4ad9e256f2eb71bee1c0575"
+        },
+        {
+          "path": "research/reports/gen16-confirmation-local-20270102/EVIDENCE-REVIEW-CANDIDATE.json",
+          "git_blob_sha256": "c2c13bfc8644546e48bb0e182e4b5976a109581bb31dd49f31145b17bae3d4ec",
+          "worktree_sha256": "c2c13bfc8644546e48bb0e182e4b5976a109581bb31dd49f31145b17bae3d4ec"
+        },
+        {
+          "path": "research/reports/gen16-confirmation-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+          "git_blob_sha256": "ece76ef73685d531f6b1074dcd4ea8b66fa77f32928c8af299e922e38faeab0c",
+          "worktree_sha256": "ece76ef73685d531f6b1074dcd4ea8b66fa77f32928c8af299e922e38faeab0c"
+        }
+      ],
+      "new_evidence_promoted": false
+    },
+    {
+      "id": "D04",
+      "priority": "P0",
+      "dependencies": [
+        "D01",
+        "I03",
+        "H01"
+      ],
+      "acceptance": "Mindestens ein etabliertes Task mit gepinntem Dataset/Split, Baselines, Seeds, Lernbudget, primärem Effekt und Falsifikationsschwelle; vollständiges Resultat auch bei Scheitern. Keine garantierte Überlegenheit.",
+      "person_days": {
+        "min": 5.0,
+        "max": 20.0
+      },
+      "roles": [
+        "E",
+        "S",
+        "H"
+      ],
+      "status": "NOT_REASSESSED",
+      "assessment": "No new completion verified in this assessment; original DoD and dependencies remain binding.",
+      "sources": [],
+      "new_evidence_promoted": false
+    },
+    {
+      "id": "D05",
+      "priority": "P0",
+      "dependencies": [
+        "C03",
+        "C05",
+        "B02"
+      ],
+      "acceptance": "Präregistrierte matched Comparisons über relevante Modell-/Feedbackkombinationen; fair gleiche Budgets und Seeds, Analyse pro Familie.",
+      "person_days": {
+        "min": 5.0,
+        "max": 15.0
+      },
+      "roles": [
+        "E",
+        "S",
+        "H"
+      ],
+      "status": "NOT_REASSESSED",
+      "assessment": "No new completion verified in this assessment; original DoD and dependencies remain binding.",
+      "sources": [],
+      "new_evidence_promoted": false
+    },
+    {
+      "id": "D06",
+      "priority": "P0",
+      "dependencies": [
+        "D01",
+        "D02",
+        "I03"
+      ],
+      "acceptance": "Native Updates und Datenherkunft nachweisbar; Holdout und Leakage-Prüfung, Fehler-/Credit-Regel- und Forgetting-Ablation, Konfidenzintervalle.",
+      "person_days": {
+        "min": 4.0,
+        "max": 10.0
+      },
+      "roles": [
+        "E",
+        "S"
+      ],
+      "status": "PARTIAL_LOCAL_VERIFICATION",
+      "assessment": "V9 independently recounted 5,898,240 eligibility pairs, 893,494 output changes, 75,264 exact acquisition/replay spike pairs; 36 output-silent 01 trials on one seed despite active hidden features. No generalized credit/forgetting or uncertainty proof. V10 5,898,240 eligibility pairs, 895,162 output updates, 75,264 future-event transactions. No isolated learned credit allocation. V11 139997 calibration weight updates, 737280 eligibility pairs and 21504 native gated transactions; external gain table, not endogenous credit.",
+      "sources": [
+        {
+          "path": "research/reports/d01v6-episodic-homeostasis-local-20270102/verification-and-tools/D01V6-RAW-RECOUNT-20270102.json",
+          "git_blob_sha256": "95296359b60f6507209ee3ef4cbc3147bbdc05704f9098a885babd87f64ee0c6",
+          "worktree_sha256": "95296359b60f6507209ee3ef4cbc3147bbdc05704f9098a885babd87f64ee0c6"
+        },
+        {
+          "path": "research/reports/d01v7-severe-exposure-local-20270102/verification-and-tools/D01V7-RAW-RECOUNT-20270102.json",
+          "git_blob_sha256": "6c8fcee3d50d5cdd7393f88c04f7d9bd09b8ee8c5be2621f48ed8674e3da2cf0",
+          "worktree_sha256": "6c8fcee3d50d5cdd7393f88c04f7d9bd09b8ee8c5be2621f48ed8674e3da2cf0"
+        },
+        {
+          "path": "research/reports/d01v8-availability-normalization-local-20270102/verification-and-tools/D01V8-RAW-RECOUNT-20270102.json",
+          "git_blob_sha256": "2a546460997f95ea3a03ee0c45112cd0e87172618e92b674f334ecd0dce3e544",
+          "worktree_sha256": "2a546460997f95ea3a03ee0c45112cd0e87172618e92b674f334ecd0dce3e544"
+        },
+        {
+          "path": "research/reports/d01v9-observed-spike-buffer-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+          "git_blob_sha256": "a2d4803119db09a939331a39314205da3533183937479b64abd4fb06be4b3aed",
+          "worktree_sha256": "a2d4803119db09a939331a39314205da3533183937479b64abd4fb06be4b3aed"
+        },
+        {
+          "path": "research/reports/d01v9-observed-spike-buffer-local-20270102/verification-and-tools/D01V9-RAW-RECOUNT-20270102.json",
+          "git_blob_sha256": "ddd1462b9174f5c49445935c2f518fef73174df8cfd4ff33adf91cea7f18476c",
+          "worktree_sha256": "ddd1462b9174f5c49445935c2f518fef73174df8cfd4ff33adf91cea7f18476c"
+        },
+        {
+          "path": "research/reports/d01v10-native-event-gain-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+          "git_blob_sha256": "8b3c0cee8c1874f2e0817f304c66e24f039fddd4573c747e5fd6bd0761560958",
+          "worktree_sha256": "8b3c0cee8c1874f2e0817f304c66e24f039fddd4573c747e5fd6bd0761560958"
+        },
+        {
+          "path": "research/reports/d01v10-native-event-gain-local-20270102/verification-and-tools/D01V10-RAW-RECOUNT-20270102.json",
+          "git_blob_sha256": "87de0b5a5312d4b397e4a5c95434468ee2a3ad6cf10c16bec3dc4467d1e57c54",
+          "worktree_sha256": "87de0b5a5312d4b397e4a5c95434468ee2a3ad6cf10c16bec3dc4467d1e57c54"
+        },
+        {
+          "path": "research/reports/d01v11-learned-gain-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+          "git_blob_sha256": "c97f06d9f334ee3205825d67259775d253b9bc7629d01ac8101a7e16902e7243",
+          "worktree_sha256": "c97f06d9f334ee3205825d67259775d253b9bc7629d01ac8101a7e16902e7243"
+        },
+        {
+          "path": "research/reports/d01v11-learned-gain-local-20270102/verification-and-tools/D01V11-RAW-RECOUNT-20270102.json",
+          "git_blob_sha256": "f4f32693d7ce5500e73ba572cf4ef95e38bb6346426324ed2360257bf48c95a8",
+          "worktree_sha256": "f4f32693d7ce5500e73ba572cf4ef95e38bb6346426324ed2360257bf48c95a8"
+        }
+      ],
+      "new_evidence_promoted": false
+    },
+    {
+      "id": "D07",
+      "priority": "P0",
+      "dependencies": [
+        "D04",
+        "D05",
+        "G05",
+        "I03"
+      ],
+      "acceptance": "Auswahl nur vorab definiert auf Validation; Kandidat/Config/Seed frozen, Ressourcenpreflight und einmaliger Holdout; alle Arm-Ergebnisse gesichert.",
+      "person_days": {
+        "min": 3.0,
+        "max": 10.0
+      },
+      "roles": [
+        "E",
+        "S",
+        "H"
+      ],
+      "status": "NOT_REASSESSED",
+      "assessment": "No new completion verified in this assessment; original DoD and dependencies remain binding.",
+      "sources": [],
+      "new_evidence_promoted": false
+    },
+    {
+      "id": "E01",
+      "priority": "P0",
+      "dependencies": [
+        "C02",
+        "C04"
+      ],
+      "acceptance": "Analogwerttabelle und Interpolation, Membership/Spike/Probability klar getrennt; Grenzwerte und Roundtrip, CPU-Referenz und native Signalspur.",
+      "person_days": {
+        "min": 3.0,
+        "max": 8.0
+      },
+      "roles": [
+        "E"
+      ],
+      "status": "NOT_REASSESSED",
+      "assessment": "No new completion verified in this assessment; original DoD and dependencies remain binding.",
+      "sources": [],
+      "new_evidence_promoted": false
+    },
+    {
+      "id": "E02",
+      "priority": "P0",
+      "dependencies": [
+        "C05",
+        "E01"
+      ],
+      "acceptance": "TP/TN/FP/FN je korrekt wirkender Update-Trace inklusive negativen Credits, Confidence/Width separat, No-Learning/Random-Kontrollen und Freeze-Resume.",
+      "person_days": {
+        "min": 5.0,
+        "max": 15.0
+      },
+      "roles": [
+        "E",
+        "S"
+      ],
+      "status": "PARTIAL_LOCAL_VERIFICATION",
+      "assessment": "FLUT003 local signed credit, decay/expiry and no-feedback/shuffled controls independently verified; all 72 in-window reversal composites failed, no TP/TN/FP/FN complete benchmark, native or restore.",
+      "sources": [
+        {
+          "path": "research/reports/flut003-reference-credit-reversal-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+          "git_blob_sha256": "d836c5541d744771107f9cdf1be8c416597b4e1f1a5aeea4c01f0c351d9a80f0",
+          "worktree_sha256": "d836c5541d744771107f9cdf1be8c416597b4e1f1a5aeea4c01f0c351d9a80f0"
+        },
+        {
+          "path": "research/reports/flut003-reference-credit-reversal-local-20270102/verification-and-tools/FLUT003-RAW-RECOUNT-20270102.json",
+          "git_blob_sha256": "e5088435fc7d60d050860a7d361c9016a16005c0dc649ceeb205633a0651f766",
+          "worktree_sha256": "e5088435fc7d60d050860a7d361c9016a16005c0dc649ceeb205633a0651f766"
+        }
+      ],
+      "new_evidence_promoted": false
+    },
+    {
+      "id": "E03",
+      "priority": "P0",
+      "dependencies": [
+        "E02",
+        "C07"
+      ],
+      "acceptance": "Neue Muster erzeugen nachvollziehbar eigene Referenzen, Wiederholung triggert dokumentierte Promotion; Pruning/Retention/Novelty-Controls.",
+      "person_days": {
+        "min": 5.0,
+        "max": 15.0
+      },
+      "roles": [
+        "E",
+        "S"
+      ],
+      "status": "PARTIAL_LOCAL_VERIFICATION",
+      "assessment": "FLUT002 full 288-reference-arm checkerboard drift factorial: category formation and all assignment/center/radius updates independently replayed. Adaptive reward radius generated 16.92 vs fixed22.67 categories but 4.00 vs1.26 mixed and -12.45pp new accuracy. Promotion/pruning and native SNN generalization not established. FLUT003 eight self-forming singleton prototypes and frequency-matched pairs; relevant promotion initially 4/4, obsolete promotion remains after reversal. No pruning/retention proof.",
+      "sources": [
+        {
+          "path": "research/reports/flut002-reference-stability-plasticity-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+          "git_blob_sha256": "159ac3218bebd080538c013f18f6506029dca6fad44d86afd6ba3c02466054e2",
+          "worktree_sha256": "159ac3218bebd080538c013f18f6506029dca6fad44d86afd6ba3c02466054e2"
+        },
+        {
+          "path": "research/reports/flut003-reference-credit-reversal-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+          "git_blob_sha256": "d836c5541d744771107f9cdf1be8c416597b4e1f1a5aeea4c01f0c351d9a80f0",
+          "worktree_sha256": "d836c5541d744771107f9cdf1be8c416597b4e1f1a5aeea4c01f0c351d9a80f0"
+        }
+      ],
+      "new_evidence_promoted": false
+    },
+    {
+      "id": "E04",
+      "priority": "P0",
+      "dependencies": [
+        "E03",
+        "C06"
+      ],
+      "acceptance": "Einmal gespeicherte Identität per Referenz-DAG, Versions-/GC-Integrität; Restore identisch; einschließlich Index-/Metadatenkosten messen.",
+      "person_days": {
+        "min": 5.0,
+        "max": 12.0
+      },
+      "roles": [
+        "E"
+      ],
+      "status": "NOT_REASSESSED",
+      "assessment": "No new completion verified in this assessment; original DoD and dependencies remain binding.",
+      "sources": [],
+      "new_evidence_promoted": false
+    },
+    {
+      "id": "E05",
+      "priority": "P0",
+      "dependencies": [
+        "E01",
+        "E03"
+      ],
+      "acceptance": "OOD-/Extrapolation mit Holdout, Reliability/Abstention/Kalibrierung, omission/censor getrennt; keine Label-Leckage.",
+      "person_days": {
+        "min": 3.0,
+        "max": 8.0
+      },
+      "roles": [
+        "E",
+        "S"
+      ],
+      "status": "PARTIAL_LOCAL_VERIFICATION",
+      "assessment": "FLUT001 216 actual reference arms: analog interpolates unseen inner points near-identically to linear, but 100% false acceptance near observed-hull OOD; external guard eliminates OOD acceptance descriptively. Exact lookup abstains, and conditioning/penalties separate. No learned novelty/uncertainty calibration, native SNN or general OOD proof.",
+      "sources": [
+        {
+          "path": "research/reports/flut001-reference-interpolation-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+          "git_blob_sha256": "52b0cc1075b4328b8abbb354d54462fea6b615210afae3286978a48ffd5a2325",
+          "worktree_sha256": "52b0cc1075b4328b8abbb354d54462fea6b615210afae3286978a48ffd5a2325"
+        }
+      ],
+      "new_evidence_promoted": false
+    },
+    {
+      "id": "E06",
+      "priority": "P0",
+      "dependencies": [
+        "E01",
+        "C04"
+      ],
+      "acceptance": "Gain-only/threshold-only/neutral getrennt, bounded clamp; Referenzformel/Signalspuren, klare Einheiten und dokumentierte Wirkung.",
+      "person_days": {
+        "min": 4.0,
+        "max": 10.0
+      },
+      "roles": [
+        "E",
+        "S"
+      ],
+      "status": "PARTIAL_LOCAL_VERIFICATION",
+      "assessment": "V10 observed spike conditioned gain-only over future event amplitudes vs fixed-native/high/shuffle, no within-episode replay; unchanged IDs/timing and persistent weights. No independent threshold-only or entire control-grid comparison. V11 external gain-table learning has significant control contrasts but composite negative; tie ambiguity and readout recruitment unresolved.",
+      "sources": [
+        {
+          "path": "research/reports/d01v10-native-event-gain-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+          "git_blob_sha256": "8b3c0cee8c1874f2e0817f304c66e24f039fddd4573c747e5fd6bd0761560958",
+          "worktree_sha256": "8b3c0cee8c1874f2e0817f304c66e24f039fddd4573c747e5fd6bd0761560958"
+        },
+        {
+          "path": "research/reports/d01v10-native-event-gain-local-20270102/verification-and-tools/D01V10-RAW-RECOUNT-20270102.json",
+          "git_blob_sha256": "87de0b5a5312d4b397e4a5c95434468ee2a3ad6cf10c16bec3dc4467d1e57c54",
+          "worktree_sha256": "87de0b5a5312d4b397e4a5c95434468ee2a3ad6cf10c16bec3dc4467d1e57c54"
+        },
+        {
+          "path": "research/reports/d01v11-learned-gain-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+          "git_blob_sha256": "c97f06d9f334ee3205825d67259775d253b9bc7629d01ac8101a7e16902e7243",
+          "worktree_sha256": "c97f06d9f334ee3205825d67259775d253b9bc7629d01ac8101a7e16902e7243"
+        },
+        {
+          "path": "research/reports/d01v11-learned-gain-local-20270102/verification-and-tools/D01V11-RAW-RECOUNT-20270102.json",
+          "git_blob_sha256": "f4f32693d7ce5500e73ba572cf4ef95e38bb6346426324ed2360257bf48c95a8",
+          "worktree_sha256": "f4f32693d7ce5500e73ba572cf4ef95e38bb6346426324ed2360257bf48c95a8"
+        }
+      ],
+      "new_evidence_promoted": false
+    },
+    {
+      "id": "E07",
+      "priority": "P0",
+      "dependencies": [
+        "C03",
+        "E06",
+        "G06"
+      ],
+      "acceptance": "Seeded stochastic/dt- und Präzisionsleiter gegen analytische/Independent Referenz, Spike-Time/Misses und Spannungsfehler getrennt; keine ausgelassenen kausalen Ticks.",
+      "person_days": {
+        "min": 5.0,
+        "max": 12.0
+      },
+      "roles": [
+        "E",
+        "S",
+        "H"
+      ],
+      "status": "NOT_REASSESSED",
+      "assessment": "No new completion verified in this assessment; original DoD and dependencies remain binding.",
+      "sources": [],
+      "new_evidence_promoted": false
+    },
+    {
+      "id": "F01",
+      "priority": "P1",
+      "dependencies": [
+        "D01",
+        "I03"
+      ],
+      "acceptance": "Intrinsische vs. externe Reize, Einzel-/Nachbaraktivierung getrennt in vorab definierten Simulationsarmen; Vermehrung/Selbsterhaltung mit gemessenen Kontrollen, keine biologische Generalisierung.",
+      "person_days": {
+        "min": 5.0,
+        "max": 15.0
+      },
+      "roles": [
+        "S",
+        "E"
+      ],
+      "status": "NOT_REASSESSED",
+      "assessment": "No new completion verified in this assessment; original DoD and dependencies remain binding.",
+      "sources": [],
+      "new_evidence_promoted": false
+    },
+    {
+      "id": "F02",
+      "priority": "P1",
+      "dependencies": [
+        "C05",
+        "E06"
+      ],
+      "acceptance": "Jeder optionale Mechanismus einzeln aus/an mit neutral baseline, messbare Updatewirkung, Kombination mit dokumentierter Reihenfolge.",
+      "person_days": {
+        "min": 5.0,
+        "max": 15.0
+      },
+      "roles": [
+        "E",
+        "S"
+      ],
+      "status": "PARTIAL_LOCAL_VERIFICATION",
+      "assessment": "HOM001/002/003 independent controlled CPU confirmations: 32/128 feedforward and 128 fixed recurrent, fresh seeds each; reductions 73–77% vs fixed and 59–61% vs donor-yoked. V6 reward + episodic afferent scaling active but no severe-dropout improvement. STDP/intrinsic/structural ordering not completed. V7 provides C recovery versus fixed and no-severe (Holm-p .000732), but A loses unique output and open-yoked equals closed; no composite success. V8 external availability-conditioned gain yields robust XOR; not endogenous homeostasis, next causal spikes-only protocol. V9 actual-spike gain causal acquisition/replay solves 1692/1728, but A/B threshold missed by one seed. V10 continuous event gate separate. V10 causal within-episode gain 1728/1728 with explicit engineered gain; no endogenous or long-term continuous control. V11 external learned gain only, no endogenous or persistent autonomous control.",
+      "sources": [
+        {
+          "path": "research/reports/hom001-native-synaptic-scaling-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+          "git_blob_sha256": "52f04bb87aca2c5fbebca75ef4c02747974d4d0c70fd8b45aeef377645c59045",
+          "worktree_sha256": "52f04bb87aca2c5fbebca75ef4c02747974d4d0c70fd8b45aeef377645c59045"
+        },
+        {
+          "path": "research/reports/hom002-native-synaptic-scaling-128-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+          "git_blob_sha256": "643334648ddbecb0030646733491edc365b7a818aa3879e6a55a62ac355fd5bc",
+          "worktree_sha256": "643334648ddbecb0030646733491edc365b7a818aa3879e6a55a62ac355fd5bc"
+        },
+        {
+          "path": "research/reports/hom003-native-recurrent-scaling-128-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+          "git_blob_sha256": "dc910afeab125e6a0c84ca5e226b29f991c2f9ce35390482cf54717ce25d3c08",
+          "worktree_sha256": "dc910afeab125e6a0c84ca5e226b29f991c2f9ce35390482cf54717ce25d3c08"
+        },
+        {
+          "path": "research/reports/d01v6-episodic-homeostasis-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+          "git_blob_sha256": "d837eef62c7aa207a2ff1832f30ff16b5c1ee8837c0dbd7cdf67821103aaa1fd",
+          "worktree_sha256": "d837eef62c7aa207a2ff1832f30ff16b5c1ee8837c0dbd7cdf67821103aaa1fd"
+        },
+        {
+          "path": "research/reports/d01v7-severe-exposure-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+          "git_blob_sha256": "d7df4d2a1b8f23d1e14c3a7851b9a1e5d66925a8a697303ad14d3aed7ea86656",
+          "worktree_sha256": "d7df4d2a1b8f23d1e14c3a7851b9a1e5d66925a8a697303ad14d3aed7ea86656"
+        },
+        {
+          "path": "research/reports/d01v8-availability-normalization-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+          "git_blob_sha256": "9b5d9a9dc33230d9ea59913c4697a7da2ae1671351af2618dd4cecca1589f23d",
+          "worktree_sha256": "9b5d9a9dc33230d9ea59913c4697a7da2ae1671351af2618dd4cecca1589f23d"
+        },
+        {
+          "path": "research/reports/d01v9-observed-spike-buffer-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+          "git_blob_sha256": "a2d4803119db09a939331a39314205da3533183937479b64abd4fb06be4b3aed",
+          "worktree_sha256": "a2d4803119db09a939331a39314205da3533183937479b64abd4fb06be4b3aed"
+        },
+        {
+          "path": "research/reports/d01v10-native-event-gain-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+          "git_blob_sha256": "8b3c0cee8c1874f2e0817f304c66e24f039fddd4573c747e5fd6bd0761560958",
+          "worktree_sha256": "8b3c0cee8c1874f2e0817f304c66e24f039fddd4573c747e5fd6bd0761560958"
+        },
+        {
+          "path": "research/reports/d01v11-learned-gain-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+          "git_blob_sha256": "c97f06d9f334ee3205825d67259775d253b9bc7629d01ac8101a7e16902e7243",
+          "worktree_sha256": "c97f06d9f334ee3205825d67259775d253b9bc7629d01ac8101a7e16902e7243"
+        }
+      ],
+      "new_evidence_promoted": false
+    },
+    {
+      "id": "F03",
+      "priority": "P1",
+      "dependencies": [
+        "C01",
+        "H03"
+      ],
+      "acceptance": "Mindestens je ein bestätigtes Punkt-/Mehrkompartiment-/elektrisches Modell; unabhängige numerische Referenz, Einheiten/Continuous-vs-Event-Vertrag.",
+      "person_days": {
+        "min": 7.0,
+        "max": 20.0
+      },
+      "roles": [
+        "E",
+        "S"
+      ],
+      "status": "NOT_REASSESSED",
+      "assessment": "No new completion verified in this assessment; original DoD and dependencies remain binding.",
+      "sources": [],
+      "new_evidence_promoted": false
+    },
+    {
+      "id": "F04",
+      "priority": "P1",
+      "dependencies": [
+        "C05",
+        "C08"
+      ],
+      "acceptance": "PAN/Feedback-Semantik eingefroren und echter off/on/open-loop/closed-loop Vergleich, native/Playground-Parität.",
+      "person_days": {
+        "min": 5.0,
+        "max": 15.0
+      },
+      "roles": [
+        "E",
+        "H"
+      ],
+      "status": "NOT_REASSESSED",
+      "assessment": "No new completion verified in this assessment; original DoD and dependencies remain binding.",
+      "sources": [],
+      "new_evidence_promoted": false
+    },
+    {
+      "id": "F05",
+      "priority": "P1",
+      "dependencies": [
+        "D05",
+        "I03"
+      ],
+      "acceptance": "Kontrollierte matched wiring/dimension arms, gleiche Größe/Kanten/Seed; gemessene Topologiemetriken mit Unsicherheit, keine 5D-Behauptung ohne Vorteil.",
+      "person_days": {
+        "min": 4.0,
+        "max": 12.0
+      },
+      "roles": [
+        "S",
+        "E"
+      ],
+      "status": "NOT_REASSESSED",
+      "assessment": "No new completion verified in this assessment; original DoD and dependencies remain binding.",
+      "sources": [],
+      "new_evidence_promoted": false
+    },
+    {
+      "id": "F06",
+      "priority": "P1",
+      "dependencies": [
+        "E07",
+        "H05"
+      ],
+      "acceptance": "Reale Daten und Reiz-/Störungsdaten getrennt, feste Seeds/Verteilungen, Recovery/Funktionsverlust und Konfidenz ausgewertet.",
+      "person_days": {
+        "min": 5.0,
+        "max": 15.0
+      },
+      "roles": [
+        "E",
+        "S"
+      ],
+      "status": "NOT_REASSESSED",
+      "assessment": "No new completion verified in this assessment; original DoD and dependencies remain binding.",
+      "sources": [],
+      "new_evidence_promoted": false
+    },
+    {
+      "id": "F07",
+      "priority": "P1",
+      "dependencies": [
+        "C07",
+        "F02"
+      ],
+      "acceptance": "Jede strukturelle Regel explizit aktiviert/neutral, adversariale Grenzfälle und Restore, Stabilität und Ressourcenmetriken.",
+      "person_days": {
+        "min": 6.0,
+        "max": 18.0
+      },
+      "roles": [
+        "E",
+        "S"
+      ],
+      "status": "NOT_REASSESSED",
+      "assessment": "No new completion verified in this assessment; original DoD and dependencies remain binding.",
+      "sources": [],
+      "new_evidence_promoted": false
+    },
+    {
+      "id": "G01",
+      "priority": "P1",
+      "dependencies": [
+        "C03",
+        "G02"
+      ],
+      "acceptance": "Vorab definierte Ausführungseinheit und repräsentativer Workload; p50/p95/p99/max, 20-ms-Misses und reale Updates; Zielerreichung separat.",
+      "person_days": {
+        "min": 3.0,
+        "max": 8.0
+      },
+      "roles": [
+        "E",
+        "H"
+      ],
+      "status": "NOT_REASSESSED",
+      "assessment": "No new completion verified in this assessment; original DoD and dependencies remain binding.",
+      "sources": [],
+      "new_evidence_promoted": false
+    },
+    {
+      "id": "G02",
+      "priority": "P1",
+      "dependencies": [
+        "C06"
+      ],
+      "acceptance": "Vollständige State/Kanten/Queue/History/Index-Bytes und OS Peak RSS/VRAM/SSD-I/O mit Timestamp und unabhängiger Messung.",
+      "person_days": {
+        "min": 2.0,
+        "max": 5.0
+      },
+      "roles": [
+        "E",
+        "H"
+      ],
+      "status": "NOT_REASSESSED",
+      "assessment": "No new completion verified in this assessment; original DoD and dependencies remain binding.",
+      "sources": [],
+      "new_evidence_promoted": false
+    },
+    {
+      "id": "G03",
+      "priority": "P1",
+      "dependencies": [
+        "G02",
+        "C06"
+      ],
+      "acceptance": "Working-set VRAM/RAM/SSD gegen Vollspeicher/LRU, wiederhergestellte seltene Ereignisse identisch bzw. vertragstolerant, alle Kosten.",
+      "person_days": {
+        "min": 7.0,
+        "max": 20.0
+      },
+      "roles": [
+        "E",
+        "H"
+      ],
+      "status": "NOT_REASSESSED",
+      "assessment": "No new completion verified in this assessment; original DoD and dependencies remain binding.",
+      "sources": [],
+      "new_evidence_promoted": false
+    },
+    {
+      "id": "G04",
+      "priority": "P1",
+      "dependencies": [
+        "G02",
+        "G03"
+      ],
+      "acceptance": "Speicherkapazitätsreport mit gespeicherten vs aktiv simulierten Neuronen/Kanten und Messgrenzen, keine hypothetischen Milliarden als erreicht.",
+      "person_days": {
+        "min": 2.0,
+        "max": 5.0
+      },
+      "roles": [
+        "E",
+        "H"
+      ],
+      "status": "NOT_REASSESSED",
+      "assessment": "No new completion verified in this assessment; original DoD and dependencies remain binding.",
+      "sources": [],
+      "new_evidence_promoted": false
+    },
+    {
+      "id": "G05",
+      "priority": "P1",
+      "dependencies": [
+        "C08",
+        "G01",
+        "G03"
+      ],
+      "acceptance": "Vorab freigegebene Größenleiter mit stop on limit, exakt protokollierte Schritte, Kontrollen und Ressourcen; keine erfundene 100k/10M-Messung.",
+      "person_days": {
+        "min": 5.0,
+        "max": 15.0
+      },
+      "roles": [
+        "E",
+        "H"
+      ],
+      "status": "PARTIAL_LOCAL_VERIFICATION",
+      "assessment": "CPU ladder 128 through 100,000 neurons directly observed, largest finite zero-miss size 1,024; 5k,10k,25k,100k fail strict deadline. V2 exact state/spike cache parity but primary deadline condition failed. No sustained 50 Hz, energy, PCIe, GPU/SSD or million-neuron measurement.",
+      "sources": [
+        {
+          "path": "research/reports/tier50-cpu-latency-local-20270102/REPORT.md",
+          "git_blob_sha256": "3c43db16402e9e35bbd2786f0534fa57302fa81ded69da3c83d7e779e62425be",
+          "worktree_sha256": "3c43db16402e9e35bbd2786f0534fa57302fa81ded69da3c83d7e779e62425be"
+        },
+        {
+          "path": "research/reports/tier50-cache-v2-local-20270102/REPORT.md",
+          "git_blob_sha256": "dafde785842a211c7fbb3028090ea52669bd01c538a2f8c2ee40f0dd687aca9b",
+          "worktree_sha256": "dafde785842a211c7fbb3028090ea52669bd01c538a2f8c2ee40f0dd687aca9b"
+        }
+      ],
+      "new_evidence_promoted": false
+    },
+    {
+      "id": "G06",
+      "priority": "P1",
+      "dependencies": [
+        "C01",
+        "C06"
+      ],
+      "acceptance": "FAST/MEDIUM/SLOW, deterministische tick-basierte Reproduzierbarkeit, no unintended event skipping, parameter/catch-up fixtures.",
+      "person_days": {
+        "min": 4.0,
+        "max": 12.0
+      },
+      "roles": [
+        "E"
+      ],
+      "status": "NOT_REASSESSED",
+      "assessment": "No new completion verified in this assessment; original DoD and dependencies remain binding.",
+      "sources": [],
+      "new_evidence_promoted": false
+    },
+    {
+      "id": "G07",
+      "priority": "P1",
+      "dependencies": [
+        "G01",
+        "G05"
+      ],
+      "acceptance": "Gleiche Aufgabenqualität und Budget; echte Energie falls messbar, analytische Schätzung separat; compile/warmup/run und single vs multi GPU getrennt.",
+      "person_days": {
+        "min": 4.0,
+        "max": 12.0
+      },
+      "roles": [
+        "E",
+        "H"
+      ],
+      "status": "NOT_REASSESSED",
+      "assessment": "No new completion verified in this assessment; original DoD and dependencies remain binding.",
+      "sources": [],
+      "new_evidence_promoted": false
+    },
+    {
+      "id": "H01",
+      "priority": "P1",
+      "dependencies": [
+        "B01",
+        "C01"
+      ],
+      "acceptance": "Versionsfixierter Capability-Manifest je Backend, Parameter-, Einheiten-, Solver-, Delay-/RNG-Mappings und unsupported-Liste; keine ungetesteten Support-Badges.",
+      "person_days": {
+        "min": 4.0,
+        "max": 10.0
+      },
+      "roles": [
+        "E"
+      ],
+      "status": "NOT_REASSESSED",
+      "assessment": "No new completion verified in this assessment; original DoD and dependencies remain binding.",
+      "sources": [],
+      "new_evidence_promoted": false
+    },
+    {
+      "id": "H02",
+      "priority": "P1",
+      "dependencies": [
+        "H01"
+      ],
+      "acceptance": "Bestehende Brian2-Protokolle wiederverwenden, frischer tatsächlich ausgeführter LIF/HH/f-I/Netz/STDP-Referenzrun mit Trace/Einheiten und Repro-Paket.",
+      "person_days": {
+        "min": 4.0,
+        "max": 10.0
+      },
+      "roles": [
+        "E",
+        "H"
+      ],
+      "status": "PARTIAL_LOCAL_VERIFICATION",
+      "assessment": "Limited Brian2 isolated membrane V1/V2: V2 120,000 shared-predecessor transitions same spike decisions; seeded free 10/12 strict, legacy 0/12. Not general recurrent/STDP/benchmark equivalence.",
+      "sources": [
+        {
+          "path": "research/reports/rq-sim-interop-bounded-20270102/ANSWER-SOURCES.json",
+          "git_blob_sha256": "9406988b0e957518ca2a78f07419025efde3ed8c5c0a8075a8a4dfee73cc8d19",
+          "worktree_sha256": "9406988b0e957518ca2a78f07419025efde3ed8c5c0a8075a8a4dfee73cc8d19"
+        }
+      ],
+      "new_evidence_promoted": false
+    },
+    {
+      "id": "H03",
+      "priority": "P1",
+      "dependencies": [
+        "H01",
+        "H02"
+      ],
+      "acceptance": "Je Backend eigenständig versionierter installierbarer Adapter, tatsächliche Referenzfixture, Paritätsbericht und eindeutige unsupported-Funktionen; keine pauschale Vollabnahme.",
+      "person_days": {
+        "min": 15.0,
+        "max": 45.0
+      },
+      "roles": [
+        "E",
+        "H"
+      ],
+      "status": "NOT_REASSESSED",
+      "assessment": "No new completion verified in this assessment; original DoD and dependencies remain binding.",
+      "sources": [],
+      "new_evidence_promoted": false
+    },
+    {
+      "id": "H04",
+      "priority": "P1",
+      "dependencies": [
+        "H01",
+        "H06"
+      ],
+      "acceptance": "Je genannter Vergleichskandidat Quelle/Version/Lizenz/Originaltask oder dokumentierter Blocker; echte benutzbare Referenzadapter soweit verfügbar, kein eigenes Resultat aus Fremdzahlen.",
+      "person_days": {
+        "min": 10.0,
+        "max": 35.0
+      },
+      "roles": [
+        "E",
+        "S"
+      ],
+      "status": "NOT_REASSESSED",
+      "assessment": "No new completion verified in this assessment; original DoD and dependencies remain binding.",
+      "sources": [],
+      "new_evidence_promoted": false
+    },
+    {
+      "id": "H05",
+      "priority": "P1",
+      "dependencies": [
+        "H02",
+        "I03"
+      ],
+      "acceptance": "STEP/TEMPO kompatible definierte Aufgaben, vorab festgelegte Controls und identischer Budgetrahmen; timing-destroyed und count-baseline, Rohmessungen.",
+      "person_days": {
+        "min": 5.0,
+        "max": 15.0
+      },
+      "roles": [
+        "E",
+        "S"
+      ],
+      "status": "NOT_REASSESSED",
+      "assessment": "No new completion verified in this assessment; original DoD and dependencies remain binding.",
+      "sources": [],
+      "new_evidence_promoted": false
+    },
+    {
+      "id": "H06",
+      "priority": "P1",
+      "dependencies": [
+        "C06",
+        "H01"
+      ],
+      "acceptance": "Versioniertes Manifest/Trace-/JSONL-/CSV-Schema inklusive Quellen/Units/IDs/Hash; unabhängiger Parser roundtrip und beschädigte Daten abgelehnt.",
+      "person_days": {
+        "min": 4.0,
+        "max": 10.0
+      },
+      "roles": [
+        "E"
+      ],
+      "status": "NOT_REASSESSED",
+      "assessment": "No new completion verified in this assessment; original DoD and dependencies remain binding.",
+      "sources": [],
+      "new_evidence_promoted": false
+    },
+    {
+      "id": "H07",
+      "priority": "P1",
+      "dependencies": [
+        "H06"
+      ],
+      "acceptance": "Isolation/CLI/API, verifizierter Resource-Limit- und No-Secret-Export-Test; fremde Engine eindeutig markiert; keine ungeprüfte Installation.",
+      "person_days": {
+        "min": 3.0,
+        "max": 8.0
+      },
+      "roles": [
+        "E"
+      ],
+      "status": "NOT_REASSESSED",
+      "assessment": "No new completion verified in this assessment; original DoD and dependencies remain binding.",
+      "sources": [],
+      "new_evidence_promoted": false
+    },
+    {
+      "id": "H08",
+      "priority": "P1",
+      "dependencies": [
+        "H03",
+        "H04",
+        "H05",
+        "H07"
+      ],
+      "acceptance": "Originalreproduktion belegt vor matched Tests; vergleichbare Daten/Seeds/Hardware, Uncertainty/Toleranzen, öffentlich auswertbares Paket nach Freigabe.",
+      "person_days": {
+        "min": 5.0,
+        "max": 15.0
+      },
+      "roles": [
+        "E",
+        "S",
+        "H"
+      ],
+      "status": "NOT_REASSESSED",
+      "assessment": "No new completion verified in this assessment; original DoD and dependencies remain binding.",
+      "sources": [],
+      "new_evidence_promoted": false
+    },
+    {
+      "id": "I01",
+      "priority": "P1",
+      "dependencies": [],
+      "acceptance": "Kompletter Registry-/Archiv-Abgleich, eindeutige IDs und Lauf-/Audit-/Blocked-Status; keine Doppelsummierung.",
+      "person_days": {
+        "min": 3.0,
+        "max": 8.0
+      },
+      "roles": [
+        "S",
+        "E"
+      ],
+      "status": "NOT_REASSESSED",
+      "assessment": "No new completion verified in this assessment; original DoD and dependencies remain binding.",
+      "sources": [],
+      "new_evidence_promoted": false
+    },
+    {
+      "id": "I02",
+      "priority": "P1",
+      "dependencies": [
+        "I01",
+        "A04"
+      ],
+      "acceptance": "Je wirklich fehlender lauffähiger Adapter/Protokoll erst Freeze und Gate, dann lokaler Run mit Originalbeleg; fehlende Implementierung dokumentiert.",
+      "person_days": {
+        "min": 10.0,
+        "max": 35.0
+      },
+      "roles": [
+        "E",
+        "S",
+        "H"
+      ],
+      "status": "NOT_REASSESSED",
+      "assessment": "No new completion verified in this assessment; original DoD and dependencies remain binding.",
+      "sources": [],
+      "new_evidence_promoted": false
+    },
+    {
+      "id": "I03",
+      "priority": "P1",
+      "dependencies": [],
+      "acceptance": "Vor jedem Lauf Datum+Commit, Hypothesen-Falsifikationsschwelle, statistische Einheit, Multiplicity, Ausschlüsse, Stopp, Daten/Codehash, Holdout fixiert; prereg validation, keine Änderung nach Einsicht ohne neue Version.",
+      "person_days": {
+        "min": 1.0,
+        "max": 4.0
+      },
+      "roles": [
+        "S",
+        "T"
+      ],
+      "status": "PARTIAL_LOCAL_VERIFICATION",
+      "assessment": "Individual D03, GEN16 and V4a frozen designs, seed and output hashes and exact controls checked; no claim that every historical protocol was preregistered. V4c2, HOM001 and Tier50/cache frozen prospective designs and raw recount archived; negative composite results kept. HOM002/003 and V6 frozen before runs, fixed seeds, criteria, complete raw recount; V6 negative and descriptive diagnosis explicitly separate. V7 prospective source and independent recount exact, 12 fresh seeds and complete original negative result. V8 and FLUT001 source frozen before results, fresh seeds, independent prechecks and full raw recounts; all failures retained. V9/FLUT002 source frozen before results, fresh seeds, independently reconstructed and all negatives retained. V10/FLUT003 frozen source and all seeds, independent full recount. V11 frozen source and all 12 new seeds independently recounted.",
+      "sources": [
+        {
+          "path": "research/reports/d01v4a-readout-recruitment-local-20270102/EVIDENCE-REVIEW-CANDIDATE.json",
+          "git_blob_sha256": "5133a68d2c10a1aa427f501e421892781e4a2b3712e8c80da68db0c2c872be6b",
+          "worktree_sha256": "5133a68d2c10a1aa427f501e421892781e4a2b3712e8c80da68db0c2c872be6b"
+        },
+        {
+          "path": "research/reports/d03-gain-diagnostic-fix01-20270102/d03-frozen-c29bba92.json",
+          "git_blob_sha256": "a0cc925c675fd709f116d3de16783eae045e89c550a39d1b115ab8080f94eb1f",
+          "worktree_sha256": "a0cc925c675fd709f116d3de16783eae045e89c550a39d1b115ab8080f94eb1f"
+        },
+        {
+          "path": "research/reports/gen16-confirmation-local-20270102/gen16-frozen-505e24c4.json",
+          "git_blob_sha256": "1da3559bdfed30699f4ab544a3c7c5df343a7437cdb625409011e9288b181682",
+          "worktree_sha256": "1da3559bdfed30699f4ab544a3c7c5df343a7437cdb625409011e9288b181682"
+        },
+        {
+          "path": "research/reports/d01v4c2-xor-partial-confirmation-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+          "git_blob_sha256": "06f010cb241ada535a4f4a92a446374730f2b29100fc6a07ff18b3b401eee1d3",
+          "worktree_sha256": "06f010cb241ada535a4f4a92a446374730f2b29100fc6a07ff18b3b401eee1d3"
+        },
+        {
+          "path": "research/reports/hom001-native-synaptic-scaling-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+          "git_blob_sha256": "52f04bb87aca2c5fbebca75ef4c02747974d4d0c70fd8b45aeef377645c59045",
+          "worktree_sha256": "52f04bb87aca2c5fbebca75ef4c02747974d4d0c70fd8b45aeef377645c59045"
+        },
+        {
+          "path": "research/reports/tier50-cpu-latency-local-20270102/REPORT.md",
+          "git_blob_sha256": "3c43db16402e9e35bbd2786f0534fa57302fa81ded69da3c83d7e779e62425be",
+          "worktree_sha256": "3c43db16402e9e35bbd2786f0534fa57302fa81ded69da3c83d7e779e62425be"
+        },
+        {
+          "path": "research/reports/tier50-cache-v2-local-20270102/REPORT.md",
+          "git_blob_sha256": "dafde785842a211c7fbb3028090ea52669bd01c538a2f8c2ee40f0dd687aca9b",
+          "worktree_sha256": "dafde785842a211c7fbb3028090ea52669bd01c538a2f8c2ee40f0dd687aca9b"
+        },
+        {
+          "path": "research/reports/hom002-native-synaptic-scaling-128-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+          "git_blob_sha256": "643334648ddbecb0030646733491edc365b7a818aa3879e6a55a62ac355fd5bc",
+          "worktree_sha256": "643334648ddbecb0030646733491edc365b7a818aa3879e6a55a62ac355fd5bc"
+        },
+        {
+          "path": "research/reports/hom003-native-recurrent-scaling-128-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+          "git_blob_sha256": "dc910afeab125e6a0c84ca5e226b29f991c2f9ce35390482cf54717ce25d3c08",
+          "worktree_sha256": "dc910afeab125e6a0c84ca5e226b29f991c2f9ce35390482cf54717ce25d3c08"
+        },
+        {
+          "path": "research/reports/d01v6-episodic-homeostasis-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+          "git_blob_sha256": "d837eef62c7aa207a2ff1832f30ff16b5c1ee8837c0dbd7cdf67821103aaa1fd",
+          "worktree_sha256": "d837eef62c7aa207a2ff1832f30ff16b5c1ee8837c0dbd7cdf67821103aaa1fd"
+        },
+        {
+          "path": "research/reports/d01v7-severe-exposure-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+          "git_blob_sha256": "d7df4d2a1b8f23d1e14c3a7851b9a1e5d66925a8a697303ad14d3aed7ea86656",
+          "worktree_sha256": "d7df4d2a1b8f23d1e14c3a7851b9a1e5d66925a8a697303ad14d3aed7ea86656"
+        },
+        {
+          "path": "research/reports/d01v7-severe-exposure-local-20270102/verification-and-tools/D01V7-RAW-RECOUNT-20270102.json",
+          "git_blob_sha256": "6c8fcee3d50d5cdd7393f88c04f7d9bd09b8ee8c5be2621f48ed8674e3da2cf0",
+          "worktree_sha256": "6c8fcee3d50d5cdd7393f88c04f7d9bd09b8ee8c5be2621f48ed8674e3da2cf0"
+        },
+        {
+          "path": "research/reports/d01v8-availability-normalization-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+          "git_blob_sha256": "9b5d9a9dc33230d9ea59913c4697a7da2ae1671351af2618dd4cecca1589f23d",
+          "worktree_sha256": "9b5d9a9dc33230d9ea59913c4697a7da2ae1671351af2618dd4cecca1589f23d"
+        },
+        {
+          "path": "research/reports/d01v8-availability-normalization-local-20270102/verification-and-tools/D01V8-RAW-RECOUNT-20270102.json",
+          "git_blob_sha256": "2a546460997f95ea3a03ee0c45112cd0e87172618e92b674f334ecd0dce3e544",
+          "worktree_sha256": "2a546460997f95ea3a03ee0c45112cd0e87172618e92b674f334ecd0dce3e544"
+        },
+        {
+          "path": "research/reports/flut001-reference-interpolation-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+          "git_blob_sha256": "52b0cc1075b4328b8abbb354d54462fea6b615210afae3286978a48ffd5a2325",
+          "worktree_sha256": "52b0cc1075b4328b8abbb354d54462fea6b615210afae3286978a48ffd5a2325"
+        },
+        {
+          "path": "research/reports/d01v9-observed-spike-buffer-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+          "git_blob_sha256": "a2d4803119db09a939331a39314205da3533183937479b64abd4fb06be4b3aed",
+          "worktree_sha256": "a2d4803119db09a939331a39314205da3533183937479b64abd4fb06be4b3aed"
+        },
+        {
+          "path": "research/reports/d01v9-observed-spike-buffer-local-20270102/verification-and-tools/D01V9-RAW-RECOUNT-20270102.json",
+          "git_blob_sha256": "ddd1462b9174f5c49445935c2f518fef73174df8cfd4ff33adf91cea7f18476c",
+          "worktree_sha256": "ddd1462b9174f5c49445935c2f518fef73174df8cfd4ff33adf91cea7f18476c"
+        },
+        {
+          "path": "research/reports/flut002-reference-stability-plasticity-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+          "git_blob_sha256": "159ac3218bebd080538c013f18f6506029dca6fad44d86afd6ba3c02466054e2",
+          "worktree_sha256": "159ac3218bebd080538c013f18f6506029dca6fad44d86afd6ba3c02466054e2"
+        },
+        {
+          "path": "research/reports/d01v10-native-event-gain-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+          "git_blob_sha256": "8b3c0cee8c1874f2e0817f304c66e24f039fddd4573c747e5fd6bd0761560958",
+          "worktree_sha256": "8b3c0cee8c1874f2e0817f304c66e24f039fddd4573c747e5fd6bd0761560958"
+        },
+        {
+          "path": "research/reports/d01v10-native-event-gain-local-20270102/verification-and-tools/D01V10-RAW-RECOUNT-20270102.json",
+          "git_blob_sha256": "87de0b5a5312d4b397e4a5c95434468ee2a3ad6cf10c16bec3dc4467d1e57c54",
+          "worktree_sha256": "87de0b5a5312d4b397e4a5c95434468ee2a3ad6cf10c16bec3dc4467d1e57c54"
+        },
+        {
+          "path": "research/reports/flut003-reference-credit-reversal-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+          "git_blob_sha256": "d836c5541d744771107f9cdf1be8c416597b4e1f1a5aeea4c01f0c351d9a80f0",
+          "worktree_sha256": "d836c5541d744771107f9cdf1be8c416597b4e1f1a5aeea4c01f0c351d9a80f0"
+        },
+        {
+          "path": "research/reports/d01v11-learned-gain-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+          "git_blob_sha256": "c97f06d9f334ee3205825d67259775d253b9bc7629d01ac8101a7e16902e7243",
+          "worktree_sha256": "c97f06d9f334ee3205825d67259775d253b9bc7629d01ac8101a7e16902e7243"
+        },
+        {
+          "path": "research/reports/d01v11-learned-gain-local-20270102/verification-and-tools/D01V11-RAW-RECOUNT-20270102.json",
+          "git_blob_sha256": "f4f32693d7ce5500e73ba572cf4ef95e38bb6346426324ed2360257bf48c95a8",
+          "worktree_sha256": "f4f32693d7ce5500e73ba572cf4ef95e38bb6346426324ed2360257bf48c95a8"
+        },
+        {
+          "path": "research/reports/rq-new-experiment-queue-plan-20270102/PROSPECTIVE-QUEUE-DRAFT.md",
+          "git_blob_sha256": "6583f134eeb579bb60503354f30e0619f70534aaea54c1c8b8d0522e5680cbd8",
+          "worktree_sha256": "6583f134eeb579bb60503354f30e0619f70534aaea54c1c8b8d0522e5680cbd8"
+        }
+      ],
+      "new_evidence_promoted": false
+    },
+    {
+      "id": "I04",
+      "priority": "P1",
+      "dependencies": [
+        "I03"
+      ],
+      "acceptance": "Positiv-/Negativ-/Null-/Shuffle-Kontrollen vorab definiert und instrumentiert; fail-closed invalid bei defekter Positivkontrolle.",
+      "person_days": {
+        "min": 2.0,
+        "max": 5.0
+      },
+      "roles": [
+        "S",
+        "E"
+      ],
+      "status": "PARTIAL_LOCAL_VERIFICATION",
+      "assessment": "V10 matched fixed-native, fixed-high, shuffled-dose, learning-off, random label, reward-yoked and original topology; all preregistered primary requirements met. FLUT003 full six-arm delayed reference negative. V11 six policies including explicit oracle, context-blind, off, shuffled and fixed high.",
+      "sources": [
+        {
+          "path": "research/reports/d01v6-episodic-homeostasis-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+          "git_blob_sha256": "d837eef62c7aa207a2ff1832f30ff16b5c1ee8837c0dbd7cdf67821103aaa1fd",
+          "worktree_sha256": "d837eef62c7aa207a2ff1832f30ff16b5c1ee8837c0dbd7cdf67821103aaa1fd"
+        },
+        {
+          "path": "research/reports/d01v6-episodic-homeostasis-local-20270102/verification-and-tools/D01V6-RAW-RECOUNT-20270102.json",
+          "git_blob_sha256": "95296359b60f6507209ee3ef4cbc3147bbdc05704f9098a885babd87f64ee0c6",
+          "worktree_sha256": "95296359b60f6507209ee3ef4cbc3147bbdc05704f9098a885babd87f64ee0c6"
+        },
+        {
+          "path": "research/reports/d01v7-severe-exposure-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+          "git_blob_sha256": "d7df4d2a1b8f23d1e14c3a7851b9a1e5d66925a8a697303ad14d3aed7ea86656",
+          "worktree_sha256": "d7df4d2a1b8f23d1e14c3a7851b9a1e5d66925a8a697303ad14d3aed7ea86656"
+        },
+        {
+          "path": "research/reports/d01v8-availability-normalization-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+          "git_blob_sha256": "9b5d9a9dc33230d9ea59913c4697a7da2ae1671351af2618dd4cecca1589f23d",
+          "worktree_sha256": "9b5d9a9dc33230d9ea59913c4697a7da2ae1671351af2618dd4cecca1589f23d"
+        },
+        {
+          "path": "research/reports/flut001-reference-interpolation-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+          "git_blob_sha256": "52b0cc1075b4328b8abbb354d54462fea6b615210afae3286978a48ffd5a2325",
+          "worktree_sha256": "52b0cc1075b4328b8abbb354d54462fea6b615210afae3286978a48ffd5a2325"
+        },
+        {
+          "path": "research/reports/d01v9-observed-spike-buffer-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+          "git_blob_sha256": "a2d4803119db09a939331a39314205da3533183937479b64abd4fb06be4b3aed",
+          "worktree_sha256": "a2d4803119db09a939331a39314205da3533183937479b64abd4fb06be4b3aed"
+        },
+        {
+          "path": "research/reports/flut002-reference-stability-plasticity-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+          "git_blob_sha256": "159ac3218bebd080538c013f18f6506029dca6fad44d86afd6ba3c02466054e2",
+          "worktree_sha256": "159ac3218bebd080538c013f18f6506029dca6fad44d86afd6ba3c02466054e2"
+        },
+        {
+          "path": "research/reports/d01v10-native-event-gain-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+          "git_blob_sha256": "8b3c0cee8c1874f2e0817f304c66e24f039fddd4573c747e5fd6bd0761560958",
+          "worktree_sha256": "8b3c0cee8c1874f2e0817f304c66e24f039fddd4573c747e5fd6bd0761560958"
+        },
+        {
+          "path": "research/reports/flut003-reference-credit-reversal-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+          "git_blob_sha256": "d836c5541d744771107f9cdf1be8c416597b4e1f1a5aeea4c01f0c351d9a80f0",
+          "worktree_sha256": "d836c5541d744771107f9cdf1be8c416597b4e1f1a5aeea4c01f0c351d9a80f0"
+        },
+        {
+          "path": "research/reports/d01v11-learned-gain-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+          "git_blob_sha256": "c97f06d9f334ee3205825d67259775d253b9bc7629d01ac8101a7e16902e7243",
+          "worktree_sha256": "c97f06d9f334ee3205825d67259775d253b9bc7629d01ac8101a7e16902e7243"
+        }
+      ],
+      "new_evidence_promoted": false
+    },
+    {
+      "id": "I05",
+      "priority": "P1",
+      "dependencies": [
+        "D04",
+        "E02",
+        "F02",
+        "H05",
+        "I03"
+      ],
+      "acceptance": "A–F Ablation vorab gefroren; gleiches Budget, alle Ergebnisse inkl. null/negativ; kein nachträgliches Schwellenverschieben.",
+      "person_days": {
+        "min": 5.0,
+        "max": 15.0
+      },
+      "roles": [
+        "S",
+        "E",
+        "H"
+      ],
+      "status": "PARTIAL_LOCAL_VERIFICATION",
+      "assessment": "V10 eight arms, FLUT003 full 504 reference cells, all original observations preserved; full A-F-model ablations not complete. V11 12 seeds and six policies, all outcomes retained; more native ablations needed.",
+      "sources": [
+        {
+          "path": "research/reports/d01v6-episodic-homeostasis-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+          "git_blob_sha256": "d837eef62c7aa207a2ff1832f30ff16b5c1ee8837c0dbd7cdf67821103aaa1fd",
+          "worktree_sha256": "d837eef62c7aa207a2ff1832f30ff16b5c1ee8837c0dbd7cdf67821103aaa1fd"
+        },
+        {
+          "path": "research/reports/d01v6-episodic-homeostasis-local-20270102/verification-and-tools/D01V6-RAW-RECOUNT-20270102.json",
+          "git_blob_sha256": "95296359b60f6507209ee3ef4cbc3147bbdc05704f9098a885babd87f64ee0c6",
+          "worktree_sha256": "95296359b60f6507209ee3ef4cbc3147bbdc05704f9098a885babd87f64ee0c6"
+        },
+        {
+          "path": "research/reports/d01v7-severe-exposure-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+          "git_blob_sha256": "d7df4d2a1b8f23d1e14c3a7851b9a1e5d66925a8a697303ad14d3aed7ea86656",
+          "worktree_sha256": "d7df4d2a1b8f23d1e14c3a7851b9a1e5d66925a8a697303ad14d3aed7ea86656"
+        },
+        {
+          "path": "research/reports/d01v8-availability-normalization-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+          "git_blob_sha256": "9b5d9a9dc33230d9ea59913c4697a7da2ae1671351af2618dd4cecca1589f23d",
+          "worktree_sha256": "9b5d9a9dc33230d9ea59913c4697a7da2ae1671351af2618dd4cecca1589f23d"
+        },
+        {
+          "path": "research/reports/flut001-reference-interpolation-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+          "git_blob_sha256": "52b0cc1075b4328b8abbb354d54462fea6b615210afae3286978a48ffd5a2325",
+          "worktree_sha256": "52b0cc1075b4328b8abbb354d54462fea6b615210afae3286978a48ffd5a2325"
+        },
+        {
+          "path": "research/reports/d01v9-observed-spike-buffer-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+          "git_blob_sha256": "a2d4803119db09a939331a39314205da3533183937479b64abd4fb06be4b3aed",
+          "worktree_sha256": "a2d4803119db09a939331a39314205da3533183937479b64abd4fb06be4b3aed"
+        },
+        {
+          "path": "research/reports/flut002-reference-stability-plasticity-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+          "git_blob_sha256": "159ac3218bebd080538c013f18f6506029dca6fad44d86afd6ba3c02466054e2",
+          "worktree_sha256": "159ac3218bebd080538c013f18f6506029dca6fad44d86afd6ba3c02466054e2"
+        },
+        {
+          "path": "research/reports/d01v10-native-event-gain-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+          "git_blob_sha256": "8b3c0cee8c1874f2e0817f304c66e24f039fddd4573c747e5fd6bd0761560958",
+          "worktree_sha256": "8b3c0cee8c1874f2e0817f304c66e24f039fddd4573c747e5fd6bd0761560958"
+        },
+        {
+          "path": "research/reports/flut003-reference-credit-reversal-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+          "git_blob_sha256": "d836c5541d744771107f9cdf1be8c416597b4e1f1a5aeea4c01f0c351d9a80f0",
+          "worktree_sha256": "d836c5541d744771107f9cdf1be8c416597b4e1f1a5aeea4c01f0c351d9a80f0"
+        },
+        {
+          "path": "research/reports/d01v11-learned-gain-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+          "git_blob_sha256": "c97f06d9f334ee3205825d67259775d253b9bc7629d01ac8101a7e16902e7243",
+          "worktree_sha256": "c97f06d9f334ee3205825d67259775d253b9bc7629d01ac8101a7e16902e7243"
+        }
+      ],
+      "new_evidence_promoted": false
+    },
+    {
+      "id": "I06",
+      "priority": "P1",
+      "dependencies": [
+        "I01",
+        "I02"
+      ],
+      "acceptance": "Alle RQ erhalten Antwort/Beleg/Scope oder begründet offen; verlinkte Originalbelege und kein mündlich erfundenes Ergebnis.",
+      "person_days": {
+        "min": 5.0,
+        "max": 15.0
+      },
+      "roles": [
+        "S",
+        "T"
+      ],
+      "status": "PARTIAL_LOCAL_VERIFICATION",
+      "assessment": "83/160 catalog responses, 77 unresolved; 33 new RQ literature linked; V11 two working answers revised; 17 open new RQs explicitly planned without executable binding.",
+      "sources": [
+        {
+          "path": "research/notes/catalog-working-answer-index-v1.json",
+          "git_blob_sha256": "bb3e826ef80abada18616c238d50c44cb4bd650e2f325d4ab7949da929852b68",
+          "worktree_sha256": "bb3e826ef80abada18616c238d50c44cb4bd650e2f325d4ab7949da929852b68"
+        },
+        {
+          "path": "research/reports/rq-bounded-scaling-dirty-20270102/ANSWER-SOURCES.json",
+          "git_blob_sha256": "710e95eb28b2d6fe19ecbc6463cc9d71db8edc11c580886a00999d10de4f9b42",
+          "worktree_sha256": "710e95eb28b2d6fe19ecbc6463cc9d71db8edc11c580886a00999d10de4f9b42"
+        },
+        {
+          "path": "research/publications/2026-09-17_recursive-epistemics_v1.8/manifest.json",
+          "git_blob_sha256": "bd9cf88f670394ee16d9e00f7ae099c427890ac7df12a9c6fb2eb2ed88f5781d",
+          "worktree_sha256": "bd9cf88f670394ee16d9e00f7ae099c427890ac7df12a9c6fb2eb2ed88f5781d"
+        },
+        {
+          "path": "research/reports/rq-sim-interop-bounded-20270102/ANSWER-SOURCES.json",
+          "git_blob_sha256": "9406988b0e957518ca2a78f07419025efde3ed8c5c0a8075a8a4dfee73cc8d19",
+          "worktree_sha256": "9406988b0e957518ca2a78f07419025efde3ed8c5c0a8075a8a4dfee73cc8d19"
+        },
+        {
+          "path": "research/reports/rq-backend-contracts-bounded-20270102/ANSWER-SOURCES.json",
+          "git_blob_sha256": "fcf6cbf499d5c8e34c662d751ec132aa2a2c2c47bd663aaad97f0934d5fc0fde",
+          "worktree_sha256": "fcf6cbf499d5c8e34c662d751ec132aa2a2c2c47bd663aaad97f0934d5fc0fde"
+        },
+        {
+          "path": "research/reports/d01v6-episodic-homeostasis-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+          "git_blob_sha256": "d837eef62c7aa207a2ff1832f30ff16b5c1ee8837c0dbd7cdf67821103aaa1fd",
+          "worktree_sha256": "d837eef62c7aa207a2ff1832f30ff16b5c1ee8837c0dbd7cdf67821103aaa1fd"
+        },
+        {
+          "path": "research/reports/rq-gate-fuzzy-contracts-bounded-20270102/ANSWER-SOURCES.json",
+          "git_blob_sha256": "3e217e6599495a6f17b2ed8671d3c0d24069e5b14d2c4b046632f13a799ae131",
+          "worktree_sha256": "3e217e6599495a6f17b2ed8671d3c0d24069e5b14d2c4b046632f13a799ae131"
+        },
+        {
+          "path": "research/reports/d01v7-severe-exposure-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+          "git_blob_sha256": "d7df4d2a1b8f23d1e14c3a7851b9a1e5d66925a8a697303ad14d3aed7ea86656",
+          "worktree_sha256": "d7df4d2a1b8f23d1e14c3a7851b9a1e5d66925a8a697303ad14d3aed7ea86656"
+        },
+        {
+          "path": "research/reports/rq-flut001-reference-boundary-20270102/ANSWER-SOURCES.json",
+          "git_blob_sha256": "faa421c333b51235e0156d13fe1035c45ad4ad344a9b32f4ddff1d273d1b3144",
+          "worktree_sha256": "faa421c333b51235e0156d13fe1035c45ad4ad344a9b32f4ddff1d273d1b3144"
+        },
+        {
+          "path": "research/reports/d01v8-availability-normalization-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+          "git_blob_sha256": "9b5d9a9dc33230d9ea59913c4697a7da2ae1671351af2618dd4cecca1589f23d",
+          "worktree_sha256": "9b5d9a9dc33230d9ea59913c4697a7da2ae1671351af2618dd4cecca1589f23d"
+        },
+        {
+          "path": "research/reports/rq-flut002-reference-boundary-20270102/ANSWER-SOURCES.json",
+          "git_blob_sha256": "82749a66ecace410b097762b170747236df5dc3e016e7de108ca5449282576fc",
+          "worktree_sha256": "82749a66ecace410b097762b170747236df5dc3e016e7de108ca5449282576fc"
+        },
+        {
+          "path": "research/reports/d01v9-observed-spike-buffer-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+          "git_blob_sha256": "a2d4803119db09a939331a39314205da3533183937479b64abd4fb06be4b3aed",
+          "worktree_sha256": "a2d4803119db09a939331a39314205da3533183937479b64abd4fb06be4b3aed"
+        },
+        {
+          "path": "research/reports/rq-flut003-reference-boundary-20270102/ANSWER-SOURCES.json",
+          "git_blob_sha256": "9a68fc992ee2ab8c0a13690303d7323ed61f5f53eada3912f28b7b66e0f0cc7a",
+          "worktree_sha256": "9a68fc992ee2ab8c0a13690303d7323ed61f5f53eada3912f28b7b66e0f0cc7a"
+        },
+        {
+          "path": "research/reports/d01v10-native-event-gain-local-20270102/TECHNICAL-SCIENTIFIC-REVIEW.md",
+          "git_blob_sha256": "8b3c0cee8c1874f2e0817f304c66e24f039fddd4573c747e5fd6bd0761560958",
+          "worktree_sha256": "8b3c0cee8c1874f2e0817f304c66e24f039fddd4573c747e5fd6bd0761560958"
+        },
+        {
+          "path": "research/reports/rq-logic-v11-bounded-20270102/ANSWER-SOURCES.json",
+          "git_blob_sha256": "f2de501e22c80eaae8a27a9a6c0deaa15984e49c090698d16426ffd5656db7ed",
+          "worktree_sha256": "f2de501e22c80eaae8a27a9a6c0deaa15984e49c090698d16426ffd5656db7ed"
+        },
+        {
+          "path": "research/reports/rq-literature-mapping-20270102/VALIDATION.json",
+          "git_blob_sha256": "a69721a5dab2d120d9eab1e9577a2f364fe3e6af83cf2f9e0f9813f5b1eb218d",
+          "worktree_sha256": "a69721a5dab2d120d9eab1e9577a2f364fe3e6af83cf2f9e0f9813f5b1eb218d"
+        },
+        {
+          "path": "research/reports/rq-new-experiment-queue-plan-20270102/PROSPECTIVE-QUEUE-DRAFT.md",
+          "git_blob_sha256": "6583f134eeb579bb60503354f30e0619f70534aaea54c1c8b8d0522e5680cbd8",
+          "worktree_sha256": "6583f134eeb579bb60503354f30e0619f70534aaea54c1c8b8d0522e5680cbd8"
+        }
+      ],
+      "new_evidence_promoted": false
+    },
+    {
+      "id": "I07",
+      "priority": "P1",
+      "dependencies": [
+        "I06"
+      ],
+      "acceptance": "Review-Entscheidung pro Run, Menschen- vs KI-Urteil, 19 bestehende/retired 17 unverändert; nur korrekte EVID-Promotion.",
+      "person_days": {
+        "min": 3.0,
+        "max": 8.0
+      },
+      "roles": [
+        "S",
+        "T"
+      ],
+      "status": "PARTIAL_LOCAL_VERIFICATION",
+      "assessment": "19 existing EVID entries byte-hash unchanged, EVID17 absent/retired. Eighteen DATA candidates (eight bounded positive, ten negative composites) prepared for actual human review; no new EVID or reviewer.",
+      "sources": [
+        {
+          "path": "research/reports/evidence-register-audit-20270102/EVID-REGISTER-AUDIT-20270102.json",
+          "git_blob_sha256": "b9cf821eac65ae3a64b3eabf72f0fdb863003f74f2cae09117c8d4cc67b71452",
+          "worktree_sha256": "b9cf821eac65ae3a64b3eabf72f0fdb863003f74f2cae09117c8d4cc67b71452"
+        },
+        {
+          "path": "research/reports/evidence-register-audit-20270102/EVID19-20-ORIGINAL-SOURCE-BRIDGE-20270102.json",
+          "git_blob_sha256": "9727051953f0a9e6d03c391cbbe6fda38970f66946392b5b5093e026400bfe3f",
+          "worktree_sha256": "9727051953f0a9e6d03c391cbbe6fda38970f66946392b5b5093e026400bfe3f"
+        },
+        {
+          "path": "research/reports/d01v4a-readout-recruitment-local-20270102/EVIDENCE-REVIEW-CANDIDATE.json",
+          "git_blob_sha256": "5133a68d2c10a1aa427f501e421892781e4a2b3712e8c80da68db0c2c872be6b",
+          "worktree_sha256": "5133a68d2c10a1aa427f501e421892781e4a2b3712e8c80da68db0c2c872be6b"
+        },
+        {
+          "path": "research/reports/evidence-review-queue-v6-20270102/REVIEW-QUEUE.json",
+          "git_blob_sha256": "ef744d6f0b198b3b37568d578250c1f3ac825fe06dc908e5bfd7bfd1249ed572",
+          "worktree_sha256": "ef744d6f0b198b3b37568d578250c1f3ac825fe06dc908e5bfd7bfd1249ed572"
+        },
+        {
+          "path": "research/reports/evidence-review-queue-v7-20270102/REVIEW-QUEUE.json",
+          "git_blob_sha256": "97e6890e00bd45728f4cb01a61fd3350115591f7fa35c46e37afbf46477f1b94",
+          "worktree_sha256": "97e6890e00bd45728f4cb01a61fd3350115591f7fa35c46e37afbf46477f1b94"
+        },
+        {
+          "path": "research/reports/evidence-review-queue-v8-flut001-20270102/REVIEW-QUEUE.json",
+          "git_blob_sha256": "ef05581b0337a43ce93ccb5e169597037ab4b7a916d3da10493112bea8938a39",
+          "worktree_sha256": "ef05581b0337a43ce93ccb5e169597037ab4b7a916d3da10493112bea8938a39"
+        },
+        {
+          "path": "research/reports/evidence-review-queue-v9-flut002-20270102/REVIEW-QUEUE.json",
+          "git_blob_sha256": "77ca92d057a0b2ae8578251bdc7d8a377d6a2aed08eb7b26ddf0811c2cfad9e5",
+          "worktree_sha256": "77ca92d057a0b2ae8578251bdc7d8a377d6a2aed08eb7b26ddf0811c2cfad9e5"
+        },
+        {
+          "path": "research/reports/evidence-review-queue-v10-flut003-20270102/REVIEW-QUEUE.json",
+          "git_blob_sha256": "fa9c17fc9d57929dd0a1e1a9a259439529e911a9d23ca1367eadb6f3e5651443",
+          "worktree_sha256": "fa9c17fc9d57929dd0a1e1a9a259439529e911a9d23ca1367eadb6f3e5651443"
+        },
+        {
+          "path": "research/reports/evidence-review-queue-v11-20270102/REVIEW-QUEUE.json",
+          "git_blob_sha256": "4dd12252f0dbc7840d03aca0c73e420c6bd8efffee4a1e01f22dcae9f06e35e6",
+          "worktree_sha256": "4dd12252f0dbc7840d03aca0c73e420c6bd8efffee4a1e01f22dcae9f06e35e6"
+        }
+      ],
+      "new_evidence_promoted": false
+    },
+    {
+      "id": "I08",
+      "priority": "P1",
+      "dependencies": [
+        "I07",
+        "H08"
+      ],
+      "acceptance": "Mindestens positive und negative Replikationspakete unabhängig installierbar; externe Replikation ausdrücklich durch X mit eigenen Logs, kein garantierter Termin.",
+      "person_days": {
+        "min": 4.0,
+        "max": 12.0
+      },
+      "roles": [
+        "S",
+        "T",
+        "X"
+      ],
+      "status": "OPEN_EXTERNAL_REPLICATION",
+      "assessment": "No independent replication by external authors confirmed. Same-engine programmatic recounts do not satisfy external replication.",
+      "sources": [
+        {
+          "path": "research/reports/d01v4a-readout-recruitment-local-20270102/EVIDENCE-REVIEW-CANDIDATE.json",
+          "git_blob_sha256": "5133a68d2c10a1aa427f501e421892781e4a2b3712e8c80da68db0c2c872be6b",
+          "worktree_sha256": "5133a68d2c10a1aa427f501e421892781e4a2b3712e8c80da68db0c2c872be6b"
+        },
+        {
+          "path": "research/reports/gen16-confirmation-local-20270102/EVIDENCE-REVIEW-CANDIDATE.json",
+          "git_blob_sha256": "c2c13bfc8644546e48bb0e182e4b5976a109581bb31dd49f31145b17bae3d4ec",
+          "worktree_sha256": "c2c13bfc8644546e48bb0e182e4b5976a109581bb31dd49f31145b17bae3d4ec"
+        }
+      ],
+      "new_evidence_promoted": false
+    },
+    {
+      "id": "J01",
+      "priority": "P2",
+      "dependencies": [
+        "C08",
+        "F04"
+      ],
+      "acceptance": "Read-only isolierter neuraler Internet-/Sensoradapter, eindeutiger Datenkanal und Einheiten, kein Netzschreibrecht, Safety-Gate geprüft.",
+      "person_days": {
+        "min": 5.0,
+        "max": 15.0
+      },
+      "roles": [
+        "E",
+        "S"
+      ],
+      "status": "NOT_REASSESSED",
+      "assessment": "No new completion verified in this assessment; original DoD and dependencies remain binding.",
+      "sources": [],
+      "new_evidence_promoted": false
+    },
+    {
+      "id": "J02",
+      "priority": "P2",
+      "dependencies": [
+        "C06",
+        "G06"
+      ],
+      "acceptance": "Efference/Prediction/ObservedEffect getrennte Records; Self/External/Mixed/Uncertain/NoEffect Fixtures und Observer-Off Parität.",
+      "person_days": {
+        "min": 7.0,
+        "max": 20.0
+      },
+      "roles": [
+        "E",
+        "S"
+      ],
+      "status": "NOT_REASSESSED",
+      "assessment": "No new completion verified in this assessment; original DoD and dependencies remain binding.",
+      "sources": [],
+      "new_evidence_promoted": false
+    },
+    {
+      "id": "J03",
+      "priority": "P2",
+      "dependencies": [
+        "J02",
+        "D06"
+      ],
+      "acceptance": "Je Memory/World/Self/Counterfactual/Confidence/Reflection explizites Task- und matched Ablationsergebnis; LLM-off Kontrolle.",
+      "person_days": {
+        "min": 8.0,
+        "max": 25.0
+      },
+      "roles": [
+        "S",
+        "E"
+      ],
+      "status": "NOT_REASSESSED",
+      "assessment": "No new completion verified in this assessment; original DoD and dependencies remain binding.",
+      "sources": [],
+      "new_evidence_promoted": false
+    },
+    {
+      "id": "J04",
+      "priority": "P2",
+      "dependencies": [
+        "F04",
+        "J01"
+      ],
+      "acceptance": "Körper-/Sensor-/Aktor-Kontrakt, simulierte Umgebungsbelege und klare Safety/Privacy-Boundary; keine reale unkontrollierte Aktuation.",
+      "person_days": {
+        "min": 6.0,
+        "max": 20.0
+      },
+      "roles": [
+        "E",
+        "S"
+      ],
+      "status": "NOT_REASSESSED",
+      "assessment": "No new completion verified in this assessment; original DoD and dependencies remain binding.",
+      "sources": [],
+      "new_evidence_promoted": false
+    },
+    {
+      "id": "J05",
+      "priority": "P2",
+      "dependencies": [
+        "J02",
+        "J03",
+        "I03"
+      ],
+      "acceptance": "T1–T6 einzeln operationalisiert, vorab Falsifikation, matched nichtrekursiver Control, Holdout/Generalisierung; kein automatischer Bewusstseinsclaim.",
+      "person_days": {
+        "min": 10.0,
+        "max": 30.0
+      },
+      "roles": [
+        "S",
+        "T"
+      ],
+      "status": "NOT_REASSESSED",
+      "assessment": "No new completion verified in this assessment; original DoD and dependencies remain binding.",
+      "sources": [],
+      "new_evidence_promoted": false
+    },
+    {
+      "id": "J06",
+      "priority": "P2",
+      "dependencies": [
+        "J01",
+        "J02",
+        "J03",
+        "J04",
+        "J05",
+        "G05"
+      ],
+      "acceptance": "Lange Lauf- und verteilte Systemtests mit eindeutiger Identitäts-/Memory-Provenienz; Ressourcenpräflight und Safety, vorab Stopp.",
+      "person_days": {
+        "min": 10.0,
+        "max": 30.0
+      },
+      "roles": [
+        "S",
+        "E",
+        "H"
+      ],
+      "status": "NOT_REASSESSED",
+      "assessment": "No new completion verified in this assessment; original DoD and dependencies remain binding.",
+      "sources": [],
+      "new_evidence_promoted": false
+    },
+    {
+      "id": "K01",
+      "priority": "P2",
+      "dependencies": [
+        "A02",
+        "I06"
+      ],
+      "acceptance": "Alle vorhandenen Stränge in modularem Buchinventar zugeordnet; sprachliche Revision, Querverweise und vollständige Lesepfade; generierte Prüfung grün.",
+      "person_days": {
+        "min": 10.0,
+        "max": 30.0
+      },
+      "roles": [
+        "S",
+        "T"
+      ],
+      "status": "NOT_REASSESSED",
+      "assessment": "No new completion verified in this assessment; original DoD and dependencies remain binding.",
+      "sources": [],
+      "new_evidence_promoted": false
+    },
+    {
+      "id": "K02",
+      "priority": "P2",
+      "dependencies": [
+        "K01",
+        "I07"
+      ],
+      "acceptance": "Abbildungen aus tatsächlichen Daten oder eindeutig konzeptuell, alle RQ/Claims/Quellen/Run-IDs verknüpft; keine verlorenen Abschnitte.",
+      "person_days": {
+        "min": 5.0,
+        "max": 15.0
+      },
+      "roles": [
+        "S",
+        "E"
+      ],
+      "status": "NOT_REASSESSED",
+      "assessment": "No new completion verified in this assessment; original DoD and dependencies remain binding.",
+      "sources": [],
+      "new_evidence_promoted": false
+    },
+    {
+      "id": "K03",
+      "priority": "P2",
+      "dependencies": [
+        "I03",
+        "H04"
+      ],
+      "acceptance": "Recherchestrategie, Suchdatum/Ein-/Ausschluss, DOI, Autor, Edition, überprüfter Umfang; Neuheitsclaim gegen Gegenliteratur prüfen.",
+      "person_days": {
+        "min": 5.0,
+        "max": 15.0
+      },
+      "roles": [
+        "S",
+        "T"
+      ],
+      "status": "NOT_REASSESSED",
+      "assessment": "No new completion verified in this assessment; original DoD and dependencies remain binding.",
+      "sources": [],
+      "new_evidence_promoted": false
+    },
+    {
+      "id": "K04",
+      "priority": "P2",
+      "dependencies": [
+        "A06",
+        "I07"
+      ],
+      "acceptance": "Korrekte Research-Profile/ORCID/Software- und Dataset-DOIs, tatsächliche Links/Metadaten, keine namensgleiche falsche Zuordnung; Freigabe vor Veröffentlichung.",
+      "person_days": {
+        "min": 3.0,
+        "max": 10.0
+      },
+      "roles": [
+        "T",
+        "S"
+      ],
+      "status": "NOT_REASSESSED",
+      "assessment": "No new completion verified in this assessment; original DoD and dependencies remain binding.",
+      "sources": [],
+      "new_evidence_promoted": false
+    },
+    {
+      "id": "K05",
+      "priority": "P2",
+      "dependencies": [
+        "A06",
+        "H08",
+        "I08"
+      ],
+      "acceptance": "Clean/Repro-Demo dokumentiert, unabhängiger Install/Run möglich; Kontaktentwürfe mit geprüftem Adressat, nur nach Freigabe.",
+      "person_days": {
+        "min": 5.0,
+        "max": 15.0
+      },
+      "roles": [
+        "E",
+        "S",
+        "T",
+        "X"
+      ],
+      "status": "NOT_REASSESSED",
+      "assessment": "No new completion verified in this assessment; original DoD and dependencies remain binding.",
+      "sources": [],
+      "new_evidence_promoted": false
+    },
+    {
+      "id": "K06",
+      "priority": "P2",
+      "dependencies": [
+        "K02",
+        "K03",
+        "I07"
+      ],
+      "acceptance": "Jan-6/13/20/26 Checkpoints, nur bei fachlich neuem überprüften Resultat go; Deadline/Einreichungsbedingungen separat verifizieren.",
+      "person_days": {
+        "min": 3.0,
+        "max": 9.0
+      },
+      "roles": [
+        "S",
+        "T"
+      ],
+      "status": "NOT_REASSESSED",
+      "assessment": "No new completion verified in this assessment; original DoD and dependencies remain binding.",
+      "sources": [],
+      "new_evidence_promoted": false
+    },
+    {
+      "id": "K07",
+      "priority": "P2",
+      "dependencies": [
+        "K01",
+        "K02",
+        "K03",
+        "K04",
+        "K05",
+        "K06"
+      ],
+      "acceptance": "Modulare Monographie plus fokussierte Papers mit geprüften Claims und Ergebnisgrenzen; externe Freigabe/Submission, keine behauptete Peer-Review.",
+      "person_days": {
+        "min": 6.0,
+        "max": 20.0
+      },
+      "roles": [
+        "T",
+        "S",
+        "X"
+      ],
+      "status": "NOT_REASSESSED",
+      "assessment": "No new completion verified in this assessment; original DoD and dependencies remain binding.",
+      "sources": [],
+      "new_evidence_promoted": false
+    }
+  ],
+  "counts": {
+    "PARTIAL_LOCAL_VERIFICATION": 23,
+    "LOCAL_CRITERION_VERIFIED": 1,
+    "BLOCKED_SEPARATE_CLEAN_AUTHORITY": 1,
+    "NOT_REASSESSED": 50,
+    "NUMERIC_CRITERION_MET_SCOPED_ENGINEERING": 1,
+    "MEASUREMENT_CRITERION_MET_DATA_REVIEW_PENDING": 2,
+    "OPEN_EXTERNAL_REPLICATION": 1
+  },
+  "original_plan_unchanged": true,
+  "new_evidence_promoted": false,
+  "publication_authorized": false,
+  "supersedes": {
+    "path": "research/reports/roadmap-status-20270102-v10-flut003/ROADMAP-STATUS.json",
+    "sha256": "b0eb38e2384b4899db910379a4e75802669389456d60e894b6d3cfa2d03f1fc1"
+  }
+}
