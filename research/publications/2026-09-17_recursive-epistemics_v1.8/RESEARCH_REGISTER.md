@@ -4820,9 +4820,9 @@ Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry
   "evidence": [],
   "status": "in_progress",
   "answer": {
-    "current": "FLUT003: lokale vorzeichenbehaftete Kreditänderung exakt nachgerechnet, doch alte Bindungen bleiben nach Belohnungsumkehr 4/4 aktiv. 72/72 in-window Umkehrkriterien nicht erfüllt; Negativkredit bewirkt nicht automatisch Rücknahme der Promotion.",
+    "current": "FLUT003: alle 72 Umkehrkriterien negativ. FLUT004: reversible signierte Netto-Episodenzahl erreicht in 72/72 gueltigen Faellen exakt neue und alte relevante Bindungen bei partieller Umkehr; alle 12 Ablaufkontrollen bestanden. Negative Ruckmeldung kann Promotion rueckgaengig machen.",
     "confidence": "low",
-    "limitations": "504 CPU-Referenzarme, 12 Seeds, 76.608 Episoden; signed vs positive-only, Häufigkeit, Shuffle, keine Rückmeldung und externer Fehler-Proxy. Keine Prüfung von Hemmung, anti-Hebbian, Omission oder nativer SNN-Lernregel; kein Human Review oder EVID. Quellen: research/reports/rq-flut003-reference-boundary-20270102/ANSWER-SOURCES.json."
+    "limitations": "CPU-Festkomma-Referenz, 8 vs. 12 Episoden pro Paar, Schwelle +3/0; 504 Zellen, 124.992 Episoden, 237.888 Beobachtungen. Kein natives SNN, keine Hemmungs-/Anti-Hebbian-/Omissions-Vollablation, kein EVID oder neuer Human Review. Quellen: research/reports/rq-flut004-reference-boundary-20270102/ANSWER-SOURCES.json."
   },
   "created": "2027-01-02",
   "updated": "2027-01-02"
@@ -4901,9 +4901,9 @@ Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry
   "evidence": [],
   "status": "in_progress",
   "answer": {
-    "current": "FLUT003: zielgerichteter signierter Reward und extern vorgegebener Fehler-Proxy fördern zunächst 4/4 richtige, 0/4 falsche Bindungen. Positive-only identisch; nach Umkehr bei beiden 4/4 alte und 4/4 neue aktiv. Kein kausaler Funktionsvorteil negativen Kredits für Umkehr belegt.",
+    "current": "FLUT003 Umkehr negativ. FLUT004 reversible Hysterese: 72/72 neue Wahrheit exakt nach partieller Umkehr, alle 72 Stoerungs-Retentionen bestanden (5 richtige, 1 gekippte, 2 fehlende Rueckmeldungen pro Paar). Signed-credit-Gate allein Phase 3 nur 36/72 exakt.",
     "confidence": "low",
-    "limitations": "Proxy ist externer normalisierter Fehlerwert, nicht endogene Vorhersage. Shuffled/frequency/no-feedback separat; kein realer Umweltfeedback-/Omission- oder SNN-Nachweis, kein Human Review oder EVID. Quellen: research/reports/rq-flut003-reference-boundary-20270102/ANSWER-SOURCES.json."
+    "limitations": "Externe signierte skalare Rueckmeldung, begrenzte synthetische Paarstruktur und 8/12/8 Phasen. Externer Proxy nicht endogene Vorhersage. Keine beliebige Umweltgeneralisation, kein natives SNN oder EVID; Human Review offen. Quellen: research/reports/rq-flut004-reference-boundary-20270102/ANSWER-SOURCES.json."
   },
   "created": "2027-01-02",
   "updated": "2027-01-02"
@@ -4928,9 +4928,9 @@ Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry
   "evidence": [],
   "status": "in_progress",
   "answer": {
-    "current": "FLUT003: Reward erreicht exakt lokale untere Prototypen und gleichzeitig aktive Bindung, logische Delays 1/5/20/50/100/200; bei 201 kein Delta und keine Promotion (12/12). Nach Umkehr behalten alle in-window Seeds alte Bindungen.",
+    "current": "FLUT003 Credit lokal exakt, Umkehr negativ. FLUT004 logische Delays 1/5/20/50/100/200: 72/72 exakte partielle Umkehr, bei 201 12/12 Ablaufkontrollen. Alle 124.992 Episodenzustaende, lokale Eligibility und Raw-IDs exakt unabhaengig rekonstruiert.",
     "confidence": "low",
-    "limitations": "Logisches Delay-Argument, keine asynchrone Transportmessung; alle Kreditwerte unabhängig rekonstruiert. Keine TD/Lambda, beliebig tiefe Hierarchie, selektive Retention unbeteiligter Bindungen, CUDA, Review oder EVID. Quellen: research/reports/rq-flut003-reference-boundary-20270102/ANSWER-SOURCES.json."
+    "limitations": "Explizites logisches Delay-Argument, kein asynchroner Hardwaretransport; nur simultane paarweise Koaktivierung, kein TD/Lambda, beliebig tiefe Hierarchie, CUDA, native SNN oder EVID. Human Review ausstehend. Quellen: research/reports/rq-flut004-reference-boundary-20270102/ANSWER-SOURCES.json."
   },
   "created": "2027-01-02",
   "updated": "2027-01-02"
@@ -4955,9 +4955,9 @@ Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry
   "evidence": [],
   "status": "in_progress",
   "answer": {
-    "current": "FLUT003: bei frequenzgleichen Paaren signierte Rückmeldung in Phase 1 4/4 relevante und 0/4 falsche Promotion; frequency-only 4/4 + 4/4. Nach Umkehr beide 4/4 + 4/4, also fehlende reversible Bindungsselektion.",
+    "current": "FLUT004 gleichhaeufige Paare: Hysterese Phase 1/2/3 je 72/72 exakte Wahrheitsmenge; historisches positives Credit Phase 1 72/72, Phase 2 0/72. Frequenz und Shuffle Phase 2 0/72 exakt. Reversible Bindungsselektion belegt innerhalb vorgegebener Referenz.",
     "confidence": "low",
-    "limitations": "Nur simultane, synthetische paarweise Koaktivierung in CPU-Referenz; kein autonomes Verständnis, Zeit-Shuffle der Inputs, Sparse-Attention, native SNN, externe Replikation, Human Review oder EVID. Quellen: research/reports/rq-flut003-reference-boundary-20270102/ANSWER-SOURCES.json."
+    "limitations": "Festkomma-CPU, synthetische simultane Paare, Teilumkehr und 8/12/8 Episoden je Paar. Erhaelt alle Rohdaten, keine beliebige Gedachtnisgeneralisation, kein autonomes Verstehen, native SNN, CUDA oder EVID. Human Review offen. Quellen: research/reports/rq-flut004-reference-boundary-20270102/ANSWER-SOURCES.json."
   },
   "created": "2027-01-02",
   "updated": "2027-01-02"
@@ -5605,9 +5605,9 @@ Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry
   "evidence": [],
   "status": "in_progress",
   "answer": {
-    "current": "V4a AND/OR/XOR 576/576 A/B; V10 XOR 1.728/1.728 mit explizitem Gain. V11 externe gelernte Gain-Auswahl: 1.689/1.728 (97,74 %), Oracle 1.692/1.728; Kontraste gegen blind/off/shuffle erfüllt, Gesamtverbund negativ wegen Seed 43501 A/B je 36/48.",
+    "current": "V4a AND/OR/XOR 576/576 A/B; V10 XOR 1.728/1.728 mit explizitem Gain. V11 1.689/1.728, Komposit negativ. V12 gelernte Gain-Auswahl erreicht in beiden Trainingsvarianten 1.728/1.728 XOR, 12/12 Seeds, A/B/C je 576/576; alle vorab festgelegten funktionalen Kriterien bestanden.",
     "confidence": "low",
-    "limitations": "V11 12 Seeds, 322.560 native Ticks, externer gelernter Gain und vorstrukturierter kalibrierter Readout. Seed43501 auch mit Oracle stumme Ausgaben trotz vier korrekter Hidden-Spikes; Seed43502 drei zusätzliche Fehler mit niedrigerem Gain bei Kontext 2. Keine autonome Funktion, endogene Gain-Regel, CUDA, Human Review, neue EVID oder Replikation. Quellen: research/reports/rq-logic-v11-bounded-20270102/ANSWER-SOURCES.json."
+    "limitations": "Externe skalare Rueckmeldung, gelernte externe Gain-Tabelle, konstruierter Readout, 49.536 Episoden, 743.040 native Ticks. Keine endogene Gain-Regel, autonome Struktur, CUDA oder EVID; V12 keine identische V11-Replikation. Adaptive Rekrutierung und Tie-Regel ohne nachgewiesenen Zusatzvorteil; Human Review ausstehend. Quellen: research/reports/rq-logic-v12-bounded-20270102/ANSWER-SOURCES.json."
   },
   "created": "2027-01-02",
   "updated": "2027-01-02"
@@ -5636,9 +5636,9 @@ Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry
   "evidence": [],
   "status": "in_progress",
   "answer": {
-    "current": "V2 Outputkanten-Plastizität positiv, Tie-Penalty allein ohne Vorteil; V5 Aktivitäts-Credit ohne Vorteil. V10 1.728/1.728 XOR, drei Negativkontrollen je 0/1.728. V11 externe gelernte Gain-Tabelle 1.689/1.728, Kontraste positiv, Komposit negativ.",
+    "current": "V2 Outputkanten-Plastizitaet positiv; V5 Aktivitaets-Credit ohne Vorteil. V10 1.728/1.728, V11 1.689/1.728. V12 beide Trainingsvarianten 1.728/1.728 XOR und alle funktionalen Kontrollvergleiche positiv (Holm p=0,000732). Adaptiv vs. balanciert p=1, Gain-Tie-Vorteil p=0,5: nicht belegt.",
     "confidence": "low",
-    "limitations": "V11 kein isolierter Credit- oder Tie-Penalty-Vergleich; 139.997 native Gewichtsänderungen in Kalibrierung, eingefrorene Gewichte in Probes/Holdout. Externe skalare Rückmeldung und entworfene Topologie, kein autonomes System, CUDA, Human Review oder EVID. Quellen: research/reports/rq-logic-v11-bounded-20270102/ANSWER-SOURCES.json."
+    "limitations": "201.192 native Gewichtsupdates, eingefrorene Holdout-Gewichte, externe Rueckmeldung; keine isolierte Evidenz fuer Budget-Kausalitaet oder endogenes Gain-Lernen, kein CUDA oder autonomes System. Keine neue EVID; V12 Human Review offen. Quellen: research/reports/rq-logic-v12-bounded-20270102/ANSWER-SOURCES.json."
   },
   "created": "2027-01-02",
   "updated": "2027-01-02"
