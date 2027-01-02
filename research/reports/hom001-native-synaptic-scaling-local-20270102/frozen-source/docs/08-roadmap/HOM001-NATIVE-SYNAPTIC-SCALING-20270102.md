@@ -1,0 +1,7 @@
+# RQ-HOM-001: direkte native synaptische Skalierung (Entwurf)
+
+Die historischen HOM001-Audits messen keine synaptische Homeostase. Der vorhandene Core-Regler passt Schwelle und Energie an, nicht die erregenden Gewichte; die beiden Mechanismen dürfen nicht gleichgesetzt werden.
+
+Dieser optionale Referenzbaustein verändert nur ausgewählte reale native Synapsengewichte in einem expliziten Zeitfenster; er wird nicht automatisch an die bestehende Steuerung angehängt. Off ist Faktor 1, Closed-Live nutzt gezählte eigene Ausgangsspikes und Open-Yoked übernimmt den Faktor eines anderen fest zugeordneten Seeds. Kein Lehrer, Reward, STDP, Strukturwachstum oder Antrieb an Ausgabezellen. Der prospektive Plan fixiert 12 Seeds, 32 Neuronen, 96 Synapsen, drei Arme je Seed, 1.800 Ticks (64.800 insgesamt), nominelle/escalierte/Recovery-Eingänge sowie primären Ratefehler, exakt gepaarte Seedstatistik, Holm und Nicht-Stummheitskontrolle vor jeder wissenschaftlichen Messung.
+
+Noch keine wissenschaftliche Ausführung, kein DATA-/EVID-Ergebnis, keine neue menschliche Review, keine native CUDA- oder Dashboard-Integration. Die bestehende Referenz bleibt unverändert. Nächster Schritt: fail-closed Freeze/Runner mit vollständigen Spike-, Input-, Gewichts- und Faktor-Spuren, unabhängiger Nachrechnung, frischer lokal bestandener QA und Ressourcen-Stopps. Bei fehlender Funktion bleibt der negative Befund erhalten.

@@ -1,0 +1,26 @@
+{"stage": "prior-serial-tier50", "status": "waiting", "detail": "PID33904", "utc": "2027-01-02T04:44:50.659888+00:00"}
+{"stage": "queue", "status": "failed", "detail": "AssertionError('prior tier50 campaign needs attention; no concurrency')", "utc": "2027-01-02T04:53:02.757569+00:00"}
+{"stage": "prior-serial-tier50", "status": "waiting", "detail": "PID28552", "utc": "2027-01-02T04:53:44.139197+00:00"}
+{"stage": "prior-serial-tier50", "status": "passed", "detail": "", "utc": "2027-01-02T05:05:19.591689+00:00"}
+{"stage": "hom001-seed-audit", "status": "started", "detail": "", "utc": "2027-01-02T05:05:19.651076+00:00"}
+{"stage": "hom001-seed-audit", "status": "passed", "detail": "", "utc": "2027-01-02T05:05:22.394314+00:00"}
+{"stage": "pytest-hom001-0a929268", "status": "started", "detail": "", "utc": "2027-01-02T05:05:22.394547+00:00"}
+{"stage": "pytest-hom001-0a929268", "status": "passed", "detail": "", "utc": "2027-01-02T05:10:34.046401+00:00"}
+{"stage": "source-bound-regression", "status": "passed", "detail": "{'tests': 3065, 'errors': 0, 'failures': 0, 'skipped': 75}", "utc": "2027-01-02T05:10:34.480843+00:00"}
+{"stage": "hom001-black", "status": "started", "detail": "", "utc": "2027-01-02T05:10:34.481159+00:00"}
+{"stage": "hom001-black", "status": "passed", "detail": "", "utc": "2027-01-02T05:10:38.449477+00:00"}
+{"stage": "hom001-ruff", "status": "started", "detail": "", "utc": "2027-01-02T05:10:38.449751+00:00"}
+{"stage": "hom001-ruff", "status": "passed", "detail": "", "utc": "2027-01-02T05:10:38.615103+00:00"}
+{"stage": "hom001-mypy", "status": "started", "detail": "", "utc": "2027-01-02T05:10:38.615363+00:00"}
+{"stage": "hom001-mypy", "status": "passed", "detail": "", "utc": "2027-01-02T05:10:40.119981+00:00"}
+{"stage": "hom001-pyright", "status": "started", "detail": "", "utc": "2027-01-02T05:10:40.120297+00:00"}
+{"stage": "hom001-pyright", "status": "passed", "detail": "", "utc": "2027-01-02T05:10:49.502355+00:00"}
+{"stage": "hom001-freeze-0a929268", "status": "started", "detail": "", "utc": "2027-01-02T05:10:49.567875+00:00"}
+{"stage": "hom001-freeze-0a929268", "status": "passed", "detail": "", "utc": "2027-01-02T05:10:58.910861+00:00"}
+{"stage": "frozen", "status": "passed", "detail": "c408f4c64d5c8da923aabca402c76d75437e30224f822e918f443d8c3866947a", "utc": "2027-01-02T05:10:58.993543+00:00"}
+{"stage": "hom001-run-0a929268", "status": "started", "detail": "", "utc": "2027-01-02T05:10:58.993774+00:00"}
+{"stage": "hom001-run-0a929268", "status": "passed", "detail": "", "utc": "2027-01-02T05:11:13.907964+00:00"}
+{"stage": "measurement", "status": "complete", "detail": "True", "utc": "2027-01-02T05:11:13.915247+00:00"}
+{"stage": "hom001-independent-recount", "status": "started", "detail": "", "utc": "2027-01-02T05:11:13.915469+00:00"}
+{"stage": "hom001-independent-recount", "status": "passed", "detail": "", "utc": "2027-01-02T05:11:14.257235+00:00"}
+{"stage": "queue", "status": "complete", "detail": "Native synaptic scaling and independent raw spike/weight recount complete.", "utc": "2027-01-02T05:11:14.257426+00:00"}
