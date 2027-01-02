@@ -1,0 +1,750 @@
+{
+  "classification": "VERIFIED_BACKGROUND_LITERATURE_MAPPING_DRAFT_NOT_MHRN_EVID",
+  "checked_date": "2027-01-02",
+  "new_sources": [
+    {
+      "source_id": "SRC-FUZZYART-1991",
+      "authors": [
+        "Gail A. Carpenter",
+        "Stephen Grossberg",
+        "David B. Rosen"
+      ],
+      "title": "Fuzzy ART: Fast stable learning and categorization of analog patterns by an adaptive resonance system",
+      "year": 1991,
+      "journal": "Neural Networks",
+      "doi": "10.1016/0893-6080(91)90056-B",
+      "url": "https://www.sciencedirect.com/science/article/pii/089360809190056B",
+      "topic": [
+        "background_reference"
+      ],
+      "claims": [
+        "Analog and binary adaptive category formation; not MHRN's LUT."
+      ],
+      "brain5d_questions": [
+        "RQ-FLUT-002",
+        "RQ-FLUT-003",
+        "RQ-FLUT-006",
+        "RQ-FLUT-011"
+      ]
+    },
+    {
+      "source_id": "SRC-FUZZYARTMAP-1992",
+      "authors": [
+        "Gail A. Carpenter",
+        "Stephen Grossberg",
+        "N. Markuzon",
+        "J. H. Reynolds",
+        "David B. Rosen"
+      ],
+      "title": "Fuzzy ARTMAP: A neural network architecture for incremental supervised learning of analog multidimensional maps",
+      "year": 1992,
+      "journal": "IEEE Transactions on Neural Networks",
+      "doi": "10.1109/72.159059",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/18276469/",
+      "topic": [
+        "background_reference"
+      ],
+      "claims": [
+        "Incremental graded mapping including piecewise-continuous function approximation; a comparison algorithm."
+      ],
+      "brain5d_questions": [
+        "RQ-FLUT-001",
+        "RQ-FLUT-014",
+        "RQ-GATE-002"
+      ]
+    },
+    {
+      "source_id": "SRC-GNG-1994",
+      "authors": [
+        "Bernd Fritzke"
+      ],
+      "title": "A Growing Neural Gas Network Learns Topologies",
+      "year": 1994,
+      "journal": "Advances in Neural Information Processing Systems 7",
+      "doi": null,
+      "url": "https://papers.nips.cc/paper/1994/hash/d56b9fc4b0f1be8871f5e1c40c0067e7-Abstract.html",
+      "topic": [
+        "background_reference"
+      ],
+      "claims": [
+        "Incremental unsupervised addition and deletion of graph units and edges; no raw identity or archival guarantee."
+      ],
+      "brain5d_questions": [
+        "RQ-FLUT-002",
+        "RQ-FLUT-003",
+        "RQ-FLUT-011",
+        "RQ-FLUT-012",
+        "RQ-FLUT-014"
+      ]
+    },
+    {
+      "source_id": "SRC-SELECTIVE-2017",
+      "authors": [
+        "Yonatan Geifman",
+        "Ran El-Yaniv"
+      ],
+      "title": "Selective Classification for Deep Neural Networks",
+      "year": 2017,
+      "journal": "Advances in Neural Information Processing Systems 30",
+      "doi": null,
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2017/hash/4a8423d5e91fda00bb7e46540e2b0cf1-Abstract.html",
+      "topic": [
+        "background_reference"
+      ],
+      "claims": [
+        "Disentangles error from prediction coverage; not a direct Fuzzy LUT uncertainty proof."
+      ],
+      "brain5d_questions": [
+        "RQ-FLUT-001",
+        "RQ-FLUT-006"
+      ]
+    },
+    {
+      "source_id": "SRC-DISTAL-REWARD-2007",
+      "authors": [
+        "Eugene M. Izhikevich"
+      ],
+      "title": "Solving the Distal Reward Problem through Linkage of STDP and Dopamine Signaling",
+      "year": 2007,
+      "journal": "Cerebral Cortex",
+      "doi": "10.1093/cercor/bhl152",
+      "url": "https://academic.oup.com/cercor/article-abstract/17/10/2443/314939",
+      "topic": [
+        "background_reference"
+      ],
+      "claims": [
+        "A spiking-model mechanism for temporally local eligibility and delayed modulatory reward."
+      ],
+      "brain5d_questions": [
+        "RQ-FLUT-005",
+        "RQ-FLUT-008",
+        "RQ-FLUT-009",
+        "RQ-BIO-002",
+        "RQ-LOGIC-001",
+        "RQ-LOGIC-002"
+      ]
+    },
+    {
+      "source_id": "SRC-DOPAMINE-1997",
+      "authors": [
+        "Wolfram Schultz",
+        "Peter Dayan",
+        "P. Read Montague"
+      ],
+      "title": "A neural substrate of prediction and reward",
+      "year": 1997,
+      "journal": "Science",
+      "doi": "10.1126/science.275.5306.1593",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/9054347/",
+      "topic": [
+        "background_reference"
+      ],
+      "claims": [
+        "Physiological and computational motivation for reward prediction errors, not four independent MHRN channels."
+      ],
+      "brain5d_questions": [
+        "RQ-FLUT-008",
+        "RQ-BIO-002",
+        "RQ-LOGIC-002"
+      ]
+    },
+    {
+      "source_id": "SRC-DENDRITE-2003",
+      "authors": [
+        "Panayiota Poirazi",
+        "Terrence Brannon",
+        "Bartlett W. Mel"
+      ],
+      "title": "Pyramidal neuron as two-layer neural network",
+      "year": 2003,
+      "journal": "Neuron",
+      "doi": "10.1016/S0896-6273(03)00149-1",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/12670427/",
+      "topic": [
+        "background_reference"
+      ],
+      "claims": [
+        "Compartment-model evidence for nonlinear dendritic subunit abstraction; not MHRN's branch result."
+      ],
+      "brain5d_questions": [
+        "RQ-BIO-003"
+      ]
+    },
+    {
+      "source_id": "SRC-HEBB-COMPENSATION-1998",
+      "authors": [
+        "Gina G. Turrigiano",
+        "Kenneth R. Leslie",
+        "Niraj S. Desai",
+        "Lana C. Rutherford",
+        "Sacha B. Nelson"
+      ],
+      "title": "Activity-dependent scaling of quantal amplitude in neocortical neurons",
+      "year": 1998,
+      "journal": "Nature",
+      "doi": "10.1038/36103",
+      "url": "https://www.nature.com/articles/36103",
+      "topic": [
+        "background_reference"
+      ],
+      "claims": [
+        "Activity-dependent synaptic scaling in cortical cultures; biological motivation, not an exact MHRN rule."
+      ],
+      "brain5d_questions": [
+        "RQ-BIO-001",
+        "RQ-BIO-004"
+      ]
+    },
+    {
+      "source_id": "SRC-RAO-BALLARD-1999",
+      "authors": [
+        "Rajesh P. N. Rao",
+        "David H. Ballard"
+      ],
+      "title": "Predictive coding in the visual cortex: a functional interpretation of some extra-classical receptive-field effects",
+      "year": 1999,
+      "journal": "Nature Neuroscience",
+      "doi": "10.1038/4580",
+      "url": "https://www.nature.com/articles/nn0199_79",
+      "topic": [
+        "background_reference"
+      ],
+      "claims": [
+        "Predictive feedback and residual error in a hierarchical visual model; possible comparator for prediction-error feedback."
+      ],
+      "brain5d_questions": [
+        "RQ-FLUT-009",
+        "RQ-BIO-005"
+      ]
+    },
+    {
+      "source_id": "SRC-EQPROP-2017",
+      "authors": [
+        "Benjamin Scellier",
+        "Yoshua Bengio"
+      ],
+      "title": "Equilibrium Propagation: Bridging the Gap between Energy-Based Models and Backpropagation",
+      "year": 2017,
+      "journal": "Frontiers in Computational Neuroscience",
+      "doi": "10.3389/fncom.2017.00024",
+      "url": "https://www.frontiersin.org/journals/computational-neuroscience/articles/10.3389/fncom.2017.00024/full",
+      "topic": [
+        "background_reference"
+      ],
+      "claims": [
+        "Learning rule in energy-based models with two phases; separate comparator, not equivalent to native spike credit."
+      ],
+      "brain5d_questions": [
+        "RQ-BIO-005"
+      ]
+    },
+    {
+      "source_id": "SRC-SPIKEPROP-2002",
+      "authors": [
+        "Sander M. Bohté",
+        "Joost N. Kok",
+        "Han La Poutré"
+      ],
+      "title": "Error-backpropagation in temporally encoded networks of spiking neurons",
+      "year": 2002,
+      "journal": "Neurocomputing",
+      "doi": "10.1016/S0925-2312(01)00658-0",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0925231201006580",
+      "topic": [
+        "background_reference"
+      ],
+      "claims": [
+        "Supervised temporal spike learning including interpolated XOR, a non-identical comparison baseline."
+      ],
+      "brain5d_questions": [
+        "RQ-FLUT-014",
+        "RQ-BIO-005",
+        "RQ-GATE-002",
+        "RQ-LOGIC-001"
+      ]
+    },
+    {
+      "source_id": "SRC-POPCODE-2006",
+      "authors": [
+        "Wei Ji Ma",
+        "Jeffrey M. Beck",
+        "Peter E. Latham",
+        "Alexandre Pouget"
+      ],
+      "title": "Bayesian inference with probabilistic population codes",
+      "year": 2006,
+      "journal": "Nature Neuroscience",
+      "doi": "10.1038/nn1790",
+      "url": "https://www.nature.com/articles/nn1790",
+      "topic": [
+        "background_reference"
+      ],
+      "claims": [
+        "Population-level coding under variability; motivates count/overlap/noise controls, not MHRN parity."
+      ],
+      "brain5d_questions": [
+        "RQ-BIO-006"
+      ]
+    },
+    {
+      "source_id": "SRC-PYNN-2008",
+      "authors": [
+        "Andrew P. Davison",
+        "Daniel Brüderle",
+        "Jochen Eppler",
+        "Jens Kremkow",
+        "Eilif Muller",
+        "Dejan Pecevski",
+        "Laurent Perrinet",
+        "Pierre Yger"
+      ],
+      "title": "PyNN: a common interface for neuronal network simulators",
+      "year": 2008,
+      "journal": "Frontiers in Neuroinformatics",
+      "doi": "10.3389/neuro.11.011.2008",
+      "url": "https://www.frontiersin.org/journals/neuroinformatics/articles/10.3389/neuro.11.011.2008/full",
+      "topic": [
+        "background_reference"
+      ],
+      "claims": [
+        "Interface abstraction and cross-simulator comparison; strict round-trip requires explicit MHRN adapter."
+      ],
+      "brain5d_questions": [
+        "RQ-FLUT-007",
+        "RQ-BIO-007",
+        "RQ-GATE-001"
+      ]
+    },
+    {
+      "source_id": "SRC-LEMS-2014",
+      "authors": [
+        "Robert C. Cannon",
+        "Padraig Gleeson",
+        "Sharon Crook",
+        "Gautham Ganapathy",
+        "Boris Marin",
+        "Eugenio Piasini",
+        "R. Angus Silver"
+      ],
+      "title": "LEMS: a language for expressing complex biological models in concise and hierarchical form and its use in underpinning NeuroML 2",
+      "year": 2014,
+      "journal": "Frontiers in Neuroinformatics",
+      "doi": "10.3389/fninf.2014.00079",
+      "url": "https://www.frontiersin.org/journals/neuroinformatics/articles/10.3389/fninf.2014.00079/full",
+      "topic": [
+        "background_reference"
+      ],
+      "claims": [
+        "Hierarchical machine-readable biological model descriptions with physical units; relevant to typed contracts."
+      ],
+      "brain5d_questions": [
+        "RQ-BIO-007",
+        "RQ-GATE-001"
+      ]
+    },
+    {
+      "source_id": "SRC-SYNCHRONY-1989",
+      "authors": [
+        "Charles M. Gray",
+        "Peter König",
+        "Andreas K. Engel",
+        "Wolf Singer"
+      ],
+      "title": "Oscillatory responses in cat visual cortex exhibit inter-columnar synchronization which reflects global stimulus properties",
+      "year": 1989,
+      "journal": "Nature",
+      "doi": "10.1038/338334a0",
+      "url": "https://www.nature.com/articles/338334a0",
+      "topic": [
+        "background_reference"
+      ],
+      "claims": [
+        "Observed stimulus-specific synchronization motivates a binding hypothesis; coactivation alone does not establish semantic binding."
+      ],
+      "brain5d_questions": [
+        "RQ-FLUT-004",
+        "RQ-FLUT-010"
+      ]
+    },
+    {
+      "source_id": "SRC-ROOFLINE-2009",
+      "authors": [
+        "Samuel Williams",
+        "Andrew Waterman",
+        "David Patterson"
+      ],
+      "title": "Roofline: An insightful visual performance model for multicore architectures",
+      "year": 2009,
+      "journal": "Communications of the ACM",
+      "doi": "10.1145/1498765.1498785",
+      "url": "https://escholarship.org/uc/item/5tz795vq",
+      "topic": [
+        "background_reference"
+      ],
+      "claims": [
+        "Bandwidth versus arithmetic intensity bottleneck model; not measured MHRN throughput."
+      ],
+      "brain5d_questions": [
+        "RQ-GATE-004",
+        "RQ-TIER-001",
+        "RQ-TIER-002"
+      ]
+    },
+    {
+      "source_id": "SRC-WORKINGSET-1968",
+      "authors": [
+        "Peter J. Denning"
+      ],
+      "title": "The working set model for program behavior",
+      "year": 1968,
+      "journal": "Communications of the ACM",
+      "doi": "10.1145/363095.363141",
+      "url": "https://denninginstitute.com/pjd/PUBS/WSModel_1968.pdf",
+      "topic": [
+        "background_reference"
+      ],
+      "claims": [
+        "Locality and working-set capacity as memory-management concepts, not a MHRN tier implementation."
+      ],
+      "brain5d_questions": [
+        "RQ-TIER-003",
+        "RQ-TIER-004"
+      ]
+    },
+    {
+      "source_id": "SRC-NVIDIA-CUDA-BPG-2027",
+      "authors": [
+        "NVIDIA"
+      ],
+      "title": "CUDA C++ Best Practices Guide",
+      "year": 2027,
+      "journal": "Official technical documentation (accessed 2027-01-02)",
+      "doi": null,
+      "url": "https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/index.html",
+      "topic": [
+        "background_reference"
+      ],
+      "claims": [
+        "Measure memory transfer and kernel performance, budget pinned memory and synchronization; no hardware support inferred."
+      ],
+      "brain5d_questions": [
+        "RQ-GATE-003",
+        "RQ-GATE-004",
+        "RQ-TIER-002",
+        "RQ-TIER-003"
+      ]
+    },
+    {
+      "source_id": "SRC-NVIDIA-GDS-2027",
+      "authors": [
+        "NVIDIA"
+      ],
+      "title": "GPUDirect Storage Design Guide",
+      "year": 2027,
+      "journal": "Official technical documentation (accessed 2027-01-02)",
+      "doi": null,
+      "url": "https://docs.nvidia.com/gpudirect-storage/design-guide/",
+      "topic": [
+        "background_reference"
+      ],
+      "claims": [
+        "Direct storage/device transfer requirements and throughput considerations; RTX 3060/Windows compatibility not assumed."
+      ],
+      "brain5d_questions": [
+        "RQ-TIER-004"
+      ]
+    }
+  ],
+  "existing_sources": [
+    {
+      "source_id": "SRC-SONG-ABBOTT-2000",
+      "verified_primary_url": "https://www.nature.com/articles/nn0900_919"
+    },
+    {
+      "source_id": "SRC-BRIAN2CUDA-2022",
+      "verified_primary_url": "https://doi.org/10.3389/fninf.2022.883700"
+    },
+    {
+      "source_id": "SRC-FRONTIER-EWC-2017",
+      "verified_primary_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5380101/"
+    },
+    {
+      "source_id": "SRC-OLSHAUSEN-FIELD-1996",
+      "verified_primary_url": "https://www.nature.com/articles/381607a0"
+    },
+    {
+      "source_id": "SRC-GENN-STRUCTPLAST-2026",
+      "verified_primary_url": "https://iopscience.iop.org/article/10.1088/2634-4386/ae4535/meta"
+    },
+    {
+      "source_id": "SRC-FRONTIER-AGMP-2026",
+      "verified_primary_url": "https://www.frontiersin.org/journals/neuroscience/articles/10.3389/fnins.2025.1768235/full"
+    }
+  ],
+  "mappings": [
+    {
+      "rq": "RQ-FLUT-001",
+      "literature": [
+        "SRC-FUZZYARTMAP-1992",
+        "SRC-SELECTIVE-2017"
+      ],
+      "rationale": "Graded mapping and selective coverage/error baselines; current reference interpolation does not pass near-OOD criterion."
+    },
+    {
+      "rq": "RQ-FLUT-002",
+      "literature": [
+        "SRC-FUZZYART-1991",
+        "SRC-GNG-1994"
+      ],
+      "rationale": "Category vigilance, adaptive prototypes and network growth are comparison mechanisms; no proof of MHRN radius superiority."
+    },
+    {
+      "rq": "RQ-FLUT-003",
+      "literature": [
+        "SRC-GNG-1994",
+        "SRC-FUZZYART-1991"
+      ],
+      "rationale": "Incremental category/graph formation; raw-first reference identity and promotion remain separate engineering claims."
+    },
+    {
+      "rq": "RQ-FLUT-004",
+      "literature": [
+        "SRC-SYNCHRONY-1989",
+        "SRC-SONG-ABBOTT-2000"
+      ],
+      "rationale": "Coincident versus temporally ordered activity; does not establish semantic or autonomous binding."
+    },
+    {
+      "rq": "RQ-FLUT-005",
+      "literature": [
+        "SRC-DISTAL-REWARD-2007",
+        "SRC-SONG-ABBOTT-2000"
+      ],
+      "rationale": "Signed and timing-dependent plasticity motivation; anti-credit reversal result remains MHRN-specific."
+    },
+    {
+      "rq": "RQ-FLUT-006",
+      "literature": [
+        "SRC-FUZZYART-1991",
+        "SRC-SELECTIVE-2017"
+      ],
+      "rationale": "Separate unfamiliar-category acquisition from safe prediction/abstention."
+    },
+    {
+      "rq": "RQ-FLUT-007",
+      "literature": [
+        "SRC-PYNN-2008",
+        "SRC-BRIAN2CUDA-2022"
+      ],
+      "rationale": "Cross-simulator and accelerator semantics; exact checkpoints and CPU/CUDA equivalence remain unverified."
+    },
+    {
+      "rq": "RQ-FLUT-008",
+      "literature": [
+        "SRC-DOPAMINE-1997",
+        "SRC-DISTAL-REWARD-2007"
+      ],
+      "rationale": "Prediction-error and eligibility-linked reinforcement as comparators, not endogenous feedback demonstration."
+    },
+    {
+      "rq": "RQ-FLUT-009",
+      "literature": [
+        "SRC-DISTAL-REWARD-2007",
+        "SRC-RAO-BALLARD-1999"
+      ],
+      "rationale": "Delayed credit and hierarchical feedback separately motivate measured routing boundaries."
+    },
+    {
+      "rq": "RQ-FLUT-010",
+      "literature": [
+        "SRC-SYNCHRONY-1989",
+        "SRC-SONG-ABBOTT-2000"
+      ],
+      "rationale": "Stimulus-dependent synchrony and competitive coincidence versus distractors."
+    },
+    {
+      "rq": "RQ-FLUT-011",
+      "literature": [
+        "SRC-GNG-1994",
+        "SRC-FUZZYART-1991",
+        "SRC-FRONTIER-EWC-2017"
+      ],
+      "rationale": "Adaptive growth/retention baselines; budget-matched acquisition still needs measurement."
+    },
+    {
+      "rq": "RQ-FLUT-012",
+      "literature": [
+        "SRC-GNG-1994",
+        "SRC-FRONTIER-EWC-2017"
+      ],
+      "rationale": "Pruning/growth and retention comparison; exact raw record preservation/GC remains independent engineering."
+    },
+    {
+      "rq": "RQ-FLUT-013",
+      "literature": [
+        "SRC-OLSHAUSEN-FIELD-1996",
+        "SRC-GENN-STRUCTPLAST-2026"
+      ],
+      "rationale": "Sparse representations and sparse network implementation motivate cost-quality tests, not actual binding speed."
+    },
+    {
+      "rq": "RQ-FLUT-014",
+      "literature": [
+        "SRC-FUZZYARTMAP-1992",
+        "SRC-GNG-1994",
+        "SRC-SPIKEPROP-2002"
+      ],
+      "rationale": "Concrete comparison methods for bounded graded, category, and spike logic tasks."
+    },
+    {
+      "rq": "RQ-BIO-001",
+      "literature": [
+        "SRC-FRONTIER-AGMP-2026",
+        "SRC-HEBB-COMPENSATION-1998"
+      ],
+      "rationale": "Astrocyte-like model gain and biological synaptic scaling are distinct comparator mechanisms."
+    },
+    {
+      "rq": "RQ-BIO-002",
+      "literature": [
+        "SRC-DOPAMINE-1997",
+        "SRC-DISTAL-REWARD-2007"
+      ],
+      "rationale": "Signed modulator reference; literature does not justify four independent channels as necessary."
+    },
+    {
+      "rq": "RQ-BIO-003",
+      "literature": [
+        "SRC-DENDRITE-2003"
+      ],
+      "rationale": "Nonlinear dendritic subunit approximation informs matched branch tests."
+    },
+    {
+      "rq": "RQ-BIO-004",
+      "literature": [
+        "SRC-SONG-ABBOTT-2000",
+        "SRC-HEBB-COMPENSATION-1998",
+        "SRC-GENN-STRUCTPLAST-2026"
+      ],
+      "rationale": "STDP, stabilization, structural adaptation are established separately; ordering comparison remains open."
+    },
+    {
+      "rq": "RQ-BIO-005",
+      "literature": [
+        "SRC-RAO-BALLARD-1999",
+        "SRC-EQPROP-2017",
+        "SRC-SPIKEPROP-2002"
+      ],
+      "rationale": "Distinct learning families requiring specific adapters rather than semantic conflation."
+    },
+    {
+      "rq": "RQ-BIO-006",
+      "literature": [
+        "SRC-POPCODE-2006",
+        "SRC-OLSHAUSEN-FIELD-1996"
+      ],
+      "rationale": "Variability and sparse representation motivate count/overlap/noise comparisons."
+    },
+    {
+      "rq": "RQ-BIO-007",
+      "literature": [
+        "SRC-PYNN-2008",
+        "SRC-LEMS-2014"
+      ],
+      "rationale": "Primary interface and model-language specifications; actual roundtrip required."
+    },
+    {
+      "rq": "RQ-GATE-001",
+      "literature": [
+        "SRC-LEMS-2014",
+        "SRC-PYNN-2008"
+      ],
+      "rationale": "Typed compositional model contracts and simulator interface abstraction."
+    },
+    {
+      "rq": "RQ-GATE-002",
+      "literature": [
+        "SRC-SPIKEPROP-2002",
+        "SRC-FUZZYARTMAP-1992"
+      ],
+      "rationale": "Matched nonlinear task/analog mapping methods, not a five-neuron scaffold proof."
+    },
+    {
+      "rq": "RQ-GATE-003",
+      "literature": [
+        "SRC-BRIAN2CUDA-2022",
+        "SRC-NVIDIA-CUDA-BPG-2027"
+      ],
+      "rationale": "Backend implementation/reference and hardware semantics; no bit-exact MHRN parity."
+    },
+    {
+      "rq": "RQ-GATE-004",
+      "literature": [
+        "SRC-ROOFLINE-2009",
+        "SRC-NVIDIA-CUDA-BPG-2027",
+        "SRC-GENN-STRUCTPLAST-2026"
+      ],
+      "rationale": "Measure latency, bandwidth, metadata and connectivity costs in the actual implementation."
+    },
+    {
+      "rq": "RQ-TIER-001",
+      "literature": [
+        "SRC-ROOFLINE-2009",
+        "SRC-GENN-STRUCTPLAST-2026"
+      ],
+      "rationale": "Memory cost and sparse representation benchmark framing."
+    },
+    {
+      "rq": "RQ-TIER-002",
+      "literature": [
+        "SRC-ROOFLINE-2009",
+        "SRC-NVIDIA-CUDA-BPG-2027"
+      ],
+      "rationale": "Bottleneck and device transfer measurements; 20ms target remains MHRN-specific."
+    },
+    {
+      "rq": "RQ-TIER-003",
+      "literature": [
+        "SRC-WORKINGSET-1968",
+        "SRC-BRIAN2CUDA-2022",
+        "SRC-NVIDIA-CUDA-BPG-2027"
+      ],
+      "rationale": "Working-set locality and backend timing/semantic comparison."
+    },
+    {
+      "rq": "RQ-TIER-004",
+      "literature": [
+        "SRC-WORKINGSET-1968",
+        "SRC-NVIDIA-GDS-2027"
+      ],
+      "rationale": "Locality, prefetch and direct storage design; local GPU support must not be presumed."
+    },
+    {
+      "rq": "RQ-TIER-005",
+      "literature": [
+        "SRC-GENN-STRUCTPLAST-2026",
+        "SRC-FRONTIER-EWC-2017",
+        "SRC-FRONTIER-AGMP-2026"
+      ],
+      "rationale": "Scale, structural sparsity, lifelong retention and comparison to independently tested methods."
+    },
+    {
+      "rq": "RQ-LOGIC-001",
+      "literature": [
+        "SRC-SPIKEPROP-2002",
+        "SRC-DISTAL-REWARD-2007"
+      ],
+      "rationale": "Prior XOR spiking learning and reward-linked eligibility; MHRN result uses distinct architecture and rule."
+    },
+    {
+      "rq": "RQ-LOGIC-002",
+      "literature": [
+        "SRC-DISTAL-REWARD-2007",
+        "SRC-SONG-ABBOTT-2000",
+        "SRC-DOPAMINE-1997"
+      ],
+      "rationale": "Local eligibility and reinforcement/competition motivation; tie penalty and selective update causality remain separate."
+    }
+  ],
+  "boundary": "Verified publisher/author/official documentation links, literature provides background or comparator only. Does not grant DATA, EVID, execution status, formal experimental data or answer. All 32 draft mappings must be applied only after active branch QA finishes and link/governance checks."
+}

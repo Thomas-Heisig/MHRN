@@ -5,7 +5,9 @@
   relevance: 'Prospective design question registered 2027-01-02; source proposal PREREG-FUZZY-LUT-HIERARCHY-R3-PROPOSAL.md.
     Controls / scope: matched teacher, same holdout; MAE, coverage, calibration and false activation.
     No execution, frozen protocol, accepted evidence or positive result implied.'
-  literature: []
+  literature:
+  - SRC-FUZZYARTMAP-1992
+  - SRC-SELECTIVE-2017
   hypotheses: []
   evidence: []
   status: in_progress
@@ -21,7 +23,9 @@
   relevance: 'Prospective design question registered 2027-01-02; source proposal PREREG-FUZZY-LUT-HIERARCHY-R3-PROPOSAL.md.
     Controls / scope: centroid vs EMA, Manhattan/Chebyshev/RMS, fixed adaptive radius; category count,
     interference, retention. No execution, frozen protocol, accepted evidence or positive result implied.'
-  literature: []
+  literature:
+  - SRC-FUZZYART-1991
+  - SRC-GNG-1994
   hypotheses: []
   evidence: []
   status: in_progress
@@ -38,7 +42,9 @@
   relevance: 'Prospective design question registered 2027-01-02; source proposal PREREG-FUZZY-LUT-HIERARCHY-R3-PROPOSAL.md.
     Controls / scope: promotion off, fixed categories, thresholds; unique IDs, references, storage bytes
     and recurrence. No execution, frozen protocol, accepted evidence or positive result implied.'
-  literature: []
+  literature:
+  - SRC-GNG-1994
+  - SRC-FUZZYART-1991
   hypotheses: []
   evidence: []
   status: in_progress
@@ -56,7 +62,9 @@
     Controls / scope: coactivation/sequence off, shuffled timing, reordered sequences; held-out prediction
     prior to adaptation and after acquisition separately. No execution, frozen protocol, accepted evidence
     or positive result implied.'
-  literature: []
+  literature:
+  - SRC-SYNCHRONY-1989
+  - SRC-SONG-ABBOTT-2000
   hypotheses: []
   evidence: []
   status: in_progress
@@ -74,7 +82,9 @@
     Controls / scope: positive-only, signed, inhibition disabled, confirmed omission vs unknown, time-shuffled
     rewards; TP/TN/FP/FN, credit locality, reversal and forgetting. No execution, frozen protocol, accepted
     evidence or positive result implied.'
-  literature: []
+  literature:
+  - SRC-DISTAL-REWARD-2007
+  - SRC-SONG-ABBOTT-2000
   hypotheses: []
   evidence: []
   status: in_progress
@@ -91,7 +101,9 @@
   relevance: 'Prospective design question registered 2027-01-02; source proposal PREREG-FUZZY-LUT-HIERARCHY-R3-PROPOSAL.md.
     Controls / scope: zero/unknown outputs, no update at holdout; novelty rate, recovery, transfer, storage
     pressure. No execution, frozen protocol, accepted evidence or positive result implied.'
-  literature: []
+  literature:
+  - SRC-FUZZYART-1991
+  - SRC-SELECTIVE-2017
   hypotheses: []
   evidence: []
   status: in_progress
@@ -108,7 +120,9 @@
   relevance: 'Prospective design question registered 2027-01-02; source proposal PREREG-FUZZY-LUT-HIERARCHY-R3-PROPOSAL.md.
     Controls / scope: matched integer semantics, timing and queues; exact digest, lost events, memory,
     latency/utilization. No execution, frozen protocol, accepted evidence or positive result implied.'
-  literature: []
+  literature:
+  - SRC-PYNN-2008
+  - SRC-BRIAN2CUDA-2022
   hypotheses: []
   evidence: []
   status: open
@@ -126,7 +140,9 @@
     Controls / scope: explicit teacher, environment reward, prediction-error proxy, positive-only, no-feedback,
     confirmed omission, shuffled reward; signed eligibility and reversal. No execution, frozen protocol,
     accepted evidence or positive result implied.'
-  literature: []
+  literature:
+  - SRC-DOPAMINE-1997
+  - SRC-DISTAL-REWARD-2007
   hypotheses: []
   evidence: []
   status: in_progress
@@ -143,7 +159,9 @@
     Controls / scope: 1/5/20/50/100/200 logical ticks; matched reward schedule, local eligibility, explicit
     causal routing, TD/lambda adapter; old A→X reversal to A→Y with unrelated B→Z retained. No execution,
     frozen protocol, accepted evidence or positive result implied.'
-  literature: []
+  literature:
+  - SRC-DISTAL-REWARD-2007
+  - SRC-RAO-BALLARD-1999
   hypotheses: []
   evidence: []
   status: in_progress
@@ -160,7 +178,9 @@
     Controls / scope: true pair controls, independent frequency-matched distractors, shuffled timing,
     frequency-only, relevance-weighted, sparse attention; false bind rate, precision/recall, category
     growth. No execution, frozen protocol, accepted evidence or positive result implied.'
-  literature: []
+  literature:
+  - SRC-SYNCHRONY-1989
+  - SRC-SONG-ABBOTT-2000
   hypotheses: []
   evidence: []
   status: in_progress
@@ -177,7 +197,10 @@
     Controls / scope: fixed versus resource-adaptive threshold/radius, identical data, no holdout tuning;
     fragmentation, false merge, retention, capacity. No execution, frozen protocol, accepted evidence
     or positive result implied.'
-  literature: []
+  literature:
+  - SRC-GNG-1994
+  - SRC-FUZZYART-1991
+  - SRC-FRONTIER-EWC-2017
   hypotheses: []
   evidence: []
   status: open
@@ -196,7 +219,9 @@
     Controls / scope: append-only journal, stable ID tombstones, reference audit, replay, reclamation
     with reachability and no ID reuse. No execution, frozen protocol, accepted evidence or positive result
     implied.'
-  literature: []
+  literature:
+  - SRC-GNG-1994
+  - SRC-FRONTIER-EWC-2017
   hypotheses: []
   evidence: []
   status: in_progress
@@ -213,7 +238,9 @@
     Controls / scope: full vs bounded active-set, spatial adjacency, temporal persistence, observed connectivity;
     candidate counts, memory, wall time, false binding. No execution, frozen protocol, accepted evidence
     or positive result implied.'
-  literature: []
+  literature:
+  - SRC-OLSHAUSEN-FIELD-1996
+  - SRC-GENN-STRUCTPLAST-2026
   hypotheses: []
   evidence: []
   status: open
@@ -230,7 +257,10 @@
   relevance: 'Prospective design question registered 2027-01-02; source proposal PREREG-FUZZY-LUT-BENCHMARKS-R4-PROPOSAL.md.
     Controls / scope: matched capacity, optimization budget, dataset, splits, metric; report uncertainty
     and negative results. No execution, frozen protocol, accepted evidence or positive result implied.'
-  literature: []
+  literature:
+  - SRC-FUZZYARTMAP-1992
+  - SRC-GNG-1994
+  - SRC-SPIKEPROP-2002
   hypotheses: []
   evidence: []
   status: open
@@ -248,7 +278,9 @@
   relevance: 'Prospective design question registered 2027-01-02; source proposal PREREG-SIGNAL-GATES-BIOPHYSICS-R5-PROPOSAL.md.
     Controls / scope: See the source proposal for matched controls and acceptance constraints. No execution,
     frozen protocol, accepted evidence or positive result implied.'
-  literature: []
+  literature:
+  - SRC-FRONTIER-AGMP-2026
+  - SRC-HEBB-COMPENSATION-1998
   hypotheses: []
   evidence: []
   status: open
@@ -266,7 +298,9 @@
   relevance: 'Prospective design question registered 2027-01-02; source proposal PREREG-SIGNAL-GATES-BIOPHYSICS-R5-PROPOSAL.md.
     Controls / scope: See the source proposal for matched controls and acceptance constraints. No execution,
     frozen protocol, accepted evidence or positive result implied.'
-  literature: []
+  literature:
+  - SRC-DOPAMINE-1997
+  - SRC-DISTAL-REWARD-2007
   hypotheses: []
   evidence: []
   status: open
@@ -284,7 +318,8 @@
   relevance: 'Prospective design question registered 2027-01-02; source proposal PREREG-SIGNAL-GATES-BIOPHYSICS-R5-PROPOSAL.md.
     Controls / scope: See the source proposal for matched controls and acceptance constraints. No execution,
     frozen protocol, accepted evidence or positive result implied.'
-  literature: []
+  literature:
+  - SRC-DENDRITE-2003
   hypotheses: []
   evidence: []
   status: open
@@ -302,7 +337,10 @@
   relevance: 'Prospective design question registered 2027-01-02; source proposal PREREG-SIGNAL-GATES-BIOPHYSICS-R5-PROPOSAL.md.
     Controls / scope: See the source proposal for matched controls and acceptance constraints. No execution,
     frozen protocol, accepted evidence or positive result implied.'
-  literature: []
+  literature:
+  - SRC-SONG-ABBOTT-2000
+  - SRC-HEBB-COMPENSATION-1998
+  - SRC-GENN-STRUCTPLAST-2026
   hypotheses: []
   evidence: []
   status: open
@@ -320,7 +358,10 @@
   relevance: 'Prospective design question registered 2027-01-02; source proposal PREREG-SIGNAL-GATES-BIOPHYSICS-R5-PROPOSAL.md.
     Controls / scope: See the source proposal for matched controls and acceptance constraints. No execution,
     frozen protocol, accepted evidence or positive result implied.'
-  literature: []
+  literature:
+  - SRC-RAO-BALLARD-1999
+  - SRC-EQPROP-2017
+  - SRC-SPIKEPROP-2002
   hypotheses: []
   evidence: []
   status: open
@@ -338,7 +379,9 @@
   relevance: 'Prospective design question registered 2027-01-02; source proposal PREREG-SIGNAL-GATES-BIOPHYSICS-R5-PROPOSAL.md.
     Controls / scope: See the source proposal for matched controls and acceptance constraints. No execution,
     frozen protocol, accepted evidence or positive result implied.'
-  literature: []
+  literature:
+  - SRC-POPCODE-2006
+  - SRC-OLSHAUSEN-FIELD-1996
   hypotheses: []
   evidence: []
   status: open
@@ -356,7 +399,9 @@
   relevance: 'Prospective design question registered 2027-01-02; source proposal PREREG-SIGNAL-GATES-BIOPHYSICS-R5-PROPOSAL.md.
     Controls / scope: See the source proposal for matched controls and acceptance constraints. No execution,
     frozen protocol, accepted evidence or positive result implied.'
-  literature: []
+  literature:
+  - SRC-PYNN-2008
+  - SRC-LEMS-2014
   hypotheses: []
   evidence: []
   status: open
@@ -374,7 +419,9 @@
   relevance: 'Prospective design question registered 2027-01-02; source proposal PREREG-SIGNAL-GATES-BIOPHYSICS-R5-PROPOSAL.md.
     Controls / scope: See the source proposal for matched controls and acceptance constraints. No execution,
     frozen protocol, accepted evidence or positive result implied.'
-  literature: []
+  literature:
+  - SRC-LEMS-2014
+  - SRC-PYNN-2008
   hypotheses: []
   evidence: []
   status: in_progress
@@ -392,7 +439,9 @@
   relevance: 'Prospective design question registered 2027-01-02; source proposal PREREG-SIGNAL-GATES-BIOPHYSICS-R5-PROPOSAL.md.
     Controls / scope: See the source proposal for matched controls and acceptance constraints. No execution,
     frozen protocol, accepted evidence or positive result implied.'
-  literature: []
+  literature:
+  - SRC-SPIKEPROP-2002
+  - SRC-FUZZYARTMAP-1992
   hypotheses: []
   evidence: []
   status: open
@@ -411,7 +460,9 @@
   relevance: 'Prospective design question registered 2027-01-02; source proposal PREREG-SIGNAL-GATES-BIOPHYSICS-R5-PROPOSAL.md.
     Controls / scope: See the source proposal for matched controls and acceptance constraints. No execution,
     frozen protocol, accepted evidence or positive result implied.'
-  literature: []
+  literature:
+  - SRC-BRIAN2CUDA-2022
+  - SRC-NVIDIA-CUDA-BPG-2027
   hypotheses: []
   evidence: []
   status: in_progress
@@ -429,7 +480,10 @@
   relevance: 'Prospective design question registered 2027-01-02; source proposal PREREG-SIGNAL-GATES-BIOPHYSICS-R5-PROPOSAL.md.
     Controls / scope: See the source proposal for matched controls and acceptance constraints. No execution,
     frozen protocol, accepted evidence or positive result implied.'
-  literature: []
+  literature:
+  - SRC-ROOFLINE-2009
+  - SRC-NVIDIA-CUDA-BPG-2027
+  - SRC-GENN-STRUCTPLAST-2026
   hypotheses: []
   evidence: []
   status: open
@@ -448,7 +502,9 @@
   relevance: 'Prospective design question registered 2027-01-02; source proposal PREREG-MEMORY-TIERS-50HZ-R6-PROPOSAL.md.
     Controls / scope: See the source proposal for matched controls and acceptance constraints. No execution,
     frozen protocol, accepted evidence or positive result implied.'
-  literature: []
+  literature:
+  - SRC-ROOFLINE-2009
+  - SRC-GENN-STRUCTPLAST-2026
   hypotheses: []
   evidence: []
   status: open
@@ -470,7 +526,9 @@
   relevance: 'Prospective design question registered 2027-01-02; source proposal PREREG-MEMORY-TIERS-50HZ-R6-PROPOSAL.md.
     Controls / scope: See the source proposal for matched controls and acceptance constraints. No execution,
     frozen protocol, accepted evidence or positive result implied.'
-  literature: []
+  literature:
+  - SRC-ROOFLINE-2009
+  - SRC-NVIDIA-CUDA-BPG-2027
   hypotheses: []
   evidence: []
   status: in_progress
@@ -489,7 +547,10 @@
   relevance: 'Prospective design question registered 2027-01-02; source proposal PREREG-MEMORY-TIERS-50HZ-R6-PROPOSAL.md.
     Controls / scope: See the source proposal for matched controls and acceptance constraints. No execution,
     frozen protocol, accepted evidence or positive result implied.'
-  literature: []
+  literature:
+  - SRC-WORKINGSET-1968
+  - SRC-BRIAN2CUDA-2022
+  - SRC-NVIDIA-CUDA-BPG-2027
   hypotheses: []
   evidence: []
   status: open
@@ -508,7 +569,9 @@
   relevance: 'Prospective design question registered 2027-01-02; source proposal PREREG-MEMORY-TIERS-50HZ-R6-PROPOSAL.md.
     Controls / scope: See the source proposal for matched controls and acceptance constraints. No execution,
     frozen protocol, accepted evidence or positive result implied.'
-  literature: []
+  literature:
+  - SRC-WORKINGSET-1968
+  - SRC-NVIDIA-GDS-2027
   hypotheses: []
   evidence: []
   status: open
@@ -527,7 +590,10 @@
   relevance: 'Prospective design question registered 2027-01-02; source proposal PREREG-MEMORY-TIERS-50HZ-R6-PROPOSAL.md.
     Controls / scope: See the source proposal for matched controls and acceptance constraints. No execution,
     frozen protocol, accepted evidence or positive result implied.'
-  literature: []
+  literature:
+  - SRC-GENN-STRUCTPLAST-2026
+  - SRC-FRONTIER-EWC-2017
+  - SRC-FRONTIER-AGMP-2026
   hypotheses: []
   evidence: []
   status: open

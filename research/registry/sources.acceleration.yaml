@@ -53,6 +53,9 @@
   - RQ-GATE-IR-001
   - RQ-PAN-GPU-001
   - RQ-SIM-INTEROP-001
+  - RQ-FLUT-007
+  - RQ-GATE-003
+  - RQ-TIER-003
   brain5d_relevance: Primary peer-reviewed comparison source for GPU code-generation and simulator-backend methodology.
 
 - source_id: SRC-BRIAN2GENN-DOCS-2026
@@ -121,4 +124,9 @@
   brain5d_questions:
   - RQ-PAN-GPU-001
   - RQ-CUDA-STRUCT-001
+  - RQ-FLUT-013
+  - RQ-BIO-004
+  - RQ-GATE-004
+  - RQ-TIER-001
+  - RQ-TIER-005
   brain5d_relevance: Contemporary comparison point for MHRN structural-barrier and topology-mutation research.

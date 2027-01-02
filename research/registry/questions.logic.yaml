@@ -4,7 +4,9 @@
     AND, OR und XOR auf neuen Reizvarianten zuverlässig erlernen?
   relevance: Formale Nachtragszuordnung der vor dem Lauf eingefrorenen D01-V2-Primärhypothese; registriert
     nach Datenerhebung, keine rückdatierte Preregistrierung.
-  literature: []
+  literature:
+  - SRC-SPIKEPROP-2002
+  - SRC-DISTAL-REWARD-2007
   hypotheses:
   - H-LOGIC-001-A
   evidence: []
@@ -21,7 +23,10 @@
     bei gleicher nativer Architektur, Eingängen und Seed-Budgets?
   relevance: Nachtragszuordnung der getrennt vorab fixierten sekundären D01-V2-Faktorvergleiche; Masken-
     und Tie-Hypothesen separat.
-  literature: []
+  literature:
+  - SRC-DISTAL-REWARD-2007
+  - SRC-SONG-ABBOTT-2000
+  - SRC-DOPAMINE-1997
   hypotheses:
   - H-LOGIC-002-A
   - H-LOGIC-002-B

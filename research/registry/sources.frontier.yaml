@@ -45,6 +45,9 @@
   claims: []
   brain5d_questions:
   - RQ-LIFE-001
+  - RQ-FLUT-011
+  - RQ-FLUT-012
+  - RQ-TIER-005
   brain5d_relevance: EWC motivates protecting important parameters. MHRN must test a local SNN-compatible analogue rather than transplant the gradient-based method unchanged.
 
 - source_id: SRC-FRONTIER-SI-2017
@@ -101,6 +104,8 @@
   brain5d_questions:
   - RQ-LIFE-001
   - RQ-HOM-002
+  - RQ-BIO-001
+  - RQ-TIER-005
   brain5d_relevance: Directly relevant recent SNN example of slow gating plus eligibility traces. Requires independent MHRN-compatible replication before any transfer claim.
 
 - source_id: SRC-FRONTIER-CATFORMER-2026

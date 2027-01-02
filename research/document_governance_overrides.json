@@ -2108,6 +2108,15 @@
       "citation": "cite_source_commit_exact_artifact_hash",
       "evidence_role": "engineering_verification_not_scientific_evidence",
       "rationale": "Exact locally verified V6–V10 and cognition source-bound gate fix integrated branch suites and source-bound Research receipt; no hosted CI or scientific claim."
+    },
+    "research/reports/rq-literature-mapping-20270102": {
+      "kind": "research_literature_mapping",
+      "status": "current_wip",
+      "authority": "primary_source_metadata_and_background_relevance",
+      "mutability": "append_only_new_source_assessments",
+      "citation": "cite_primary_sources_and_mapping_sha256",
+      "evidence_role": "background_literature_not_mhrn_data_or_evidence",
+      "rationale": "Thirty-two newly registered questions receive verified background/comparator links; no experimental or evidence status altered."
     }
   }
 }

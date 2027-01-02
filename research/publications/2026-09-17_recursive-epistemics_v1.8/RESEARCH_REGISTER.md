@@ -3136,7 +3136,10 @@ Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questi
   "domain": "Biophysics",
   "question": "Does a bounded astrocyte gain/recovery reference change stability versus an equally parameterized disabled control? Existing glia sidecars remain available.",
   "relevance": "Prospective design question registered 2027-01-02; source proposal PREREG-SIGNAL-GATES-BIOPHYSICS-R5-PROPOSAL.md. Controls / scope: See the source proposal for matched controls and acceptance constraints. No execution, frozen protocol, accepted evidence or positive result implied.",
-  "literature": [],
+  "literature": [
+    "SRC-FRONTIER-AGMP-2026",
+    "SRC-HEBB-COMPENSATION-1998"
+  ],
   "hypotheses": [],
   "evidence": [],
   "status": "open",
@@ -3160,7 +3163,10 @@ Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questi
   "domain": "Biophysics",
   "question": "Do four independently enabled signed modulator channels improve retention versus one matched channel, without introducing unmeasured reward information?",
   "relevance": "Prospective design question registered 2027-01-02; source proposal PREREG-SIGNAL-GATES-BIOPHYSICS-R5-PROPOSAL.md. Controls / scope: See the source proposal for matched controls and acceptance constraints. No execution, frozen protocol, accepted evidence or positive result implied.",
-  "literature": [],
+  "literature": [
+    "SRC-DOPAMINE-1997",
+    "SRC-DISTAL-REWARD-2007"
+  ],
   "hypotheses": [],
   "evidence": [],
   "status": "open",
@@ -3184,7 +3190,9 @@ Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questi
   "domain": "Biophysics",
   "question": "Do active dendritic branch models improve generalization versus linear branches at matched synapse and state budgets?",
   "relevance": "Prospective design question registered 2027-01-02; source proposal PREREG-SIGNAL-GATES-BIOPHYSICS-R5-PROPOSAL.md. Controls / scope: See the source proposal for matched controls and acceptance constraints. No execution, frozen protocol, accepted evidence or positive result implied.",
-  "literature": [],
+  "literature": [
+    "SRC-DENDRITE-2003"
+  ],
   "hypotheses": [],
   "evidence": [],
   "status": "open",
@@ -3208,7 +3216,11 @@ Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questi
   "domain": "Biophysics",
   "question": "Which combinations and orderings of STDP, homeostasis and structural proposals are stable? Hold trigger policy and exposure fixed per arm.",
   "relevance": "Prospective design question registered 2027-01-02; source proposal PREREG-SIGNAL-GATES-BIOPHYSICS-R5-PROPOSAL.md. Controls / scope: See the source proposal for matched controls and acceptance constraints. No execution, frozen protocol, accepted evidence or positive result implied.",
-  "literature": [],
+  "literature": [
+    "SRC-SONG-ABBOTT-2000",
+    "SRC-HEBB-COMPENSATION-1998",
+    "SRC-GENN-STRUCTPLAST-2026"
+  ],
   "hypotheses": [],
   "evidence": [],
   "status": "open",
@@ -3232,7 +3244,11 @@ Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questi
   "domain": "Biophysics",
   "question": "Compare predictive coding, equilibrium propagation and surrogate-gradient approaches only after real training adapters exist; derivatives alone are not learning.",
   "relevance": "Prospective design question registered 2027-01-02; source proposal PREREG-SIGNAL-GATES-BIOPHYSICS-R5-PROPOSAL.md. Controls / scope: See the source proposal for matched controls and acceptance constraints. No execution, frozen protocol, accepted evidence or positive result implied.",
-  "literature": [],
+  "literature": [
+    "SRC-RAO-BALLARD-1999",
+    "SRC-EQPROP-2017",
+    "SRC-SPIKEPROP-2002"
+  ],
   "hypotheses": [],
   "evidence": [],
   "status": "open",
@@ -3256,7 +3272,10 @@ Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questi
   "domain": "Biophysics",
   "question": "Population-code size, overlap and noise: generalization and costs compared against direct encoding, with train-only selection and held-out seeds.",
   "relevance": "Prospective design question registered 2027-01-02; source proposal PREREG-SIGNAL-GATES-BIOPHYSICS-R5-PROPOSAL.md. Controls / scope: See the source proposal for matched controls and acceptance constraints. No execution, frozen protocol, accepted evidence or positive result implied.",
-  "literature": [],
+  "literature": [
+    "SRC-POPCODE-2006",
+    "SRC-OLSHAUSEN-FIELD-1996"
+  ],
   "hypotheses": [],
   "evidence": [],
   "status": "open",
@@ -3280,7 +3299,10 @@ Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questi
   "domain": "Biophysics",
   "question": "Test actual round-trip interchange of models and parameters using PyNN and NeuroML only once adapters exist; current format selectors are proposals.",
   "relevance": "Prospective design question registered 2027-01-02; source proposal PREREG-SIGNAL-GATES-BIOPHYSICS-R5-PROPOSAL.md. Controls / scope: See the source proposal for matched controls and acceptance constraints. No execution, frozen protocol, accepted evidence or positive result implied.",
-  "literature": [],
+  "literature": [
+    "SRC-PYNN-2008",
+    "SRC-LEMS-2014"
+  ],
   "hypotheses": [],
   "evidence": [],
   "status": "open",
@@ -4682,7 +4704,10 @@ Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry
   "domain": "Fuzzy LUT hierarchy",
   "question": "Does analog graded recall improve interpolation and calibrated abstention over binary and exact analog tables?",
   "relevance": "Prospective design question registered 2027-01-02; source proposal PREREG-FUZZY-LUT-HIERARCHY-R3-PROPOSAL.md. Controls / scope: matched teacher, same holdout; MAE, coverage, calibration and false activation. No execution, frozen protocol, accepted evidence or positive result implied.",
-  "literature": [],
+  "literature": [
+    "SRC-FUZZYARTMAP-1992",
+    "SRC-SELECTIVE-2017"
+  ],
   "hypotheses": [],
   "evidence": [],
   "status": "in_progress",
@@ -4706,7 +4731,10 @@ Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry
   "domain": "Fuzzy LUT hierarchy",
   "question": "How do novelty threshold, distance, center update and radius adaptation affect stability/plasticity?",
   "relevance": "Prospective design question registered 2027-01-02; source proposal PREREG-FUZZY-LUT-HIERARCHY-R3-PROPOSAL.md. Controls / scope: centroid vs EMA, Manhattan/Chebyshev/RMS, fixed adaptive radius; category count, interference, retention. No execution, frozen protocol, accepted evidence or positive result implied.",
-  "literature": [],
+  "literature": [
+    "SRC-FUZZYART-1991",
+    "SRC-GNG-1994"
+  ],
   "hypotheses": [],
   "evidence": [],
   "status": "in_progress",
@@ -4730,7 +4758,10 @@ Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry
   "domain": "Fuzzy LUT hierarchy",
   "question": "Can raw-first recurrence-based promotion produce reusable higher representations without copying raw vectors?",
   "relevance": "Prospective design question registered 2027-01-02; source proposal PREREG-FUZZY-LUT-HIERARCHY-R3-PROPOSAL.md. Controls / scope: promotion off, fixed categories, thresholds; unique IDs, references, storage bytes and recurrence. No execution, frozen protocol, accepted evidence or positive result implied.",
-  "literature": [],
+  "literature": [
+    "SRC-GNG-1994",
+    "SRC-FUZZYART-1991"
+  ],
   "hypotheses": [],
   "evidence": [],
   "status": "in_progress",
@@ -4754,7 +4785,10 @@ Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry
   "domain": "Fuzzy LUT hierarchy",
   "question": "Can simultaneous coactivation and ordered temporal composition emerge without preset features and generalize to held-out combinations?",
   "relevance": "Prospective design question registered 2027-01-02; source proposal PREREG-FUZZY-LUT-HIERARCHY-R3-PROPOSAL.md. Controls / scope: coactivation/sequence off, shuffled timing, reordered sequences; held-out prediction prior to adaptation and after acquisition separately. No execution, frozen protocol, accepted evidence or positive result implied.",
-  "literature": [],
+  "literature": [
+    "SRC-SYNCHRONY-1989",
+    "SRC-SONG-ABBOTT-2000"
+  ],
   "hypotheses": [],
   "evidence": [],
   "status": "in_progress",
@@ -4778,7 +4812,10 @@ Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry
   "domain": "Fuzzy LUT hierarchy",
   "question": "Can explicitly negative credit, true-negative evidence, local inhibition and anti-Hebbian feedback improve boundaries without suppressing valid learning?",
   "relevance": "Prospective design question registered 2027-01-02; source proposal PREREG-FUZZY-LUT-HIERARCHY-R3-PROPOSAL.md. Controls / scope: positive-only, signed, inhibition disabled, confirmed omission vs unknown, time-shuffled rewards; TP/TN/FP/FN, credit locality, reversal and forgetting. No execution, frozen protocol, accepted evidence or positive result implied.",
-  "literature": [],
+  "literature": [
+    "SRC-DISTAL-REWARD-2007",
+    "SRC-SONG-ABBOTT-2000"
+  ],
   "hypotheses": [],
   "evidence": [],
   "status": "in_progress",
@@ -4802,7 +4839,10 @@ Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry
   "domain": "Fuzzy LUT hierarchy",
   "question": "Can far-out-of-support inputs be acquired through First Area without treating novelty storage as successful extrapolation?",
   "relevance": "Prospective design question registered 2027-01-02; source proposal PREREG-FUZZY-LUT-HIERARCHY-R3-PROPOSAL.md. Controls / scope: zero/unknown outputs, no update at holdout; novelty rate, recovery, transfer, storage pressure. No execution, frozen protocol, accepted evidence or positive result implied.",
-  "literature": [],
+  "literature": [
+    "SRC-FUZZYART-1991",
+    "SRC-SELECTIVE-2017"
+  ],
   "hypotheses": [],
   "evidence": [],
   "status": "in_progress",
@@ -4826,7 +4866,10 @@ Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questi
   "domain": "Fuzzy LUT hierarchy",
   "question": "Can config-selected strategies retain parity under repeated CPU/CUDA runs, checkpoint/replay and resource escalation?",
   "relevance": "Prospective design question registered 2027-01-02; source proposal PREREG-FUZZY-LUT-HIERARCHY-R3-PROPOSAL.md. Controls / scope: matched integer semantics, timing and queues; exact digest, lost events, memory, latency/utilization. No execution, frozen protocol, accepted evidence or positive result implied.",
-  "literature": [],
+  "literature": [
+    "SRC-PYNN-2008",
+    "SRC-BRIAN2CUDA-2022"
+  ],
   "hypotheses": [],
   "evidence": [],
   "status": "open",
@@ -4850,7 +4893,10 @@ Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry
   "domain": "Fuzzy LUT benchmarks",
   "question": "What feedback signals make negative credit causally useful?",
   "relevance": "Prospective design question registered 2027-01-02; source proposal PREREG-FUZZY-LUT-BENCHMARKS-R4-PROPOSAL.md. Controls / scope: explicit teacher, environment reward, prediction-error proxy, positive-only, no-feedback, confirmed omission, shuffled reward; signed eligibility and reversal. No execution, frozen protocol, accepted evidence or positive result implied.",
-  "literature": [],
+  "literature": [
+    "SRC-DOPAMINE-1997",
+    "SRC-DISTAL-REWARD-2007"
+  ],
   "hypotheses": [],
   "evidence": [],
   "status": "in_progress",
@@ -4874,7 +4920,10 @@ Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry
   "domain": "Fuzzy LUT benchmarks",
   "question": "How far can reward reach across levels and delays?",
   "relevance": "Prospective design question registered 2027-01-02; source proposal PREREG-FUZZY-LUT-BENCHMARKS-R4-PROPOSAL.md. Controls / scope: 1/5/20/50/100/200 logical ticks; matched reward schedule, local eligibility, explicit causal routing, TD/lambda adapter; old A→X reversal to A→Y with unrelated B→Z retained. No execution, frozen protocol, accepted evidence or positive result implied.",
-  "literature": [],
+  "literature": [
+    "SRC-DISTAL-REWARD-2007",
+    "SRC-RAO-BALLARD-1999"
+  ],
   "hypotheses": [],
   "evidence": [],
   "status": "in_progress",
@@ -4898,7 +4947,10 @@ Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry
   "domain": "Fuzzy LUT benchmarks",
   "question": "Which coactivations represent binding rather than background coincidence?",
   "relevance": "Prospective design question registered 2027-01-02; source proposal PREREG-FUZZY-LUT-BENCHMARKS-R4-PROPOSAL.md. Controls / scope: true pair controls, independent frequency-matched distractors, shuffled timing, frequency-only, relevance-weighted, sparse attention; false bind rate, precision/recall, category growth. No execution, frozen protocol, accepted evidence or positive result implied.",
-  "literature": [],
+  "literature": [
+    "SRC-SYNCHRONY-1989",
+    "SRC-SONG-ABBOTT-2000"
+  ],
   "hypotheses": [],
   "evidence": [],
   "status": "in_progress",
@@ -4922,7 +4974,11 @@ Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questi
   "domain": "Fuzzy LUT benchmarks",
   "question": "Does adaptive novelty improve acquisition under controlled memory budgets?",
   "relevance": "Prospective design question registered 2027-01-02; source proposal PREREG-FUZZY-LUT-BENCHMARKS-R4-PROPOSAL.md. Controls / scope: fixed versus resource-adaptive threshold/radius, identical data, no holdout tuning; fragmentation, false merge, retention, capacity. No execution, frozen protocol, accepted evidence or positive result implied.",
-  "literature": [],
+  "literature": [
+    "SRC-GNG-1994",
+    "SRC-FUZZYART-1991",
+    "SRC-FRONTIER-EWC-2017"
+  ],
   "hypotheses": [],
   "evidence": [],
   "status": "open",
@@ -4946,7 +5002,10 @@ Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry
   "domain": "Fuzzy LUT benchmarks",
   "question": "Can inactive prototypes and references be retired without losing observations or leaving invalid pointers?",
   "relevance": "Prospective design question registered 2027-01-02; source proposal PREREG-FUZZY-LUT-BENCHMARKS-R4-PROPOSAL.md. Controls / scope: append-only journal, stable ID tombstones, reference audit, replay, reclamation with reachability and no ID reuse. No execution, frozen protocol, accepted evidence or positive result implied.",
-  "literature": [],
+  "literature": [
+    "SRC-GNG-1994",
+    "SRC-FRONTIER-EWC-2017"
+  ],
   "hypotheses": [],
   "evidence": [],
   "status": "in_progress",
@@ -4970,7 +5029,10 @@ Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questi
   "domain": "Fuzzy LUT benchmarks",
   "question": "How do sparse binding/candidate budgets affect cost and quality?",
   "relevance": "Prospective design question registered 2027-01-02; source proposal PREREG-FUZZY-LUT-BENCHMARKS-R4-PROPOSAL.md. Controls / scope: full vs bounded active-set, spatial adjacency, temporal persistence, observed connectivity; candidate counts, memory, wall time, false binding. No execution, frozen protocol, accepted evidence or positive result implied.",
-  "literature": [],
+  "literature": [
+    "SRC-OLSHAUSEN-FIELD-1996",
+    "SRC-GENN-STRUCTPLAST-2026"
+  ],
   "hypotheses": [],
   "evidence": [],
   "status": "open",
@@ -4994,7 +5056,11 @@ Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questi
   "domain": "Fuzzy LUT benchmarks",
   "question": "Does the hybrid architecture beat matched simple and external baselines on a bounded task?",
   "relevance": "Prospective design question registered 2027-01-02; source proposal PREREG-FUZZY-LUT-BENCHMARKS-R4-PROPOSAL.md. Controls / scope: matched capacity, optimization budget, dataset, splits, metric; report uncertainty and negative results. No execution, frozen protocol, accepted evidence or positive result implied.",
-  "literature": [],
+  "literature": [
+    "SRC-FUZZYARTMAP-1992",
+    "SRC-GNG-1994",
+    "SRC-SPIKEPROP-2002"
+  ],
   "hypotheses": [],
   "evidence": [],
   "status": "open",
@@ -5018,7 +5084,10 @@ Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry
   "domain": "Signal gates",
   "question": "Does an explicit, typed gate graph preserve CPU reference semantics under changes to stage order and delayed edges? Check causal latency and repeatability.",
   "relevance": "Prospective design question registered 2027-01-02; source proposal PREREG-SIGNAL-GATES-BIOPHYSICS-R5-PROPOSAL.md. Controls / scope: See the source proposal for matched controls and acceptance constraints. No execution, frozen protocol, accepted evidence or positive result implied.",
-  "literature": [],
+  "literature": [
+    "SRC-LEMS-2014",
+    "SRC-PYNN-2008"
+  ],
   "hypotheses": [],
   "evidence": [],
   "status": "in_progress",
@@ -5042,7 +5111,10 @@ Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questi
   "domain": "Signal gates",
   "question": "Does a five-neuron/nine-synapse scaffold with analog LUT values support measured functional learning after real STDP, signed reward and inhibition are integrated? Compare frozen, binary, analog interpolation and learning arms; never count hand-authored table output as learned behavior.",
   "relevance": "Prospective design question registered 2027-01-02; source proposal PREREG-SIGNAL-GATES-BIOPHYSICS-R5-PROPOSAL.md. Controls / scope: See the source proposal for matched controls and acceptance constraints. No execution, frozen protocol, accepted evidence or positive result implied.",
-  "literature": [],
+  "literature": [
+    "SRC-SPIKEPROP-2002",
+    "SRC-FUZZYARTMAP-1992"
+  ],
   "hypotheses": [],
   "evidence": [],
   "status": "open",
@@ -5066,7 +5138,10 @@ Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry
   "domain": "Signal gates",
   "question": "Test CPU/CUDA parity with matched fixed-point semantics, exact state hashes, explicit tick barriers and delayed edge deliveries. Block-local synchronization is not a grid barrier; floating exponential math does not imply bit-exact equality.",
   "relevance": "Prospective design question registered 2027-01-02; source proposal PREREG-SIGNAL-GATES-BIOPHYSICS-R5-PROPOSAL.md. Controls / scope: See the source proposal for matched controls and acceptance constraints. No execution, frozen protocol, accepted evidence or positive result implied.",
-  "literature": [],
+  "literature": [
+    "SRC-BRIAN2CUDA-2022",
+    "SRC-NVIDIA-CUDA-BPG-2027"
+  ],
   "hypotheses": [],
   "evidence": [],
   "status": "in_progress",
@@ -5090,7 +5165,11 @@ Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questi
   "domain": "Signal gates",
   "question": "Measure throughput, memory (including metadata, alignment and delay buffers), calibration and accuracy across cluster counts. The supplied 110-gate / 194-byte estimate is an engineering hypothesis, not a measured resource budget.",
   "relevance": "Prospective design question registered 2027-01-02; source proposal PREREG-SIGNAL-GATES-BIOPHYSICS-R5-PROPOSAL.md. Controls / scope: See the source proposal for matched controls and acceptance constraints. No execution, frozen protocol, accepted evidence or positive result implied.",
-  "literature": [],
+  "literature": [
+    "SRC-ROOFLINE-2009",
+    "SRC-NVIDIA-CUDA-BPG-2027",
+    "SRC-GENN-STRUCTPLAST-2026"
+  ],
   "hypotheses": [],
   "evidence": [],
   "status": "open",
@@ -5516,7 +5595,10 @@ Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry
   "domain": "Native spiking learning / logical functions",
   "question": "Kann ein vorstrukturiertes natives CPU-SNN mit belohnungsmodulierter lokaler Gewichtsplastizität AND, OR und XOR auf neuen Reizvarianten zuverlässig erlernen?",
   "relevance": "Formale Nachtragszuordnung der vor dem Lauf eingefrorenen D01-V2-Primärhypothese; registriert nach Datenerhebung, keine rückdatierte Preregistrierung.",
-  "literature": [],
+  "literature": [
+    "SRC-SPIKEPROP-2002",
+    "SRC-DISTAL-REWARD-2007"
+  ],
   "hypotheses": [
     "H-LOGIC-001-A"
   ],
@@ -5542,7 +5624,11 @@ Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry
   "domain": "Native spiking learning / logical functions",
   "question": "Verbessern selektive Ausgabekanten-Plastizität und negative Gleichstands-Rückmeldung die XOR-Lernleistung bei gleicher nativer Architektur, Eingängen und Seed-Budgets?",
   "relevance": "Nachtragszuordnung der getrennt vorab fixierten sekundären D01-V2-Faktorvergleiche; Masken- und Tie-Hypothesen separat.",
-  "literature": [],
+  "literature": [
+    "SRC-DISTAL-REWARD-2007",
+    "SRC-SONG-ABBOTT-2000",
+    "SRC-DOPAMINE-1997"
+  ],
   "hypotheses": [
     "H-LOGIC-002-A",
     "H-LOGIC-002-B"
@@ -7031,7 +7117,10 @@ Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questi
   "domain": "Memory tiers / 50 Hz",
   "question": "Measure actual resident bytes per neuron, per synapse, per cluster and per gate state (including LUTs, eligibility, weights, adjacency, delay queues, allocator/alignment overhead, indexes, checkpoints and duplicate buffers).",
   "relevance": "Prospective design question registered 2027-01-02; source proposal PREREG-MEMORY-TIERS-50HZ-R6-PROPOSAL.md. Controls / scope: See the source proposal for matched controls and acceptance constraints. No execution, frozen protocol, accepted evidence or positive result implied.",
-  "literature": [],
+  "literature": [
+    "SRC-ROOFLINE-2009",
+    "SRC-GENN-STRUCTPLAST-2026"
+  ],
   "hypotheses": [],
   "evidence": [],
   "status": "open",
@@ -7055,7 +7144,10 @@ Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry
   "domain": "Memory tiers / 50 Hz",
   "question": "At 50 Hz wall-clock target (20 ms per simulation tick), which validated configuration fits a sustained deadline on Thomas-PC? Report mean, p50, p95, p99 and max tick duration, missed deadlines, actual achieved rate, event count, energy where available, memory bandwidth and utilization. Do not silently drop ticks, compress logical time or omit state updates. The reported current rate below 40 Hz is an owner observation, not a measured benchmark here. At 40 Hz exactly, 50 Hz requires 25% more throughput.",
   "relevance": "Prospective design question registered 2027-01-02; source proposal PREREG-MEMORY-TIERS-50HZ-R6-PROPOSAL.md. Controls / scope: See the source proposal for matched controls and acceptance constraints. No execution, frozen protocol, accepted evidence or positive result implied.",
-  "literature": [],
+  "literature": [
+    "SRC-ROOFLINE-2009",
+    "SRC-NVIDIA-CUDA-BPG-2027"
+  ],
   "hypotheses": [],
   "evidence": [],
   "status": "in_progress",
@@ -7079,7 +7171,11 @@ Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questi
   "domain": "Memory tiers / 50 Hz",
   "question": "Compare fully resident CPU, GPU and tiered GPU/CPU with matched seeds, initial state, graph, tick semantics and stimulus schedule. Compare 100%, 10%, 5%, 1% active working sets; distinguish sparse events and state evolution of inactive neurons. No claim that sparse spikes automatically permit skipping membrane evolution or plasticity.",
   "relevance": "Prospective design question registered 2027-01-02; source proposal PREREG-MEMORY-TIERS-50HZ-R6-PROPOSAL.md. Controls / scope: See the source proposal for matched controls and acceptance constraints. No execution, frozen protocol, accepted evidence or positive result implied.",
-  "literature": [],
+  "literature": [
+    "SRC-WORKINGSET-1968",
+    "SRC-BRIAN2CUDA-2022",
+    "SRC-NVIDIA-CUDA-BPG-2027"
+  ],
   "hypotheses": [],
   "evidence": [],
   "status": "open",
@@ -7103,7 +7199,10 @@ Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questi
   "domain": "Memory tiers / 50 Hz",
   "question": "Evaluate asynchronous promotion, eviction and prefetch using measured PCIe and NVMe behavior, dirty-state writeback, bounded queues, hysteresis, activation latency, stalled ticks, cold lookup accuracy, lossless state and restart continuity. Storage-only dormant nodes are not processing.",
   "relevance": "Prospective design question registered 2027-01-02; source proposal PREREG-MEMORY-TIERS-50HZ-R6-PROPOSAL.md. Controls / scope: See the source proposal for matched controls and acceptance constraints. No execution, frozen protocol, accepted evidence or positive result implied.",
-  "literature": [],
+  "literature": [
+    "SRC-WORKINGSET-1968",
+    "SRC-NVIDIA-GDS-2027"
+  ],
   "hypotheses": [],
   "evidence": [],
   "status": "open",
@@ -7127,7 +7226,11 @@ Typ: `research_question`; Quellstatus: `open`; Quelle: [research/registry/questi
   "domain": "Memory tiers / 50 Hz",
   "question": "Check whether scaling preserves self-organized activity, prediction, associative retrieval, compositional transfer and action selection on held-out tasks without answer leakage. Compare null/learning-off, matched small-network, shuffled feedback and oracle controls; no claim of thought.",
   "relevance": "Prospective design question registered 2027-01-02; source proposal PREREG-MEMORY-TIERS-50HZ-R6-PROPOSAL.md. Controls / scope: See the source proposal for matched controls and acceptance constraints. No execution, frozen protocol, accepted evidence or positive result implied.",
-  "literature": [],
+  "literature": [
+    "SRC-GENN-STRUCTPLAST-2026",
+    "SRC-FRONTIER-EWC-2017",
+    "SRC-FRONTIER-AGMP-2026"
+  ],
   "hypotheses": [],
   "evidence": [],
   "status": "open",

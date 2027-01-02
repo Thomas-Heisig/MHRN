@@ -1,0 +1,33 @@
+{
+  "classification": "LITERATURE_BACKGROUND_NOT_DATA_OR_EVID",
+  "rqs": 32,
+  "new_sources": 19,
+  "prior_sources": 67,
+  "new_total": 86,
+  "question_count": 160,
+  "all_question_data_except_literature_unchanged": true,
+  "registry_link_issues": [],
+  "evidence_and_retirement_records_unchanged_sha256": {
+    "EVID-2026-01.json": "7dd1460535e9aefa51b250d15fcb0f5e9802bc6a1c9dde5444de792d0788cd6f",
+    "EVID-2026-02.json": "1ca8335e029f37f13157c960704f2c6538552b0829d88b3b6bd4c3dbc899e092",
+    "EVID-2026-03.json": "ac5c2f11635e7e2720c31b7812ea93f49b467af3e83d5fe72ff834bd528dfc1d",
+    "EVID-2026-04.json": "0af4487cd454d82d042f48e7599c67595f97d92aafb27e5971785b19816d4e72",
+    "EVID-2026-05.json": "bf35cdcd97f27272dbe1103cebe7fb241ddab512c10a61346a567e5f8ad6e628",
+    "EVID-2026-06.json": "5545dfb880d6316bf2416859ee6ff0b97ded9bf5b2cd73628f2f65676ea61b9f",
+    "EVID-2026-07.json": "2bfe7d5a041703938f57cc04517cbfa2f1bf822040e5aea6c1f23b2833a12459",
+    "EVID-2026-08.json": "0dc14f5a262329cb221a3bb13bc401e7e1e8f8c94cf9d99909a2801cd596b9dc",
+    "EVID-2026-09.json": "66e78c5481fa585346bbba05a465bbebc59f243a4a7cd76fc860bacf0a3f8d9f",
+    "EVID-2026-10.json": "0699f584b123d3b727daad3969dd4a91c91407ae7c3559aa056dc1a3d53ac456",
+    "EVID-2026-11.json": "e6addf55ede01b94bcbf1209ce2ff4082fd79b782fdb7f8694a0bdf852840893",
+    "EVID-2026-12.json": "4e8ec22d1b012148dd95d9d3fd7a938e08151f2f21a9758d804eed8f8736363d",
+    "EVID-2026-13.json": "96447b4a1df5035a238cab7a354174d3e0811e1325b1dda39e3aa216b2fc5ab6",
+    "EVID-2026-14.json": "71172afd1a1fb7f46925ce18dabb05979bc94e6b815ffca0efb20f1119608c79",
+    "EVID-2026-15.json": "edd6f463ed13722d93190f7fc771ae006bd3f813b2a7694541e15093e549e6c4",
+    "EVID-2026-16.json": "cdfb6b3f84651f75dd67c613d4454ef3ed520982aa6ae840bcd0f9a3972e383d",
+    "EVID-2026-18.json": "0c2663200975f74fee9012408a77beaea0e9bdb73bfac355eb7988ff1dc92ab5",
+    "EVID-2026-19.json": "6aaff7b749abc20bd1f819522a0dfe8129ff21871965255578c8a538939af913",
+    "EVID-2026-20.json": "2e805d440e3c2f638ae79c69f0dec3a22768c866533f8dc6cca78a91c8968cc8",
+    "retired_ids.json": "f63f29233d259ae604fe1d7a864d5e30289449ca8d359e5b21dc037b50ba2458"
+  },
+  "source_mapping_sha256": "a03cdf38da63d63b9aa89a1362272f11829a0b55be290a8f1e6f46575a83fab0"
+}
