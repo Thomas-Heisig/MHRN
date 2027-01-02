@@ -5523,9 +5523,9 @@ Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry
   "evidence": [],
   "status": "in_progress",
   "answer": {
-    "current": "D01-V2 AND/OR/XOR je 576/576. V3 AND 564/576, OR/XOR 576/576 A/B, Primärgrenze verfehlt. V4a 12 neue Seeds, 160 Epochen: alle Aufgaben je 576/576 A/B. V4c2 12 weitere Seeds: Original-XOR 576/576 A/B, minimal veränderte Topologie 564/576; Seed 41801 36/48, Robustheitskriterium verfehlt.",
+    "current": "V4a: AND/OR/XOR je 576/576 A/B (12 Seeds). V4c2: Original-XOR 576/576, minimal verändert 564/576 A/B. V5 (12 neue Seeds): Original-XOR erneut je 576/576 A/B; minimal veränderter Graph nativ 574/576 A, 566/576 B, Aktivitäts-Credit je 552/576. Robustheitskriterium erneut verfehlt.",
     "confidence": "low",
-    "limitations": "Nur vorstrukturierte Merkmale, externes Reward-Signal, native Gewichtsplastizität und neue Reizvarianten bekannter Wahrheitstabellen. Kein autonomes Strukturlernen, CUDA-Parität oder externe Replikation; kein EVID oder Human Review. Quellen: research/reports/rq-logic-v4c2-bounded-20270102/ANSWER-SOURCES.json."
+    "limitations": "Vorstrukturierte Merkmale und externes Reward-Signal; keine autonome Lernarchitektur. V2/V3/V4a und V4c2 bleiben vollständig quellengebunden. V5 keine Verbesserung; zwei Aktivitäts-Seeds 36/48. Kein CUDA, externe Replikation, EVID oder Human Review. Quellen: research/reports/rq-v5-cache-bounded-synthesis-20270102/ANSWER-SOURCES.json."
   },
   "created": "2027-01-02",
   "updated": "2027-01-02"
@@ -5550,9 +5550,9 @@ Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry
   "evidence": [],
   "status": "in_progress",
   "answer": {
-    "current": "V2 Ausgabekanten-Plastizität positiv (Holm-p 0,00048828), Tie-Penalty allein ohne Vorteil (p=1). V3 Original/output-only XOR 576/576 vs gradgleich zufällig 1/576 (A). V4a Original 576/576 A/B. V4c2 minimaler Teilgraph 564/576, trotz unabhängiger Aktivitätskontrolle ein Seed 36/48; Hauptkriterium verfehlt.",
+    "current": "V2 Ausgabekanten-Plastizität positiv (Holm-p 0,00048828), Tie-Penalty allein ohne Vorteil. V5: partieller Graph mit Aktivitäts-Credit 552/576 A/B gegenüber nativ 574/576 A, 566/576 B und Shuffle 564/576 A/B. Vier Holm-p=1; kein Vorteil der neuen Allokation.",
     "confidence": "low",
-    "limitations": "Aktivität für minimal 2/128 umverdrahtete Kanten bestätigt, random-100 nicht gematcht. Alle vier V4c2 Kontrollkontraste p_Holm=0,00097656; dennoch keine präspezifizierte Robustheit. Kein weiterer isolierter Masken-/Tie-Vergleich, keine Topologieüberlegenheit. V4a AND-Sekundärkriterien null. Kein EVID oder Human Review. Quellen: research/reports/rq-logic-v4c2-bounded-20270102/ANSWER-SOURCES.json."
+    "limitations": "V5 kein neuer isolierter Masken-/Tie-Vergleich; innerhalb jedes Zustands gematchte L1-Dosis, divergierende Trainingshistorien nicht identisch. V4c2 und V3 weiter gebunden; keine Topologieüberlegenheit. V5 vollständiger Originalgraph bestätigt; kein autonomes System oder EVID. Quellen: research/reports/rq-v5-cache-bounded-synthesis-20270102/ANSWER-SOURCES.json."
   },
   "created": "2027-01-02",
   "updated": "2027-01-02"
@@ -5931,9 +5931,9 @@ Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry
   "evidence": [],
   "status": "in_progress",
   "answer": {
-    "current": "Im kleinen historischen Subsystemprofil entfielen im Mittel 99,46 % der gemessenen Konstruktions-/Step-/Digest-Zeit auf Core-Steps (98,49–99,71 %). 10 lokale Arme je 10.000 berichtete Ticks; Zeitformeln und 10/10 historische Spikeanzahlen stimmen.",
+    "current": "Historisches kleines Profil: 99,46 % Konstruktions-/Step-/Digest-Zeit im Core-Step. Neuer sequenzieller CPU-Cache-V2-Vergleich: Median Laufzeit −17,96 % (5k) bzw. −18,31 % (10k), 6 exakte Vergleichspaare, 1.728 Tick- und 36 Vollzustands-Digests gleich. 5k Deadline-Verletzungen 10→12: Primärkriterium verfehlt.",
     "confidence": "low",
-    "limitations": "Nur gespeicherte Phasenaggregate eines sehr kleinen Netzes und dirty Quellen, keine vollständigen Tickspuren, keine Skalierungs-/Optimierungsparität. Die konkrete Dirty-Cache-Optimierung ist erst ein separater paritätsgetesteter Kandidat ohne gemessenen Durchsatzgewinn. Quellen: research/reports/rq-bounded-four-components-20270102/ANSWER-SOURCES.json."
+    "limitations": "Historisches Profil dirty, nur Aggregate. Neuer Cache-Adapter separat, keine kanonische Übernahme; 10k Deadline 1536→200, nicht null. 24 Arme, 6.144 Messticks; keine nachhaltige Echtzeit, CUDA, Energie-, allgemeine Speicherbandbreiten- oder Lernparität. Engineering, nicht EVID. Quellen: research/reports/rq-v5-cache-bounded-synthesis-20270102/ANSWER-SOURCES.json."
   },
   "created": "2026-09-05",
   "updated": "2027-01-02"
@@ -7060,9 +7060,9 @@ Typ: `research_question`; Quellstatus: `in_progress`; Quelle: [research/registry
   "evidence": [],
   "status": "in_progress",
   "answer": {
-    "current": "CPU-Referenz, je 3 Seeds: 128/1.024 Neuronen ohne 20-ms-Verletzung (je 768 Messticks). 5.000: 89,34–90,18 Hz, 8/768 Verletzungen; 10.000: 42,37–42,82 Hz, 25.000: 15,44–15,74 Hz, 100.000: 3,07–3,08 Hz (je 768/768 Verletzungen). Größte im kurzen Fenster bestandene Größe 1.024, keine Echtzeitgarantie.",
+    "current": "CPU-Referenz je 3 Seeds: 128/1.024 Neuronen ohne 20-ms-Verletzung; 5k 8/768, 10k/25k/100k je 768/768. Cache V2: 5k 10→12, 10k 1536→200 verpasste Deadlines bei 17,96/18,31 % medianer Laufzeitreduktion. Größte endliche bestandene Referenzgröße 1.024; kein nachhaltiger 50-Hz-Nachweis.",
     "confidence": "medium",
-    "limitations": "Nur festgelegte native CPU-Referenzgraphen (4 Kanten/Neuron), 256 Messticks pro Arm, getrennte Warmup-Ticks. Kein nachhaltiger 50-Hz-Nachweis, keine Energie-/Speicherbandbreitenmessung, CUDA oder Hochrechnung. Gemessene Mean/p50/p95/p99/max, Events, RSS und CPU-Zeit im Rohbericht. 18 Originalarme vollständig unabhängig nachgerechnet; Engineering, nicht EVID. Quellen: research/reports/rq-tier002-bounded-cpu-deadline-20270102/ANSWER-SOURCES.json."
+    "limitations": "Native CPU-Referenzgraphen (4 Kanten/Neuron), je 256 Messticks; Cache-V2 mit 24 Armen und exakter Vergleichsparität, aber vorab definierte Schwelle verfehlt. Durchsatz, Quantile, Ereignisse und RSS im Rohbericht; keine Energie-/Bandwidth-/CUDA-/Hochrechnung, keine Echtzeitgarantie. Engineering, nicht EVID. Quellen: research/reports/rq-v5-cache-bounded-synthesis-20270102/ANSWER-SOURCES.json."
   },
   "created": "2027-01-02",
   "updated": "2027-01-02"
