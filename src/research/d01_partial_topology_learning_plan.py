@@ -69,7 +69,7 @@ def training_cases(seed: int) -> tuple[base.TrainingCase, ...]:
 
 def random_labels(seed: int) -> dict[tuple[int, int], tuple[int, ...]]:
     validate(seed, "original")
-    result = {}
+    result: dict[tuple[int, int], tuple[int, ...]] = {}
     for i, pair in enumerate(base.PAIRS):
         labels = [0] * 80 + [1] * 80
         rng(seed, "random-label-independent-pair-160", i, v4a.SCHEMA).shuffle(labels)
