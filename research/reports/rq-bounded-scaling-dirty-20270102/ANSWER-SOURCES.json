@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "kind": "BOUNDED_RQ_ANSWER_SYNTHESIS_NOT_NEW_EVID",
+  "source_commit_before_answers": "ec0b9bb4387f74aaa22602a74eff7e9f55334efb",
+  "answers": [
+    {
+      "rq": "RQ-EVAL-004",
+      "file": "questions.empirical.yaml",
+      "confidence": "low",
+      "status": "in_progress",
+      "basis": "ai_verified_data_human_review_pending",
+      "answer": "Deskriptiv auf Thomas-PC: 15/15 endliche 32-Tick-Arme, je vier Ausgangskanten. Median Ticks/s bei 128/1.024/5.000/25.000/100.000 Neuronen: 3455/480/91,28/15,72/2,93. Bei 100.000/400.000 Synapsen 729–730 MiB gemessene Prozess-RSS nach Lauf. 480/480 historische Spikeanzahlfelder gleich.",
+      "limit": "Alle vier originalen Manifeste dirty; nur verifizierte deskriptive 32-Tick-Messwerte, keine sauber eingefrorene Bestätigung oder EVID. RSS ist gesamter Prozessstichprobenwert, nicht Peak/isolierte Bytes. Keine vollständigen Zustandsdigests, Lern- oder CUDA-Parität, keine nachhaltige 50-Hz-Deadline oder p95/p99-Latenzen. Quellen: research/reports/rq-bounded-scaling-dirty-20270102/ANSWER-SOURCES.json.",
+      "source_files": [
+        {
+          "path": "research/experiments/EXP-LOCAL-EVAL004-20270101/manifest.json",
+          "sha256": "8d87c43bc607edf0036a3da5a8ad374e95101d1a18079c4623a0fd7b02ac3241"
+        },
+        {
+          "path": "research/experiments/EXP-LOCAL-EVAL004-20270101/DATA/runs_index.json",
+          "sha256": "17892794440ee3092bf3f363d8dad31026778966097475e18ccdd7f95c0c3127"
+        },
+        {
+          "path": "research/experiments/EXP-BATCH-20260914074039-81/manifest.json",
+          "sha256": "089479db4c2dcfafe8669328c1535ffe29f79dbdfb959ac1cb4d50a836e93d6a"
+        },
+        {
+          "path": "research/experiments/EXP-BATCH-20260914074039-81/DATA/runs_index.json",
+          "sha256": "e25999355d4645f3e849241f9f8d9f9ba40cca3b8096b7b98099c8e8043bcae5"
+        },
+        {
+          "path": "research/reports/rq-bounded-scaling-dirty-20270102/EVAL004-005-SCALING-RAW-RECOUNT-20270102.json",
+          "sha256": "57166b489cf8ed11c60cfc63285bd78917fd530bdf89188fca87172aa0ed734c"
+        }
+      ]
+    },
+    {
+      "rq": "RQ-EVAL-005",
+      "file": "questions.empirical.yaml",
+      "confidence": "low",
+      "status": "in_progress",
+      "basis": "ai_verified_data_human_review_pending",
+      "answer": "Ja als gemessener Engineering-Teilbefund: korrigierte base256-Adressierung führt 15/15 finite 32-Tick-Arme 128–100.000 Neuronen mit exakt vier Kanten/Neuron aus; 100.000/400.000 Synapsen Median 3,06 Ticks/s, 728–731 MiB Prozess-RSS. 479/480 historische Spikeanzahlfelder und 15/15 Ereignissummen gleich; die eine Abweichung bleibt offen.",
+      "limit": "Alle vier originalen Manifeste dirty; nur verifizierte deskriptive 32-Tick-Messwerte, keine sauber eingefrorene Bestätigung oder EVID. RSS ist gesamter Prozessstichprobenwert, nicht Peak/isolierte Bytes. Keine vollständigen Zustandsdigests, Lern- oder CUDA-Parität, keine nachhaltige 50-Hz-Deadline oder p95/p99-Latenzen. Quellen: research/reports/rq-bounded-scaling-dirty-20270102/ANSWER-SOURCES.json.",
+      "source_files": [
+        {
+          "path": "research/experiments/EXP-LOCAL-EVAL005-20270101/manifest.json",
+          "sha256": "03cd02be0c3304a857d8ac82f9b95e048989085672315e68444aaf5616846cc7"
+        },
+        {
+          "path": "research/experiments/EXP-LOCAL-EVAL005-20270101/DATA/runs_index.json",
+          "sha256": "16d6accb69ea2295608020a60a58c4cff1489758c9f2ec4024f6ff62505c18cd"
+        },
+        {
+          "path": "research/experiments/EXP-BATCH-20260914074039-82/manifest.json",
+          "sha256": "1e0d9fd3a99d16ccf6e8b0d176da890f2bf2d04c612e76bea9b0a3d24c994e4d"
+        },
+        {
+          "path": "research/experiments/EXP-BATCH-20260914074039-82/DATA/runs_index.json",
+          "sha256": "de895e91ff0613db7f314def4143078e8b7bbb74aa4e65ab45f17efc02f628d6"
+        },
+        {
+          "path": "research/reports/rq-bounded-scaling-dirty-20270102/EVAL004-005-SCALING-RAW-RECOUNT-20270102.json",
+          "sha256": "57166b489cf8ed11c60cfc63285bd78917fd530bdf89188fca87172aa0ed734c"
+        }
+      ]
+    }
+  ],
+  "evidence_promoted": false
+}
