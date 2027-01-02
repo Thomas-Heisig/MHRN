@@ -681,6 +681,8 @@ function applyRoute(areaId, route) {
     reconcileRouteVisibility(areaId, id);
 
     syncNav();
+    // The chosen workspace is reconciled; only now may the modern shell paint.
+    document.documentElement.removeAttribute("data-mhrn-boot");
   });
 }
 

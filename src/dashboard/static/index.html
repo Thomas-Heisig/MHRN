@@ -1,14 +1,46 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-mhrn-boot="pending">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>MHRN Operator Dashboard</title>
+  <!-- Keep the compatibility DOM out of the first paint until the router has selected the actual workspace. -->
+  <style>
+    html[data-mhrn-boot] body > :not(#mhrn-boot-status),
+    html[data-mhrn-boot] body > :not(#mhrn-boot-status) * { visibility: hidden !important; }
+    #mhrn-boot-status { display: none; }
+    html[data-mhrn-boot] #mhrn-boot-status {
+      position: fixed; inset: 0; z-index: 2147483647; display: grid; place-content: center;
+      padding: 1.5rem; text-align: center; gap: .75rem; background: var(--paper, #15120e);
+      color: var(--ink, #f0e9da); font: 1rem system-ui, sans-serif;
+    }
+    #mhrn-boot-status a { color: inherit; text-decoration: underline; }
+  </style>
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/frontend/styles/index.css?v=workspace-v4-20270101">
   <link rel="stylesheet" href="/frontend/styles/shell.css?v=cockpit-20261229">
 </head>
 <body data-theme="light">
+  <section id="mhrn-boot-status" aria-label="MHRN Startstatus">
+    <strong>MHRN</strong>
+    <span id="mhrn-boot-message" role="status">Arbeitsbereich wird geladen …</span>
+    <a id="mhrn-boot-retry" href="" hidden>Erneut laden</a>
+    <noscript>JavaScript ist für die Arbeitsbereiche erforderlich.</noscript>
+  </section>
+  <script>
+    // Apply the stored theme before any dashboard content is painted.
+    try {
+      const savedTheme = localStorage.getItem('b5d-theme');
+      if (savedTheme === 'light' || savedTheme === 'dark') document.body.dataset.theme = savedTheme;
+    } catch (_) { /* default theme remains available */ }
+    setTimeout(() => {
+      if (!document.documentElement.hasAttribute('data-mhrn-boot')) return;
+      document.getElementById('mhrn-boot-message').textContent = 'Der Arbeitsbereich konnte noch nicht geladen werden.';
+      const retry = document.getElementById('mhrn-boot-retry');
+      retry.href = location.href;
+      retry.hidden = false;
+    }, 15000);
+  </script>
 
   <!-- ============================================================ -->
   <!-- TOPBAR -->

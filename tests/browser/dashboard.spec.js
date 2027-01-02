@@ -468,3 +468,38 @@ test("large registry is bounded, searchable, and retains the canonical file link
   await page.locator("#registry-search").fill("");
   await expect(list.locator("article.research-item")).toHaveCount(100);
 });
+
+
+test("initial paint never exposes compatibility dashboard while workspace bootstrap is delayed", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("b5d-theme", "dark"));
+  await page.route("https://cdnjs.cloudflare.com/**", route => route.fulfill({ status: 200, body: "" }));
+  await page.route("https://cdn.jsdelivr.net/**", route => route.fulfill({ status: 200, body: "" }));
+  await page.route("**/api/**", route => route.fulfill({ json: {} }));
+  let releaseBootstrap;
+  const blocked = new Promise(resolve => { releaseBootstrap = resolve; });
+  await page.route("**/app.js?*", async route => { await blocked; await route.continue(); });
+  try {
+    await page.goto("/#mhrn/science/overview", { waitUntil: "commit" });
+    await expect(page.locator("#mhrn-boot-status")).toBeVisible();
+    await expect(page.locator("html")).toHaveAttribute("data-mhrn-boot", "pending");
+    await expect(page.locator("body")).toHaveAttribute("data-theme", "dark");
+    await expect(page.locator("#tab-overview")).not.toBeVisible();
+    await expect(page.locator(".topbar")).not.toBeVisible();
+  } finally { releaseBootstrap(); }
+  await expect(page.locator("#mhrn-primary-navigation")).toBeVisible();
+  await expect(page.locator("#mhrn-boot-status")).not.toBeVisible();
+  await expect(page.locator("body")).toHaveAttribute("data-current-area", "science");
+  await expect(page.locator("body")).toHaveAttribute("data-current-route", "overview");
+});
+
+test("failed bootstrap offers a retry without exposing legacy controls", async ({ page }) => {
+  await page.route("https://cdnjs.cloudflare.com/**", route => route.fulfill({ status: 200, body: "" }));
+  await page.route("https://cdn.jsdelivr.net/**", route => route.fulfill({ status: 200, body: "" }));
+  await page.route("**/api/**", route => route.fulfill({ json: {} }));
+  await page.route("**/app.js?*", route => route.abort());
+  await page.goto("/#mhrn/science/overview");
+  await expect(page.locator("#mhrn-boot-retry")).toBeVisible({timeout: 20000});
+  await expect(page.locator("#mhrn-boot-retry")).toHaveAttribute("href", /#mhrn\/science\/overview$/);
+  await expect(page.locator("#tab-overview")).not.toBeVisible();
+  await expect(page.locator("#mhrn-boot-status")).toBeVisible();
+});
