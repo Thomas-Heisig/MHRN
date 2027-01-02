@@ -59,6 +59,60 @@ const help = {
     "Streuung der Membranzeitkonstanten. Mit identischem Seed gegen 0 vergleichen.",
 };
 
+function renderCudaHistory(data, target) {
+  target.replaceChildren();
+  const heading = document.createElement("h4");
+  heading.textContent = "Gespeicherte technische CUDA-Diagnosen";
+  const boundary = document.createElement("p");
+  boundary.className = "pg-analysis-note";
+  boundary.textContent = "Historische, checksum-geprüfte Engineering-Belege. Ein früherer Pass ist keine Freigabe des aktuellen Quellstands und keine wissenschaftliche EVID.";
+  target.append(heading, boundary);
+  const history = data.diagnostic_history;
+  if (!history || history.status === "unavailable") {
+    const status = document.createElement("p");
+    status.textContent = "Diagnosehistorie nicht verfügbar.";
+    target.append(status);
+    return;
+  }
+  const status = document.createElement("p");
+  status.setAttribute("role", "status");
+  const records = Array.isArray(history.records) ? history.records : [];
+  status.textContent = `${records.length} verifizierbare Belege${history.invalid ? ` · ${history.invalid} nicht lesbare oder ungültige Einträge` : ""}${history.truncated ? " · begrenzte Historie" : ""}.`;
+  target.append(status);
+  if (!records.length) {
+    const empty = document.createElement("p");
+    empty.textContent = "Noch kein gespeicherter Diagnosebeleg. Beginne mit Treiber-/Toolkit-Prüfung und ausgewähltem Preflight; danach getrennte Hardware- und Paritätstests.";
+    target.append(empty);
+    return;
+  }
+  const table = document.createElement("table");
+  table.className = "pg-comparison-table";
+  const header = table.createTHead().insertRow();
+  for (const title of ["Diagnose / Zeitpunkt", "Ergebnis / Gerät", "Quellstand / Beleg"]) {
+    const th = document.createElement("th");
+    th.scope = "col";
+    th.textContent = title;
+    header.append(th);
+  }
+  const body = table.createTBody();
+  for (const item of records) {
+    const row = body.insertRow();
+    const test = row.insertCell(), outcome = row.insertCell(), source = row.insertCell();
+    test.textContent = `${String(item.route || "unbekannt").split("/").pop()} · ${item.completed_at || "Zeit nicht ausgewiesen"}`;
+    outcome.textContent = `${item.execution_status || "unbekannt"} / ${item.outcome || "unbekannt"} · ${item.device_model || "Gerät nicht ausgewiesen"}`;
+    source.textContent = `${item.git_commit || "Commit unbekannt"} · Tree ${String(item.working_tree_digest || "unbekannt").slice(0,12)} `;
+    if (/^[0-9a-f]{32}$/.test(item.artifact_id) && /^[0-9a-f]{64}$/.test(item.artifact_sha256)) {
+      const link = document.createElement("a");
+      link.href = `/api/playground/cuda/diagnostics/${item.artifact_id}`;
+      link.target = "_blank";
+      link.rel = "noopener";
+      link.textContent = "Beleg (JSON)";
+      source.append(link);
+    }
+  }
+  target.append(table);
+}
+
 export function initGuidedWorkspace({
   payload,
   presets,
@@ -756,13 +810,16 @@ export function initGuidedWorkspace({
       status.className = "pg-summary";
       status.setAttribute("role", "status");
       detail.before(status);
+      const history = id === "pg-cuda-stage-state" ? document.createElement("section") : null;
+      if (history) { history.id = "pg-cuda-diagnostic-history"; detail.after(history); }
       const update = () => {
         try {
           const data = JSON.parse(node.textContent);
+          if (history) renderCudaHistory(data, history);
           if ("passed" in data)
             status.textContent = `${data.passed ? "Bestanden" : "Nicht bestanden"}${data.parity ? ` · D2-Abweichung ${data.parity.current_max_abs_error ?? "nicht bestimmbar"} · Wiederholung ${data.gpu_repeat_exact ? "identisch" : "abweichend"}` : ""}${data.samples ? ` · ${data.samples} RNG-Aktionen` : ""}`;
           else if ("ptxas_available" in data)
-            status.textContent = `ptxas ${data.ptxas_available ? "verfügbar" : "fehlt"} · Treiber ${data.cuda_driver_available ? "verfügbar" : "fehlt"}. Hardware-Nachweis nur durch einen aktuellen Smoke-Test.`;
+            status.textContent = `ptxas ${data.ptxas_available === true ? "verfügbar" : data.ptxas_available === false ? "fehlt" : "unbekannt"} · Treiber ${data.cuda_driver_available === true ? "verfügbar" : data.cuda_driver_available === false ? "fehlt" : "unbekannt"}. Gerätezugang ist kein Paritätsnachweis. Hardware-Nachweis nur durch einen aktuellen Smoke-Test.`;
           else if (data.ptxas)
             status.textContent = `Register ${data.ptxas.registers ?? "—"} · Spill Store/Load ${data.ptxas.spill_store_bytes ?? "—"}/${data.ptxas.spill_load_bytes ?? "—"} Byte${"ready_for_cooperative_launch" in data ? ` · Preflight ${data.ready_for_cooperative_launch ? "bereit" : "nicht bereit"}` : ""}`;
           else if (data.manifest)
@@ -773,6 +830,7 @@ export function initGuidedWorkspace({
               "Diagnose verfügbar – technische Details öffnen.";
         } catch {
           status.textContent = node.textContent;
+          if (history) renderCudaHistory({}, history);
         }
       };
       new MutationObserver(update).observe(node, { childList: true });

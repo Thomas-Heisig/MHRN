@@ -31,7 +31,7 @@ async function fixture(page, { cap = false } = {}) {
       return json({sessions:[{session_id:"PG-FIXTURE-"+p,name:p===1?metaName:"Archived fixture",storage:p===1?"active":"archive",created_at:"2027-01-01",class:"PLAYGROUND",readable:true,run_status:"completed"}],pagination:{page:p,pages:2,total:2,limit:100},retention:{auto_delete:false,active_days:30,active_max_files:200}});
     }
     if(pathname==="/api/playground/night")return json({});
-    if(pathname==="/api/playground/cuda/status")return json({cuda_driver_available:false});
+    if(pathname==="/api/playground/cuda/status")return json({ptxas_available:true,cuda_driver_available:false,diagnostic_history:{status:"available",invalid:1,truncated:false,records:[{artifact_id:"a".repeat(32),artifact_sha256:"b".repeat(64),route:"/api/playground/cuda/smoke",execution_status:"completed",outcome:"passed",completed_at:"2027-01-02T12:00:00Z",git_commit:"fixture-head",working_tree_digest:"c".repeat(64),device_model:"Test GPU"}]}});
     if(pathname==="/api/playground/jobs/start"){jobRoute=req.postDataJSON().route;return json({job_id:"fixture-job",status:"running"});}
     if(pathname==="/api/playground/jobs/fixture-job"){
       if(jobRoute==="/api/playground/robustness")return json({status:"completed",result:{classification:"PLAYGROUND_ROBUSTNESS",scientific_evidence:false,controls:{}}});
@@ -169,4 +169,17 @@ test("preset comparison displays differences without applying configuration",asy
   await expect(comparison.getByRole("columnheader",{name:"Aktuell"})).toBeVisible();
   await expect(comparison.getByRole("rowheader",{name:"n_neurons"})).toBeVisible();
   await expect(page.locator("#pg-neurons")).toHaveValue("96");
+});
+
+
+test("CUDA history shows checksummed past receipt without claiming current GPU parity",async({page})=>{
+  const calls = await fixture(page);
+  await page.locator("#pg-group-5 > summary").click();
+  const view = page.locator("#pg-cuda-diagnostic-history");
+  await expect(view).toContainText("1 verifizierbare Belege");
+  await expect(view).toContainText("keine Freigabe des aktuellen Quellstands");
+  await expect(view).toContainText("Test GPU");
+  await expect(view.getByRole("link",{name:"Beleg (JSON)"})).toHaveAttribute("href", "/api/playground/cuda/diagnostics/"+"a".repeat(32));
+  await expect(view).toContainText("fixture-head");
+  expect(calls).toEqual([]);
 });

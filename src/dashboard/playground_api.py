@@ -660,6 +660,101 @@ def _live_parts(path: str) -> list[str]:
     return [part for part in path[len(prefix) :].split("/") if part]
 
 
+def _cuda_diagnostic_history(repo_root: Path) -> dict[str, object]:
+    """Bounded, read-only view over checksum-valid diagnostic receipts.
+
+    Records are historical engineering observations, never a current-source
+    acceptance or EVID. No diagnostics are executed to populate this list.
+    """
+    folder = repo_root / "artifacts" / "cuda_diagnostics"
+    if not folder.is_dir() or folder.is_symlink():
+        return {"status": "empty", "records": [], "invalid": 0, "truncated": False}
+    candidates: list[tuple[float, str]] = []
+    invalid = 0
+    truncated = False
+    try:
+        with os.scandir(folder) as entries:
+            for index, entry in enumerate(entries):
+                if index >= 1000:
+                    truncated = True
+                    break
+                if not entry.name.endswith(".json"):
+                    continue
+                artifact_id = entry.name.removesuffix(".json")
+                if not _CUDA_DIAGNOSTIC_ID.fullmatch(artifact_id):
+                    continue
+                try:
+                    if not entry.is_file(follow_symlinks=False):
+                        invalid += 1
+                        continue
+                    stat = entry.stat(follow_symlinks=False)
+                    if stat.st_size > _CUDA_DIAGNOSTIC_MAX_BYTES:
+                        invalid += 1
+                        continue
+                    candidates.append((stat.st_mtime, artifact_id))
+                except OSError:
+                    invalid += 1
+    except OSError:
+        return {
+            "status": "unavailable",
+            "records": [],
+            "invalid": invalid,
+            "truncated": truncated,
+        }
+    selected = sorted(candidates, reverse=True)[:50]
+    truncated = truncated or len(candidates) > len(selected)
+    records: list[dict[str, object]] = []
+    for _, artifact_id in selected:
+        try:
+            record = _load_cuda_diagnostic_artifact(repo_root, artifact_id)
+            if (
+                record.get("schema_version") != "mhrn.cuda-diagnostic.v1"
+                or record.get("scientific_evidence") is not False
+            ):
+                raise ValueError("unexpected diagnostic record")
+            route = record.get("route")
+            if not isinstance(route, str) or not route.startswith(
+                ("/api/playground/cuda/", "/api/playground/research/")
+            ):
+                raise ValueError("unexpected diagnostic route")
+            provenance = record.get("provenance")
+            hardware = record.get("hardware_identity")
+            source = (
+                cast(dict[str, object], provenance)
+                if isinstance(provenance, dict)
+                else {}
+            )
+            device = (
+                cast(dict[str, object], hardware) if isinstance(hardware, dict) else {}
+            )
+            records.append(
+                {
+                    "artifact_id": artifact_id,
+                    "artifact_url": f"{_CUDA_DIAGNOSTIC_URL_PREFIX}{artifact_id}",
+                    "artifact_sha256": record.get("artifact_sha256"),
+                    "route": route,
+                    "execution_status": record.get("execution_status"),
+                    "outcome": record.get("outcome"),
+                    "completed_at": record.get("completed_at"),
+                    "duration_seconds": record.get("duration_seconds"),
+                    "git_commit": source.get("git_commit"),
+                    "working_tree_digest": source.get("working_tree_digest"),
+                    "device_model": device.get("model"),
+                    "hardware_status": device.get("status"),
+                }
+            )
+        except (OSError, ValueError, UnicodeError, TypeError):
+            invalid += 1
+    return {
+        "status": "available" if records else "empty",
+        "records": records,
+        "invalid": invalid,
+        "truncated": truncated,
+        "scientific_evidence": False,
+        "current_source_verification": False,
+    }
+
+
 def _cuda_runtime_status() -> dict[str, object]:
     ptxas_path = shutil.which("ptxas")
     driver_available = False
@@ -680,6 +775,7 @@ def _cuda_runtime_status() -> dict[str, object]:
             "source": "runtime_repository_head",
             "working_tree_state": "not_captured",
         },
+        "diagnostic_history": _cuda_diagnostic_history(_REPO_ROOT),
         "target_default": "sm_86",
         "ptxas_available": ptxas_path is not None,
         "ptxas_path": ptxas_path,

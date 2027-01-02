@@ -1064,6 +1064,7 @@ async function refreshCudaStatus(){
   cudaRuntimeStatus=result;
   if(node)node.textContent=JSON.stringify({
     target_default:result.target_default,
+    diagnostic_history:result.diagnostic_history,
     ptxas_available:result.ptxas_available,
     cuda_driver_available:result.cuda_driver_available,
     cuda_driver_error:result.cuda_driver_error,
