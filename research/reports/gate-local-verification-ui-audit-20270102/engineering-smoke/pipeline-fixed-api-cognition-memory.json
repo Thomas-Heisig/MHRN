@@ -1,0 +1,19 @@
+{
+  "available": true,
+  "status": "active",
+  "controls": {
+    "read_enabled": true,
+    "write_enabled": true
+  },
+  "episode_count": 5,
+  "working_count": 5,
+  "prediction_count": 0,
+  "episode_capacity": 128,
+  "working_capacity": 16,
+  "prediction_capacity": 128,
+  "retention_ticks": 1024,
+  "last_write_tick": 4,
+  "integrity_digest": "06d102723d4a23ebedabaef5118f508db05da981ae7aaf62e1142a890028d23d",
+  "source": "ExperienceEngine.MemoryStore",
+  "run_id": "ui-audit-simulated-experience"
+}

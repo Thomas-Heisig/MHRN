@@ -1,0 +1,2919 @@
+{
+  "scientific_gate": {
+    "overall": "pending",
+    "gate_a": {
+      "items": [
+        {
+          "gate": "A",
+          "id": "A-PROCESS",
+          "category": "technical_integration",
+          "label": "One application process",
+          "status": "pending",
+          "maturity": "integrated",
+          "source": "verified_baseline",
+          "message": "No valid source-bound per-node receipt",
+          "evidence": {
+            "test_ids": [
+              "tests/test_brain5d_launcher.py",
+              "tests/test_dashboard_single_instance.py"
+            ],
+            "required_node_ids": [
+              "tests/test_brain5d_launcher.py::test_launcher_forwards_integrated_dashboard_bind_arguments",
+              "tests/test_brain5d_launcher.py::test_launcher_detects_live_pid_and_occupied_port",
+              "tests/test_brain5d_launcher.py::test_dashboard_access_urls_separate_bind_local_and_lan_addresses",
+              "tests/test_brain5d_launcher.py::test_parse_listening_pid_from_windows_netstat_output",
+              "tests/test_brain5d_launcher.py::test_parse_localized_windows_netstat_listener_state",
+              "tests/test_brain5d_launcher.py::test_launcher_starts_exactly_one_process",
+              "tests/test_dashboard_single_instance.py::test_debug_bridge_reports_bridge_and_controller_present",
+              "tests/test_dashboard_single_instance.py::test_debug_bridge_reports_absent_without_bridge",
+              "tests/test_dashboard_single_instance.py::test_bridge_identity_stable_across_requests",
+              "tests/test_dashboard_single_instance.py::test_structural_status_never_reports_bridge_missing_when_attached",
+              "tests/test_dashboard_single_instance.py::test_structural_status_reports_missing_when_no_bridge",
+              "tests/test_dashboard_single_instance.py::test_unknown_api_paths_return_json_404_not_index_html",
+              "tests/test_dashboard_single_instance.py::test_unknown_api_subpath_under_structural_returns_json_404",
+              "tests/test_dashboard_single_instance.py::test_only_one_listener_owns_bound_port",
+              "tests/test_dashboard_single_instance.py::test_bridge_object_identity_matches_server_attachment"
+            ],
+            "node_outcomes": {
+              "tests/test_brain5d_launcher.py::test_launcher_forwards_integrated_dashboard_bind_arguments": "missing",
+              "tests/test_brain5d_launcher.py::test_launcher_detects_live_pid_and_occupied_port": "missing",
+              "tests/test_brain5d_launcher.py::test_dashboard_access_urls_separate_bind_local_and_lan_addresses": "missing",
+              "tests/test_brain5d_launcher.py::test_parse_listening_pid_from_windows_netstat_output": "missing",
+              "tests/test_brain5d_launcher.py::test_parse_localized_windows_netstat_listener_state": "missing",
+              "tests/test_brain5d_launcher.py::test_launcher_starts_exactly_one_process": "missing",
+              "tests/test_dashboard_single_instance.py::test_debug_bridge_reports_bridge_and_controller_present": "missing",
+              "tests/test_dashboard_single_instance.py::test_debug_bridge_reports_absent_without_bridge": "missing",
+              "tests/test_dashboard_single_instance.py::test_bridge_identity_stable_across_requests": "missing",
+              "tests/test_dashboard_single_instance.py::test_structural_status_never_reports_bridge_missing_when_attached": "missing",
+              "tests/test_dashboard_single_instance.py::test_structural_status_reports_missing_when_no_bridge": "missing",
+              "tests/test_dashboard_single_instance.py::test_unknown_api_paths_return_json_404_not_index_html": "missing",
+              "tests/test_dashboard_single_instance.py::test_unknown_api_subpath_under_structural_returns_json_404": "missing",
+              "tests/test_dashboard_single_instance.py::test_only_one_listener_owns_bound_port": "missing",
+              "tests/test_dashboard_single_instance.py::test_bridge_object_identity_matches_server_attachment": "missing"
+            },
+            "receipt_state": "pending"
+          }
+        },
+        {
+          "gate": "A",
+          "id": "A-CONTROLLER",
+          "category": "technical_integration",
+          "label": "One canonical RuntimeController",
+          "status": "pending",
+          "maturity": "integrated",
+          "source": "verified_baseline",
+          "message": "No valid source-bound per-node receipt",
+          "evidence": {
+            "test_ids": [
+              "tests/test_runtime_controller_alpha4.py",
+              "tests/test_dashboard_control_api.py"
+            ],
+            "required_node_ids": [
+              "tests/test_runtime_controller_alpha4.py::test_operator_can_run_exact_ticks",
+              "tests/test_runtime_controller_alpha4.py::test_alpha5_runtime_aliases_preserve_bounded_execution",
+              "tests/test_runtime_controller_alpha4.py::test_runtime_clock_reports_target_and_realtime_ratio",
+              "tests/test_runtime_controller_alpha4.py::test_runtime_clock_none_is_unlimited_max_mode",
+              "tests/test_runtime_controller_alpha4.py::test_runtime_profile_exposes_all_full_stack_phase_slots",
+              "tests/test_runtime_controller_alpha4.py::test_native_batch_preserves_per_tick_homeostasis_and_hook_order[False-False]",
+              "tests/test_runtime_controller_alpha4.py::test_native_batch_preserves_per_tick_homeostasis_and_hook_order[True-False]",
+              "tests/test_runtime_controller_alpha4.py::test_native_batch_preserves_per_tick_homeostasis_and_hook_order[False-True]",
+              "tests/test_runtime_controller_alpha4.py::test_native_batch_preserves_per_tick_homeostasis_and_hook_order[True-True]",
+              "tests/test_runtime_controller_alpha4.py::test_native_boundary_preserves_real_network_results_hooks_and_homeostasis",
+              "tests/test_runtime_controller_alpha4.py::test_native_boundary_rejects_inconsistent_step_and_batch",
+              "tests/test_runtime_controller_alpha4.py::test_native_boundary_uses_network_replaced_by_runtime_restore",
+              "tests/test_dashboard_control_api.py::TestCanonicalContract::test_run_ticks_command",
+              "tests/test_dashboard_control_api.py::TestCanonicalContract::test_step_command",
+              "tests/test_dashboard_control_api.py::TestCanonicalContract::test_pause_command",
+              "tests/test_dashboard_control_api.py::TestCanonicalContract::test_stop_command",
+              "tests/test_dashboard_control_api.py::TestCanonicalContract::test_snapshot_command",
+              "tests/test_dashboard_control_api.py::TestCanonicalContract::test_start_command",
+              "tests/test_dashboard_control_api.py::TestCanonicalContract::test_resume_command",
+              "tests/test_dashboard_control_api.py::TestCanonicalContract::test_configure_command",
+              "tests/test_dashboard_control_api.py::TestCanonicalContract::test_single_step_command",
+              "tests/test_dashboard_control_api.py::TestLegacyContract::test_legacy_step_action",
+              "tests/test_dashboard_control_api.py::TestLegacyContract::test_legacy_run_ticks_action",
+              "tests/test_dashboard_control_api.py::TestLegacyContract::test_legacy_pause_action",
+              "tests/test_dashboard_control_api.py::TestLegacyContract::test_legacy_stop_action",
+              "tests/test_dashboard_control_api.py::TestValidation::test_missing_command_returns_400",
+              "tests/test_dashboard_control_api.py::TestValidation::test_unknown_command_returns_400",
+              "tests/test_dashboard_control_api.py::TestValidation::test_non_dict_body_returns_400",
+              "tests/test_dashboard_control_api.py::TestValidation::test_invalid_ticks_type_returns_400",
+              "tests/test_dashboard_control_api.py::TestValidation::test_unsupported_content_type_returns_415",
+              "tests/test_dashboard_control_api.py::TestControlStatus::test_get_control_status_returns_200",
+              "tests/test_dashboard_control_api.py::TestUnknownApiRoutes::test_unknown_get_route_returns_json_404",
+              "tests/test_dashboard_control_api.py::TestUnknownApiRoutes::test_unknown_post_route_returns_json_404"
+            ],
+            "node_outcomes": {
+              "tests/test_runtime_controller_alpha4.py::test_operator_can_run_exact_ticks": "missing",
+              "tests/test_runtime_controller_alpha4.py::test_alpha5_runtime_aliases_preserve_bounded_execution": "missing",
+              "tests/test_runtime_controller_alpha4.py::test_runtime_clock_reports_target_and_realtime_ratio": "missing",
+              "tests/test_runtime_controller_alpha4.py::test_runtime_clock_none_is_unlimited_max_mode": "missing",
+              "tests/test_runtime_controller_alpha4.py::test_runtime_profile_exposes_all_full_stack_phase_slots": "missing",
+              "tests/test_runtime_controller_alpha4.py::test_native_batch_preserves_per_tick_homeostasis_and_hook_order[False-False]": "missing",
+              "tests/test_runtime_controller_alpha4.py::test_native_batch_preserves_per_tick_homeostasis_and_hook_order[True-False]": "missing",
+              "tests/test_runtime_controller_alpha4.py::test_native_batch_preserves_per_tick_homeostasis_and_hook_order[False-True]": "missing",
+              "tests/test_runtime_controller_alpha4.py::test_native_batch_preserves_per_tick_homeostasis_and_hook_order[True-True]": "missing",
+              "tests/test_runtime_controller_alpha4.py::test_native_boundary_preserves_real_network_results_hooks_and_homeostasis": "missing",
+              "tests/test_runtime_controller_alpha4.py::test_native_boundary_rejects_inconsistent_step_and_batch": "missing",
+              "tests/test_runtime_controller_alpha4.py::test_native_boundary_uses_network_replaced_by_runtime_restore": "missing",
+              "tests/test_dashboard_control_api.py::TestCanonicalContract::test_run_ticks_command": "missing",
+              "tests/test_dashboard_control_api.py::TestCanonicalContract::test_step_command": "missing",
+              "tests/test_dashboard_control_api.py::TestCanonicalContract::test_pause_command": "missing",
+              "tests/test_dashboard_control_api.py::TestCanonicalContract::test_stop_command": "missing",
+              "tests/test_dashboard_control_api.py::TestCanonicalContract::test_snapshot_command": "missing",
+              "tests/test_dashboard_control_api.py::TestCanonicalContract::test_start_command": "missing",
+              "tests/test_dashboard_control_api.py::TestCanonicalContract::test_resume_command": "missing",
+              "tests/test_dashboard_control_api.py::TestCanonicalContract::test_configure_command": "missing",
+              "tests/test_dashboard_control_api.py::TestCanonicalContract::test_single_step_command": "missing",
+              "tests/test_dashboard_control_api.py::TestLegacyContract::test_legacy_step_action": "missing",
+              "tests/test_dashboard_control_api.py::TestLegacyContract::test_legacy_run_ticks_action": "missing",
+              "tests/test_dashboard_control_api.py::TestLegacyContract::test_legacy_pause_action": "missing",
+              "tests/test_dashboard_control_api.py::TestLegacyContract::test_legacy_stop_action": "missing",
+              "tests/test_dashboard_control_api.py::TestValidation::test_missing_command_returns_400": "missing",
+              "tests/test_dashboard_control_api.py::TestValidation::test_unknown_command_returns_400": "missing",
+              "tests/test_dashboard_control_api.py::TestValidation::test_non_dict_body_returns_400": "missing",
+              "tests/test_dashboard_control_api.py::TestValidation::test_invalid_ticks_type_returns_400": "missing",
+              "tests/test_dashboard_control_api.py::TestValidation::test_unsupported_content_type_returns_415": "missing",
+              "tests/test_dashboard_control_api.py::TestControlStatus::test_get_control_status_returns_200": "missing",
+              "tests/test_dashboard_control_api.py::TestUnknownApiRoutes::test_unknown_get_route_returns_json_404": "missing",
+              "tests/test_dashboard_control_api.py::TestUnknownApiRoutes::test_unknown_post_route_returns_json_404": "missing"
+            },
+            "receipt_state": "pending"
+          }
+        },
+        {
+          "gate": "A",
+          "id": "A-CLOCK",
+          "category": "technical_integration",
+          "label": "RuntimeController sole simulation-clock owner",
+          "status": "pending",
+          "maturity": "integrated",
+          "source": "verified_baseline",
+          "message": "No valid source-bound per-node receipt",
+          "evidence": {
+            "test_ids": [
+              "tests/test_runtime_controller_alpha4.py"
+            ],
+            "required_node_ids": [
+              "tests/test_runtime_controller_alpha4.py::test_operator_can_run_exact_ticks",
+              "tests/test_runtime_controller_alpha4.py::test_alpha5_runtime_aliases_preserve_bounded_execution",
+              "tests/test_runtime_controller_alpha4.py::test_runtime_clock_reports_target_and_realtime_ratio",
+              "tests/test_runtime_controller_alpha4.py::test_runtime_clock_none_is_unlimited_max_mode",
+              "tests/test_runtime_controller_alpha4.py::test_runtime_profile_exposes_all_full_stack_phase_slots",
+              "tests/test_runtime_controller_alpha4.py::test_native_batch_preserves_per_tick_homeostasis_and_hook_order[False-False]",
+              "tests/test_runtime_controller_alpha4.py::test_native_batch_preserves_per_tick_homeostasis_and_hook_order[True-False]",
+              "tests/test_runtime_controller_alpha4.py::test_native_batch_preserves_per_tick_homeostasis_and_hook_order[False-True]",
+              "tests/test_runtime_controller_alpha4.py::test_native_batch_preserves_per_tick_homeostasis_and_hook_order[True-True]",
+              "tests/test_runtime_controller_alpha4.py::test_native_boundary_preserves_real_network_results_hooks_and_homeostasis",
+              "tests/test_runtime_controller_alpha4.py::test_native_boundary_rejects_inconsistent_step_and_batch",
+              "tests/test_runtime_controller_alpha4.py::test_native_boundary_uses_network_replaced_by_runtime_restore"
+            ],
+            "node_outcomes": {
+              "tests/test_runtime_controller_alpha4.py::test_operator_can_run_exact_ticks": "missing",
+              "tests/test_runtime_controller_alpha4.py::test_alpha5_runtime_aliases_preserve_bounded_execution": "missing",
+              "tests/test_runtime_controller_alpha4.py::test_runtime_clock_reports_target_and_realtime_ratio": "missing",
+              "tests/test_runtime_controller_alpha4.py::test_runtime_clock_none_is_unlimited_max_mode": "missing",
+              "tests/test_runtime_controller_alpha4.py::test_runtime_profile_exposes_all_full_stack_phase_slots": "missing",
+              "tests/test_runtime_controller_alpha4.py::test_native_batch_preserves_per_tick_homeostasis_and_hook_order[False-False]": "missing",
+              "tests/test_runtime_controller_alpha4.py::test_native_batch_preserves_per_tick_homeostasis_and_hook_order[True-False]": "missing",
+              "tests/test_runtime_controller_alpha4.py::test_native_batch_preserves_per_tick_homeostasis_and_hook_order[False-True]": "missing",
+              "tests/test_runtime_controller_alpha4.py::test_native_batch_preserves_per_tick_homeostasis_and_hook_order[True-True]": "missing",
+              "tests/test_runtime_controller_alpha4.py::test_native_boundary_preserves_real_network_results_hooks_and_homeostasis": "missing",
+              "tests/test_runtime_controller_alpha4.py::test_native_boundary_rejects_inconsistent_step_and_batch": "missing",
+              "tests/test_runtime_controller_alpha4.py::test_native_boundary_uses_network_replaced_by_runtime_restore": "missing"
+            },
+            "receipt_state": "pending"
+          }
+        },
+        {
+          "gate": "A",
+          "id": "A-SIMPLE-REMOVED",
+          "category": "technical_integration",
+          "label": "SimpleController removed",
+          "status": "pending",
+          "maturity": "integrated",
+          "source": "verified_baseline",
+          "message": "No valid source-bound per-node receipt",
+          "evidence": {
+            "test_ids": [
+              "tests/test_dashboard_control_service.py"
+            ],
+            "required_node_ids": [
+              "tests/test_dashboard_control_service.py::test_control_service_rejects_invalid_action",
+              "tests/test_dashboard_control_service.py::test_control_service_steps_runtime"
+            ],
+            "node_outcomes": {
+              "tests/test_dashboard_control_service.py::test_control_service_rejects_invalid_action": "missing",
+              "tests/test_dashboard_control_service.py::test_control_service_steps_runtime": "missing"
+            },
+            "receipt_state": "pending"
+          }
+        },
+        {
+          "gate": "A",
+          "id": "A-IDLE-START",
+          "category": "technical_integration",
+          "label": "Starts IDLE",
+          "status": "pending",
+          "maturity": "integrated",
+          "source": "verified_baseline",
+          "message": "No valid source-bound per-node receipt",
+          "evidence": {
+            "test_ids": [
+              "tests/test_runtime_controller_alpha4.py"
+            ],
+            "required_node_ids": [
+              "tests/test_runtime_controller_alpha4.py::test_operator_can_run_exact_ticks",
+              "tests/test_runtime_controller_alpha4.py::test_alpha5_runtime_aliases_preserve_bounded_execution",
+              "tests/test_runtime_controller_alpha4.py::test_runtime_clock_reports_target_and_realtime_ratio",
+              "tests/test_runtime_controller_alpha4.py::test_runtime_clock_none_is_unlimited_max_mode",
+              "tests/test_runtime_controller_alpha4.py::test_runtime_profile_exposes_all_full_stack_phase_slots",
+              "tests/test_runtime_controller_alpha4.py::test_native_batch_preserves_per_tick_homeostasis_and_hook_order[False-False]",
+              "tests/test_runtime_controller_alpha4.py::test_native_batch_preserves_per_tick_homeostasis_and_hook_order[True-False]",
+              "tests/test_runtime_controller_alpha4.py::test_native_batch_preserves_per_tick_homeostasis_and_hook_order[False-True]",
+              "tests/test_runtime_controller_alpha4.py::test_native_batch_preserves_per_tick_homeostasis_and_hook_order[True-True]",
+              "tests/test_runtime_controller_alpha4.py::test_native_boundary_preserves_real_network_results_hooks_and_homeostasis",
+              "tests/test_runtime_controller_alpha4.py::test_native_boundary_rejects_inconsistent_step_and_batch",
+              "tests/test_runtime_controller_alpha4.py::test_native_boundary_uses_network_replaced_by_runtime_restore"
+            ],
+            "node_outcomes": {
+              "tests/test_runtime_controller_alpha4.py::test_operator_can_run_exact_ticks": "missing",
+              "tests/test_runtime_controller_alpha4.py::test_alpha5_runtime_aliases_preserve_bounded_execution": "missing",
+              "tests/test_runtime_controller_alpha4.py::test_runtime_clock_reports_target_and_realtime_ratio": "missing",
+              "tests/test_runtime_controller_alpha4.py::test_runtime_clock_none_is_unlimited_max_mode": "missing",
+              "tests/test_runtime_controller_alpha4.py::test_runtime_profile_exposes_all_full_stack_phase_slots": "missing",
+              "tests/test_runtime_controller_alpha4.py::test_native_batch_preserves_per_tick_homeostasis_and_hook_order[False-False]": "missing",
+              "tests/test_runtime_controller_alpha4.py::test_native_batch_preserves_per_tick_homeostasis_and_hook_order[True-False]": "missing",
+              "tests/test_runtime_controller_alpha4.py::test_native_batch_preserves_per_tick_homeostasis_and_hook_order[False-True]": "missing",
+              "tests/test_runtime_controller_alpha4.py::test_native_batch_preserves_per_tick_homeostasis_and_hook_order[True-True]": "missing",
+              "tests/test_runtime_controller_alpha4.py::test_native_boundary_preserves_real_network_results_hooks_and_homeostasis": "missing",
+              "tests/test_runtime_controller_alpha4.py::test_native_boundary_rejects_inconsistent_step_and_batch": "missing",
+              "tests/test_runtime_controller_alpha4.py::test_native_boundary_uses_network_replaced_by_runtime_restore": "missing"
+            },
+            "receipt_state": "pending"
+          }
+        },
+        {
+          "gate": "A",
+          "id": "A-NO-AUTO-TICKS",
+          "category": "technical_integration",
+          "label": "No automatic 1000-tick execution",
+          "status": "pending",
+          "maturity": "integrated",
+          "source": "verified_baseline",
+          "message": "No valid source-bound per-node receipt",
+          "evidence": {
+            "test_ids": [
+              "tests/test_runtime_controller_alpha4.py"
+            ],
+            "required_node_ids": [
+              "tests/test_runtime_controller_alpha4.py::test_operator_can_run_exact_ticks",
+              "tests/test_runtime_controller_alpha4.py::test_alpha5_runtime_aliases_preserve_bounded_execution",
+              "tests/test_runtime_controller_alpha4.py::test_runtime_clock_reports_target_and_realtime_ratio",
+              "tests/test_runtime_controller_alpha4.py::test_runtime_clock_none_is_unlimited_max_mode",
+              "tests/test_runtime_controller_alpha4.py::test_runtime_profile_exposes_all_full_stack_phase_slots",
+              "tests/test_runtime_controller_alpha4.py::test_native_batch_preserves_per_tick_homeostasis_and_hook_order[False-False]",
+              "tests/test_runtime_controller_alpha4.py::test_native_batch_preserves_per_tick_homeostasis_and_hook_order[True-False]",
+              "tests/test_runtime_controller_alpha4.py::test_native_batch_preserves_per_tick_homeostasis_and_hook_order[False-True]",
+              "tests/test_runtime_controller_alpha4.py::test_native_batch_preserves_per_tick_homeostasis_and_hook_order[True-True]",
+              "tests/test_runtime_controller_alpha4.py::test_native_boundary_preserves_real_network_results_hooks_and_homeostasis",
+              "tests/test_runtime_controller_alpha4.py::test_native_boundary_rejects_inconsistent_step_and_batch",
+              "tests/test_runtime_controller_alpha4.py::test_native_boundary_uses_network_replaced_by_runtime_restore"
+            ],
+            "node_outcomes": {
+              "tests/test_runtime_controller_alpha4.py::test_operator_can_run_exact_ticks": "missing",
+              "tests/test_runtime_controller_alpha4.py::test_alpha5_runtime_aliases_preserve_bounded_execution": "missing",
+              "tests/test_runtime_controller_alpha4.py::test_runtime_clock_reports_target_and_realtime_ratio": "missing",
+              "tests/test_runtime_controller_alpha4.py::test_runtime_clock_none_is_unlimited_max_mode": "missing",
+              "tests/test_runtime_controller_alpha4.py::test_runtime_profile_exposes_all_full_stack_phase_slots": "missing",
+              "tests/test_runtime_controller_alpha4.py::test_native_batch_preserves_per_tick_homeostasis_and_hook_order[False-False]": "missing",
+              "tests/test_runtime_controller_alpha4.py::test_native_batch_preserves_per_tick_homeostasis_and_hook_order[True-False]": "missing",
+              "tests/test_runtime_controller_alpha4.py::test_native_batch_preserves_per_tick_homeostasis_and_hook_order[False-True]": "missing",
+              "tests/test_runtime_controller_alpha4.py::test_native_batch_preserves_per_tick_homeostasis_and_hook_order[True-True]": "missing",
+              "tests/test_runtime_controller_alpha4.py::test_native_boundary_preserves_real_network_results_hooks_and_homeostasis": "missing",
+              "tests/test_runtime_controller_alpha4.py::test_native_boundary_rejects_inconsistent_step_and_batch": "missing",
+              "tests/test_runtime_controller_alpha4.py::test_native_boundary_uses_network_replaced_by_runtime_restore": "missing"
+            },
+            "receipt_state": "pending"
+          }
+        },
+        {
+          "gate": "A",
+          "id": "A-CONTROL-API",
+          "category": "technical_integration",
+          "label": "Canonical /api/control",
+          "status": "pending",
+          "maturity": "integrated",
+          "source": "verified_baseline",
+          "message": "No valid source-bound per-node receipt",
+          "evidence": {
+            "test_ids": [
+              "tests/test_dashboard_control_api.py"
+            ],
+            "required_node_ids": [
+              "tests/test_dashboard_control_api.py::TestCanonicalContract::test_run_ticks_command",
+              "tests/test_dashboard_control_api.py::TestCanonicalContract::test_step_command",
+              "tests/test_dashboard_control_api.py::TestCanonicalContract::test_pause_command",
+              "tests/test_dashboard_control_api.py::TestCanonicalContract::test_stop_command",
+              "tests/test_dashboard_control_api.py::TestCanonicalContract::test_snapshot_command",
+              "tests/test_dashboard_control_api.py::TestCanonicalContract::test_start_command",
+              "tests/test_dashboard_control_api.py::TestCanonicalContract::test_resume_command",
+              "tests/test_dashboard_control_api.py::TestCanonicalContract::test_configure_command",
+              "tests/test_dashboard_control_api.py::TestCanonicalContract::test_single_step_command",
+              "tests/test_dashboard_control_api.py::TestLegacyContract::test_legacy_step_action",
+              "tests/test_dashboard_control_api.py::TestLegacyContract::test_legacy_run_ticks_action",
+              "tests/test_dashboard_control_api.py::TestLegacyContract::test_legacy_pause_action",
+              "tests/test_dashboard_control_api.py::TestLegacyContract::test_legacy_stop_action",
+              "tests/test_dashboard_control_api.py::TestValidation::test_missing_command_returns_400",
+              "tests/test_dashboard_control_api.py::TestValidation::test_unknown_command_returns_400",
+              "tests/test_dashboard_control_api.py::TestValidation::test_non_dict_body_returns_400",
+              "tests/test_dashboard_control_api.py::TestValidation::test_invalid_ticks_type_returns_400",
+              "tests/test_dashboard_control_api.py::TestValidation::test_unsupported_content_type_returns_415",
+              "tests/test_dashboard_control_api.py::TestControlStatus::test_get_control_status_returns_200",
+              "tests/test_dashboard_control_api.py::TestUnknownApiRoutes::test_unknown_get_route_returns_json_404",
+              "tests/test_dashboard_control_api.py::TestUnknownApiRoutes::test_unknown_post_route_returns_json_404"
+            ],
+            "node_outcomes": {
+              "tests/test_dashboard_control_api.py::TestCanonicalContract::test_run_ticks_command": "missing",
+              "tests/test_dashboard_control_api.py::TestCanonicalContract::test_step_command": "missing",
+              "tests/test_dashboard_control_api.py::TestCanonicalContract::test_pause_command": "missing",
+              "tests/test_dashboard_control_api.py::TestCanonicalContract::test_stop_command": "missing",
+              "tests/test_dashboard_control_api.py::TestCanonicalContract::test_snapshot_command": "missing",
+              "tests/test_dashboard_control_api.py::TestCanonicalContract::test_start_command": "missing",
+              "tests/test_dashboard_control_api.py::TestCanonicalContract::test_resume_command": "missing",
+              "tests/test_dashboard_control_api.py::TestCanonicalContract::test_configure_command": "missing",
+              "tests/test_dashboard_control_api.py::TestCanonicalContract::test_single_step_command": "missing",
+              "tests/test_dashboard_control_api.py::TestLegacyContract::test_legacy_step_action": "missing",
+              "tests/test_dashboard_control_api.py::TestLegacyContract::test_legacy_run_ticks_action": "missing",
+              "tests/test_dashboard_control_api.py::TestLegacyContract::test_legacy_pause_action": "missing",
+              "tests/test_dashboard_control_api.py::TestLegacyContract::test_legacy_stop_action": "missing",
+              "tests/test_dashboard_control_api.py::TestValidation::test_missing_command_returns_400": "missing",
+              "tests/test_dashboard_control_api.py::TestValidation::test_unknown_command_returns_400": "missing",
+              "tests/test_dashboard_control_api.py::TestValidation::test_non_dict_body_returns_400": "missing",
+              "tests/test_dashboard_control_api.py::TestValidation::test_invalid_ticks_type_returns_400": "missing",
+              "tests/test_dashboard_control_api.py::TestValidation::test_unsupported_content_type_returns_415": "missing",
+              "tests/test_dashboard_control_api.py::TestControlStatus::test_get_control_status_returns_200": "missing",
+              "tests/test_dashboard_control_api.py::TestUnknownApiRoutes::test_unknown_get_route_returns_json_404": "missing",
+              "tests/test_dashboard_control_api.py::TestUnknownApiRoutes::test_unknown_post_route_returns_json_404": "missing"
+            },
+            "receipt_state": "pending"
+          }
+        },
+        {
+          "gate": "A",
+          "id": "A-NO-DUPLICATE-FRONTEND",
+          "category": "technical_integration",
+          "label": "No duplicate frontend lifecycle commands",
+          "status": "pending",
+          "maturity": "integrated",
+          "source": "verified_baseline",
+          "message": "No valid source-bound per-node receipt",
+          "evidence": {
+            "test_ids": [
+              "tests/test_dashboard_single_instance.py"
+            ],
+            "required_node_ids": [
+              "tests/test_dashboard_single_instance.py::test_debug_bridge_reports_bridge_and_controller_present",
+              "tests/test_dashboard_single_instance.py::test_debug_bridge_reports_absent_without_bridge",
+              "tests/test_dashboard_single_instance.py::test_bridge_identity_stable_across_requests",
+              "tests/test_dashboard_single_instance.py::test_structural_status_never_reports_bridge_missing_when_attached",
+              "tests/test_dashboard_single_instance.py::test_structural_status_reports_missing_when_no_bridge",
+              "tests/test_dashboard_single_instance.py::test_unknown_api_paths_return_json_404_not_index_html",
+              "tests/test_dashboard_single_instance.py::test_unknown_api_subpath_under_structural_returns_json_404",
+              "tests/test_dashboard_single_instance.py::test_only_one_listener_owns_bound_port",
+              "tests/test_dashboard_single_instance.py::test_bridge_object_identity_matches_server_attachment"
+            ],
+            "node_outcomes": {
+              "tests/test_dashboard_single_instance.py::test_debug_bridge_reports_bridge_and_controller_present": "missing",
+              "tests/test_dashboard_single_instance.py::test_debug_bridge_reports_absent_without_bridge": "missing",
+              "tests/test_dashboard_single_instance.py::test_bridge_identity_stable_across_requests": "missing",
+              "tests/test_dashboard_single_instance.py::test_structural_status_never_reports_bridge_missing_when_attached": "missing",
+              "tests/test_dashboard_single_instance.py::test_structural_status_reports_missing_when_no_bridge": "missing",
+              "tests/test_dashboard_single_instance.py::test_unknown_api_paths_return_json_404_not_index_html": "missing",
+              "tests/test_dashboard_single_instance.py::test_unknown_api_subpath_under_structural_returns_json_404": "missing",
+              "tests/test_dashboard_single_instance.py::test_only_one_listener_owns_bound_port": "missing",
+              "tests/test_dashboard_single_instance.py::test_bridge_object_identity_matches_server_attachment": "missing"
+            },
+            "receipt_state": "pending"
+          }
+        },
+        {
+          "gate": "A",
+          "id": "A-TICK0",
+          "category": "technical_integration",
+          "label": "Real Tick-0 state",
+          "status": "pending",
+          "maturity": "integrated",
+          "source": "verified_baseline",
+          "message": "No valid source-bound per-node receipt",
+          "evidence": {
+            "test_ids": [
+              "tests/test_dashboard_completion.py"
+            ],
+            "required_node_ids": [
+              "tests/test_dashboard_completion.py::test_evidence_scope_digest_ignores_unrelated_dashboard_file",
+              "tests/test_dashboard_completion.py::test_scoped_artifact_digest_is_preferred_and_legacy_fallback_remains",
+              "tests/test_dashboard_completion.py::test_tick0_dashboard_shows_real_network_size",
+              "tests/test_dashboard_completion.py::test_null_storage_metrics_serialize_as_none",
+              "tests/test_dashboard_completion.py::test_measured_zero_storage_serializes_as_zero",
+              "tests/test_dashboard_completion.py::test_disabled_homeostasis_serializes_enabled_false",
+              "tests/test_dashboard_completion.py::test_integration_status_reports_disabled_for_structural_when_not_configured",
+              "tests/test_dashboard_completion.py::test_canonical_command_run_ticks_advances_exactly_n_ticks",
+              "tests/test_dashboard_completion.py::test_canonical_command_step_advances_exactly_one_tick",
+              "tests/test_dashboard_completion.py::test_runtime_clock_can_be_configured_through_control_service",
+              "tests/test_dashboard_completion.py::test_legacy_action_still_accepted_for_compat",
+              "tests/test_dashboard_completion.py::test_structural_status_unconfigured_when_no_coordinator",
+              "tests/test_dashboard_completion.py::test_network_summary_returns_real_counts",
+              "tests/test_dashboard_completion.py::test_neuron_inspector_returns_real_5d_coordinates",
+              "tests/test_dashboard_completion.py::test_neuron_inspector_pagination_consistent",
+              "tests/test_dashboard_completion.py::test_synapse_inspector_returns_real_weights_and_delays",
+              "tests/test_dashboard_completion.py::test_projection_endpoint_contains_real_5d_coordinates",
+              "tests/test_dashboard_completion.py::test_integration_status_reads_test_baseline",
+              "tests/test_dashboard_completion.py::test_stale_tested_commit_detection",
+              "tests/test_dashboard_completion.py::test_tree_digest_match_reports_passed",
+              "tests/test_dashboard_completion.py::test_unknown_api_route_returns_json_error_not_spa",
+              "tests/test_dashboard_completion.py::test_network_inspector_provenance_is_live",
+              "tests/test_dashboard_completion.py::test_no_demo_heatmap_source_class_in_inspector_module",
+              "tests/test_dashboard_completion.py::test_serve_dashboard_does_not_create_demo_heatmap"
+            ],
+            "node_outcomes": {
+              "tests/test_dashboard_completion.py::test_evidence_scope_digest_ignores_unrelated_dashboard_file": "missing",
+              "tests/test_dashboard_completion.py::test_scoped_artifact_digest_is_preferred_and_legacy_fallback_remains": "missing",
+              "tests/test_dashboard_completion.py::test_tick0_dashboard_shows_real_network_size": "missing",
+              "tests/test_dashboard_completion.py::test_null_storage_metrics_serialize_as_none": "missing",
+              "tests/test_dashboard_completion.py::test_measured_zero_storage_serializes_as_zero": "missing",
+              "tests/test_dashboard_completion.py::test_disabled_homeostasis_serializes_enabled_false": "missing",
+              "tests/test_dashboard_completion.py::test_integration_status_reports_disabled_for_structural_when_not_configured": "missing",
+              "tests/test_dashboard_completion.py::test_canonical_command_run_ticks_advances_exactly_n_ticks": "missing",
+              "tests/test_dashboard_completion.py::test_canonical_command_step_advances_exactly_one_tick": "missing",
+              "tests/test_dashboard_completion.py::test_runtime_clock_can_be_configured_through_control_service": "missing",
+              "tests/test_dashboard_completion.py::test_legacy_action_still_accepted_for_compat": "missing",
+              "tests/test_dashboard_completion.py::test_structural_status_unconfigured_when_no_coordinator": "missing",
+              "tests/test_dashboard_completion.py::test_network_summary_returns_real_counts": "missing",
+              "tests/test_dashboard_completion.py::test_neuron_inspector_returns_real_5d_coordinates": "missing",
+              "tests/test_dashboard_completion.py::test_neuron_inspector_pagination_consistent": "missing",
+              "tests/test_dashboard_completion.py::test_synapse_inspector_returns_real_weights_and_delays": "missing",
+              "tests/test_dashboard_completion.py::test_projection_endpoint_contains_real_5d_coordinates": "missing",
+              "tests/test_dashboard_completion.py::test_integration_status_reads_test_baseline": "missing",
+              "tests/test_dashboard_completion.py::test_stale_tested_commit_detection": "missing",
+              "tests/test_dashboard_completion.py::test_tree_digest_match_reports_passed": "missing",
+              "tests/test_dashboard_completion.py::test_unknown_api_route_returns_json_error_not_spa": "missing",
+              "tests/test_dashboard_completion.py::test_network_inspector_provenance_is_live": "missing",
+              "tests/test_dashboard_completion.py::test_no_demo_heatmap_source_class_in_inspector_module": "missing",
+              "tests/test_dashboard_completion.py::test_serve_dashboard_does_not_create_demo_heatmap": "missing"
+            },
+            "receipt_state": "pending"
+          }
+        },
+        {
+          "gate": "A",
+          "id": "A-B5D-SNAPSHOT",
+          "category": "technical_integration",
+          "label": "Real .b5d snapshot creation",
+          "status": "pending",
+          "maturity": "integrated",
+          "source": "verified_baseline",
+          "message": "No valid source-bound per-node receipt",
+          "evidence": {
+            "test_ids": [
+              "tests/test_b5d_storage.py",
+              "tests/test_dashboard_completion.py"
+            ],
+            "required_node_ids": [
+              "tests/test_b5d_storage.py::test_storage_layout_separates_controlled_roots",
+              "tests/test_b5d_storage.py::test_storage_scope_transitions_are_fail_closed",
+              "tests/test_b5d_storage.py::test_format_invariants_and_endianness",
+              "tests/test_b5d_storage.py::test_restartable_snapshot_roundtrip",
+              "tests/test_b5d_storage.py::test_optical_only_snapshot_is_128_bytes_per_neuron",
+              "tests/test_b5d_storage.py::test_custom_optical_sidecar_is_persisted",
+              "tests/test_b5d_storage.py::test_records_are_sorted_and_binary_searchable",
+              "tests/test_b5d_storage.py::test_synapse_range_lookup_is_source_scoped",
+              "tests/test_b5d_storage.py::test_duplicate_neuron_ids_in_corrupt_file_are_rejected",
+              "tests/test_b5d_storage.py::test_writer_rejects_dangling_synapse_target",
+              "tests/test_b5d_storage.py::test_metadata_limit_and_invalid_json_are_rejected",
+              "tests/test_b5d_storage.py::test_invalid_magic_version_and_short_header_are_rejected",
+              "tests/test_b5d_storage.py::test_truncated_neuron_and_synapse_sections_are_rejected",
+              "tests/test_b5d_storage.py::test_non_zero_alignment_padding_is_rejected_by_full_scan",
+              "tests/test_b5d_storage.py::test_context_manager_and_close_are_resource_safe",
+              "tests/test_b5d_storage.py::test_fixed_timestamp_produces_byte_deterministic_snapshot",
+              "tests/test_b5d_storage.py::test_offsets_are_aligned_and_size_is_exact",
+              "tests/test_dashboard_completion.py::test_evidence_scope_digest_ignores_unrelated_dashboard_file",
+              "tests/test_dashboard_completion.py::test_scoped_artifact_digest_is_preferred_and_legacy_fallback_remains",
+              "tests/test_dashboard_completion.py::test_tick0_dashboard_shows_real_network_size",
+              "tests/test_dashboard_completion.py::test_null_storage_metrics_serialize_as_none",
+              "tests/test_dashboard_completion.py::test_measured_zero_storage_serializes_as_zero",
+              "tests/test_dashboard_completion.py::test_disabled_homeostasis_serializes_enabled_false",
+              "tests/test_dashboard_completion.py::test_integration_status_reports_disabled_for_structural_when_not_configured",
+              "tests/test_dashboard_completion.py::test_canonical_command_run_ticks_advances_exactly_n_ticks",
+              "tests/test_dashboard_completion.py::test_canonical_command_step_advances_exactly_one_tick",
+              "tests/test_dashboard_completion.py::test_runtime_clock_can_be_configured_through_control_service",
+              "tests/test_dashboard_completion.py::test_legacy_action_still_accepted_for_compat",
+              "tests/test_dashboard_completion.py::test_structural_status_unconfigured_when_no_coordinator",
+              "tests/test_dashboard_completion.py::test_network_summary_returns_real_counts",
+              "tests/test_dashboard_completion.py::test_neuron_inspector_returns_real_5d_coordinates",
+              "tests/test_dashboard_completion.py::test_neuron_inspector_pagination_consistent",
+              "tests/test_dashboard_completion.py::test_synapse_inspector_returns_real_weights_and_delays",
+              "tests/test_dashboard_completion.py::test_projection_endpoint_contains_real_5d_coordinates",
+              "tests/test_dashboard_completion.py::test_integration_status_reads_test_baseline",
+              "tests/test_dashboard_completion.py::test_stale_tested_commit_detection",
+              "tests/test_dashboard_completion.py::test_tree_digest_match_reports_passed",
+              "tests/test_dashboard_completion.py::test_unknown_api_route_returns_json_error_not_spa",
+              "tests/test_dashboard_completion.py::test_network_inspector_provenance_is_live",
+              "tests/test_dashboard_completion.py::test_no_demo_heatmap_source_class_in_inspector_module",
+              "tests/test_dashboard_completion.py::test_serve_dashboard_does_not_create_demo_heatmap"
+            ],
+            "node_outcomes": {
+              "tests/test_b5d_storage.py::test_storage_layout_separates_controlled_roots": "missing",
+              "tests/test_b5d_storage.py::test_storage_scope_transitions_are_fail_closed": "missing",
+              "tests/test_b5d_storage.py::test_format_invariants_and_endianness": "missing",
+              "tests/test_b5d_storage.py::test_restartable_snapshot_roundtrip": "missing",
+              "tests/test_b5d_storage.py::test_optical_only_snapshot_is_128_bytes_per_neuron": "missing",
+              "tests/test_b5d_storage.py::test_custom_optical_sidecar_is_persisted": "missing",
+              "tests/test_b5d_storage.py::test_records_are_sorted_and_binary_searchable": "missing",
+              "tests/test_b5d_storage.py::test_synapse_range_lookup_is_source_scoped": "missing",
+              "tests/test_b5d_storage.py::test_duplicate_neuron_ids_in_corrupt_file_are_rejected": "missing",
+              "tests/test_b5d_storage.py::test_writer_rejects_dangling_synapse_target": "missing",
+              "tests/test_b5d_storage.py::test_metadata_limit_and_invalid_json_are_rejected": "missing",
+              "tests/test_b5d_storage.py::test_invalid_magic_version_and_short_header_are_rejected": "missing",
+              "tests/test_b5d_storage.py::test_truncated_neuron_and_synapse_sections_are_rejected": "missing",
+              "tests/test_b5d_storage.py::test_non_zero_alignment_padding_is_rejected_by_full_scan": "missing",
+              "tests/test_b5d_storage.py::test_context_manager_and_close_are_resource_safe": "missing",
+              "tests/test_b5d_storage.py::test_fixed_timestamp_produces_byte_deterministic_snapshot": "missing",
+              "tests/test_b5d_storage.py::test_offsets_are_aligned_and_size_is_exact": "missing",
+              "tests/test_dashboard_completion.py::test_evidence_scope_digest_ignores_unrelated_dashboard_file": "missing",
+              "tests/test_dashboard_completion.py::test_scoped_artifact_digest_is_preferred_and_legacy_fallback_remains": "missing",
+              "tests/test_dashboard_completion.py::test_tick0_dashboard_shows_real_network_size": "missing",
+              "tests/test_dashboard_completion.py::test_null_storage_metrics_serialize_as_none": "missing",
+              "tests/test_dashboard_completion.py::test_measured_zero_storage_serializes_as_zero": "missing",
+              "tests/test_dashboard_completion.py::test_disabled_homeostasis_serializes_enabled_false": "missing",
+              "tests/test_dashboard_completion.py::test_integration_status_reports_disabled_for_structural_when_not_configured": "missing",
+              "tests/test_dashboard_completion.py::test_canonical_command_run_ticks_advances_exactly_n_ticks": "missing",
+              "tests/test_dashboard_completion.py::test_canonical_command_step_advances_exactly_one_tick": "missing",
+              "tests/test_dashboard_completion.py::test_runtime_clock_can_be_configured_through_control_service": "missing",
+              "tests/test_dashboard_completion.py::test_legacy_action_still_accepted_for_compat": "missing",
+              "tests/test_dashboard_completion.py::test_structural_status_unconfigured_when_no_coordinator": "missing",
+              "tests/test_dashboard_completion.py::test_network_summary_returns_real_counts": "missing",
+              "tests/test_dashboard_completion.py::test_neuron_inspector_returns_real_5d_coordinates": "missing",
+              "tests/test_dashboard_completion.py::test_neuron_inspector_pagination_consistent": "missing",
+              "tests/test_dashboard_completion.py::test_synapse_inspector_returns_real_weights_and_delays": "missing",
+              "tests/test_dashboard_completion.py::test_projection_endpoint_contains_real_5d_coordinates": "missing",
+              "tests/test_dashboard_completion.py::test_integration_status_reads_test_baseline": "missing",
+              "tests/test_dashboard_completion.py::test_stale_tested_commit_detection": "missing",
+              "tests/test_dashboard_completion.py::test_tree_digest_match_reports_passed": "missing",
+              "tests/test_dashboard_completion.py::test_unknown_api_route_returns_json_error_not_spa": "missing",
+              "tests/test_dashboard_completion.py::test_network_inspector_provenance_is_live": "missing",
+              "tests/test_dashboard_completion.py::test_no_demo_heatmap_source_class_in_inspector_module": "missing",
+              "tests/test_dashboard_completion.py::test_serve_dashboard_does_not_create_demo_heatmap": "missing"
+            },
+            "receipt_state": "pending"
+          }
+        },
+        {
+          "gate": "A",
+          "id": "A-HEATMAP",
+          "category": "technical_integration",
+          "label": "Real snapshot heatmaps",
+          "status": "pending",
+          "maturity": "integrated",
+          "source": "verified_baseline",
+          "message": "No valid source-bound per-node receipt",
+          "evidence": {
+            "test_ids": [
+              "tests/test_heatmap.py",
+              "tests/test_structural_heatmap.py"
+            ],
+            "required_node_ids": [
+              "tests/test_heatmap.py::test_all_heatmaps_have_xy_shape_and_finite_values",
+              "tests/test_heatmap.py::test_weight_projection_averages_incoming_weights_per_neuron",
+              "tests/test_heatmap.py::test_energy_projection_averages_hidden_dimensions",
+              "tests/test_heatmap.py::test_activity_uses_recent_spike_decay",
+              "tests/test_heatmap.py::test_invalid_heatmap_kind_is_rejected",
+              "tests/test_structural_heatmap.py::test_structural_heatmap_projects_xy"
+            ],
+            "node_outcomes": {
+              "tests/test_heatmap.py::test_all_heatmaps_have_xy_shape_and_finite_values": "missing",
+              "tests/test_heatmap.py::test_weight_projection_averages_incoming_weights_per_neuron": "missing",
+              "tests/test_heatmap.py::test_energy_projection_averages_hidden_dimensions": "missing",
+              "tests/test_heatmap.py::test_activity_uses_recent_spike_decay": "missing",
+              "tests/test_heatmap.py::test_invalid_heatmap_kind_is_rejected": "missing",
+              "tests/test_structural_heatmap.py::test_structural_heatmap_projects_xy": "missing"
+            },
+            "receipt_state": "pending"
+          }
+        },
+        {
+          "gate": "A",
+          "id": "A-INSPECTOR",
+          "category": "technical_integration",
+          "label": "Real 5D network inspector",
+          "status": "pending",
+          "maturity": "integrated",
+          "source": "verified_baseline",
+          "message": "No valid source-bound per-node receipt",
+          "evidence": {
+            "test_ids": [
+              "tests/test_dashboard_completion.py"
+            ],
+            "required_node_ids": [
+              "tests/test_dashboard_completion.py::test_evidence_scope_digest_ignores_unrelated_dashboard_file",
+              "tests/test_dashboard_completion.py::test_scoped_artifact_digest_is_preferred_and_legacy_fallback_remains",
+              "tests/test_dashboard_completion.py::test_tick0_dashboard_shows_real_network_size",
+              "tests/test_dashboard_completion.py::test_null_storage_metrics_serialize_as_none",
+              "tests/test_dashboard_completion.py::test_measured_zero_storage_serializes_as_zero",
+              "tests/test_dashboard_completion.py::test_disabled_homeostasis_serializes_enabled_false",
+              "tests/test_dashboard_completion.py::test_integration_status_reports_disabled_for_structural_when_not_configured",
+              "tests/test_dashboard_completion.py::test_canonical_command_run_ticks_advances_exactly_n_ticks",
+              "tests/test_dashboard_completion.py::test_canonical_command_step_advances_exactly_one_tick",
+              "tests/test_dashboard_completion.py::test_runtime_clock_can_be_configured_through_control_service",
+              "tests/test_dashboard_completion.py::test_legacy_action_still_accepted_for_compat",
+              "tests/test_dashboard_completion.py::test_structural_status_unconfigured_when_no_coordinator",
+              "tests/test_dashboard_completion.py::test_network_summary_returns_real_counts",
+              "tests/test_dashboard_completion.py::test_neuron_inspector_returns_real_5d_coordinates",
+              "tests/test_dashboard_completion.py::test_neuron_inspector_pagination_consistent",
+              "tests/test_dashboard_completion.py::test_synapse_inspector_returns_real_weights_and_delays",
+              "tests/test_dashboard_completion.py::test_projection_endpoint_contains_real_5d_coordinates",
+              "tests/test_dashboard_completion.py::test_integration_status_reads_test_baseline",
+              "tests/test_dashboard_completion.py::test_stale_tested_commit_detection",
+              "tests/test_dashboard_completion.py::test_tree_digest_match_reports_passed",
+              "tests/test_dashboard_completion.py::test_unknown_api_route_returns_json_error_not_spa",
+              "tests/test_dashboard_completion.py::test_network_inspector_provenance_is_live",
+              "tests/test_dashboard_completion.py::test_no_demo_heatmap_source_class_in_inspector_module",
+              "tests/test_dashboard_completion.py::test_serve_dashboard_does_not_create_demo_heatmap"
+            ],
+            "node_outcomes": {
+              "tests/test_dashboard_completion.py::test_evidence_scope_digest_ignores_unrelated_dashboard_file": "missing",
+              "tests/test_dashboard_completion.py::test_scoped_artifact_digest_is_preferred_and_legacy_fallback_remains": "missing",
+              "tests/test_dashboard_completion.py::test_tick0_dashboard_shows_real_network_size": "missing",
+              "tests/test_dashboard_completion.py::test_null_storage_metrics_serialize_as_none": "missing",
+              "tests/test_dashboard_completion.py::test_measured_zero_storage_serializes_as_zero": "missing",
+              "tests/test_dashboard_completion.py::test_disabled_homeostasis_serializes_enabled_false": "missing",
+              "tests/test_dashboard_completion.py::test_integration_status_reports_disabled_for_structural_when_not_configured": "missing",
+              "tests/test_dashboard_completion.py::test_canonical_command_run_ticks_advances_exactly_n_ticks": "missing",
+              "tests/test_dashboard_completion.py::test_canonical_command_step_advances_exactly_one_tick": "missing",
+              "tests/test_dashboard_completion.py::test_runtime_clock_can_be_configured_through_control_service": "missing",
+              "tests/test_dashboard_completion.py::test_legacy_action_still_accepted_for_compat": "missing",
+              "tests/test_dashboard_completion.py::test_structural_status_unconfigured_when_no_coordinator": "missing",
+              "tests/test_dashboard_completion.py::test_network_summary_returns_real_counts": "missing",
+              "tests/test_dashboard_completion.py::test_neuron_inspector_returns_real_5d_coordinates": "missing",
+              "tests/test_dashboard_completion.py::test_neuron_inspector_pagination_consistent": "missing",
+              "tests/test_dashboard_completion.py::test_synapse_inspector_returns_real_weights_and_delays": "missing",
+              "tests/test_dashboard_completion.py::test_projection_endpoint_contains_real_5d_coordinates": "missing",
+              "tests/test_dashboard_completion.py::test_integration_status_reads_test_baseline": "missing",
+              "tests/test_dashboard_completion.py::test_stale_tested_commit_detection": "missing",
+              "tests/test_dashboard_completion.py::test_tree_digest_match_reports_passed": "missing",
+              "tests/test_dashboard_completion.py::test_unknown_api_route_returns_json_error_not_spa": "missing",
+              "tests/test_dashboard_completion.py::test_network_inspector_provenance_is_live": "missing",
+              "tests/test_dashboard_completion.py::test_no_demo_heatmap_source_class_in_inspector_module": "missing",
+              "tests/test_dashboard_completion.py::test_serve_dashboard_does_not_create_demo_heatmap": "missing"
+            },
+            "receipt_state": "pending"
+          }
+        },
+        {
+          "gate": "A",
+          "id": "A-RESEARCH-INFRA",
+          "category": "technical_integration",
+          "label": "Research infrastructure (B5D-SEF)",
+          "status": "pending",
+          "maturity": "integrated",
+          "source": "verified_baseline",
+          "message": "No valid source-bound per-node receipt",
+          "evidence": {
+            "test_ids": [
+              "tests/test_research_registry.py"
+            ],
+            "required_node_ids": [
+              "tests/test_research_registry.py::TestRegistryUniqueness::test_no_duplicate_ids_within_each_file",
+              "tests/test_research_registry.py::TestRegistryUniqueness::test_no_duplicate_ids_across_files",
+              "tests/test_research_registry.py::TestRegistryIdFormat::test_question_ids_have_correct_format",
+              "tests/test_research_registry.py::TestRegistryIdFormat::test_hypothesis_ids_have_correct_format",
+              "tests/test_research_registry.py::TestRegistryIdFormat::test_claim_ids_have_correct_format",
+              "tests/test_research_registry.py::TestRegistryIdFormat::test_source_ids_have_correct_format",
+              "tests/test_research_registry.py::TestRegistryReferences::test_hypothesis_references_resolve",
+              "tests/test_research_registry.py::TestRegistryReferences::test_claim_references_resolve",
+              "tests/test_research_registry.py::TestRegistryReferences::test_question_literature_references_resolve",
+              "tests/test_research_registry.py::TestRegistryReferences::test_claim_source_references_resolve",
+              "tests/test_research_registry.py::TestRegistryReferences::test_source_question_references_resolve",
+              "tests/test_research_registry.py::TestRegistryRequiredFields::test_required_fields_present",
+              "tests/test_research_registry.py::TestRegistryOrphans::test_no_unreferenced_hypotheses"
+            ],
+            "node_outcomes": {
+              "tests/test_research_registry.py::TestRegistryUniqueness::test_no_duplicate_ids_within_each_file": "missing",
+              "tests/test_research_registry.py::TestRegistryUniqueness::test_no_duplicate_ids_across_files": "missing",
+              "tests/test_research_registry.py::TestRegistryIdFormat::test_question_ids_have_correct_format": "missing",
+              "tests/test_research_registry.py::TestRegistryIdFormat::test_hypothesis_ids_have_correct_format": "missing",
+              "tests/test_research_registry.py::TestRegistryIdFormat::test_claim_ids_have_correct_format": "missing",
+              "tests/test_research_registry.py::TestRegistryIdFormat::test_source_ids_have_correct_format": "missing",
+              "tests/test_research_registry.py::TestRegistryReferences::test_hypothesis_references_resolve": "missing",
+              "tests/test_research_registry.py::TestRegistryReferences::test_claim_references_resolve": "missing",
+              "tests/test_research_registry.py::TestRegistryReferences::test_question_literature_references_resolve": "missing",
+              "tests/test_research_registry.py::TestRegistryReferences::test_claim_source_references_resolve": "missing",
+              "tests/test_research_registry.py::TestRegistryReferences::test_source_question_references_resolve": "missing",
+              "tests/test_research_registry.py::TestRegistryRequiredFields::test_required_fields_present": "missing",
+              "tests/test_research_registry.py::TestRegistryOrphans::test_no_unreferenced_hypotheses": "missing"
+            },
+            "receipt_state": "pending"
+          }
+        },
+        {
+          "gate": "A",
+          "id": "A-DASHBOARD-OBSERVABILITY",
+          "category": "technical_integration",
+          "label": "Dashboard scientific observability",
+          "status": "pending",
+          "maturity": "integrated",
+          "source": "verified_baseline",
+          "message": "No valid source-bound per-node receipt",
+          "evidence": {
+            "test_ids": [
+              "tests/test_dashboard_completion.py"
+            ],
+            "required_node_ids": [
+              "tests/test_dashboard_completion.py::test_evidence_scope_digest_ignores_unrelated_dashboard_file",
+              "tests/test_dashboard_completion.py::test_scoped_artifact_digest_is_preferred_and_legacy_fallback_remains",
+              "tests/test_dashboard_completion.py::test_tick0_dashboard_shows_real_network_size",
+              "tests/test_dashboard_completion.py::test_null_storage_metrics_serialize_as_none",
+              "tests/test_dashboard_completion.py::test_measured_zero_storage_serializes_as_zero",
+              "tests/test_dashboard_completion.py::test_disabled_homeostasis_serializes_enabled_false",
+              "tests/test_dashboard_completion.py::test_integration_status_reports_disabled_for_structural_when_not_configured",
+              "tests/test_dashboard_completion.py::test_canonical_command_run_ticks_advances_exactly_n_ticks",
+              "tests/test_dashboard_completion.py::test_canonical_command_step_advances_exactly_one_tick",
+              "tests/test_dashboard_completion.py::test_runtime_clock_can_be_configured_through_control_service",
+              "tests/test_dashboard_completion.py::test_legacy_action_still_accepted_for_compat",
+              "tests/test_dashboard_completion.py::test_structural_status_unconfigured_when_no_coordinator",
+              "tests/test_dashboard_completion.py::test_network_summary_returns_real_counts",
+              "tests/test_dashboard_completion.py::test_neuron_inspector_returns_real_5d_coordinates",
+              "tests/test_dashboard_completion.py::test_neuron_inspector_pagination_consistent",
+              "tests/test_dashboard_completion.py::test_synapse_inspector_returns_real_weights_and_delays",
+              "tests/test_dashboard_completion.py::test_projection_endpoint_contains_real_5d_coordinates",
+              "tests/test_dashboard_completion.py::test_integration_status_reads_test_baseline",
+              "tests/test_dashboard_completion.py::test_stale_tested_commit_detection",
+              "tests/test_dashboard_completion.py::test_tree_digest_match_reports_passed",
+              "tests/test_dashboard_completion.py::test_unknown_api_route_returns_json_error_not_spa",
+              "tests/test_dashboard_completion.py::test_network_inspector_provenance_is_live",
+              "tests/test_dashboard_completion.py::test_no_demo_heatmap_source_class_in_inspector_module",
+              "tests/test_dashboard_completion.py::test_serve_dashboard_does_not_create_demo_heatmap"
+            ],
+            "node_outcomes": {
+              "tests/test_dashboard_completion.py::test_evidence_scope_digest_ignores_unrelated_dashboard_file": "missing",
+              "tests/test_dashboard_completion.py::test_scoped_artifact_digest_is_preferred_and_legacy_fallback_remains": "missing",
+              "tests/test_dashboard_completion.py::test_tick0_dashboard_shows_real_network_size": "missing",
+              "tests/test_dashboard_completion.py::test_null_storage_metrics_serialize_as_none": "missing",
+              "tests/test_dashboard_completion.py::test_measured_zero_storage_serializes_as_zero": "missing",
+              "tests/test_dashboard_completion.py::test_disabled_homeostasis_serializes_enabled_false": "missing",
+              "tests/test_dashboard_completion.py::test_integration_status_reports_disabled_for_structural_when_not_configured": "missing",
+              "tests/test_dashboard_completion.py::test_canonical_command_run_ticks_advances_exactly_n_ticks": "missing",
+              "tests/test_dashboard_completion.py::test_canonical_command_step_advances_exactly_one_tick": "missing",
+              "tests/test_dashboard_completion.py::test_runtime_clock_can_be_configured_through_control_service": "missing",
+              "tests/test_dashboard_completion.py::test_legacy_action_still_accepted_for_compat": "missing",
+              "tests/test_dashboard_completion.py::test_structural_status_unconfigured_when_no_coordinator": "missing",
+              "tests/test_dashboard_completion.py::test_network_summary_returns_real_counts": "missing",
+              "tests/test_dashboard_completion.py::test_neuron_inspector_returns_real_5d_coordinates": "missing",
+              "tests/test_dashboard_completion.py::test_neuron_inspector_pagination_consistent": "missing",
+              "tests/test_dashboard_completion.py::test_synapse_inspector_returns_real_weights_and_delays": "missing",
+              "tests/test_dashboard_completion.py::test_projection_endpoint_contains_real_5d_coordinates": "missing",
+              "tests/test_dashboard_completion.py::test_integration_status_reads_test_baseline": "missing",
+              "tests/test_dashboard_completion.py::test_stale_tested_commit_detection": "missing",
+              "tests/test_dashboard_completion.py::test_tree_digest_match_reports_passed": "missing",
+              "tests/test_dashboard_completion.py::test_unknown_api_route_returns_json_error_not_spa": "missing",
+              "tests/test_dashboard_completion.py::test_network_inspector_provenance_is_live": "missing",
+              "tests/test_dashboard_completion.py::test_no_demo_heatmap_source_class_in_inspector_module": "missing",
+              "tests/test_dashboard_completion.py::test_serve_dashboard_does_not_create_demo_heatmap": "missing"
+            },
+            "receipt_state": "pending"
+          }
+        },
+        {
+          "gate": "A",
+          "id": "A-STRUCT-RUNTIME-ADAPTER",
+          "category": "structural_composition",
+          "label": "Production HomeostasisSignal -> Policy -> Coordinator",
+          "status": "passed",
+          "maturity": "verified",
+          "source": "research/generated/verification/structural_e2e.json",
+          "message": "Verified by structural E2E artifact",
+          "live_status": "error"
+        },
+        {
+          "gate": "A",
+          "id": "A-SINGLE-LISTENER",
+          "category": "technical_integration",
+          "label": "Exactly one TCP LISTEN socket on 127.0.0.1:8767 owned by MHRN PID",
+          "status": "passed",
+          "maturity": "verified",
+          "source": "research/generated/verification/single_listener.json",
+          "message": "Verified by single listener artifact"
+        },
+        {
+          "gate": "A",
+          "id": "A-STRUCT-COORDINATOR",
+          "category": "structural_composition",
+          "label": "Structural Coordinator production composition",
+          "status": "passed",
+          "maturity": "verified",
+          "source": "research/generated/verification/structural_e2e.json",
+          "message": "Verified by structural E2E artifact (tree digest matches)",
+          "live_status": "error",
+          "evidence": {
+            "artifact": "research/generated/verification/structural_e2e.json"
+          }
+        },
+        {
+          "gate": "A",
+          "id": "A-STRUCT-PLASTICITY",
+          "category": "structural_composition",
+          "label": "StructuralPlasticityEngine production composition",
+          "status": "passed",
+          "maturity": "verified",
+          "source": "research/generated/verification/structural_e2e.json",
+          "message": "Verified by structural E2E artifact (tree digest matches)",
+          "live_status": "error",
+          "evidence": {
+            "artifact": "research/generated/verification/structural_e2e.json"
+          }
+        },
+        {
+          "gate": "A",
+          "id": "A-STRUCT-MANIPULATOR",
+          "category": "structural_composition",
+          "label": "Manipulator canonical mutation boundary",
+          "status": "passed",
+          "maturity": "verified",
+          "source": "research/generated/verification/structural_e2e.json",
+          "message": "Verified by structural E2E artifact (tree digest matches)",
+          "live_status": "error",
+          "evidence": {
+            "artifact": "research/generated/verification/structural_e2e.json"
+          }
+        },
+        {
+          "gate": "A",
+          "id": "A-STRUCT-APPROVAL",
+          "category": "structural_composition",
+          "label": "Approval-gated mutation path",
+          "status": "passed",
+          "maturity": "verified",
+          "source": "research/generated/verification/structural_e2e.json",
+          "message": "Verified by structural E2E artifact (tree digest matches)",
+          "live_status": "error",
+          "evidence": {
+            "artifact": "research/generated/verification/structural_e2e.json"
+          }
+        },
+        {
+          "gate": "A",
+          "id": "A-STRUCT-JOURNAL",
+          "category": "structural_composition",
+          "label": "Structural Journal active path",
+          "status": "passed",
+          "maturity": "verified",
+          "source": "research/generated/verification/structural_e2e.json",
+          "message": "Verified by structural E2E artifact (tree digest matches)",
+          "live_status": "error",
+          "evidence": {
+            "artifact": "research/generated/verification/structural_e2e.json"
+          }
+        },
+        {
+          "gate": "A",
+          "id": "A-STRUCT-PROVENANCE",
+          "category": "structural_composition",
+          "label": "Proposal provenance (measurement -> proposal)",
+          "status": "passed",
+          "maturity": "verified",
+          "source": "research/generated/verification/structural_e2e.json",
+          "message": "Verified by structural E2E artifact (tree digest matches)",
+          "live_status": "error",
+          "evidence": {
+            "artifact": "research/generated/verification/structural_e2e.json"
+          }
+        }
+      ]
+    },
+    "gate_b": {
+      "items": [
+        {
+          "gate": "B",
+          "id": "B-TEST-COLLECTION",
+          "category": "test_baseline",
+          "label": "Complete pytest collection succeeds",
+          "status": "passed",
+          "maturity": "verified",
+          "source": "tests/test_baseline.json",
+          "message": "Zero collection errors",
+          "evidence": {
+            "collection_errors": 0
+          }
+        },
+        {
+          "gate": "B",
+          "id": "B-ZERO-FAILURES",
+          "category": "test_baseline",
+          "label": "Zero unexplained test failures",
+          "status": "passed",
+          "maturity": "verified",
+          "source": "tests/test_baseline.json",
+          "message": "Zero failures",
+          "evidence": {
+            "failed": 0
+          }
+        },
+        {
+          "gate": "B",
+          "id": "B-FULL-SUITE",
+          "category": "test_baseline",
+          "label": "Full suite without ignored core modules",
+          "status": "passed",
+          "maturity": "verified",
+          "source": "tests/test_baseline.json",
+          "message": "3062 passed, 75 skipped, no --ignore",
+          "evidence": {
+            "passed": 3062,
+            "failed": 0,
+            "skipped": 75
+          }
+        },
+        {
+          "gate": "B",
+          "id": "B-STRUCT-PROOF-01",
+          "category": "structural_e2e",
+          "label": "Structural E2E proof 1/10",
+          "status": "passed",
+          "maturity": "verified",
+          "source": "research/generated/verification/structural_e2e.json",
+          "message": "Verified by structural E2E artifact",
+          "live_status": "error"
+        },
+        {
+          "gate": "B",
+          "id": "B-STRUCT-PROOF-02",
+          "category": "structural_e2e",
+          "label": "Structural E2E proof 2/10",
+          "status": "passed",
+          "maturity": "verified",
+          "source": "research/generated/verification/structural_e2e.json",
+          "message": "Verified by structural E2E artifact",
+          "live_status": "error"
+        },
+        {
+          "gate": "B",
+          "id": "B-STRUCT-PROOF-03",
+          "category": "structural_e2e",
+          "label": "Structural E2E proof 3/10",
+          "status": "passed",
+          "maturity": "verified",
+          "source": "research/generated/verification/structural_e2e.json",
+          "message": "Verified by structural E2E artifact",
+          "live_status": "error"
+        },
+        {
+          "gate": "B",
+          "id": "B-STRUCT-PROOF-04",
+          "category": "structural_e2e",
+          "label": "Structural E2E proof 4/10",
+          "status": "passed",
+          "maturity": "verified",
+          "source": "research/generated/verification/structural_e2e.json",
+          "message": "Verified by structural E2E artifact",
+          "live_status": "error"
+        },
+        {
+          "gate": "B",
+          "id": "B-STRUCT-PROOF-05",
+          "category": "structural_e2e",
+          "label": "Structural E2E proof 5/10",
+          "status": "passed",
+          "maturity": "verified",
+          "source": "research/generated/verification/structural_e2e.json",
+          "message": "Verified by structural E2E artifact",
+          "live_status": "error"
+        },
+        {
+          "gate": "B",
+          "id": "B-STRUCT-PROOF-06",
+          "category": "structural_e2e",
+          "label": "Structural E2E proof 6/10",
+          "status": "passed",
+          "maturity": "verified",
+          "source": "research/generated/verification/structural_e2e.json",
+          "message": "Verified by structural E2E artifact",
+          "live_status": "error"
+        },
+        {
+          "gate": "B",
+          "id": "B-STRUCT-PROOF-07",
+          "category": "structural_e2e",
+          "label": "Structural E2E proof 7/10",
+          "status": "passed",
+          "maturity": "verified",
+          "source": "research/generated/verification/structural_e2e.json",
+          "message": "Verified by structural E2E artifact",
+          "live_status": "error"
+        },
+        {
+          "gate": "B",
+          "id": "B-STRUCT-PROOF-08",
+          "category": "structural_e2e",
+          "label": "Structural E2E proof 8/10",
+          "status": "passed",
+          "maturity": "verified",
+          "source": "research/generated/verification/structural_e2e.json",
+          "message": "Verified by structural E2E artifact",
+          "live_status": "error"
+        },
+        {
+          "gate": "B",
+          "id": "B-STRUCT-PROOF-09",
+          "category": "structural_e2e",
+          "label": "Structural E2E proof 9/10",
+          "status": "passed",
+          "maturity": "verified",
+          "source": "research/generated/verification/structural_e2e.json",
+          "message": "Verified by structural E2E artifact",
+          "live_status": "error"
+        },
+        {
+          "gate": "B",
+          "id": "B-STRUCT-PROOF-10",
+          "category": "structural_e2e",
+          "label": "Structural E2E proof 10/10",
+          "status": "passed",
+          "maturity": "verified",
+          "source": "research/generated/verification/structural_e2e.json",
+          "message": "Verified by structural E2E artifact",
+          "live_status": "error"
+        },
+        {
+          "gate": "B",
+          "id": "B-STRUCT-CANONICAL-E2E",
+          "category": "structural_e2e",
+          "label": "Complete canonical E2E (signal -> policy -> approval -> mutation -> journal)",
+          "status": "passed",
+          "maturity": "verified",
+          "source": "research/generated/verification/structural_e2e.json",
+          "message": "Verified by structural E2E artifact",
+          "live_status": "error"
+        },
+        {
+          "gate": "B",
+          "id": "B-HOOK-ERROR-VISIBILITY",
+          "category": "error_visibility",
+          "label": "Structured hook-error visibility",
+          "status": "passed",
+          "maturity": "verified",
+          "source": "research/generated/verification/structural_live_loop.json",
+          "message": "Verified by structural live loop artifact (tree digest matches)",
+          "evidence": {
+            "artifact": "research/generated/verification/structural_live_loop.json"
+          }
+        },
+        {
+          "gate": "B",
+          "id": "B-NO-SILENT-EXCEPTIONS",
+          "category": "error_visibility",
+          "label": "No silent scientific-path exceptions",
+          "status": "passed",
+          "maturity": "verified",
+          "source": "research/generated/verification/structural_live_loop.json",
+          "message": "Verified by structural live loop artifact (tree digest matches)",
+          "evidence": {
+            "artifact": "research/generated/verification/structural_live_loop.json"
+          }
+        },
+        {
+          "gate": "B",
+          "id": "B-RUNTIME-EXCEPTIONS-MANIFEST",
+          "category": "error_visibility",
+          "label": "Runtime exceptions enter experiment manifest",
+          "status": "passed",
+          "maturity": "verified",
+          "source": "research/generated/verification/determinism_infrastructure.json",
+          "message": "Verified by determinism infrastructure artifact (tree digest matches)",
+          "evidence": {
+            "artifact": "research/generated/verification/determinism_infrastructure.json"
+          }
+        },
+        {
+          "gate": "B",
+          "id": "B-INVALID-RUN-NOT-EVIDENCE",
+          "category": "error_visibility",
+          "label": "Invalid run cannot become evidence",
+          "status": "passed",
+          "maturity": "verified",
+          "source": "research/generated/verification/determinism_infrastructure.json",
+          "message": "Verified by determinism infrastructure artifact (tree digest matches)",
+          "evidence": {
+            "artifact": "research/generated/verification/determinism_infrastructure.json"
+          }
+        },
+        {
+          "gate": "B",
+          "id": "B-RESTORE-CONTINUE",
+          "category": "determinism",
+          "label": "Restore-and-continue identity (A/B/C)",
+          "status": "passed",
+          "maturity": "verified",
+          "source": "research/generated/verification/restore_determinism.json",
+          "message": "Verified by restore determinism artifact (tree digest matches)",
+          "evidence": {
+            "artifact": "research/generated/verification/restore_determinism.json"
+          }
+        },
+        {
+          "gate": "B",
+          "id": "B-STRUCTURAL-DETERMINISM",
+          "category": "determinism",
+          "label": "Structural determinism",
+          "status": "passed",
+          "maturity": "verified",
+          "source": "research/generated/verification/determinism_infrastructure.json",
+          "message": "Verified by determinism infrastructure artifact (tree digest matches)",
+          "evidence": {
+            "artifact": "research/generated/verification/determinism_infrastructure.json"
+          }
+        },
+        {
+          "gate": "B",
+          "id": "B-ITERATION-ORDER",
+          "category": "determinism",
+          "label": "Explicit iteration-order determinism",
+          "status": "passed",
+          "maturity": "verified",
+          "source": "research/generated/verification/determinism_infrastructure.json",
+          "message": "Verified by determinism infrastructure artifact (tree digest matches)",
+          "evidence": {
+            "artifact": "research/generated/verification/determinism_infrastructure.json"
+          }
+        },
+        {
+          "gate": "B",
+          "id": "B-RNG-STATE-PERSIST",
+          "category": "determinism",
+          "label": "Full RNG state persistence",
+          "status": "passed",
+          "maturity": "verified",
+          "source": "research/generated/verification/determinism_infrastructure.json",
+          "message": "Verified by determinism infrastructure artifact (tree digest matches)",
+          "evidence": {
+            "artifact": "research/generated/verification/determinism_infrastructure.json"
+          }
+        },
+        {
+          "gate": "B",
+          "id": "B-CANONICAL-STATE-DIGEST",
+          "category": "determinism",
+          "label": "Canonical full-state digest",
+          "status": "passed",
+          "maturity": "verified",
+          "source": "research/generated/verification/determinism_infrastructure.json",
+          "message": "Verified by determinism infrastructure artifact (tree digest matches)",
+          "evidence": {
+            "artifact": "research/generated/verification/determinism_infrastructure.json"
+          }
+        },
+        {
+          "gate": "B",
+          "id": "B-HOMEOSTASIS-LEARNING-PERSIST",
+          "category": "determinism",
+          "label": "Homeostasis + learning state persistence",
+          "status": "passed",
+          "maturity": "verified",
+          "source": "research/generated/verification/determinism_infrastructure.json",
+          "message": "Verified by determinism infrastructure artifact (tree digest matches)",
+          "evidence": {
+            "artifact": "research/generated/verification/determinism_infrastructure.json"
+          }
+        }
+      ]
+    },
+    "gate_c": {
+      "items": [
+        {
+          "gate": "C",
+          "id": "C-RQ-REGISTRY",
+          "category": "framework",
+          "label": "Research Questions registry",
+          "status": "passed",
+          "maturity": "implemented",
+          "source": "research/registry",
+          "message": "160 registered",
+          "evidence": {
+            "count": 160
+          }
+        },
+        {
+          "gate": "C",
+          "id": "C-HYPOTHESIS-REGISTRY",
+          "category": "framework",
+          "label": "Hypotheses registry",
+          "status": "passed",
+          "maturity": "implemented",
+          "source": "research/registry",
+          "message": "160 registered",
+          "evidence": {
+            "count": 160
+          }
+        },
+        {
+          "gate": "C",
+          "id": "C-CLAIM-REGISTRY",
+          "category": "framework",
+          "label": "Claims registry",
+          "status": "passed",
+          "maturity": "implemented",
+          "source": "research/registry",
+          "message": "12 registered",
+          "evidence": {
+            "count": 12
+          }
+        },
+        {
+          "gate": "C",
+          "id": "C-SOURCE-REGISTRY",
+          "category": "framework",
+          "label": "Literature source registry",
+          "status": "passed",
+          "maturity": "implemented",
+          "source": "research/registry",
+          "message": "86 registered",
+          "evidence": {
+            "count": 86
+          }
+        },
+        {
+          "gate": "C",
+          "id": "C-METHOD-REGISTRY",
+          "category": "framework",
+          "label": "Methods registry",
+          "status": "passed",
+          "maturity": "implemented",
+          "source": "research/registry",
+          "message": "13 registered",
+          "evidence": {
+            "count": 13
+          }
+        },
+        {
+          "gate": "C",
+          "id": "C-EXPERIMENT-RECORDER",
+          "category": "framework",
+          "label": "Experiment recorder framework",
+          "status": "passed",
+          "maturity": "implemented",
+          "source": "research/registry",
+          "message": "1 registered",
+          "evidence": {
+            "count": 1
+          }
+        },
+        {
+          "gate": "C",
+          "id": "C-RESEARCH-CATALOG",
+          "category": "framework",
+          "label": "Research Catalog (generated)",
+          "status": "passed",
+          "maturity": "implemented",
+          "source": "research/registry",
+          "message": "1 registered",
+          "evidence": {
+            "count": 1
+          }
+        },
+        {
+          "gate": "C",
+          "id": "C-EVIDENCE-MATRIX",
+          "category": "framework",
+          "label": "Evidence Matrix (generated)",
+          "status": "passed",
+          "maturity": "implemented",
+          "source": "research/registry",
+          "message": "1 registered",
+          "evidence": {
+            "count": 1
+          }
+        },
+        {
+          "gate": "C",
+          "id": "C-EXP-DET-REGISTERED",
+          "category": "experiment_registration",
+          "label": "EXP-DET-0001 registered",
+          "status": "passed",
+          "maturity": "implemented",
+          "source": "research/experiments",
+          "message": "Registered"
+        },
+        {
+          "gate": "C",
+          "id": "C-EXP-STOR-REGISTERED",
+          "category": "experiment_registration",
+          "label": "EXP-STOR-0001 registered",
+          "status": "passed",
+          "maturity": "implemented",
+          "source": "research/experiments",
+          "message": "Registered"
+        },
+        {
+          "gate": "C",
+          "id": "C-EXP-DET-EXECUTED",
+          "category": "scientific_execution",
+          "label": "EXP-DET-0001 executed",
+          "status": "passed",
+          "maturity": "implemented",
+          "source": "research/experiments/EXP-DET-0001/manifest.json",
+          "message": "Executed"
+        },
+        {
+          "gate": "C",
+          "id": "C-EXP-STOR-EXECUTED",
+          "category": "scientific_execution",
+          "label": "EXP-STOR-0001 executed",
+          "status": "passed",
+          "maturity": "implemented",
+          "source": "research/experiments/EXP-STOR-0001/manifest.json",
+          "message": "Executed"
+        },
+        {
+          "gate": "C",
+          "id": "C-FIRST-DATA",
+          "category": "scientific_evidence",
+          "label": "First DATA-* artifact produced",
+          "status": "passed",
+          "maturity": "evidenced",
+          "source": "research/generated",
+          "message": "Evidence produced",
+          "evidence": {
+            "artifact": "C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\research\\generated\\data\\DATA-2026-01.json"
+          }
+        },
+        {
+          "gate": "C",
+          "id": "C-FIRST-EVID",
+          "category": "scientific_evidence",
+          "label": "First EVID-* record produced",
+          "status": "passed",
+          "maturity": "evidenced",
+          "source": "research/generated",
+          "message": "Evidence produced",
+          "evidence": {
+            "artifact": "C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\research\\registry\\evidence\\EVID-2026-01.json"
+          }
+        },
+        {
+          "gate": "C",
+          "id": "C-FIRST-HYPOTHESIS-RESULT",
+          "category": "scientific_evidence",
+          "label": "First reproducibly supported/refuted hypothesis",
+          "status": "passed",
+          "maturity": "evidenced",
+          "source": "research/generated",
+          "message": "Evidence produced",
+          "evidence": {
+            "hypothesis_id": "H-SNN-003-A"
+          }
+        },
+        {
+          "gate": "C",
+          "id": "C-CATALOG-REBUILT",
+          "category": "scientific_evidence",
+          "label": "Research Catalog rebuilt from real evidence",
+          "status": "passed",
+          "maturity": "evidenced",
+          "source": "research/generated",
+          "message": "Evidence produced"
+        },
+        {
+          "gate": "C",
+          "id": "C-MATRIX-REBUILT",
+          "category": "scientific_evidence",
+          "label": "Evidence Matrix rebuilt from real evidence",
+          "status": "passed",
+          "maturity": "evidenced",
+          "source": "research/generated",
+          "message": "Evidence produced"
+        }
+      ]
+    },
+    "live_runtime": [
+      {
+        "key": "bridge",
+        "name": "OperatorBridge",
+        "live_status": "unavailable",
+        "message": "not configured"
+      },
+      {
+        "key": "controller",
+        "name": "RuntimeController",
+        "live_status": "unavailable",
+        "message": "missing"
+      },
+      {
+        "key": "runtime",
+        "name": "Runtime",
+        "live_status": "unavailable",
+        "message": "no controller"
+      },
+      {
+        "key": "structural",
+        "name": "Structural",
+        "live_status": "error",
+        "message": "config enabled but coordinator/plasticity missing"
+      },
+      {
+        "key": "structural_journal",
+        "name": "Structural Journal",
+        "live_status": "error",
+        "message": "config enabled but journal missing"
+      },
+      {
+        "key": "delta_storage",
+        "name": "Delta Storage",
+        "live_status": "active",
+        "message": "AsyncStorageSession active"
+      },
+      {
+        "key": "research_source",
+        "name": "Research Source",
+        "live_status": "active",
+        "message": "B5D-SEF registry available"
+      }
+    ]
+  },
+  "ci_status": {
+    "status": "unknown",
+    "source": "not_reported"
+  },
+  "release_readiness": {
+    "ready": false,
+    "overall": "not_ready",
+    "scientific_gate": "pending",
+    "ci_status": "unknown",
+    "blockers": [
+      "scientific_gate is pending",
+      "ci_status is unknown"
+    ]
+  },
+  "source_freeze": {
+    "expected_tree_digest": "4b39f6825563393a6f0e0d66367f7d4c3efddbc4c0256b273306a7dc7c0e929e",
+    "current_tree_digest": "4b39f6825563393a6f0e0d66367f7d4c3efddbc4c0256b273306a7dc7c0e929e",
+    "tested_commit": "eda03097828468b0625fa89a4d4b9215751df3d2",
+    "current_commit": "eda03097828468b0625fa89a4d4b9215751df3d2",
+    "dirty_relevant_paths": [],
+    "untracked_relevant_paths": [],
+    "mismatching_files": [],
+    "stale_reason": null,
+    "platform": "Windows-11-10.0.26300-SP0",
+    "line_ending_normalization_mode": "git-text-crlf-to-lf;binary-byte-exact"
+  },
+  "local_verification": {
+    "classification": "local_source_bound_qa_not_ci_or_release",
+    "status": "local_verified",
+    "reason": "Local source-bound node receipt; no hosted CI",
+    "tested_commit": "eda03097828468b0625fa89a4d4b9215751df3d2",
+    "current_tree_matches": true,
+    "passed": 3062,
+    "skipped": 75,
+    "required_nodes_passed": 110,
+    "required_nodes_total": 110,
+    "local_gate_a_criteria_passed": 22,
+    "local_gate_a_criteria_total": 22,
+    "hosted_ci_verified_by_local_receipt": false
+  },
+  "overall": "pending",
+  "gate_a": {
+    "items": [
+      {
+        "gate": "A",
+        "id": "A-PROCESS",
+        "category": "technical_integration",
+        "label": "One application process",
+        "status": "pending",
+        "maturity": "integrated",
+        "source": "verified_baseline",
+        "message": "No valid source-bound per-node receipt",
+        "evidence": {
+          "test_ids": [
+            "tests/test_brain5d_launcher.py",
+            "tests/test_dashboard_single_instance.py"
+          ],
+          "required_node_ids": [
+            "tests/test_brain5d_launcher.py::test_launcher_forwards_integrated_dashboard_bind_arguments",
+            "tests/test_brain5d_launcher.py::test_launcher_detects_live_pid_and_occupied_port",
+            "tests/test_brain5d_launcher.py::test_dashboard_access_urls_separate_bind_local_and_lan_addresses",
+            "tests/test_brain5d_launcher.py::test_parse_listening_pid_from_windows_netstat_output",
+            "tests/test_brain5d_launcher.py::test_parse_localized_windows_netstat_listener_state",
+            "tests/test_brain5d_launcher.py::test_launcher_starts_exactly_one_process",
+            "tests/test_dashboard_single_instance.py::test_debug_bridge_reports_bridge_and_controller_present",
+            "tests/test_dashboard_single_instance.py::test_debug_bridge_reports_absent_without_bridge",
+            "tests/test_dashboard_single_instance.py::test_bridge_identity_stable_across_requests",
+            "tests/test_dashboard_single_instance.py::test_structural_status_never_reports_bridge_missing_when_attached",
+            "tests/test_dashboard_single_instance.py::test_structural_status_reports_missing_when_no_bridge",
+            "tests/test_dashboard_single_instance.py::test_unknown_api_paths_return_json_404_not_index_html",
+            "tests/test_dashboard_single_instance.py::test_unknown_api_subpath_under_structural_returns_json_404",
+            "tests/test_dashboard_single_instance.py::test_only_one_listener_owns_bound_port",
+            "tests/test_dashboard_single_instance.py::test_bridge_object_identity_matches_server_attachment"
+          ],
+          "node_outcomes": {
+            "tests/test_brain5d_launcher.py::test_launcher_forwards_integrated_dashboard_bind_arguments": "missing",
+            "tests/test_brain5d_launcher.py::test_launcher_detects_live_pid_and_occupied_port": "missing",
+            "tests/test_brain5d_launcher.py::test_dashboard_access_urls_separate_bind_local_and_lan_addresses": "missing",
+            "tests/test_brain5d_launcher.py::test_parse_listening_pid_from_windows_netstat_output": "missing",
+            "tests/test_brain5d_launcher.py::test_parse_localized_windows_netstat_listener_state": "missing",
+            "tests/test_brain5d_launcher.py::test_launcher_starts_exactly_one_process": "missing",
+            "tests/test_dashboard_single_instance.py::test_debug_bridge_reports_bridge_and_controller_present": "missing",
+            "tests/test_dashboard_single_instance.py::test_debug_bridge_reports_absent_without_bridge": "missing",
+            "tests/test_dashboard_single_instance.py::test_bridge_identity_stable_across_requests": "missing",
+            "tests/test_dashboard_single_instance.py::test_structural_status_never_reports_bridge_missing_when_attached": "missing",
+            "tests/test_dashboard_single_instance.py::test_structural_status_reports_missing_when_no_bridge": "missing",
+            "tests/test_dashboard_single_instance.py::test_unknown_api_paths_return_json_404_not_index_html": "missing",
+            "tests/test_dashboard_single_instance.py::test_unknown_api_subpath_under_structural_returns_json_404": "missing",
+            "tests/test_dashboard_single_instance.py::test_only_one_listener_owns_bound_port": "missing",
+            "tests/test_dashboard_single_instance.py::test_bridge_object_identity_matches_server_attachment": "missing"
+          },
+          "receipt_state": "pending"
+        }
+      },
+      {
+        "gate": "A",
+        "id": "A-CONTROLLER",
+        "category": "technical_integration",
+        "label": "One canonical RuntimeController",
+        "status": "pending",
+        "maturity": "integrated",
+        "source": "verified_baseline",
+        "message": "No valid source-bound per-node receipt",
+        "evidence": {
+          "test_ids": [
+            "tests/test_runtime_controller_alpha4.py",
+            "tests/test_dashboard_control_api.py"
+          ],
+          "required_node_ids": [
+            "tests/test_runtime_controller_alpha4.py::test_operator_can_run_exact_ticks",
+            "tests/test_runtime_controller_alpha4.py::test_alpha5_runtime_aliases_preserve_bounded_execution",
+            "tests/test_runtime_controller_alpha4.py::test_runtime_clock_reports_target_and_realtime_ratio",
+            "tests/test_runtime_controller_alpha4.py::test_runtime_clock_none_is_unlimited_max_mode",
+            "tests/test_runtime_controller_alpha4.py::test_runtime_profile_exposes_all_full_stack_phase_slots",
+            "tests/test_runtime_controller_alpha4.py::test_native_batch_preserves_per_tick_homeostasis_and_hook_order[False-False]",
+            "tests/test_runtime_controller_alpha4.py::test_native_batch_preserves_per_tick_homeostasis_and_hook_order[True-False]",
+            "tests/test_runtime_controller_alpha4.py::test_native_batch_preserves_per_tick_homeostasis_and_hook_order[False-True]",
+            "tests/test_runtime_controller_alpha4.py::test_native_batch_preserves_per_tick_homeostasis_and_hook_order[True-True]",
+            "tests/test_runtime_controller_alpha4.py::test_native_boundary_preserves_real_network_results_hooks_and_homeostasis",
+            "tests/test_runtime_controller_alpha4.py::test_native_boundary_rejects_inconsistent_step_and_batch",
+            "tests/test_runtime_controller_alpha4.py::test_native_boundary_uses_network_replaced_by_runtime_restore",
+            "tests/test_dashboard_control_api.py::TestCanonicalContract::test_run_ticks_command",
+            "tests/test_dashboard_control_api.py::TestCanonicalContract::test_step_command",
+            "tests/test_dashboard_control_api.py::TestCanonicalContract::test_pause_command",
+            "tests/test_dashboard_control_api.py::TestCanonicalContract::test_stop_command",
+            "tests/test_dashboard_control_api.py::TestCanonicalContract::test_snapshot_command",
+            "tests/test_dashboard_control_api.py::TestCanonicalContract::test_start_command",
+            "tests/test_dashboard_control_api.py::TestCanonicalContract::test_resume_command",
+            "tests/test_dashboard_control_api.py::TestCanonicalContract::test_configure_command",
+            "tests/test_dashboard_control_api.py::TestCanonicalContract::test_single_step_command",
+            "tests/test_dashboard_control_api.py::TestLegacyContract::test_legacy_step_action",
+            "tests/test_dashboard_control_api.py::TestLegacyContract::test_legacy_run_ticks_action",
+            "tests/test_dashboard_control_api.py::TestLegacyContract::test_legacy_pause_action",
+            "tests/test_dashboard_control_api.py::TestLegacyContract::test_legacy_stop_action",
+            "tests/test_dashboard_control_api.py::TestValidation::test_missing_command_returns_400",
+            "tests/test_dashboard_control_api.py::TestValidation::test_unknown_command_returns_400",
+            "tests/test_dashboard_control_api.py::TestValidation::test_non_dict_body_returns_400",
+            "tests/test_dashboard_control_api.py::TestValidation::test_invalid_ticks_type_returns_400",
+            "tests/test_dashboard_control_api.py::TestValidation::test_unsupported_content_type_returns_415",
+            "tests/test_dashboard_control_api.py::TestControlStatus::test_get_control_status_returns_200",
+            "tests/test_dashboard_control_api.py::TestUnknownApiRoutes::test_unknown_get_route_returns_json_404",
+            "tests/test_dashboard_control_api.py::TestUnknownApiRoutes::test_unknown_post_route_returns_json_404"
+          ],
+          "node_outcomes": {
+            "tests/test_runtime_controller_alpha4.py::test_operator_can_run_exact_ticks": "missing",
+            "tests/test_runtime_controller_alpha4.py::test_alpha5_runtime_aliases_preserve_bounded_execution": "missing",
+            "tests/test_runtime_controller_alpha4.py::test_runtime_clock_reports_target_and_realtime_ratio": "missing",
+            "tests/test_runtime_controller_alpha4.py::test_runtime_clock_none_is_unlimited_max_mode": "missing",
+            "tests/test_runtime_controller_alpha4.py::test_runtime_profile_exposes_all_full_stack_phase_slots": "missing",
+            "tests/test_runtime_controller_alpha4.py::test_native_batch_preserves_per_tick_homeostasis_and_hook_order[False-False]": "missing",
+            "tests/test_runtime_controller_alpha4.py::test_native_batch_preserves_per_tick_homeostasis_and_hook_order[True-False]": "missing",
+            "tests/test_runtime_controller_alpha4.py::test_native_batch_preserves_per_tick_homeostasis_and_hook_order[False-True]": "missing",
+            "tests/test_runtime_controller_alpha4.py::test_native_batch_preserves_per_tick_homeostasis_and_hook_order[True-True]": "missing",
+            "tests/test_runtime_controller_alpha4.py::test_native_boundary_preserves_real_network_results_hooks_and_homeostasis": "missing",
+            "tests/test_runtime_controller_alpha4.py::test_native_boundary_rejects_inconsistent_step_and_batch": "missing",
+            "tests/test_runtime_controller_alpha4.py::test_native_boundary_uses_network_replaced_by_runtime_restore": "missing",
+            "tests/test_dashboard_control_api.py::TestCanonicalContract::test_run_ticks_command": "missing",
+            "tests/test_dashboard_control_api.py::TestCanonicalContract::test_step_command": "missing",
+            "tests/test_dashboard_control_api.py::TestCanonicalContract::test_pause_command": "missing",
+            "tests/test_dashboard_control_api.py::TestCanonicalContract::test_stop_command": "missing",
+            "tests/test_dashboard_control_api.py::TestCanonicalContract::test_snapshot_command": "missing",
+            "tests/test_dashboard_control_api.py::TestCanonicalContract::test_start_command": "missing",
+            "tests/test_dashboard_control_api.py::TestCanonicalContract::test_resume_command": "missing",
+            "tests/test_dashboard_control_api.py::TestCanonicalContract::test_configure_command": "missing",
+            "tests/test_dashboard_control_api.py::TestCanonicalContract::test_single_step_command": "missing",
+            "tests/test_dashboard_control_api.py::TestLegacyContract::test_legacy_step_action": "missing",
+            "tests/test_dashboard_control_api.py::TestLegacyContract::test_legacy_run_ticks_action": "missing",
+            "tests/test_dashboard_control_api.py::TestLegacyContract::test_legacy_pause_action": "missing",
+            "tests/test_dashboard_control_api.py::TestLegacyContract::test_legacy_stop_action": "missing",
+            "tests/test_dashboard_control_api.py::TestValidation::test_missing_command_returns_400": "missing",
+            "tests/test_dashboard_control_api.py::TestValidation::test_unknown_command_returns_400": "missing",
+            "tests/test_dashboard_control_api.py::TestValidation::test_non_dict_body_returns_400": "missing",
+            "tests/test_dashboard_control_api.py::TestValidation::test_invalid_ticks_type_returns_400": "missing",
+            "tests/test_dashboard_control_api.py::TestValidation::test_unsupported_content_type_returns_415": "missing",
+            "tests/test_dashboard_control_api.py::TestControlStatus::test_get_control_status_returns_200": "missing",
+            "tests/test_dashboard_control_api.py::TestUnknownApiRoutes::test_unknown_get_route_returns_json_404": "missing",
+            "tests/test_dashboard_control_api.py::TestUnknownApiRoutes::test_unknown_post_route_returns_json_404": "missing"
+          },
+          "receipt_state": "pending"
+        }
+      },
+      {
+        "gate": "A",
+        "id": "A-CLOCK",
+        "category": "technical_integration",
+        "label": "RuntimeController sole simulation-clock owner",
+        "status": "pending",
+        "maturity": "integrated",
+        "source": "verified_baseline",
+        "message": "No valid source-bound per-node receipt",
+        "evidence": {
+          "test_ids": [
+            "tests/test_runtime_controller_alpha4.py"
+          ],
+          "required_node_ids": [
+            "tests/test_runtime_controller_alpha4.py::test_operator_can_run_exact_ticks",
+            "tests/test_runtime_controller_alpha4.py::test_alpha5_runtime_aliases_preserve_bounded_execution",
+            "tests/test_runtime_controller_alpha4.py::test_runtime_clock_reports_target_and_realtime_ratio",
+            "tests/test_runtime_controller_alpha4.py::test_runtime_clock_none_is_unlimited_max_mode",
+            "tests/test_runtime_controller_alpha4.py::test_runtime_profile_exposes_all_full_stack_phase_slots",
+            "tests/test_runtime_controller_alpha4.py::test_native_batch_preserves_per_tick_homeostasis_and_hook_order[False-False]",
+            "tests/test_runtime_controller_alpha4.py::test_native_batch_preserves_per_tick_homeostasis_and_hook_order[True-False]",
+            "tests/test_runtime_controller_alpha4.py::test_native_batch_preserves_per_tick_homeostasis_and_hook_order[False-True]",
+            "tests/test_runtime_controller_alpha4.py::test_native_batch_preserves_per_tick_homeostasis_and_hook_order[True-True]",
+            "tests/test_runtime_controller_alpha4.py::test_native_boundary_preserves_real_network_results_hooks_and_homeostasis",
+            "tests/test_runtime_controller_alpha4.py::test_native_boundary_rejects_inconsistent_step_and_batch",
+            "tests/test_runtime_controller_alpha4.py::test_native_boundary_uses_network_replaced_by_runtime_restore"
+          ],
+          "node_outcomes": {
+            "tests/test_runtime_controller_alpha4.py::test_operator_can_run_exact_ticks": "missing",
+            "tests/test_runtime_controller_alpha4.py::test_alpha5_runtime_aliases_preserve_bounded_execution": "missing",
+            "tests/test_runtime_controller_alpha4.py::test_runtime_clock_reports_target_and_realtime_ratio": "missing",
+            "tests/test_runtime_controller_alpha4.py::test_runtime_clock_none_is_unlimited_max_mode": "missing",
+            "tests/test_runtime_controller_alpha4.py::test_runtime_profile_exposes_all_full_stack_phase_slots": "missing",
+            "tests/test_runtime_controller_alpha4.py::test_native_batch_preserves_per_tick_homeostasis_and_hook_order[False-False]": "missing",
+            "tests/test_runtime_controller_alpha4.py::test_native_batch_preserves_per_tick_homeostasis_and_hook_order[True-False]": "missing",
+            "tests/test_runtime_controller_alpha4.py::test_native_batch_preserves_per_tick_homeostasis_and_hook_order[False-True]": "missing",
+            "tests/test_runtime_controller_alpha4.py::test_native_batch_preserves_per_tick_homeostasis_and_hook_order[True-True]": "missing",
+            "tests/test_runtime_controller_alpha4.py::test_native_boundary_preserves_real_network_results_hooks_and_homeostasis": "missing",
+            "tests/test_runtime_controller_alpha4.py::test_native_boundary_rejects_inconsistent_step_and_batch": "missing",
+            "tests/test_runtime_controller_alpha4.py::test_native_boundary_uses_network_replaced_by_runtime_restore": "missing"
+          },
+          "receipt_state": "pending"
+        }
+      },
+      {
+        "gate": "A",
+        "id": "A-SIMPLE-REMOVED",
+        "category": "technical_integration",
+        "label": "SimpleController removed",
+        "status": "pending",
+        "maturity": "integrated",
+        "source": "verified_baseline",
+        "message": "No valid source-bound per-node receipt",
+        "evidence": {
+          "test_ids": [
+            "tests/test_dashboard_control_service.py"
+          ],
+          "required_node_ids": [
+            "tests/test_dashboard_control_service.py::test_control_service_rejects_invalid_action",
+            "tests/test_dashboard_control_service.py::test_control_service_steps_runtime"
+          ],
+          "node_outcomes": {
+            "tests/test_dashboard_control_service.py::test_control_service_rejects_invalid_action": "missing",
+            "tests/test_dashboard_control_service.py::test_control_service_steps_runtime": "missing"
+          },
+          "receipt_state": "pending"
+        }
+      },
+      {
+        "gate": "A",
+        "id": "A-IDLE-START",
+        "category": "technical_integration",
+        "label": "Starts IDLE",
+        "status": "pending",
+        "maturity": "integrated",
+        "source": "verified_baseline",
+        "message": "No valid source-bound per-node receipt",
+        "evidence": {
+          "test_ids": [
+            "tests/test_runtime_controller_alpha4.py"
+          ],
+          "required_node_ids": [
+            "tests/test_runtime_controller_alpha4.py::test_operator_can_run_exact_ticks",
+            "tests/test_runtime_controller_alpha4.py::test_alpha5_runtime_aliases_preserve_bounded_execution",
+            "tests/test_runtime_controller_alpha4.py::test_runtime_clock_reports_target_and_realtime_ratio",
+            "tests/test_runtime_controller_alpha4.py::test_runtime_clock_none_is_unlimited_max_mode",
+            "tests/test_runtime_controller_alpha4.py::test_runtime_profile_exposes_all_full_stack_phase_slots",
+            "tests/test_runtime_controller_alpha4.py::test_native_batch_preserves_per_tick_homeostasis_and_hook_order[False-False]",
+            "tests/test_runtime_controller_alpha4.py::test_native_batch_preserves_per_tick_homeostasis_and_hook_order[True-False]",
+            "tests/test_runtime_controller_alpha4.py::test_native_batch_preserves_per_tick_homeostasis_and_hook_order[False-True]",
+            "tests/test_runtime_controller_alpha4.py::test_native_batch_preserves_per_tick_homeostasis_and_hook_order[True-True]",
+            "tests/test_runtime_controller_alpha4.py::test_native_boundary_preserves_real_network_results_hooks_and_homeostasis",
+            "tests/test_runtime_controller_alpha4.py::test_native_boundary_rejects_inconsistent_step_and_batch",
+            "tests/test_runtime_controller_alpha4.py::test_native_boundary_uses_network_replaced_by_runtime_restore"
+          ],
+          "node_outcomes": {
+            "tests/test_runtime_controller_alpha4.py::test_operator_can_run_exact_ticks": "missing",
+            "tests/test_runtime_controller_alpha4.py::test_alpha5_runtime_aliases_preserve_bounded_execution": "missing",
+            "tests/test_runtime_controller_alpha4.py::test_runtime_clock_reports_target_and_realtime_ratio": "missing",
+            "tests/test_runtime_controller_alpha4.py::test_runtime_clock_none_is_unlimited_max_mode": "missing",
+            "tests/test_runtime_controller_alpha4.py::test_runtime_profile_exposes_all_full_stack_phase_slots": "missing",
+            "tests/test_runtime_controller_alpha4.py::test_native_batch_preserves_per_tick_homeostasis_and_hook_order[False-False]": "missing",
+            "tests/test_runtime_controller_alpha4.py::test_native_batch_preserves_per_tick_homeostasis_and_hook_order[True-False]": "missing",
+            "tests/test_runtime_controller_alpha4.py::test_native_batch_preserves_per_tick_homeostasis_and_hook_order[False-True]": "missing",
+            "tests/test_runtime_controller_alpha4.py::test_native_batch_preserves_per_tick_homeostasis_and_hook_order[True-True]": "missing",
+            "tests/test_runtime_controller_alpha4.py::test_native_boundary_preserves_real_network_results_hooks_and_homeostasis": "missing",
+            "tests/test_runtime_controller_alpha4.py::test_native_boundary_rejects_inconsistent_step_and_batch": "missing",
+            "tests/test_runtime_controller_alpha4.py::test_native_boundary_uses_network_replaced_by_runtime_restore": "missing"
+          },
+          "receipt_state": "pending"
+        }
+      },
+      {
+        "gate": "A",
+        "id": "A-NO-AUTO-TICKS",
+        "category": "technical_integration",
+        "label": "No automatic 1000-tick execution",
+        "status": "pending",
+        "maturity": "integrated",
+        "source": "verified_baseline",
+        "message": "No valid source-bound per-node receipt",
+        "evidence": {
+          "test_ids": [
+            "tests/test_runtime_controller_alpha4.py"
+          ],
+          "required_node_ids": [
+            "tests/test_runtime_controller_alpha4.py::test_operator_can_run_exact_ticks",
+            "tests/test_runtime_controller_alpha4.py::test_alpha5_runtime_aliases_preserve_bounded_execution",
+            "tests/test_runtime_controller_alpha4.py::test_runtime_clock_reports_target_and_realtime_ratio",
+            "tests/test_runtime_controller_alpha4.py::test_runtime_clock_none_is_unlimited_max_mode",
+            "tests/test_runtime_controller_alpha4.py::test_runtime_profile_exposes_all_full_stack_phase_slots",
+            "tests/test_runtime_controller_alpha4.py::test_native_batch_preserves_per_tick_homeostasis_and_hook_order[False-False]",
+            "tests/test_runtime_controller_alpha4.py::test_native_batch_preserves_per_tick_homeostasis_and_hook_order[True-False]",
+            "tests/test_runtime_controller_alpha4.py::test_native_batch_preserves_per_tick_homeostasis_and_hook_order[False-True]",
+            "tests/test_runtime_controller_alpha4.py::test_native_batch_preserves_per_tick_homeostasis_and_hook_order[True-True]",
+            "tests/test_runtime_controller_alpha4.py::test_native_boundary_preserves_real_network_results_hooks_and_homeostasis",
+            "tests/test_runtime_controller_alpha4.py::test_native_boundary_rejects_inconsistent_step_and_batch",
+            "tests/test_runtime_controller_alpha4.py::test_native_boundary_uses_network_replaced_by_runtime_restore"
+          ],
+          "node_outcomes": {
+            "tests/test_runtime_controller_alpha4.py::test_operator_can_run_exact_ticks": "missing",
+            "tests/test_runtime_controller_alpha4.py::test_alpha5_runtime_aliases_preserve_bounded_execution": "missing",
+            "tests/test_runtime_controller_alpha4.py::test_runtime_clock_reports_target_and_realtime_ratio": "missing",
+            "tests/test_runtime_controller_alpha4.py::test_runtime_clock_none_is_unlimited_max_mode": "missing",
+            "tests/test_runtime_controller_alpha4.py::test_runtime_profile_exposes_all_full_stack_phase_slots": "missing",
+            "tests/test_runtime_controller_alpha4.py::test_native_batch_preserves_per_tick_homeostasis_and_hook_order[False-False]": "missing",
+            "tests/test_runtime_controller_alpha4.py::test_native_batch_preserves_per_tick_homeostasis_and_hook_order[True-False]": "missing",
+            "tests/test_runtime_controller_alpha4.py::test_native_batch_preserves_per_tick_homeostasis_and_hook_order[False-True]": "missing",
+            "tests/test_runtime_controller_alpha4.py::test_native_batch_preserves_per_tick_homeostasis_and_hook_order[True-True]": "missing",
+            "tests/test_runtime_controller_alpha4.py::test_native_boundary_preserves_real_network_results_hooks_and_homeostasis": "missing",
+            "tests/test_runtime_controller_alpha4.py::test_native_boundary_rejects_inconsistent_step_and_batch": "missing",
+            "tests/test_runtime_controller_alpha4.py::test_native_boundary_uses_network_replaced_by_runtime_restore": "missing"
+          },
+          "receipt_state": "pending"
+        }
+      },
+      {
+        "gate": "A",
+        "id": "A-CONTROL-API",
+        "category": "technical_integration",
+        "label": "Canonical /api/control",
+        "status": "pending",
+        "maturity": "integrated",
+        "source": "verified_baseline",
+        "message": "No valid source-bound per-node receipt",
+        "evidence": {
+          "test_ids": [
+            "tests/test_dashboard_control_api.py"
+          ],
+          "required_node_ids": [
+            "tests/test_dashboard_control_api.py::TestCanonicalContract::test_run_ticks_command",
+            "tests/test_dashboard_control_api.py::TestCanonicalContract::test_step_command",
+            "tests/test_dashboard_control_api.py::TestCanonicalContract::test_pause_command",
+            "tests/test_dashboard_control_api.py::TestCanonicalContract::test_stop_command",
+            "tests/test_dashboard_control_api.py::TestCanonicalContract::test_snapshot_command",
+            "tests/test_dashboard_control_api.py::TestCanonicalContract::test_start_command",
+            "tests/test_dashboard_control_api.py::TestCanonicalContract::test_resume_command",
+            "tests/test_dashboard_control_api.py::TestCanonicalContract::test_configure_command",
+            "tests/test_dashboard_control_api.py::TestCanonicalContract::test_single_step_command",
+            "tests/test_dashboard_control_api.py::TestLegacyContract::test_legacy_step_action",
+            "tests/test_dashboard_control_api.py::TestLegacyContract::test_legacy_run_ticks_action",
+            "tests/test_dashboard_control_api.py::TestLegacyContract::test_legacy_pause_action",
+            "tests/test_dashboard_control_api.py::TestLegacyContract::test_legacy_stop_action",
+            "tests/test_dashboard_control_api.py::TestValidation::test_missing_command_returns_400",
+            "tests/test_dashboard_control_api.py::TestValidation::test_unknown_command_returns_400",
+            "tests/test_dashboard_control_api.py::TestValidation::test_non_dict_body_returns_400",
+            "tests/test_dashboard_control_api.py::TestValidation::test_invalid_ticks_type_returns_400",
+            "tests/test_dashboard_control_api.py::TestValidation::test_unsupported_content_type_returns_415",
+            "tests/test_dashboard_control_api.py::TestControlStatus::test_get_control_status_returns_200",
+            "tests/test_dashboard_control_api.py::TestUnknownApiRoutes::test_unknown_get_route_returns_json_404",
+            "tests/test_dashboard_control_api.py::TestUnknownApiRoutes::test_unknown_post_route_returns_json_404"
+          ],
+          "node_outcomes": {
+            "tests/test_dashboard_control_api.py::TestCanonicalContract::test_run_ticks_command": "missing",
+            "tests/test_dashboard_control_api.py::TestCanonicalContract::test_step_command": "missing",
+            "tests/test_dashboard_control_api.py::TestCanonicalContract::test_pause_command": "missing",
+            "tests/test_dashboard_control_api.py::TestCanonicalContract::test_stop_command": "missing",
+            "tests/test_dashboard_control_api.py::TestCanonicalContract::test_snapshot_command": "missing",
+            "tests/test_dashboard_control_api.py::TestCanonicalContract::test_start_command": "missing",
+            "tests/test_dashboard_control_api.py::TestCanonicalContract::test_resume_command": "missing",
+            "tests/test_dashboard_control_api.py::TestCanonicalContract::test_configure_command": "missing",
+            "tests/test_dashboard_control_api.py::TestCanonicalContract::test_single_step_command": "missing",
+            "tests/test_dashboard_control_api.py::TestLegacyContract::test_legacy_step_action": "missing",
+            "tests/test_dashboard_control_api.py::TestLegacyContract::test_legacy_run_ticks_action": "missing",
+            "tests/test_dashboard_control_api.py::TestLegacyContract::test_legacy_pause_action": "missing",
+            "tests/test_dashboard_control_api.py::TestLegacyContract::test_legacy_stop_action": "missing",
+            "tests/test_dashboard_control_api.py::TestValidation::test_missing_command_returns_400": "missing",
+            "tests/test_dashboard_control_api.py::TestValidation::test_unknown_command_returns_400": "missing",
+            "tests/test_dashboard_control_api.py::TestValidation::test_non_dict_body_returns_400": "missing",
+            "tests/test_dashboard_control_api.py::TestValidation::test_invalid_ticks_type_returns_400": "missing",
+            "tests/test_dashboard_control_api.py::TestValidation::test_unsupported_content_type_returns_415": "missing",
+            "tests/test_dashboard_control_api.py::TestControlStatus::test_get_control_status_returns_200": "missing",
+            "tests/test_dashboard_control_api.py::TestUnknownApiRoutes::test_unknown_get_route_returns_json_404": "missing",
+            "tests/test_dashboard_control_api.py::TestUnknownApiRoutes::test_unknown_post_route_returns_json_404": "missing"
+          },
+          "receipt_state": "pending"
+        }
+      },
+      {
+        "gate": "A",
+        "id": "A-NO-DUPLICATE-FRONTEND",
+        "category": "technical_integration",
+        "label": "No duplicate frontend lifecycle commands",
+        "status": "pending",
+        "maturity": "integrated",
+        "source": "verified_baseline",
+        "message": "No valid source-bound per-node receipt",
+        "evidence": {
+          "test_ids": [
+            "tests/test_dashboard_single_instance.py"
+          ],
+          "required_node_ids": [
+            "tests/test_dashboard_single_instance.py::test_debug_bridge_reports_bridge_and_controller_present",
+            "tests/test_dashboard_single_instance.py::test_debug_bridge_reports_absent_without_bridge",
+            "tests/test_dashboard_single_instance.py::test_bridge_identity_stable_across_requests",
+            "tests/test_dashboard_single_instance.py::test_structural_status_never_reports_bridge_missing_when_attached",
+            "tests/test_dashboard_single_instance.py::test_structural_status_reports_missing_when_no_bridge",
+            "tests/test_dashboard_single_instance.py::test_unknown_api_paths_return_json_404_not_index_html",
+            "tests/test_dashboard_single_instance.py::test_unknown_api_subpath_under_structural_returns_json_404",
+            "tests/test_dashboard_single_instance.py::test_only_one_listener_owns_bound_port",
+            "tests/test_dashboard_single_instance.py::test_bridge_object_identity_matches_server_attachment"
+          ],
+          "node_outcomes": {
+            "tests/test_dashboard_single_instance.py::test_debug_bridge_reports_bridge_and_controller_present": "missing",
+            "tests/test_dashboard_single_instance.py::test_debug_bridge_reports_absent_without_bridge": "missing",
+            "tests/test_dashboard_single_instance.py::test_bridge_identity_stable_across_requests": "missing",
+            "tests/test_dashboard_single_instance.py::test_structural_status_never_reports_bridge_missing_when_attached": "missing",
+            "tests/test_dashboard_single_instance.py::test_structural_status_reports_missing_when_no_bridge": "missing",
+            "tests/test_dashboard_single_instance.py::test_unknown_api_paths_return_json_404_not_index_html": "missing",
+            "tests/test_dashboard_single_instance.py::test_unknown_api_subpath_under_structural_returns_json_404": "missing",
+            "tests/test_dashboard_single_instance.py::test_only_one_listener_owns_bound_port": "missing",
+            "tests/test_dashboard_single_instance.py::test_bridge_object_identity_matches_server_attachment": "missing"
+          },
+          "receipt_state": "pending"
+        }
+      },
+      {
+        "gate": "A",
+        "id": "A-TICK0",
+        "category": "technical_integration",
+        "label": "Real Tick-0 state",
+        "status": "pending",
+        "maturity": "integrated",
+        "source": "verified_baseline",
+        "message": "No valid source-bound per-node receipt",
+        "evidence": {
+          "test_ids": [
+            "tests/test_dashboard_completion.py"
+          ],
+          "required_node_ids": [
+            "tests/test_dashboard_completion.py::test_evidence_scope_digest_ignores_unrelated_dashboard_file",
+            "tests/test_dashboard_completion.py::test_scoped_artifact_digest_is_preferred_and_legacy_fallback_remains",
+            "tests/test_dashboard_completion.py::test_tick0_dashboard_shows_real_network_size",
+            "tests/test_dashboard_completion.py::test_null_storage_metrics_serialize_as_none",
+            "tests/test_dashboard_completion.py::test_measured_zero_storage_serializes_as_zero",
+            "tests/test_dashboard_completion.py::test_disabled_homeostasis_serializes_enabled_false",
+            "tests/test_dashboard_completion.py::test_integration_status_reports_disabled_for_structural_when_not_configured",
+            "tests/test_dashboard_completion.py::test_canonical_command_run_ticks_advances_exactly_n_ticks",
+            "tests/test_dashboard_completion.py::test_canonical_command_step_advances_exactly_one_tick",
+            "tests/test_dashboard_completion.py::test_runtime_clock_can_be_configured_through_control_service",
+            "tests/test_dashboard_completion.py::test_legacy_action_still_accepted_for_compat",
+            "tests/test_dashboard_completion.py::test_structural_status_unconfigured_when_no_coordinator",
+            "tests/test_dashboard_completion.py::test_network_summary_returns_real_counts",
+            "tests/test_dashboard_completion.py::test_neuron_inspector_returns_real_5d_coordinates",
+            "tests/test_dashboard_completion.py::test_neuron_inspector_pagination_consistent",
+            "tests/test_dashboard_completion.py::test_synapse_inspector_returns_real_weights_and_delays",
+            "tests/test_dashboard_completion.py::test_projection_endpoint_contains_real_5d_coordinates",
+            "tests/test_dashboard_completion.py::test_integration_status_reads_test_baseline",
+            "tests/test_dashboard_completion.py::test_stale_tested_commit_detection",
+            "tests/test_dashboard_completion.py::test_tree_digest_match_reports_passed",
+            "tests/test_dashboard_completion.py::test_unknown_api_route_returns_json_error_not_spa",
+            "tests/test_dashboard_completion.py::test_network_inspector_provenance_is_live",
+            "tests/test_dashboard_completion.py::test_no_demo_heatmap_source_class_in_inspector_module",
+            "tests/test_dashboard_completion.py::test_serve_dashboard_does_not_create_demo_heatmap"
+          ],
+          "node_outcomes": {
+            "tests/test_dashboard_completion.py::test_evidence_scope_digest_ignores_unrelated_dashboard_file": "missing",
+            "tests/test_dashboard_completion.py::test_scoped_artifact_digest_is_preferred_and_legacy_fallback_remains": "missing",
+            "tests/test_dashboard_completion.py::test_tick0_dashboard_shows_real_network_size": "missing",
+            "tests/test_dashboard_completion.py::test_null_storage_metrics_serialize_as_none": "missing",
+            "tests/test_dashboard_completion.py::test_measured_zero_storage_serializes_as_zero": "missing",
+            "tests/test_dashboard_completion.py::test_disabled_homeostasis_serializes_enabled_false": "missing",
+            "tests/test_dashboard_completion.py::test_integration_status_reports_disabled_for_structural_when_not_configured": "missing",
+            "tests/test_dashboard_completion.py::test_canonical_command_run_ticks_advances_exactly_n_ticks": "missing",
+            "tests/test_dashboard_completion.py::test_canonical_command_step_advances_exactly_one_tick": "missing",
+            "tests/test_dashboard_completion.py::test_runtime_clock_can_be_configured_through_control_service": "missing",
+            "tests/test_dashboard_completion.py::test_legacy_action_still_accepted_for_compat": "missing",
+            "tests/test_dashboard_completion.py::test_structural_status_unconfigured_when_no_coordinator": "missing",
+            "tests/test_dashboard_completion.py::test_network_summary_returns_real_counts": "missing",
+            "tests/test_dashboard_completion.py::test_neuron_inspector_returns_real_5d_coordinates": "missing",
+            "tests/test_dashboard_completion.py::test_neuron_inspector_pagination_consistent": "missing",
+            "tests/test_dashboard_completion.py::test_synapse_inspector_returns_real_weights_and_delays": "missing",
+            "tests/test_dashboard_completion.py::test_projection_endpoint_contains_real_5d_coordinates": "missing",
+            "tests/test_dashboard_completion.py::test_integration_status_reads_test_baseline": "missing",
+            "tests/test_dashboard_completion.py::test_stale_tested_commit_detection": "missing",
+            "tests/test_dashboard_completion.py::test_tree_digest_match_reports_passed": "missing",
+            "tests/test_dashboard_completion.py::test_unknown_api_route_returns_json_error_not_spa": "missing",
+            "tests/test_dashboard_completion.py::test_network_inspector_provenance_is_live": "missing",
+            "tests/test_dashboard_completion.py::test_no_demo_heatmap_source_class_in_inspector_module": "missing",
+            "tests/test_dashboard_completion.py::test_serve_dashboard_does_not_create_demo_heatmap": "missing"
+          },
+          "receipt_state": "pending"
+        }
+      },
+      {
+        "gate": "A",
+        "id": "A-B5D-SNAPSHOT",
+        "category": "technical_integration",
+        "label": "Real .b5d snapshot creation",
+        "status": "pending",
+        "maturity": "integrated",
+        "source": "verified_baseline",
+        "message": "No valid source-bound per-node receipt",
+        "evidence": {
+          "test_ids": [
+            "tests/test_b5d_storage.py",
+            "tests/test_dashboard_completion.py"
+          ],
+          "required_node_ids": [
+            "tests/test_b5d_storage.py::test_storage_layout_separates_controlled_roots",
+            "tests/test_b5d_storage.py::test_storage_scope_transitions_are_fail_closed",
+            "tests/test_b5d_storage.py::test_format_invariants_and_endianness",
+            "tests/test_b5d_storage.py::test_restartable_snapshot_roundtrip",
+            "tests/test_b5d_storage.py::test_optical_only_snapshot_is_128_bytes_per_neuron",
+            "tests/test_b5d_storage.py::test_custom_optical_sidecar_is_persisted",
+            "tests/test_b5d_storage.py::test_records_are_sorted_and_binary_searchable",
+            "tests/test_b5d_storage.py::test_synapse_range_lookup_is_source_scoped",
+            "tests/test_b5d_storage.py::test_duplicate_neuron_ids_in_corrupt_file_are_rejected",
+            "tests/test_b5d_storage.py::test_writer_rejects_dangling_synapse_target",
+            "tests/test_b5d_storage.py::test_metadata_limit_and_invalid_json_are_rejected",
+            "tests/test_b5d_storage.py::test_invalid_magic_version_and_short_header_are_rejected",
+            "tests/test_b5d_storage.py::test_truncated_neuron_and_synapse_sections_are_rejected",
+            "tests/test_b5d_storage.py::test_non_zero_alignment_padding_is_rejected_by_full_scan",
+            "tests/test_b5d_storage.py::test_context_manager_and_close_are_resource_safe",
+            "tests/test_b5d_storage.py::test_fixed_timestamp_produces_byte_deterministic_snapshot",
+            "tests/test_b5d_storage.py::test_offsets_are_aligned_and_size_is_exact",
+            "tests/test_dashboard_completion.py::test_evidence_scope_digest_ignores_unrelated_dashboard_file",
+            "tests/test_dashboard_completion.py::test_scoped_artifact_digest_is_preferred_and_legacy_fallback_remains",
+            "tests/test_dashboard_completion.py::test_tick0_dashboard_shows_real_network_size",
+            "tests/test_dashboard_completion.py::test_null_storage_metrics_serialize_as_none",
+            "tests/test_dashboard_completion.py::test_measured_zero_storage_serializes_as_zero",
+            "tests/test_dashboard_completion.py::test_disabled_homeostasis_serializes_enabled_false",
+            "tests/test_dashboard_completion.py::test_integration_status_reports_disabled_for_structural_when_not_configured",
+            "tests/test_dashboard_completion.py::test_canonical_command_run_ticks_advances_exactly_n_ticks",
+            "tests/test_dashboard_completion.py::test_canonical_command_step_advances_exactly_one_tick",
+            "tests/test_dashboard_completion.py::test_runtime_clock_can_be_configured_through_control_service",
+            "tests/test_dashboard_completion.py::test_legacy_action_still_accepted_for_compat",
+            "tests/test_dashboard_completion.py::test_structural_status_unconfigured_when_no_coordinator",
+            "tests/test_dashboard_completion.py::test_network_summary_returns_real_counts",
+            "tests/test_dashboard_completion.py::test_neuron_inspector_returns_real_5d_coordinates",
+            "tests/test_dashboard_completion.py::test_neuron_inspector_pagination_consistent",
+            "tests/test_dashboard_completion.py::test_synapse_inspector_returns_real_weights_and_delays",
+            "tests/test_dashboard_completion.py::test_projection_endpoint_contains_real_5d_coordinates",
+            "tests/test_dashboard_completion.py::test_integration_status_reads_test_baseline",
+            "tests/test_dashboard_completion.py::test_stale_tested_commit_detection",
+            "tests/test_dashboard_completion.py::test_tree_digest_match_reports_passed",
+            "tests/test_dashboard_completion.py::test_unknown_api_route_returns_json_error_not_spa",
+            "tests/test_dashboard_completion.py::test_network_inspector_provenance_is_live",
+            "tests/test_dashboard_completion.py::test_no_demo_heatmap_source_class_in_inspector_module",
+            "tests/test_dashboard_completion.py::test_serve_dashboard_does_not_create_demo_heatmap"
+          ],
+          "node_outcomes": {
+            "tests/test_b5d_storage.py::test_storage_layout_separates_controlled_roots": "missing",
+            "tests/test_b5d_storage.py::test_storage_scope_transitions_are_fail_closed": "missing",
+            "tests/test_b5d_storage.py::test_format_invariants_and_endianness": "missing",
+            "tests/test_b5d_storage.py::test_restartable_snapshot_roundtrip": "missing",
+            "tests/test_b5d_storage.py::test_optical_only_snapshot_is_128_bytes_per_neuron": "missing",
+            "tests/test_b5d_storage.py::test_custom_optical_sidecar_is_persisted": "missing",
+            "tests/test_b5d_storage.py::test_records_are_sorted_and_binary_searchable": "missing",
+            "tests/test_b5d_storage.py::test_synapse_range_lookup_is_source_scoped": "missing",
+            "tests/test_b5d_storage.py::test_duplicate_neuron_ids_in_corrupt_file_are_rejected": "missing",
+            "tests/test_b5d_storage.py::test_writer_rejects_dangling_synapse_target": "missing",
+            "tests/test_b5d_storage.py::test_metadata_limit_and_invalid_json_are_rejected": "missing",
+            "tests/test_b5d_storage.py::test_invalid_magic_version_and_short_header_are_rejected": "missing",
+            "tests/test_b5d_storage.py::test_truncated_neuron_and_synapse_sections_are_rejected": "missing",
+            "tests/test_b5d_storage.py::test_non_zero_alignment_padding_is_rejected_by_full_scan": "missing",
+            "tests/test_b5d_storage.py::test_context_manager_and_close_are_resource_safe": "missing",
+            "tests/test_b5d_storage.py::test_fixed_timestamp_produces_byte_deterministic_snapshot": "missing",
+            "tests/test_b5d_storage.py::test_offsets_are_aligned_and_size_is_exact": "missing",
+            "tests/test_dashboard_completion.py::test_evidence_scope_digest_ignores_unrelated_dashboard_file": "missing",
+            "tests/test_dashboard_completion.py::test_scoped_artifact_digest_is_preferred_and_legacy_fallback_remains": "missing",
+            "tests/test_dashboard_completion.py::test_tick0_dashboard_shows_real_network_size": "missing",
+            "tests/test_dashboard_completion.py::test_null_storage_metrics_serialize_as_none": "missing",
+            "tests/test_dashboard_completion.py::test_measured_zero_storage_serializes_as_zero": "missing",
+            "tests/test_dashboard_completion.py::test_disabled_homeostasis_serializes_enabled_false": "missing",
+            "tests/test_dashboard_completion.py::test_integration_status_reports_disabled_for_structural_when_not_configured": "missing",
+            "tests/test_dashboard_completion.py::test_canonical_command_run_ticks_advances_exactly_n_ticks": "missing",
+            "tests/test_dashboard_completion.py::test_canonical_command_step_advances_exactly_one_tick": "missing",
+            "tests/test_dashboard_completion.py::test_runtime_clock_can_be_configured_through_control_service": "missing",
+            "tests/test_dashboard_completion.py::test_legacy_action_still_accepted_for_compat": "missing",
+            "tests/test_dashboard_completion.py::test_structural_status_unconfigured_when_no_coordinator": "missing",
+            "tests/test_dashboard_completion.py::test_network_summary_returns_real_counts": "missing",
+            "tests/test_dashboard_completion.py::test_neuron_inspector_returns_real_5d_coordinates": "missing",
+            "tests/test_dashboard_completion.py::test_neuron_inspector_pagination_consistent": "missing",
+            "tests/test_dashboard_completion.py::test_synapse_inspector_returns_real_weights_and_delays": "missing",
+            "tests/test_dashboard_completion.py::test_projection_endpoint_contains_real_5d_coordinates": "missing",
+            "tests/test_dashboard_completion.py::test_integration_status_reads_test_baseline": "missing",
+            "tests/test_dashboard_completion.py::test_stale_tested_commit_detection": "missing",
+            "tests/test_dashboard_completion.py::test_tree_digest_match_reports_passed": "missing",
+            "tests/test_dashboard_completion.py::test_unknown_api_route_returns_json_error_not_spa": "missing",
+            "tests/test_dashboard_completion.py::test_network_inspector_provenance_is_live": "missing",
+            "tests/test_dashboard_completion.py::test_no_demo_heatmap_source_class_in_inspector_module": "missing",
+            "tests/test_dashboard_completion.py::test_serve_dashboard_does_not_create_demo_heatmap": "missing"
+          },
+          "receipt_state": "pending"
+        }
+      },
+      {
+        "gate": "A",
+        "id": "A-HEATMAP",
+        "category": "technical_integration",
+        "label": "Real snapshot heatmaps",
+        "status": "pending",
+        "maturity": "integrated",
+        "source": "verified_baseline",
+        "message": "No valid source-bound per-node receipt",
+        "evidence": {
+          "test_ids": [
+            "tests/test_heatmap.py",
+            "tests/test_structural_heatmap.py"
+          ],
+          "required_node_ids": [
+            "tests/test_heatmap.py::test_all_heatmaps_have_xy_shape_and_finite_values",
+            "tests/test_heatmap.py::test_weight_projection_averages_incoming_weights_per_neuron",
+            "tests/test_heatmap.py::test_energy_projection_averages_hidden_dimensions",
+            "tests/test_heatmap.py::test_activity_uses_recent_spike_decay",
+            "tests/test_heatmap.py::test_invalid_heatmap_kind_is_rejected",
+            "tests/test_structural_heatmap.py::test_structural_heatmap_projects_xy"
+          ],
+          "node_outcomes": {
+            "tests/test_heatmap.py::test_all_heatmaps_have_xy_shape_and_finite_values": "missing",
+            "tests/test_heatmap.py::test_weight_projection_averages_incoming_weights_per_neuron": "missing",
+            "tests/test_heatmap.py::test_energy_projection_averages_hidden_dimensions": "missing",
+            "tests/test_heatmap.py::test_activity_uses_recent_spike_decay": "missing",
+            "tests/test_heatmap.py::test_invalid_heatmap_kind_is_rejected": "missing",
+            "tests/test_structural_heatmap.py::test_structural_heatmap_projects_xy": "missing"
+          },
+          "receipt_state": "pending"
+        }
+      },
+      {
+        "gate": "A",
+        "id": "A-INSPECTOR",
+        "category": "technical_integration",
+        "label": "Real 5D network inspector",
+        "status": "pending",
+        "maturity": "integrated",
+        "source": "verified_baseline",
+        "message": "No valid source-bound per-node receipt",
+        "evidence": {
+          "test_ids": [
+            "tests/test_dashboard_completion.py"
+          ],
+          "required_node_ids": [
+            "tests/test_dashboard_completion.py::test_evidence_scope_digest_ignores_unrelated_dashboard_file",
+            "tests/test_dashboard_completion.py::test_scoped_artifact_digest_is_preferred_and_legacy_fallback_remains",
+            "tests/test_dashboard_completion.py::test_tick0_dashboard_shows_real_network_size",
+            "tests/test_dashboard_completion.py::test_null_storage_metrics_serialize_as_none",
+            "tests/test_dashboard_completion.py::test_measured_zero_storage_serializes_as_zero",
+            "tests/test_dashboard_completion.py::test_disabled_homeostasis_serializes_enabled_false",
+            "tests/test_dashboard_completion.py::test_integration_status_reports_disabled_for_structural_when_not_configured",
+            "tests/test_dashboard_completion.py::test_canonical_command_run_ticks_advances_exactly_n_ticks",
+            "tests/test_dashboard_completion.py::test_canonical_command_step_advances_exactly_one_tick",
+            "tests/test_dashboard_completion.py::test_runtime_clock_can_be_configured_through_control_service",
+            "tests/test_dashboard_completion.py::test_legacy_action_still_accepted_for_compat",
+            "tests/test_dashboard_completion.py::test_structural_status_unconfigured_when_no_coordinator",
+            "tests/test_dashboard_completion.py::test_network_summary_returns_real_counts",
+            "tests/test_dashboard_completion.py::test_neuron_inspector_returns_real_5d_coordinates",
+            "tests/test_dashboard_completion.py::test_neuron_inspector_pagination_consistent",
+            "tests/test_dashboard_completion.py::test_synapse_inspector_returns_real_weights_and_delays",
+            "tests/test_dashboard_completion.py::test_projection_endpoint_contains_real_5d_coordinates",
+            "tests/test_dashboard_completion.py::test_integration_status_reads_test_baseline",
+            "tests/test_dashboard_completion.py::test_stale_tested_commit_detection",
+            "tests/test_dashboard_completion.py::test_tree_digest_match_reports_passed",
+            "tests/test_dashboard_completion.py::test_unknown_api_route_returns_json_error_not_spa",
+            "tests/test_dashboard_completion.py::test_network_inspector_provenance_is_live",
+            "tests/test_dashboard_completion.py::test_no_demo_heatmap_source_class_in_inspector_module",
+            "tests/test_dashboard_completion.py::test_serve_dashboard_does_not_create_demo_heatmap"
+          ],
+          "node_outcomes": {
+            "tests/test_dashboard_completion.py::test_evidence_scope_digest_ignores_unrelated_dashboard_file": "missing",
+            "tests/test_dashboard_completion.py::test_scoped_artifact_digest_is_preferred_and_legacy_fallback_remains": "missing",
+            "tests/test_dashboard_completion.py::test_tick0_dashboard_shows_real_network_size": "missing",
+            "tests/test_dashboard_completion.py::test_null_storage_metrics_serialize_as_none": "missing",
+            "tests/test_dashboard_completion.py::test_measured_zero_storage_serializes_as_zero": "missing",
+            "tests/test_dashboard_completion.py::test_disabled_homeostasis_serializes_enabled_false": "missing",
+            "tests/test_dashboard_completion.py::test_integration_status_reports_disabled_for_structural_when_not_configured": "missing",
+            "tests/test_dashboard_completion.py::test_canonical_command_run_ticks_advances_exactly_n_ticks": "missing",
+            "tests/test_dashboard_completion.py::test_canonical_command_step_advances_exactly_one_tick": "missing",
+            "tests/test_dashboard_completion.py::test_runtime_clock_can_be_configured_through_control_service": "missing",
+            "tests/test_dashboard_completion.py::test_legacy_action_still_accepted_for_compat": "missing",
+            "tests/test_dashboard_completion.py::test_structural_status_unconfigured_when_no_coordinator": "missing",
+            "tests/test_dashboard_completion.py::test_network_summary_returns_real_counts": "missing",
+            "tests/test_dashboard_completion.py::test_neuron_inspector_returns_real_5d_coordinates": "missing",
+            "tests/test_dashboard_completion.py::test_neuron_inspector_pagination_consistent": "missing",
+            "tests/test_dashboard_completion.py::test_synapse_inspector_returns_real_weights_and_delays": "missing",
+            "tests/test_dashboard_completion.py::test_projection_endpoint_contains_real_5d_coordinates": "missing",
+            "tests/test_dashboard_completion.py::test_integration_status_reads_test_baseline": "missing",
+            "tests/test_dashboard_completion.py::test_stale_tested_commit_detection": "missing",
+            "tests/test_dashboard_completion.py::test_tree_digest_match_reports_passed": "missing",
+            "tests/test_dashboard_completion.py::test_unknown_api_route_returns_json_error_not_spa": "missing",
+            "tests/test_dashboard_completion.py::test_network_inspector_provenance_is_live": "missing",
+            "tests/test_dashboard_completion.py::test_no_demo_heatmap_source_class_in_inspector_module": "missing",
+            "tests/test_dashboard_completion.py::test_serve_dashboard_does_not_create_demo_heatmap": "missing"
+          },
+          "receipt_state": "pending"
+        }
+      },
+      {
+        "gate": "A",
+        "id": "A-RESEARCH-INFRA",
+        "category": "technical_integration",
+        "label": "Research infrastructure (B5D-SEF)",
+        "status": "pending",
+        "maturity": "integrated",
+        "source": "verified_baseline",
+        "message": "No valid source-bound per-node receipt",
+        "evidence": {
+          "test_ids": [
+            "tests/test_research_registry.py"
+          ],
+          "required_node_ids": [
+            "tests/test_research_registry.py::TestRegistryUniqueness::test_no_duplicate_ids_within_each_file",
+            "tests/test_research_registry.py::TestRegistryUniqueness::test_no_duplicate_ids_across_files",
+            "tests/test_research_registry.py::TestRegistryIdFormat::test_question_ids_have_correct_format",
+            "tests/test_research_registry.py::TestRegistryIdFormat::test_hypothesis_ids_have_correct_format",
+            "tests/test_research_registry.py::TestRegistryIdFormat::test_claim_ids_have_correct_format",
+            "tests/test_research_registry.py::TestRegistryIdFormat::test_source_ids_have_correct_format",
+            "tests/test_research_registry.py::TestRegistryReferences::test_hypothesis_references_resolve",
+            "tests/test_research_registry.py::TestRegistryReferences::test_claim_references_resolve",
+            "tests/test_research_registry.py::TestRegistryReferences::test_question_literature_references_resolve",
+            "tests/test_research_registry.py::TestRegistryReferences::test_claim_source_references_resolve",
+            "tests/test_research_registry.py::TestRegistryReferences::test_source_question_references_resolve",
+            "tests/test_research_registry.py::TestRegistryRequiredFields::test_required_fields_present",
+            "tests/test_research_registry.py::TestRegistryOrphans::test_no_unreferenced_hypotheses"
+          ],
+          "node_outcomes": {
+            "tests/test_research_registry.py::TestRegistryUniqueness::test_no_duplicate_ids_within_each_file": "missing",
+            "tests/test_research_registry.py::TestRegistryUniqueness::test_no_duplicate_ids_across_files": "missing",
+            "tests/test_research_registry.py::TestRegistryIdFormat::test_question_ids_have_correct_format": "missing",
+            "tests/test_research_registry.py::TestRegistryIdFormat::test_hypothesis_ids_have_correct_format": "missing",
+            "tests/test_research_registry.py::TestRegistryIdFormat::test_claim_ids_have_correct_format": "missing",
+            "tests/test_research_registry.py::TestRegistryIdFormat::test_source_ids_have_correct_format": "missing",
+            "tests/test_research_registry.py::TestRegistryReferences::test_hypothesis_references_resolve": "missing",
+            "tests/test_research_registry.py::TestRegistryReferences::test_claim_references_resolve": "missing",
+            "tests/test_research_registry.py::TestRegistryReferences::test_question_literature_references_resolve": "missing",
+            "tests/test_research_registry.py::TestRegistryReferences::test_claim_source_references_resolve": "missing",
+            "tests/test_research_registry.py::TestRegistryReferences::test_source_question_references_resolve": "missing",
+            "tests/test_research_registry.py::TestRegistryRequiredFields::test_required_fields_present": "missing",
+            "tests/test_research_registry.py::TestRegistryOrphans::test_no_unreferenced_hypotheses": "missing"
+          },
+          "receipt_state": "pending"
+        }
+      },
+      {
+        "gate": "A",
+        "id": "A-DASHBOARD-OBSERVABILITY",
+        "category": "technical_integration",
+        "label": "Dashboard scientific observability",
+        "status": "pending",
+        "maturity": "integrated",
+        "source": "verified_baseline",
+        "message": "No valid source-bound per-node receipt",
+        "evidence": {
+          "test_ids": [
+            "tests/test_dashboard_completion.py"
+          ],
+          "required_node_ids": [
+            "tests/test_dashboard_completion.py::test_evidence_scope_digest_ignores_unrelated_dashboard_file",
+            "tests/test_dashboard_completion.py::test_scoped_artifact_digest_is_preferred_and_legacy_fallback_remains",
+            "tests/test_dashboard_completion.py::test_tick0_dashboard_shows_real_network_size",
+            "tests/test_dashboard_completion.py::test_null_storage_metrics_serialize_as_none",
+            "tests/test_dashboard_completion.py::test_measured_zero_storage_serializes_as_zero",
+            "tests/test_dashboard_completion.py::test_disabled_homeostasis_serializes_enabled_false",
+            "tests/test_dashboard_completion.py::test_integration_status_reports_disabled_for_structural_when_not_configured",
+            "tests/test_dashboard_completion.py::test_canonical_command_run_ticks_advances_exactly_n_ticks",
+            "tests/test_dashboard_completion.py::test_canonical_command_step_advances_exactly_one_tick",
+            "tests/test_dashboard_completion.py::test_runtime_clock_can_be_configured_through_control_service",
+            "tests/test_dashboard_completion.py::test_legacy_action_still_accepted_for_compat",
+            "tests/test_dashboard_completion.py::test_structural_status_unconfigured_when_no_coordinator",
+            "tests/test_dashboard_completion.py::test_network_summary_returns_real_counts",
+            "tests/test_dashboard_completion.py::test_neuron_inspector_returns_real_5d_coordinates",
+            "tests/test_dashboard_completion.py::test_neuron_inspector_pagination_consistent",
+            "tests/test_dashboard_completion.py::test_synapse_inspector_returns_real_weights_and_delays",
+            "tests/test_dashboard_completion.py::test_projection_endpoint_contains_real_5d_coordinates",
+            "tests/test_dashboard_completion.py::test_integration_status_reads_test_baseline",
+            "tests/test_dashboard_completion.py::test_stale_tested_commit_detection",
+            "tests/test_dashboard_completion.py::test_tree_digest_match_reports_passed",
+            "tests/test_dashboard_completion.py::test_unknown_api_route_returns_json_error_not_spa",
+            "tests/test_dashboard_completion.py::test_network_inspector_provenance_is_live",
+            "tests/test_dashboard_completion.py::test_no_demo_heatmap_source_class_in_inspector_module",
+            "tests/test_dashboard_completion.py::test_serve_dashboard_does_not_create_demo_heatmap"
+          ],
+          "node_outcomes": {
+            "tests/test_dashboard_completion.py::test_evidence_scope_digest_ignores_unrelated_dashboard_file": "missing",
+            "tests/test_dashboard_completion.py::test_scoped_artifact_digest_is_preferred_and_legacy_fallback_remains": "missing",
+            "tests/test_dashboard_completion.py::test_tick0_dashboard_shows_real_network_size": "missing",
+            "tests/test_dashboard_completion.py::test_null_storage_metrics_serialize_as_none": "missing",
+            "tests/test_dashboard_completion.py::test_measured_zero_storage_serializes_as_zero": "missing",
+            "tests/test_dashboard_completion.py::test_disabled_homeostasis_serializes_enabled_false": "missing",
+            "tests/test_dashboard_completion.py::test_integration_status_reports_disabled_for_structural_when_not_configured": "missing",
+            "tests/test_dashboard_completion.py::test_canonical_command_run_ticks_advances_exactly_n_ticks": "missing",
+            "tests/test_dashboard_completion.py::test_canonical_command_step_advances_exactly_one_tick": "missing",
+            "tests/test_dashboard_completion.py::test_runtime_clock_can_be_configured_through_control_service": "missing",
+            "tests/test_dashboard_completion.py::test_legacy_action_still_accepted_for_compat": "missing",
+            "tests/test_dashboard_completion.py::test_structural_status_unconfigured_when_no_coordinator": "missing",
+            "tests/test_dashboard_completion.py::test_network_summary_returns_real_counts": "missing",
+            "tests/test_dashboard_completion.py::test_neuron_inspector_returns_real_5d_coordinates": "missing",
+            "tests/test_dashboard_completion.py::test_neuron_inspector_pagination_consistent": "missing",
+            "tests/test_dashboard_completion.py::test_synapse_inspector_returns_real_weights_and_delays": "missing",
+            "tests/test_dashboard_completion.py::test_projection_endpoint_contains_real_5d_coordinates": "missing",
+            "tests/test_dashboard_completion.py::test_integration_status_reads_test_baseline": "missing",
+            "tests/test_dashboard_completion.py::test_stale_tested_commit_detection": "missing",
+            "tests/test_dashboard_completion.py::test_tree_digest_match_reports_passed": "missing",
+            "tests/test_dashboard_completion.py::test_unknown_api_route_returns_json_error_not_spa": "missing",
+            "tests/test_dashboard_completion.py::test_network_inspector_provenance_is_live": "missing",
+            "tests/test_dashboard_completion.py::test_no_demo_heatmap_source_class_in_inspector_module": "missing",
+            "tests/test_dashboard_completion.py::test_serve_dashboard_does_not_create_demo_heatmap": "missing"
+          },
+          "receipt_state": "pending"
+        }
+      },
+      {
+        "gate": "A",
+        "id": "A-STRUCT-RUNTIME-ADAPTER",
+        "category": "structural_composition",
+        "label": "Production HomeostasisSignal -> Policy -> Coordinator",
+        "status": "passed",
+        "maturity": "verified",
+        "source": "research/generated/verification/structural_e2e.json",
+        "message": "Verified by structural E2E artifact",
+        "live_status": "error"
+      },
+      {
+        "gate": "A",
+        "id": "A-SINGLE-LISTENER",
+        "category": "technical_integration",
+        "label": "Exactly one TCP LISTEN socket on 127.0.0.1:8767 owned by MHRN PID",
+        "status": "passed",
+        "maturity": "verified",
+        "source": "research/generated/verification/single_listener.json",
+        "message": "Verified by single listener artifact"
+      },
+      {
+        "gate": "A",
+        "id": "A-STRUCT-COORDINATOR",
+        "category": "structural_composition",
+        "label": "Structural Coordinator production composition",
+        "status": "passed",
+        "maturity": "verified",
+        "source": "research/generated/verification/structural_e2e.json",
+        "message": "Verified by structural E2E artifact (tree digest matches)",
+        "live_status": "error",
+        "evidence": {
+          "artifact": "research/generated/verification/structural_e2e.json"
+        }
+      },
+      {
+        "gate": "A",
+        "id": "A-STRUCT-PLASTICITY",
+        "category": "structural_composition",
+        "label": "StructuralPlasticityEngine production composition",
+        "status": "passed",
+        "maturity": "verified",
+        "source": "research/generated/verification/structural_e2e.json",
+        "message": "Verified by structural E2E artifact (tree digest matches)",
+        "live_status": "error",
+        "evidence": {
+          "artifact": "research/generated/verification/structural_e2e.json"
+        }
+      },
+      {
+        "gate": "A",
+        "id": "A-STRUCT-MANIPULATOR",
+        "category": "structural_composition",
+        "label": "Manipulator canonical mutation boundary",
+        "status": "passed",
+        "maturity": "verified",
+        "source": "research/generated/verification/structural_e2e.json",
+        "message": "Verified by structural E2E artifact (tree digest matches)",
+        "live_status": "error",
+        "evidence": {
+          "artifact": "research/generated/verification/structural_e2e.json"
+        }
+      },
+      {
+        "gate": "A",
+        "id": "A-STRUCT-APPROVAL",
+        "category": "structural_composition",
+        "label": "Approval-gated mutation path",
+        "status": "passed",
+        "maturity": "verified",
+        "source": "research/generated/verification/structural_e2e.json",
+        "message": "Verified by structural E2E artifact (tree digest matches)",
+        "live_status": "error",
+        "evidence": {
+          "artifact": "research/generated/verification/structural_e2e.json"
+        }
+      },
+      {
+        "gate": "A",
+        "id": "A-STRUCT-JOURNAL",
+        "category": "structural_composition",
+        "label": "Structural Journal active path",
+        "status": "passed",
+        "maturity": "verified",
+        "source": "research/generated/verification/structural_e2e.json",
+        "message": "Verified by structural E2E artifact (tree digest matches)",
+        "live_status": "error",
+        "evidence": {
+          "artifact": "research/generated/verification/structural_e2e.json"
+        }
+      },
+      {
+        "gate": "A",
+        "id": "A-STRUCT-PROVENANCE",
+        "category": "structural_composition",
+        "label": "Proposal provenance (measurement -> proposal)",
+        "status": "passed",
+        "maturity": "verified",
+        "source": "research/generated/verification/structural_e2e.json",
+        "message": "Verified by structural E2E artifact (tree digest matches)",
+        "live_status": "error",
+        "evidence": {
+          "artifact": "research/generated/verification/structural_e2e.json"
+        }
+      }
+    ]
+  },
+  "gate_b": {
+    "items": [
+      {
+        "gate": "B",
+        "id": "B-TEST-COLLECTION",
+        "category": "test_baseline",
+        "label": "Complete pytest collection succeeds",
+        "status": "passed",
+        "maturity": "verified",
+        "source": "tests/test_baseline.json",
+        "message": "Zero collection errors",
+        "evidence": {
+          "collection_errors": 0
+        }
+      },
+      {
+        "gate": "B",
+        "id": "B-ZERO-FAILURES",
+        "category": "test_baseline",
+        "label": "Zero unexplained test failures",
+        "status": "passed",
+        "maturity": "verified",
+        "source": "tests/test_baseline.json",
+        "message": "Zero failures",
+        "evidence": {
+          "failed": 0
+        }
+      },
+      {
+        "gate": "B",
+        "id": "B-FULL-SUITE",
+        "category": "test_baseline",
+        "label": "Full suite without ignored core modules",
+        "status": "passed",
+        "maturity": "verified",
+        "source": "tests/test_baseline.json",
+        "message": "3062 passed, 75 skipped, no --ignore",
+        "evidence": {
+          "passed": 3062,
+          "failed": 0,
+          "skipped": 75
+        }
+      },
+      {
+        "gate": "B",
+        "id": "B-STRUCT-PROOF-01",
+        "category": "structural_e2e",
+        "label": "Structural E2E proof 1/10",
+        "status": "passed",
+        "maturity": "verified",
+        "source": "research/generated/verification/structural_e2e.json",
+        "message": "Verified by structural E2E artifact",
+        "live_status": "error"
+      },
+      {
+        "gate": "B",
+        "id": "B-STRUCT-PROOF-02",
+        "category": "structural_e2e",
+        "label": "Structural E2E proof 2/10",
+        "status": "passed",
+        "maturity": "verified",
+        "source": "research/generated/verification/structural_e2e.json",
+        "message": "Verified by structural E2E artifact",
+        "live_status": "error"
+      },
+      {
+        "gate": "B",
+        "id": "B-STRUCT-PROOF-03",
+        "category": "structural_e2e",
+        "label": "Structural E2E proof 3/10",
+        "status": "passed",
+        "maturity": "verified",
+        "source": "research/generated/verification/structural_e2e.json",
+        "message": "Verified by structural E2E artifact",
+        "live_status": "error"
+      },
+      {
+        "gate": "B",
+        "id": "B-STRUCT-PROOF-04",
+        "category": "structural_e2e",
+        "label": "Structural E2E proof 4/10",
+        "status": "passed",
+        "maturity": "verified",
+        "source": "research/generated/verification/structural_e2e.json",
+        "message": "Verified by structural E2E artifact",
+        "live_status": "error"
+      },
+      {
+        "gate": "B",
+        "id": "B-STRUCT-PROOF-05",
+        "category": "structural_e2e",
+        "label": "Structural E2E proof 5/10",
+        "status": "passed",
+        "maturity": "verified",
+        "source": "research/generated/verification/structural_e2e.json",
+        "message": "Verified by structural E2E artifact",
+        "live_status": "error"
+      },
+      {
+        "gate": "B",
+        "id": "B-STRUCT-PROOF-06",
+        "category": "structural_e2e",
+        "label": "Structural E2E proof 6/10",
+        "status": "passed",
+        "maturity": "verified",
+        "source": "research/generated/verification/structural_e2e.json",
+        "message": "Verified by structural E2E artifact",
+        "live_status": "error"
+      },
+      {
+        "gate": "B",
+        "id": "B-STRUCT-PROOF-07",
+        "category": "structural_e2e",
+        "label": "Structural E2E proof 7/10",
+        "status": "passed",
+        "maturity": "verified",
+        "source": "research/generated/verification/structural_e2e.json",
+        "message": "Verified by structural E2E artifact",
+        "live_status": "error"
+      },
+      {
+        "gate": "B",
+        "id": "B-STRUCT-PROOF-08",
+        "category": "structural_e2e",
+        "label": "Structural E2E proof 8/10",
+        "status": "passed",
+        "maturity": "verified",
+        "source": "research/generated/verification/structural_e2e.json",
+        "message": "Verified by structural E2E artifact",
+        "live_status": "error"
+      },
+      {
+        "gate": "B",
+        "id": "B-STRUCT-PROOF-09",
+        "category": "structural_e2e",
+        "label": "Structural E2E proof 9/10",
+        "status": "passed",
+        "maturity": "verified",
+        "source": "research/generated/verification/structural_e2e.json",
+        "message": "Verified by structural E2E artifact",
+        "live_status": "error"
+      },
+      {
+        "gate": "B",
+        "id": "B-STRUCT-PROOF-10",
+        "category": "structural_e2e",
+        "label": "Structural E2E proof 10/10",
+        "status": "passed",
+        "maturity": "verified",
+        "source": "research/generated/verification/structural_e2e.json",
+        "message": "Verified by structural E2E artifact",
+        "live_status": "error"
+      },
+      {
+        "gate": "B",
+        "id": "B-STRUCT-CANONICAL-E2E",
+        "category": "structural_e2e",
+        "label": "Complete canonical E2E (signal -> policy -> approval -> mutation -> journal)",
+        "status": "passed",
+        "maturity": "verified",
+        "source": "research/generated/verification/structural_e2e.json",
+        "message": "Verified by structural E2E artifact",
+        "live_status": "error"
+      },
+      {
+        "gate": "B",
+        "id": "B-HOOK-ERROR-VISIBILITY",
+        "category": "error_visibility",
+        "label": "Structured hook-error visibility",
+        "status": "passed",
+        "maturity": "verified",
+        "source": "research/generated/verification/structural_live_loop.json",
+        "message": "Verified by structural live loop artifact (tree digest matches)",
+        "evidence": {
+          "artifact": "research/generated/verification/structural_live_loop.json"
+        }
+      },
+      {
+        "gate": "B",
+        "id": "B-NO-SILENT-EXCEPTIONS",
+        "category": "error_visibility",
+        "label": "No silent scientific-path exceptions",
+        "status": "passed",
+        "maturity": "verified",
+        "source": "research/generated/verification/structural_live_loop.json",
+        "message": "Verified by structural live loop artifact (tree digest matches)",
+        "evidence": {
+          "artifact": "research/generated/verification/structural_live_loop.json"
+        }
+      },
+      {
+        "gate": "B",
+        "id": "B-RUNTIME-EXCEPTIONS-MANIFEST",
+        "category": "error_visibility",
+        "label": "Runtime exceptions enter experiment manifest",
+        "status": "passed",
+        "maturity": "verified",
+        "source": "research/generated/verification/determinism_infrastructure.json",
+        "message": "Verified by determinism infrastructure artifact (tree digest matches)",
+        "evidence": {
+          "artifact": "research/generated/verification/determinism_infrastructure.json"
+        }
+      },
+      {
+        "gate": "B",
+        "id": "B-INVALID-RUN-NOT-EVIDENCE",
+        "category": "error_visibility",
+        "label": "Invalid run cannot become evidence",
+        "status": "passed",
+        "maturity": "verified",
+        "source": "research/generated/verification/determinism_infrastructure.json",
+        "message": "Verified by determinism infrastructure artifact (tree digest matches)",
+        "evidence": {
+          "artifact": "research/generated/verification/determinism_infrastructure.json"
+        }
+      },
+      {
+        "gate": "B",
+        "id": "B-RESTORE-CONTINUE",
+        "category": "determinism",
+        "label": "Restore-and-continue identity (A/B/C)",
+        "status": "passed",
+        "maturity": "verified",
+        "source": "research/generated/verification/restore_determinism.json",
+        "message": "Verified by restore determinism artifact (tree digest matches)",
+        "evidence": {
+          "artifact": "research/generated/verification/restore_determinism.json"
+        }
+      },
+      {
+        "gate": "B",
+        "id": "B-STRUCTURAL-DETERMINISM",
+        "category": "determinism",
+        "label": "Structural determinism",
+        "status": "passed",
+        "maturity": "verified",
+        "source": "research/generated/verification/determinism_infrastructure.json",
+        "message": "Verified by determinism infrastructure artifact (tree digest matches)",
+        "evidence": {
+          "artifact": "research/generated/verification/determinism_infrastructure.json"
+        }
+      },
+      {
+        "gate": "B",
+        "id": "B-ITERATION-ORDER",
+        "category": "determinism",
+        "label": "Explicit iteration-order determinism",
+        "status": "passed",
+        "maturity": "verified",
+        "source": "research/generated/verification/determinism_infrastructure.json",
+        "message": "Verified by determinism infrastructure artifact (tree digest matches)",
+        "evidence": {
+          "artifact": "research/generated/verification/determinism_infrastructure.json"
+        }
+      },
+      {
+        "gate": "B",
+        "id": "B-RNG-STATE-PERSIST",
+        "category": "determinism",
+        "label": "Full RNG state persistence",
+        "status": "passed",
+        "maturity": "verified",
+        "source": "research/generated/verification/determinism_infrastructure.json",
+        "message": "Verified by determinism infrastructure artifact (tree digest matches)",
+        "evidence": {
+          "artifact": "research/generated/verification/determinism_infrastructure.json"
+        }
+      },
+      {
+        "gate": "B",
+        "id": "B-CANONICAL-STATE-DIGEST",
+        "category": "determinism",
+        "label": "Canonical full-state digest",
+        "status": "passed",
+        "maturity": "verified",
+        "source": "research/generated/verification/determinism_infrastructure.json",
+        "message": "Verified by determinism infrastructure artifact (tree digest matches)",
+        "evidence": {
+          "artifact": "research/generated/verification/determinism_infrastructure.json"
+        }
+      },
+      {
+        "gate": "B",
+        "id": "B-HOMEOSTASIS-LEARNING-PERSIST",
+        "category": "determinism",
+        "label": "Homeostasis + learning state persistence",
+        "status": "passed",
+        "maturity": "verified",
+        "source": "research/generated/verification/determinism_infrastructure.json",
+        "message": "Verified by determinism infrastructure artifact (tree digest matches)",
+        "evidence": {
+          "artifact": "research/generated/verification/determinism_infrastructure.json"
+        }
+      }
+    ]
+  },
+  "gate_c": {
+    "items": [
+      {
+        "gate": "C",
+        "id": "C-RQ-REGISTRY",
+        "category": "framework",
+        "label": "Research Questions registry",
+        "status": "passed",
+        "maturity": "implemented",
+        "source": "research/registry",
+        "message": "160 registered",
+        "evidence": {
+          "count": 160
+        }
+      },
+      {
+        "gate": "C",
+        "id": "C-HYPOTHESIS-REGISTRY",
+        "category": "framework",
+        "label": "Hypotheses registry",
+        "status": "passed",
+        "maturity": "implemented",
+        "source": "research/registry",
+        "message": "160 registered",
+        "evidence": {
+          "count": 160
+        }
+      },
+      {
+        "gate": "C",
+        "id": "C-CLAIM-REGISTRY",
+        "category": "framework",
+        "label": "Claims registry",
+        "status": "passed",
+        "maturity": "implemented",
+        "source": "research/registry",
+        "message": "12 registered",
+        "evidence": {
+          "count": 12
+        }
+      },
+      {
+        "gate": "C",
+        "id": "C-SOURCE-REGISTRY",
+        "category": "framework",
+        "label": "Literature source registry",
+        "status": "passed",
+        "maturity": "implemented",
+        "source": "research/registry",
+        "message": "86 registered",
+        "evidence": {
+          "count": 86
+        }
+      },
+      {
+        "gate": "C",
+        "id": "C-METHOD-REGISTRY",
+        "category": "framework",
+        "label": "Methods registry",
+        "status": "passed",
+        "maturity": "implemented",
+        "source": "research/registry",
+        "message": "13 registered",
+        "evidence": {
+          "count": 13
+        }
+      },
+      {
+        "gate": "C",
+        "id": "C-EXPERIMENT-RECORDER",
+        "category": "framework",
+        "label": "Experiment recorder framework",
+        "status": "passed",
+        "maturity": "implemented",
+        "source": "research/registry",
+        "message": "1 registered",
+        "evidence": {
+          "count": 1
+        }
+      },
+      {
+        "gate": "C",
+        "id": "C-RESEARCH-CATALOG",
+        "category": "framework",
+        "label": "Research Catalog (generated)",
+        "status": "passed",
+        "maturity": "implemented",
+        "source": "research/registry",
+        "message": "1 registered",
+        "evidence": {
+          "count": 1
+        }
+      },
+      {
+        "gate": "C",
+        "id": "C-EVIDENCE-MATRIX",
+        "category": "framework",
+        "label": "Evidence Matrix (generated)",
+        "status": "passed",
+        "maturity": "implemented",
+        "source": "research/registry",
+        "message": "1 registered",
+        "evidence": {
+          "count": 1
+        }
+      },
+      {
+        "gate": "C",
+        "id": "C-EXP-DET-REGISTERED",
+        "category": "experiment_registration",
+        "label": "EXP-DET-0001 registered",
+        "status": "passed",
+        "maturity": "implemented",
+        "source": "research/experiments",
+        "message": "Registered"
+      },
+      {
+        "gate": "C",
+        "id": "C-EXP-STOR-REGISTERED",
+        "category": "experiment_registration",
+        "label": "EXP-STOR-0001 registered",
+        "status": "passed",
+        "maturity": "implemented",
+        "source": "research/experiments",
+        "message": "Registered"
+      },
+      {
+        "gate": "C",
+        "id": "C-EXP-DET-EXECUTED",
+        "category": "scientific_execution",
+        "label": "EXP-DET-0001 executed",
+        "status": "passed",
+        "maturity": "implemented",
+        "source": "research/experiments/EXP-DET-0001/manifest.json",
+        "message": "Executed"
+      },
+      {
+        "gate": "C",
+        "id": "C-EXP-STOR-EXECUTED",
+        "category": "scientific_execution",
+        "label": "EXP-STOR-0001 executed",
+        "status": "passed",
+        "maturity": "implemented",
+        "source": "research/experiments/EXP-STOR-0001/manifest.json",
+        "message": "Executed"
+      },
+      {
+        "gate": "C",
+        "id": "C-FIRST-DATA",
+        "category": "scientific_evidence",
+        "label": "First DATA-* artifact produced",
+        "status": "passed",
+        "maturity": "evidenced",
+        "source": "research/generated",
+        "message": "Evidence produced",
+        "evidence": {
+          "artifact": "C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\research\\generated\\data\\DATA-2026-01.json"
+        }
+      },
+      {
+        "gate": "C",
+        "id": "C-FIRST-EVID",
+        "category": "scientific_evidence",
+        "label": "First EVID-* record produced",
+        "status": "passed",
+        "maturity": "evidenced",
+        "source": "research/generated",
+        "message": "Evidence produced",
+        "evidence": {
+          "artifact": "C:\\Users\\T_hei\\MHRN-Alpha7-Git-QA-20270101\\research-integration-d4f317ce\\research\\registry\\evidence\\EVID-2026-01.json"
+        }
+      },
+      {
+        "gate": "C",
+        "id": "C-FIRST-HYPOTHESIS-RESULT",
+        "category": "scientific_evidence",
+        "label": "First reproducibly supported/refuted hypothesis",
+        "status": "passed",
+        "maturity": "evidenced",
+        "source": "research/generated",
+        "message": "Evidence produced",
+        "evidence": {
+          "hypothesis_id": "H-SNN-003-A"
+        }
+      },
+      {
+        "gate": "C",
+        "id": "C-CATALOG-REBUILT",
+        "category": "scientific_evidence",
+        "label": "Research Catalog rebuilt from real evidence",
+        "status": "passed",
+        "maturity": "evidenced",
+        "source": "research/generated",
+        "message": "Evidence produced"
+      },
+      {
+        "gate": "C",
+        "id": "C-MATRIX-REBUILT",
+        "category": "scientific_evidence",
+        "label": "Evidence Matrix rebuilt from real evidence",
+        "status": "passed",
+        "maturity": "evidenced",
+        "source": "research/generated",
+        "message": "Evidence produced"
+      }
+    ]
+  },
+  "live_runtime": [
+    {
+      "key": "bridge",
+      "name": "OperatorBridge",
+      "live_status": "unavailable",
+      "message": "not configured"
+    },
+    {
+      "key": "controller",
+      "name": "RuntimeController",
+      "live_status": "unavailable",
+      "message": "missing"
+    },
+    {
+      "key": "runtime",
+      "name": "Runtime",
+      "live_status": "unavailable",
+      "message": "no controller"
+    },
+    {
+      "key": "structural",
+      "name": "Structural",
+      "live_status": "error",
+      "message": "config enabled but coordinator/plasticity missing"
+    },
+    {
+      "key": "structural_journal",
+      "name": "Structural Journal",
+      "live_status": "error",
+      "message": "config enabled but journal missing"
+    },
+    {
+      "key": "delta_storage",
+      "name": "Delta Storage",
+      "live_status": "active",
+      "message": "AsyncStorageSession active"
+    },
+    {
+      "key": "research_source",
+      "name": "Research Source",
+      "live_status": "active",
+      "message": "B5D-SEF registry available"
+    }
+  ],
+  "source": "live_backend"
+}

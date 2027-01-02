@@ -1,0 +1,41 @@
+{
+  "stages": {
+    "sensor": {
+      "enabled": false,
+      "implemented": true,
+      "cycle_observed": true,
+      "observation_tick": 4
+    },
+    "encoder": {
+      "enabled": false,
+      "implemented": true,
+      "cycle_observed": true,
+      "observation_tick": 4
+    },
+    "snn": {
+      "enabled": false,
+      "implemented": true,
+      "cycle_observed": true,
+      "observation_tick": 4
+    },
+    "decoder": {
+      "enabled": false,
+      "implemented": true,
+      "cycle_observed": true,
+      "observation_tick": 4
+    },
+    "actuator": {
+      "enabled": false,
+      "implemented": true,
+      "cycle_observed": false,
+      "observation_tick": null
+    },
+    "feedback": {
+      "enabled": false,
+      "implemented": true,
+      "cycle_observed": false,
+      "observation_tick": null
+    }
+  },
+  "message": "Enabled is operator intent only; cycle_observed describes the attached runtime. Switches do not activate or stop adapters."
+}

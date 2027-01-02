@@ -1,0 +1,92 @@
+{
+  "available": false,
+  "configured": false,
+  "tick": 4,
+  "loop_status": "unconfigured",
+  "configuration": {
+    "experience_config_enabled": null,
+    "memory_config_enabled": null,
+    "experience_attached": false
+  },
+  "reason": "experience_not_attached",
+  "latest_completed_cycle_tick": null,
+  "loop": [
+    {
+      "id": "environment",
+      "label": "Environment",
+      "status": "unconfigured"
+    },
+    {
+      "id": "sensor",
+      "label": "Sensor",
+      "status": "unavailable"
+    },
+    {
+      "id": "encoder",
+      "label": "Encoder",
+      "status": "not_reported"
+    },
+    {
+      "id": "snn",
+      "label": "SNN",
+      "status": "running"
+    },
+    {
+      "id": "decoder",
+      "label": "Decoder",
+      "status": "not_reported"
+    },
+    {
+      "id": "actuator",
+      "label": "Actuator",
+      "status": "unavailable"
+    }
+  ],
+  "metrics": {
+    "environment_kind": "unconfigured",
+    "active_sensors": 0,
+    "active_actuators": 0,
+    "episode": 0,
+    "episode_reward": 0.0,
+    "last_reward": 0.0,
+    "last_action": "",
+    "last_text_input": "",
+    "last_observation_state": null,
+    "last_observation_tick": null,
+    "last_observation_terminated": null,
+    "last_observation_truncated": null,
+    "runtime_clock": {
+      "target_hz": null,
+      "achieved_hz": 3527.088044117268,
+      "simulation_speed_ratio": 3.527088044117268,
+      "dt_ms": 1.0,
+      "tick_latency_ms": 0.4352000105427578,
+      "jitter_ms": 0.18403076017383888,
+      "compute_saturation": 0.0,
+      "runtime_mode": "MAX",
+      "tick_profile": {
+        "network_step": 0.5991000070935115,
+        "tick_segment": 0.6467000057455152,
+        "post_tick_hooks": 2.167500017094426,
+        "learning": 0.0,
+        "homeostasis": 0.0,
+        "structural": 0.0,
+        "embodiment": 0.0,
+        "neural_symbiosis_msba": 0.0,
+        "dashboard_telemetry": 0.0,
+        "storage": 0.0,
+        "pre_tick_hooks": 0.03739999374374747
+      },
+      "max_possible_hz": 2297.794061982798
+    }
+  },
+  "details": {
+    "sensor_values": null,
+    "actuator_values": null,
+    "environment_state": null,
+    "observation_tick": null,
+    "observation_terminated": null,
+    "observation_truncated": null,
+    "message": "No environment observation is published by the current embodiment runtime. Check the attached ExperienceEngine and the selected profile."
+  }
+}

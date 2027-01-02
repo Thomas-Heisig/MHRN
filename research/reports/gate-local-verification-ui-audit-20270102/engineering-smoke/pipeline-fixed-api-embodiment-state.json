@@ -1,0 +1,98 @@
+{
+  "available": true,
+  "configured": true,
+  "tick": 4,
+  "loop_status": "cycle_observed",
+  "configuration": {
+    "experience_config_enabled": true,
+    "memory_config_enabled": true,
+    "experience_attached": true
+  },
+  "reason": "environment_observed",
+  "latest_completed_cycle_tick": 4,
+  "loop": [
+    {
+      "id": "environment",
+      "label": "Environment",
+      "status": "simulated"
+    },
+    {
+      "id": "sensor",
+      "label": "Sensor",
+      "status": "active"
+    },
+    {
+      "id": "encoder",
+      "label": "Encoder",
+      "status": "cycle_observed"
+    },
+    {
+      "id": "snn",
+      "label": "SNN",
+      "status": "idle"
+    },
+    {
+      "id": "decoder",
+      "label": "Decoder",
+      "status": "cycle_observed"
+    },
+    {
+      "id": "actuator",
+      "label": "Actuator",
+      "status": "active"
+    }
+  ],
+  "metrics": {
+    "environment_kind": "simulated",
+    "active_sensors": 1,
+    "active_actuators": 1,
+    "episode": 1,
+    "episode_reward": 0.0,
+    "last_reward": 0.0,
+    "last_action": "",
+    "last_text_input": "",
+    "last_observation_state": {
+      "position": 0,
+      "target": 3
+    },
+    "last_observation_tick": 0,
+    "last_observation_terminated": false,
+    "last_observation_truncated": false,
+    "runtime_clock": {
+      "target_hz": null,
+      "achieved_hz": 3014.0454506777883,
+      "simulation_speed_ratio": 3.0140454506777883,
+      "dt_ms": 1.0,
+      "tick_latency_ms": 0.6007000047247857,
+      "jitter_ms": 0.15004013216813675,
+      "compute_saturation": 0.0,
+      "runtime_mode": "MAX",
+      "tick_profile": {
+        "network_step": 0.5222999898251146,
+        "tick_segment": 0.6561000045621768,
+        "post_tick_hooks": 2.643599989823997,
+        "learning": 0.0,
+        "homeostasis": 0.0,
+        "structural": 0.0,
+        "embodiment": 0.0,
+        "neural_symbiosis_msba": 0.0,
+        "dashboard_telemetry": 0.0,
+        "storage": 0.0,
+        "pre_tick_hooks": 0.12369999603834003
+      },
+      "max_possible_hz": 1664.7244750033854
+    }
+  },
+  "details": {
+    "sensor_values": null,
+    "actuator_values": null,
+    "environment_state": {
+      "position": 0,
+      "target": 3
+    },
+    "observation_tick": 0,
+    "observation_terminated": false,
+    "observation_truncated": false,
+    "message": "Environment observation is published; sensor and actuator self-feedback values are not published by the current adapters."
+  }
+}

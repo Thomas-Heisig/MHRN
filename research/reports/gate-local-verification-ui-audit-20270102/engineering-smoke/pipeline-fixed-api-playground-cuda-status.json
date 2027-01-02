@@ -1,0 +1,81 @@
+{
+  "classification": "PLAYGROUND_CUDA_DIAGNOSTICS_STATUS",
+  "scientific_evidence": false,
+  "canonical_cuda_backend": false,
+  "provenance": {
+    "git_commit": "fa143c9ce34f7ea7e2be363e0e912a95a7ee264d",
+    "source": "runtime_repository_head",
+    "working_tree_state": "not_captured"
+  },
+  "diagnostic_history": {
+    "status": "available",
+    "records": [
+      {
+        "artifact_id": "f4fd8cfe932b421ebe60c5814928b984",
+        "artifact_url": "/api/playground/cuda/diagnostics/f4fd8cfe932b421ebe60c5814928b984",
+        "artifact_sha256": "48e758bf068ff4415c809ecd37289ab30a3835dd855cfcaa244e732732d113b8",
+        "route": "/api/playground/cuda/smoke",
+        "execution_status": "completed",
+        "outcome": "passed",
+        "completed_at": "2027-01-02T14:02:53.262861+01:00",
+        "duration_seconds": 0.71535,
+        "git_commit": "fa143c9ce34f7ea7e2be363e0e912a95a7ee264d",
+        "working_tree_digest": "e525fdcf7bee256b6335fea3d7a69eee54f39fb8b86e9f0ff41d6c6bdf397602",
+        "device_model": "NVIDIA GeForce RTX 3060",
+        "hardware_status": "captured"
+      }
+    ],
+    "invalid": 0,
+    "truncated": false,
+    "scientific_evidence": false,
+    "current_source_verification": false
+  },
+  "target_default": "sm_86",
+  "ptxas_available": true,
+  "ptxas_path": "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v13.0\\bin\\ptxas.EXE",
+  "cuda_driver_available": true,
+  "cuda_driver_error": null,
+  "stages": {
+    "CUDA-1.0": "PTXAS_LOAD_PREFLIGHT_IMPLEMENTED",
+    "CUDA-1.1": "DETERMINISM_FREEZE_PARITY_CONTRACT_IMPLEMENTED",
+    "CUDA-1.2": "LAUNCH_ABI_BUFFER_VALIDATION_IMPLEMENTED",
+    "CUDA-1.3": "CPU_GATE_REFERENCE_D2_IMPLEMENTED_HARDWARE_VERIFICATION_REQUIRED",
+    "CUDA-1.4": "BOUNDED_RECURRENT_FP64_REFERENCE_IMPLEMENTED",
+    "CUDA-1.5": "BOUNDED_FROZEN_REWARD_PLASTICITY_REFERENCE_IMPLEMENTED",
+    "CUDA-1.6": "HYBRID_BUILDER_MEMBRANE_AND_OPTIONAL_PAN_STATE_GPU_BODY_CPU_IMPLEMENTED"
+  },
+  "application_cpu": {
+    "sandbox_physics": true,
+    "sensorics": true,
+    "actuation": true,
+    "posture_analysis": true,
+    "reward_triggers": true,
+    "closed_loop": true
+  },
+  "gpu_porting": {
+    "gate_single_tick": true,
+    "membrane_state_100_ticks": true,
+    "adaptation_state": true,
+    "pan_health_energy_hyperstate": "OPTIONAL_CUDA_PAN_BUILDER",
+    "pan_apoptosis_decision": "OPTIONAL_CUDA_PAN_BUILDER",
+    "pan_feedback_projection": "OPTIONAL_CUDA_PAN_BUILDER",
+    "refractory_state": false,
+    "synapses": "BUILDER_GPU_EMISSION_PLASTICITY_REWARD_RESIDENT_QUEUE_HOST_TRACE",
+    "builder_rng_semantics": "HOST_TRAVERSAL_STREAM_PRESERVED",
+    "builder_inhibitory_emission": true,
+    "delays": true,
+    "builder_delay_queue": "DEVICE_RESIDENT_RING_65",
+    "builder_neuron_traces": "DEVICE_RESIDENT_TWO_PHASE",
+    "builder_pan_population": "CUDA_ORDERED_AXIS_REDUCTION",
+    "builder_feedback_history": "DEVICE_RING_66_SOURCE_SELECTION",
+    "plasticity": "BUILDER_PAIR_TRIPLET_ELIGIBILITY_MODULATION_AND_BOUNDED_REFERENCE",
+    "sandbox_physics": false
+  },
+  "verification": {
+    "cpu_gate_reference": true,
+    "single_tick_d2_endpoint": true,
+    "rng_action_path_endpoint": true,
+    "raw_rng_value_parity": true,
+    "memory_leak_instrumentation": true
+  }
+}

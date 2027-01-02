@@ -1,0 +1,101 @@
+{
+  "available": true,
+  "read_enabled": true,
+  "episodes": [
+    {
+      "run_id": "ui-audit-simulated-experience",
+      "episode_id": "episode-0",
+      "tick": 4,
+      "source": "experience.engine",
+      "observation": {
+        "sensor_id": "system-state-v1",
+        "modality": "system",
+        "payload": {
+          "cpu_percent": 25.0,
+          "memory_percent": 40.0,
+          "temperature_c": 30.0,
+          "network_up": true
+        }
+      },
+      "executed_action": null,
+      "result": null,
+      "uncertainty": 0.0
+    },
+    {
+      "run_id": "ui-audit-simulated-experience",
+      "episode_id": "episode-0",
+      "tick": 3,
+      "source": "experience.engine",
+      "observation": {
+        "sensor_id": "system-state-v1",
+        "modality": "system",
+        "payload": {
+          "cpu_percent": 25.0,
+          "memory_percent": 40.0,
+          "temperature_c": 30.0,
+          "network_up": true
+        }
+      },
+      "executed_action": null,
+      "result": null,
+      "uncertainty": 0.0
+    },
+    {
+      "run_id": "ui-audit-simulated-experience",
+      "episode_id": "episode-0",
+      "tick": 2,
+      "source": "experience.engine",
+      "observation": {
+        "sensor_id": "system-state-v1",
+        "modality": "system",
+        "payload": {
+          "cpu_percent": 25.0,
+          "memory_percent": 40.0,
+          "temperature_c": 30.0,
+          "network_up": true
+        }
+      },
+      "executed_action": null,
+      "result": null,
+      "uncertainty": 0.0
+    },
+    {
+      "run_id": "ui-audit-simulated-experience",
+      "episode_id": "episode-0",
+      "tick": 1,
+      "source": "experience.engine",
+      "observation": {
+        "sensor_id": "system-state-v1",
+        "modality": "system",
+        "payload": {
+          "cpu_percent": 25.0,
+          "memory_percent": 40.0,
+          "temperature_c": 30.0,
+          "network_up": true
+        }
+      },
+      "executed_action": null,
+      "result": null,
+      "uncertainty": 0.0
+    },
+    {
+      "run_id": "ui-audit-simulated-experience",
+      "episode_id": "episode-0",
+      "tick": 0,
+      "source": "experience.engine",
+      "observation": {
+        "sensor_id": "system-state-v1",
+        "modality": "system",
+        "payload": {
+          "cpu_percent": 25.0,
+          "memory_percent": 40.0,
+          "temperature_c": 30.0,
+          "network_up": true
+        }
+      },
+      "executed_action": null,
+      "result": null,
+      "uncertainty": 0.0
+    }
+  ]
+}
